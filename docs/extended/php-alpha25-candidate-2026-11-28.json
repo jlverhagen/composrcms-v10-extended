@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-28",
+  "version": "2026.11.1-alpha.25",
+  "status": "published_test_candidate_not_installed",
+  "core_runtime_commit": "8f52f8ce5f31f09da4afc395b41f81d0c05e6d3e",
+  "hub_commit": "4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb",
+  "cadence_policy_commit": "580ae18140a6d1d22d41f793717dfffa00cf01fb",
+  "url": "https://composr.duckdns.org/extended-mirror/test-upgrades/2026.11.1-alpha.25/",
+  "upgrader": {
+    "filename": "composr_upgrader-2026.11.1-alpha.25.cms",
+    "sha256": "40cbdb1b1c7010ac6efbd215a2a3d87acef68223c92240c7b64f5af375c7aa2f",
+    "https_hash_verified": true
+  },
+  "addons": {
+    "archives": 25,
+    "source_payload_files_matched": 1591,
+    "excluded_payloads": 0,
+    "bundle": "composr_addon_test_bundle-2026.11.1-alpha.25.zip",
+    "sha256": "2fb7b77ad8aab91e27df6eb3b1773d29639067ff8390b0ab3aefd082584c6808",
+    "https_hash_verified": true
+  },
+  "verification": {
+    "core_payload_files": 6265,
+    "integrity_entries": 6264,
+    "guard_files": 7,
+    "package_checks": [
+      "checksums",
+      "four-format payload consistency",
+      "quick installer offsets",
+      "integrity entries and CRCs",
+      "enforcement checksums",
+      "version stamp",
+      "approved exclusions"
+    ],
+    "packaging_regression_tests_passed": 17
+  },
+  "backup": {
+    "completed": true,
+    "gzip_verified": true,
+    "home_payload_present": true,
+    "database_payload_present": true,
+    "restore_tested": false,
+    "private_location_withheld": true
+  },
+  "guard": {
+    "installed_files_match": true,
+    "package_manifest_matches": true,
+    "manifest_sha256": "16e4229919635518698054ae988761770d8caa7ffb79a003d5e283b26ecebc28",
+    "copy_saved_with_backup": true
+  },
+  "local_work": {
+    "existing_checkouts_preserved": true,
+    "top_posters_content_matches_remote": true,
+    "program_e_local_added_lines_present_in_remote": 22,
+    "hub_checkout_matches_remote": true
+  },
+  "upgrade": {
+    "operator": "user",
+    "pending": true,
+    "optional_addon_refresh_required": true,
+    "followup": "Keep site closed, complete normal core upgrader and cache clear; refresh affected installed addon payloads while preserving state/fixtures, then run bounded PHP 8.2–8.5 startup/Admin Zone/touched-workflow smoke checks with diagnostics."
+  },
+  "limits": [
+    "Test mirror candidate, not a new public GitHub release or a stable release.",
+    "No alpha.25 site upgrade or post-upgrade web acceptance has run.",
+    "Core upgrader does not update optional addons.",
+    "Existing security findings remain tracked separately."
+  ]
+}
