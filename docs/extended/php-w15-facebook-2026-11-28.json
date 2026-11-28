@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-28",
+  "addon": "facebook_support",
+  "base_commit": "c9aa017ed20ae6d1acb627622d77312791cf25eb",
+  "fix_commit": "0ad9319f47c6cc79683ca1e97473b31bdf4fc1d5",
+  "issue": 95,
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "results": {
+    "sdk_hook_checks_per_runtime": 24,
+    "native_http_checks_per_runtime": 2,
+    "php_files_linted_per_runtime": 31,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "reportable_E_ALL_diagnostics": "none after correction",
+    "stderr": "empty"
+  },
+  "fixes": [
+    "Separator-first implode in getCurrentUrl",
+    "Explicit empty numeric prefix in getUrl http_build_query",
+    "Explicit empty numeric prefix in native makeRequest http_build_query"
+  ],
+  "baseline": [
+    "Callback URL reconstruction raised TypeError on each runtime",
+    "Login URL construction raised nullable numeric_prefix deprecation after implode correction",
+    "Independent native-request negative controls reproduced nullable numeric_prefix deprecation on all four runtimes"
+  ],
+  "tested": [
+    "SDK configuration and callback query removal",
+    "login URL scopes and state generation",
+    "state mismatch and valid-state code handling",
+    "signed-request roundtrip and invalid-signature rejection",
+    "Graph GET/POST response and array parameter handling",
+    "access-token appsecret proof",
+    "API exception handling",
+    "unconfigured and configured page/like/comments blocks",
+    "site syndication availability/token checks and unsupported member syndication path",
+    "synchronized field editability",
+    "disabled login and existing-member preservation",
+    "existing linked profile synchronization with synthetic forum database",
+    "native URL-encoded and multipart CURLFile requests against loopback HTTP"
+  ],
+  "native_server_assertions": [
+    "Expected exact form encoding including Unicode and numeric key",
+    "Expected multipart content type, filename and fixture file bytes",
+    "Two requests per runtime; no provider destination; server stopped"
+  ],
+  "source": {
+    "sdk_original_blob": "0ad2d489628814d4cac855a13367615162a6e299",
+    "sdk_fixed_blob": "24f4c6efedbe85e97f014e361e72bb3d359e6bbe",
+    "probe_sha256": "56ddf15f4ae10622dc0c4cb7b4d8c8cfc437ef1c617bf41eb65fd36dd80b9c4d",
+    "native_probe_sha256": "91a26a7e8bfeb6a5eaa37443903e4d592c61efed205176713c79101c193b442b"
+  },
+  "method": "Actual SDK classes; subclass supplied synthetic Graph responses and captured expected validation logs. Actual CMS addon functions used synthetic configuration/template/forum-DB helpers. Native request subclass only exposed parent makeRequest to 127.0.0.1 fixture server. Private session files.",
+  "limits": [
+    "No live installation or template override deployment",
+    "No real CMS database/member/session/login/provider account or OAuth acceptance",
+    "No new-account signup or profile-completion form workflow",
+    "No external Facebook/API availability, TLS or feed publication acceptance",
+    "Expected rejected-signature/state SDK logs captured separately, not PHP diagnostics"
+  ],
+  "state": {
+    "fixtures_retained": true,
+    "existing_checkouts_preserved": true,
+    "live_site_unchanged": true,
+    "loopback_servers_stopped": true,
+    "addon_retained": true,
+    "new_security_issue_established": false,
+    "new_prerelease": false,
+    "w15_complete": false
+  },
+  "next": "Review remaining W15 inventory and existing webdav evidence before selecting the next bounded workflow."
+}
