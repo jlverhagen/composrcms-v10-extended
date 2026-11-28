@@ -160,7 +160,7 @@ class TemporaryFileFilterPlugin extends ServerPlugin {
 
         foreach($this->temporaryFilePatterns as $tempFile) {
 
-            if (preg_match($tempFile,$tempPath)) {
+            if (preg_match($tempFile,(string) $tempPath)) {
                 return $this->getDataDir() . '/sabredav_' . md5($path) . '.tempfile';
             }
 
