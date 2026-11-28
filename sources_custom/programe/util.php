@@ -877,7 +877,7 @@ if (!function_exists('upperkeysarray'))
 	function upperkeysarray($testa){
 
         $newtesta=array();
-        $newkeys=@array_keys($testa);
+        $newkeys=is_array($testa) ? array_keys($testa) : array();
         if (is_array($newkeys)) {
             for ($x=0;$x<count($newkeys);$x++){
                 $newtesta[strtoupper($newkeys[$x])]=$testa[$newkeys[$x]];
