@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-28",
+  "candidate": "2026.11.1-alpha.25",
+  "status": "bounded_postupgrade_smoke_pass",
+  "site": "https://composr.duckdns.org",
+  "site_left_closed": true,
+  "runtimes": {
+    "8.2": "8.2.36 fpm-fcgi",
+    "8.3": "8.3.37 fpm-fcgi",
+    "8.4": "8.4.28 fpm-fcgi",
+    "8.5": "8.5.13 fpm-fcgi"
+  },
+  "runtime_confirmation": "Authenticated Commandr requests printed PHP_VERSION and PHP_SAPI on each selected runtime, including final restoration.",
+  "pages": [
+    "Authenticated homepage",
+    "Admin Dashboard with alpha.25 version",
+    "w15_top_posters",
+    "w15_top_posters_max",
+    "w15_tag_cloud"
+  ],
+  "results": {
+    "top_posters": "developer-admin 2 posts / 101 letters; test 1 post / 57 letters on all four runtimes.",
+    "top_posters_max": "Only developer-admin on all four runtimes.",
+    "tag_cloud": "Existing eight fixture labels rendered on all four runtimes.",
+    "trickstr": "Each unique alpha25 PHP-version message received How many? without reloading.",
+    "chat_fixture_ids": {
+      "8.3": [
+        19,
+        20
+      ],
+      "8.4": [
+        21,
+        22
+      ],
+      "8.5": [
+        23,
+        24
+      ],
+      "8.2": [
+        25,
+        26
+      ]
+    }
+  },
+  "addon_refresh": {
+    "installed_addons_reviewed": [
+      "less",
+      "related_members",
+      "sortable_tables",
+      "tag_cloud",
+      "top_posters",
+      "trickstr"
+    ],
+    "updated_file": "sources_custom/miniblocks/main_best_posters.php",
+    "before_sha256": "79f6b3601310ad8f8f7510560b3b1513ee99270595d1ba043e30e8e2a53aecf7",
+    "after_sha256": "b52ebac61367d1bdbf95eaf97eda5e7d2df311525744141bf9ad502c374d5685",
+    "backup_retained": true,
+    "ownership_preserved": true,
+    "other_five_addon_payloads_match_candidate": true,
+    "addon_setup_or_database_changes": false
+  },
+  "core_check": {
+    "guard_files_matching_before_and_after": 7,
+    "package_files_matching": 4711,
+    "existing_nonmatching_files": 8,
+    "existing_differences": "Only .htaccess files in diff and forum-handler directories; left untouched.",
+    "missing_package_paths": 1546,
+    "limitation": "Missing paths were not treated as failed PHP checks or audited against the exact installed bundled-addon selection. This is not a full integrity acceptance."
+  },
+  "diagnostics": {
+    "baseline_window": "Captured after installed-version check and before addon refresh and smoke actions.",
+    "baseline_inodes_and_offsets_intact": true,
+    "application_log_new_bytes": 0,
+    "site_php_log_new_bytes": 0,
+    "apache_error_log_new_bytes": 8304,
+    "apache_attribution": "Missing-script entries correlated with unrelated requests for nonexistent WordPress/probe scripts returning 404; no smoke-workflow stack trace was identified.",
+    "fpm": "568 bytes of restart notices in each PHP 8.2–8.5 service log, zero in PHP 7.4; no PHP warning/deprecation/fatal in those deltas."
+  },
+  "restoration": {
+    "php": "8.2.36 fpm-fcgi",
+    "independently_confirmed": true,
+    "restore_timer_stopped": true,
+    "guard_matches": true
+  },
+  "limitations": [
+    "Existing administrator session was used; fresh login/logout acceptance was not performed.",
+    "PHP switches restarted shared FPM services; unrelated-site availability was not separately tested.",
+    "No assertion of full W11/W15 or external-provider compatibility.",
+    "Fixtures and addon state retained."
+  ]
+}
