@@ -1,0 +1,80 @@
+# W15 selected-addon reconciliation, 2026-11-28
+
+Source reviewed: Core `f3c76d6d261eb7adba469578d45d78b79ccb3767`; Hub `4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb`. Homesite correction subsequently pushed as `4dc907c0b629c53f7482ace790b2a45d07d774df`.
+
+## Scope and outcome
+
+This reconciles the **25 selected archives in the alpha.25 addon test bundle**, not every optional registry hook in the repository. The original November 20 package inventory is historical and includes later-excluded addons. It is not the current selection.
+
+Twenty-three selected addons already had bounded runtime evidence. This pass adds read-only runtime coverage for composr_homesite. testing_platform has earlier curated compatibility-probe evidence; its broad legacy suite has not been run or approved. There is no fresh full-pass claim for any addon from this table alone. Existing W15 overall cells remain not_run/partial: install/integration/provider and package acceptance gaps remain distinct from PHP errors in tested paths.
+
+The earlier workflow document already contains GeSHi and image-slider web tests dated November 27. November 28 probes supplemented those; the earlier “no prior runtime note found” statement was a search limitation, not absence of prior evidence.
+
+The owner’s scope is PHP 8.2–8.5 errors, warnings, deprecations and encountered stack traces. Do not expand visual behavior, provider modernization or general functional/privacy follow-ups into an endless compatibility retest. Record apparent security concerns and retain addons pending an explicit case-by-case exclusion decision.
+
+## Evidence inventory
+
+All four target versions have bounded evidence for the listed runtime paths; limitations vary by row. “Configured-version web” means domain selection was checked but request runtime was not independently established for that pass. See linked issues and dated reports for exact versions and diagnostic coverage.
+
+| Addon | Bounded evidence | Source |
+| --- | --- | --- |
+| better_mail | 3 SMTP cases/runtime; 173-file lint; corrected Swift callbacks/null encryption | #91; php-w15-better-mail-2026-11-28.json |
+| cloudinary | 5 hook/SDK cases/runtime; 10-file lint; configuration/implode/null corrections | #90; issue #36 November 28 comment |
+| composr_homesite | 10 read-only checks/runtime; 39-file lint; release-map warning corrected | #97; this reconciliation |
+| content_read_tracking | CLI hooks/expiry + configured four-version web persistence/SU/lifecycle | #77 |
+| facebook_support | 24 SDK/hook + 2 native HTTP checks/runtime; 31-file lint; three SDK corrections | #95; php-w15-facebook-2026-11-28.json |
+| free_article_import | Complete synthetic entry-script execution across four runtimes | issue #36 November 28 comment |
+| gallery_syndication | 27 checks/runtime; 18-file lint; count(null) correction | #93; php-w15-gallery-syndication-2026-11-28.json |
+| geshi | Earlier configured-version web rendering plus 16 strict library checks/runtime; 261-file lint | php-workflow-acceptance.md; php-w15-slider-geshi-2026-11-28.json |
+| getid3 | WAV/AIFF regressions and bounded media/gallery workflows across runtimes | #76 |
+| image_slider | Earlier configured-version web/order/transition checks plus 12 strict checks/runtime | php-workflow-acceptance.md; php-w15-slider-geshi-2026-11-28.json |
+| image_syndication | 20 SDK/hook + 4 native HTTP checks/runtime; 36-file lint; object-init mitigation | #94; php-w15-image-syndication-2026-11-28.json |
+| less | Four-runtime FPM compile/import/cache paths and CLI arithmetic/color regressions | php-workflow-acceptance.md W15/W11 entries |
+| locations_catalogues | 14 source-function checks/runtime; 4-file lint | issue #36 November 28 comment; security #85 |
+| multi_domain_login | Native cookie/GD and loopback HTTP cases across four runtimes | #88; issue #36 November 28 comment |
+| openid | 10 library checks/runtime; 6-file lint; synthetic discovery/provider | issue #36 November 28 comment |
+| related_members | Configured-version web matching and profile changes; retained privacy/cache findings | #81 |
+| sortable_tables | Four-runtime CSV/database browser and CLI checks; actual runtime confirmed for later web passes | php-workflow-acceptance.md W15 entries |
+| tag_cloud | Four-runtime web rendering; alpha.25 smoke; owner accepted overlap | #79, #78; php-alpha25-postupgrade-2026-11-28.json |
+| testing_platform | Curated F14/tooling probes in baseline audit; NOT wholesale legacy-suite acceptance | #36 PR #43/#47 evidence; registry warning |
+| theme_debug | Read-only CSS analyser across four web runtimes; permission-changing page deliberately not exercised | php-workflow-acceptance.md; security #75 |
+| top_posters | CLI temporary-table probes + alpha.25 verified FPM ranking/max fixtures | #80; php-alpha25-postupgrade-2026-11-28.json |
+| trickstr | Isolated first-use HTTP/CLI and alpha.25 live responses across four runtimes | #83; php-alpha25-postupgrade-2026-11-28.json |
+| twitter_support | 20 focused checks/runtime; 7-file lint; native cURL errno comparison corrected | #86; security #87 |
+| user_simple_csv_sync | 10 focused checks/runtime; 8-file lint | issue #36 November 28 comment; security #84 |
+| webdav | 16 native HTTP checks/runtime; 151-file lint; root null filename corrected | #96; php-w15-webdav-2026-11-28.json |
+
+## Homesite check added in this pass
+
+Actual composr_homesite helpers, release-download miniblock and error-service CSV function ran with synthetic database/version/template/Comcode adapters on PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13. Nine checks/runtime covered absent latest metadata, discontinued versions, development release fixture, populated download block, prefixed fields, no-release fallback, error-service no-match/longest-match and branding. A separate check/runtime covered a known latest version with no matching downloads. All 39 packaged PHP files linted cleanly per runtime; final reportable E_ALL and stderr were clear.
+
+The original block emitted Undefined array key VERSION at line 113 on each runtime. do_release creates QUICK_VERSION/MANUAL_VERSION/BLEEDINGQUICK_VERSION/BLEEDINGMANUAL_VERSION; the block now reads those keys and guards missing quick-release maps. Candidate blob `8b6d5825bcc2efdc84ec6a4400697680e6d93ae7` matches tested bytes. A version-parser adapter initially failed to strip the fixture’s parenthesized suffix; correcting that harness adapter resolved the assertion without changing production version parsing. Final main probe SHA-256: 850df30fb73087af6b03407d9f805b7f312777c45146b597ca2a0cf40b267b9a.
+
+No deployment, hosting, shell, tracker, newsletter, Patreon or external service workflow was executed. This is not acceptance of the legacy compo.sr site or its operational tools. Private fixtures/logs remain under /var/tmp/w15-homesite-1128/. Existing checkouts and live site are unchanged.
+
+## Fixes waiting after alpha.25
+
+Alpha.25 runtime source is `8f52f8ce5f31f09da4afc395b41f81d0c05e6d3e`. The following **six optional addons / ten PHP payload files** have additional verified changes on the remote audit branch:
+
+| Addon | Source commit | Changed files |
+| --- | --- | --- |
+| better_mail | df315e559c916a200955aa8323ff1ac06ef03c95 | 5 Swift constructor/encryption files |
+| gallery_syndication | 72e8ab1d54ca607dc8ec8f0625c1a2650e8c8a82 | YouTube hook |
+| image_syndication | d4bf683199e5eb11cd8947c1877796e3386dcd13 | Photobucket serialized-response parser |
+| facebook_support | 0ad9319f47c6cc79683ca1e97473b31bdf4fc1d5 | Facebook SDK |
+| webdav | 42a64392cb565f82629497fa658a4ba118193e80 | temporary-file filter |
+| composr_homesite | 4dc907c0b629c53f7482ace790b2a45d07d774df | release-download miniblock |
+
+All verified production fixes are pushed to Core's audit branch; no new Hub fix was needed. These optional payload changes are not installed by the core upgrader alone. The published alpha.25 archives are unchanged.
+
+One consolidated candidate was already built, installed and smoke-tested on this active development day. Continue batching the pending payloads for the next candidate rather than issuing another prerelease for this reconciliation. Pin current Core/Hub, rebuild affected addon archives in separate staging, verify member bytes/exclusions/checksums and preserve exact artifact identity before the next normal upgrade/retest. Never overwrite alpha.25 artifact bytes under the same identity.
+
+## Remaining work and recorded limits
+
+- Run a bounded combined packaged-payload check of the six refreshed addons. Then prepare the next daily test candidate when due; this report does not publish or install it.
+- Preserve the current site and fixtures. Reconcile retained fixture cleanup only after each workflow’s necessary passes are complete; do not delete unrelated forum data or change the installed forum addon.
+- Keep provider availability/OAuth accounts, full live CMS integration and final publication/upgrade acceptance marked untested where not exercised. No real provider credentials are needed for the completed local PHP checks.
+- Keep security/privacy follow-ups separate: #75, #78, #80, #81, #84, #85, #87, #89, #92 and #94. Small metadata leaks and accepted tag-cloud overlap do not cause exclusion. #94's object-initialization mitigation is pushed; its HTTP transport work remains open.
+- Approved exclusions remain excel_support (#72), nested_cpf_csv_lists (#74) and composr_homesite_support_credits/Mantis (approved scope policy). composr_homesite is a different addon and has not been excluded.
+- The broad testing_platform suite can alter installations and assumes development dependencies. Retain earlier curated regression evidence; do not invoke the full suite on the live test site. Its package warning remains relevant.
+- Whole-audit W11/W15/R05/R06 completion is not established by this inventory. Keep the ledger’s scope distinctions and actual diagnostic findings visible.
