@@ -16,9 +16,9 @@ function cloudinary_transfer_upload($attach_name, $upload_folder, $filename, $ob
     require_code('Cloudinary/Uploader');
 
     \Cloudinary::config(array(
-        'cloud_name' => $cloud_name,
-        'api_key' => $api_key,
-        'api_secret' => $api_secret,
+        'cloud_name' => get_option('cloudinary_cloud_name'),
+        'api_key' => get_option('cloudinary_api_key'),
+        'api_secret' => get_option('cloudinary_api_secret'),
     ));
 
     $tags = array(
@@ -222,13 +222,13 @@ class Cloudinary {
         $height = Cloudinary::option_get($options, "height");
 
         $has_layer = Cloudinary::option_get($options, "underlay") || Cloudinary::option_get($options, "overlay");
-        $angle = implode(Cloudinary::build_array(Cloudinary::option_consume($options, "angle")), ".");
+        $angle = implode(".", Cloudinary::build_array(Cloudinary::option_consume($options, "angle")));
         $crop = Cloudinary::option_consume($options, "crop");
 
         $no_html_sizes = $has_layer || !empty($angle) || $crop == "fit" || $crop == "limit" || $responsive_width;
 
-        if (strlen($width) == 0 || $width && ($width == "auto" || floatval($width) < 1 || $no_html_sizes)) unset($options["width"]);
-        if (strlen($height) == 0 || $height && (floatval($height) < 1 || $no_html_sizes)) unset($options["height"]);
+        if (strlen((string)$width) == 0 || $width && ($width == "auto" || floatval($width) < 1 || $no_html_sizes)) unset($options["width"]);
+        if (strlen((string)$height) == 0 || $height && (floatval($height) < 1 || $no_html_sizes)) unset($options["height"]);
 
         $background = Cloudinary::option_consume($options, "background");
         if ($background) $background = preg_replace("/^#/", 'rgb:', $background);
@@ -254,7 +254,7 @@ class Cloudinary {
           $border = $border_width . "px_solid_" . $border_color;
         }
 
-        $flags = implode(Cloudinary::build_array(Cloudinary::option_consume($options, "flags")), ".");
+        $flags = implode(".", Cloudinary::build_array(Cloudinary::option_consume($options, "flags")));
         $dpr = Cloudinary::option_consume($options, "dpr", Cloudinary::config_get("dpr"));
 
         $duration = Cloudinary::norm_range_value(Cloudinary::option_consume($options, "duration"));
@@ -311,7 +311,7 @@ class Cloudinary {
             $params[$param] = Cloudinary::option_consume($options, $option);
         }
 
-        $param_filter = function($value) { return $value === 0 || $value === '0' || trim($value) == true; };
+        $param_filter = function($value) { return $value === 0 || $value === '0' || trim((string)$value) == true; };
         $params = array_filter($params, $param_filter);
         ksort($params);
         $join_pair = function($key, $value) { return $key . "_" . $value; };
