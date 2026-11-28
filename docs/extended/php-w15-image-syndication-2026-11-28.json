@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-28",
+  "addon": "image_syndication",
+  "source_checkpoint": "77e885cbdbda39ff9df137300bbba1e8be9fcd0d",
+  "security_issue": 94,
+  "fix_commit": "d4bf683199e5eb11cd8947c1877796e3386dcd13",
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "results": {
+    "adapter_checks_per_runtime": 20,
+    "native_loopback_http_checks_per_runtime": 4,
+    "php_files_linted_per_runtime": 36,
+    "reportable_diagnostics": "none; E_ALL promoted to exceptions",
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stderr": "empty"
+  },
+  "tested": [
+    "disabled/configured hook and unauthorised defaults",
+    "access-token login through actual SDK OAuth signing; cached login",
+    "unsupported formats",
+    "album creation/image upload dispatch",
+    "existing-album response and video filename normalization",
+    "provider errors",
+    "request-token exchange and stale-token cleanup",
+    "ordinary nested serialized array responses",
+    "token response parsing",
+    "harmless serialized class wakeup control",
+    "native cURL GET/POST/PUT/DELETE and header/body parsing with loopback HTTP server"
+  ],
+  "security": {
+    "baseline_marker_wakeups_per_runtime": 1,
+    "fixed_marker_wakeups_per_runtime": 0,
+    "change": "unserialize uses allowed_classes=false",
+    "remaining": "HTTP API/login/OAuth transport requires provider endpoint and signing migration review; no arbitrary-code-execution gadget or real compromise demonstrated"
+  },
+  "source": {
+    "parser_original_blob": "1da51172aec1f5e84e3daead9f2db058c75bd008",
+    "parser_fixed_blob": "a2db11863ecd1e3ddfdd76c968ff9f4963f1e8ae",
+    "hook_blob": "29f58c8cced426b55f5389bfffa14e2bc97ceb6f",
+    "sdk_blob": "7308734406e237c844fb72ed09d2615085185669",
+    "request_blob": "4ad601cccc6ddfd52b7729d591e8050de05b4cfa",
+    "probe_sha256": "074a559b2278173dfa59e6ce8c19db01f945ab2d08b0a38ac619ece5a0c23d62"
+  },
+  "method": "Actual hook, PBAPI, OAuth and response classes. Synthetic CMS configuration/state/messages and PBAPI request-strategy adapter; native cURL request subclass overrides only destination to loopback for separate HTTP checks. All credentials/data synthetic.",
+  "limits": [
+    "No live addon installation, real member/session/database or CMS authorization acceptance",
+    "Upload dispatch captured before transmission; native multipart file upload and provider availability unverified",
+    "No external provider or OAuth login/redirect requests, real credentials, remote storage changes or TLS acceptance",
+    "Alternative fopen/fsockopen strategies and other response parsers not exercised in this batch"
+  ],
+  "state": {
+    "fixtures_retained": true,
+    "existing_checkouts_preserved": true,
+    "live_site_unchanged": true,
+    "capture_servers_stopped": true,
+    "addon_retained": true,
+    "php_compatibility_fixes": 0,
+    "security_fixes": 1,
+    "new_prerelease": false,
+    "w15_complete": false
+  },
+  "next": "facebook_support: inspect prior SDK/JSON findings and run bounded PHP workflow checks with synthetic transport."
+}
