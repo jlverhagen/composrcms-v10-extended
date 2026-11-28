@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-28",
+  "addon": "webdav",
+  "base_commit": "0ba1b1f0e3f4a28bdacb8a7c20b3d758be86da68",
+  "fix_commit": "42a64392cb565f82629497fa658a4ba118193e80",
+  "issue": 96,
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "results": {
+    "http_checks_per_runtime": 16,
+    "php_files_linted_per_runtime": 151,
+    "strict_E_ALL": true,
+    "scoped_server_diagnostics": "No PHP Fatal/Warning/Deprecated/Notice or ErrorException after fix"
+  },
+  "checks": [
+    "unauthenticated GET 401",
+    "authenticated OPTIONS 200",
+    "missing file GET 404",
+    "MKCOL 201",
+    "PUT creates UTF-8 fixture",
+    "GET returns exact fixture bytes",
+    "HEAD 200",
+    "LOCK returns token",
+    "UNLOCK 204",
+    "PROPFIND 207 with parseable XML and fixture entry",
+    "COPY success",
+    "MOVE success",
+    "adapter-denied PUT 403",
+    "DELETE original file",
+    "DELETE moved file",
+    "DELETE directory"
+  ],
+  "fix": "Cast nullable temporary-file basename to string before preg_match, preserving prior null-to-empty behavior",
+  "negative_control": "Original temporary-file plugin reproduced the exact null preg_match diagnostic on each runtime; candidate restored afterward",
+  "source": {
+    "plugin_original_blob": "d1ae18d5b5656cd4f7018c73eb8e81d04ee3a556",
+    "plugin_fixed_blob": "daa9502857126277e2c5bbebefe2b823a7a83a28",
+    "entry_blob": "1ff64252d8a1e461fa0f69eb4569a8b21b2d9fa1",
+    "bridge_blob": "cabed62662eef2c6a4ab93c293ce99660bed0756",
+    "router_sha256": "23c4dac9f05a1db1e10d003d7279ae241517654f42681e1f37f32df984deb5e9"
+  },
+  "method": "Actual webdav_script, Sabre server/plugins, file lock backend and webdav_commandr_fs bridge over native PHP CLI-server HTTP bound to 127.0.0.1. Synthetic CMS configuration/authentication driver and Commandr filesystem adapter confined to private per-runtime fixture directories. Adapter listing maps use filenames as keys, matching inspected core commandr_fs listing behavior.",
+  "limits": [
+    "No live addon installation or Apache rewrite/base-URI acceptance",
+    "Synthetic CMS authentication and repository adapter, not real Composr login/permissions/Commandr virtual repository",
+    "No external DAV client interoperability, TLS or full security audit",
+    "Deliberate forbidden/not-found/authentication responses are expected test outcomes, not unexpected PHP diagnostics"
+  ],
+  "state": {
+    "fixtures_and_logs_retained": true,
+    "existing_checkouts_preserved": true,
+    "live_site_unchanged": true,
+    "loopback_servers_stopped": true,
+    "addon_retained": true,
+    "new_security_issue_established": false,
+    "new_prerelease": false,
+    "w15_complete": false
+  },
+  "next": "Reconcile selected-addon completion inventory and remaining core/W15 evidence; distinguish PHP compatibility checks from broader integration gaps."
+}
