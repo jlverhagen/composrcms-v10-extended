@@ -860,9 +860,7 @@ function endElement($parser, $name)
 
         insertmytemplate($idused,$template);
 
-        // IIS doesn't flush properly unless it has a bunch of characters in it. This fills it with spaces.
-		print "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ";
-        flush();
+
 
         $pattern="";
         $template="";
