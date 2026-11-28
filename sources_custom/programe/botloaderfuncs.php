@@ -574,7 +574,7 @@ function startS($parser,$name,$attrs)
 		$allbots[]=$selectbot;
 
 		#print "<font size='3'><b>Loading bot: $bot ($selectbot)<BR></b></font>\n";
-		flush();
+		// Keep the response headers unsent while loading.
     }
     elseif (strtoupper($name)=="SPLITTER"){
         $splitterarray[]=$attrs["VALUE"];
@@ -1135,7 +1135,7 @@ function learn($file)
     xml_set_element_handler($xml_parser, "startElement", "endElement");
     xml_set_character_data_handler ($xml_parser, "handleme");
 //    print "<font size='3'>Loading data aiml file: $file<BR></font>\n";
-    flush();
+    // Keep the response headers unsent while loading.
 
     if (strtoupper(substr($file,0,7))=="HTTP://"){
         $file=$file;
