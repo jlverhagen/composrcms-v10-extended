@@ -110,7 +110,7 @@ if ($latest_version_pretty !== null) {
     }
 
     if (($release_quick !== null) && ($release_manual !== null)) {
-        if ($release_quick['VERSION'] != $release_manual['VERSION']) {
+        if ($release_quick['QUICK_VERSION'] != $release_manual['MANUAL_VERSION']) {
             if ($GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
                 attach_message('Latest quick and manual versions are mismatching.', 'warn');
             }
@@ -138,16 +138,16 @@ if ($latest_version_pretty !== null) {
     }
 
     if (($release_bleedingquick !== null) && ($release_bleedingmanual !== null)) {
-        if ($release_bleedingquick['VERSION'] != $release_bleedingmanual['VERSION']) {
+        if ($release_bleedingquick['BLEEDINGQUICK_VERSION'] != $release_bleedingmanual['BLEEDINGMANUAL_VERSION']) {
             if ($GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
                 attach_message('Latest quick and manual bleeding-edge versions are mismatching.', 'warn');
             }
         }
     }
 
-    if ($release_quick['VERSION'] !== null || $release_bleedingquick['VERSION'] !== null) {
+    if (($release_quick['QUICK_VERSION'] ?? null) !== null || ($release_bleedingquick['BLEEDINGQUICK_VERSION'] ?? null) !== null) {
         if ($GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
-            $_latest = isset($release_quick['VERSION']) ? $release_quick['VERSION'] : $release_bleedingquick['VERSION'];
+            $_latest = isset($release_quick['QUICK_VERSION']) ? $release_quick['QUICK_VERSION'] : $release_bleedingquick['BLEEDINGQUICK_VERSION'];
 
             $title = 'Composr ' . $_latest . ' released!';
             $news_post_id = $GLOBALS['SITE_DB']->query_select_value_if_there('news', 'id', array('title' => $title, 'validated' => 1));
@@ -190,3 +190,4 @@ if ($releases_tpl_map === array()) {
 }
 
 return do_template('CMS_DOWNLOAD_BLOCK', array('_GUID' => '4c4952e40ed96ab52461adce9989832d', 'RELEASES' => $releases_tpl, 'VERSION' => $latest));
+
