@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-28",
+  "issue": 1,
+  "scope": "W11 absent-addon theme-image warning reproduction on the Extended addon repositories page",
+  "audit_branch_checked": "1a497b68e535a4083c5e63167858dcde4f314565",
+  "installed_candidate": "2026.11.1-alpha.25; closed site",
+  "page": "adminzone/index.php?page=admin-extended-addons",
+  "procedure": [
+    "Independently confirm PHP_VERSION, PHP_SAPI and addon_installed state in authenticated Commandr.",
+    "Run clear_caches admin_theme_images,templates; confirm success.",
+    "Load the Extended addon repositories page as the next full-page render after the AJAX cleanup response.",
+    "Confirm signed addon catalogue content and inspect for missing-image/PHP diagnostics; refresh and repeat."
+  ],
+  "results": [
+    {
+      "version": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "awards_installed": false,
+      "realtime_rain_installed": false,
+      "cleanup_succeeded": true,
+      "first_page_expected_content": true,
+      "refresh_expected_content": true,
+      "visible_missing_image_warnings": 0,
+      "visible_php_diagnostics": 0
+    },
+    {
+      "version": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "awards_installed": false,
+      "realtime_rain_installed": false,
+      "cleanup_succeeded": true,
+      "first_page_expected_content": true,
+      "refresh_expected_content": true,
+      "visible_missing_image_warnings": 0,
+      "visible_php_diagnostics": 0
+    },
+    {
+      "version": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "awards_installed": false,
+      "realtime_rain_installed": false,
+      "cleanup_succeeded": true,
+      "first_page_expected_content": true,
+      "refresh_expected_content": true,
+      "visible_missing_image_warnings": 0,
+      "visible_php_diagnostics": 0
+    },
+    {
+      "version": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "awards_installed": false,
+      "realtime_rain_installed": false,
+      "cleanup_succeeded": true,
+      "first_page_expected_content": true,
+      "refresh_expected_content": true,
+      "visible_missing_image_warnings": 0,
+      "visible_php_diagnostics": 0
+    }
+  ],
+  "logs": {
+    "all_seven_same_inode_and_prefix": true,
+    "application_new_bytes": 0,
+    "site_php_new_bytes": 0,
+    "apache": {
+      "new_bytes": 916,
+      "codes": [
+        "AH02454",
+        "AH01079",
+        "AH02454",
+        "AH01079"
+      ],
+      "php_diagnostics": 0,
+      "missing_image_mentions": 0,
+      "note": "Backend socket connection entries in the PHP-switch window; exact requests not attributed."
+    },
+    "fpm": {
+      "php82": {
+        "new_bytes": 284,
+        "notice_lines": 5
+      },
+      "php83": {
+        "new_bytes": 568,
+        "notice_lines": 10
+      },
+      "php84": {
+        "new_bytes": 568,
+        "notice_lines": 10
+      },
+      "php85": {
+        "new_bytes": 284,
+        "notice_lines": 5
+      },
+      "php_diagnostics": 0,
+      "missing_image_mentions": 0
+    }
+  },
+  "restoration": {
+    "php": "8.2.36 fpm-fcgi confirmed by actual Commandr request",
+    "timer": "Stopped/inactive",
+    "protected_files": "All seven enforcement hashes pass",
+    "core_checkout": "Unchanged; clean worktree with preserved existing ahead-1 local commit",
+    "hub_checkout": "Unchanged/clean",
+    "fixtures": "Existing fixtures retained; private log metadata at /var/tmp/w11-image-cache-1128"
+  },
+  "disposition": "Not reproduced on the specifically reported Extended addon page; no source fix justified.",
+  "limits": [
+    "The historical awarded warning has no exact affected public-page URL or trigger in issue #1; it is not declared resolved.",
+    "Neither absent addon was installed or directly forced to perform a missing-image lookup.",
+    "No overall W11/W15 pass, publication or upgrade is claimed."
+  ]
+}
