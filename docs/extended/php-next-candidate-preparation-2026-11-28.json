@@ -1,0 +1,218 @@
+{
+  "date": "2026-11-28",
+  "status": "private_preparation_not_published_or_installed",
+  "proposed_version": "2026.11.1-alpha.26",
+  "core_commit": "f55c950e01338eebd255033eb231520ef8a31d2a",
+  "hub_commit": "4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb",
+  "installed_version_unchanged": "2026.11.1-alpha.25",
+  "delta_from_alpha25": {
+    "baseline": "8f52f8ce5f31f09da4afc395b41f81d0c05e6d3e",
+    "production_php_files": 11,
+    "core_files": 1,
+    "optional_files": 10,
+    "optional_addons": 6,
+    "files": [
+      {
+        "path": "sources/hooks/systems/commandr_commands/phpinfo.php",
+        "blob": "ecd924a136ad2c10c341e39db248b8fd15ba566c"
+      },
+      {
+        "path": "sources_custom/facebook/facebook.php",
+        "blob": "24f4c6efedbe85e97f014e361e72bb3d359e6bbe"
+      },
+      {
+        "path": "sources_custom/hooks/modules/video_syndication/youtube.php",
+        "blob": "2ae59594177ded90274c96a461e41c65513627c5"
+      },
+      {
+        "path": "sources_custom/miniblocks/composr_homesite_download.php",
+        "blob": "8b6d5825bcc2efdc84ec6a4400697680e6d93ae7"
+      },
+      {
+        "path": "sources_custom/photobucket/PBAPI/Response/phpserialize.php",
+        "blob": "a2db11863ecd1e3ddfdd76c968ff9f4963f1e8ae"
+      },
+      {
+        "path": "sources_custom/sabredav/lib/Sabre/DAV/TemporaryFileFilterPlugin.php",
+        "blob": "daa9502857126277e2c5bbebefe2b823a7a83a28"
+      },
+      {
+        "path": "sources_custom/swift_mailer/lib/classes/Swift/Attachment.php",
+        "blob": "fb9460b6bad1fcace79dee8c2c9e3caefc357b74"
+      },
+      {
+        "path": "sources_custom/swift_mailer/lib/classes/Swift/Message.php",
+        "blob": "d95ba7cd51fb3a22c2a1e45801907eeff7496aed"
+      },
+      {
+        "path": "sources_custom/swift_mailer/lib/classes/Swift/MimePart.php",
+        "blob": "b523d23e199000317f38e9975d3c28a3a559b108"
+      },
+      {
+        "path": "sources_custom/swift_mailer/lib/classes/Swift/SmtpTransport.php",
+        "blob": "10e178efc7de55f9c4dd2e64b46fe5f3b12b438a"
+      },
+      {
+        "path": "sources_custom/swift_mailer/lib/classes/Swift/Transport/EsmtpTransport.php",
+        "blob": "8d4c7438fb748747515c404b5e6c6ad21f3ad189"
+      }
+    ]
+  },
+  "pending_fixes": [
+    {
+      "issue": 98,
+      "component": "core Commandr phpinfo",
+      "commit": "c4df45aa37e3ba490bcfccb97578af3442e38465"
+    },
+    {
+      "issue": 91,
+      "component": "better_mail",
+      "commit": "df315e559c916a200955aa8323ff1ac06ef03c95"
+    },
+    {
+      "issue": 93,
+      "component": "gallery_syndication",
+      "commit": "72e8ab1d54ca607dc8ec8f0625c1a2650e8c8a82"
+    },
+    {
+      "issue": 94,
+      "component": "image_syndication class-initialization mitigation",
+      "commit": "d4bf683199e5eb11cd8947c1877796e3386dcd13"
+    },
+    {
+      "issue": 95,
+      "component": "facebook_support",
+      "commit": "0ad9319f47c6cc79683ca1e97473b31bdf4fc1d5"
+    },
+    {
+      "issue": 96,
+      "component": "webdav",
+      "commit": "42a64392cb565f82629497fa658a4ba118193e80"
+    },
+    {
+      "issue": 97,
+      "component": "composr_homesite",
+      "commit": "4dc907c0b629c53f7482ace790b2a45d07d774df"
+    }
+  ],
+  "private_build": {
+    "directory": "/var/tmp/w15-next-candidate-1128-01",
+    "builder": "hub/publisher/build_composr_installers.py",
+    "build_runtime": "PHP8.2 CLI via pinned Hub builder",
+    "core_formats": 4,
+    "core_payload_files": 6265,
+    "integrity_entries": 6264,
+    "enforcement_files": 7,
+    "verifier_checks": [
+      "approved exclusions",
+      "SHA256SUMS",
+      "matching four-format payloads",
+      "quick installer index offsets",
+      "integrity inventory and CRCs",
+      "enforcement checksums",
+      "Extended version stamp"
+    ],
+    "result": "passed",
+    "core_artifact_sha256": {
+      "SHA256SUMS": "15aa6aa89730a340ef136f9435ed80cde2ac8f388f937f68976e30116f811bf4",
+      "catalogue-enforcement-2026.11.1-alpha.26.sha256": "16e4229919635518698054ae988761770d8caa7ffb79a003d5e283b26ecebc28",
+      "composr-2026.11.1-alpha.26.tar.gz": "56138d0cc1b7c64cbf092820ce94ba0fb3da864e0d342e997a57485fbecb3125",
+      "composr_manualextraction_installer-2026.11.1-alpha.26.zip": "96b9f9eef10affea1cbcdd8fc2abb16d489e92f0572eb5ed06e4a4398ff92388",
+      "composr_quick_installer-2026.11.1-alpha.26.zip": "05c2d366ce8994c58f123a647aed4e268fda479b4e0d08ce39e2d8b996ddbaed",
+      "composr_upgrader-2026.11.1-alpha.26.cms": "353b118416d248ded63ee6ec44cbaa3a2525349a77cad7aa888f6b2f7dd88aa4"
+    },
+    "batch_checksum_manifest_sha256": "12a0ad0d077d77461bfebcbda082deb80460788d254591daadcc2124935ea154"
+  },
+  "packaged_core_fix_test": {
+    "blob": "ecd924a136ad2c10c341e39db248b8fd15ba566c",
+    "extracted_from": "private core upgrader archive",
+    "matches_pinned_source": true,
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "checks_per_runtime": 8,
+    "negative_controls": "Original malformed attribute fixtures retained; corrected attributes and text wrapping pass.",
+    "lint": "pass all four",
+    "stderr": "empty all four",
+    "result": "pass"
+  },
+  "addon_reuse": {
+    "tested_core": "ee6bd9d439a5636cdb696353a2ffa76110b1c9d9",
+    "tested_hub": "4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb",
+    "proof": "GitHub comparison and independent VPS Git diff show only docs and the core phpinfo hook changed since the packaged six-addon test. No optional payload change.",
+    "all_prior_archive_copies_rehashed": true,
+    "copied_archives": [
+      {
+        "addon": "better_mail",
+        "payload_files": 229,
+        "archive": "better_mail-10.x.tar",
+        "sha256": "344d3b5d373794ddbf409c0709588aa4ceb67da28ed5d1e8f06cf43549c50ccc"
+      },
+      {
+        "addon": "gallery_syndication",
+        "payload_files": 22,
+        "archive": "gallery_syndication-10.x.tar",
+        "sha256": "114b2dd425685dafa7dd463528832ac0c26b9bea3269888da7aa86a58491a062"
+      },
+      {
+        "addon": "image_syndication",
+        "payload_files": 39,
+        "archive": "image_syndication-10.x.tar",
+        "sha256": "d7df050f786c10cb594af791cbd9c0de86f4801a91c35f7ae3c06f0671121f56"
+      },
+      {
+        "addon": "facebook_support",
+        "payload_files": 51,
+        "archive": "facebook_support-10.x.tar",
+        "sha256": "ff9c463cfd8cc978a2003dfbf53eb2b12746be3be19b369a445d1d6d9b844f8e"
+      },
+      {
+        "addon": "webdav",
+        "payload_files": 170,
+        "archive": "webdav-10.x.tar",
+        "sha256": "5346dc652c09494375f3fe30ffdf559dbc4ac2c5dbc77759a930289a7e021fdf"
+      },
+      {
+        "addon": "composr_homesite",
+        "payload_files": 63,
+        "archive": "composr_homesite-10.x.tar",
+        "sha256": "ffd791d68162dc9f50da853bef0f8c7d55b521924f97b4690a92d5de816bb7b9"
+      }
+    ],
+    "prior_evidence": "php-w15-packaged-batch-2026-11-28.json",
+    "runtime_retests": "Not repeated for identical payloads; prior four-runtime extracted-archive tests and 448-file-per-runtime lint remain applicable."
+  },
+  "preservation": {
+    "core_checkout": "HEAD 1db6d2028ddcd54ff68b63c4e46be122d85ed132; existing local commit and clean worktree preserved",
+    "hub_checkout": "HEAD 4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb; clean worktree preserved",
+    "before_after_head_and_status_equal": true,
+    "live_site_files_config_php_and_database": "Not changed",
+    "alpha25_published_artifacts": "Not changed",
+    "fixtures": "Retained; no new test listeners"
+  },
+  "scope_status": {
+    "W11": "Tested normal theme/cache PHP8.2–8.5 workflow passes; see current workflow ledger.",
+    "W15": "All 25 selected alpha.25 archive entries have bounded runtime or curated-tooling evidence. This does not cover every optional registry addon or real provider integration.",
+    "security": "Existing findings retained separately; #94 object initialization mitigation included, HTTP migration remains open.",
+    "excluded_addons": [
+      "excel_support",
+      "nested_cpf_csv_lists",
+      "composr_homesite_support_credits/Mantis"
+    ]
+  },
+  "next_actions": [
+    "Retain this private alpha.26 preparation; do not publish a second candidate on the same active development day.",
+    "Before publishing the next daily candidate, recheck current branches and any new production delta; preserve an immutable published identity.",
+    "Prepare fresh backup/guard verification and upgrade notes. Publish approved core artifacts plus affected addon archives and verify HTTPS checksums.",
+    "User performs the normal closed-site core upgrade and cache clear. Refresh affected installed optional payloads separately; core upgrader alone does not update them.",
+    "Run bounded actual PHP8.2–8.5 startup/Admin Zone and touched-path post-upgrade checks, including phpinfo; record logs and preserve test fixtures until passes finish."
+  ],
+  "limitations": [
+    "Private archive consistency and extracted-hook checks are not an installed alpha.26 upgrade or final signed/catalogue acceptance.",
+    "No new provider requests, live email, credentials, addon installation or full legacy testing_platform suite.",
+    "No whole W15/R05/R06 compatibility-completion claim."
+  ]
+}
