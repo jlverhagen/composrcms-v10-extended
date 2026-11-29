@@ -112,3 +112,9 @@ Bankr (#110) passes 31 strict in-memory regression assertions on each native CLI
 The final method directly loads addon files with named in-memory adapters. It does not bootstrap the CMS, access a database, exercise earlier native-CMS fixtures, or change real points. Required points/pointstore addons are absent; no installation/FPM/live workflow acceptance is claimed. Keep earlier staging for inspection and do not interpret interrupted attempts as a final fixed-source pass. Queue corrected bankr as reviewed entry33. Pending batch: seven production PHP files and eight selection additions since immutable alpha.26. Next addon: `banner_click_points`.
 
 Full local Hub33 candidate validation passes: 33 TARs / 1,669 source-matching payloads, catalogue schema/hash checks and six selection tests. Hub PR #20 merged; main/audit `a3677e434e098063b07e53572b8f08aa427c710b`. Unsigned local candidate only; immutable alpha.26 assets unchanged. No Daybreak scan was launched.
+
+## 2026-11-29 banner_click_points isolated validation
+
+Banner click points (#112) passes 47 strict direct-source in-memory checks on each CLI PHP8.2–8.5 (188 total), with empty stderr. Two production files and the test script lint per runtime; four two-payload TARs match source and each other within this checkout. No production source correction. Registry metadata, query exits/import/guest/member paths, optional forum initialization and count decisions are covered. Existing reward-count behavior is preserved; normal post-insert reward policy was not reclassified as a PHP defect. See `php-w15-banner-click-points-2026-11-29.json`.
+
+Queue unchanged addon as reviewed entry34. No live banner request, real points/database/CMS/FPM or installation acceptance is claimed. Prior checkouts and fixtures retained. Pending consolidated batch remains seven production PHP files and now nine selection additions since immutable alpha.26. Next untested registry addon: `bantr`.
