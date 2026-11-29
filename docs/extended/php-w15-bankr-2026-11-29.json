@@ -70,5 +70,19 @@
     "Cron still uses the current configured rate; no payout-policy redesign or concurrency claim.",
     "Bankr remains included for bounded PHP maintenance; no exclusion requested or performed."
   ],
-  "next_untested_registry_addon": "banner_click_points"
+  "next_untested_registry_addon": "banner_click_points",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "00ae4a23515582bdee0f6d9c12446d7a4cfaece4",
+    "hub_tested_commit": "37a3d1e45aca23fcb895a02b5e2f8e3b048a40a8",
+    "hub_main_and_audit": "a3677e434e098063b07e53572b8f08aa427c710b",
+    "pull_request": 20,
+    "reviewed_addons": 33,
+    "matching_source_payload_files": 1669,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "b8669e3c14449c24e94d1048814d18bb0687a5169de30be5fac0687bc6322287",
+    "stage": "/var/tmp/w15-bankr-isolated-results-1129/reviewed33",
+    "published": false
+  }
 }
