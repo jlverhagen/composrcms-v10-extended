@@ -3,7 +3,7 @@
   "addon": "analysr",
   "issue": 107,
   "source_base": "570f737b1b713f73a88b1e258efb6494af86e037",
-  "status": "verified_source_fix_pushed; installed_fpm_verification_and_hub_selection_pending",
+  "status": "bounded_php_pass_with_cache_fix; installed_and_ready_for_next_consolidated_hub_build",
   "fix": {
     "path": "sources_custom/hooks/blocks/side_stats/stats_external.php",
     "tested_git_blob": "337ce8b209ce5d09d22ddc5479bfd9deca395178",
@@ -54,9 +54,70 @@
     "before_payloads_absent": true,
     "action": "Normal install_addon with abstract_file_manager setup and verified local TAR.",
     "files_present_after": true,
-    "registration_status": "Same-request addon_installed reported no; fresh-request verification blocked by HTTP400 before PHP. Do not claim confirmed installed registration yet.",
-    "fpm_rendering": "Blocked; no pass claim.",
-    "logs_at_blocker": "Application errorlog.php, site php_log and site error_log had zero growth from baseline when checked after blocked FPM attempt."
+    "registration_status": "Confirmed true on fresh PHP8.2 FPM requests after cookie recovery.",
+    "fpm_rendering": {
+      "status": "pass",
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "cases": [
+        {
+          "php": "8.2.36",
+          "mode": "cache",
+          "status": "pass",
+          "provider_fixture_calls": 0,
+          "cache_writes": 0,
+          "actual_cms_tempcode": true
+        },
+        {
+          "php": "8.2.36",
+          "mode": "corrupt",
+          "status": "pass",
+          "provider_fixture_calls": 1,
+          "cache_writes": 1,
+          "actual_cms_tempcode": true
+        },
+        {
+          "php": "8.2.36",
+          "mode": "populated",
+          "status": "pass",
+          "provider_fixture_calls": 1,
+          "cache_writes": 1,
+          "actual_cms_tempcode": true
+        },
+        {
+          "php": "8.2.36",
+          "mode": "miss-null",
+          "status": "pass",
+          "provider_fixture_calls": 1,
+          "cache_writes": 1,
+          "actual_cms_tempcode": true
+        }
+      ],
+      "scope": "Actual installed source evaluated with cache/base-URL/HTTP adapters; actual CMS Tempcode rendering. No real external HTTP or database-cache mutation."
+    },
+    "logs_at_blocker": "Application errorlog.php, site php_log and site error_log had zero growth from baseline when checked after blocked FPM attempt.",
+    "installed_blobs": {
+      "sources_custom/hooks/systems/addon_registry/analysr.php": "08828d9566792d3a0aed2db698ae185de202647e",
+      "sources_custom/hooks/blocks/side_stats/stats_external.php": "337ce8b209ce5d09d22ddc5479bfd9deca395178"
+    },
+    "final_logs": {
+      "scope": "Fresh resume baseline captured before the final miss-null FPM replay and combined build; includes that web replay and build window.",
+      "/home/composr/public_html/data_custom/errorlog.php": {
+        "new_bytes": 0,
+        "php_diagnostic_lines": 0,
+        "proxy_polling_timeouts": 0
+      },
+      "/home/composr/logs/php_log": {
+        "new_bytes": 0,
+        "php_diagnostic_lines": 0,
+        "proxy_polling_timeouts": 0
+      },
+      "/home/composr/logs/error_log": {
+        "new_bytes": 0,
+        "php_diagnostic_lines": 0,
+        "proxy_polling_timeouts": 0
+      }
+    }
   },
   "security": {
     "finding": "Unrestricted cached unserialization could instantiate PHP classes. allowed_classes=false is now used as straightforward hardening.",
@@ -67,7 +128,9 @@
     "observed": "Apache HTTP400 request-header-field size exceeded server limit in browser; subsequent Webmin tab control intermittently timed out.",
     "likely_cause": "Commandr saved-state cookies are individually budgeted but their aggregate encoded header may exceed the server field limit.",
     "cookie_values_read_or_published": false,
-    "server_security_settings_changed": false
+    "server_security_settings_changed": false,
+    "resolved_for_current_session": true,
+    "remaining": "Issue108 aggregate Commandr state cookie budget remains open; no production Commandr fix applied. Per-probe saved state was discarded; final console reload succeeds."
   },
   "preservation": {
     "original_checkouts_clean_at_start": true,
@@ -76,12 +139,51 @@
     "stage": "/var/tmp/w15-analysr-1129",
     "site_closed_last_confirmed": true,
     "site_php_unchanged": "8.2.36",
-    "no_external_provider_requests_from_probes": true
+    "no_external_provider_requests_from_probes": true,
+    "protected_hashes_verified_final": 7,
+    "final_site_php": "8.2.36 fpm-fcgi",
+    "final_site_closed": true,
+    "final_addon_installed": true,
+    "final_staging": "/home/composr/w15-analysr-final",
+    "original_checkouts_note": "Fresh service-owned public clones used for final build; original root checkouts were not reset or modified."
   },
   "remaining": [
-    "Recover browser by removing only Commandr saved-state cookies, preserving authentication.",
-    "Verify addon registration/installed file hashes and bounded PHP8.2 FPM cached/fallback render; inspect final logs/guards.",
-    "Add analysr as reviewed entry 31 to Hub with corrected Core minimum ancestry and validate the combined package selection.",
-    "Continue next registry addon after this workflow completes; no new release per addon."
-  ]
+    "Include the corrected addon in the next consolidated release/signing and normal upgrade batch.",
+    "Keep external Alexa availability/provider integration and PHP8.3–8.5 FPM deployment tests explicitly unclaimed."
+  ],
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_commit": "fe1d043f820a04a3b9fba44647cd3c1e8fa8b728",
+    "hub_base_commit": "79a3c6fa23863cd267e71004d55f989c147d1a3b",
+    "reviewed_addons": 31,
+    "matching_payload_files": 1661,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "installed_blobs": {
+      "sources_custom/hooks/systems/addon_registry/analysr.php": "08828d9566792d3a0aed2db698ae185de202647e",
+      "sources_custom/hooks/blocks/side_stats/stats_external.php": "337ce8b209ce5d09d22ddc5479bfd9deca395178"
+    },
+    "protected_hashes": 7,
+    "logs": {
+      "/home/composr/public_html/data_custom/errorlog.php": {
+        "new_bytes": 0,
+        "php_diagnostic_lines": 0,
+        "proxy_polling_timeouts": 0
+      },
+      "/home/composr/logs/php_log": {
+        "new_bytes": 0,
+        "php_diagnostic_lines": 0,
+        "proxy_polling_timeouts": 0
+      },
+      "/home/composr/logs/error_log": {
+        "new_bytes": 0,
+        "php_diagnostic_lines": 0,
+        "proxy_polling_timeouts": 0
+      }
+    },
+    "next_registry_addon": "antispam_question",
+    "publication": "local unsigned provisional candidate only; no new release or replacement of alpha.26 assets"
+  },
+  "harness_followup": "Final verifier initially used an incorrectly escaped custom Git blob header and a root-private temporary venv path; native git hash-object, explicit /bin/python3.11 and an isolated site-owned venv resolved those harness/environment issues without production changes.",
+  "next_registry_addon": "antispam_question"
 }
