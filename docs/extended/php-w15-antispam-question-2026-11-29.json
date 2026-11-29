@@ -106,5 +106,21 @@
     "FPM deployment exercised on PHP8.2 only; native CLI supplies PHP8.3–8.5 coverage.",
     "No fresh full VPS staging inventory or final signed catalogue/release acceptance."
   ],
-  "next_untested_registry_addon": "bankr"
+  "next_untested_registry_addon": "bankr",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_commit": "f53403ffb130b015e339456bad925ede3d9b6c7c",
+    "hub_tested_commit": "318baea7254dda7808e874610ccb1a71402e1f20",
+    "hub_main_and_audit_after_merge": "e577c8c83e5eb1546b9c3bd0ff8b6febb5c219cc",
+    "pull_request": 19,
+    "reviewed_addons": 32,
+    "source_matching_payloads": 1663,
+    "selection_tests": 6,
+    "catalogue_schema_and_hashes": "pass",
+    "unsigned_catalogue_sha256": "62fa81b39bcf2e22ee66af8575bc261b4e1bb2a0889ea3ffc762714840417919",
+    "stage": "/var/tmp/w15-antispam-1129-jv/reviewed32",
+    "tag_in_local_candidate": "addons-2026.11.1-alpha.27",
+    "published": false,
+    "alpha26_assets_modified": false
+  }
 }
