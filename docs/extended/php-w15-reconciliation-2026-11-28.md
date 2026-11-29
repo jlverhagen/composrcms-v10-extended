@@ -1,5 +1,7 @@
 # W15 selected-addon reconciliation, 2026-11-28
 
+Latest update: the six refreshed addon packages passed combined extracted-payload validation in `php-w15-packaged-batch-2026-11-28.json` (`d249426b6b8d43fc75aa2445aaf45c5fd1525e4d`). W11's normal tested theme/cache workflow now passes all four target runtimes in the current ledger (`f55c950e01338eebd255033eb231520ef8a31d2a`). A private, unpublished alpha.26 preparation is recorded in `php-next-candidate-preparation-2026-11-28.json` (`b8c9ae05947ab923fd34e116d8cb66bf24292be9`); alpha.25 remains installed.
+
 Source reviewed: Core `f3c76d6d261eb7adba469578d45d78b79ccb3767`; Hub `4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb`. Homesite correction subsequently pushed as `4dc907c0b629c53f7482ace790b2a45d07d774df`.
 
 ## Scope and outcome
@@ -65,16 +67,20 @@ Alpha.25 runtime source is `8f52f8ce5f31f09da4afc395b41f81d0c05e6d3e`. The follo
 | webdav | 42a64392cb565f82629497fa658a4ba118193e80 | temporary-file filter |
 | composr_homesite | 4dc907c0b629c53f7482ace790b2a45d07d774df | release-download miniblock |
 
+The additional core Commandr phpinfo correction (#98, `c4df45aa37e3ba490bcfccb97578af3442e38465`) adds one bundled PHP file to the pending batch: seven fixes / eleven production PHP files in total. Its actual four-version FPM retest passed with a temporary hash-checked installation, then the original alpha.25 hook was restored. The private alpha.26 core upgrader contains the exact tested blob; extracted-archive checks and lint pass on PHP8.2–8.5.
+
 All verified production fixes are pushed to Core's audit branch; no new Hub fix was needed. These optional payload changes are not installed by the core upgrader alone. The published alpha.25 archives are unchanged.
 
 One consolidated candidate was already built, installed and smoke-tested on this active development day. Continue batching the pending payloads for the next candidate rather than issuing another prerelease for this reconciliation. Pin current Core/Hub, rebuild affected addon archives in separate staging, verify member bytes/exclusions/checksums and preserve exact artifact identity before the next normal upgrade/retest. Never overwrite alpha.25 artifact bytes under the same identity.
 
 ## Remaining work and recorded limits
 
-- Run a bounded combined packaged-payload check of the six refreshed addons. Then prepare the next daily test candidate when due; this report does not publish or install it.
+- Completed: bounded combined packaged-payload checks of the six refreshed addons, with byte-identical archives across four PHP builders, 574 matching payload files and passing extracted-addon tests. Their payloads remain unchanged at the latest private build pin.
+- Completed: private alpha.26 core four-format build/verification plus packaged phpinfo tests; six tested addon archives copied with their original verified hashes. Source pins are Core `f55c950e01338eebd255033eb231520ef8a31d2a` and Hub `4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb`. This is not a published or installed release.
+- Next: when the next daily candidate is due, recheck source deltas, prepare fresh backup/guard status and upgrade notes, publish immutable packages and verify HTTPS hashes, then perform the normal operator upgrade and bounded touched-path PHP8.2–8.5 retest. Optional addon refresh remains separate from the core upgrader.
 - Preserve the current site and fixtures. Reconcile retained fixture cleanup only after each workflow’s necessary passes are complete; do not delete unrelated forum data or change the installed forum addon.
 - Keep provider availability/OAuth accounts, full live CMS integration and final publication/upgrade acceptance marked untested where not exercised. No real provider credentials are needed for the completed local PHP checks.
 - Keep security/privacy follow-ups separate: #75, #78, #80, #81, #84, #85, #87, #89, #92 and #94. Small metadata leaks and accepted tag-cloud overlap do not cause exclusion. #94's object-initialization mitigation is pushed; its HTTP transport work remains open.
 - Approved exclusions remain excel_support (#72), nested_cpf_csv_lists (#74) and composr_homesite_support_credits/Mantis (approved scope policy). composr_homesite is a different addon and has not been excluded.
 - The broad testing_platform suite can alter installations and assumes development dependencies. Retain earlier curated regression evidence; do not invoke the full suite on the live test site. Its package warning remains relevant.
-- Whole-audit W11/W15/R05/R06 completion is not established by this inventory. Keep the ledger’s scope distinctions and actual diagnostic findings visible.
+- The normal tested W11 theme/cache PHP workflow now passes under its recorded scope. Whole-audit W15/R05/R06 completion is not established by this inventory. Keep the ledger's scope distinctions and actual diagnostic findings visible; no every-theme/provider or unspecified `awarded` public-page claim.
