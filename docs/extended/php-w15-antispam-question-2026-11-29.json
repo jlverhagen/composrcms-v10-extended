@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-29",
+  "addon": "antispam_question",
+  "issue": 109,
+  "source_base": "f53403ffb130b015e339456bad925ede3d9b6c7c",
+  "status": "bounded_php_pass_no_source_change; installed_php82_fpm; ready_for_next_consolidated_hub_build",
+  "production_source_changes": 0,
+  "source_sha256": {
+    "sources_custom/hooks/systems/addon_registry/antispam_question.php": "386ea2413cd0cee7e7a3502673d5a53a80777a9d607f56ebb331cdc2aa663ac7",
+    "sources_custom/hooks/systems/cns_implicit_usergroups/antispam_question.php": "e4f39780bb0eb25a0f3e181c8f78473eba0367022d02ed9a918803c8c9449511"
+  },
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "adapter_checks_per_runtime": {
+      "normal": 44,
+      "safe_missing_function": 19
+    },
+    "adapter_checks_total": 252,
+    "adapter_scope": "Unmodified two-file source with synthetic CMS/DB/mapping functions, including constructor cache, registry, absent field, correct/wrong/empty/missing/null/Unicode answers and list/count/pagination argument forwarding. Assertions include helper dependency checks.",
+    "native_cms_sql_checks_per_runtime": 14,
+    "native_cms_sql_checks_total": 56,
+    "native_scope": "Existing CMS bootstrapped on native CLI. Hook evaluated in test namespace with isolated CPF mappings, cached field id, database-prefix/connection wrapper. Actual CMS list helper and real MySQL temporary-table queries exercised. Correct/empty/null/missing rows excluded; wrong and Unicode rows included. Limits/offsets/count/empty mapping fallback checked. Temporary tables dropped in finally; no persistent CPF/group/member edits.",
+    "strict": "E_ALL enabled after CMS bootstrap; reportable diagnostics throw; final CLI outputs exit0 with empty stderr.",
+    "php_files_linted_per_runtime": 2,
+    "adapter_probe_sha256": "6933b8ebc49bad2c9ece325a1ba5d4cf08db246e68ad7b733cae8f6b1dd50b29",
+    "final_native_probe_sha256": "9b46adfe2ed4b6e3227fc5d07e4bc7680c7f095cebb35fb0547ecd587c3b78a7",
+    "probes": [
+      "probes/antispam-question-adapters.php",
+      "probes/antispam-question-native.php"
+    ],
+    "harness_correction": "Initial native DB wrapper lacked connection_read accessed through aliased SITE_DB/FORUM_DB by db_escape_string. This caused harness Undefined property errors on all four runtimes, not an addon source defect. Forwarded existing native connection_read, restored a fresh log baseline, and all 56 native CLI checks passed.",
+    "source_path_note": "CLI native pass used byte-verified retained source; final script source path switched to byte-identical installed file for FPM pass. Namespacing/mapping adapters do not constitute an end-to-end join workflow."
+  },
+  "package": {
+    "builder_hub": "ff26593c49ec330ddb7088551058d1057b52beaf",
+    "core": "f53403ffb130b015e339456bad925ede3d9b6c7c",
+    "payload_files": 2,
+    "members_including_addon_inf": 3,
+    "four_runtime_tar_sha256": "41d8016f38ffe7e8ce9711d4fdb4f579222ce132fbc9bad9e9564d035cd8f4e2",
+    "payload_match_all_four": true,
+    "service_owned_install_tar_sha256": "28a8b268c4eeb00c4952c4633d0761ef87453c06f8751f2941ee800111bad4ae",
+    "service_stage_source": "Retained Core fe1d043 and Hub79a3c6f; both payload SHA256s and addon.inf verified before normal install. A separate checkout/ownership can change TAR headers; no cross-stage byte-identity assertion.",
+    "addon_inf_sha256": "e3f5eb7b7a55b8011da0c262b5c6082bd9f446554bf8cff11811daa2b3f57166"
+  },
+  "installation": {
+    "runtime": "8.2.36 fpm-fcgi",
+    "normal_install_addon": true,
+    "registered_after_fresh_request": true,
+    "installed_payload_hashes_match": true,
+    "before_cpf": null,
+    "native_absent_field": {
+      "list": [],
+      "count": 0,
+      "member": false,
+      "exclusive": null
+    },
+    "fpm_native_sql_checks": 14,
+    "fpm_native_sql_status": "pass",
+    "retained_installed": true,
+    "live_question_configured": false,
+    "live_member_group_changes": false
+  },
+  "final_logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "new_bytes": 0,
+      "full_hash_unchanged": true
+    },
+    "/home/composr/logs/php_log": {
+      "new_bytes": 0,
+      "full_hash_unchanged": true
+    },
+    "/home/composr/logs/error_log": {
+      "new_bytes": 0,
+      "full_hash_unchanged": true
+    }
+  },
+  "preservation": {
+    "site_version": "2026.11.1-alpha.26",
+    "site_closed": true,
+    "php": "8.2.36 fpm-fcgi",
+    "protected_hashes_matched": 7,
+    "fixtures_retained": [
+      "/var/tmp/w15-antispam-1129-jv",
+      "/home/composr/w15-antispam-1129"
+    ],
+    "no_security_settings_changed": true,
+    "console_reload_successful": true,
+    "commandr_state": "Per-request padding only in PHP memory skipped persistence; code/lang state discarded while preserving authentication cookies. #108 remains open."
+  },
+  "local_reconciliation": {
+    "old_inventory": "/var/tmp/w15-handoff-inventory-1129.json is empty; .err reports Python syntax error.",
+    "original_core": "Clean at 1db6d2028ddcd54ff68b63c4e46be122d85ed132; git cherry against fresh current remote marks the only local-only commit patch-equivalent (-).",
+    "original_hub": "Clean at 4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb; no local-only git cherry output against current remote.",
+    "service_core": "Clean at fe1d043f820a04a3b9fba44647cd3c1e8fa8b728.",
+    "service_hub": "HEAD79a3c6f plus three modified tracked files; README and selection tests equal current ff26593; manifest differs only in older evidence URL fe1d043 vs pushed d9bd53d. No duplicate push or reset.",
+    "scope_limit": "Fresh checks cover the four explicitly named retained checkouts, not every VPS staging directory or inaccessible tree."
+  },
+  "security": "No apparent new security finding encountered in bounded paths; no full security audit claim.",
+  "limits": [
+    "No end-to-end join-form/question configuration/probation-group policy test. This is documented site-specific example code.",
+    "FPM deployment exercised on PHP8.2 only; native CLI supplies PHP8.3–8.5 coverage.",
+    "No fresh full VPS staging inventory or final signed catalogue/release acceptance."
+  ],
+  "next_untested_registry_addon": "bankr"
+}
