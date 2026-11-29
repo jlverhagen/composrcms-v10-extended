@@ -775,7 +775,31 @@
         "packaged_followup": "php-w15-packaged-batch-2026-11-28.json",
         "private_next_candidate": "php-next-candidate-preparation-2026-11-28.json",
         "note": "Bounded runtime/curated-tooling evidence exists for all selected entries. No claim for every optional registry hook, real provider availability, simultaneous CMS coexistence, full legacy tooling suite or final release acceptance. Six affected addon payloads unchanged since passing extracted-archive tests."
-      }
+      },
+      "additional_reviewed_addons": {
+        "activity_feed": {
+          "issue": 102,
+          "evidence": "php-w15-activity-feed-2026-11-28.json",
+          "status": "bounded_php_pass_with_cursor_security_fix",
+          "runtimes": [
+            "8.2.36",
+            "8.3.37",
+            "8.4.28",
+            "8.5.13"
+          ],
+          "installed": true,
+          "fixture_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "publication": "queued next consolidated addon build",
+          "limits": "Legacy AJAX Unicode display; isolated removal-handler tests; external providers not exercised."
+        }
+      },
+      "next_untested_registry_addon": "ad_success"
     },
     {
       "id": "W16",
@@ -831,9 +855,9 @@
     "evidence": "php-next-candidate-preparation-2026-11-28.json",
     "core_formats_verified": 4,
     "affected_addon_archives": 6,
-    "pending_production_php_files": 1,
+    "pending_production_php_files": 2,
     "installed_version": "2026.11.1-alpha.26",
-    "note": "Alpha.26 and 25 reviewed addon TARs published. Affected six optional addons are absent, so no installed optional refresh was needed. #101 admin_addons null-key correction applied and verified PHP8.2–8.5; queue in next daily consolidated candidate without replacing alpha.26 artifacts.",
+    "note": "Alpha.26 and 25 reviewed addon TARs published. Affected six optional addons are absent, so no installed optional refresh was needed. #101 admin_addons null-key correction applied and verified PHP8.2–8.5; queue in next daily consolidated candidate without replacing alpha.26 artifacts. Activity Feed #102: normalized updater cursor, installed/live PHP8.2–8.5 checks pass; add as 26th reviewed addon in the next Hub build. No alpha.26 asset replacement.",
     "publication_evidence": "alpha26-publication-verification-2026-11-28.json",
     "post_upgrade_evidence": "php-alpha26-postupgrade-2026-11-28.json"
   },

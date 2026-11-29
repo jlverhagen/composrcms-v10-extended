@@ -1,6 +1,8 @@
 # W15 selected-addon reconciliation, 2026-11-28
 
-Latest update: the six refreshed addon packages passed combined extracted-payload validation in `php-w15-packaged-batch-2026-11-28.json` (`d249426b6b8d43fc75aa2445aaf45c5fd1525e4d`). W11's normal tested theme/cache workflow now passes all four target runtimes in the current ledger (`f55c950e01338eebd255033eb231520ef8a31d2a`). A private, unpublished alpha.26 preparation is recorded in `php-next-candidate-preparation-2026-11-28.json` (`b8c9ae05947ab923fd34e116d8cb66bf24292be9`); alpha.25 remains installed.
+Latest update: alpha.26 is published and installed. Its bounded four-runtime post-upgrade checks and #101 Addons colour correction are recorded in `php-alpha26-postupgrade-2026-11-28.json`. The original 25 reviewed addon TARs and signed catalogue are publicly published. Activity Feed is now an additional reviewed addon (#102): 16 strict installed FPM checks per PHP version, actual status posting/AJAX update across 8.2–8.5, 14-file lint, seven updater cursor and five isolated removal cases per version. The apparent unsafe SQL cursor has a verified integer-normalization correction. See `php-w15-activity-feed-2026-11-28.json`. Queue the corrected addon as entry 26 for the next consolidated Hub build; preserve immutable alpha.26 assets. Next untested registry addon in alphabetical order: `ad_success`.
+
+The remaining dated alpha.25/private-candidate descriptions below preserve the original reconciliation history; the publication and installation status above supersedes that queue.
 
 Source reviewed: Core `f3c76d6d261eb7adba469578d45d78b79ccb3767`; Hub `4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb`. Homesite correction subsequently pushed as `4dc907c0b629c53f7482ace790b2a45d07d774df`.
 

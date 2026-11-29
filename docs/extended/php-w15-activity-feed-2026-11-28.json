@@ -1,0 +1,308 @@
+{
+  "date": "2026-11-28",
+  "addon": "activity_feed",
+  "issue": 102,
+  "audit_baseline": "5109ad6229d2002d241c91d084bb99b804c5ff60",
+  "site_candidate": "2026.11.1-alpha.26 plus #101",
+  "selection_reason": "All 25 published reviewed entries have bounded PHP evidence; first remaining untested optional registry addon in alphabetical order.",
+  "scope": "PHP8.2–8.5 installation/runtime diagnostics, not general bug hunting or external provider acceptance.",
+  "installation": {
+    "runtime": "8.2.36 fpm-fcgi",
+    "method": "Normal Admin Zone reviewed TAR install",
+    "absent_before": true,
+    "activities_table_absent_before": true,
+    "existing_payload_collisions": [],
+    "payload_files": 28,
+    "all_payloads_match": true,
+    "archive_sha256": "1903ec94316e0bec910c3eaab69a86c6afdf479145270bb875249dc16dad069f"
+  },
+  "security": {
+    "finding": "Updater read POST last_id as a string and interpolated it unquoted into SQL.",
+    "assessment": "Apparent SQL injection risk identified in source; no live exploit executed.",
+    "fix": "Normalize nonempty cursor with intval, preserve empty cursor as -1, then interpolate strval of integer.",
+    "fixed_blob": "a214b6b10444b2face1cd0ac313754fb343c2b4f",
+    "fixed_sha256": "e08bb48d55b5d0bbe410fdcb40af4b5aa7c630a18739f81f75619f84a11695af",
+    "validation": "Actual updater function tested with benign cursors against SQL-capturing adapter, never executes supplied SQL. Original fails nonnumeric normalization negative control.",
+    "ready_scope": "Corrected payload only; original unsafe payload not added to publication selection."
+  },
+  "runtime_evidence": [
+    {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "checks": [
+        "addon installed",
+        "table present",
+        "fixture persisted",
+        "render tuple and privacy type",
+        "fixture rendered",
+        "Unicode persists in database",
+        "block all",
+        "block some_members",
+        "block some_members_direct",
+        "block friends",
+        "status block",
+        "configuration metadata",
+        "profile tab render",
+        "RSS fixtures rendered",
+        "guest selection excludes private",
+        "latest activity cursor"
+      ],
+      "fixture_ids": [
+        1
+      ],
+      "fixture_count": 1,
+      "status": "pass"
+    },
+    {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "checks": [
+        "addon installed",
+        "table present",
+        "fixture persisted",
+        "render tuple and privacy type",
+        "fixture rendered",
+        "Unicode persists in database",
+        "block all",
+        "block some_members",
+        "block some_members_direct",
+        "block friends",
+        "status block",
+        "configuration metadata",
+        "profile tab render",
+        "RSS fixtures rendered",
+        "guest selection excludes private",
+        "latest activity cursor"
+      ],
+      "fixture_ids": [
+        1,
+        2
+      ],
+      "fixture_count": 2,
+      "status": "pass"
+    },
+    {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "checks": [
+        "addon installed",
+        "table present",
+        "fixture persisted",
+        "render tuple and privacy type",
+        "fixture rendered",
+        "Unicode persists in database",
+        "block all",
+        "block some_members",
+        "block some_members_direct",
+        "block friends",
+        "status block",
+        "configuration metadata",
+        "profile tab render",
+        "RSS fixtures rendered",
+        "guest selection excludes private",
+        "latest activity cursor"
+      ],
+      "fixture_ids": [
+        1,
+        2,
+        3
+      ],
+      "fixture_count": 3,
+      "status": "pass"
+    },
+    {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "checks": [
+        "addon installed",
+        "table present",
+        "fixture persisted",
+        "render tuple and privacy type",
+        "fixture rendered",
+        "Unicode persists in database",
+        "block all",
+        "block some_members",
+        "block some_members_direct",
+        "block friends",
+        "status block",
+        "configuration metadata",
+        "profile tab render",
+        "RSS fixtures rendered",
+        "guest selection excludes private",
+        "latest activity cursor"
+      ],
+      "fixture_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "fixture_count": 4,
+      "status": "pass"
+    }
+  ],
+  "web_evidence": [
+    {
+      "php": "8.2.36",
+      "privatePost": true,
+      "ajaxUpdate": true,
+      "duplicateRejected": true,
+      "reloadUnicodeCorrect": true
+    },
+    {
+      "php": "8.3.37",
+      "privatePost": true,
+      "ajaxUpdate": true,
+      "persistenceEvidence": "FPM probe fixture IDs 1,2; short-lived feedback faded before inspection"
+    },
+    {
+      "php": "8.4.28",
+      "ajaxUpdate": true,
+      "visiblePhpError": false
+    },
+    {
+      "php": "8.5.13",
+      "ajaxUpdate": true,
+      "visiblePhpError": false
+    }
+  ],
+  "native_ajax_requests": {
+    "/data_custom/activities_handler.php HTTP 200": 6,
+    "/data_custom/activities_updater.php HTTP 200": 6
+  },
+  "cursor_removal": [
+    {
+      "php": "8.2.36",
+      "status": "pass",
+      "cursor_cases": 7,
+      "removal_cases": 5,
+      "no_selection": true
+    },
+    {
+      "php": "8.3.37",
+      "status": "pass",
+      "cursor_cases": 7,
+      "removal_cases": 5,
+      "no_selection": true
+    },
+    {
+      "php": "8.4.28",
+      "status": "pass",
+      "cursor_cases": 7,
+      "removal_cases": 5,
+      "no_selection": true
+    },
+    {
+      "php": "8.5.13",
+      "status": "pass",
+      "cursor_cases": 7,
+      "removal_cases": 5,
+      "no_selection": true
+    }
+  ],
+  "lint": {
+    "php_files_per_runtime": 14,
+    "versions": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "status": "pass",
+    "stderr": "empty"
+  },
+  "diagnostics": {
+    "logs": {
+      "/home/composr/public_html/data_custom/errorlog.php": {
+        "new_bytes": 0,
+        "php_diagnostic_lines": 0,
+        "messages": {},
+        "apache_codes": [],
+        "fpm_notice_lines": 0
+      },
+      "/home/composr/logs/php_log": {
+        "new_bytes": 0,
+        "php_diagnostic_lines": 0,
+        "messages": {},
+        "apache_codes": [],
+        "fpm_notice_lines": 0
+      },
+      "/home/composr/logs/error_log": {
+        "new_bytes": 1852,
+        "php_diagnostic_lines": 0,
+        "messages": {},
+        "apache_codes": [
+          "AH02454",
+          "AH01079",
+          "AH02454",
+          "AH01079",
+          "AH02454",
+          "AH01079",
+          "AH02454",
+          "AH01079"
+        ],
+        "fpm_notice_lines": 0
+      },
+      "/var/opt/remi/php82/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostic_lines": 0,
+        "messages": {},
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      },
+      "/var/opt/remi/php83/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostic_lines": 0,
+        "messages": {},
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      },
+      "/var/opt/remi/php84/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostic_lines": 0,
+        "messages": {},
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      },
+      "/var/opt/remi/php85/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostic_lines": 0,
+        "messages": {},
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      }
+    },
+    "all_baselines_intact": true,
+    "application_new_bytes": 0,
+    "site_php_new_bytes": 0,
+    "php_warnings_deprecations_errors_or_stack_traces": 0,
+    "apache_note": "AH02454/AH01079 entries in PHP-switch windows; later site requests succeed. Separated from PHP diagnostics.",
+    "fpm_note": "Restart lifecycle notices only."
+  },
+  "preservation": {
+    "runtime_restored": "8.2.36 fpm-fcgi",
+    "site_closed": true,
+    "timer_inactive": true,
+    "protected_hashes_pass": 7,
+    "original_core_checkout_clean_unchanged": true,
+    "isolated_source_worktree": "/var/tmp/w15-activity-feed-1128/source",
+    "fixture_status": "Addon remains installed; private activity IDs 1–4 and dedicated removal fixture 5 retained.",
+    "private_evidence": [
+      "/var/tmp/w15-activity-feed-1128",
+      "/home/composr/w15-activity-feed-1128"
+    ],
+    "no_external_provider_credentials": true
+  },
+  "observed_non_php_limit": "Legacy AJAX Base64 decoding displays mojibake for Unicode; actual stored text and server-rendered reload preserve café and ✓. Recorded without expanding into a general JavaScript repair.",
+  "limits": [
+    "Installation performed once on PHP8.2; native post/updater and actual installed helpers exercised on all four FPM runtimes.",
+    "Removal confirmation rendered then canceled to retain fixtures; actual handler authorization/XML paths tested with isolated database adapters on all four PHP versions, not native HTTP deletion.",
+    "No new public status, live RSS HTTP client, real social-provider OAuth or notification delivery acceptance.",
+    "Configuration metadata/default exercised without changing provider settings.",
+    "No full addon coexistence, security audit or W15/R05/R06 completion claim."
+  ],
+  "next": {
+    "queue": "Add corrected Activity Feed to next consolidated Hub addon build; preserve immutable alpha.26 assets.",
+    "next_untested_registry_addon": "ad_success"
+  }
+}
