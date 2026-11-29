@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-29",
+  "addon": "bantr",
+  "issue": 113,
+  "status": "bounded_isolated_php_pass_with_two_source_guards",
+  "source_base": "144602c428f8ead165e64bf30e5880085a072911",
+  "baseline_test_commit": "0bb8739721bcf67e2534da584ea6be9a5e3ce4c2",
+  "fixed_test_commit": "772b121170ea14508a916011bdaa6f4df523bf84",
+  "hashes": {
+    "sources_custom/hooks/systems/cron/insults.php": {
+      "sha256": "1b4d0dcccde1ca87e2db32b837c847f04790752539319c562b2ad5e58452846c",
+      "blob": "45f6a8d0f84a1fe88feae7d69455007b4a07466a"
+    },
+    "sources_custom/hooks/systems/upon_query/insults.php": {
+      "sha256": "bc7fb74c893cccd824e4b5dd9134cf8e88317cec7b57a5cb7f9755ee3991423a",
+      "blob": "8c0cfc48667e4ce21058c19d036db43172255d47"
+    },
+    "docs/extended/probes/bantr-isolated.php": {
+      "sha256": "3ef5d8558be98d4eb6e53699729b5a3c1cd9cb2f7404f6ebd6ca43fba9c044be",
+      "blob": "ac045668a854c2fe81b176ca8e3160e9936d5746"
+    }
+  },
+  "fixes": [
+    {
+      "path": "sources_custom/hooks/systems/cron/insults.php",
+      "change": "Skip random selection when the configured text file produces an empty array; preserve the existing timestamp and normal selection behavior.",
+      "baseline_diagnostic": "ValueError: array_rand(): Argument #1 ($array) cannot be empty",
+      "reachability": "Synthetic zero-byte text file, corresponding to an empty configurable text file; selected-member calls isolated."
+    },
+    {
+      "path": "sources_custom/hooks/systems/upon_query/insults.php",
+      "change": "Return when the first-post query result has no non-null p_post field; preserve the existing pending-post guards and normal reply behavior.",
+      "baseline_diagnostics": [
+        "Undefined array key 0 for empty query result",
+        "Trying to access array offset on null for null query result"
+      ],
+      "reachability": "Synthetic empty/null results for the existing fail_ok query boundary, not an observed live database outage."
+    }
+  ],
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "cli",
+    "strict": "E_ALL; reportable diagnostics throw",
+    "baseline_assertions_per_runtime": 53,
+    "baseline_expected_diagnostic_cases_per_runtime": 3,
+    "baseline_is_clean_php_pass": false,
+    "fixed_assertions_per_runtime": 56,
+    "fixed_assertions_total": 224,
+    "fixed_diagnostics": [],
+    "fixed_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "fixed_stderr": "empty on all four",
+    "production_php_linted_per_runtime": 5,
+    "test_php_linted_per_runtime": 1,
+    "total_syntax_passes": 24,
+    "test": "docs/extended/probes/bantr-isolated.php",
+    "method": "Direct source loading, native PHP file/array/string/numeric operations on synthetic text files, named in-memory database/member/topic/post/notification/points adapters. No CMS bootstrap or real database/service calls.",
+    "coverage": [
+      "Registry/dependency/configuration/navigation metadata",
+      "Daily throttle and member-selection null/empty/one/invalid-row cases",
+      "Missing/empty text file and valid single-choice text fixture",
+      "Config fallback and validated-member SQL selection shape",
+      "Query/bootstrap/import guards and pending/missing/null first-post rows",
+      "Ordinary post, wrong response, different recipient, duplicate reward and malformed mapping exits",
+      "Matching response with fallback/configured points; captured topic/post/notification/award calls; no real messages or points"
+    ]
+  },
+  "package": {
+    "archives": 4,
+    "payload_files_per_archive": 10,
+    "matching_payloads_all_archives": 40,
+    "all_source_bytes_match": true,
+    "identical_bytes_all_four": true,
+    "tar_sha256": "1714643ab60b00bf324ff6b2b096f5f140706588f7faf0daedc84bb4a1a8b9ee"
+  },
+  "preservation": {
+    "baseline_checkout": "/var/tmp/w15-bantr-baseline-1129",
+    "fixed_checkout": "/var/tmp/w15-bantr-fixed-1129",
+    "results": "/var/tmp/w15-bantr-results-1129",
+    "previous_checkouts_reset": false,
+    "fixtures_retained": true,
+    "synthetic_text_files_cleaned_by_harness": true,
+    "installed": false,
+    "live_site_changed": false,
+    "real_topics_or_notifications_or_point_transfers": 0,
+    "release_changed": false
+  },
+  "security": "No new apparent security finding demonstrated by bounded fixtures; existing topic/reward/duplicate policy is retained and no full security assessment is claimed.",
+  "limits": [
+    "Isolated native CLI acceptance only, not installed CMS/database/FPM or actual Conversr API/provider workflow acceptance.",
+    "The first-post error cases are supplied query-result fixtures, not a live database failure reproduction.",
+    "No reward/schedule/content-policy redesign; the existing once-per-day timing and reply matching rules remain.",
+    "Normal admin Comcode rendering, real member permissions, private-topic delivery, notification sending and real point balances remain untested."
+  ],
+  "next_untested_registry_addon": "booking"
+}

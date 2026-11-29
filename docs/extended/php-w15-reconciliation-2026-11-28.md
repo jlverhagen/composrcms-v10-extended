@@ -120,3 +120,9 @@ Banner click points (#112) passes 47 strict direct-source in-memory checks on ea
 Queue unchanged addon as reviewed entry34. No live banner request, real points/database/CMS/FPM or installation acceptance is claimed. Prior checkouts and fixtures retained. Pending consolidated batch remains seven production PHP files and now nine selection additions since immutable alpha.26. Next untested registry addon: `bantr`.
 
 Full local Hub34 candidate passes: 34 TARs /1,671 source-matching payloads, catalogue schema/hash checks and six selection tests. Hub PR #21 merged; main/audit `87c14c775d252a1270d74c69b50ecbda7039fec3`. Unsigned local build only; alpha.26 assets remain unchanged.
+
+## 2026-11-29 bantr compatibility guards
+
+Bantr (#113) has two small reproduced PHP-boundary fixes. An empty configurable text file caused array_rand ValueError on PHP8.2–8.5; skip random selection when the array is empty. An absent/null first-post query result caused undefined-key/null-offset diagnostics on all four; return before dereferencing its p_post field. Baseline fixtures reproduced all three diagnostics per runtime; corrected code passes 56 strict direct-source synthetic-file/in-memory assertions per runtime (224 total), with empty stderr. Five production PHP files and the test script lint per runtime; four ten-payload TARs match source and each other. Tested correction commit `772b121170ea14508a916011bdaa6f4df523bf84`; exact evidence is `php-w15-bantr-2026-11-29.json`.
+
+All topic/post/notification/point-transfer calls are captured in memory; no real messages or site data were changed. No installation, full CMS/database/API/FPM acceptance is claimed. Queue corrected bantr as reviewed entry35 for the next consolidated Hub build, preserving immutable alpha.26 assets. Pending batch: nine production PHP files and ten selection additions. Next untested addon is `booking`; `better_mail` already has reviewed evidence and is not restarted.
