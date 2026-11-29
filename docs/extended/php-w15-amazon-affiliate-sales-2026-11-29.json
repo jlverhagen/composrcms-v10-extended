@@ -162,7 +162,8 @@
   "site_php": "8.2.36 fpm-fcgi",
   "guard_hashes": 7,
   "original_checkouts_preserved": true,
-  "probe_sha256": "90d9282b6b50b4c311e0b4f1fafeb6da87dee682156acf159ac0906084f97ea6",
+  "probe_sha256": "05bee843ad6616147933358d977488dbc25c27d6be566412888fa703cb6636ff",
   "fixtures_retained": true,
-  "next_registry_addon": "analysr"
+  "next_registry_addon": "analysr",
+  "strict_error_reporting": "E_ALL explicitly enabled after CMS bootstrap and before actual block/template checks"
 }
