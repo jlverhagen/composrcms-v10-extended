@@ -60,6 +60,10 @@ class Hook_upon_query_insults
 
             $first_post_data = $GLOBALS['FORUM_DB']->query_select('f_posts', array('*'), array('p_topic_id' => $topic_id), 'ORDER BY p_time,id', 1, null, true);
 
+            if (!isset($first_post_data[0]['p_post'])) {
+                return;
+            }
+
             $_first_post = $first_post_data[0]['p_post'];
             if ($_first_post === 0 || $_first_post === '') { // Still being created
                 return;

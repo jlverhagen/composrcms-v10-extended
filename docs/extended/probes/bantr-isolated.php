@@ -90,6 +90,7 @@ try {
     reset_fixture(); unlink($token . '/text_custom/EN/insults.txt'); $cron->run(); check($GLOBALS['fixture']['topics'] === array(), 'missing text file');
     reset_fixture(); file_put_contents($token . '/text_custom/EN/insults.txt', '');
     boundary('empty-text-file', function () use ($cron) { $cron->run(); }, 'ValueError', 'array_rand');
+    if ($mode === 'fixed') { check($GLOBALS['fixture']['topics'] === array() && $GLOBALS['fixture']['notifications'] === array(), 'empty file produces no topic or notification'); }
     foreach (array(null, 'not numeric', '25') as $points) {
         reset_fixture(array('points' => $points, 'unvalidated' => true)); $cron->run();
         check(count($GLOBALS['fixture']['topics']) === 1 && count($GLOBALS['fixture']['posts']) === 1 && count($GLOBALS['fixture']['notifications']) === 1, 'captured creation and notification');
@@ -111,6 +112,7 @@ try {
         reset_fixture(array('first_rows' => $rows));
         $name = is_array($rows) ? 'missing-first-row' : 'null-first-query';
         boundary($name, function () use ($hook, $query) { $hook->run_post(null, $query, null, null, false, true, 5); }, 'ErrorException', is_array($rows) ? 'Undefined array key' : 'array offset');
+        if ($mode === 'fixed') { check($GLOBALS['fixture']['awards'] === array() && $GLOBALS['fixture']['posts'] === array(), 'missing first post produces no reward or post'); }
     }
     foreach (array(0, '') as $pending) {
         reset_fixture(array('first_rows' => array(array('p_post' => $pending)))); $hook->run_post(null, $query, null, null, false, true, 5); check($GLOBALS['fixture']['awards'] === array(), 'pending first post guarded');
