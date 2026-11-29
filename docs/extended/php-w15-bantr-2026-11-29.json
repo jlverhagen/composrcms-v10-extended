@@ -101,5 +101,19 @@
     "No reward/schedule/content-policy redesign; the existing once-per-day timing and reply matching rules remain.",
     "Normal admin Comcode rendering, real member permissions, private-topic delivery, notification sending and real point balances remain untested."
   ],
-  "next_untested_registry_addon": "booking"
+  "next_untested_registry_addon": "booking",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "772b121170ea14508a916011bdaa6f4df523bf84",
+    "hub_tested_commit": "36faa0d8061a63dbdc198a7932556d2bf9e7dee2",
+    "hub_main_and_audit": "3db001465f5753615abeff67c1e02ed646f15faa",
+    "pull_request": 22,
+    "reviewed_addons": 35,
+    "matching_source_payloads": 1681,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "22689bae1e4c03d4e05eeaa9c07bc21cb4d279865965da433aa4221af41a2467",
+    "stage": "/var/tmp/w15-bantr-results-1129/reviewed35",
+    "published": false
+  }
 }
