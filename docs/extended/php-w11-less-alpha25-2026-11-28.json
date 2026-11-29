@@ -1,0 +1,171 @@
+{
+  "date": "2026-11-28",
+  "scope": "W11 post-upgrade LESS HTTP/FPM compilation and cache checks",
+  "audit_branch_checked": "64a87bc77ef57ac1db3fc273c7a78735e13a31c9",
+  "installed_candidate": {
+    "version": "2026.11.1-alpha.25",
+    "core_runtime_commit": "8f52f8ce5f31f09da4afc395b41f81d0c05e6d3e",
+    "upgrader_sha256": "40cbdb1b1c7010ac6efbd215a2a3d87acef68223c92240c7b64f5af375c7aa2f",
+    "installation_evidence": "php-alpha25-postupgrade-2026-11-28.json",
+    "site": "https://composr.duckdns.org",
+    "closed": true
+  },
+  "source_verification": {
+    "installed_less_payload_files": 87,
+    "all_git_blob_hashes_match_audit": true,
+    "probe_sha256": "25576f80e196dc24333b00092fb3635d64141e9458c20790c04de1602fd671ef"
+  },
+  "fixture": {
+    "theme": "w11_less_alpha25_1128",
+    "sheets": [
+      "w11_probe_82_v2",
+      "w11_probe_83_v2",
+      "w11_probe_84_v2",
+      "w11_probe_85_v2"
+    ],
+    "inputs": "Imported variables/mixin, arithmetic, negation, color, nested selector and media query.",
+    "source_change": "Override imported width from 9px to 11px; clear only the uniquely named fixture cache through erase_cached_templates.",
+    "cache_timing": "Two-second pause before source update to distinguish filesystem mtimes."
+  },
+  "results": [
+    {
+      "version": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "fixture_assertions": 18,
+      "normal_https_stylesheet_requests": 3,
+      "status": 200,
+      "content_type": "text/css",
+      "cold_compile": "pass",
+      "repeat_payload_identical": true,
+      "repeat_cache_inode_mtime_ctime_size_hash_unchanged": true,
+      "changed_source_recompile": "pass",
+      "cold_css_bytes": 164,
+      "changed_css_bytes": 165,
+      "diagnostic_text_in_response": false
+    },
+    {
+      "version": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "fixture_assertions": 18,
+      "normal_https_stylesheet_requests": 3,
+      "status": 200,
+      "content_type": "text/css",
+      "cold_compile": "pass",
+      "repeat_payload_identical": true,
+      "repeat_cache_inode_mtime_ctime_size_hash_unchanged": true,
+      "changed_source_recompile": "pass",
+      "cold_css_bytes": 164,
+      "changed_css_bytes": 165,
+      "diagnostic_text_in_response": false
+    },
+    {
+      "version": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "fixture_assertions": 18,
+      "normal_https_stylesheet_requests": 3,
+      "status": 200,
+      "content_type": "text/css",
+      "cold_compile": "pass",
+      "repeat_payload_identical": true,
+      "repeat_cache_inode_mtime_ctime_size_hash_unchanged": true,
+      "changed_source_recompile": "pass",
+      "cold_css_bytes": 164,
+      "changed_css_bytes": 165,
+      "diagnostic_text_in_response": false
+    },
+    {
+      "version": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "fixture_assertions": 18,
+      "normal_https_stylesheet_requests": 3,
+      "status": 200,
+      "content_type": "text/css",
+      "cold_compile": "pass",
+      "repeat_payload_identical": true,
+      "repeat_cache_inode_mtime_ctime_size_hash_unchanged": true,
+      "changed_source_recompile": "pass",
+      "cold_css_bytes": 164,
+      "changed_css_bytes": 165,
+      "diagnostic_text_in_response": false
+    }
+  ],
+  "expected": {
+    "cold": {
+      "width": 18,
+      "left": -9,
+      "hover_width": 27,
+      "media_height": 10
+    },
+    "changed": {
+      "width": 22,
+      "left": -11,
+      "hover_width": 33,
+      "media_height": 12
+    },
+    "border_radius": 3,
+    "color": "#224466"
+  },
+  "diagnostics": {
+    "window": "Fresh runtime-baseline.json after correcting fixture setup",
+    "all_seven_log_inodes_and_prefixes_intact": true,
+    "application_new_bytes": 0,
+    "site_php_new_bytes": 0,
+    "apache": {
+      "new_bytes": 916,
+      "codes": [
+        "AH02454",
+        "AH01079",
+        "AH02454",
+        "AH01079"
+      ],
+      "php_diagnostics": 0,
+      "note": "Backend socket entries in PHP-switch window; exact originating requests not attributed."
+    },
+    "fpm": {
+      "php82": {
+        "bytes": 284,
+        "notice_lines": 5
+      },
+      "php83": {
+        "bytes": 568,
+        "notice_lines": 10
+      },
+      "php84": {
+        "bytes": 568,
+        "notice_lines": 10
+      },
+      "php85": {
+        "bytes": 284,
+        "notice_lines": 5
+      },
+      "php_diagnostics": 0
+    },
+    "parent_probe": "Reportable E_ALL diagnostics promoted to exceptions; prior handler/level restored."
+  },
+  "harness_corrections": [
+    "Initial require from terminal /var/tmp failed before runner execution because PHP-FPM PrivateTmp=yes gives a separate temporary namespace. Runner moved outside web root under /home/composr; no production fix.",
+    "Initial isolated theme omitted theme.ini, so find_all_themes skipped it during targeted cleanup and the changed-source assertion saw cached CSS. Added theme metadata, used new sheet names and distinct mtimes; all four final runs passed. This was fixture setup, not a product failure. Original attempts and baselines retained privately."
+  ],
+  "restoration": {
+    "php": "8.2.36 fpm-fcgi independently confirmed after restoration",
+    "timer": "Stopped and inactive",
+    "protected_files": "All seven enforcement hashes match",
+    "fixture_files": "35 files hash-manifested, archived privately, reverified, then exact isolated theme removed after all passes",
+    "private_evidence": [
+      "/var/tmp/w11-less-alpha25-1128",
+      "/home/composr/w11-less-alpha25-1128"
+    ],
+    "checkouts": "Core HEAD 1db6d20 with existing ahead-1 commit and clean worktree preserved; Hub clean and unchanged. Public fetch updated FETCH_HEAD only."
+  },
+  "combined_w11": {
+    "normal_page_and_js_cache": "php-w11-js-cache-2026-11-28.json",
+    "absent_addon_page": "php-w11-missing-images-2026-11-28.json",
+    "diagnostic_hook": "php-w11-phpinfo-2026-11-28.json",
+    "disposition": "Tested normal theme/cache workflow now passes PHP8.2–8.5. Historical #1 unspecified awarded page and pending consolidated deployment of #98 remain separately tracked."
+  },
+  "limits": [
+    "Actual HTTPS stylesheet requests were initiated by authenticated Commandr; no new browser-rendered stylesheet acceptance is claimed.",
+    "Changed source used explicit targeted cache clear; smart-decaching configuration/detection was not tested.",
+    "No full provider/addon inventory, backup restore, simultaneous-addon integration or final release acceptance claim."
+  ]
+}
