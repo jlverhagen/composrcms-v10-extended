@@ -757,7 +757,15 @@
           "notes": " On alpha.24, installed locally built reviewed LESS addon (host TAR SHA-256 4cce02bae83902cb6df1d5f0a122035e7818cfa2bc7792ed4b9ed42a9e546bdd; all 87 payload files matched). On PHP 8.5 FPM, authenticated Commandr exercised the installed ILess parser and CMS _do_template LESS compilation using an isolated temporary theme; expected fixture output and zero captured warning/deprecation diagnostics were reported, and temporary theme cleanup succeeded. See php-workflow-acceptance.md W15 entry for runtime versions, broader diagnostics, initial harness error, and Apache switch-window entries. This is partial evidence: normal stylesheet delivery/cache behavior, remaining addons, external integrations and final signed package acceptance are not established. Alpha.24: isolated CSS HTTP/FPM test with a LESS import on PHP 8.5 returned expected cold/repeat/modified results, reused fixture cache and removed its unique theme. CMS theme-image and template caches were cleared and front-end/Admin Dashboard loaded and refreshed on each runtime. PHP 8.5 dashboard exposed core null-offset deprecations in global3.php; see #69 and the W11 entry in php-workflow-acceptance.md. PHP 8.5 test harness curl_close deprecations were harness-only and the corrected test passed. Initial multi-version log baseline was lost; a later PHP 8.2 cache-clear window was clean. No browser stylesheet response or full W15 addon suite is claimed. Reconciled 2026-11-28: the alpha.25 selected set contains 25 addons; 24 now have bounded runtime evidence and testing_platform has prior curated tooling-probe evidence. Six optional addons / ten PHP payload files have verified post-alpha.25 corrections pushed to the audit branch. See the reconciliation for exact per-addon scope, earlier GeSHi/image-slider web evidence, security follow-ups and publication queue. Overall not_run is retained; this is not complete live integration/provider/package acceptance."
         }
       },
-      "reconciliation": "php-w15-reconciliation-2026-11-28.md"
+      "reconciliation": "php-w15-reconciliation-2026-11-28.md",
+      "selected_scope_update": {
+        "date": "2026-11-28",
+        "archives": 25,
+        "evidence": "php-w15-reconciliation-2026-11-28.md",
+        "packaged_followup": "php-w15-packaged-batch-2026-11-28.json",
+        "private_next_candidate": "php-next-candidate-preparation-2026-11-28.json",
+        "note": "Bounded runtime/curated-tooling evidence exists for all selected entries. No claim for every optional registry hook, real provider availability, simultaneous CMS coexistence, full legacy tooling suite or final release acceptance. Six affected addon payloads unchanged since passing extracted-archive tests."
+      }
     },
     {
       "id": "W16",
@@ -804,5 +812,17 @@
     "guard_files_verified": 7,
     "backup_restore_verified": false,
     "note": "Read-only preflight does not mark any CMS workflow cell passed; candidate and web runtime remain unset."
+  },
+  "next_candidate_preparation": {
+    "version": "2026.11.1-alpha.26",
+    "status": "private_not_published_or_installed",
+    "core_commit": "f55c950e01338eebd255033eb231520ef8a31d2a",
+    "hub_commit": "4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb",
+    "evidence": "php-next-candidate-preparation-2026-11-28.json",
+    "core_formats_verified": 4,
+    "affected_addon_archives": 6,
+    "pending_production_php_files": 11,
+    "installed_version": "2026.11.1-alpha.25",
+    "note": "Retain daily batching; publication, fresh backup/guard preflight, user-operated upgrade, optional payload refresh and post-upgrade touched-path checks remain separate."
   }
 }
