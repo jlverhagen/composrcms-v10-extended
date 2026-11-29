@@ -37,7 +37,7 @@ class PBAPI_Response_phpserialize extends PBAPI_Response {
     public function parse($string, $onlycontent = false) {
         $result = array();
         
-        $result = unserialize($string);
+        $result = unserialize($string, array('allowed_classes' => false));
         
         $this->detectException($result);
         

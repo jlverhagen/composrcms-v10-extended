@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-28",
+  "addon": "gallery_syndication",
+  "base_commit": "688f8b871a362994cbbc2156b25b2d7aa02c0655",
+  "fix_commit": "72e8ab1d54ca607dc8ec8f0625c1a2650e8c8a82",
+  "compatibility_issue": 93,
+  "security_issue": 92,
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "diagnostics": "E_ALL reportable diagnostics promoted to exceptions",
+  "result": {
+    "focused_checks_per_runtime": 27,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "runtime_stderr": "empty",
+    "php_files_linted_per_runtime": 18,
+    "lint_errors": 0
+  },
+  "tested": [
+    "provider default-disabled and synthetic configured activation",
+    "Vimeo/YouTube URL recognition",
+    "absent local mappings",
+    "Vimeo parsed metadata and uploaded/single listings",
+    "Vimeo SDK native cURL configuration with intercepted execution, OAuth signing/token parsing and API/transport exceptions",
+    "Vimeo metadata edit/unbind/delete/comment dispatch to an adapter",
+    "YouTube actual SimpleXML metadata, XML generation, single listing and populated/empty pagination via intercepted HTTP",
+    "local gallery metadata and inactive sync path",
+    "metadata synchronization and three orphan-policy dispatches to adapters"
+  ],
+  "failure": {
+    "type": "TypeError",
+    "message": "count(): Argument #1 ($value) must be of type Countable|array, null given",
+    "location": "sources_custom/hooks/modules/video_syndication/youtube.php:139",
+    "baseline_versions": [
+      "8.2",
+      "8.3",
+      "8.4",
+      "8.5"
+    ],
+    "change": "count($parsed['entry']) -> count($parsed->entry)",
+    "negative_control": "Final probe with original hook reproduced failure under PHP 8.5; patched file restored"
+  },
+  "source": {
+    "youtube_original_blob": "50c0449f16499730a6650edfb5ea707e319e388c",
+    "youtube_fixed_blob": "2ae59594177ded90274c96a461e41c65513627c5",
+    "probe_sha256": "247e4066771506eef7b45b525dd68104f2541c4829912e72e85c4d6fe110f41e"
+  },
+  "harness": "Actual production source loaded in isolated namespace to intercept curl_exec and HTTP; native Exception alias and phpVimeo callback alias supplied. Initial missing Exception namespace alias was harness-only and corrected.",
+  "limits": [
+    "Synthetic CMS configuration, database, template and serialization adapters",
+    "No live addon installation, real database/cron/queue acceptance or video upload",
+    "No provider calls, credentials, OAuth login, API availability, TLS or remote modification acceptance",
+    "Legacy YouTube limitation remains as documented in registry; PHP fix does not modernize external APIs",
+    "Representative reachable paths only"
+  ],
+  "state": {
+    "fixtures_retained": true,
+    "existing_checkouts_preserved": true,
+    "live_site_unchanged": true,
+    "addon_retained": true,
+    "new_prerelease": false,
+    "w15_complete": false
+  },
+  "next": "image_syndication: inspect current source and prior Photobucket/OAuth fixes, then run bounded PHP workflow tests."
+}

@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-28",
+  "status": "private_packaged_validation_not_published_or_installed",
+  "audit_issue": 36,
+  "core_commit": "ee6bd9d439a5636cdb696353a2ffa76110b1c9d9",
+  "hub_commit": "4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb",
+  "builder": "hub/publisher/build_addon_tars.php",
+  "build_runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "builds": 24,
+  "addons": [
+    {
+      "addon": "better_mail",
+      "payload_files": 229,
+      "archive": "better_mail-10.x.tar",
+      "sha256": "344d3b5d373794ddbf409c0709588aa4ceb67da28ed5d1e8f06cf43549c50ccc"
+    },
+    {
+      "addon": "gallery_syndication",
+      "payload_files": 22,
+      "archive": "gallery_syndication-10.x.tar",
+      "sha256": "114b2dd425685dafa7dd463528832ac0c26b9bea3269888da7aa86a58491a062"
+    },
+    {
+      "addon": "image_syndication",
+      "payload_files": 39,
+      "archive": "image_syndication-10.x.tar",
+      "sha256": "d7df050f786c10cb594af791cbd9c0de86f4801a91c35f7ae3c06f0671121f56"
+    },
+    {
+      "addon": "facebook_support",
+      "payload_files": 51,
+      "archive": "facebook_support-10.x.tar",
+      "sha256": "ff9c463cfd8cc978a2003dfbf53eb2b12746be3be19b369a445d1d6d9b844f8e"
+    },
+    {
+      "addon": "webdav",
+      "payload_files": 170,
+      "archive": "webdav-10.x.tar",
+      "sha256": "5346dc652c09494375f3fe30ffdf559dbc4ac2c5dbc77759a930289a7e021fdf"
+    },
+    {
+      "addon": "composr_homesite",
+      "payload_files": 63,
+      "archive": "composr_homesite-10.x.tar",
+      "sha256": "ffd791d68162dc9f50da853bef0f8c7d55b521924f97b4690a92d5de816bb7b9"
+    }
+  ],
+  "archive_consistency": "Each addon's complete TAR bytes identical across all four build runtimes",
+  "payload_verification": {
+    "files_per_six_archive_set": 574,
+    "all_24_archives_compared_to_source": true,
+    "duplicate_or_unsafe_members": 0,
+    "excluded_payloads": 0,
+    "metadata_present_and_identical_across_runtimes": true,
+    "extracted_payloads_unchanged_after_tests": true
+  },
+  "checksums_manifest_sha256": "205ff38eaa6891a5e378ab7854f14cc80cb97c9ae7ac0381accb564ff0e085e4",
+  "packaged_runtime_tests": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "better_mail": {
+      "cases_per_runtime": 3,
+      "smtp_transactions_per_runtime": 6,
+      "mime_assertions": "passed"
+    },
+    "gallery_syndication": {
+      "checks_per_runtime": 27
+    },
+    "image_syndication": {
+      "focused_per_runtime": 20,
+      "native_loopback_http_per_runtime": 4
+    },
+    "facebook_support": {
+      "focused_per_runtime": 24,
+      "native_form_and_multipart_per_runtime": 2
+    },
+    "webdav": {
+      "http_checks_per_runtime": 16,
+      "scoped_server_php_diagnostics": "clear"
+    },
+    "composr_homesite": {
+      "checks_per_runtime": 10
+    },
+    "php_files_linted_per_runtime": 448,
+    "result": "all passed; focused reportable E_ALL handling retained"
+  },
+  "preservation": {
+    "core_checkout_head": "1db6d2028ddcd54ff68b63c4e46be122d85ed132",
+    "hub_checkout_head": "4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb",
+    "local_status_unchanged_after_fetch": true,
+    "existing_checkouts_not_reset": true,
+    "prior_fixtures_retained": true,
+    "live_site_unchanged": true,
+    "alpha25_artifacts_unchanged": true,
+    "all_temporary_listener_processes_stopped": true
+  },
+  "limitations": [
+    "Six-addon batch validated in separate extracted per-addon fixtures; not simultaneous CMS installation/coexistence acceptance",
+    "Synthetic CMS configuration, template, database and provider adapters retain the limits in individual reports",
+    "No external provider credentials/requests or live SMTP delivery",
+    "No signed catalogue, mirror publication, core upgrader, new release identity, real site install/upgrade or backup-restore acceptance"
+  ],
+  "next": "Use these exact source identities and package evidence when preparing the next consolidated candidate; preserve alpha.25 bytes. W11/W15/R05/R06 broader completion remains open."
+}

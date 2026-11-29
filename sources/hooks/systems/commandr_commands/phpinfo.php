@@ -72,8 +72,15 @@ class Hook_commandr_command_phpinfo
             $out = preg_replace('#<head[^>]*>.*</head[^>]*>#s', '', $out);
 
             $out = str_replace(' width="600"', ' width="100%"', $out);
-            $out = cms_preg_replace_safe('#([^\s<>"\']{65}&[^;]+;)#', '${1}<br />', $out);
-            $out = cms_preg_replace_safe('#([^\s<>"\']{95})#', '${1}<br />', $out);
+            // Wrap text without inserting markup inside tag attributes (e.g. phpinfo logos).
+            $parts = preg_split('#(<(?:[^>"\']+|"[^"]*"|\'[^\']*\')*>)#s', $out, -1, PREG_SPLIT_DELIM_CAPTURE);
+            foreach ($parts as $i => $part) {
+                if (($i % 2) == 0) {
+                    $part = cms_preg_replace_safe('#([^\\s<>"\']{65}&[^;]+;)#', '${1}<br />', $part);
+                    $parts[$i] = cms_preg_replace_safe('#([^\\s<>"\']{95})#', '${1}<br />', $part);
+                }
+            }
+            $out = implode('', $parts);
             $url_parts = parse_url(get_base_url());
             $out = str_replace('<img border="0" src="/', '<img border="0" style="padding-top: 20px" src="http://' . escape_html($url_parts['host']) . '/', $out);
 
@@ -81,3 +88,4 @@ class Hook_commandr_command_phpinfo
         }
     }
 }
+

@@ -87,7 +87,7 @@ function cleanup(){
 			$clean_thatstack="delete from thatstack where enteredtime < date_add(now(), interval - " . MINUTESTOKEEPDATA . " minute)";
 			$clean_thatindex="delete from thatindex where enteredtime < date_add(now(), interval - " . MINUTESTOKEEPDATA . " minute)";
 
-			$selectcode = mysqli_query($GLOBALS['SITE_DB']->connection_write[0], $GLOBALS['SITE_DB']->connection_write[0], $clean_dstore);
+			$selectcode = mysqli_query($GLOBALS['SITE_DB']->connection_write[0], $clean_dstore);
 			if ($selectcode){
 			}
 			$selectcode = mysqli_query($GLOBALS['SITE_DB']->connection_write[0], $clean_thatstack);
@@ -572,14 +572,14 @@ function normalsentences($input){
 
 	//$cfull=preg_replace($contractsearch,$contractreplace,$cfull);
 
-	$cfull=str_replace($aftersearch,$afterreplace,$cfull);
+	$cfull=str_replace($aftersearch ?? "",$afterreplace ?? "",$cfull);
 
 	$replacecounter=1;
 	$aftersearch=array();
 	$afterreplace=array();
 
 	//$cfull=str_replace($removepunct,"",$cfull);
-	$cfull=str_replace($likeperiodsearch,$likeperiodreplace,$cfull);
+	$cfull=str_replace($likeperiodsearch ?? "",$likeperiodreplace ?? "",$cfull);
 
 	$newsentences=array();
 
@@ -621,7 +621,7 @@ function gender($input){
 
 	$newinput=preg_replace($gendersearch,$genderreplace,$input);
 
-	$newinput=str_replace($aftersearch,$afterreplace,$newinput);
+	$newinput=str_replace($aftersearch ?? "",$afterreplace ?? "",$newinput);
 
 	$replacecounter=1;
 	$aftersearch=array();
@@ -655,7 +655,7 @@ function firstthird($input){
 
 	$newinput=preg_replace($firstthirdsearch,$firstthirdreplace,$input);
 
-	$newinput=str_replace($aftersearch,$afterreplace,$newinput);
+	$newinput=str_replace($aftersearch ?? "",$afterreplace ?? "",$newinput);
 
 	$replacecounter=1;
 	$aftersearch=array();
@@ -687,7 +687,7 @@ function firstsecond($input){
 
 //	$newinput=preg_replace($firstsecondsearch,$firstsecondreplace,$input);
 $newinput=$input;
-	$newinput=str_replace($aftersearch,$afterreplace,$newinput);
+	$newinput=str_replace($aftersearch ?? "",$afterreplace ?? "",$newinput);
 
 	$replacecounter=1;
 	$aftersearch=array();
@@ -877,7 +877,7 @@ if (!function_exists('upperkeysarray'))
 	function upperkeysarray($testa){
 
         $newtesta=array();
-        $newkeys=@array_keys($testa);
+        $newkeys=is_array($testa) ? array_keys($testa) : array();
         if (is_array($newkeys)) {
             for ($x=0;$x<count($newkeys);$x++){
                 $newtesta[strtoupper($newkeys[$x])]=$testa[$newkeys[$x]];

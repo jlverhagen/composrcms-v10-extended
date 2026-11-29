@@ -277,7 +277,7 @@ class getid3_lib
 				$isnormalized = intval($bitword[16]);
 				$fractionstring = substr($bitword, 17, 63);
 				$exponent = pow(2, self::Bin2Dec($exponentstring) - 16383);
-				$fraction = $isnormalized + self::DecimalBinary2Float($fractionstring);
+				$fraction = $isnormalized + (bindec($fractionstring) / pow(2, strlen($fractionstring)));
 				$floatvalue = $exponent * $fraction;
 				if ($signbit == '1') {
 					$floatvalue *= -1;
@@ -1768,7 +1768,7 @@ class getid3_lib
 	 */
 	public static function mb_basename($path, $suffix = null) {
 		$splited = preg_split('#/#', rtrim($path, '/ '));
-		return substr(basename('X'.$splited[count($splited) - 1], $suffix), 1);
+		return substr(basename('X'.$splited[count($splited) - 1], $suffix ?? ''), 1);
 	}
 
 }

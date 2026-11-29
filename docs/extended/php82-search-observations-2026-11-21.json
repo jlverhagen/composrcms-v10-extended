@@ -1,0 +1,238 @@
+{
+  "date": "2026-11-21",
+  "runtime": "PHP 8.2.36 FPM/FastCGI",
+  "candidate": "2026.11.1-alpha.22",
+  "observations": [
+    {
+      "query": "\"AUDIT-NEWS-R2\"",
+      "result": "One result: news fixture 13, current text."
+    },
+    {
+      "query": "\"AUDIT-NEWS-R1\"",
+      "result": "No results after fixture edit."
+    },
+    {
+      "query": "café",
+      "result": "No results despite text rendering in fixture."
+    },
+    {
+      "query": "\"café\"",
+      "result": "No results."
+    },
+    {
+      "query": "cafe",
+      "result": "No results."
+    },
+    {
+      "query": "empty",
+      "result": "Client form validation rejected the empty query."
+    },
+    {
+      "query": "revised",
+      "result": "No results when searching news, although the current article contains the word."
+    },
+    {
+      "query": "+revised, sorted by date",
+      "result": "One result: news fixture 13."
+    },
+    {
+      "query": "revised, sorted by date",
+      "result": "No results."
+    }
+  ],
+  "limitations": [
+    "No diagnostic log capture for these searches.",
+    "Unicode cause and search backend/index settings remain unverified.",
+    "Do not classify Unicode absence as PHP compatibility defect without investigation.",
+    "No dedicated fixture edit during this search session; revision markers refer to previously performed edit."
+  ],
+  "status": "ordinary and entity-encoded search mismatches observed; full workflow incomplete",
+  "database_investigation": {
+    "fixture": "news:13",
+    "stored_news_article_excerpt": "caf&eacute;",
+    "literal_like": {
+      "encoded_entity": true,
+      "utf8_cafe_accented": false,
+      "ascii_cafe": false
+    },
+    "combined_fulltext_boolean": {
+      "café": false,
+      "eacute": true
+    },
+    "fulltext_index_present": true,
+    "server_defaults": {
+      "character_set_server": "latin1",
+      "collation_server": "latin1_swedish_ci",
+      "ft_min_word_len": 4,
+      "innodb_ft_min_token_size": 3
+    },
+    "interpretation": "Entity-encoded content is indexed as its markup rather than the rendered accented word in this fixture. This establishes a database-level mismatch, not whether all Unicode search or all editors are affected. Server defaults are not proof of table/column collation.",
+    "php_regression_established": false,
+    "ordinary_word_check": {
+      "word": "revised",
+      "fixture_validated": true,
+      "literal_like": true,
+      "natural_language_fulltext": false,
+      "boolean_fulltext": true,
+      "news_row_count": 2,
+      "table_engine": "MyISAM",
+      "table_collation": "utf8mb4_general_ci",
+      "interpretation": "An isolated temporary MyISAM full-text table reproduced the 50% natural-language threshold: with revised in one of two rows, natural score was zero while boolean matched; adding one unrelated row made the natural score positive, with boolean still matching. This explains the observed failure on the two-row fixture table. This is separate from entity-encoded text.",
+      "isolated_threshold_test": {
+        "engine": "MyISAM",
+        "one_match_in_two_rows": {
+          "natural_score": 0,
+          "boolean_match": true
+        },
+        "one_match_in_three_rows": {
+          "natural_score": 0.6700310707092285,
+          "boolean_match": true
+        },
+        "cleanup": "temporary table automatically dropped when database session ended"
+      }
+    },
+    "ranking_comparison": {
+      "engine": "MyISAM",
+      "query": "revised article",
+      "rows": [
+        "revised news article revised",
+        "revised article other",
+        "other content unrelated",
+        "plain café and caf&eacute;"
+      ],
+      "natural_scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "boolean_scores": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "interpretation": "At the 50% threshold natural-language ignores both common terms; boolean mode finds both matching rows but assigns equal scores despite one row repeating revised. This small example demonstrates that switching search modes affects relevance behavior and requires broader tests. A separate row containing literal café and caf&eacute; matched both café and eacute respectively in boolean mode."
+    },
+    "fallback_experiment": {
+      "engine": "MyISAM",
+      "query": "revised apple",
+      "strategy": "Filter using boolean full-text, order by natural-language score, then boolean score and id.",
+      "four_rows": {
+        "ordered_ids": [
+          1,
+          2,
+          3
+        ],
+        "natural_scores": [
+          0,
+          0,
+          0
+        ],
+        "boolean_scores": [
+          2,
+          1,
+          1
+        ]
+      },
+      "six_rows": {
+        "ordered_ids": [
+          1,
+          2,
+          3
+        ],
+        "natural_scores": [
+          1.4658,
+          0.67,
+          0.67
+        ],
+        "boolean_scores": [
+          2,
+          1,
+          1
+        ]
+      },
+      "limitations": "Isolated SQL experiment only; Composr translated and non-translated query paths, pagination, permissions, cross-database behavior, query semantics and performance remain untested. Does not address HTML entity indexing.",
+      "site_query_check": {
+        "generated_default_query": "SELECT r.* FROM cms_news r WHERE ((MATCH (r.title,r.news,r.news_article) AGAINST ('revised')))",
+        "read_only_fallback_result": {
+          "fixture_id": 13,
+          "natural_score": 0,
+          "boolean_score": 1
+        },
+        "explain": "fulltext index news_search__combined; Using where; Using temporary; Using filesort",
+        "scope": "One test site, two news rows; no performance conclusion for larger tables."
+      },
+      "isolated_visibility_pagination": {
+        "dataset_rows": 6,
+        "restricted_match_id": 2,
+        "allowed_matching_ids": [
+          1,
+          3,
+          4
+        ],
+        "page_size": 2,
+        "page_one": [
+          1,
+          3
+        ],
+        "page_two": [
+          4
+        ],
+        "count": 3,
+        "limitation": "A simulated SQL allowed flag, not Composr permissions, filtering, or pagination; integration tests remain required."
+      }
+    },
+    "prototype_site_test": {
+      "scope": "Temporary news-only prototype; ordinary relevance search, MySQL, non-translated, no metadata-only or title-only search.",
+      "results": {
+        "revised_relevance": "fixture 13 returned",
+        "revised_date": "no result; outside prototype scope",
+        "plus_revised_date": "fixture 13 returned as before",
+        "nonexistent_relevance": "no results",
+        "café_relevance": "no results; entity issue remains"
+      },
+      "cleanup": "Original search source restored and SHA-256 matched its saved copy; post-restore query confirmed original behavior.",
+      "limitations": "Super-admin only; permissions, pagination, multilingual, other content types and performance remain untested. Prototype was temporary and was not retained or published."
+    },
+    "draft_patch_test": {
+      "php": "8.2.36",
+      "site": "closed test site, super-admin session",
+      "results": {
+        "revised_relevance": "fixture 13 returned",
+        "revised_date": "fixture 13 returned",
+        "plus_revised_date": "fixture 13 returned",
+        "absent_term": "no results"
+      },
+      "cleanup": "original file restored and SHA-256 matched saved copy",
+      "not_tested": [
+        "non-super-admin permissions",
+        "pagination",
+        "multilingual",
+        "other content types",
+        "entity-encoded café"
+      ],
+      "php_syntax_lint": [
+        "8.2",
+        "8.3",
+        "8.5"
+      ],
+      "guest_su_relevance": "fixture 13 returned",
+      "guest_su_date": "fixture 13 returned",
+      "guest_su_title_only": "no result for body-only word",
+      "caveat": "Guest checks used an administrator SU session and do not establish restricted-category behavior."
+    },
+    "encoded_guest_search": {
+      "runtime": "PHP 8.2 web",
+      "actor": "admin SU as Guest",
+      "draft": "guarded news full-text fallback",
+      "queries": {
+        "café": "no results",
+        "eacute": "fixture 13 returned",
+        "caf&eacute;": "no results"
+      },
+      "interpretation": "The draft indexes the entity name as a word but does not make the rendered word searchable. Searching an entity name is not an acceptable automatic substitution: it can match unrelated entity uses and punctuation changes query handling. A decoded search representation or other verified design is needed.",
+      "cleanup": "original search source restored and verified by SHA-256"
+    }
+  }
+}

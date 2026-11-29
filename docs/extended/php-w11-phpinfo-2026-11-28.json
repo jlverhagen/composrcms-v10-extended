@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-28",
+  "scope": "W11 Commandr phpinfo diagnostic; PHP 8.2–8.5 only",
+  "issue": 98,
+  "fix_commit": "c4df45aa37e3ba490bcfccb97578af3442e38465",
+  "tested_blob": "ecd924a136ad2c10c341e39db248b8fd15ba566c",
+  "candidate_sha256": "75f17fb9d00ea67be60d14970f06ad6d0036465e683a644e21aaac3a92de86bd",
+  "before": {
+    "runtime": "8.2.36 fpm-fcgi",
+    "actual_command": "Internal error",
+    "hook_output_broken_image_attributes": 2,
+    "new_application_or_php_log_bytes": 0
+  },
+  "after": [
+    {
+      "version": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "actual_phpinfo_command": "Rendered PHP Version heading; no new Internal error",
+      "displayed_php_diagnostics": 0,
+      "synthetic_checks": 8,
+      "synthetic_e_all": "pass; empty stderr",
+      "lint": "pass"
+    },
+    {
+      "version": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "actual_phpinfo_command": "Rendered PHP Version heading; no new Internal error",
+      "displayed_php_diagnostics": 0,
+      "synthetic_checks": 8,
+      "synthetic_e_all": "pass; empty stderr",
+      "lint": "pass"
+    },
+    {
+      "version": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "actual_phpinfo_command": "Rendered PHP Version heading; no new Internal error",
+      "displayed_php_diagnostics": 0,
+      "synthetic_checks": 8,
+      "synthetic_e_all": "pass; empty stderr",
+      "lint": "pass"
+    },
+    {
+      "version": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "actual_phpinfo_command": "Rendered PHP Version heading; no new Internal error",
+      "displayed_php_diagnostics": 0,
+      "synthetic_checks": 8,
+      "synthetic_e_all": "pass; empty stderr",
+      "lint": "pass"
+    }
+  ],
+  "log_deltas": {
+    "application_errorlog_bytes": 0,
+    "site_php_log_bytes": 0,
+    "apache_error_log_bytes": 0,
+    "fpm82_bytes": 284,
+    "fpm83_bytes": 568,
+    "fpm84_bytes": 568,
+    "fpm85_bytes": 284,
+    "fpm_new_lines": "Lifecycle NOTICE lines only; no PHP diagnostics",
+    "all_seven_logs": "Same inode and unchanged baseline prefix"
+  },
+  "restoration": {
+    "hook": "Original SHA256 d4f0be8b440f292523f09c3109aea897da96ee754f47aa1d77e4096e522a64b1 verified",
+    "php": "8.2.36 fpm-fcgi verified in actual Commandr request",
+    "rollback_timer": "Stopped and inactive",
+    "guarded_files": "All seven enforcement checks pass",
+    "fixtures": "Retained privately on test host"
+  },
+  "limits": [
+    "Does not complete the broader W11 cache/theme workflow or W15 addon inventory.",
+    "No phpinfo body, credentials, cookies, environment values, or raw logs are included.",
+    "Fix pushed to audit branch; site restored to installed alpha.25 hook pending consolidated upgrade."
+  ]
+}

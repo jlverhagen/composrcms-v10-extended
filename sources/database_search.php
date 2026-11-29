@@ -956,6 +956,27 @@ function nl_delim_match_sql($field, $i, $type = 'short', $param = null, $table_a
 }
 
 /**
+ * Add resolved news category permissions to a search condition.
+ *
+ * @param  string $where_clause Existing condition
+ * @param  array $cat_access Category IDs keyed by their string representation
+ * @return string Condition, unchanged if an unexpected category ID is encountered
+ */
+function search_news_category_access_where($where_clause, $cat_access)
+{
+    $allowed_categories = array();
+    foreach (array_keys($cat_access) as $category_id) {
+        $category_id = strval($category_id);
+        if (preg_match('#^(0|[1-9][0-9]*)$#D', $category_id) !== 1) {
+            return $where_clause;
+        }
+        $allowed_categories[] = $category_id;
+    }
+    $access_where = (count($allowed_categories) == 0) ? '1=0' : ('r.news_category IN (' . implode(',', $allowed_categories) . ')');
+    return ($where_clause == '') ? $access_where : ('(' . $where_clause . ') AND ' . $access_where);
+}
+
+/**
  * Get some rows, queried from the database according to the search parameters.
  *
  * @param  ?ID_TEXT $meta_type The META type used by our content (null: Cannot support META search)
@@ -995,6 +1016,7 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
     }
 
     $db = (substr($table, 0, 2) != 'f_') ? $GLOBALS['SITE_DB'] : $GLOBALS['FORUM_DB'];
+    $news_access_sql_applied = false;
 
     if ((!is_null($permissions_module)) && (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member()))) {
         $g_or = _get_where_clause_groups(get_member());
@@ -1009,6 +1031,15 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
         $cat_sql .= ' UNION ALL ';
         $cat_sql .= 'SELECT DISTINCT category_name FROM ' . $db->get_table_prefix() . 'member_category_access WHERE (member_id=' . strval((int)get_member()) . ' AND active_until>' . strval(time()) . ') AND ' . db_string_equal_to('module_the_name', $permissions_module);
         $cat_access = list_to_map('category_name', $db->query($cat_sql, null, null, false, true));
+
+        // News category IDs are numeric. Apply the already-resolved access list
+        // before limiting either query, so inaccessible news cannot consume the
+        // entire result window. Retain the PHP check below as a second guard.
+        if (($permissions_module === 'news') && ($permissions_field === 'news_category') && (!$permissions_field_is_string) && (strpos(get_db_type(), 'mysql') !== false)) {
+            $filtered_where_clause = search_news_category_access_where($where_clause, $cat_access);
+            $news_access_sql_applied = ($filtered_where_clause !== $where_clause);
+            $where_clause = $filtered_where_clause;
+        }
     }
 
     if (key($fields) == '') {
@@ -1335,6 +1366,16 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
         } else { // Much simpler code if we don't have multi-lang-content
             list(, $boolean_operator, $body_where, $include_where, $disclude_where) = build_content_where($content, $boolean_search, $boolean_operator);
 
+            // Preserve natural-language relevance while allowing common words to
+            // match in the non-translated news full-text index on MySQL.
+            $news_natural_relevance = '';
+            if (($table === 'news r') && (array_keys($fields) === array('r.title', 'r.news', 'r.news_article')) && (count($raw_fields) === 0) && (!$boolean_search) && (!$only_search_meta) && (strpos(get_db_type(), 'mysql') !== false) && (count($body_where) === 1) && (strpos($body_where[0], 'MATCH (') === 0) && (preg_match('/^[\p{L}\p{N}\s]+$/u', $content) === 1)) {
+                $news_search_fields = $only_titles ? 'r.title' : 'r.title,r.news,r.news_article';
+                $news_natural_relevance = preg_replace('#\?#', $news_search_fields, $body_where[0]);
+                $body_where[0] = db_full_text_assemble($content, true);
+                $news_boolean_relevance = preg_replace('#\?#', $news_search_fields, $body_where[0]);
+            }
+
             $simple_table = preg_replace('# .*#', '', $table);
             $indices_for_table = $GLOBALS['SITE_DB']->query_select('db_meta_indices', array('i_name', 'i_fields'), array('i_table' => $simple_table));
 
@@ -1445,6 +1486,17 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
                 $query .= (($where_clause == '') ? ' WHERE ' : ' AND ') . '(' . $where_clause_and . ')';
             }
             $query .= ($group_by_ok ? ' GROUP BY r.id' : '');
+            $news_keyword_only_count_query = null;
+            if (($table === 'news r') && ($meta_type === 'news') && ($_count_query_keywords_search !== null) && (strpos(get_db_type(), 'mysql') !== false) && (db_has_subqueries($db->connection_read)) && ((!isset($cat_access)) || ($news_access_sql_applied))) {
+                // Both source sets are bounded. Count distinct keyword IDs not
+                // already in the content set, then add the content count below.
+                // This avoids a UNION query, which the database safety check rejects.
+                $content_ids = 'SELECT r.id' . $query;
+                $GLOBALS['SITE_DB']->static_ob->apply_sql_limit_clause($content_ids, MAXIMUM_RESULT_COUNT_POINT);
+                $keyword_only_ids = 'SELECT DISTINCT r.id FROM ' . $_keywords_query . ' AND NOT EXISTS (SELECT 1 FROM (' . $content_ids . ') search_content_ids WHERE search_content_ids.id=r.id)';
+                $GLOBALS['SITE_DB']->static_ob->apply_sql_limit_clause($keyword_only_ids, MAXIMUM_RESULT_COUNT_POINT);
+                $news_keyword_only_count_query = 'SELECT COUNT(*) FROM (' . $keyword_only_ids . ') search_keyword_only_ids';
+            }
             if (!db_has_subqueries($db->connection_read)) {
                 $_count_query_main_search = 'SELECT COUNT(*) ' . $query;
             } else { // Has to do a nested subquery to reduce scope of COUNT(*), because the unbounded full-text's binary tree descendance can be extremely slow on physical disks if common words exist that aren't defined as MySQL stop words
@@ -1454,6 +1506,9 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
                 $_count_query_main_search = '(SELECT COUNT(*) FROM (' . $tmp_subquery . ') counter)';
             }
             $query = 'SELECT ' . $select . $query;
+            if (($news_natural_relevance !== '') && ($order === '')) {
+                $query .= ' ORDER BY ' . $news_natural_relevance . ' DESC, ' . $news_boolean_relevance . ' DESC, r.id ASC';
+            }
             if (($order != '') && ($order . ' ' . $direction != 'contextual_relevance DESC') && ($order != 'contextual_relevance DESC')) {
                 $query .= ' ORDER BY ' . $order;
                 if (($direction == 'DESC') && (substr($order, -4) != ' ASC') && (substr($order, -5) != ' DESC')) {
@@ -1476,6 +1531,13 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
             $t_main_search_rows_count = $db->query_value_if_there(remove_unneeded_joins_rough($_count_query_main_search));
             cms_profile_end_for('SEARCH:t_main_search_rows_count', $_count_query_main_search);
             $t_count += $t_main_search_rows_count;
+            $news_unique_count = null;
+            if (($news_keyword_only_count_query !== null) && ($t_main_search_rows_count !== null)) {
+                $keyword_only_count = $db->query_value_if_there($news_keyword_only_count_query, true);
+                if ($keyword_only_count !== null) {
+                    $news_unique_count = intval($t_main_search_rows_count) + intval($keyword_only_count);
+                }
+            }
 
             cms_profile_start_for('SEARCH:t_main_search_rows');
             $t_main_search_rows = $db->query(remove_unneeded_joins_rough($query), $max + $start, null, false, true/*, $fields Actually will hurt performance - we usually won't show text_parsed fields as we re-parse Comcode with syntax highlighting*/);
@@ -1546,6 +1608,9 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
         attach_message(do_lang('COUNT_RESULTS') . ': ' . $results, 'inform');
     }
 
+    if (isset($news_unique_count)) {
+        $t_count = $news_unique_count;
+    }
     if (isset($cat_access)) {
         $before = count($t_rows);
         foreach ($t_rows as $i => $row) {

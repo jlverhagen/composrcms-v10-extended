@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-28",
+  "scope": "W11 normal JavaScript cache rebuild and page rendering; #70 focused acceptance",
+  "audit_branch_checked": "4ab6a9704864eb00c7cc56b1eb839ddc70fa45b8",
+  "installed_candidate": "2026.11.1-alpha.25; site closed",
+  "installed_jsmin_blob": "7f185dfabd574982e1d707f72a0d5b7f8122059b",
+  "installed_jsmin_matches_audit": true,
+  "checkout_preservation": {
+    "core": "Existing local checkout at 1db6d20, ahead 1, no working tree changes; left untouched",
+    "hub": "Existing audit/installer-package-verification checkout clean; left untouched"
+  },
+  "procedure": [
+    "Confirm PHP_VERSION and PHP_SAPI in authenticated Commandr on each runtime.",
+    "Run normal Commandr clear_caches templates; confirm success.",
+    "Snapshot cached JavaScript immediately after clear.",
+    "Render authenticated front-end homepage, then Admin Dashboard; check expected page content and PHP diagnostics.",
+    "Snapshot cold-cache artifacts; reload both pages; check content and diagnostics again; snapshot warm artifacts.",
+    "Compare artifact hashes/inodes/mtime/size; perform HTTPS static delivery checks against generated on-disk bytes."
+  ],
+  "results": [
+    {
+      "version": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "cache_clear": "pass",
+      "front_first_render": "pass",
+      "admin_first_render": "pass",
+      "front_refresh": "pass",
+      "admin_refresh": "pass",
+      "visible_php_diagnostics": 0,
+      "remaining_cached_scripts_after_clear": 10,
+      "cached_scripts_after_render": 25,
+      "regenerated_scripts": 15,
+      "warm_artifacts_unchanged": true,
+      "new_scripts_on_refresh": 0
+    },
+    {
+      "version": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "cache_clear": "pass",
+      "front_first_render": "pass",
+      "admin_first_render": "pass",
+      "front_refresh": "pass",
+      "admin_refresh": "pass",
+      "visible_php_diagnostics": 0,
+      "remaining_cached_scripts_after_clear": 10,
+      "cached_scripts_after_render": 25,
+      "regenerated_scripts": 15,
+      "warm_artifacts_unchanged": true,
+      "new_scripts_on_refresh": 0
+    },
+    {
+      "version": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "cache_clear": "pass",
+      "front_first_render": "pass",
+      "admin_first_render": "pass",
+      "front_refresh": "pass",
+      "admin_refresh": "pass",
+      "visible_php_diagnostics": 0,
+      "remaining_cached_scripts_after_clear": 10,
+      "cached_scripts_after_render": 25,
+      "regenerated_scripts": 15,
+      "warm_artifacts_unchanged": true,
+      "new_scripts_on_refresh": 0
+    },
+    {
+      "version": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "cache_clear": "pass",
+      "front_first_render": "pass",
+      "admin_first_render": "pass",
+      "front_refresh": "pass",
+      "admin_refresh": "pass",
+      "visible_php_diagnostics": 0,
+      "remaining_cached_scripts_after_clear": 10,
+      "cached_scripts_after_render": 25,
+      "regenerated_scripts": 15,
+      "warm_artifacts_unchanged": true,
+      "new_scripts_on_refresh": 0
+    }
+  ],
+  "artifact_comparison": {
+    "all_25_cold_script_hashes_match_php82": true,
+    "static_https": {
+      "runtime": "8.5.13",
+      "files_checked": 25,
+      "status_200": 25,
+      "payload_hash_matches": 25
+    },
+    "warm_script_bytes": 669203
+  },
+  "diagnostics": {
+    "all_seven_log_inodes_and_prefixes_intact": true,
+    "application_errorlog_new_bytes": 0,
+    "site_php_log_new_bytes": 0,
+    "apache": {
+      "new_bytes": 891,
+      "lines": 8,
+      "codes": {
+        "AH02454": 4,
+        "AH01079": 4
+      },
+      "php_mentions": 0,
+      "classification": "Four Unix socket connection failures and four paired backend connection failures; one missing socket and three refused connections. Consistent with PHP/FPM switches in this test window; exact originating requests not attributed."
+    },
+    "fpm": {
+      "php82": {
+        "bytes": 284,
+        "notice_lines": 5
+      },
+      "php83": {
+        "bytes": 568,
+        "notice_lines": 10
+      },
+      "php84": {
+        "bytes": 568,
+        "notice_lines": 10
+      },
+      "php85": {
+        "bytes": 284,
+        "notice_lines": 5
+      },
+      "php_diagnostics": 0,
+      "ord_deprecations": 0
+    }
+  },
+  "restoration": {
+    "php": "8.2.36 fpm-fcgi confirmed in actual Commandr request",
+    "timer": "Stopped and inactive",
+    "protected_files": "All seven enforcement hashes pass",
+    "production_source_changes": "None",
+    "existing_fixtures": "Retained"
+  },
+  "limits": [
+    "Focused #70 web/cache acceptance only; broader W11 theme/LESS/absent-addon image checks and full W15 remain distinct.",
+    "No optional addon upgrade, new prerelease, site configuration publication or browser console acceptance is claimed.",
+    "Private snapshots and log metadata retained on test host at /var/tmp/w11-js-cache-1128; raw logs and session information omitted."
+  ]
+}

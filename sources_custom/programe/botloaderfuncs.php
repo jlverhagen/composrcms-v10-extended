@@ -134,7 +134,7 @@ function flushcache()
 function upperkeysarray($testa)
 {
     $newtesta=array();
-    $newkeys=@array_keys($testa);
+    $newkeys=is_array($testa) ? array_keys($testa) : array();
     if (is_array($newkeys)) {
         for ($x=0;$x<count($newkeys);$x++){
             $newtesta[strtoupper($newkeys[$x])]=$testa[$newkeys[$x]];
@@ -574,7 +574,7 @@ function startS($parser,$name,$attrs)
 		$allbots[]=$selectbot;
 
 		#print "<font size='3'><b>Loading bot: $bot ($selectbot)<BR></b></font>\n";
-		flush();
+		// Keep the response headers unsent while loading.
     }
     elseif (strtoupper($name)=="SPLITTER"){
         $splitterarray[]=$attrs["VALUE"];
@@ -634,7 +634,7 @@ function endS($parser,$name)
 function handlemeS($parser, $data)
 {
     global $whaton, $learnfiles, $selectbot;
-    if (strtoupper($whaton)=="LEARN"){
+    if (strtoupper((string) $whaton)=="LEARN"){
         if (trim($data)=="*"){
             learnallfiles($selectbot);
         }
@@ -761,14 +761,14 @@ function startElement($parser, $name, $attrs)
     elseif (strtoupper($name)=="PATTERN"){
         $whaton="PATTERN";
     }
-    elseif ((strtoupper($name)=="THAT")&&(strtoupper($whaton)!="TEMPLATE")){
+    elseif ((strtoupper($name)=="THAT")&&(strtoupper((string) $whaton)!="TEMPLATE")){
         $whaton="THAT";
     }
     elseif (strtoupper($name)=="TOPIC"){
         $whaton="TOPIC";
     }
 
-    if ((strtoupper($whaton)=="PATTERN")&&(strtoupper($name)!="PATTERN")){
+    if ((strtoupper((string) $whaton)=="PATTERN")&&(strtoupper($name)!="PATTERN")){
 
 
         if (strtoupper($name)=="BOT"){
@@ -780,7 +780,7 @@ function startElement($parser, $name, $attrs)
         else{
             $pattern .= "<$name";
 
-            while (list ($key, $val) = each ($attrs)) {
+            foreach ($attrs as $key => $val) {
                 $pattern .= " $key=\"$val\" ";
             }
 
@@ -788,17 +788,17 @@ function startElement($parser, $name, $attrs)
         }
 
     }
-    elseif ((strtoupper($whaton)=="TEMPLATE")&&(strtoupper($name)!="TEMPLATE")){
+    elseif ((strtoupper((string) $whaton)=="TEMPLATE")&&(strtoupper($name)!="TEMPLATE")){
 
         $template .="<$name";
 
-        while (list ($key, $val) = each ($attrs)) {
+        foreach ($attrs as $key => $val) {
             $template .= " $key=\"$val\" ";
         }
 
         $template .=">";
     }
-    elseif (strtoupper($whaton)=="TOPIC"){
+    elseif (strtoupper((string) $whaton)=="TOPIC"){
 
         $attrs = upperkeysarray($attrs);
         $topic=$attrs["NAME"];
@@ -837,8 +837,8 @@ function endElement($parser, $name)
 
     if (strtoupper($name)=="CATEGORY"){
         $template=trim($template);
-        $topic=trim($topic);
-        $that=trim($that);
+        $topic=trim((string) $topic);
+        $that=trim((string) $that);
         $pattern=trim($pattern);
 
         if ($that==""){
@@ -860,9 +860,7 @@ function endElement($parser, $name)
 
         insertmytemplate($idused,$template);
 
-        // IIS doesn't flush properly unless it has a bunch of characters in it. This fills it with spaces.
-		print "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ";
-        flush();
+
 
         $pattern="";
         $template="";
@@ -870,12 +868,12 @@ function endElement($parser, $name)
 
     }
     else {
-        if ((strtoupper($whaton)=="PATTERN")&&(strtoupper($name)!="PATTERN")){
+        if ((strtoupper((string) $whaton)=="PATTERN")&&(strtoupper($name)!="PATTERN")){
             if (strtoupper($name)!="BOT"){
                 $pattern .="</$name>";
             }
         }
-        elseif ((strtoupper($whaton)=="TEMPLATE")&&(strtoupper($name)!="TEMPLATE")){
+        elseif ((strtoupper((string) $whaton)=="TEMPLATE")&&(strtoupper($name)!="TEMPLATE")){
             $template .="</$name>";
         }
     }
@@ -903,16 +901,16 @@ function handleme($parser, $data)
 {
     global $whaton,$pattern,$template,$topic,$that;
 
-    if (strtoupper($whaton)=="PATTERN"){
+    if (strtoupper((string) $whaton)=="PATTERN"){
         $pattern .= $data;
     }
-    elseif (strtoupper($whaton)=="TOPIC"){
+    elseif (strtoupper((string) $whaton)=="TOPIC"){
         $topic .= $data;
     }
-    elseif (strtoupper($whaton)=="THAT"){
+    elseif (strtoupper((string) $whaton)=="THAT"){
         $that .= $data;
     }
-    elseif (strtoupper($whaton)=="TEMPLATE"){
+    elseif (strtoupper((string) $whaton)=="TEMPLATE"){
         $template .= $data;
     }
 }
@@ -1137,7 +1135,7 @@ function learn($file)
     xml_set_element_handler($xml_parser, "startElement", "endElement");
     xml_set_character_data_handler ($xml_parser, "handleme");
 //    print "<font size='3'>Loading data aiml file: $file<BR></font>\n";
-    flush();
+    // Keep the response headers unsent while loading.
 
     if (strtoupper(substr($file,0,7))=="HTTP://"){
         $file=$file;

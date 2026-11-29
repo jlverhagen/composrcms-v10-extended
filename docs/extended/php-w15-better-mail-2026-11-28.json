@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-28",
+  "addon": "better_mail",
+  "issue": 91,
+  "base_commit": "7c651fba1c4fef3c85fec4ee572c92f30c52c330",
+  "fix_commit": "df315e559c916a200955aa8323ff1ac06ef03c95",
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "diagnostics": "E_ALL reportable diagnostics promoted to ErrorException",
+  "scope": "Actual packaged mail_wrap override and SwiftMailer; CMS configuration, templates and Comcode supplied by synthetic adapters; loopback-only SMTP capture, synthetic .invalid addresses",
+  "results": {
+    "cases_per_runtime": 3,
+    "cases": [
+      "HTML-only",
+      "multipart HTML/plain text",
+      "multipart plus file attachment"
+    ],
+    "smtp_transactions_per_runtime": 6,
+    "cc_bcc": true,
+    "encoded_unicode_subject": true,
+    "require_recipient_valid_since": true,
+    "attachment_filename_and_bytes": true,
+    "bcc_header_absent_from_regular_copy": true,
+    "php_files_linted_per_runtime": 173
+  },
+  "fixes": [
+    "Four deprecated class-qualified parent-constructor callbacks replaced by direct parent calls with dependency-array unpacking",
+    "Null SMTP encryption normalized to empty string before strtolower"
+  ],
+  "negative_controls": [
+    "Original SmtpTransport callback failed on all four runtimes",
+    "Original nullable encryption failed on all four runtimes after SMTP constructor correction",
+    "Original MimePart callback failed on all four runtimes after earlier corrections",
+    "Original Message and Attachment callbacks independently reproduced on PHP 8.2 with other corrections retained"
+  ],
+  "limits": [
+    "No live addon installation or CMS DB/queue acceptance",
+    "No SMTP authentication, STARTTLS, TLS certificate or external delivery test",
+    "No remote/CID image attachment test",
+    "No live-site mail configuration or runtime change"
+  ],
+  "fixtures_retained": true,
+  "temporary_capture_servers": "closed when capture script exited",
+  "publication": "batched source fix only; alpha.25 candidate unchanged"
+}

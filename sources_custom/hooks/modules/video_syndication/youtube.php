@@ -136,7 +136,7 @@ class Hook_video_syndication_youtube
             }
 
             $start += 50;
-        } while (count($parsed['entry']) > 0);
+        } while (count($parsed->entry) > 0);
 
         return $videos;
     }

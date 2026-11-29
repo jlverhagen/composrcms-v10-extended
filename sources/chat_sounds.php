@@ -51,8 +51,8 @@ function get_effect_set($only_overridable = false)
 function get_effect_settings($full_urls = false, $for_member = null, $all_members = false)
 {
     static $cache = array();
-    if (isset($cache[$full_urls][$for_member][$all_members])) {
-        return $cache[$full_urls][$for_member][$all_members];
+    if (isset($cache[$full_urls][$for_member ?? ""][$all_members])) {
+        return $cache[$full_urls][$for_member ?? ""][$all_members];
     }
 
     $effects = get_effect_set(!is_null($for_member));
@@ -101,7 +101,7 @@ function get_effect_settings($full_urls = false, $for_member = null, $all_member
         );
     }
 
-    $cache[$full_urls][$for_member][$all_members] = $effect_settings;
+    $cache[$full_urls][$for_member ?? ""][$all_members] = $effect_settings;
 
     return $effect_settings;
 }

@@ -3,27 +3,138 @@
   "prepared_date": "2026-11-19",
   "source_checkpoint": "a20c4ed50570477cf8e6aac713a5e69e9fb3f078",
   "audit_issue": 36,
-  "status": "prepared_not_executed",
+  "status": "in_progress",
   "candidate": {
-    "source_commit": null,
-    "core_package_sha256": null,
-    "addon_packages": [],
-    "guard_manifest_sha256": null,
-    "installed_inventory_sha256": null
+    "source_commit": "6d50a93adb288b0839df05b46f6b28733b08afc8",
+    "core_package_sha256": "358a8812dfd1c1d76ef177fa11ac43a3f6aa164c99f33366c79f8f7fe8fb5901",
+    "addon_packages": [
+      {
+        "archive": "better_mail-10.x.tar",
+        "sha256": "b5c231bcafc3c8fbd6b0b3649f5b18954fb7b2320d71cfc419f676d081f7dcf0",
+        "payload_files": 229
+      },
+      {
+        "archive": "cloudinary-10.x.tar",
+        "sha256": "4fbdb07918203218755af44c26893dd85b6decb64a302d488ba908109fff57f5",
+        "payload_files": 14
+      },
+      {
+        "archive": "composr_homesite-10.x.tar",
+        "sha256": "4d5d003e707418f0fb7d4e5736c606e3bbc1c8ca20af3f9f40f90c538f1768e8",
+        "payload_files": 63
+      },
+      {
+        "archive": "excel_support-10.x.tar",
+        "sha256": "3a73e9ac377413b30bd8cd87c29efcac9c8cd9c35f48ef08cecebba941495bf9",
+        "payload_files": 89
+      },
+      {
+        "archive": "facebook_support-10.x.tar",
+        "sha256": "3e99b57ee39ce8f75f159c8865ab2ddf6a67cda3953fcb1d12e86655dcca2c7e",
+        "payload_files": 51
+      },
+      {
+        "archive": "free_article_import-10.x.tar",
+        "sha256": "8fca5aa2f7655cf6833ec91f02891767e7942a447574f084317de047edcc5f49",
+        "payload_files": 3
+      },
+      {
+        "archive": "gallery_syndication-10.x.tar",
+        "sha256": "af7833d36507a0d233ae6300e5f9e2ad38cf4d94e452a507c52f4fd5b3e3ed67",
+        "payload_files": 22
+      },
+      {
+        "archive": "getid3-10.x.tar",
+        "sha256": "16cb437c32cc8a44d82974ca249d5df75dc5e7e103fbbafbe104cf41811febee",
+        "payload_files": 86
+      },
+      {
+        "archive": "image_syndication-10.x.tar",
+        "sha256": "955901963fc2e780a8404845277d08d463f5e948ed0a64a1bdcbf985b9077653",
+        "payload_files": 39
+      },
+      {
+        "archive": "less-10.x.tar",
+        "sha256": "b0194b7a94478075a909ad789442c2757eae27d291066e520cbb75be5ae342de",
+        "payload_files": 87
+      },
+      {
+        "archive": "locations_catalogues-10.x.tar",
+        "sha256": "bde3e0b925879e569f505193016939aa50e2d7ccd95af32efd079d5777f12b75",
+        "payload_files": 7
+      },
+      {
+        "archive": "multi_domain_login-10.x.tar",
+        "sha256": "0a3b0d9d8a1369a1010566527ceeeec6522684a33db28d5dc0d7057740cd529e",
+        "payload_files": 3
+      },
+      {
+        "archive": "nested_cpf_csv_lists-10.x.tar",
+        "sha256": "c41aff411cd3343e520a9866730a16fd1577f9df38aef0aa9719f40924fc4d3c",
+        "payload_files": 5
+      },
+      {
+        "archive": "openid-10.x.tar",
+        "sha256": "dd9192ba762ef9996d9a99a909526f0744cc5bc172a8d9ead831b061d6ff0003",
+        "payload_files": 12
+      },
+      {
+        "archive": "sortable_tables-10.x.tar",
+        "sha256": "f8cd33efbe4256b88f3d4d59f8d415646e270335cf4bf74cfb367289a1f63569",
+        "payload_files": 13
+      },
+      {
+        "archive": "testing_platform-10.x.tar",
+        "sha256": "5116adbcd249f4321fbdb7f420d72b30979fcbb2e40935d906289ca21c8f7943",
+        "payload_files": 462
+      },
+      {
+        "archive": "theme_debug-10.x.tar",
+        "sha256": "0e1f0b2185ddd389ce680a6c57802d88aef07efe0b2bfce3a698e9c413592d04",
+        "payload_files": 5
+      },
+      {
+        "archive": "trickstr-10.x.tar",
+        "sha256": "e9fc75ba5b0b40e5907b1c32fd89d5e16a5dd0a32bbcca33dd2afddd370383c4",
+        "payload_files": 17
+      },
+      {
+        "archive": "twitter_support-10.x.tar",
+        "sha256": "3ae1bcb501b20aa731591272a5d5c795adf5ede05ed44940a2fbf297471d0c27",
+        "payload_files": 10
+      },
+      {
+        "archive": "user_simple_csv_sync-10.x.tar",
+        "sha256": "910d04a1ee7349121fa6ebcfa4b05cee8267257fdb0e1a4aa3c77be1c40e968f",
+        "payload_files": 9
+      },
+      {
+        "archive": "webdav-10.x.tar",
+        "sha256": "ed88771fa1858d915a27d04ce3a77032da6e902bf277dc83efbc35f8b02a4414",
+        "payload_files": 170
+      }
+    ],
+    "guard_manifest_sha256": "16e4229919635518698054ae988761770d8caa7ffb79a003d5e283b26ecebc28",
+    "installed_inventory_sha256": null,
+    "version": "2026.11.1-alpha.22",
+    "publication_status": "sanitized_source_tree_published_on_audit_branch"
   },
   "environment": {
     "site": null,
     "php_versions": {
-      "8.2": null,
+      "8.2": "8.2.36",
       "8.3": null,
       "8.4": null,
       "8.5": null
     },
     "database": null,
-    "sapi": null,
+    "sapi": "FPM/FastCGI (verified for PHP 8.2.36 only)",
     "extensions": null,
-    "backup_reference": null,
-    "restore_verified": null
+    "backup_reference": "server-private-backup-reference-withheld",
+    "restore_verified": false,
+    "isolated_database_restore_verified": true,
+    "restore_evidence": "php-backup-verification-2026-11-21.json",
+    "runtime_evidence": "php82-web-runtime-review-2026-11-21.json"
   },
   "status_values": [
     "not_run",
@@ -34,10 +145,11 @@
   ],
   "pass_rule": "Record the exact package/environment, executed procedure, expected and actual outcome, fixture identifiers, diagnostic capture and durable evidence. CLI probes do not mark a full CMS workflow passed.",
   "scope_gates": {
-    "F03": "Locale/platform formatter fallback remains open.",
+    "F03": "Approved temporary deprecation exception for remaining locale/platform/custom-format strftime fallback. Preserve legacy output; track full replacement in php-date-fallback-replacement.md. Not a universal deprecation-free claim.",
     "F04": "Approved deprecation exception for legacy assertion registration; normal logging/CMS acceptance remains required.",
-    "F13_R04": "Tracker/support-credits excluded from maintained publication by approved policy; source retained. Local core and 20 audit-owned addon inventories verified; final signed/catalogue acceptance remains under R06.",
-    "R02_R03": "Broader runtime reachability and input review remain open."
+    "F13_R04": "Tracker/support-credits excluded from maintained publication by approved policy; source retained. Candidate inventories verified for core and 21 addons; final signed/catalogue acceptance remains under R06.",
+    "R02_R03": "Broader runtime reachability and input review remain open.",
+    "EXCEL_SUPPORT": "As of 2026-11-26, excel_support is excluded from Extended release builds pending a secure, tested rewrite tracked in #72. Retained source and historical alpha.22 package inventory are reference evidence; existing installations and user data are not removed."
   },
   "cases": [
     {
@@ -160,10 +272,10 @@
       "results": {
         "8.2": {
           "status": "not_run",
-          "evidence": null,
+          "evidence": "php82-web-runtime-review-2026-11-21.json",
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": "Partial execution: dashboard, addon page and authenticated homepage rendered with empty application/PHP-FPM/Apache log deltas. Outbound update request trace and upgrade-link check outstanding; full workflow remains not_run."
         },
         "8.3": {
           "status": "not_run",
@@ -196,11 +308,14 @@
       "caution": "Use fixture content with recorded IDs; restore or remove only the recorded fixtures.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php82-news-workflow-2026-11-21.json (also references Comcode evidence)",
+          "diagnostics": "Application, PHP-FPM and Apache log deltas empty during each content workflow; no rotation.",
+          "fixture_ids": [
+            ":audit-alpha22-php82-fixture",
+            "news:13"
+          ],
+          "notes": "Administrative Comcode and unvalidated news create/preview/save/edit and Unicode rendering passed, including cold and refreshed rendering after cache clears. Retained fixtures for cross-version checks; publication/notification delivery outside this case."
         },
         "8.3": {
           "status": "not_run",
@@ -233,11 +348,15 @@
       "caution": "Use test-only media; inspect actual helper behavior before execution.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php82-image-workflow-2026-11-21.json",
+          "diagnostics": "Application, PHP-FPM and Apache log deltas empty, unrotated.",
+          "fixture_ids": [
+            "media-folder:/audit-alpha22-images",
+            ":audit_image_processing",
+            "source-fixtures:alpha22-images-php82"
+          ],
+          "notes": "Real multipart PNG/JPEG/GIF upload, media thumbnails, web CMS 80x60 resize/80x80 crop, HTTPS original-byte comparisons and downloaded dimension/pixel checks passed. Extension permission blocker resolved by user."
         },
         "8.3": {
           "status": "not_run",
@@ -271,10 +390,12 @@
       "results": {
         "8.2": {
           "status": "not_run",
-          "evidence": null,
+          "evidence": "php82-search-observations-2026-11-21.json",
           "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "fixture_ids": [
+            "news:13"
+          ],
+          "notes": "Exact revised marker found and old marker absent. Ordinary revised returns no UI results; direct MyISAM full-text matches it in boolean mode but not natural-language mode on a two-row table. Rendered café is stored as caf&eacute; and boolean full-text matches eacute rather than café. F16 remains open; full case remains not_run."
         },
         "8.3": {
           "status": "not_run",
@@ -311,7 +432,7 @@
           "evidence": null,
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": "Earlier preflight found the cron service active and inferred a five-minute test-site bridge schedule. A 2026-11-24 recheck did not substantiate that attribution; see the correction in php-workflow-acceptance.md. A disposable hook invoked twice via the web bridge with limit_hook recorded two runs; the hook and marker were removed and their absence verified. This confirms the selected web invocation, not the system schedule firing, failure reporting, diagnostics, or the complete W08 case. Admin Zone required session reconfirmation. Follow-up: system journal contains recent entries launching the site cron bridge; these establish launch, not completion. Optional Composr cron log was absent. Failure reporting remains untested. Isolated CLI harness using extracted bridge and stubbed dependencies: an intentionally thrown exception retained the simulated hook lock and skipped the finished marker on PHP 8.2, 8.3 and 8.5. Full CMS reporting and database persistence are unverified. Follow-up issue #61. On 2026-11-24 the site dashboard showed the scheduler setup task; crond was active, but the site's last_cron and start/finish marker timestamps were 2026-11-22 08:50:51 UTC. No explicit test-site document-root or domain bridge entry was found in the inspected system cron files, and recent bridge command log entries matched other paths. Indirect wrappers or systemd timers have not been ruled out. No full cron hook or schedule change was made; W08 remains not_run."
         },
         "8.3": {
           "status": "not_run",
@@ -348,14 +469,14 @@
           "evidence": null,
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": "Partial isolated CLI probe only: extracted installed mail_wrap, is_temp_file and attachment-cleanup functions with stubbed environment and no_email_output enabled. Temp and safe-mode-temp fixtures were removed; an ordinary attachment was retained; mail_wrap returned false. Exit 0, no stderr. No message sent. Full CMS web path, notification mode, message composition, queue failure and local MTA handoff remain untested. Isolated CLI probe of installed mail queue hook with stub database and sender: only the simulated successful row was marked sent; a simulated failure and malformed recipient row were not updated. Exit 0 with no stderr. No real queue records or delivery were used. Read-only host preflight found Postfix active and sendmail present; this is not a handoff test."
         },
         "8.3": {
           "status": "not_run",
           "evidence": null,
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": "Partial isolated CLI probe only: extracted installed mail_wrap, is_temp_file and attachment-cleanup functions with stubbed environment and no_email_output enabled. Temp and safe-mode-temp fixtures were removed; an ordinary attachment was retained; mail_wrap returned false. Exit 0, no stderr. No message sent. Full CMS web path, notification mode, message composition, queue failure and local MTA handoff remain untested. Isolated CLI probe of installed mail queue hook with stub database and sender: only the simulated successful row was marked sent; a simulated failure and malformed recipient row were not updated. Exit 0 with no stderr. No real queue records or delivery were used."
         },
         "8.4": {
           "status": "not_run",
@@ -369,7 +490,7 @@
           "evidence": null,
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": "Partial isolated CLI probe only: extracted installed mail_wrap, is_temp_file and attachment-cleanup functions with stubbed environment and no_email_output enabled. Temp and safe-mode-temp fixtures were removed; an ordinary attachment was retained; mail_wrap returned false. Exit 0, no stderr. No message sent. Full CMS web path, notification mode, message composition, queue failure and local MTA handoff remain untested. Isolated CLI probe of installed mail queue hook with stub database and sender: only the simulated successful row was marked sent; a simulated failure and malformed recipient row were not updated. Exit 0 with no stderr. No real queue records or delivery were used."
         }
       }
     },
@@ -381,32 +502,32 @@
       "caution": "Static guard helper is supplementary; record installed-addon list before and after.",
       "results": {
         "8.2": {
-          "status": "not_run",
+          "status": "fail",
           "evidence": null,
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": "Read-only baseline before lifecycle testing: installed addon name/version query returned 71 rows; sorted tab-separated output SHA-256 4dd9afa90727a94508d907892dc9844222516b9f86251c6a0d8f140b0496ae14. Admin Zone requires session reconfirmation. No addon lifecycle operation performed; catalogue/trust and preservation checks remain pending. Admin session restored; signed catalogue showed two verified sources with four addons each. Mirror Better Mail download reached legacy file review with script warning; cancelled without installing. Post-cancellation installed-addon count and name/version SHA-256 matched the preflight baseline. Lifecycle, trust rejection, installation and uninstall remain untested. Verified mirror GeSHi installation succeeded, but stock uninstall failed on missing requires key in ai_agent_builder registry dependency array. Temporary normalization of empty arrays plus diagnostic invalid-shape guard allowed uninstall. Original addons2.php restored and hash matched; GeSHi main files absent and 71-addon name/version inventory hash returned to baseline. Local proposed normalization passed PHP 8.2/8.3/8.5 lint but differs from temporary diagnostic variant and still needs dependency-preservation and exact-change integration tests. Track #62; trust rejection still pending. Follow-up isolated CLI test of the exact proposed function with stubbed registry and database: empty and absent dependency declarations no longer warn; a registry-declared dependent and a database-declared dependent were both returned, and an unrelated requirement was excluded on PHP 8.2, 8.3 and 8.5. Site source remains restored. Existing prior prototype evidence covered invalid signature isolation, but this does not prove rejection on the current candidate. Exact proposed change was temporarily applied to the existing PHP 8.2 test site: verified mirror GeSHi download and installation succeeded, and the normal uninstall review and removal succeeded with ai_agent_builder present. The original source was restored and verified by hash, GeSHi main files were absent, and the 71-row addon name/version inventory SHA-256 matched the baseline. This tests the proposed fix, not the unchanged installed candidate; current-candidate trust rejection remains pending. Isolated CLI test against installed catalogue browser, validator and signature verifier (their SHA-256 hashes match the current checkout): a valid signed fixture was available while separately tampered, expired and untrusted-key sources were unavailable and contributed no addons. PHP 8.2, 8.3 and 8.5 exited 0 without stderr. Fixtures used temporary files and ephemeral keys, then were removed. This does not exercise the CMS web controller, high-water approval, transport, archive digest rejection, or installation workflow under rejection. Further isolated CLI checks against installed high-water approval and package preflight code (hashes matched the development checkout) passed on PHP 8.2, 8.3 and 8.5: initial and repeated approval, newer replacement, rejection of older or equal-time changed catalogues, and rejection of a previously approved snapshot after advancement; valid TAR accepted and incorrect digest, wrong addon identity, traversal path, duplicate path, symlink and duplicate name metadata rejected. Used ephemeral signing keys, protected temporary state and generated archives, all cleaned up. No network transport, web controller, actual staging or extraction was exercised. Isolated PHP 8.2/8.3/8.5 CLI probe of temporary copies of current checkout confirmation, TAR reader, package preflight and URL/IP policy code: valid confirmation succeeded; wrong administrator, unreviewed selection, token reuse and modified archive were rejected; cancellation consumed its token. HTTPS URL validation rejected HTTP, credentials, IP literal, local hostname, nonstandard port and fragment; IP checks rejected loopback, private, carrier NAT, documentation and 6to4 examples while accepting a public IPv4 example. All exited 0 with empty stderr. Harness stubbed CMS loader and INI parsing; no network fetch, CMS authentication/CSRF controller, installed-site code verification or extraction was tested. Live CLI transport test using installed site code and the published mirror_download_fixture catalogue entry: on PHP 8.2, 8.3 and 8.5 the HTTPS fetch and package verification succeeded; using a deliberately incorrect expected digest rejected the download and left the temporary download directory empty; a 64-byte transport limit likewise rejected and cleaned up. Temporary scripts and directories were removed. The harness read the fixture entry directly and did not independently verify its catalogue signature or execute the authenticated web controller or installer; those are separate checks. Authenticated PHP 8.2 Admin Zone check: selected the verified GitHub-pilot Better Mail entry, reached the stock file review and cancelled successfully. Returning to the cached review and submitting cancellation again produced the generic local-addon error rather than another success, consistent with the one-time token being consumed; the CMS error log recorded \"Confirmation is unavailable\", confirming that the consumed confirmation was rejected. The user-opened stack trace showed the generic error wrapper rather than the original exception. A pre-existing staged archive may have been reused, so this does not establish a fresh GitHub download. No installation was submitted. Fresh CLI GitHub Release download test on PHP 8.2, 8.3 and 8.5: installed transport and package verifier fetched Better Mail into a new temporary directory and accepted the matching digest; repeating with an intentionally incorrect digest failed and removed the download. All versions exited 0 with no stderr; temporary fixtures were removed. The harness read the latest on-disk GitHub-pilot catalogue directly without signature/high-water verification, and did not exercise the web controller or installation. On techie75, the hub component runner completed on PHP 8.2.36 CLI with cURL and Sodium: all 66 unittest cases passed with no skips, followed by successful standalone local preflight checks; runner exit 0. Python 3.11.13 with cryptography 50.0.2 and jsonschema 4.26.0 ran in an isolated temporary environment. The transfer checksum matched; staged files, generated fixtures and the Python environment were removed. Tests used copies of the current development working trees, including uncommitted publisher verifier changes. This does not establish live CMS, installed-candidate or final-package acceptance."
         },
         "8.3": {
           "status": "not_run",
           "evidence": null,
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": "Partial isolated catalogue trust probe only. Isolated CLI test against installed catalogue browser, validator and signature verifier (their SHA-256 hashes match the current checkout): a valid signed fixture was available while separately tampered, expired and untrusted-key sources were unavailable and contributed no addons. PHP 8.2, 8.3 and 8.5 exited 0 without stderr. Fixtures used temporary files and ephemeral keys, then were removed. This does not exercise the CMS web controller, high-water approval, transport, archive digest rejection, or installation workflow under rejection. Further isolated CLI checks against installed high-water approval and package preflight code (hashes matched the development checkout) passed on PHP 8.2, 8.3 and 8.5: initial and repeated approval, newer replacement, rejection of older or equal-time changed catalogues, and rejection of a previously approved snapshot after advancement; valid TAR accepted and incorrect digest, wrong addon identity, traversal path, duplicate path, symlink and duplicate name metadata rejected. Used ephemeral signing keys, protected temporary state and generated archives, all cleaned up. No network transport, web controller, actual staging or extraction was exercised. Isolated PHP 8.2/8.3/8.5 CLI probe of temporary copies of current checkout confirmation, TAR reader, package preflight and URL/IP policy code: valid confirmation succeeded; wrong administrator, unreviewed selection, token reuse and modified archive were rejected; cancellation consumed its token. HTTPS URL validation rejected HTTP, credentials, IP literal, local hostname, nonstandard port and fragment; IP checks rejected loopback, private, carrier NAT, documentation and 6to4 examples while accepting a public IPv4 example. All exited 0 with empty stderr. Harness stubbed CMS loader and INI parsing; no network fetch, CMS authentication/CSRF controller, installed-site code verification or extraction was tested. Live CLI transport test using installed site code and the published mirror_download_fixture catalogue entry: on PHP 8.2, 8.3 and 8.5 the HTTPS fetch and package verification succeeded; using a deliberately incorrect expected digest rejected the download and left the temporary download directory empty; a 64-byte transport limit likewise rejected and cleaned up. Temporary scripts and directories were removed. The harness read the fixture entry directly and did not independently verify its catalogue signature or execute the authenticated web controller or installer; those are separate checks. Fresh CLI GitHub Release download test on PHP 8.2, 8.3 and 8.5: installed transport and package verifier fetched Better Mail into a new temporary directory and accepted the matching digest; repeating with an intentionally incorrect digest failed and removed the download. All versions exited 0 with no stderr; temporary fixtures were removed. The harness read the latest on-disk GitHub-pilot catalogue directly without signature/high-water verification, and did not exercise the web controller or installation. On techie75, the hub component runner completed on PHP 8.3.37 CLI with cURL and Sodium: all 66 unittest cases passed with no skips, followed by successful standalone local preflight checks; runner exit 0. Python 3.11.13 with cryptography 50.0.2 and jsonschema 4.26.0 ran in an isolated temporary environment. The transfer checksum matched; staged files, generated fixtures and the Python environment were removed. Tests used copies of the current development working trees, including uncommitted publisher verifier changes. This does not establish live CMS, installed-candidate or final-package acceptance."
         },
         "8.4": {
           "status": "not_run",
           "evidence": null,
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": "Partial offline PHP 8.4.27 CLI coverage against the current development checkout: existing hub browser (6 tests), transport URL/IP (2 substantive checks; the fetch-level localhost check was later identified as a false pass when cURL was missing), package identity (9), registry hardening (3), and registry trust (1) suites passed, plus the manual local-preflight script (valid TAR, checksum and traversal rejection, signed-manifest validation and wrong-source rejection). Tests ran from a temporary copy of the hub tests with the CMS directory pointing at this checkout. This does not test PHP 8.4 web runtime, live transport, CMS integration or addon lifecycle; full workflow remains not run. Further PHP 8.4.27 CLI harnesses passed: local addon controller (mocked CMS, stock preview and installer), catalogue high-water approval, signed registry approval, and registry Admin Zone review/confirmation dispatch (expected protection failures emitted to stderr). Registry-store encoding passed; MariaDB tests explicitly skipped because no test DSN was supplied. A generated disposable TAR and temporary state were removed. These are isolated controller/security checks, not live CMS lifecycle or database acceptance. Full hub Python unittest discovery on a temporary copy of the current hub working tree and current CMS checkout with PHP 8.4.27: 66 discovered, 65 passed, one skipped. PHP sodium was loaded but PHP cURL was absent. The localhost fetch test was corrected to skip without cURL and require the expected hostname rejection with cURL; the earlier run counted this test as passing for the wrong reason. The complete prescribed component runner was not run because it requires cURL. Publisher and package checks used generated fixtures, not final release artifacts. Hub working tree included uncommitted publisher verifier work. Follow-up on techie75 with Remi PHP 8.4.28 CLI: cURL loaded; Sodium reported absent. Using temporary copies of the current checkout transport and package preflight code, localhost was rejected for the expected hostname reason, the known mirror fixture downloaded and passed its expected hash, a deliberately incorrect hash was rejected and cleaned up, and an oversized response was rejected and cleaned up. All checks exited 0 without stderr; temporary files were removed. This did not verify the actual Python unittest on the server, the installed-site copies, catalogue signature, GitHub download or CMS web runtime. Server CLI Sodium absence remains a configuration limitation for signature checks. After operator installed Sodium, techie75 Remi PHP 8.4.28 CLI reported both cURL and Sodium loaded. Isolated temporary copies of the development catalogue browser, verifier, validator and transport accepted a generated valid Ed25519 signature, isolated a tampered source as unavailable, and rejected a localhost fetch for the expected hostname reason with cURL loaded. Exit 0, empty stderr; temporary files removed. This was not a full web or release acceptance run. A larger copied test-batch attempt lost its terminal connection and produced no test result. Retried the larger component batch on techie75 with Remi PHP 8.4.28 CLI, cURL and Sodium enabled: all 28 tests passed with no skips. The seven suites covered catalogue browsing, transport and DNS policy, package identity, registry hardening and trust, and snapshots. Tests used temporary copies of the current development files and generated fixtures; the transfer checksum matched and temporary files were removed. This does not establish installed-site or end-to-end addon lifecycle acceptance. On techie75 the prescribed hub component runner subsequently completed with PHP 8.4.28, cURL and Sodium, and an isolated Python 3.11.13 environment with cryptography and jsonschema: 66 unittest cases passed with no skips, followed by successful standalone local preflight checks; runner exit 0. PHP lint covered the staged Extended PHP files and Admin Zone module. The transfer checksum matched; staged files, generated fixtures and the Python environment were removed. Initial attempts used Python 3.9, then Python 3.11 without jsonschema, and failed for test-environment dependencies; neither constitutes a PHP failure. Tests used the current development working trees, including uncommitted publisher verifier changes, not a final release or installed-site copy. Full live CMS addon lifecycle remains not run."
         },
         "8.5": {
           "status": "not_run",
           "evidence": null,
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": "Partial isolated catalogue trust probe only. Isolated CLI test against installed catalogue browser, validator and signature verifier (their SHA-256 hashes match the current checkout): a valid signed fixture was available while separately tampered, expired and untrusted-key sources were unavailable and contributed no addons. PHP 8.2, 8.3 and 8.5 exited 0 without stderr. Fixtures used temporary files and ephemeral keys, then were removed. This does not exercise the CMS web controller, high-water approval, transport, archive digest rejection, or installation workflow under rejection. Further isolated CLI checks against installed high-water approval and package preflight code (hashes matched the development checkout) passed on PHP 8.2, 8.3 and 8.5: initial and repeated approval, newer replacement, rejection of older or equal-time changed catalogues, and rejection of a previously approved snapshot after advancement; valid TAR accepted and incorrect digest, wrong addon identity, traversal path, duplicate path, symlink and duplicate name metadata rejected. Used ephemeral signing keys, protected temporary state and generated archives, all cleaned up. No network transport, web controller, actual staging or extraction was exercised. Isolated PHP 8.2/8.3/8.5 CLI probe of temporary copies of current checkout confirmation, TAR reader, package preflight and URL/IP policy code: valid confirmation succeeded; wrong administrator, unreviewed selection, token reuse and modified archive were rejected; cancellation consumed its token. HTTPS URL validation rejected HTTP, credentials, IP literal, local hostname, nonstandard port and fragment; IP checks rejected loopback, private, carrier NAT, documentation and 6to4 examples while accepting a public IPv4 example. All exited 0 with empty stderr. Harness stubbed CMS loader and INI parsing; no network fetch, CMS authentication/CSRF controller, installed-site code verification or extraction was tested. Live CLI transport test using installed site code and the published mirror_download_fixture catalogue entry: on PHP 8.2, 8.3 and 8.5 the HTTPS fetch and package verification succeeded; using a deliberately incorrect expected digest rejected the download and left the temporary download directory empty; a 64-byte transport limit likewise rejected and cleaned up. Temporary scripts and directories were removed. The harness read the fixture entry directly and did not independently verify its catalogue signature or execute the authenticated web controller or installer; those are separate checks. Fresh CLI GitHub Release download test on PHP 8.2, 8.3 and 8.5: installed transport and package verifier fetched Better Mail into a new temporary directory and accepted the matching digest; repeating with an intentionally incorrect digest failed and removed the download. All versions exited 0 with no stderr; temporary fixtures were removed. The harness read the latest on-disk GitHub-pilot catalogue directly without signature/high-water verification, and did not exercise the web controller or installation. On techie75, the hub component runner completed on PHP 8.5.13 CLI with cURL and Sodium: all 66 unittest cases passed with no skips, followed by successful standalone local preflight checks; runner exit 0. Python 3.11.13 with cryptography 50.0.2 and jsonschema 4.26.0 ran in an isolated temporary environment. The transfer checksum matched; staged files, generated fixtures and the Python environment were removed. Tests used copies of the current development working trees, including uncommitted publisher verifier changes. This does not establish live CMS, installed-candidate or final-package acceptance."
         }
       }
     },
@@ -418,33 +539,59 @@
       "caution": "Include awards/realtime_rain absent-addon warning reproduction as a tracked finding, not a hidden pass.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w11-less-alpha25-2026-11-28.json",
+          "diagnostics": "Final LESS runtime window: application/site PHP logs unchanged; no PHP diagnostics in seven-log window. FPM lifecycle notices and Apache switch-window backend socket entries recorded separately. See linked JS/image-cache evidence for their respective windows.",
+          "fixture_ids": [
+            "w11_less_alpha25_1128/w11_probe_82_v2 (archived and removed after batch)"
+          ],
+          "notes": "Comcode cache-clear first render and refresh passed; full LESS/theme and absent-addon image warning procedures remain outstanding. On 2026-11-22 the test site cleanup tool successfully cleared only theme-image mappings and template cache. The News Site homepage and Admin Dashboard displayed expected content on subsequent requests and refresh, without visible awards or realtime_rain warnings on those pages. The Admin Zone had rendered the cleanup success page before its dashboard request, so the dashboard was not necessarily the first admin request after clearing. No log-delta capture or LESS compilation verification was performed. A direct browser request for generated CSS was blocked by the browser client; stylesheet delivery and visual styling after this clear were not verified. This does not reproduce the previously observed optional-addon warning or complete W11. Focused isolated CLI LESS arithmetic probe on techie75 found dynamic-property deprecations in baseline operands on PHP 8.2-8.5. Declaring the shared operand flag in development code removed the captured diagnostics, and seven fixture outputs were byte-identical before and after on all four versions. This is not full CMS web LESS compilation; the changed library is not deployed to the test site. See php-less-operand-review-2026-11-22.json (F17). A subsequent browser screenshot of the test-site homepage showed its theme visibly styled after the prior cache clear. This visual check does not verify LESS compilation or establish that every stylesheet loaded. Extended isolated LESS CLI probe: 22 fixtures plus direct ARGB conversion produced byte-identical output before and after the F17-F19 changes on all four PHP versions; post-fix stderr was empty and the focused regression passed in a stub framework. Includes color functions, media queries, selector extension and directives. These are not full CMS web or package acceptance checks. On alpha.24, installed locally built reviewed LESS addon (host TAR SHA-256 4cce02bae83902cb6df1d5f0a122035e7818cfa2bc7792ed4b9ed42a9e546bdd; all 87 payload files matched). On PHP 8.2 FPM, authenticated Commandr exercised the installed ILess parser and CMS _do_template LESS compilation using an isolated temporary theme; expected fixture output and zero captured warning/deprecation diagnostics were reported, and temporary theme cleanup succeeded. See php-workflow-acceptance.md W15 entry for runtime versions, broader diagnostics, initial harness error, and Apache switch-window entries. This is partial evidence: normal stylesheet delivery/cache behavior, remaining addons, external integrations and final signed package acceptance are not established. Alpha.24 with locally installed LESS: authenticated CMS Commandr initiated HTTPS requests to the normal stylesheet endpoint for a unique temporary theme. Cold cache returned expected compiled CSS; repeat response matched, and inode/timestamps/hash remained unchanged on a later request. With smart decaching enabled, editing the fixture LESS returned the expected changed CSS. Fixture theme and generated files were removed. Browser navigation to the endpoint was blocked by the client, so this is HTTP/FPM evidence, not browser-rendered acceptance. The scoped application, site PHP, Apache and PHP 8.2 FPM logs had zero new bytes with intact baselines. See the W15 stylesheet entry in php-workflow-acceptance.md. Alpha.24: isolated CSS HTTP/FPM test with a LESS import on PHP 8.2 returned expected cold/repeat/modified results, reused fixture cache and removed its unique theme. CMS theme-image and template caches were cleared and front-end/Admin Dashboard loaded and refreshed on each runtime. PHP 8.5 dashboard exposed core null-offset deprecations in global3.php; see #69 and the W11 entry in php-workflow-acceptance.md. PHP 8.5 test harness curl_close deprecations were harness-only and the corrected test passed. Initial multi-version log baseline was lost; a later PHP 8.2 cache-clear window was clean. No browser stylesheet response or full W15 addon suite is claimed. On 2026-11-28, actual Commandr phpinfo was retested on alpha.25 with a temporary, hash-checked #98 correction: line wrapping had corrupted embedded logo attributes independently of #71. The command rendered successfully on PHP 8.2.36/8.3.37/8.4.28/8.5.13 FPM with no displayed diagnostics. Application/site PHP/Apache log deltas were empty and FPM additions were lifecycle notices only. Eight synthetic checks and lint passed per runtime. Fix c4df45aa37e3ba490bcfccb97578af3442e38465 is pushed; evidence php-w11-phpinfo-2026-11-28.json. Original alpha.25 hook, PHP8.2 and all seven protected hashes verified after restoration. Wider W11 and #70 normal cache-rebuild acceptance remain outstanding; status is not promoted by this focused test. On 2026-11-28, alpha.25 normal JavaScript cache rebuild acceptance for #70 passed on PHP8.2.36/8.3.37/8.4.28/8.5.13 FPM. Normal template cache clear, authenticated homepage/Admin Dashboard first render and refresh were free of visible PHP diagnostics. Each pass regenerated 15 JS files; all 25 cold files were reused unchanged on refresh and had matching hashes across runtimes. HTTPS static checks returned 200 with matching bytes for all 25 files. Application/site PHP logs were unchanged; FPM had only lifecycle notices. Eight Apache backend socket connection lines consistent with runtime switches are recorded separately. PHP8.2 restored, timer inactive, protected files verified. Evidence php-w11-js-cache-2026-11-28.json (5e97dcf83ddd798081b0de278cf399b1a4296294). This supersedes the pending #70 cache-rebuild retest note, while full W11 theme/LESS/absent-addon-image acceptance remains incomplete. On 2026-11-28, issue #1's specifically reported Extended addon repositories page was retested on alpha.25 with awards and realtime_rain independently confirmed absent on PHP8.2.36/8.3.37/8.4.28/8.5.13 FPM. After normal image-mapping and template-cache cleanup, the next full-page load and refresh displayed the signed catalogue without missing-image or PHP diagnostics. Application/site PHP logs were unchanged; FPM had lifecycle notices and Apache switch-window socket entries were recorded separately. PHP8.2 restored; timer inactive and protected hashes verified. Evidence php-w11-missing-images-2026-11-28.json (5bfac485703df1e92d3e0105512e03882e4c72f7). Historical awarded public-page trigger remains unspecified, so not reproduced is not treated as a general fix or full W11 pass. Current W11 result promoted to PASS for the normal tested theme/cache PHP-compatibility procedure on alpha.25. Actual LESS import/arithmetic/negation/mixin/nesting/media compilation, unchanged-cache repeat and changed-source recompilation after targeted CMS cache clearing passed on PHP8.2.36/8.3.37/8.4.28/8.5.13 FPM (18 fixture assertions and 3 HTTPS sheet.php requests per runtime). All 87 installed LESS payload files match current audit source; final runtime logs contain no new PHP diagnostics. Earlier JS-cache report covers normal template clear and homepage/Admin Dashboard first renders/refreshes on all four runtimes; absent-addon report covers #1's named Extended addon page. The historical failure and not_run notes above describe earlier candidates/partial passes, not this current result. Fixture setup corrections, Apache switch entries, explicit-cache-clear limitation, archive/cleanup and PHP8.2 restoration are recorded in the new report. This does not establish every theme, provider integration, unspecified awarded public-page trigger, #98 consolidated installation or R06 final-release acceptance."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w11-less-alpha25-2026-11-28.json",
+          "diagnostics": "Final LESS runtime window: application/site PHP logs unchanged; no PHP diagnostics in seven-log window. FPM lifecycle notices and Apache switch-window backend socket entries recorded separately. See linked JS/image-cache evidence for their respective windows.",
+          "fixture_ids": [
+            "w11_less_alpha25_1128/w11_probe_83_v2 (archived and removed after batch)"
+          ],
+          "notes": " Focused isolated CLI LESS arithmetic probe on techie75 found dynamic-property deprecations in baseline operands on PHP 8.2-8.5. Declaring the shared operand flag in development code removed the captured diagnostics, and seven fixture outputs were byte-identical before and after on all four versions. This is not full CMS web LESS compilation; the changed library is not deployed to the test site. See php-less-operand-review-2026-11-22.json (F17). Extended isolated LESS CLI probe: 22 fixtures plus direct ARGB conversion produced byte-identical output before and after the F17-F19 changes on all four PHP versions; post-fix stderr was empty and the focused regression passed in a stub framework. Includes color functions, media queries, selector extension and directives. These are not full CMS web or package acceptance checks. On alpha.24, installed locally built reviewed LESS addon (host TAR SHA-256 4cce02bae83902cb6df1d5f0a122035e7818cfa2bc7792ed4b9ed42a9e546bdd; all 87 payload files matched). On PHP 8.3 FPM, authenticated Commandr exercised the installed ILess parser and CMS _do_template LESS compilation using an isolated temporary theme; expected fixture output and zero captured warning/deprecation diagnostics were reported, and temporary theme cleanup succeeded. See php-workflow-acceptance.md W15 entry for runtime versions, broader diagnostics, initial harness error, and Apache switch-window entries. This is partial evidence: normal stylesheet delivery/cache behavior, remaining addons, external integrations and final signed package acceptance are not established. Alpha.24: isolated CSS HTTP/FPM test with a LESS import on PHP 8.3 returned expected cold/repeat/modified results, reused fixture cache and removed its unique theme. CMS theme-image and template caches were cleared and front-end/Admin Dashboard loaded and refreshed on each runtime. PHP 8.5 dashboard exposed core null-offset deprecations in global3.php; see #69 and the W11 entry in php-workflow-acceptance.md. PHP 8.5 test harness curl_close deprecations were harness-only and the corrected test passed. Initial multi-version log baseline was lost; a later PHP 8.2 cache-clear window was clean. No browser stylesheet response or full W15 addon suite is claimed. On 2026-11-28, actual Commandr phpinfo was retested on alpha.25 with a temporary, hash-checked #98 correction: line wrapping had corrupted embedded logo attributes independently of #71. The command rendered successfully on PHP 8.2.36/8.3.37/8.4.28/8.5.13 FPM with no displayed diagnostics. Application/site PHP/Apache log deltas were empty and FPM additions were lifecycle notices only. Eight synthetic checks and lint passed per runtime. Fix c4df45aa37e3ba490bcfccb97578af3442e38465 is pushed; evidence php-w11-phpinfo-2026-11-28.json. Original alpha.25 hook, PHP8.2 and all seven protected hashes verified after restoration. Wider W11 and #70 normal cache-rebuild acceptance remain outstanding; status is not promoted by this focused test. On 2026-11-28, alpha.25 normal JavaScript cache rebuild acceptance for #70 passed on PHP8.2.36/8.3.37/8.4.28/8.5.13 FPM. Normal template cache clear, authenticated homepage/Admin Dashboard first render and refresh were free of visible PHP diagnostics. Each pass regenerated 15 JS files; all 25 cold files were reused unchanged on refresh and had matching hashes across runtimes. HTTPS static checks returned 200 with matching bytes for all 25 files. Application/site PHP logs were unchanged; FPM had only lifecycle notices. Eight Apache backend socket connection lines consistent with runtime switches are recorded separately. PHP8.2 restored, timer inactive, protected files verified. Evidence php-w11-js-cache-2026-11-28.json (5e97dcf83ddd798081b0de278cf399b1a4296294). This supersedes the pending #70 cache-rebuild retest note, while full W11 theme/LESS/absent-addon-image acceptance remains incomplete. On 2026-11-28, issue #1's specifically reported Extended addon repositories page was retested on alpha.25 with awards and realtime_rain independently confirmed absent on PHP8.2.36/8.3.37/8.4.28/8.5.13 FPM. After normal image-mapping and template-cache cleanup, the next full-page load and refresh displayed the signed catalogue without missing-image or PHP diagnostics. Application/site PHP logs were unchanged; FPM had lifecycle notices and Apache switch-window socket entries were recorded separately. PHP8.2 restored; timer inactive and protected hashes verified. Evidence php-w11-missing-images-2026-11-28.json (5bfac485703df1e92d3e0105512e03882e4c72f7). Historical awarded public-page trigger remains unspecified, so not reproduced is not treated as a general fix or full W11 pass. Current W11 result promoted to PASS for the normal tested theme/cache PHP-compatibility procedure on alpha.25. Actual LESS import/arithmetic/negation/mixin/nesting/media compilation, unchanged-cache repeat and changed-source recompilation after targeted CMS cache clearing passed on PHP8.2.36/8.3.37/8.4.28/8.5.13 FPM (18 fixture assertions and 3 HTTPS sheet.php requests per runtime). All 87 installed LESS payload files match current audit source; final runtime logs contain no new PHP diagnostics. Earlier JS-cache report covers normal template clear and homepage/Admin Dashboard first renders/refreshes on all four runtimes; absent-addon report covers #1's named Extended addon page. The historical failure and not_run notes above describe earlier candidates/partial passes, not this current result. Fixture setup corrections, Apache switch entries, explicit-cache-clear limitation, archive/cleanup and PHP8.2 restoration are recorded in the new report. This does not establish every theme, provider integration, unspecified awarded public-page trigger, #98 consolidated installation or R06 final-release acceptance."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w11-less-alpha25-2026-11-28.json",
+          "diagnostics": "Final LESS runtime window: application/site PHP logs unchanged; no PHP diagnostics in seven-log window. FPM lifecycle notices and Apache switch-window backend socket entries recorded separately. See linked JS/image-cache evidence for their respective windows.",
+          "fixture_ids": [
+            "w11_less_alpha25_1128/w11_probe_84_v2 (archived and removed after batch)"
+          ],
+          "notes": " Focused isolated CLI LESS arithmetic probe on techie75 found dynamic-property deprecations in baseline operands on PHP 8.2-8.5. Declaring the shared operand flag in development code removed the captured diagnostics, and seven fixture outputs were byte-identical before and after on all four versions. This is not full CMS web LESS compilation; the changed library is not deployed to the test site. See php-less-operand-review-2026-11-22.json (F17). Extended isolated LESS CLI probe: 22 fixtures plus direct ARGB conversion produced byte-identical output before and after the F17-F19 changes on all four PHP versions; post-fix stderr was empty and the focused regression passed in a stub framework. Includes color functions, media queries, selector extension and directives. These are not full CMS web or package acceptance checks. Offline less and testing_platform addon TARs were generated from the working tree and passed local identity/hash preflight; the packaged regression passed against the extracted packaged LESS library on PHP 8.4.27 with a stub framework. A second build had identical file contents but different archive hashes because the generated addon.inf mtime changed. No addon was installed, signed or published; full web and release acceptance remain not run. The offline builder now supplies a fixed generated addon.inf timestamp via a backward-compatible optional core exporter parameter. Repeated less and testing_platform builds from the same source and filesystem metadata were byte-identical and passed addon identity/hash preflight; a legacy caller retained current-time behavior. This does not establish cross-machine reproducibility or live installation. On alpha.24, installed locally built reviewed LESS addon (host TAR SHA-256 4cce02bae83902cb6df1d5f0a122035e7818cfa2bc7792ed4b9ed42a9e546bdd; all 87 payload files matched). On PHP 8.4 FPM, authenticated Commandr exercised the installed ILess parser and CMS _do_template LESS compilation using an isolated temporary theme; expected fixture output and zero captured warning/deprecation diagnostics were reported, and temporary theme cleanup succeeded. See php-workflow-acceptance.md W15 entry for runtime versions, broader diagnostics, initial harness error, and Apache switch-window entries. This is partial evidence: normal stylesheet delivery/cache behavior, remaining addons, external integrations and final signed package acceptance are not established. Alpha.24: isolated CSS HTTP/FPM test with a LESS import on PHP 8.4 returned expected cold/repeat/modified results, reused fixture cache and removed its unique theme. CMS theme-image and template caches were cleared and front-end/Admin Dashboard loaded and refreshed on each runtime. PHP 8.5 dashboard exposed core null-offset deprecations in global3.php; see #69 and the W11 entry in php-workflow-acceptance.md. PHP 8.5 test harness curl_close deprecations were harness-only and the corrected test passed. Initial multi-version log baseline was lost; a later PHP 8.2 cache-clear window was clean. No browser stylesheet response or full W15 addon suite is claimed. On 2026-11-28, actual Commandr phpinfo was retested on alpha.25 with a temporary, hash-checked #98 correction: line wrapping had corrupted embedded logo attributes independently of #71. The command rendered successfully on PHP 8.2.36/8.3.37/8.4.28/8.5.13 FPM with no displayed diagnostics. Application/site PHP/Apache log deltas were empty and FPM additions were lifecycle notices only. Eight synthetic checks and lint passed per runtime. Fix c4df45aa37e3ba490bcfccb97578af3442e38465 is pushed; evidence php-w11-phpinfo-2026-11-28.json. Original alpha.25 hook, PHP8.2 and all seven protected hashes verified after restoration. Wider W11 and #70 normal cache-rebuild acceptance remain outstanding; status is not promoted by this focused test. On 2026-11-28, alpha.25 normal JavaScript cache rebuild acceptance for #70 passed on PHP8.2.36/8.3.37/8.4.28/8.5.13 FPM. Normal template cache clear, authenticated homepage/Admin Dashboard first render and refresh were free of visible PHP diagnostics. Each pass regenerated 15 JS files; all 25 cold files were reused unchanged on refresh and had matching hashes across runtimes. HTTPS static checks returned 200 with matching bytes for all 25 files. Application/site PHP logs were unchanged; FPM had only lifecycle notices. Eight Apache backend socket connection lines consistent with runtime switches are recorded separately. PHP8.2 restored, timer inactive, protected files verified. Evidence php-w11-js-cache-2026-11-28.json (5e97dcf83ddd798081b0de278cf399b1a4296294). This supersedes the pending #70 cache-rebuild retest note, while full W11 theme/LESS/absent-addon-image acceptance remains incomplete. On 2026-11-28, issue #1's specifically reported Extended addon repositories page was retested on alpha.25 with awards and realtime_rain independently confirmed absent on PHP8.2.36/8.3.37/8.4.28/8.5.13 FPM. After normal image-mapping and template-cache cleanup, the next full-page load and refresh displayed the signed catalogue without missing-image or PHP diagnostics. Application/site PHP logs were unchanged; FPM had lifecycle notices and Apache switch-window socket entries were recorded separately. PHP8.2 restored; timer inactive and protected hashes verified. Evidence php-w11-missing-images-2026-11-28.json (5bfac485703df1e92d3e0105512e03882e4c72f7). Historical awarded public-page trigger remains unspecified, so not reproduced is not treated as a general fix or full W11 pass. Current W11 result promoted to PASS for the normal tested theme/cache PHP-compatibility procedure on alpha.25. Actual LESS import/arithmetic/negation/mixin/nesting/media compilation, unchanged-cache repeat and changed-source recompilation after targeted CMS cache clearing passed on PHP8.2.36/8.3.37/8.4.28/8.5.13 FPM (18 fixture assertions and 3 HTTPS sheet.php requests per runtime). All 87 installed LESS payload files match current audit source; final runtime logs contain no new PHP diagnostics. Earlier JS-cache report covers normal template clear and homepage/Admin Dashboard first renders/refreshes on all four runtimes; absent-addon report covers #1's named Extended addon page. The historical failure and not_run notes above describe earlier candidates/partial passes, not this current result. Fixture setup corrections, Apache switch entries, explicit-cache-clear limitation, archive/cleanup and PHP8.2 restoration are recorded in the new report. This does not establish every theme, provider integration, unspecified awarded public-page trigger, #98 consolidated installation or R06 final-release acceptance."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w11-less-alpha25-2026-11-28.json",
+          "diagnostics": "Final LESS runtime window: application/site PHP logs unchanged; no PHP diagnostics in seven-log window. FPM lifecycle notices and Apache switch-window backend socket entries recorded separately. See linked JS/image-cache evidence for their respective windows.",
+          "fixture_ids": [
+            "w11_less_alpha25_1128/w11_probe_85_v2 (archived and removed after batch)"
+          ],
+          "notes": " Focused isolated CLI LESS arithmetic probe on techie75 found dynamic-property deprecations in baseline operands on PHP 8.2-8.5. Declaring the shared operand flag in development code removed the captured diagnostics, and seven fixture outputs were byte-identical before and after on all four versions. This is not full CMS web LESS compilation; the changed library is not deployed to the test site. See php-less-operand-review-2026-11-22.json (F17). Extended isolated LESS CLI probe: 22 fixtures plus direct ARGB conversion produced byte-identical output before and after the F17-F19 changes on all four PHP versions; post-fix stderr was empty and the focused regression passed in a stub framework. Includes color functions, media queries, selector extension and directives. These are not full CMS web or package acceptance checks. On alpha.24, installed locally built reviewed LESS addon (host TAR SHA-256 4cce02bae83902cb6df1d5f0a122035e7818cfa2bc7792ed4b9ed42a9e546bdd; all 87 payload files matched). On PHP 8.5 FPM, authenticated Commandr exercised the installed ILess parser and CMS _do_template LESS compilation using an isolated temporary theme; expected fixture output and zero captured warning/deprecation diagnostics were reported, and temporary theme cleanup succeeded. See php-workflow-acceptance.md W15 entry for runtime versions, broader diagnostics, initial harness error, and Apache switch-window entries. This is partial evidence: normal stylesheet delivery/cache behavior, remaining addons, external integrations and final signed package acceptance are not established. Alpha.24: isolated CSS HTTP/FPM test with a LESS import on PHP 8.5 returned expected cold/repeat/modified results, reused fixture cache and removed its unique theme. CMS theme-image and template caches were cleared and front-end/Admin Dashboard loaded and refreshed on each runtime. PHP 8.5 dashboard exposed core null-offset deprecations in global3.php; see #69 and the W11 entry in php-workflow-acceptance.md. PHP 8.5 test harness curl_close deprecations were harness-only and the corrected test passed. Initial multi-version log baseline was lost; a later PHP 8.2 cache-clear window was clean. No browser stylesheet response or full W15 addon suite is claimed. A timed hash-checked temporary installation of the exact #69/#70/#71 candidates was exercised through authenticated Commandr on PHP 8.5.13 FPM: null, present and absent parent-key calls to the candidate web-standards parser completed without warnings. Application/site PHP/Apache logs had no appended bytes in the capture; FPM had restart notices. All three installed originals were restored and verified, and PHP 8.2 restored. This is focused web-executed regression evidence, not the complete W11 workflow or proof that Commandr phpinfo is fixed. A standalone probe was added and passed PHP 8.2–8.5 CLI. See php-workflow-acceptance.md. On 2026-11-28, actual Commandr phpinfo was retested on alpha.25 with a temporary, hash-checked #98 correction: line wrapping had corrupted embedded logo attributes independently of #71. The command rendered successfully on PHP 8.2.36/8.3.37/8.4.28/8.5.13 FPM with no displayed diagnostics. Application/site PHP/Apache log deltas were empty and FPM additions were lifecycle notices only. Eight synthetic checks and lint passed per runtime. Fix c4df45aa37e3ba490bcfccb97578af3442e38465 is pushed; evidence php-w11-phpinfo-2026-11-28.json. Original alpha.25 hook, PHP8.2 and all seven protected hashes verified after restoration. Wider W11 and #70 normal cache-rebuild acceptance remain outstanding; status is not promoted by this focused test. On 2026-11-28, alpha.25 normal JavaScript cache rebuild acceptance for #70 passed on PHP8.2.36/8.3.37/8.4.28/8.5.13 FPM. Normal template cache clear, authenticated homepage/Admin Dashboard first render and refresh were free of visible PHP diagnostics. Each pass regenerated 15 JS files; all 25 cold files were reused unchanged on refresh and had matching hashes across runtimes. HTTPS static checks returned 200 with matching bytes for all 25 files. Application/site PHP logs were unchanged; FPM had only lifecycle notices. Eight Apache backend socket connection lines consistent with runtime switches are recorded separately. PHP8.2 restored, timer inactive, protected files verified. Evidence php-w11-js-cache-2026-11-28.json (5e97dcf83ddd798081b0de278cf399b1a4296294). This supersedes the pending #70 cache-rebuild retest note, while full W11 theme/LESS/absent-addon-image acceptance remains incomplete. On 2026-11-28, issue #1's specifically reported Extended addon repositories page was retested on alpha.25 with awards and realtime_rain independently confirmed absent on PHP8.2.36/8.3.37/8.4.28/8.5.13 FPM. After normal image-mapping and template-cache cleanup, the next full-page load and refresh displayed the signed catalogue without missing-image or PHP diagnostics. Application/site PHP logs were unchanged; FPM had lifecycle notices and Apache switch-window socket entries were recorded separately. PHP8.2 restored; timer inactive and protected hashes verified. Evidence php-w11-missing-images-2026-11-28.json (5bfac485703df1e92d3e0105512e03882e4c72f7). Historical awarded public-page trigger remains unspecified, so not reproduced is not treated as a general fix or full W11 pass. Current W11 result promoted to PASS for the normal tested theme/cache PHP-compatibility procedure on alpha.25. Actual LESS import/arithmetic/negation/mixin/nesting/media compilation, unchanged-cache repeat and changed-source recompilation after targeted CMS cache clearing passed on PHP8.2.36/8.3.37/8.4.28/8.5.13 FPM (18 fixture assertions and 3 HTTPS sheet.php requests per runtime). All 87 installed LESS payload files match current audit source; final runtime logs contain no new PHP diagnostics. Earlier JS-cache report covers normal template clear and homepage/Admin Dashboard first renders/refreshes on all four runtimes; absent-addon report covers #1's named Extended addon page. The historical failure and not_run notes above describe earlier candidates/partial passes, not this current result. Fixture setup corrections, Apache switch entries, explicit-cache-clear limitation, archive/cleanup and PHP8.2 restoration are recorded in the new report. This does not establish every theme, provider integration, unspecified awarded public-page trigger, #98 consolidated installation or R06 final-release acceptance."
         }
+      },
+      "current_validation": {
+        "date": "2026-11-28",
+        "candidate": "2026.11.1-alpha.25",
+        "core_runtime_commit": "8f52f8ce5f31f09da4afc395b41f81d0c05e6d3e",
+        "upgrader_sha256": "40cbdb1b1c7010ac6efbd215a2a3d87acef68223c92240c7b64f5af375c7aa2f",
+        "less_payload": "87 installed files match audit 64a87bc77ef57ac1db3fc273c7a78735e13a31c9",
+        "scope": "Normal tested theme/cache PHP compatibility paths; multiple bounded web/FPM windows on the same installed candidate.",
+        "evidence": [
+          "php-w11-less-alpha25-2026-11-28.json",
+          "php-w11-js-cache-2026-11-28.json",
+          "php-w11-missing-images-2026-11-28.json"
+        ],
+        "separate_findings": [
+          "#1 unspecified awarded public-page reproduction is unproven; Extended addon page not reproduced.",
+          "#98 diagnostic hook correction verified temporarily but awaits consolidated deployment; outside normal theme/cache procedure."
+        ],
+        "historical_failure": "Earlier alpha.24 PHP8.5 #69/#70 failures are superseded for these tested paths by installed alpha.25 and the recorded web retests."
       }
     },
     {
@@ -456,10 +603,10 @@
       "results": {
         "8.2": {
           "status": "not_run",
-          "evidence": null,
+          "evidence": "php82-integrity-review-2026-11-21.json",
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": "Integrity scan executed without merges or cleanup. No bundled Extended files flagged unknown; existing custom float override retained and bundled debug-exit defect fixed in source for next batch. Complete diagnostics/fixture-preservation evidence pending."
         },
         "8.3": {
           "status": "not_run",
@@ -529,32 +676,48 @@
       "caution": "Use the configured database driver and record server/extension versions.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-workflow-acceptance.md",
+          "diagnostics": "Combined intact baseline: application and site PHP logs unchanged; FPM restart notices only; Apache recorded two refused FPM socket connections (four lines) in PHP-switch windows; later site requests succeeded.",
+          "fixture_ids": [
+            "news:13",
+            "news:18",
+            "news:22"
+          ],
+          "notes": "Partial supporting evidence from W05: the PHP 8.2 CMS created, read and edited retained unvalidated news fixture 13 and verified revision 2 persisted after cache clear. Delete, database failure handling, duplicate replay and explicit driver/server details for this case remain unverified; full W14 is not run. Alpha.24 closed-site administrator web test: edited fixture 18 and read the saved title and marked body on PHP 8.2.36 FPM; original title restored; site returned to PHP 8.2.36. Application, site PHP and Apache logs had no new bytes in the combined test window; FPM logs contained routine restart notices; baselines intact. This is partial acceptance; per-version create/delete, replay and failure handling were not all tested. Nullable BIT behavior and all null-key trigger conditions were not established by this web path. Alpha.24 browser POST result reload showed the similar-submission confirmation with Proceed not selected. Fixture 22 was deleted after user approval. For PHP 8.2 one matching row was counted before deletion; for PHP 8.3–8.5 zero rows remained for each complete title after cleanup. Sequential replay only, no concurrency test. CMS web database-write failure handling remains unverified. Final W14 disposition: bounded pass on alpha.24 CMS web. CRUD and sequential browser POST replay covered; authenticated Commandr on FPM used connection-local MyISAM and InnoDB tables to verify duplicate-key error 1062 and unchanged synthetic rows with fail_ok=true; nullable BIT null/1 read back. PHP 8.5 also verified reported fail_ok=false duplicate failure. Earlier notes saying these checks remained pending are superseded. Does not establish concurrent replay behavior, normal news-form handling of database write failure, outage recovery or every database configuration. Backup full restore remains untested."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-workflow-acceptance.md",
+          "diagnostics": "Combined intact baseline: application and site PHP logs unchanged; FPM restart notices only; Apache recorded two refused FPM socket connections (four lines) in PHP-switch windows; later site requests succeeded.",
+          "fixture_ids": [
+            "news:18",
+            "news:19",
+            "news:23"
+          ],
+          "notes": " Alpha.24 closed-site administrator web test: edited fixture 18 and read the saved title and marked body on PHP 8.3.37 FPM; original title restored; site returned to PHP 8.2.36. Application, site PHP and Apache logs had no new bytes in the combined test window; FPM logs contained routine restart notices; baselines intact. This is partial acceptance; per-version create/delete, replay and failure handling were not all tested. Nullable BIT behavior and all null-key trigger conditions were not established by this web path. Alpha.24: created/read and subsequently deleted fixture 19 using CMS web on PHP 8.3; missing-news response confirmed deletion. Application/site PHP/Apache logs unchanged and FPM logs contained restart notices during the combined four-version window. Duplicate replay and CMS web database-write failure handling remain unverified. Alpha.24 browser POST result reload showed the similar-submission confirmation with Proceed not selected. Fixture 23 was deleted after user approval. For PHP 8.2 one matching row was counted before deletion; for PHP 8.3–8.5 zero rows remained for each complete title after cleanup. Sequential replay only, no concurrency test. CMS web database-write failure handling remains unverified. Final W14 disposition: bounded pass on alpha.24 CMS web. CRUD and sequential browser POST replay covered; authenticated Commandr on FPM used connection-local MyISAM and InnoDB tables to verify duplicate-key error 1062 and unchanged synthetic rows with fail_ok=true; nullable BIT null/1 read back. PHP 8.5 also verified reported fail_ok=false duplicate failure. Earlier notes saying these checks remained pending are superseded. Does not establish concurrent replay behavior, normal news-form handling of database write failure, outage recovery or every database configuration. Backup full restore remains untested."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-workflow-acceptance.md",
+          "diagnostics": "Combined intact baseline: application and site PHP logs unchanged; FPM restart notices only; Apache recorded two refused FPM socket connections (four lines) in PHP-switch windows; later site requests succeeded.",
+          "fixture_ids": [
+            "news:18",
+            "news:20",
+            "news:24"
+          ],
+          "notes": " Alpha.24 closed-site administrator web test: edited fixture 18 and read the saved title and marked body on PHP 8.4.28 FPM; original title restored; site returned to PHP 8.2.36. Application, site PHP and Apache logs had no new bytes in the combined test window; FPM logs contained routine restart notices; baselines intact. This is partial acceptance; per-version create/delete, replay and failure handling were not all tested. Nullable BIT behavior and all null-key trigger conditions were not established by this web path. Alpha.24: created/read and subsequently deleted fixture 20 using CMS web on PHP 8.4; missing-news response confirmed deletion. Application/site PHP/Apache logs unchanged and FPM logs contained restart notices during the combined four-version window. Duplicate replay and CMS web database-write failure handling remain unverified. Alpha.24 browser POST result reload showed the similar-submission confirmation with Proceed not selected. Fixture 24 was deleted after user approval. For PHP 8.2 one matching row was counted before deletion; for PHP 8.3–8.5 zero rows remained for each complete title after cleanup. Sequential replay only, no concurrency test. CMS web database-write failure handling remains unverified. Final W14 disposition: bounded pass on alpha.24 CMS web. CRUD and sequential browser POST replay covered; authenticated Commandr on FPM used connection-local MyISAM and InnoDB tables to verify duplicate-key error 1062 and unchanged synthetic rows with fail_ok=true; nullable BIT null/1 read back. PHP 8.5 also verified reported fail_ok=false duplicate failure. Earlier notes saying these checks remained pending are superseded. Does not establish concurrent replay behavior, normal news-form handling of database write failure, outage recovery or every database configuration. Backup full restore remains untested."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-workflow-acceptance.md",
+          "diagnostics": "Combined intact baseline: application and site PHP logs unchanged; FPM restart notices only; Apache recorded two refused FPM socket connections (four lines) in PHP-switch windows; later site requests succeeded.",
+          "fixture_ids": [
+            "news:18",
+            "news:21",
+            "news:25"
+          ],
+          "notes": " Alpha.24 closed-site administrator web test: edited fixture 18 and read the saved title and marked body on PHP 8.5.13 FPM; original title restored; site returned to PHP 8.2.36. Application, site PHP and Apache logs had no new bytes in the combined test window; FPM logs contained routine restart notices; baselines intact. This is partial acceptance; per-version create/delete, replay and failure handling were not all tested. Nullable BIT behavior and all null-key trigger conditions were not established by this web path. Alpha.24: created/read and subsequently deleted fixture 21 using CMS web on PHP 8.5; missing-news response confirmed deletion. Application/site PHP/Apache logs unchanged and FPM logs contained restart notices during the combined four-version window. Duplicate replay and CMS web database-write failure handling remain unverified. Alpha.24 browser POST result reload showed the similar-submission confirmation with Proceed not selected. Fixture 25 was deleted after user approval. For PHP 8.2 one matching row was counted before deletion; for PHP 8.3–8.5 zero rows remained for each complete title after cleanup. Sequential replay only, no concurrency test. CMS web database-write failure handling remains unverified. Final W14 disposition: bounded pass on alpha.24 CMS web. CRUD and sequential browser POST replay covered; authenticated Commandr on FPM used connection-local MyISAM and InnoDB tables to verify duplicate-key error 1062 and unchanged synthetic rows with fail_ok=true; nullable BIT null/1 read back. PHP 8.5 also verified reported fail_ok=false duplicate failure. Earlier notes saying these checks remained pending are superseded. Does not establish concurrent replay behavior, normal news-form handling of database write failure, outage recovery or every database configuration. Backup full restore remains untested."
         }
       }
     },
@@ -567,32 +730,41 @@
       "results": {
         "8.2": {
           "status": "not_run",
-          "evidence": null,
+          "evidence": "php-w15-reconciliation-2026-11-28.md",
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": " On alpha.24, installed locally built reviewed LESS addon (host TAR SHA-256 4cce02bae83902cb6df1d5f0a122035e7818cfa2bc7792ed4b9ed42a9e546bdd; all 87 payload files matched). On PHP 8.2 FPM, authenticated Commandr exercised the installed ILess parser and CMS _do_template LESS compilation using an isolated temporary theme; expected fixture output and zero captured warning/deprecation diagnostics were reported, and temporary theme cleanup succeeded. See php-workflow-acceptance.md W15 entry for runtime versions, broader diagnostics, initial harness error, and Apache switch-window entries. This is partial evidence: normal stylesheet delivery/cache behavior, remaining addons, external integrations and final signed package acceptance are not established. Alpha.24 with locally installed LESS: authenticated CMS Commandr initiated HTTPS requests to the normal stylesheet endpoint for a unique temporary theme. Cold cache returned expected compiled CSS; repeat response matched, and inode/timestamps/hash remained unchanged on a later request. With smart decaching enabled, editing the fixture LESS returned the expected changed CSS. Fixture theme and generated files were removed. Browser navigation to the endpoint was blocked by the client, so this is HTTP/FPM evidence, not browser-rendered acceptance. The scoped application, site PHP, Apache and PHP 8.2 FPM logs had zero new bytes with intact baselines. See the W15 stylesheet entry in php-workflow-acceptance.md. Alpha.24: isolated CSS HTTP/FPM test with a LESS import on PHP 8.2 returned expected cold/repeat/modified results, reused fixture cache and removed its unique theme. CMS theme-image and template caches were cleared and front-end/Admin Dashboard loaded and refreshed on each runtime. PHP 8.5 dashboard exposed core null-offset deprecations in global3.php; see #69 and the W11 entry in php-workflow-acceptance.md. PHP 8.5 test harness curl_close deprecations were harness-only and the corrected test passed. Initial multi-version log baseline was lost; a later PHP 8.2 cache-clear window was clean. No browser stylesheet response or full W15 addon suite is claimed. On alpha.24 PHP 8.2, locally built sortable_tables installed through the Admin Zone; its 13 payload files matched the test archive. A disposable Comcode page rendered the supplied CSV and browser checks exercised next-page navigation, a Canada name filter, and descending name sorting. The fixture was deleted; the addon remains installed. No isolated log delta was captured. This is partial addon evidence and does not complete W15. See the W15 sortable-tables entry in php-workflow-acceptance.md. Locally built excel_support installed on alpha.24 PHP 8.2 FPM. Authenticated Commandr exercised CSV and XLSX export; the addon's XLSX reader failed to open a zip:// shared-strings stream even though an ordinary PHP stream read succeeded. See issue #72 and php-workflow-acceptance.md. The caught failure means this is a failed test candidate, not a clean pass. Uninstalled addon after tests and verified its 89 payload files were absent; zero new application/site PHP/Apache log bytes in the captured window. A locally built theme_debug addon was installed on PHP 8.2 FPM; its read-only CSS analyser rendered both report sections and refreshed without visible warnings. The addon was then uninstalled and its five payload files verified absent. Application, site PHP and Apache logs had zero new bytes; no FPM log baseline was captured. Repair/permission actions, other PHP versions and final package remain untested. See php-workflow-acceptance.md. On the closed alpha.24 PHP 8.2 FPM test site, a disposable CSV and Comcode page verified sortable_tables rendering of quoted commas, escaped quotes and Unicode, a Unicode filter, and ascending/descending numeric sort. Both fixtures were removed; application, site PHP, Apache and PHP 8.2 FPM log baselines remained intact with zero appended bytes. This is partial W15 evidence; #72 remains failed. See php-workflow-acceptance.md. As of 2026-11-26 the user excluded excel_support from maintained Extended release scope pending rewrite (#72). The previous failure remains historical evidence and is not a pass; W15 overall is not_run because the remaining maintained addon workflows are incomplete. Twenty other historical candidate addons built successfully in a temporary local test and contained no excluded spreadsheet payload. Reconciled 2026-11-28: the alpha.25 selected set contains 25 addons; 24 now have bounded runtime evidence and testing_platform has prior curated tooling-probe evidence. Six optional addons / ten PHP payload files have verified post-alpha.25 corrections pushed to the audit branch. See the reconciliation for exact per-addon scope, earlier GeSHi/image-slider web evidence, security follow-ups and publication queue. Overall not_run is retained; this is not complete live integration/provider/package acceptance."
         },
         "8.3": {
           "status": "not_run",
-          "evidence": null,
+          "evidence": "php-w15-reconciliation-2026-11-28.md",
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": " On alpha.24, installed locally built reviewed LESS addon (host TAR SHA-256 4cce02bae83902cb6df1d5f0a122035e7818cfa2bc7792ed4b9ed42a9e546bdd; all 87 payload files matched). On PHP 8.3 FPM, authenticated Commandr exercised the installed ILess parser and CMS _do_template LESS compilation using an isolated temporary theme; expected fixture output and zero captured warning/deprecation diagnostics were reported, and temporary theme cleanup succeeded. See php-workflow-acceptance.md W15 entry for runtime versions, broader diagnostics, initial harness error, and Apache switch-window entries. This is partial evidence: normal stylesheet delivery/cache behavior, remaining addons, external integrations and final signed package acceptance are not established. Alpha.24: isolated CSS HTTP/FPM test with a LESS import on PHP 8.3 returned expected cold/repeat/modified results, reused fixture cache and removed its unique theme. CMS theme-image and template caches were cleared and front-end/Admin Dashboard loaded and refreshed on each runtime. PHP 8.5 dashboard exposed core null-offset deprecations in global3.php; see #69 and the W11 entry in php-workflow-acceptance.md. PHP 8.5 test harness curl_close deprecations were harness-only and the corrected test passed. Initial multi-version log baseline was lost; a later PHP 8.2 cache-clear window was clean. No browser stylesheet response or full W15 addon suite is claimed. Reconciled 2026-11-28: the alpha.25 selected set contains 25 addons; 24 now have bounded runtime evidence and testing_platform has prior curated tooling-probe evidence. Six optional addons / ten PHP payload files have verified post-alpha.25 corrections pushed to the audit branch. See the reconciliation for exact per-addon scope, earlier GeSHi/image-slider web evidence, security follow-ups and publication queue. Overall not_run is retained; this is not complete live integration/provider/package acceptance."
         },
         "8.4": {
           "status": "not_run",
-          "evidence": null,
+          "evidence": "php-w15-reconciliation-2026-11-28.md",
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": " On alpha.24, installed locally built reviewed LESS addon (host TAR SHA-256 4cce02bae83902cb6df1d5f0a122035e7818cfa2bc7792ed4b9ed42a9e546bdd; all 87 payload files matched). On PHP 8.4 FPM, authenticated Commandr exercised the installed ILess parser and CMS _do_template LESS compilation using an isolated temporary theme; expected fixture output and zero captured warning/deprecation diagnostics were reported, and temporary theme cleanup succeeded. See php-workflow-acceptance.md W15 entry for runtime versions, broader diagnostics, initial harness error, and Apache switch-window entries. This is partial evidence: normal stylesheet delivery/cache behavior, remaining addons, external integrations and final signed package acceptance are not established. Alpha.24: isolated CSS HTTP/FPM test with a LESS import on PHP 8.4 returned expected cold/repeat/modified results, reused fixture cache and removed its unique theme. CMS theme-image and template caches were cleared and front-end/Admin Dashboard loaded and refreshed on each runtime. PHP 8.5 dashboard exposed core null-offset deprecations in global3.php; see #69 and the W11 entry in php-workflow-acceptance.md. PHP 8.5 test harness curl_close deprecations were harness-only and the corrected test passed. Initial multi-version log baseline was lost; a later PHP 8.2 cache-clear window was clean. No browser stylesheet response or full W15 addon suite is claimed. Reconciled 2026-11-28: the alpha.25 selected set contains 25 addons; 24 now have bounded runtime evidence and testing_platform has prior curated tooling-probe evidence. Six optional addons / ten PHP payload files have verified post-alpha.25 corrections pushed to the audit branch. See the reconciliation for exact per-addon scope, earlier GeSHi/image-slider web evidence, security follow-ups and publication queue. Overall not_run is retained; this is not complete live integration/provider/package acceptance."
         },
         "8.5": {
           "status": "not_run",
-          "evidence": null,
+          "evidence": "php-w15-reconciliation-2026-11-28.md",
           "diagnostics": null,
           "fixture_ids": [],
-          "notes": null
+          "notes": " On alpha.24, installed locally built reviewed LESS addon (host TAR SHA-256 4cce02bae83902cb6df1d5f0a122035e7818cfa2bc7792ed4b9ed42a9e546bdd; all 87 payload files matched). On PHP 8.5 FPM, authenticated Commandr exercised the installed ILess parser and CMS _do_template LESS compilation using an isolated temporary theme; expected fixture output and zero captured warning/deprecation diagnostics were reported, and temporary theme cleanup succeeded. See php-workflow-acceptance.md W15 entry for runtime versions, broader diagnostics, initial harness error, and Apache switch-window entries. This is partial evidence: normal stylesheet delivery/cache behavior, remaining addons, external integrations and final signed package acceptance are not established. Alpha.24: isolated CSS HTTP/FPM test with a LESS import on PHP 8.5 returned expected cold/repeat/modified results, reused fixture cache and removed its unique theme. CMS theme-image and template caches were cleared and front-end/Admin Dashboard loaded and refreshed on each runtime. PHP 8.5 dashboard exposed core null-offset deprecations in global3.php; see #69 and the W11 entry in php-workflow-acceptance.md. PHP 8.5 test harness curl_close deprecations were harness-only and the corrected test passed. Initial multi-version log baseline was lost; a later PHP 8.2 cache-clear window was clean. No browser stylesheet response or full W15 addon suite is claimed. Reconciled 2026-11-28: the alpha.25 selected set contains 25 addons; 24 now have bounded runtime evidence and testing_platform has prior curated tooling-probe evidence. Six optional addons / ten PHP payload files have verified post-alpha.25 corrections pushed to the audit branch. See the reconciliation for exact per-addon scope, earlier GeSHi/image-slider web evidence, security follow-ups and publication queue. Overall not_run is retained; this is not complete live integration/provider/package acceptance."
         }
+      },
+      "reconciliation": "php-w15-reconciliation-2026-11-28.md",
+      "selected_scope_update": {
+        "date": "2026-11-28",
+        "archives": 25,
+        "evidence": "php-w15-reconciliation-2026-11-28.md",
+        "packaged_followup": "php-w15-packaged-batch-2026-11-28.json",
+        "private_next_candidate": "php-next-candidate-preparation-2026-11-28.json",
+        "note": "Bounded runtime/curated-tooling evidence exists for all selected entries. No claim for every optional registry hook, real provider availability, simultaneous CMS coexistence, full legacy tooling suite or final release acceptance. Six affected addon payloads unchanged since passing extracted-archive tests."
       }
     },
     {
@@ -632,5 +804,25 @@
         }
       }
     }
-  ]
+  ],
+  "preflight": {
+    "date": "2026-11-21",
+    "evidence": "php-cms-preflight-2026-11-21.json",
+    "installed_version": "2026.11.1-alpha.20",
+    "guard_files_verified": 7,
+    "backup_restore_verified": false,
+    "note": "Read-only preflight does not mark any CMS workflow cell passed; candidate and web runtime remain unset."
+  },
+  "next_candidate_preparation": {
+    "version": "2026.11.1-alpha.26",
+    "status": "private_not_published_or_installed",
+    "core_commit": "f55c950e01338eebd255033eb231520ef8a31d2a",
+    "hub_commit": "4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb",
+    "evidence": "php-next-candidate-preparation-2026-11-28.json",
+    "core_formats_verified": 4,
+    "affected_addon_archives": 6,
+    "pending_production_php_files": 11,
+    "installed_version": "2026.11.1-alpha.25",
+    "note": "Retain daily batching; publication, fresh backup/guard preflight, user-operated upgrade, optional payload refresh and post-upgrade touched-path checks remain separate."
+  }
 }

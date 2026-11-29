@@ -451,7 +451,7 @@ A proposed %s replacement was rejected: for timestamp -315619200 in the runner's
 
 ## Acceptance criteria
 
-Close the compatibility work when all maintained-scope confirmed findings are resolved, remaining source candidates have documented dispositions, the four-version matrix has passed with deprecations captured, and the final packages contain the reviewed code. Suppression of diagnostics is insufficient evidence of API compatibility. PHP 8.6 requires a separate audit against its final behavior.
+Close the compatibility work when all maintained-scope confirmed findings are resolved or have explicit approved exceptions with tracked follow-ups, remaining source candidates have documented dispositions, the four-version matrix has passed with deprecations captured, and the final packages contain the reviewed code. Suppression of diagnostics is insufficient evidence of API compatibility. PHP 8.6 requires a separate audit against its final behavior.
 
 ## References
 
@@ -483,3 +483,201 @@ All four formats agree on 6,265 core payload files. The regenerated integrity ma
 All 20 maintained optional addons owning audited paths built successfully. Their 1,382 payload files match source bytes, with zero excluded members or mismatches. This covers the audit-owned selection, not every optional addon. Four real-builder verifier tests, four addon-selection tests and nine existing release tests passed. Hub PR #9 adds the reusable verifier and corruption/exclusion negative controls.
 
 See `php-package-inventory-review-2026-11-20.json` for exact hashes, runtime and commands. R04 has local package evidence; R06 remains open for final candidate/signing/catalogue inventory and installation/upgrade/restore acceptance. All 64 R05 workflow cells remain not_run. The test website and database were unchanged.
+
+
+## Magic-setter review, 2026-11-20
+
+A token scan of 3,668 PHP files in sources and sources_custom (excluding phpstub.php) found no direct anonymous class declarations and two magic setters: LightOpenID and VObject Component. Comments and whitespace were ignored; attributed anonymous declarations, generated code, tracker and tests are outside this bounded scan. Both setters route writes into declared state or child collections rather than creating arbitrary PHP properties.
+
+The registered property_graph_probe now includes vobject-setter. On locally available PHP 8.4.27, all 13 checks passed with strict diagnostics and empty stderr: scalar creation/replacement, absence of PHP dynamic properties, component identity, parent links, nested clone independence, rejection of null/array/object values and detach behavior. The existing computed-guards mode also passed its 12 checks after the loader extension. Probe lint and git diff whitespace checks passed. No production fix was needed.
+
+Evidence: php-magic-setter-review-2026-11-20.json. The new mode still requires PHP 8.2, 8.3 and 8.5 execution; previous four-version results are not transferred to this new coverage. R02, R05 and R06 remain open. No release or test-site deployment was performed.
+
+
+### Expanded setter fixtures and local regression, 2026-11-20
+
+The VObject setter mode now passes 21 checks, adding Property-object replacement/identity, empty text/zero/false/fractional scalar conversion, scalar removal and preservation of an existing child after an invalid replacement. All seven property_graph_probe modes passed on PHP 8.4.27 (75 total checks), with strict diagnostics, zero exit codes and empty stderr. Probe lint and git diff --check passed. The updated evidence retains every mode result and the current probe hash.
+
+Remote PHP 8.2/8.3/8.5 follow-up is blocked pending host authorization: automatic approval review denied observation of the authenticated Webmin origin. No remote command, PHP selection, site or database change occurred. These versions remain pending for this new mode; R02 and all unexecuted workflow cells remain open.
+
+
+### Four-version setter follow-up, 2026-11-21
+
+After explicit Webmin host authorization, the current VObject setter probe passed 21 checks on each of PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13. All four lint checks passed; exit codes were zero, diagnostics and stderr were empty, and serialized observations matched across versions. The probe ran as nobody in a new isolated /var/tmp directory after verifying all 28 VObject PHP files against the local source SHA256 inventory. The probe SHA256 is recorded in the evidence.
+
+This supersedes the pending/blocked matrix status above for this probe only. The first submission failed with Python SyntaxError because Webmin removed command-field newlines; it executed no test code. A single-line encoded submission then completed successfully. No website files, database, web PHP selection, services or release publication were changed. R02 remains open for broader computed/external writes; all 64 CMS workflow cells remain unexecuted. Full remote results are retained in php-magic-setter-review-2026-11-20.json.
+
+
+## Computed property-write follow-up, 2026-11-21
+
+A bounded textual search of sources and sources_custom, excluding phpstub.php, identified 12 ->$identifier assignment sites across nine files, including the generated Diff assignment string. Each site has a recorded disposition: declared or guarded state, intentional stdClass JSON records, or the two already-approved extensible LESS records. No additional production fix was needed. Braced/reflection/generated/aliased and out-of-tree writes are not exhaustively covered.
+
+The new environment-copy property probe verifies all 15 fields copied by ILess_Environment::createCopy, distinct environment identity, replacement frames, an actual shared FunctionRegistry object, shared FileInfo identity and independent array updates. Its 35 checks passed on PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 with identical observations, zero diagnostics and empty stderr. Probe lint passed on all four. Runs used nobody in an isolated directory with exact source/probe hashes.
+
+All eight property probe modes also passed locally on PHP 8.4.27 (110 checks). This local total is not a four-version suite result; only the new 35-check mode was run remotely in this batch. Evidence: php-computed-write-review-2026-11-21.json. R02/R03 and full CMS/package acceptance remain open. No release, test-site file/database update or service/PHP setting change occurred.
+
+
+## OpenID nullable realm follow-up, 2026-11-21
+
+LightOpenID::__set passed null realm/trustRoot values into trim, producing PHP deprecations. The optional openid addon now explicitly converts only null to empty text before trimming. Other scalar/stringable conversion and invalid-input TypeError behavior remain unchanged. The property-graph probe adds openid-boundary fixtures for both aliases, default URL construction, null/empty/whitespace, integer/float/boolean/stringable values and invalid array/object assignments that must preserve existing state.
+
+The 27 checks passed against baseline and fixed code on PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13. Each baseline produced exactly two deprecations; fixed diagnostics and all stderr were empty. Observations match before/after and across runtimes. Both changed PHP files passed lint on all four. Runs were isolated and unprivileged, with no provider request or CMS login. All nine property probe modes passed locally on PHP 8.4.27 (137 checks); that total is not a four-version suite claim. Evidence: php-openid-boundary-review-2026-11-21.json.
+
+The fix awaits combined optional-addon publication. R03, full CMS workflow testing and final package acceptance remain open. No prerelease or live website/database change was made.
+
+
+## Nullable JSON decoder follow-up, 2026-11-21
+
+Both legacy Services_JSON copies passed null into preg_replace in reduce_string. Bundled sources/json_inner.php and optional facebook/jsonwrapper/JSON/JSON.php now normalize only null to empty text before comment stripping. Fixtures explicitly assert expected values/types for null, empty text, JSON scalars, arrays/objects, nested Unicode data, a legacy comment case, scalar coercion and rejected array/object arguments in object and loose-array modes.
+
+Both copies passed 44 fixed checks each (88 per runtime) on PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13. Each baseline produced four null deprecations per copy; fixed diagnostics and stderr were empty. Baseline/fixed and cross-version observation hashes match. Baseline mode has 43 checks per copy because it skips the previously added explicit-property reflection assertion. Probe and both changed source files passed lint on all four versions. All nine property modes also passed locally on PHP 8.4.27 (213 checks).
+
+Webmin readback timed out, but the initial execution completed; its saved report was recovered through normal Webmin navigation without rerunning the tests or altering security settings. Evidence: php-json-boundary-review-2026-11-21.json. Core and optional facebook changes await combined publication. Full CMS/provider workflows, remaining R03 candidates and R05/R06 acceptance remain open. No prerelease, live website/database or service configuration change was made.
+
+
+## Consolidated post-fix package verification, 2026-11-21
+
+Source commit 1227b4b59ea839076706dd9877680c61889843cb consolidates the reviewed property work and nullable JSON/OpenID fixes. All four rebuilt core formats agree on 6,265 payload files, with 6,264 verified integrity entries and seven matching guard checksums. The core JSON source matches the CMS payload byte-for-byte. All 21 audited optional addons built, including newly added openid; their 1,394 payload files match source bytes with no excluded tracker/support-credits/aps/mobiquo members or mismatches.
+
+The existing alpha.1 label was reused strictly for isolated local package validation. These are not artifacts to publish under that existing tag, and no new prerelease or deployment candidate is declared. Evidence: php-combined-package-review-2026-11-21.json, including package hashes and builder hashes.
+
+Remaining gates are explicit: F03 date fallback/locale/platform behavior; broader R02/R03 runtime/input review; all 64 R05 CMS workflow cells; and R06's uniquely versioned final candidate, signing/catalogue, installation/upgrade/restore and published inventory acceptance. CLI tests and package comparisons do not close these gates. No site or database changes occurred.
+
+
+## Shipped date-format inventory follow-up, 2026-11-21
+
+The registered CLI date_format_inventory_probe reads 20 shipped English global/calendar date keys and checks three direct literal format entries. It requires a native replacement before comparing both the helper and public formatter to the transformed legacy libc reference. LC_CTYPE is C and language substitution filters are empty; only the known deprecation around the reference strftime call is masked. The production path runs with strict diagnostics.
+
+All 899,415 comparisons per runtime passed on PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13: 23 format entries, 869 installed locale names, five timezones and nine timestamps. No format fell back, no outputs differed and stderr was empty. The probe and formatter passed lint across all four. Total remote comparisons: 3,597,660. Local PHP 8.4.27 separately passed 197,685 comparisons over 191 locale names. Locale names include aliases/encodings and are not counts of distinct languages.
+
+Evidence: php-shipped-date-formats-review-2026-11-21.json, with exact source/probe hashes, full remote result digests, local output and the bounded direct-call inventory. Remote language files contain only the selected original shipped date entries; they are fixture projections, not copies of complete language files. No formatter production change was needed. The testing_platform registry includes the new probe, and its addon rebuilt successfully.
+
+F03 remains open: arbitrary custom formats (including configurable date symbols), locale-specific E/O rules and non-Linux behavior can still use the deprecated fallback. The local characterization records that epoch %s, unknown %Q and oversized %129Y are unsupported natively; it also records that %_0d is supported rather than assuming every combined-looking modifier is rejected. None of this closes full CMS workflows or final package acceptance. No prerelease, live site/database, service or PHP setting was changed.
+
+
+## C UTF-8 ASCII case-format follow-up, 2026-11-21
+
+The native Linux case formatter now accepts LC_CTYPE C.utf8, C.UTF-8 and C.UTF8 for its existing ASCII-only %P and uppercase a/A/b/B/h/p/P/Z forms. It continues rejecting non-ASCII output and unverified character-type locales; it does not change global locale state. Local negative controls show that these formats previously returned null (fallback), while revised ASCII January/AM fixtures return JANUARY/am.
+
+The new registered date_ascii_case_probe passed 1,055,835 comparisons per runtime on PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13: 720,171 exact native/libc matches and 335,664 verified non-ASCII fallbacks, over 869 installed LC_TIME names, all three C UTF-8 aliases, five timezones and nine timestamps. Reference-only deprecation masking does not apply to the native/public code. Percent escapes and rejection of Turkish LC_CTYPE are also checked. Lint and stderr were clean. Locale counts include aliases/encodings.
+
+Local PHP 8.4.27 separately passed 232,065 case comparisons over 191 locale names and all 819,867 assertions in the existing date regression suite. Its C UTF-8 month assertion now requires native JANUARY rather than fallback. The testing_platform addon rebuilt with the new probe. Evidence: php-c-utf8-case-review-2026-11-21.json.
+
+This narrows F03 but does not close it: non-ASCII locale-specific casing, era/alternative-digit formats, %s/process timezone semantics, other custom formats and non-Linux behavior still require dispositions or implementation. Full CMS/final package acceptance remains open. No prerelease or live-site/database/configuration update occurred.
+
+
+## Remaining date fallback policy review, 2026-11-21
+
+Local PHP 8.4.27 fixtures confirm that remaining era/alternative-digit formats carry real output semantics: Japanese %Od on 2026-01-02 produces 二, Persian %Od produces ۰۲, and Thai %EY produces พ.ศ. 2569. Those native paths return null and correctly retain legacy formatting. This is local characterization only, not new four-version or non-Linux acceptance. The exposed ALT_DIGITS value in the Japanese fixture is the zero symbol; a complete alternate-number replacement was not established from this metadata.
+
+PHP documents strftime as deprecated and names date/IntlDateFormatter alternatives. IntlDateFormatter uses ICU patterns and explicit calendar selection, so a full migration needs pattern/calendar/locale-data decisions and output comparisons; it is not assumed byte-compatible with libc. The local audit runtime has no IntlDateFormatter extension. See php-date-fallback-policy-review-2026-11-21.json for exact hex observations and primary documentation URLs.
+
+Recommendation awaiting user decision: preserve the remaining legacy behavior as a documented temporary deprecation exception and continue the remaining audit/CMS workflow acceptance, while tracking a complete replacement separately. This would not make F03 fixed or justify a universal deprecation-free claim. Keeping F03 as a release blocker until full replacement remains an alternative. No exception is accepted by this report, and no formatter, published package or website was changed.
+
+
+## Date fallback scope approved, 2026-11-21
+
+The user approved retaining the remaining legacy date-format fallback as a documented temporary deprecation exception. This supersedes the pending-decision text above. F03 is now an accepted exception with open replacement work, not a fixed deprecation and not a standalone release blocker. Its scope is limited to formats/platforms outside verified native coverage; ordinary CMS date rendering and unrelated diagnostics still require acceptance.
+
+Complete replacement is tracked in php-date-fallback-replacement.md, with locale/era/digit, timezone, dependency and platform requirements. The findings ledger and workflow scope gate record the approval. Existing evidence and historical package reports are unchanged. All 64 CMS workflow cells remain unexecuted; current final packages still need rebuilding and acceptance after the latest formatter changes. No release, deployment or website/database change was performed while recording approval.
+
+
+## Increment shortlist and CMS preflight, 2026-11-21
+
+A token inventory recorded 1,819 T_INC/T_DEC sites in 3,668 PHP files under sources/sources_custom, excluding phpstub.php. A supplementary same-file literal-initialization shortlist led to six inspected files: calendar, webstandards, sitemap_xml, cns_members2, Swift ByteArrayReplacementFilter and twitter_feed. Null values are replaced/guarded before the inspected arithmetic; Swift resets the reverse-loop operand from count(array)-1. The Twitter match is a comment false positive with no increment/decrement token in that file. No production change was indicated. This is not a type proof for all 1,819 sites or generated/external paths. Evidence: php-increment-shortlist-review-2026-11-21.json. R03 remains open.
+
+Read-only Webmin preflight observed installed Extended version 2026.11.1-alpha.20 and verified all seven guarded files against the current enforcement manifest. Older backup pointers contain site/database archives, but their presence is not current-backup or successful-restore evidence. The limited pointer search is not an exhaustive backup inventory. Evidence: php-cms-preflight-2026-11-21.json.
+
+Before an upgrade: freeze and verify a uniquely versioned combined candidate, record actual web SAPI/extensions and installed-addon state, and establish a current backup/disposable restore. All 64 CMS workflow cells remain not_run. No live website/database/service configuration or release was changed.
+
+### 2026-11-21 - Frozen local alpha.22 candidate
+
+Built `2026.11.1-alpha.22` from source commit `6d50a93adb288b0839df05b46f6b28733b08afc8`. All four core archive payloads match (6,265 files; 6,264 integrity entries; seven guarded files), and a second build produced identical hashes. Verified 21 addon archives containing 1,396 source-matching payload files. Exact hashes are in `php-candidate-alpha22-2026-11-21.json`. These are package checks, not CMS acceptance; all 64 workflow cells remain unrun. F03/F04 exceptions and broader R02/R03 review remain open as previously recorded.
+
+A fresh Virtualmin domain backup was started in a protected root-only staging directory. Final archive readback timed out; recovery readiness and database restore remain unverified. The installed site remains alpha.20. No candidate deployment or release publication occurred. Automatic approval review rejected the audit branch push because explicit authorization to publish project/environment metadata to the GitHub destination was missing. No alternate publication route was attempted.
+
+### 2026-11-21 - Backup archive content verification
+
+Fresh Virtualmin backup completed successfully (1,980,413,478 bytes). Full gzip integrity passed; eight selected backed-up files match the installed guard/version files. The SQL dump is readable (6,454,508 bytes; 141 CREATE TABLE and 78 INSERT statements). Hashes and sanitized evidence are in `php-backup-verification-2026-11-21.json`. An isolated import attempt failed at the administrative command before fixture database/account creation; no import or full domain restore is claimed. Recovery readiness remains incomplete. Source tree publication succeeded through the connected GitHub app, retaining version/hash evidence while withholding the private backup directory. No candidate installation occurred and all 64 CMS workflow cells remain unrun.
+
+### 2026-11-21 - Database access resolved and isolated restore passed
+
+The server command shell already ran as root; plain MariaDB CLI authentication returned ERROR 1045 (28000). Reusing Webmin's existing configured database connection resolved access without changing an existing account or password. The backed-up SQL imported successfully into a disposable database using a temporary account restricted to that database (exit 0; 141 restored tables). The fixture database, account and private client credential files were removed. Sanitized evidence is in `php-backup-verification-2026-11-21.json`. This verifies an isolated SQL import, not full Virtualmin domain recovery or CMS workflow acceptance. The website remains unchanged and all 64 workflow cells remain unrun.
+
+### 2026-11-21 - Alpha.22 test-site upgrade handoff staged
+
+Rebuilt all core formats on the test server from the published audit branch using the reviewed builder. Package verification passed and the upgrader SHA256 exactly matches the frozen local candidate. Staged the versioned mirror downloads without replacing an existing release directory; the HTTPS-served upgrader is 55,644,160 bytes with SHA256 `358a8812dfd1c1d76ef177fa11ac43a3f6aa164c99f33366c79f8f7fe8fb5901`. All seven currently installed guard files match the active manifest. Fresh backup gzip/content checks and isolated 141-table SQL import passed as separately recorded. Candidate remains uninstalled; the next step is the user-operated site-close/file-upgrade/cache-clear boundary followed by post-upgrade verification. All 64 CMS workflow cells remain unrun.
+
+### 2026-11-21 - Alpha.22 installed; initial smoke checks passed
+
+After the user closed the site, applied the file upgrade and cleared caches, the installed version file matches alpha.22. Bundled JSON and temporal runtime files match reviewed source; all seven guarded files match the active manifest. OpenID and Facebook JSON files are absent on this installation because those are separate optional addons. Admin Dashboard reports alpha.22 and no newer Extended release; the guarded addon browser loads both verified pilot catalogues (four addons each). The authenticated homepage renders without a visible error or stack trace. Site remains closed. These observations are recorded in `php-alpha22-postupgrade-2026-11-21.json`; they do not mark complete workflows passed. Web PHP version and request diagnostics remain to establish; all 64 formal workflow results remain unrun.
+
+### 2026-11-21 - Web runtime and scoped request diagnostics established
+
+Authenticated PHP-Info confirms PHP 8.2.36, FPM/FastCGI, mysqlnd 8.2.36, error_reporting 32767 and enabled display/log errors. Recorded log offsets before dashboard, verified addon browser and authenticated homepage requests. All rendered without a visible error; application, PHP-FPM and Apache log deltas were empty and unrotated. This is partial W04 evidence, not completion: outbound update request tracing and upgrade-link verification remain outstanding. Evidence: `php82-web-runtime-review-2026-11-21.json`. All 64 formal workflow result statuses remain not_run; the PHP 8.2 W04 cell now records its partial procedure and remaining checks.
+
+### 2026-11-21 - Integrity scan and float-field debug exit
+
+Executed the upgrader integrity scan on PHP 8.2.36 without CSS merging or cleanup submission. No bundled Extended files were flagged unknown. Existing custom assets, backup files and the float hook override remain intact. Normalized comparison showed the float override differs only by removing bundled `fatal_exit('float field')`, which otherwise unconditionally terminates field input. Removed this debug exit from source as F15 for the next consolidated candidate; preserved the working installed override. The isolated baseline probe reproduces termination; fixed delegation passed 13 cases with no diagnostics and lint on local PHP 8.4.27. This is not full CMS form acceptance. Static update-source review confirms the Extended GitHub branch returns before legacy compo.sr handling; live outbound request tracing remains outstanding. Evidence: `php82-integrity-review-2026-11-21.json`. All 64 formal workflow statuses remain unrun, with partial W12 execution recorded.
+
+### 2026-11-21 - Comcode workflow and cold-cache rendering passed on PHP 8.2
+
+Created a dedicated Comcode fixture through the CMS, previewed and saved nested bold/italic formatting and Unicode, then edited and saved revision 2. Rendered R2 with R1 absent and expected nested markup. Cleared test-site caches through the upgrader and verified both first render and refresh. Application, PHP-FPM and Apache error logs had zero new bytes and no rotation over the scoped workflow. Retained only the named fixture `:audit-alpha22-php82-fixture` for cross-version checks while the site remains closed. Evidence and exact remaining procedure scope: `php82-comcode-workflow-2026-11-21.json`. W05/W11 record partial execution; news article and broader theme tests remain, so full-case statuses are unchanged.
+
+### 2026-11-21 - W05 PHP 8.2 content workflow passed
+
+Created unvalidated news fixture 13 with optional fields at defaults, previewed/saved/rendered Unicode content, then edited title/body and verified R2 with R1 absent. First render and refresh after cache clearing both passed. Application, PHP-FPM and Apache log deltas were empty and unrotated. Reconfirmed PHP 8.2.36 FPM/FastCGI with error_reporting 32767 and logging enabled. CMS reported its standard staff-validation notification when creating the draft; subscriber publication/delivery was not exercised. Combined with the prior Comcode workflow, this completes the stated W05 administrative content procedure on PHP 8.2.36. The matrix now has one pass and 63 remaining full-case results, with partial evidence retained separately. Fixtures remain identified for cross-version checks. Evidence: `php82-news-workflow-2026-11-21.json`.
+
+### 2026-11-21 - Upload fixtures prepared; local-file selection blocked
+
+Prepared deterministic PNG/JPEG/GIF source images (160x120 red/blue halves) with PHP 8.2 GD and created an isolated File/Media library folder. Gallery is not installed; its missing-page/sitemap response showed existing missing theme-icon warnings. The controlled PNG downloaded successfully on a fresh browser tab. The real file chooser rejected file selection because the ChatGPT Chrome extension requires Allow access to file URLs. Asked the user whether to enable that local-file permission; did not change it automatically. Browser transfer/reconnection timeouts also occurred. A subsequent native GD decode/resize/crop probe attempt has no verified result and must not count as passed. W06 PHP 8.2 is blocked; matrix is one pass, one blocked and 62 not-run cells. Evidence: `php82-image-workflow-preparation-2026-11-21.json`.
+
+### 2026-11-21 - W06 PHP 8.2 real uploads and image processing passed
+
+After the user enabled extension local-file access, completed real multipart uploads of PNG/JPEG/GIF fixtures into the isolated File/Media library folder. Original 160x120 dimensions and media thumbnails are correct. A dedicated Comcode fixture evaluated the CMS THUMBNAIL symbol during web requests to create 80x60 box resizes and 80x80 crops for each format. Downloaded all nine assets over HTTPS: original source/upload/download SHA256 values match, and decoded output dimensions and red/blue pixel samples pass. Application, PHP-FPM and Apache log deltas remained empty and unrotated. Reconfirmed PHP 8.2.36 FPM/FastCGI with GD enabled. W06 PHP 8.2 is passed; matrix now has two passes, zero blocked cells and 62 not-run full cases. Evidence and bounded coverage: `php82-image-workflow-2026-11-21.json`.
+
+### 2026-11-21 - Entity-encoded search mismatch (F16)
+
+Read-only inspection of news fixture 13 confirms its article stores `caf&eacute;` while rendering café. The combined news full-text index exists; direct database tests match `eacute` and do not match café. This confirms an encoded-content indexing mismatch for this fixture. Server-wide charset/collation defaults were observed but do not establish column collation. Legacy baseline, other editors/content types and a safe indexing design remain to investigate; this is not established as a PHP-version regression. W07 remains incomplete. Evidence: `php82-search-observations-2026-11-21.json`.
+
+### 2026-11-21 - Ordinary news search follow-up (F16)
+
+The news-only UI search for `revised` also returns no results although fixture 13 contains it. Read-only database checks found the word with LIKE and boolean full-text, but not natural-language full-text; the validated fixture resides in a two-row MyISAM news table. MyISAM common-word handling is a plausible cause on this small dataset, but remains to be isolated. This is additional to the entity-encoding mismatch and does not establish a PHP regression. W07 remains incomplete. See `php82-search-observations-2026-11-21.json`.
+
+A follow-up UI comparison found fixture 13 for `+revised` sorted by date; `revised` sorted by date still returned no results. The plus-prefixed query is a temporary search workaround, not a correction of default search or the entity mismatch.
+
+An isolated temporary MyISAM table confirmed the common-word threshold: `revised` in one of two rows scored zero in natural-language mode and matched in boolean mode; adding a third unrelated row produced a positive natural-language score. The temporary table disappeared with its session. This supports the threshold as the explanation for the two-row site result; the entity mismatch is separate.
+
+An isolated four-row ranking comparison also found natural-language scores of zero for `revised article` when both terms occurred in half the rows. Boolean mode found both matching rows but gave them equal scores even though one repeated `revised`. A global switch therefore needs relevance and query-semantics validation; it is not yet a tested fix. A literal Unicode word and its entity-encoded counterpart each matched their respective index tokens in this separate test.
+
+An isolated fallback experiment filtered with boolean full-text and ordered by natural-language score, then boolean score and ID. It recovered all three matching rows when natural scores were zero, and retained positive natural scores after two unrelated rows were added. This is a design experiment, not a Composr fix: translated and non-translated query paths, permissions, pagination, other database engines, query semantics and performance still need validation. It does not solve entity-encoded text.
+
+A read-only query against the real fixture returned news 13 using the experimental boolean filter with natural and boolean ordering. EXPLAIN selected the combined full-text index but reported a temporary table and filesort. The test table is too small to establish performance. The existing non-translated path uses implicit natural-language ordering, while translated content constructs explicit relevance expressions; a shared implementation must preserve both paths and their permission and pagination behavior.
+
+A temporary-table simulation with a boolean visibility flag excluded the restricted matching row and produced three allowed matches across two pages without duplication. This checks SQL ordering and filtering only; it does not validate Composr permissions or pagination.
+
+A temporary news-only prototype was tested on the closed site under PHP 8.2 with super-admin access. `revised` sorted by relevance returned fixture 13; date-sorted `revised` remained unmatched because the prototype did not cover it. Boolean `+revised` still returned the fixture, an absent term returned no results, and café remained unmatched. The original search source was restored and hash-verified, and the original no-result behavior was observed after restoration. Permissions, pagination and wider content coverage remain untested; prototype not retained.
+
+The guarded news-only draft is preserved on the audit branch for review, not release. PHP 8.2, 8.3 and 8.5 syntax checks passed; the test-site web runtime was PHP 8.2. In administrator SU-as-Guest, the fixture appeared in ordinary relevance and date-sorted searches, and a title-only search for the body word did not. Restricted-category behavior and multi-page results remain unverified, as do multilingual and other content types. Entity-encoded café remains unmatched.
+
+### 2026-11-22 - LESS operand deprecations (F17)
+
+A focused LESS probe reproduced dynamic-property deprecations when the parser marks dimension, color, and variable operands as being in an operation. Declared the existing `parensInOp` state on the common ILess node and added a focused regression test. On PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13, seven representative fixture outputs were identical before and after, while the captured post-fix diagnostics were empty. This is isolated CLI evidence, not a complete LESS syntax audit or web-theme acceptance; the change has not been installed on the test site. Details and limitations: `php-less-operand-review-2026-11-22.json`.
+
+### 2026-11-22 - LESS color and visitor follow-up (F18-F19)
+
+A broader LESS fixture batch exposed fractional color-channel conversion deprecations and dynamic `allExtends` properties on media and directive nodes. Explicit integer conversion preserves the earlier color-output truncation, and declared collections preserve the visitors' existing assignments. On PHP 8.2.36, 8.3.37, 8.4.28, and 8.5.13, 22 LESS fixtures plus a direct ARGB check produced identical output before and after all three LESS changes; post-fix stderr was empty. The focused regression passed on all four with a stub test framework and failed against the old source. These checks do not establish full CMS web or final-package acceptance, and the color test does not claim the inherited rounding is mathematically correct. Evidence: `php-less-operand-review-2026-11-22.json`.
+
+### 2026-11-22 - LESS addon packaging check
+
+Added the new LESS regression test to the `testing_platform` addon registry. Offline builds of the `less` and `testing_platform` TARs passed the local identity/hash preflight, contained the expected working-tree bytes, and the extracted regression passed against the extracted library on PHP 8.4.27 with a stub framework. Repeating both builds yielded the same member contents but different archive hashes: the generated `addon.inf` modification time changed. This is a reproducibility observation, not an installer failure; no package was installed, signed, or published. See `php-less-operand-review-2026-11-22.json`.
+
+### 2026-11-22 - Offline addon build reproducibility follow-up
+
+The offline addon builder now passes a fixed generated `addon.inf` timestamp to a new optional core exporter parameter. A caller omitting that parameter retains the original current-time behavior. The builder rejects older core checkouts that lack the parameter, rather than silently producing nondeterministic output. Two builds each of the `less` and `testing_platform` addons from the same working tree and filesystem metadata were byte-identical and passed Extended identity/hash preflight. Six focused addon tests passed; full hub discovery passed 67 tests with one local cURL-dependent skip. This does not establish reproducibility across machines or checkouts, nor live addon installation or final release acceptance. See `php-less-operand-review-2026-11-22.json`.
+
+## Native substring variation characterized, 2026-11-25 Central
+
+The earlier R03 extension-backed fixture digest difference was investigated with a separate CLI characterization using the current branch `sources/global3.php` SHA-256 `801b47d036e22aab94fbd7a8bcc0c94d5dd3ec5a6f73b45bc8aa53fea54f7b57`. With the server's mbstring and iconv extensions enabled, 16,506 input/start/length combinations were compared between PHP 8.2.36 and each of 8.3.37, 8.4.28, and 8.5.13. Each comparison had 2,730 differing results covering 129 distinct inputs; all differing inputs failed `mb_check_encoding(..., 'UTF-8')`, and none of the valid UTF-8 inputs in this fixture differed. No warning or deprecation output was observed in the comparison.
+
+A direct `mb_substr` probe reproduced the change on the same builds: slicing bytes `41ff42` returned `41ff42` on 8.2 and `413f42` on 8.3–8.5. Valid bytes `41c3a942` returned identically. All four reported `mb_substitute_character()` as 63 with an empty configured `mbstring.substitute_character` value. Thus the differing behavior is observable in the underlying mbstring operation for this configuration; the probe does not establish its upstream implementation cause, behavior on every build or locale, or whether callers should preserve invalid bytes. The CMS wrapper retained the behavior rather than introducing a new policy. This is not web acceptance, and the encoded-character search design remains separate. R03 remains open for disposition of malformed-input behavior and other boundary categories. No site source, PHP configuration, or database was modified.

@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-28",
+  "audit_issue": 36,
+  "source_checkpoint": "5757bbdee750ad0ecf772619587ad3e36c6d1ebf",
+  "archive_origin": "Existing alpha.25 locally built test addon archives; production block/library blobs independently matched current audit source",
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "diagnostics": "E_ALL; reportable diagnostics promoted to exceptions; runtime probes exited 0 with no stderr",
+  "addons": [
+    {
+      "addon": "image_slider",
+      "checks_per_runtime": 12,
+      "php_files_linted_per_runtime": 2,
+      "tested": [
+        "parameter metadata",
+        "default and long cache TTL",
+        "empty gallery with and without submit permission",
+        "default image/video population",
+        "local and absolute media URL handling",
+        "explicit ordering and duplicate skip",
+        "dimensions and interval conversion",
+        "transition exhaustion and blank selection",
+        "privacy guest/current-member argument paths",
+        "region and validated SQL clause assembly",
+        "fallback gallery link"
+      ],
+      "source_file": "sources_custom/blocks/main_image_slider.php",
+      "source_blob": "3395611acaa1b5af7c9860bb0d3a84cd5c49deac",
+      "probe_sha256": "a2657edf66efb9309bc114d3c84d5ce2e529fcc52b40f2945a994b2c000a519d",
+      "limits": [
+        "CMS database, privacy, regions, translations and templates supplied by synthetic adapters",
+        "No actual SQL execution, live installation, rendered template or browser animation acceptance"
+      ]
+    },
+    {
+      "addon": "geshi",
+      "checks_per_runtime": 16,
+      "php_files_linted_per_runtime": 261,
+      "tested": [
+        "13 syntax input fixtures spanning PHP, JavaScript, Python, CSS, HTML5, XML, SQL, Bash, C++, C#, YAML and text; JSON input used JavaScript definition",
+        "UTF-8 encoding and disabled keyword links",
+        "empty input",
+        "unsupported-language escaped fallback",
+        "line numbers with classes and highlighted second line"
+      ],
+      "cross_version_output": "All 13 fixture output SHA-256 maps identical across four runtimes",
+      "source_file": "sources_custom/geshi.php",
+      "source_blob": "cf5e16329f63c0dff7c8a10ccd8c08dfe3f3a0b3",
+      "probe_sha256": "29985d2064511cecce9e2003acdb2cc28cc2c24a834b8a08f5988c4d0d6d78b4",
+      "limits": [
+        "Direct actual library with packaged language definitions; no CMS adapters required",
+        "No live addon install or full Comcode/browser integration acceptance",
+        "Representative inputs, not all language parsers"
+      ]
+    }
+  ],
+  "disposition": {
+    "compatibility_fixes": 0,
+    "security_findings_established": 0,
+    "exclusions": 0,
+    "live_site_changes": false,
+    "existing_checkouts_preserved": true,
+    "fixtures_retained": true,
+    "new_prerelease": false,
+    "w15_complete": false
+  },
+  "followup": "Next untested selected addon: gallery_syndication; inspect source and run bounded PHP diagnostics with synthetic provider transport. Existing provider limitations and wider integration acceptance remain separate."
+}
