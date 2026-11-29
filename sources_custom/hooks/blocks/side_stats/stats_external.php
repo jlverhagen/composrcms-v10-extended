@@ -51,7 +51,11 @@ function getAlexaRank($url)
 {
     $test = get_value_newer_than('alexa__' . md5($url), time() - 60 * 60 * 24 * 5, true);
     if ($test !== null) {
-        return unserialize($test);
+        // Treat damaged or unexpected cached values as a cache miss.
+        $cached = @unserialize($test, array('allowed_classes' => false));
+        if (is_array($cached) && (array_keys($cached) === array(0, 1, 2)) && is_string($cached[0]) && is_string($cached[1]) && is_string($cached[2])) {
+            return $cached;
+        }
     }
 
     require_code('files');

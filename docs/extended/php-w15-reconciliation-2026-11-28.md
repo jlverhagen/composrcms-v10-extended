@@ -86,3 +86,7 @@ One consolidated candidate was already built, installed and smoke-tested on this
 - Approved exclusions remain excel_support (#72), nested_cpf_csv_lists (#74) and composr_homesite_support_credits/Mantis (approved scope policy). composr_homesite is a different addon and has not been excluded.
 - The broad testing_platform suite can alter installations and assumes development dependencies. Retain earlier curated regression evidence; do not invoke the full suite on the live test site. Its package warning remains relevant.
 - The normal tested W11 theme/cache PHP workflow now passes under its recorded scope. Whole-audit W15/R05/R06 completion is not established by this inventory. Keep the ledger's scope distinctions and actual diagnostic findings visible; no every-theme/provider or unspecified `awarded` public-page claim.
+
+## 2026-11-29 analysr checkpoint
+
+Analysr (#107) has a verified one-file cache correction: malformed/wrong-shape values fall back to refresh and cached PHP classes are not instantiated. All 44 native CLI CMS/Tempcode fixture cases pass across PHP8.2–8.5; both PHP files lint and two-file TARs match across runtimes. See `php-w15-analysr-2026-11-29.json` for exact diagnostics, fixtures and limits. Installed PHP8.2 FPM/registration verification and Hub selection remain pending after browser requests hit Apache's header-field limit (#108). Retain current Hub30 and all fixtures; continue this addon after cookie recovery. No claim of final W15 completion or external Alexa availability.
