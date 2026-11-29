@@ -71,5 +71,19 @@
     "No live installation or FPM acceptance; points was absent at the latest site preflight.",
     "No external advertising/provider requests. This does not certify reward-policy correctness or commercial provider compliance."
   ],
-  "next_untested_registry_addon": "bantr"
+  "next_untested_registry_addon": "bantr",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "4b6695dd564636fcce58127e77ebdd2d0c186b90",
+    "hub_tested_commit": "23dfeb3a947db051dfeb05f66ecf50717f744b19",
+    "hub_main_and_audit": "87c14c775d252a1270d74c69b50ecbda7039fec3",
+    "pull_request": 21,
+    "reviewed_addons": 34,
+    "matching_source_payloads": 1671,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "1a7c6a2a51a2cc6a32379c5a6361011fa294d23b59c561d91853b5eb11ea403f1",
+    "stage": "/var/tmp/w15-banner-click-results-1129/reviewed34",
+    "published": false
+  }
 }
