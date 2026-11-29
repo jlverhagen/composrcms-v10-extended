@@ -844,9 +844,28 @@
           "source_changes": 0,
           "publication": "queue entry 29 in next consolidated Hub build",
           "limits": "Actual registry/install methods and native image decoding executed with isolated DB/cache/version adapters. No live CMS installation/theme replacement or browser rendering claim. All 26 images decoded per runtime; reportable PHP E_ALL clear. Native libpng interlace warnings are retained separately with per-runtime counts; no asset/source rewrite made."
+        },
+        "amazon_affiliate_sales": {
+          "issue": 106,
+          "evidence": "php-w15-amazon-affiliate-sales-2026-11-29.json",
+          "status": "bounded_installed_cms_cli_php_pass",
+          "runtimes": [
+            "8.2.36",
+            "8.3.37",
+            "8.4.28",
+            "8.5.13"
+          ],
+          "installed": true,
+          "source_changes": 0,
+          "publication": "queue reviewed entry 30 in next consolidated Hub build",
+          "limits": [
+            "Installation executed once on PHP8.2 FPM; native CLI CMS/template checks on 8.2–8.5, not all four FPM configurations.",
+            "No external Amazon JavaScript loaded; no real affiliate ID, provider availability, impressions, conversion or payment claim.",
+            "Actual configured 300-second cache metadata and repeated rendering checked; alternate five-year setting and full cache hit/invalidation behavior not changed/tested."
+          ]
         }
       },
-      "next_untested_registry_addon": "amazon_affiliate_sales"
+      "next_untested_registry_addon": "analysr"
     },
     {
       "id": "W16",
@@ -904,10 +923,10 @@
     "affected_addon_archives": 6,
     "pending_production_php_files": 5,
     "installed_version": "2026.11.1-alpha.26",
-    "note": "Alpha.26 and 25 reviewed addon TARs published. Affected six optional addons are absent, so no installed optional refresh was needed. #101 admin_addons null-key correction applied and verified PHP8.2–8.5; queue in next daily consolidated candidate without replacing alpha.26 artifacts. Activity Feed #102: normalized updater cursor, installed/live PHP8.2–8.5 checks pass; add as 26th reviewed addon in the next Hub build. No alpha.26 asset replacement. ad_success #103 also passes all target versions without source change; queue as reviewed entry 27. addon_publish #104: three verified source fixes; isolated CLI/native HTTP/build paths pass PHP8.2–8.5, six-file TARs identical. Queue entry 28; no live developer-tool installation. alternate_emoticons #105: registry/install/upgrade/cache adapters and 26 native image decodes pass per runtime; native libpng interlace warnings logged. No source change; queue entry 29.",
+    "note": "Alpha.26 and 25 reviewed addon TARs published. Affected six optional addons are absent, so no installed optional refresh was needed. #101 admin_addons null-key correction applied and verified PHP8.2–8.5; queue in next daily consolidated candidate without replacing alpha.26 artifacts. Activity Feed #102: normalized updater cursor, installed/live PHP8.2–8.5 checks pass; add as 26th reviewed addon in the next Hub build. No alpha.26 asset replacement. ad_success #103 also passes all target versions without source change; queue as reviewed entry 27. addon_publish #104: three verified source fixes; isolated CLI/native HTTP/build paths pass PHP8.2–8.5, six-file TARs identical. Queue entry 28; no live developer-tool installation. alternate_emoticons #105: registry/install/upgrade/cache adapters and 26 native image decodes pass per runtime; native libpng interlace warnings logged. No source change; queue entry 29. 2026-11-29: amazon_affiliate_sales #106 installed PHP8.2; ten actual CMS/block/Tempcode checks each on native CLI PHP8.2–8.5 and PHP8.2 FPM. No source change; queue entry 30. Harness install missing-AFM trace and unrelated existing Trickstr polling timeouts classified separately.",
     "publication_evidence": "alpha26-publication-verification-2026-11-28.json",
     "post_upgrade_evidence": "php-alpha26-postupgrade-2026-11-28.json",
-    "pending_addon_selection_additions": 4
+    "pending_addon_selection_additions": 5
   },
   "installed_candidate": {
     "version": "2026.11.1-alpha.26",

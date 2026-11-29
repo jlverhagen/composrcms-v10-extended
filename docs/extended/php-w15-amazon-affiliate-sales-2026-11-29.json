@@ -1,0 +1,168 @@
+{
+  "date": "2026-11-29",
+  "addon": "amazon_affiliate_sales",
+  "issue": 106,
+  "core_commit": "2d4e8d06894226f26c1b11095fa236e528aa9bc2",
+  "source_changes": 0,
+  "cli_cms": [
+    {
+      "php": "8.2.36",
+      "sapi": "cli",
+      "status": "pass",
+      "checks": [
+        "five configurable parameters",
+        "parameter-map cache key and configured TTL",
+        "missing ID localized message",
+        "defaults actual Tempcode and repeat",
+        "below minimum actual Tempcode and repeat",
+        "negative count actual Tempcode and repeat",
+        "non numeric count actual Tempcode and repeat",
+        "configured count and region actual Tempcode and repeat",
+        "null optional defaults actual Tempcode and repeat",
+        "unicode and punctuation actual Tempcode and repeat"
+      ],
+      "diagnostics": [],
+      "cache_ttl": 300,
+      "installed": true
+    },
+    {
+      "php": "8.3.37",
+      "sapi": "cli",
+      "status": "pass",
+      "checks": [
+        "five configurable parameters",
+        "parameter-map cache key and configured TTL",
+        "missing ID localized message",
+        "defaults actual Tempcode and repeat",
+        "below minimum actual Tempcode and repeat",
+        "negative count actual Tempcode and repeat",
+        "non numeric count actual Tempcode and repeat",
+        "configured count and region actual Tempcode and repeat",
+        "null optional defaults actual Tempcode and repeat",
+        "unicode and punctuation actual Tempcode and repeat"
+      ],
+      "diagnostics": [],
+      "cache_ttl": 300,
+      "installed": true
+    },
+    {
+      "php": "8.4.28",
+      "sapi": "cli",
+      "status": "pass",
+      "checks": [
+        "five configurable parameters",
+        "parameter-map cache key and configured TTL",
+        "missing ID localized message",
+        "defaults actual Tempcode and repeat",
+        "below minimum actual Tempcode and repeat",
+        "negative count actual Tempcode and repeat",
+        "non numeric count actual Tempcode and repeat",
+        "configured count and region actual Tempcode and repeat",
+        "null optional defaults actual Tempcode and repeat",
+        "unicode and punctuation actual Tempcode and repeat"
+      ],
+      "diagnostics": [],
+      "cache_ttl": 300,
+      "installed": true
+    },
+    {
+      "php": "8.5.13",
+      "sapi": "cli",
+      "status": "pass",
+      "checks": [
+        "five configurable parameters",
+        "parameter-map cache key and configured TTL",
+        "missing ID localized message",
+        "defaults actual Tempcode and repeat",
+        "below minimum actual Tempcode and repeat",
+        "negative count actual Tempcode and repeat",
+        "non numeric count actual Tempcode and repeat",
+        "configured count and region actual Tempcode and repeat",
+        "null optional defaults actual Tempcode and repeat",
+        "unicode and punctuation actual Tempcode and repeat"
+      ],
+      "diagnostics": [],
+      "cache_ttl": 300,
+      "installed": true
+    }
+  ],
+  "fpm": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "status": "pass",
+    "checks": [
+      "five configurable parameters",
+      "parameter-map cache key and configured TTL",
+      "missing ID localized message",
+      "defaults actual Tempcode and repeat",
+      "below minimum actual Tempcode and repeat",
+      "negative count actual Tempcode and repeat",
+      "non numeric count actual Tempcode and repeat",
+      "configured count and region actual Tempcode and repeat",
+      "null optional defaults actual Tempcode and repeat",
+      "unicode and punctuation actual Tempcode and repeat"
+    ],
+    "diagnostics": [],
+    "cache_ttl": 300,
+    "installed": true
+  },
+  "packages": [
+    {
+      "php_series": "82",
+      "lint_files": 2,
+      "payload_files": 4,
+      "sha256": "e653e9119f20438bff98e0c1ca1a98c803d4726730823f5bc620da3fb2af9dd7"
+    },
+    {
+      "php_series": "83",
+      "lint_files": 2,
+      "payload_files": 4,
+      "sha256": "e653e9119f20438bff98e0c1ca1a98c803d4726730823f5bc620da3fb2af9dd7"
+    },
+    {
+      "php_series": "84",
+      "lint_files": 2,
+      "payload_files": 4,
+      "sha256": "e653e9119f20438bff98e0c1ca1a98c803d4726730823f5bc620da3fb2af9dd7"
+    },
+    {
+      "php_series": "85",
+      "lint_files": 2,
+      "payload_files": 4,
+      "sha256": "e653e9119f20438bff98e0c1ca1a98c803d4726730823f5bc620da3fb2af9dd7"
+    }
+  ],
+  "installed_payloads_match": 4,
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "new_bytes": 1466,
+      "harness_missing_afm_trace": true,
+      "addon_named_diagnostic": false
+    },
+    "/home/composr/logs/php_log": {
+      "new_bytes": 0,
+      "harness_missing_afm_trace": false,
+      "addon_named_diagnostic": false
+    },
+    "/home/composr/logs/error_log": {
+      "new_bytes": 562,
+      "harness_missing_afm_trace": false,
+      "addon_named_diagnostic": false,
+      "classification": "Two Apache AH01075 proxy_fcgi polling timeouts from the already-open W15 Trickstr chat room; no PHP stack trace or amazon block diagnostic."
+    }
+  },
+  "harness_error": "Initial direct install_addon Commandr call omitted abstract_file_manager setup and failed at tar.php:430 calling afm_make_directory before copying any payload. Corrected to normal Addons setup (require_code abstract_file_manager + force_have_afm_details); install succeeded. This is a harness-context error, not addon source failure.",
+  "limits": [
+    "Installation executed once on PHP8.2 FPM; native CLI CMS/template checks on 8.2–8.5, not all four FPM configurations.",
+    "No external Amazon JavaScript loaded; no real affiliate ID, provider availability, impressions, conversion or payment claim.",
+    "Actual configured 300-second cache metadata and repeated rendering checked; alternate five-year setting and full cache hit/invalidation behavior not changed/tested."
+  ],
+  "security": "No apparent security issue encountered in bounded PHP paths.",
+  "site_closed": true,
+  "site_php": "8.2.36 fpm-fcgi",
+  "guard_hashes": 7,
+  "original_checkouts_preserved": true,
+  "probe_sha256": "90d9282b6b50b4c311e0b4f1fafeb6da87dee682156acf159ac0906084f97ea6",
+  "fixtures_retained": true,
+  "next_registry_addon": "analysr"
+}
