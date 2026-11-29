@@ -811,9 +811,27 @@
           "installed": true,
           "publication": "queued next consolidated Hub build",
           "limits": "Normal admin context; temporary analytics fixture only. Initial Commandr flush/header conflict was a harness-context error."
+        },
+        "addon_publish": {
+          "issue": 104,
+          "evidence": "php-w15-addon-publish-2026-11-28.json",
+          "status": "bounded_isolated_php_pass_with_three_source_fixes",
+          "runtimes": [
+            "8.2.36",
+            "8.3.37",
+            "8.4.28",
+            "8.5.13"
+          ],
+          "installed": false,
+          "publication": "queue as reviewed entry 28 in next consolidated Hub build",
+          "limits": [
+            "No unrestricted live CMS mass publishing, full-site source migration, actual master-password algorithm, real download DB registration or whole-theme/Comcode exporter acceptance.",
+            "Synthetic fixture password only; native HTTP denial validates fixture boundary, not a security certification of CMS authentication.",
+            "Initial theme-build probe needed a missing filter_naughty adapter; corrected harness passed without a production build_addons.php change."
+          ]
         }
       },
-      "next_untested_registry_addon": "addon_publish"
+      "next_untested_registry_addon": "alternate_emoticons"
     },
     {
       "id": "W16",
@@ -869,12 +887,12 @@
     "evidence": "php-next-candidate-preparation-2026-11-28.json",
     "core_formats_verified": 4,
     "affected_addon_archives": 6,
-    "pending_production_php_files": 2,
+    "pending_production_php_files": 5,
     "installed_version": "2026.11.1-alpha.26",
-    "note": "Alpha.26 and 25 reviewed addon TARs published. Affected six optional addons are absent, so no installed optional refresh was needed. #101 admin_addons null-key correction applied and verified PHP8.2–8.5; queue in next daily consolidated candidate without replacing alpha.26 artifacts. Activity Feed #102: normalized updater cursor, installed/live PHP8.2–8.5 checks pass; add as 26th reviewed addon in the next Hub build. No alpha.26 asset replacement. ad_success #103 also passes all target versions without source change; queue as reviewed entry 27.",
+    "note": "Alpha.26 and 25 reviewed addon TARs published. Affected six optional addons are absent, so no installed optional refresh was needed. #101 admin_addons null-key correction applied and verified PHP8.2–8.5; queue in next daily consolidated candidate without replacing alpha.26 artifacts. Activity Feed #102: normalized updater cursor, installed/live PHP8.2–8.5 checks pass; add as 26th reviewed addon in the next Hub build. No alpha.26 asset replacement. ad_success #103 also passes all target versions without source change; queue as reviewed entry 27. addon_publish #104: three verified source fixes; isolated CLI/native HTTP/build paths pass PHP8.2–8.5, six-file TARs identical. Queue entry 28; no live developer-tool installation.",
     "publication_evidence": "alpha26-publication-verification-2026-11-28.json",
     "post_upgrade_evidence": "php-alpha26-postupgrade-2026-11-28.json",
-    "pending_addon_selection_additions": 2
+    "pending_addon_selection_additions": 3
   },
   "installed_candidate": {
     "version": "2026.11.1-alpha.26",
