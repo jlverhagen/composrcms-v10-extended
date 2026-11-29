@@ -440,14 +440,15 @@ class Module_admin_addons
         // Show addons available for installation
         foreach ($addons_available_for_installation as $filename => $addon) {
             if (!array_key_exists($addon['name'], $addons_installed)) {
-                $colour = null;
+                $colour = 'orange';
                 $addon_tpl = null;
 
                 if ($do_caching) {
                     $cache_identifier = $addon['name'];
                     $test = get_cache_entry('_addon_available_tpl', $cache_identifier, CACHE_AGAINST_NOTHING_SPECIAL, 10000);
                     if (is_array($test)) {
-                        list($colour, $addon_tpl) = $test;
+                        // Available addons always use orange, including legacy cached templates.
+                        list(, $addon_tpl) = $test;
                     }
                 }
 

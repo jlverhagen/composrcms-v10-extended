@@ -529,6 +529,11 @@
           "fixture_ids": [],
           "notes": "Partial isolated catalogue trust probe only. Isolated CLI test against installed catalogue browser, validator and signature verifier (their SHA-256 hashes match the current checkout): a valid signed fixture was available while separately tampered, expired and untrusted-key sources were unavailable and contributed no addons. PHP 8.2, 8.3 and 8.5 exited 0 without stderr. Fixtures used temporary files and ephemeral keys, then were removed. This does not exercise the CMS web controller, high-water approval, transport, archive digest rejection, or installation workflow under rejection. Further isolated CLI checks against installed high-water approval and package preflight code (hashes matched the development checkout) passed on PHP 8.2, 8.3 and 8.5: initial and repeated approval, newer replacement, rejection of older or equal-time changed catalogues, and rejection of a previously approved snapshot after advancement; valid TAR accepted and incorrect digest, wrong addon identity, traversal path, duplicate path, symlink and duplicate name metadata rejected. Used ephemeral signing keys, protected temporary state and generated archives, all cleaned up. No network transport, web controller, actual staging or extraction was exercised. Isolated PHP 8.2/8.3/8.5 CLI probe of temporary copies of current checkout confirmation, TAR reader, package preflight and URL/IP policy code: valid confirmation succeeded; wrong administrator, unreviewed selection, token reuse and modified archive were rejected; cancellation consumed its token. HTTPS URL validation rejected HTTP, credentials, IP literal, local hostname, nonstandard port and fragment; IP checks rejected loopback, private, carrier NAT, documentation and 6to4 examples while accepting a public IPv4 example. All exited 0 with empty stderr. Harness stubbed CMS loader and INI parsing; no network fetch, CMS authentication/CSRF controller, installed-site code verification or extraction was tested. Live CLI transport test using installed site code and the published mirror_download_fixture catalogue entry: on PHP 8.2, 8.3 and 8.5 the HTTPS fetch and package verification succeeded; using a deliberately incorrect expected digest rejected the download and left the temporary download directory empty; a 64-byte transport limit likewise rejected and cleaned up. Temporary scripts and directories were removed. The harness read the fixture entry directly and did not independently verify its catalogue signature or execute the authenticated web controller or installer; those are separate checks. Fresh CLI GitHub Release download test on PHP 8.2, 8.3 and 8.5: installed transport and package verifier fetched Better Mail into a new temporary directory and accepted the matching digest; repeating with an intentionally incorrect digest failed and removed the download. All versions exited 0 with no stderr; temporary fixtures were removed. The harness read the latest on-disk GitHub-pilot catalogue directly without signature/high-water verification, and did not exercise the web controller or installation. On techie75, the hub component runner completed on PHP 8.5.13 CLI with cURL and Sodium: all 66 unittest cases passed with no skips, followed by successful standalone local preflight checks; runner exit 0. Python 3.11.13 with cryptography 50.0.2 and jsonschema 4.26.0 ran in an isolated temporary environment. The transfer checksum matched; staged files, generated fixtures and the Python environment were removed. Tests used copies of the current development working trees, including uncommitted publisher verifier changes. This does not establish live CMS, installed-candidate or final-package acceptance."
         }
+      },
+      "post_alpha26_addons_page": {
+        "evidence": "php-alpha26-postupgrade-2026-11-28.json",
+        "issue": 101,
+        "scope": "Normal Addons/repository pages tested all four runtimes. PHP8.5 null grouping-key fixed; targeted cold/repeat Addons render passes with zero application/site PHP log growth. Does not promote full lifecycle/trust case."
       }
     },
     {
@@ -592,6 +597,11 @@
           "#98 diagnostic hook correction verified temporarily but awaits consolidated deployment; outside normal theme/cache procedure."
         ],
         "historical_failure": "Earlier alpha.24 PHP8.5 #69/#70 failures are superseded for these tested paths by installed alpha.25 and the recorded web retests."
+      },
+      "post_alpha26_diagnostic_hook": {
+        "evidence": "php-alpha26-postupgrade-2026-11-28.json",
+        "issue": 98,
+        "scope": "Installed corrected phpinfo normal Commandr execution and eight strict regression checks pass all PHP8.2–8.5; full phpinfo bodies retained privately, not published."
       }
     },
     {
@@ -815,14 +825,25 @@
   },
   "next_candidate_preparation": {
     "version": "2026.11.1-alpha.26",
-    "status": "private_not_published_or_installed",
+    "status": "alpha26_published_installed; next_consolidated_candidate_pending",
     "core_commit": "f55c950e01338eebd255033eb231520ef8a31d2a",
     "hub_commit": "4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb",
     "evidence": "php-next-candidate-preparation-2026-11-28.json",
     "core_formats_verified": 4,
     "affected_addon_archives": 6,
-    "pending_production_php_files": 11,
-    "installed_version": "2026.11.1-alpha.25",
-    "note": "Retain daily batching; publication, fresh backup/guard preflight, user-operated upgrade, optional payload refresh and post-upgrade touched-path checks remain separate."
+    "pending_production_php_files": 1,
+    "installed_version": "2026.11.1-alpha.26",
+    "note": "Alpha.26 and 25 reviewed addon TARs published. Affected six optional addons are absent, so no installed optional refresh was needed. #101 admin_addons null-key correction applied and verified PHP8.2–8.5; queue in next daily consolidated candidate without replacing alpha.26 artifacts.",
+    "publication_evidence": "alpha26-publication-verification-2026-11-28.json",
+    "post_upgrade_evidence": "php-alpha26-postupgrade-2026-11-28.json"
+  },
+  "installed_candidate": {
+    "version": "2026.11.1-alpha.26",
+    "core_commit": "1a09e5ca0f64849aa8e7569650df05cf9ac25e88",
+    "upgrader_sha256": "353b118416d248ded63ee6ec44cbaa3a2525349a77cad7aa888f6b2f7dd88aa4",
+    "evidence": "php-alpha26-postupgrade-2026-11-28.json",
+    "post_upgrade_scope": "Startup/dashboard/Addons/repository/phpinfo exercised under PHP8.2–8.5. Found PHP8.5 available-addon null colour; corrected and normal cold/repeat retest clean. Site has one documented post-release patch.",
+    "runtime_restored": "8.2.36 fpm-fcgi",
+    "site_closed": true
   }
 }
