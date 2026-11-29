@@ -797,9 +797,23 @@
           ],
           "publication": "queued next consolidated addon build",
           "limits": "Legacy AJAX Unicode display; isolated removal-handler tests; external providers not exercised."
+        },
+        "ad_success": {
+          "issue": 103,
+          "evidence": "php-w15-ad-success-2026-11-28.json",
+          "status": "bounded_php_pass_no_source_change",
+          "runtimes": [
+            "8.2.36",
+            "8.3.37",
+            "8.4.28",
+            "8.5.13"
+          ],
+          "installed": true,
+          "publication": "queued next consolidated Hub build",
+          "limits": "Normal admin context; temporary analytics fixture only. Initial Commandr flush/header conflict was a harness-context error."
         }
       },
-      "next_untested_registry_addon": "ad_success"
+      "next_untested_registry_addon": "addon_publish"
     },
     {
       "id": "W16",
@@ -857,9 +871,10 @@
     "affected_addon_archives": 6,
     "pending_production_php_files": 2,
     "installed_version": "2026.11.1-alpha.26",
-    "note": "Alpha.26 and 25 reviewed addon TARs published. Affected six optional addons are absent, so no installed optional refresh was needed. #101 admin_addons null-key correction applied and verified PHP8.2–8.5; queue in next daily consolidated candidate without replacing alpha.26 artifacts. Activity Feed #102: normalized updater cursor, installed/live PHP8.2–8.5 checks pass; add as 26th reviewed addon in the next Hub build. No alpha.26 asset replacement.",
+    "note": "Alpha.26 and 25 reviewed addon TARs published. Affected six optional addons are absent, so no installed optional refresh was needed. #101 admin_addons null-key correction applied and verified PHP8.2–8.5; queue in next daily consolidated candidate without replacing alpha.26 artifacts. Activity Feed #102: normalized updater cursor, installed/live PHP8.2–8.5 checks pass; add as 26th reviewed addon in the next Hub build. No alpha.26 asset replacement. ad_success #103 also passes all target versions without source change; queue as reviewed entry 27.",
     "publication_evidence": "alpha26-publication-verification-2026-11-28.json",
-    "post_upgrade_evidence": "php-alpha26-postupgrade-2026-11-28.json"
+    "post_upgrade_evidence": "php-alpha26-postupgrade-2026-11-28.json",
+    "pending_addon_selection_additions": 2
   },
   "installed_candidate": {
     "version": "2026.11.1-alpha.26",
