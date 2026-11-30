@@ -65,7 +65,7 @@
     "total_syntax_checks": 16,
     "test": "docs/extended/probes/browser-detect-isolated.php",
     "test_sha256": "7d24aff95d59e6e7934e6731ff30d02993bf9fdae4274a5bfcbc39254833284c",
-    "source_sha256": "dc6c4ee8662dbcb321a001ea3707f2f72ed6c50436fe9842c7ba6e4a411b1782",
+    "source_sha256": "dd6c4ee8662dbcb321a001ea3707f2f72ed6c50436fe9842c7ba6e4a411b1782",
     "coverage": [
       "Native Browser constructor/detection on full and partial desktop/mobile/bot strings",
       "Native getter/setter/reset/string summary/AOL/version/chromeframe methods",
@@ -101,5 +101,19 @@
     "No exhaustive modern browser-recognition or upgrade-advice accuracy claim; legacy recognition rules and advice retained.",
     "Partial-agent diagnostics were fixture reproductions; full security review and live exposure investigation remain outside this PHP pass."
   ],
-  "next_untested_registry_addon": "buildr"
+  "next_untested_registry_addon": "buildr",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "55aa36da9961c2c97a934a1e6a3bb5ff9701f10f",
+    "hub_tested_commit": "3014ebde9ac7e23ad5ca6b3b182e358f81ba9a66",
+    "hub_main_and_audit": "9f31da9e74665d67efede904a5635dfb5ce73a15",
+    "pull_request": 25,
+    "reviewed_addons": 38,
+    "matching_source_payloads": 1731,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "b9be27dfd3d7d182d43e6885f6a267203e823d8bf9d2b0f3d54123421062fc61",
+    "stage": "/var/tmp/w15-browser-detect-results-1129/reviewed38",
+    "published": false
+  }
 }
