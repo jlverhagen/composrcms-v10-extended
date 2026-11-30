@@ -82,5 +82,19 @@
     "Week start/mobile behavior uses current site environment; not every mobile/theme/week-start permutation.",
     "Site closed flag rechecked; installed release bytes/FPM version not freshly established by these CLI runs."
   ],
-  "next_untested_registry_addon": "challengr"
+  "next_untested_registry_addon": "challengr",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "e7b7ef9a5da10ab328ebc70f9723afccf9bdfab6",
+    "hub_tested_commit": "71b1745fe0dfcbefd7b0ac9e2384702eddf27034",
+    "hub_main_and_audit": "d1a94a80aae1fc0a4507a1459ec44abc326ddf4c",
+    "pull_request": 28,
+    "reviewed_addons": 41,
+    "matching_source_payloads": 1851,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "7d1377ea9590150bfbf3ec9e4c0a8825f722b1bfe2de4e0b8700460cc0f7c35a",
+    "stage": "/var/tmp/w15-calendar-six-results-1130/reviewed41",
+    "published": false
+  }
 }
