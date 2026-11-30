@@ -23,7 +23,7 @@ foreach (array('','Front','[b]Front[/b]','Café & tea') as $front) {
   $colour=$config[0];if(strpos($colour,'#')===false){$colour='#'.$colour;}
   flip_native_check(strpos($html,"color:'".$colour."'")!==false,'colour hash handling');
   flip_native_check(strpos($html,'Back &')!==false && strpos($html,'café')!==false,'content supplied');
-  if ($front==='[b]Front[/b]') { flip_native_check(strpos($html,'<strong>Front</strong>')!==false,'nested front Comcode'); }
+  if ($front==='[b]Front[/b]') { flip_native_check(strpos($html,'class="comcode_bold">Front</strong>')!==false,'nested front Comcode'); }
  }
 }
 echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'template_cases'=>$cases,'actual_cms_tempcode'=>true,'site_closed'=>get_option('site_closed'),'diagnostics'=>array()),JSON_UNESCAPED_SLASHES)."\n";
