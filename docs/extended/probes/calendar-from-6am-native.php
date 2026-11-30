@@ -7,7 +7,7 @@ $audit_root=$argv[1]??dirname(__DIR__,3);
 $FILE_BASE='/home/composr/public_html';chdir($FILE_BASE);
 $_SERVER['SCRIPT_FILENAME']=$FILE_BASE.'/index.php';$RELATIVE_PATH='';$FORCE_INVISIBLE_GUEST=false;$EXTERNAL_CALL=false;$KNOWN_UTF8=true;
 require $FILE_BASE.'/sources/global.php';
-require_code('tempcode_compiler');require_lang('calendar');
+require_code('tempcode_compiler');require_lang('dates');
 error_reporting(E_ALL);
 set_error_handler(function($n,$s,$f,$l){if(error_reporting()&$n){throw new ErrorException($s,0,$n,$f,$l);}return false;});
 $checks=0;
