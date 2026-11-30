@@ -60,5 +60,19 @@
     "CLI helper and syntax acceptance only. No installation, actual CMS database, FPM, templates/admin forms, reservation lifecycle, iCalendar response, notifications, payment or provider workflow acceptance.",
     "Syntax lint does not establish inherited CMS class/runtime compatibility or unexecuted method behavior."
   ],
-  "next_untested_registry_addon": "browser_bookmarks"
+  "next_untested_registry_addon": "browser_bookmarks",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "e33242a719f6845632da51166a3a42466b1b663d",
+    "hub_tested_commit": "4685a25c018b345312151146b846f29b004a8208",
+    "hub_main_and_audit": "d7e37dfe18637ef27451183b60c267af01fb3a7f",
+    "pull_request": 23,
+    "reviewed_addons": 36,
+    "matching_source_payloads": 1724,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "6b1a1872cabe276bd75a1dcccec5fb507cd394ad67b213f5cc99b9dc72c896ae",
+    "stage": "/var/tmp/w15-booking-results-1129/reviewed36",
+    "published": false
+  }
 }
