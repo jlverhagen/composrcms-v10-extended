@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-30",
+  "addon": "challengr",
+  "issue": 122,
+  "status": "bounded_isolated_transformed_module_and_native_tempcode_php_pass_no_source_change",
+  "source_base": "958c8752f85e4b4965f62cded3e1018d39920134",
+  "isolated_test_commit": "ce2fab99d1851bc712d6dd28ed6dc1b8b1b951c7",
+  "native_test_commit": "e6014fd1ac74541285ff7a6717c02c47e73f30ed",
+  "production_source_changes": 0,
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "cli",
+    "strict": "E_ALL; reportable diagnostics throw; native CMS strict handler installed after bootstrap",
+    "module_cases_per_runtime": 90,
+    "module_cases_total": 360,
+    "module_assertions_per_runtime": 464,
+    "module_assertions_total": 1856,
+    "module_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "template_cases_per_runtime": 12,
+    "template_cases_total": 48,
+    "template_assertions_per_runtime": 38,
+    "template_assertions_total": 152,
+    "native_output": "valid JSON all four",
+    "stderr": "empty for all module/native runs",
+    "diagnostics": [],
+    "production_php_linted_per_runtime": 2,
+    "test_php_linted_per_runtime": 2,
+    "total_syntax_checks": 16,
+    "isolated_test": "docs/extended/probes/challengr-isolated.php",
+    "isolated_test_sha256": "0cb0b0dfb93686f5aa5a2376e9ea386ca1ecdbc8a5bc998c8c8143754bf53d3b",
+    "native_test": "docs/extended/probes/challengr-tempcode-native.php",
+    "native_test_sha256": "e278b27cf04b1f4088be1a3d0ea0c506d075d2a7196a5b5db8be0b486ea8921b",
+    "method": [
+      "Direct-source hook transforms actual current stock quiz module using named exact-replacement adapter; transformed PHP saved as temporary local file, required and removed in finally. No eval/manual source injection or CMS bootstrap for module fixture.",
+      "Entire transformed Module_quiz class is loaded. pre_run/do and result method exercised with in-memory database/forum/scoring/points/activity/notification/template adapters. No real effects.",
+      "Actual installed CMS Tempcode compiler/bind/evaluate with request-local language and addon-availability fixtures; stock QUIZ_DONE_SCREEN include expanded from audited stock template in memory. Fixture globals restored in finally."
+    ],
+    "coverage": [
+      "Registry and five payloads; both actual override anchor replacements; mismatched-anchor rejection",
+      "Points enabled/disabled, TEST/COMPETITION/SURVEY, reward0/1/5/100/1001, pass/fail/unknown",
+      "Captured entry charges/awards/result point differences, database writes, notifications and activities",
+      "Actual CMS template title/URL escaping, points text branches and positive/zero/negative result difference",
+      "Custom language merged with stock language in request-local fixture"
+    ],
+    "transformed_source_hashes_match_across_runtimes": true
+  },
+  "package": {
+    "archives": 4,
+    "payload_files_per_archive": 5,
+    "all_source_bytes_match": true,
+    "identical_bytes_all_four": true,
+    "tar_sha256": "5c53839fd48a7d647b13b0cb31e3de925f264e7eb481c186797236a2a2ec58b9"
+  },
+  "preservation": {
+    "module_checkout": "/var/tmp/w15-challengr-1130",
+    "final_checkout": "/var/tmp/w15-challengr-final-1130",
+    "results": "/var/tmp/w15-challengr-results-1130",
+    "fixtures_retained": true,
+    "temporary_transformed_php_removed_by_harness": true,
+    "previous_checkouts_reset": false,
+    "installed": false,
+    "actual_points_transfers": 0,
+    "actual_quiz_entries": 0,
+    "actual_notifications": 0,
+    "source_templates_replaced": 0,
+    "security_settings_changed": false,
+    "published_release_changed": false
+  },
+  "security": "No new apparent security issue demonstrated by bounded fixtures; not a full authorization/replay/economy/security assessment.",
+  "limits": [
+    "No installed quiz dependency/module routing/FPM or actual database scoring/points/notification acceptance.",
+    "Module helpers and score outcomes are named in-memory adapters; real question marking, repeat/timer policy, balances/concurrency and end-to-end quiz workflows unverified.",
+    "Template stock include expanded in memory rather than exercising installed override include lookup. Language/addon fixtures are request-local; no addon registration or template installation.",
+    "Existing charge/reporting rules retained, including integer floor on entry cost; tests do not certify economy correctness or redesign display/reporting policy.",
+    "Native strict scope starts after CMS bootstrap; not a blanket site bootstrap acceptance claim."
+  ],
+  "next_untested_registry_addon": "charity_banners"
+}
