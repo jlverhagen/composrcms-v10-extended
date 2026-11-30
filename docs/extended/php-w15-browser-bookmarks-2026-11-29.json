@@ -71,5 +71,19 @@
     "No full sitemap hook/provider coverage, real CMS permission enforcement, browser import or live sitemap acceptance.",
     "Debug and non-debug branches run under CLI; attachment headers not observable/asserted here."
   ],
-  "next_untested_registry_addon": "browser_detect"
+  "next_untested_registry_addon": "browser_detect",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "8f2c2eeba28121f435c8d9178f3fc16205584066",
+    "hub_tested_commit": "ab3f26515e5356002bf54a589dec9336708085a5",
+    "hub_main_and_audit": "9837d50272f62f7d6a4d24f77686ecdada451a82",
+    "pull_request": 24,
+    "reviewed_addons": 37,
+    "matching_source_payloads": 1727,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "3e77413d456970f75625f61ef4011d7308206e75c4f97a8a222c5faf21116bcb",
+    "stage": "/var/tmp/w15-browser-bookmarks-results-1129/reviewed37",
+    "published": false
+  }
 }
