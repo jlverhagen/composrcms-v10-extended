@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-30",
+  "addon": "charity_banners",
+  "issue": 124,
+  "status": "bounded_isolated_installer_block_native_gif_and_cms_tempcode_php_pass_with_non_php_asset_issue",
+  "source_base": "584daff8401b515ab9fdebcc42a59b27932fd0f3",
+  "initial_test_commit": "627e38dc948b0bccd7ba795c5628d488f4b5009a",
+  "final_test_commit": "fa71d0d842558edbc566523eee0b90faa0851635",
+  "production_source_changes": 0,
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "cli",
+    "strict": "E_ALL; reportable diagnostics throw; native CMS handler after bootstrap",
+    "isolated_assertions_per_runtime": 286,
+    "isolated_assertions_total": 1144,
+    "block_render_cases_per_runtime": 31,
+    "block_render_cases_total": 124,
+    "seeded_banners_per_fixture": 17,
+    "native_gif_decodes_per_runtime": 17,
+    "native_gif_decodes_total": 68,
+    "template_case_pairs_per_runtime": 8,
+    "template_case_pairs_total": 32,
+    "template_assertions_per_runtime": 40,
+    "template_assertions_total": 160,
+    "isolated_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_output": "valid JSON all four",
+    "stderr": "empty final isolated/native runs",
+    "diagnostics": [],
+    "production_php_linted_per_runtime": 3,
+    "test_php_linted_per_runtime": 2,
+    "total_syntax_checks": 20,
+    "isolated_test": "docs/extended/probes/charity-banners-isolated.php",
+    "isolated_test_sha256": "2996be138405c4577d4c6c750f1f5685f86c79cb751ecf5c5ed323c024034b96",
+    "native_test": "docs/extended/probes/charity-banners-tempcode-native.php",
+    "native_test_sha256": "f1fb4e5a0f9764fbfc12ee428b5ddfe7ad8c995e7df5c4f8c5266125722a66d0",
+    "coverage": [
+      "Registry/dependencies/payload existence and actual cache TTL metadata",
+      "Actual block install/add_banner_quiet with named in-memory database/forum/language/cache/log adapters; seed dimensions/defaults and repeat installation",
+      "Helper normalization and validation policy",
+      "Empty/one/three selected banners, side/main, max default/zero/one/two/ten, missing options, height/title data and more-coming flags",
+      "Native GIF metadata and imagecreatefromstring decoding of all17 packaged images",
+      "Actual CMS Tempcode compiler/bind/evaluate on both custom templates, empty/populated synthetic banner markup, side/main and height branches, escaped UTF-8 title"
+    ],
+    "method": "Direct source loading; database/banner output services captured in memory. Native GD decoding and real installed CMS compiler with synthetic markup. No live banner registration or network requests."
+  },
+  "known_non_php_issue": {
+    "kind": "asset filename case mismatch",
+    "seeded_path": "data_custom/images/causes/gnu.gif",
+    "packaged_path": "data_custom/images/causes/GNU.gif",
+    "impact": "Seeded GNU image path does not exist on case-sensitive filesystem; packaged uppercase GIF decodes successfully.",
+    "classification": "Initial harness seed-image assertion failed; not a PHP warning/deprecation. Final harness records exactly this mismatch and still rejects other missing image references.",
+    "fixed": false,
+    "reason": "Recorded separately within PHP-compatibility scope; production behavior unchanged."
+  },
+  "security": {
+    "followup_issue": 123,
+    "summary": "Raw height parameter HTML attribute context logged from source inspection. Untrusted author/Comcode access and live exposure not demonstrated; no exclusion."
+  },
+  "package": {
+    "archives": 4,
+    "payload_files_per_archive": 24,
+    "all_source_bytes_match": true,
+    "identical_bytes_all_four": true,
+    "tar_sha256": "893fd46517d3e903d4bbfcd5d2104339994318e651d9e012fd2441fce0c6433c"
+  },
+  "preservation": {
+    "initial_checkout": "/var/tmp/w15-charity-banners-1130",
+    "final_checkout": "/var/tmp/w15-charity-banners-final-1130",
+    "results": "/var/tmp/w15-charity-banners-results-1130",
+    "fixtures_retained": true,
+    "previous_checkouts_reset": false,
+    "installed": false,
+    "actual_banner_rows_created": 0,
+    "external_provider_requests": 0,
+    "security_settings_changed": false,
+    "published_release_changed": false
+  },
+  "limits": [
+    "No installed banners/Conversr/FPM/database or actual show_banner rendering acceptance; banner selection/render services use named in-memory adapters.",
+    "Native CMS template fixtures contain synthetic banner markup, not live ads or external assets. Native strict scope starts after bootstrap.",
+    "Actual block cache hit/invalidation, full permissions, live image URL fetching and provider availability unverified; legacy links/TTL/selection behavior retained.",
+    "Known GNU image case mismatch and output-context follow-up remain; this bounded PHP result is not a general bug/security certification."
+  ],
+  "release_workflow_recheck": {
+    "date": "2026-11-30",
+    "branch": "main",
+    "workflow": ".github/workflows/publish-extended.yml",
+    "hub_pin": "59d0ffc5228d3f4bf093205e9656a527476ece47",
+    "action": "reconcile before consolidated release; no release dispatched"
+  },
+  "next_untested_registry_addon": "classified_ads"
+}
