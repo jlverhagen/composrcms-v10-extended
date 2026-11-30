@@ -75,5 +75,19 @@
     "No complete gameplay, travel/password/portal, item purchase/economy/concurrency, CRUD forms, install/uninstall acceptance or general bug-checking claim.",
     "Only selected helper/action/screen paths execute; other packaged PHP paths receive syntax coverage. Native GD output tests use synthetic room/history/member rows."
   ],
-  "next_untested_registry_addon": "calculatr"
+  "next_untested_registry_addon": "calculatr",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "d3a2b22e58745046e3992c4fda7a1c53159af81f",
+    "hub_tested_commit": "af28c4b4d96344ea3a2dae835a4eb713b187e3de",
+    "hub_main_and_audit": "7104f21fe212c6c1ce4fdd82a920359f43fd1e12",
+    "pull_request": 26,
+    "reviewed_addons": 39,
+    "matching_source_payloads": 1844,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "18841fb6f61ae504c82db54efc2547d49e9c4fa51319d4375bb1bf3ec070e5dd",
+    "stage": "/var/tmp/w15-buildr-results-1129/reviewed39",
+    "published": false
+  }
 }
