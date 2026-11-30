@@ -17,6 +17,11 @@ i_solemnly_declare(I_UNDERSTAND_SQL_INJECTION | I_UNDERSTAND_XSS | I_UNDERSTAND_
 
 require_javascript('checking');
 
+// Both parameters are required to render a usable calculator.
+if (!isset($map['message'], $map['equation'])) {
+    return;
+}
+
 $message = $map['message'];
 $equation = $map['equation'];
 $equation = str_replace('math.', 'Math.', strtolower($equation)); // Name fields come out lower case, so equation needs to be
