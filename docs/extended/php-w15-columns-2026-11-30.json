@@ -53,5 +53,19 @@
     "published_alpha26_unchanged": true,
     "pending_production_php_files": 12,
     "pending_selection_additions": 20
+  },
+  "combined_hub_validation": {
+    "hub_candidate": "604b6d4861830107d47093646ecc7a42d995b723",
+    "hub_merge": "011c700c8a6d505dbe57642374af8c08ad2b63af",
+    "pull_request": 32,
+    "core_source": "d7bb78e2462e75ec4cec08bd6c6c272a07e95288",
+    "selection_tests": 6,
+    "tars": 45,
+    "matching_source_payloads": 1901,
+    "catalogue_entries": 45,
+    "catalogue_sha256": "d558c3d5e9c87bdc9220c6e099f8a8daee882e2fe233a0a4b13959598c53f159",
+    "output": "/var/tmp/w15-columns-results-1130/reviewed45",
+    "unsigned": true,
+    "published": false
   }
 }
