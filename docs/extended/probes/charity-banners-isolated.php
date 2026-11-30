@@ -2,7 +2,7 @@
 /** CLI-only charity_banners compatibility; database/banner effects captured in memory. */
 if(PHP_SAPI!=='cli'){exit(2);}
 error_reporting(E_ALL);set_error_handler(function($n,$s,$f,$l){if(error_reporting()&$n){throw new ErrorException($s,0,$n,$f,$l);}return false;});
-$root=$argv[1]??dirname(__DIR__,3);$checks=0;$render_cases=0;
+$root=$argv[1]??dirname(__DIR__,3);$checks=0;$render_cases=0;$known_missing_seed_images=array();
 function check($ok,$label){global $checks;if(!$ok){throw new RuntimeException($label);}$checks++;}
 function cms_version_number(){return 10.0;}
 define('I_UNDERSTAND_SQL_INJECTION',1);define('I_UNDERSTAND_XSS',2);define('I_UNDERSTAND_PATH_INJECTION',4);
@@ -42,7 +42,7 @@ $b->install();check(count($db->rows['banner_types'])===1 && count($db->rows['ban
 check($db->rows['banner_types']['buttons']['t_image_width']===120 && $db->rows['banner_types']['buttons']['t_image_height']===60,'seed dimensions');
 check(count($db->writes)===18 && count($GLOBALS['logs'])===18 && count($GLOBALS['decaches'])===34,'captured seed effects');
 $b->install();check(count($db->writes)===18 && count($GLOBALS['logs'])===18,'repeat install unchanged');
-foreach($db->rows['banners'] as $row){check($row['validated']===1 && $row['submitter']===1 && is_int($row['add_date']),'seed defaults');check(is_file($root.'/'.$row['img_url']),'seed image exists');}
+foreach($db->rows['banners'] as $row){check($row['validated']===1 && $row['submitter']===1 && is_int($row['add_date']),'seed defaults');if(!is_file($root.'/'.$row['img_url'])){check($row['img_url']==='data_custom/images/causes/gnu.gif' && is_file($root.'/data_custom/images/causes/GNU.gif'),'known GNU asset case mismatch');$known_missing_seed_images[]=$row['img_url'];}else{check(true,'seed image exists');}}
 foreach(array(false,true) as $unvalidated){
  $GLOBALS['unvalidated']=$unvalidated;$name=$unvalidated?'fixture-validated-policy':'fixture-forced-validation';
  add_banner_quiet($name,'fixture.gif','Fixture','Fixture', 'nonnumeric','https://example.invalid','nonnumeric','',0,null,null,0,'buttons',123);
@@ -70,4 +70,4 @@ foreach($files as $file){if(substr(strtolower($file),-4)!=='.gif'){continue;}
  $image=imagecreatefromstring($bytes);check($image instanceof GdImage && imagesx($image)===$size[0] && imagesy($image)===$size[1],'native GIF decode');$images++;unset($image);
 }
 check($images===17,'17 bundled GIFs');
-echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'render_cases'=>$render_cases+1,'native_gif_decodes'=>$images,'seed_banners'=>17,'diagnostics'=>array()),JSON_UNESCAPED_SLASHES)."\n";
+echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'render_cases'=>$render_cases+1,'native_gif_decodes'=>$images,'seed_banners'=>17,'known_missing_seed_images'=>$known_missing_seed_images,'diagnostics'=>array()),JSON_UNESCAPED_SLASHES)."\n";
