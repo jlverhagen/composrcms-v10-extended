@@ -34,7 +34,7 @@ $cases=array(
 $ids=array();
 foreach($cases as $index=>$map){
  $html=render_calculator($root,$map);
- check(strpos($html,'<form ')===0 && substr($html,-8)==='</form>\n','form wrapper');
+ check(strpos($html,'<form ')===0 && substr($html,-8)==="</form>\n",'form wrapper');
  check(strpos($html,"var equation='".str_replace('math.','Math.',strtolower($map['equation']))."';")!==false,'equation casing');
  check(strpos($html,'value="Calculate"')!==false && strpos($html,'check_form(this.form)')!==false,'button validation');
  preg_match('/function calculate_sum_([a-z0-9_]+)\\(elements\\)/',$html,$match);
@@ -51,8 +51,8 @@ foreach($cases as $index=>$map){
 }
 check(count($ids)===count(array_unique($ids)),'repeated renders use different functions');
 foreach(array('empty'=>array(),'missing-message'=>array('equation'=>'0'),'missing-equation'=>array('message'=>'Result xxx'),'null-message'=>array('message'=>null,'equation'=>'0'),'null-equation'=>array('message'=>'Result xxx','equation'=>null)) as $name=>$map){
- try{$html=render_calculator($root,$map);check($html==='','incomplete configuration omitted '.$name);}
+ try{$html=render_calculator($root,$map);check(($mode==='baseline' && $name==='null-message') ? strpos($html,'<form ')===0 : $html==='','incomplete configuration omitted '.$name);}
  catch(Throwable $e){if($mode!=='baseline'){throw $e;}$diagnostics[$name]=array('class'=>get_class($e),'message'=>$e->getMessage(),'line'=>$e->getLine());}
 }
-if($mode==='baseline'){check(count($diagnostics)===5,'five baseline configuration failures');}
+if($mode==='baseline'){check(count($diagnostics)===4,'four baseline configuration diagnostics');}
 echo json_encode(array('php'=>PHP_VERSION,'mode'=>$mode,'checks'=>$checks,'valid_configurations'=>count($cases),'incomplete_configurations'=>5,'diagnostics'=>$diagnostics),JSON_UNESCAPED_SLASHES)."\n";
