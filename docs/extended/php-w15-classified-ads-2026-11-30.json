@@ -100,5 +100,19 @@
   "next_untested_registry_addon": "columns",
   "already_reviewed_skipped": [
     "cloudinary"
-  ]
+  ],
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "d1de24c83b80e73858f76291a3a293fd4dd8cc98",
+    "hub_tested_commit": "699aa6a6100859072c897cefc1afb64750b62d2d",
+    "hub_main_and_audit": "2a655417a06d2eeeefa83568e25ca40799ac8792",
+    "pull_request": 31,
+    "reviewed_addons": 44,
+    "matching_source_payloads": 1897,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "6badb4f03680225ae14fd3dba3eacb2cfcd6d01fb3dac8f519bc00da8746adac",
+    "stage": "/var/tmp/w15-classified-ads-results-1130/reviewed44",
+    "published": false
+  }
 }
