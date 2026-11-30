@@ -955,9 +955,24 @@
           "source_files_changed": 0,
           "publication": "queue reviewed demo entry36 in next consolidated Hub build",
           "limits": "User identified booking as incomplete demo. No general bug hunt, feature completion or production-readiness claim. CLI helper and syntax acceptance only. No installation, actual CMS database, FPM, templates/admin forms, reservation lifecycle, iCalendar response, notifications, payment or provider workflow acceptance. Syntax lint does not establish inherited CMS class/runtime compatibility or unexecuted method behavior."
+        },
+        "browser_bookmarks": {
+          "issue": 115,
+          "evidence": "php-w15-browser-bookmarks-2026-11-29.json",
+          "status": "bounded_isolated_export_php_pass_no_source_change",
+          "runtimes": [
+            "8.2.36",
+            "8.3.37",
+            "8.4.28",
+            "8.5.13"
+          ],
+          "installed": false,
+          "source_files_changed": 0,
+          "publication": "queue unchanged reviewed entry37 in next consolidated Hub build",
+          "limits": "CLI with synthetic sitemap/URL/Tempcode only; no installed CMS/database/FPM/native HTTP attachment header validation. No full sitemap hook/provider coverage, real CMS permission enforcement, browser import or live sitemap acceptance. Debug and non-debug branches run under CLI; attachment headers not observable/asserted here."
         }
       },
-      "next_untested_registry_addon": "browser_bookmarks"
+      "next_untested_registry_addon": "browser_detect"
     },
     {
       "id": "W16",
@@ -1015,10 +1030,10 @@
     "affected_addon_archives": 6,
     "pending_production_php_files": 9,
     "installed_version": "2026.11.1-alpha.26",
-    "note": "Alpha.26 and 25 reviewed addon TARs published. Affected six optional addons are absent, so no installed optional refresh was needed. #101 admin_addons null-key correction applied and verified PHP8.2–8.5; queue in next daily consolidated candidate without replacing alpha.26 artifacts. Activity Feed #102: normalized updater cursor, installed/live PHP8.2–8.5 checks pass; add as 26th reviewed addon in the next Hub build. No alpha.26 asset replacement. ad_success #103 also passes all target versions without source change; queue as reviewed entry 27. addon_publish #104: three verified source fixes; isolated CLI/native HTTP/build paths pass PHP8.2–8.5, six-file TARs identical. Queue entry 28; no live developer-tool installation. alternate_emoticons #105: registry/install/upgrade/cache adapters and 26 native image decodes pass per runtime; native libpng interlace warnings logged. No source change; queue entry 29. 2026-11-29: amazon_affiliate_sales #106 installed PHP8.2; ten actual CMS/block/Tempcode checks each on native CLI PHP8.2–8.5 and PHP8.2 FPM. No source change; queue entry 30. Harness install missing-AFM trace and unrelated existing Trickstr polling timeouts classified separately. Analysr #107: verified cache tuple validation/allowed_classes correction passes 44 native CLI CMS/Tempcode fixture cases and two-file TAR builds on PHP8.2–8.5. Installed FPM/registration check and Hub31 selection pending browser HTTP400 blocker #108; retain fixtures. Analysr completion: registration and installed blobs confirmed; four PHP8.2 FPM fixture cases pass after cookie recovery, final logs clear and seven guards match. Complete local Hub31 build: 1,661 matching payloads, catalogue validation and six selection tests pass. Queue corrected addon for next batch; #108 remains a separate Commandr issue. Antispam question #109: two unchanged payload files pass bounded PHP8.2–8.5 checks and installed PHP8.2 FPM; queue entry32. Six production PHP fixes remain pending; no new release. bankr #110: final isolated CLI checks on PHP8.2–8.5 pass after positive-amount validation (#111). Queue corrected entry33; no installed/FPM acceptance. banner_click_points #112: 188 isolated assertions, two-file packages PHP8.2–8.5 pass with unchanged source; queue entry34, no installed/FPM claim. bantr #113: empty-file/missing-first-post guards pass224 isolated checks PHP8.2–8.5; queue corrected entry35. No installed/FPM claim. Next unreviewed addon booking (better_mail already reviewed). Booking #114: incomplete demo, 336 isolated helper assertions and80 syntax checks PHP8.2–8.5 pass without source changes. Queue entry36 with explicit demo/CLI limits; next browser_bookmarks.",
+    "note": "Alpha.26 and 25 reviewed addon TARs published. Affected six optional addons are absent, so no installed optional refresh was needed. #101 admin_addons null-key correction applied and verified PHP8.2–8.5; queue in next daily consolidated candidate without replacing alpha.26 artifacts. Activity Feed #102: normalized updater cursor, installed/live PHP8.2–8.5 checks pass; add as 26th reviewed addon in the next Hub build. No alpha.26 asset replacement. ad_success #103 also passes all target versions without source change; queue as reviewed entry 27. addon_publish #104: three verified source fixes; isolated CLI/native HTTP/build paths pass PHP8.2–8.5, six-file TARs identical. Queue entry 28; no live developer-tool installation. alternate_emoticons #105: registry/install/upgrade/cache adapters and 26 native image decodes pass per runtime; native libpng interlace warnings logged. No source change; queue entry 29. 2026-11-29: amazon_affiliate_sales #106 installed PHP8.2; ten actual CMS/block/Tempcode checks each on native CLI PHP8.2–8.5 and PHP8.2 FPM. No source change; queue entry 30. Harness install missing-AFM trace and unrelated existing Trickstr polling timeouts classified separately. Analysr #107: verified cache tuple validation/allowed_classes correction passes 44 native CLI CMS/Tempcode fixture cases and two-file TAR builds on PHP8.2–8.5. Installed FPM/registration check and Hub31 selection pending browser HTTP400 blocker #108; retain fixtures. Analysr completion: registration and installed blobs confirmed; four PHP8.2 FPM fixture cases pass after cookie recovery, final logs clear and seven guards match. Complete local Hub31 build: 1,661 matching payloads, catalogue validation and six selection tests pass. Queue corrected addon for next batch; #108 remains a separate Commandr issue. Antispam question #109: two unchanged payload files pass bounded PHP8.2–8.5 checks and installed PHP8.2 FPM; queue entry32. Six production PHP fixes remain pending; no new release. bankr #110: final isolated CLI checks on PHP8.2–8.5 pass after positive-amount validation (#111). Queue corrected entry33; no installed/FPM acceptance. banner_click_points #112: 188 isolated assertions, two-file packages PHP8.2–8.5 pass with unchanged source; queue entry34, no installed/FPM claim. bantr #113: empty-file/missing-first-post guards pass224 isolated checks PHP8.2–8.5; queue corrected entry35. No installed/FPM claim. Next unreviewed addon booking (better_mail already reviewed). Booking #114: incomplete demo, 336 isolated helper assertions and80 syntax checks PHP8.2–8.5 pass without source changes. Queue entry36 with explicit demo/CLI limits; next browser_bookmarks. Browser bookmarks #115:40 direct-source isolated export cases across PHP8.2–8.5 (888 assertions including repeated metadata checks),16 syntax checks and four3-file packages pass unchanged. Queue entry37; no installed/FPM/header/browser-import claim. Next browser_detect.",
     "publication_evidence": "alpha26-publication-verification-2026-11-28.json",
     "post_upgrade_evidence": "php-alpha26-postupgrade-2026-11-28.json",
-    "pending_addon_selection_additions": 11
+    "pending_addon_selection_additions": 12
   },
   "installed_candidate": {
     "version": "2026.11.1-alpha.26",

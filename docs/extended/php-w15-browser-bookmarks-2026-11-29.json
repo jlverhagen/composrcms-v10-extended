@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-29",
+  "addon": "browser_bookmarks",
+  "issue": 115,
+  "status": "bounded_isolated_export_php_pass_no_source_change",
+  "source_base": "9bd3715ba7c9d95dd1e4d8c4a6493376a408ba7e",
+  "test_commit": "8f2c2eeba28121f435c8d9178f3fc16205584066",
+  "production_source_changes": 0,
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "cli",
+    "export_cases_per_runtime": 10,
+    "export_processes_total": 40,
+    "assertions_per_runtime": 222,
+    "assertions_total": 888,
+    "assertion_count_note": "Registry/configuration assertions repeat in each isolated export process; 40 export scenarios total.",
+    "strict": "E_ALL; reportable diagnostics throw",
+    "exit_codes": "zero for all40 processes",
+    "stderr": "empty for all40 processes",
+    "production_php_linted_per_runtime": 3,
+    "test_php_linted_per_runtime": 1,
+    "total_syntax_checks": 16,
+    "identical_output_hashes_per_scenario_across_runtimes": true,
+    "test": "docs/extended/probes/browser-bookmarks-isolated.php",
+    "test_sha256": "d05ef97514b0759f8b64a9a97a4d8a5545a3d37ab0110702c483f9de82a3d5db",
+    "scenarios": [
+      "null-root",
+      "empty-root",
+      "empty-children",
+      "null-children",
+      "direct",
+      "page-link",
+      "folder",
+      "nested",
+      "no-link",
+      "debug"
+    ],
+    "coverage": [
+      "Unchanged minimodule runs through actual exit and captured output is checked in shutdown handler",
+      "Registry/dependencies/navigation metadata and all three payload files",
+      "Permission-filtered sitemap request arguments and page-link URL adapter arguments",
+      "Netscape bookmark doctype/UTF-8 metadata, escaped site/title/URL output",
+      "Nested folders, parent link plus folder, empty/no-link exports"
+    ],
+    "method": "Direct source loading with named synthetic sitemap/URL/Tempcode adapters; native PHP recursion, isset/count/string/escaping operations. No eval or source rewriting."
+  },
+  "package": {
+    "archives": 4,
+    "payload_files_per_archive": 3,
+    "all_source_bytes_match": true,
+    "identical_bytes_all_four": true,
+    "tar_sha256": "57f910889fae116ccf07d413925fd3dc78cbe9294615ee4896d5d4617ad8d831"
+  },
+  "preservation": {
+    "checkout": "/var/tmp/w15-browser-bookmarks-1129",
+    "results": "/var/tmp/w15-browser-bookmarks-results-1129",
+    "previous_checkouts_reset": false,
+    "fixtures_retained": true,
+    "live_site_changed": false,
+    "installed": false,
+    "release_changed": false
+  },
+  "security": "Permission-filter flag request and escaped fixture output checked. No new apparent security issue demonstrated; actual CMS authorization is not assessed by adapters.",
+  "limits": [
+    "CLI with synthetic sitemap/URL/Tempcode only; no installed CMS/database/FPM/native HTTP attachment header validation.",
+    "No full sitemap hook/provider coverage, real CMS permission enforcement, browser import or live sitemap acceptance.",
+    "Debug and non-debug branches run under CLI; attachment headers not observable/asserted here."
+  ],
+  "next_untested_registry_addon": "browser_detect"
+}
