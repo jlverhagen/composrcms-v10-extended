@@ -98,5 +98,19 @@
     "hub_pin": "59d0ffc5228d3f4bf093205e9656a527476ece47",
     "action": "reconcile before consolidated release; no release dispatched"
   },
-  "next_untested_registry_addon": "classified_ads"
+  "next_untested_registry_addon": "classified_ads",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "fa71d0d842558edbc566523eee0b90faa0851635",
+    "hub_tested_commit": "3223ade22b5be0eda1340cfc401249aa946e87d2",
+    "hub_main_and_audit": "d78d70daae73e23ef3d3019f3a76edc369b9733d",
+    "pull_request": 30,
+    "reviewed_addons": 43,
+    "matching_source_payloads": 1880,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "67cd50f6ee7606f6338c41b7f8a267153aec131e7fc86053df29999291c743b1",
+    "stage": "/var/tmp/w15-charity-banners-results-1130/reviewed43",
+    "published": false
+  }
 }
