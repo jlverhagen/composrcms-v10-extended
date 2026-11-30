@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-29",
+  "addon": "booking",
+  "issue": 114,
+  "status": "bounded_isolated_demo_php_pass_no_source_change",
+  "source_base": "d33d211c0a12d2ad3f18e04d52d5a9f4aff023c2",
+  "test_commit": "e33242a719f6845632da51166a3a42466b1b663d",
+  "production_source_changes": 0,
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "cli",
+    "strict": "E_ALL; reportable diagnostics throw",
+    "checks_per_runtime": 84,
+    "total_checks": 336,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stderr": "empty on all four",
+    "production_php_linted_per_runtime": 19,
+    "test_php_linted_per_runtime": 1,
+    "total_syntax_checks": 80,
+    "test": "docs/extended/probes/booking-isolated.php",
+    "test_sha256": "8692b25d3a6a483f79d8dcc5a79e4e2074578410ef7947c382ec26c7fc46ad17",
+    "coverage": [
+      "All registered payloads exist; registry/dependency/configuration metadata",
+      "Leap day, year boundary, single day and America/Chicago daylight-saving date ranges",
+      "Empty/structured notes, empty price, quantity price, per-period/one-off/missing supplements",
+      "Empty/preferred/fallback available-code fixtures; generated code count, uniqueness and shape",
+      "Non member-only identifier, denied member link, navigation permission adapters, unfinished placeholder block"
+    ],
+    "method": "Direct source loading and named in-memory database/service adapters; native PHP date/string/array/math operations. No CMS bootstrap."
+  },
+  "package": {
+    "archives": 4,
+    "payload_files_per_archive": 43,
+    "all_source_bytes_match": true,
+    "identical_bytes_all_four": true,
+    "tar_sha256": "a69d48b02b1f6685df610c9979d49751982a2056b87c48ee281fba4f041d4344"
+  },
+  "preservation": {
+    "checkout": "/var/tmp/w15-booking-isolated-1129",
+    "results": "/var/tmp/w15-booking-results-1129",
+    "previous_checkouts_reset": false,
+    "fixtures_retained": true,
+    "live_site_changed": false,
+    "installed": false,
+    "release_changed": false
+  },
+  "security": "Registry already warns that member/usergroup directories can expose customer lists; warning retained. No new apparent security issue demonstrated by these bounded checks; not a security assessment.",
+  "limits": [
+    "User identified booking as incomplete demo. No general bug hunt, feature completion or production-readiness claim.",
+    "CLI helper and syntax acceptance only. No installation, actual CMS database, FPM, templates/admin forms, reservation lifecycle, iCalendar response, notifications, payment or provider workflow acceptance.",
+    "Syntax lint does not establish inherited CMS class/runtime compatibility or unexecuted method behavior."
+  ],
+  "next_untested_registry_addon": "browser_bookmarks"
+}

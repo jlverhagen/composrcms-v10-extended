@@ -128,3 +128,8 @@ Bantr (#113) has two small reproduced PHP-boundary fixes. An empty configurable 
 All topic/post/notification/point-transfer calls are captured in memory; no real messages or site data were changed. No installation, full CMS/database/API/FPM acceptance is claimed. Queue corrected bantr as reviewed entry35 for the next consolidated Hub build, preserving immutable alpha.26 assets. Pending batch: nine production PHP files and ten selection additions. Next untested addon is `booking`; `better_mail` already has reviewed evidence and is not restarted.
 
 Full local Hub35 candidate passes:35 TARs /1,681 source-matching payloads, catalogue schema/hash checks and six selection tests. Hub PR #22 merged; main/audit `3db001465f5753615abeff67c1e02ed646f15faa`. Unsigned local build only; immutable alpha.26 assets unchanged.
+
+
+### 2026-11-29: booking incomplete demo (#114)
+
+Bounded PHP compatibility only per user instruction: unchanged source passes84 isolated assertions/runtime (336 total) under E_ALL on PHP8.2.36/8.3.37/8.4.28/8.5.13. All19 packaged PHP files plus test lint per runtime (80 checks); four identical43-payload TARs match source. Exact script and hashes: php-w15-booking-2026-11-29.json. No installation/CMS/database/FPM/reservation/payment/provider acceptance or demo feature-completeness claim. Existing customer-directory warning retained. Checkouts/logs preserved; no live-site changes. Queue Hub entry36; nine production PHP files and11 selection additions pending. Published alpha.26 immutable assets unchanged. Next browser_bookmarks.
