@@ -510,7 +510,7 @@ class Browser
     {
         if (stripos($this->_agent, 'blackberry') !== false) {
             $aresult = explode("/", stristr($this->_agent, "BlackBerry"));
-            $aversion = explode(' ', $aresult[1]);
+            $aversion = explode(' ', ($aresult[1] ?? self::VERSION_UNKNOWN));
             $this->setVersion($aversion[0]);
             $this->_browser_name = self::BROWSER_BLACKBERRY;
             $this->setMobile(true);
@@ -532,7 +532,7 @@ class Browser
         if (stripos($this->_agent, 'aol') !== false) {
             $aversion = explode(' ', stristr($this->_agent, 'AOL'));
             $this->setAol(true);
-            $this->setAolVersion(preg_replace('/[^0-9\.a-z]/i', '', $aversion[1]));
+            $this->setAolVersion(preg_replace('/[^0-9\.a-z]/i', '', ($aversion[1] ?? self::VERSION_UNKNOWN)));
             return true;
         }
         return false;
@@ -547,7 +547,7 @@ class Browser
     {
         if (stripos($this->_agent, 'googlebot') !== false) {
             $aresult = explode('/', stristr($this->_agent, 'googlebot'));
-            $aversion = explode(' ', $aresult[1]);
+            $aversion = explode(' ', ($aresult[1] ?? self::VERSION_UNKNOWN));
             $this->setVersion(str_replace(';', '', $aversion[0]));
             $this->_browser_name = self::BROWSER_GOOGLEBOT;
             $this->setRobot(true);
@@ -565,7 +565,7 @@ class Browser
     {
         if (stripos($this->_agent, "msnbot") !== false) {
             $aresult = explode("/", stristr($this->_agent, "msnbot"));
-            $aversion = explode(" ", $aresult[1]);
+            $aversion = explode(" ", ($aresult[1] ?? self::VERSION_UNKNOWN));
             $this->setVersion(str_replace(";", "", $aversion[0]));
             $this->_browser_name = self::BROWSER_MSNBOT;
             $this->setRobot(true);
@@ -583,7 +583,7 @@ class Browser
     {
         if (stripos($this->_agent, 'W3C-checklink') !== false) {
             $aresult = explode('/', stristr($this->_agent, 'W3C-checklink'));
-            $aversion = explode(' ', $aresult[1]);
+            $aversion = explode(' ', ($aresult[1] ?? self::VERSION_UNKNOWN));
             $this->setVersion($aversion[0]);
             $this->_browser_name = self::BROWSER_W3CVALIDATOR;
             return true;
@@ -591,7 +591,7 @@ class Browser
             // Some of the Validator versions do not delineate w/ a slash - add it back in
             $ua = str_replace("W3C_Validator ", "W3C_Validator/", $this->_agent);
             $aresult = explode('/', stristr($ua, 'W3C_Validator'));
-            $aversion = explode(' ', $aresult[1]);
+            $aversion = explode(' ', ($aresult[1] ?? self::VERSION_UNKNOWN));
             $this->setVersion($aversion[0]);
             $this->_browser_name = self::BROWSER_W3CVALIDATOR;
             return true;
@@ -608,7 +608,7 @@ class Browser
     {
         if (stripos($this->_agent, 'slurp') !== false) {
             $aresult = explode('/', stristr($this->_agent, 'Slurp'));
-            $aversion = explode(' ', $aresult[1]);
+            $aversion = explode(' ', ($aresult[1] ?? self::VERSION_UNKNOWN));
             $this->setVersion($aversion[0]);
             $this->_browser_name = self::BROWSER_SLURP;
             $this->setRobot(true);
@@ -645,7 +645,7 @@ class Browser
             }
             $aresult = explode(' ', stristr(str_replace(';', '; ', $this->_agent), 'msie'));
             $this->setBrowser(self::BROWSER_IE);
-            $this->setVersion(str_replace(array('(', ')', ';'), '', $aresult[1]));
+            $this->setVersion(str_replace(array('(', ')', ';'), '', ($aresult[1] ?? self::VERSION_UNKNOWN)));
             return true;
         } // Test for Pocket IE
         elseif (stripos($this->_agent, 'mspie') !== false || stripos($this->_agent, 'pocket') !== false) {
@@ -655,10 +655,10 @@ class Browser
             $this->setMobile(true);
 
             if (stripos($this->_agent, 'mspie') !== false) {
-                $this->setVersion($aresult[1]);
+                $this->setVersion(($aresult[1] ?? self::VERSION_UNKNOWN));
             } else {
                 $aversion = explode('/', $this->_agent);
-                $this->setVersion($aversion[1]);
+                $this->setVersion(($aversion[1] ?? self::VERSION_UNKNOWN));
             }
             return true;
         }
@@ -712,7 +712,7 @@ class Browser
     {
         if (stripos($this->_agent, 'Chrome') !== false) {
             $aresult = explode('/', stristr($this->_agent, 'Chrome'));
-            $aversion = explode(' ', $aresult[1]);
+            $aversion = explode(' ', ($aresult[1] ?? self::VERSION_UNKNOWN));
             $this->setVersion($aversion[0]);
             $this->setBrowser(self::BROWSER_CHROME);
             return true;
@@ -729,7 +729,7 @@ class Browser
     {
         if (stripos($this->_agent, 'webtv') !== false) {
             $aresult = explode('/', stristr($this->_agent, 'webtv'));
-            $aversion = explode(' ', $aresult[1]);
+            $aversion = explode(' ', ($aresult[1] ?? self::VERSION_UNKNOWN));
             $this->setVersion($aversion[0]);
             $this->setBrowser(self::BROWSER_WEBTV);
             return true;
@@ -746,7 +746,7 @@ class Browser
     {
         if (stripos($this->_agent, 'NetPositive') !== false) {
             $aresult = explode('/', stristr($this->_agent, 'NetPositive'));
-            $aversion = explode(' ', $aresult[1]);
+            $aversion = explode(' ', ($aresult[1] ?? self::VERSION_UNKNOWN));
             $this->setVersion(str_replace(array('(', ')', ';'), '', $aversion[0]));
             $this->setBrowser(self::BROWSER_NETPOSITIVE);
             return true;
@@ -764,7 +764,7 @@ class Browser
         if (stripos($this->_agent, 'galeon') !== false) {
             $aresult = explode(' ', stristr($this->_agent, 'galeon'));
             $aversion = explode('/', $aresult[0]);
-            $this->setVersion($aversion[1]);
+            $this->setVersion(($aversion[1] ?? self::VERSION_UNKNOWN));
             $this->setBrowser(self::BROWSER_GALEON);
             return true;
         }
@@ -781,7 +781,7 @@ class Browser
         if (stripos($this->_agent, 'Konqueror') !== false) {
             $aresult = explode(' ', stristr($this->_agent, 'Konqueror'));
             $aversion = explode('/', $aresult[0]);
-            $this->setVersion($aversion[1]);
+            $this->setVersion(($aversion[1] ?? self::VERSION_UNKNOWN));
             $this->setBrowser(self::BROWSER_KONQUEROR);
             return true;
         }
@@ -797,7 +797,7 @@ class Browser
     {
         if (stripos($this->_agent, 'icab') !== false) {
             $aversion = explode(' ', stristr(str_replace('/', ' ', $this->_agent), 'icab'));
-            $this->setVersion($aversion[1]);
+            $this->setVersion(($aversion[1] ?? self::VERSION_UNKNOWN));
             $this->setBrowser(self::BROWSER_ICAB);
             return true;
         }
@@ -830,7 +830,7 @@ class Browser
     {
         if (stripos($this->_agent, 'Phoenix') !== false) {
             $aversion = explode('/', stristr($this->_agent, 'Phoenix'));
-            $this->setVersion($aversion[1]);
+            $this->setVersion(($aversion[1] ?? self::VERSION_UNKNOWN));
             $this->setBrowser(self::BROWSER_PHOENIX);
             return true;
         }
@@ -846,7 +846,7 @@ class Browser
     {
         if (stripos($this->_agent, 'Firebird') !== false) {
             $aversion = explode('/', stristr($this->_agent, 'Firebird'));
-            $this->setVersion($aversion[1]);
+            $this->setVersion(($aversion[1] ?? self::VERSION_UNKNOWN));
             $this->setBrowser(self::BROWSER_FIREBIRD);
             return true;
         }
@@ -1013,7 +1013,7 @@ class Browser
     {
         if (stripos($this->_agent, 'amaya') !== false) {
             $aresult = explode('/', stristr($this->_agent, 'Amaya'));
-            $aversion = explode(' ', $aresult[1]);
+            $aversion = explode(' ', ($aresult[1] ?? self::VERSION_UNKNOWN));
             $this->setVersion($aversion[0]);
             $this->setBrowser(self::BROWSER_AMAYA);
             return true;
