@@ -84,7 +84,7 @@ $config=new Hook_config_max_classified_listings_per_page();check($config->get_de
 $module=new Module_classifieds();check($module->info()['version']===2,'module info');$module->install();check(count($db->writes)===7,'captured schema/index/five prices');$db->writes=array();$module->install(2);check($db->writes===array(),'upgrade leaves schema alone');
 foreach(array(null,0,7) as $days){$db->free_days=$days;$row=array('c_name'=>'fixture','ce_add_date'=>1000,'id'=>1);initialise_classified_listing($row);check($row['ce_last_moved']===1000+(int)$days*86400,'free period arithmetic');}
 $ecom=new Hook_ecommerce_classifieds();$db->exists=false;check($ecom->get_products()===array(),'absent table');$db->exists=true;$db->entries=array();check($ecom->get_products()===array(),'no ads products');
-$db->entries=array(array('id'=>1));$db->prices=array(array('id'=>1,'c_label'=>'Free','c_price'=>0.0),array('id'=>2,'c_label'=>'Paid','c_price'=>5.0));
+$db->entries=array(array('id'=>1));$db->prices=array(array('id'=>1,'c_catalogue_name'=>'fixture','c_days'=>7,'c_label'=>'Free','c_price'=>0.0),array('id'=>2,'c_catalogue_name'=>'fixture','c_days'=>30,'c_label'=>'Paid','c_price'=>5.0));
 $products=$ecom->get_products();check(count($products)===1&&$products['CLASSIFIEDS_ADVERT_2'][1]==='5.00','paid product metadata');check($ecom->is_available()===ECOMMERCE_PRODUCT_AVAILABLE,'availability');
 $GLOBALS['params']=array();check($ecom->set_needed_fields('CLASSIFIEDS_ADVERT_2')==='','no identifier');
 $GLOBALS['params']=array('id'=>1);check($ecom->set_needed_fields('CLASSIFIEDS_ADVERT_2')==='1','matching catalogue identifier');
