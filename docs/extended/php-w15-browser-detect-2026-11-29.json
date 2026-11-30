@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-29",
+  "addon": "browser_detect",
+  "issue": 117,
+  "status": "bounded_native_parser_and_adapted_block_php_pass_with_version_fallback",
+  "source_base": "7727f6a5821e70e440ecf339d72ef44f2f045396",
+  "baseline_test_commit": "3d7df5682e75c1e8a99f25af8b9ee6e5e27ca56d",
+  "fixed_test_commit": "55aa36da9961c2c97a934a1e6a3bb5ff9701f10f",
+  "production_source_files_changed": 1,
+  "fix": {
+    "path": "sources_custom/browser_detect.php",
+    "change": "Use existing VERSION_UNKNOWN when a split user-agent version fragment is absent, at19 reads reproduced by partial user-agent fixtures. Recognized full-agent behavior retained.",
+    "baseline_diagnostic": "Undefined array key 1",
+    "baseline_diagnostic_cases_per_runtime": 19,
+    "partial_agents_with_diagnostic": [
+      "BlackBerry",
+      "Googlebot",
+      "msnbot",
+      "Slurp",
+      "W3C-checklink",
+      "W3C_Validator",
+      "MSIE",
+      "MSPIE",
+      "Pocket",
+      "Chrome",
+      "WebTV",
+      "NetPositive",
+      "Galeon",
+      "Konqueror",
+      "iCab",
+      "Phoenix",
+      "Firebird",
+      "Amaya",
+      "Mozilla/4.0 AOL"
+    ],
+    "reachability": "Synthetic truncated HTTP User-Agent strings processed by the real Browser constructor; not observed live requests."
+  },
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "cli",
+    "strict": "E_ALL; reportable diagnostics throw",
+    "baseline_assertions_per_runtime": 297,
+    "baseline_is_clean_php_pass": false,
+    "baseline_expected_diagnostic_cases_per_runtime": 19,
+    "fixed_assertions_per_runtime": 315,
+    "fixed_assertions_total": 1260,
+    "normal_agent_fixtures_per_runtime": 34,
+    "partial_agent_fixtures_per_runtime": 27,
+    "adapted_miniblock_cases_per_runtime": 26,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stderr": "empty all four",
+    "fixed_diagnostics": [],
+    "production_php_linted_per_runtime": 3,
+    "test_php_linted_per_runtime": 1,
+    "total_syntax_checks": 16,
+    "test": "docs/extended/probes/browser-detect-isolated.php",
+    "test_sha256": "7d24aff95d59e6e7934e6731ff30d02993bf9fdae4274a5bfcbc39254833284c",
+    "source_sha256": "dc6c4ee8662dbcb321a001ea3707f2f72ed6c50436fe9842c7ba6e4a411b1782",
+    "coverage": [
+      "Native Browser constructor/detection on full and partial desktop/mobile/bot strings",
+      "Native getter/setter/reset/string summary/AOL/version/chromeframe methods",
+      "Real miniblock logic with named language/Tempcode/box/attach adapters",
+      "Firefox/Safari/Chrome platform message variants, Opera, IE5–11 year cases",
+      "Boxed and attached messages, default/custom/exact-boundary/zero thresholds and unknown agent"
+    ],
+    "method": "Real parser class loaded unchanged for baseline and with one-file fallback correction for fixed; native PHP string/regex/array methods. Named CMS display/language adapters only; no network/database."
+  },
+  "package": {
+    "archives": 4,
+    "payload_files_per_archive": 4,
+    "all_source_bytes_match": true,
+    "identical_bytes_all_four": true,
+    "tar_sha256": "1991c1b2500d3c7b97444f58b8100bee4bbf9d124a48db5bf05e0d758e905deb"
+  },
+  "security": {
+    "followup_issue": 116,
+    "summary": "Unescaped Browser::__toString HTML summary logged from source inspection. Packaged miniblock does not use summary; no reachable CMS route/exploit or live exposure established."
+  },
+  "preservation": {
+    "baseline_checkout": "/var/tmp/w15-browser-detect-baseline-1129",
+    "fixed_checkout": "/var/tmp/w15-browser-detect-fixed-1129",
+    "results": "/var/tmp/w15-browser-detect-results-1129",
+    "fixtures_retained": true,
+    "previous_checkouts_reset": false,
+    "installed": false,
+    "live_site_changed": false,
+    "published_release_changed": false
+  },
+  "limits": [
+    "Native CLI parser and adapted miniblock checks only; no installed CMS/FPM/actual Tempcode rendering acceptance.",
+    "No exhaustive modern browser-recognition or upgrade-advice accuracy claim; legacy recognition rules and advice retained.",
+    "Partial-agent diagnostics were fixture reproductions; full security review and live exposure investigation remain outside this PHP pass."
+  ],
+  "next_untested_registry_addon": "buildr"
+}
