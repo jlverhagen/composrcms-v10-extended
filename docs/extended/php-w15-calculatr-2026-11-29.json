@@ -62,7 +62,7 @@
     "payload_files_per_archive": 2,
     "all_source_bytes_match": true,
     "identical_bytes_all_four": true,
-    "tar_sha256": "c9bbeeada4dfd8f4f04ac28dbdeed6e04e5e91089dc0773784c2eb5bc701545a0"
+    "tar_sha256": "c9bbeead4dfd8f4f04ac28dbdeed6e04e5e91089dc0773784c2eb5bc701545a0"
   },
   "security": {
     "followup_issue": 120,
@@ -84,5 +84,19 @@
     "Output-context concern #120 remains separate; no security review/live exposure conclusion.",
     "Missing/null configuration is a supplied fixture, not a live page failure reproduction."
   ],
-  "next_untested_registry_addon": "calendar_from_6am"
+  "next_untested_registry_addon": "calendar_from_6am",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "6153e3e1caa89212559a01f4c33e7c21ba6bad5b",
+    "hub_tested_commit": "2295aecf765a86994e51d378f0b7cd42cbf3e0d7",
+    "hub_main_and_audit": "8c77fc18bf4092beaa223d5d347a78038560161d",
+    "pull_request": 27,
+    "reviewed_addons": 40,
+    "matching_source_payloads": 1846,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "52792c6439cd07e4d654363fbae4b40b0a38b9b487165b73e3a4ed5375112462",
+    "stage": "/var/tmp/w15-calculatr-results-1129/reviewed40",
+    "published": false
+  }
 }
