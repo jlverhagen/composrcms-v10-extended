@@ -84,5 +84,19 @@
     "Existing charge/reporting rules retained, including integer floor on entry cost; tests do not certify economy correctness or redesign display/reporting policy.",
     "Native strict scope starts after CMS bootstrap; not a blanket site bootstrap acceptance claim."
   ],
-  "next_untested_registry_addon": "charity_banners"
+  "next_untested_registry_addon": "charity_banners",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "e6014fd1ac74541285ff7a6717c02c47e73f30ed",
+    "hub_tested_commit": "be0815fe6adfecebf54ddc55013759b2376e0803",
+    "hub_main_and_audit": "c500c65eb976cee22a21604bbb173b2cdec955a6",
+    "pull_request": 29,
+    "reviewed_addons": 42,
+    "matching_source_payloads": 1856,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "2aa3bd249edb402ebffb8ab62b14e62c0d4d3429ab6a0dfffeeef13a6b3a1d4b",
+    "stage": "/var/tmp/w15-challengr-results-1130/reviewed42",
+    "published": false
+  }
 }
