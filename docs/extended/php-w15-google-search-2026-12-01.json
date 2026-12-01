@@ -27,6 +27,18 @@
   "retained_results": "/var/tmp/w15-google-search-results-1201",
   "runner_log": "/var/tmp/w15-google-search-run-1201.log",
   "limits": "Direct-source registry/block/cache expressions use named configuration/language/Tempcode adapters; ID/result-page variations and both TTL modes covered. Template/page checks are static source inspection, not actual compilation/rendering. No native CMS/bootstrap/installed/FPM/browser/Google client/provider or full security acceptance; no HTTP requests/site writes. Client initialization/metadata follow-up #157 remains unverified; no exclusion. Native site access remains unavailable to the current terminal account.",
-  "publication": "Reviewed61 pending full candidate verification; no release published.",
-  "next": "group_points"
+  "publication": "Reviewed61 queued; Hub PR52 merged; no release published.",
+  "next": "group_points",
+  "full_candidate": {
+    "selection_tests": 6,
+    "addons": 61,
+    "tars": 61,
+    "payload_files": 3483,
+    "catalogue_sha256": "e10d7b8b61453a6b6fc4f1dda9712a3fec36f03efb927b41746562b66d508dc6",
+    "core_commit": "e1e1c37468cc73b35bb37d03694608d9b05b6e67",
+    "output": "/var/tmp/w15-google-search-results-1201/reviewed61",
+    "hub_pr": 52,
+    "hub_merge": "985fa37e71dae77b218d4d00dad27652f1e68d52",
+    "signed": false
+  }
 }
