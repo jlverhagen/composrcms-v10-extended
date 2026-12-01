@@ -3,7 +3,7 @@
   "date": "2026-11-30",
   "issue": 132,
   "security_followup": 133,
-  "status": "bounded_metadata_cache_blocks_and_native_templates_php_pass_no_source_change",
+  "status": "bounded_php_pass_catalogue_publication_blocked",
   "source_commit": "dc39750995b21d6535cc34c87886e6bdc7ea14d8",
   "source_files_changed": 0,
   "runtimes": [
@@ -64,9 +64,28 @@
   },
   "release": {
     "published_alpha26_unchanged": true,
-    "reviewed_selection_next": 48,
+    "reviewed_selection_count": 47,
+    "candidate_selection_count": 48,
+    "candidate_pr": 36,
+    "candidate_pr_closed_unmerged": true,
     "pending_production_php_files": 12,
-    "pending_selection_additions": 23
+    "pending_selection_additions": 22
   },
-  "next_addon": "content_oop_api"
+  "next_addon": "content_oop_api",
+  "publication_blocker": {
+    "hub_issue": 37,
+    "hub_candidate": "b5451b8c7903f34a4827817e8f4723664579aa7b",
+    "hub_main_unchanged": "a2adcb28de1d71776fef310e124c360506e615d9",
+    "error": "CatalogueError: invalid tar size",
+    "tutorial_tar_bytes": 97283584,
+    "catalogue_archive_limit_bytes": 52428800,
+    "catalogue_created": false,
+    "candidate_tars": 48,
+    "matching_source_payloads": 3366,
+    "selection_tests": 6,
+    "package_limits_unchanged": true,
+    "addon_excluded": false,
+    "followup": "Split documentation/attachments or separate reviewed distribution, preserve links and test within existing limits.",
+    "results": "/var/tmp/w15-tutorials-results-1130/publication-blocker.json"
+  }
 }
