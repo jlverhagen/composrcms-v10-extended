@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "addon": "downloads_followup_email",
+  "issue": 147,
+  "status": "bounded_isolated_and_core_parent_load_php_pass_with_cron_fix",
+  "source_checkpoint": "a6085113c83778d2e24bdc71a5bfe4971d38ad59",
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "baseline_expected_failures": 12,
+  "baseline_failure_groups": [
+    "undefined do_notification_template before notification-library load",
+    "undefined array key0 for missing download row",
+    "main-custom-only selects absent list-custom template; named fixture failure"
+  ],
+  "isolated_checks": 1024,
+  "isolated_cases": 204,
+  "class_load_checks": 16,
+  "syntax_checks": 20,
+  "payload_files": 6,
+  "package_sha256": "a8c1dc523d117ab3d64dc029a19a17dc1bd0b7f25f9dcbc960b92e43a114c5ad",
+  "production_files_changed": [
+    "sources_custom/hooks/systems/cron/downloads_followup_email.php"
+  ],
+  "probes": [
+    "probes/downloads-followup-isolated.php",
+    "probes/downloads-followup-class-load.php"
+  ],
+  "results_directory": "/var/tmp/w15-downloads-followup-results-1130",
+  "source_directory": "/var/tmp/w15-downloads-followup-1130",
+  "limits": "Direct-source CLI cron/registry/notification fixtures use named in-memory database, member, language, URL, template, preference and mail-delivery adapters. Template fallback failures are reproduced by a named missing-template adapter, not the actual CMS compiler. Separate declaration/metadata probe loads the actual Core Hook_Notification parent without initialization. Native CMS/Tempcode/FPM/site access remains unavailable under the current terminal account; no installed acceptance or actual SMTP/private-topic/push dispatch, database query/schedule execution, live preferences/lockdown/category filtering/authorization or full security claim. All outgoing notices and watermark writes captured; no messages sent or site/user data/settings changed. Existing aggregate blank-category dispatch and recipient SQL retained as non-PHP behavior.",
+  "publication": "Reviewed entry56 pending full candidate verification; no release published."
+}
