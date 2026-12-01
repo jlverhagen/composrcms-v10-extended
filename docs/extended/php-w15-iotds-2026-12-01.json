@@ -34,6 +34,44 @@
   "retained_results": "/var/tmp/w15-iotds-results-1201",
   "runner_log": "/var/tmp/w15-iotds-run-1201.log",
   "limits": "Actual helpers/main block/preview/trackback/setup block/module schema/install/uninstall use named in-memory DB/forum/language/thumbnail/translation/URL/Tempcode/points/notification/upload/sitemap adapters. Actual Core CRUD/notification parents load separately for declaration/metadata only. All effects captured. No native CMS/SQL/template compilation/image processing/uploads/deletion/real points/messages/installed/FPM/browser or authorization/security acceptance. Remaining RSS/search/Commandr/import/sitemap/page workflows not runtime accepted. Upload/feedback/visibility follow-up #167 remains separate; no exclusion.",
-  "publication": "Reviewed66 pending full candidate verification; no release published.",
-  "next": "jestr"
+  "publication": "Reviewed66 queued; Hub PR57 merged; no release published.",
+  "next": "jestr",
+  "full_candidate": {
+    "selection_tests": 6,
+    "addons": 66,
+    "tars": 66,
+    "payload_files": 3603,
+    "catalogue_sha256": "6373b946a514e531122b06daccb934ec42f8766b167f085af468f895f4930cd3",
+    "core_commit": "6a26747a38c063f289d33d66d00b776cd96a669c",
+    "output": "/var/tmp/w15-iotds-results-1201/reviewed66",
+    "core_checkout": "/var/tmp/w15-iotds-1201",
+    "hub_pr": 57,
+    "hub_merge": "756eb88b48ec577b171363e5f09c3ea4f938ac5e",
+    "signed": false
+  },
+  "storage_cleanup": {
+    "cause": "Repeated audit checkout/archive staging exhausted root filesystem bytes and inodes during new clone; PHP pass and pushed source unaffected.",
+    "failed_checkout_removed": "/var/tmp/w15-iotds-results-1201/core-final",
+    "removed_unsigned_candidates": [
+      "/var/tmp/w15-health-check-results-1201/reviewed63",
+      "/var/tmp/w15-idolisr-results-1201/reviewed64",
+      "/var/tmp/w15-installprofile-generator-results-1201/reviewed65",
+      "/var/tmp/w15-google-search-results-1201/reviewed61",
+      "/var/tmp/w15-group-points-results-1201/reviewed62",
+      "/var/tmp/w15-giftr-results-1130/reviewed60"
+    ],
+    "pruned_clean_checkout_worktrees": [
+      "/var/tmp/w15-giftr-results-1130/core-final",
+      "/var/tmp/w15-google-search-results-1201/core-final",
+      "/var/tmp/w15-group-points-results-1201/core-final",
+      "/var/tmp/w15-idolisr-results-1201/core-final",
+      "/var/tmp/w15-installprofile-generator-results-1201/core-final",
+      "/var/tmp/w15-external-db-login-results-1130/core-final"
+    ],
+    "preserved": "Git directories/objects and alternating object dependencies, baseline logs/probes/test stages and all pushed source. Only verified-clean old candidate working-tree contents removed; these old dirs now intentionally report tracked deletions if inspected. No live site/source/settings/signed artifacts removed. Historical candidate output paths in previous evidence are no longer retained.",
+    "free_bytes_after_cleanup_before_build": 3305738240,
+    "free_inodes_after_cleanup_before_build": 6457848,
+    "log": "/var/tmp/w15-iotds-results-1201/storage-cleanup.json",
+    "future_strategy": "Reuse verified scratch checkout /var/tmp/w15-iotds-1201 after matching/stashing pushed files; avoid accumulating more full checkouts and candidate archives."
+  }
 }
