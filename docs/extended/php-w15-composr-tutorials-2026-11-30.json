@@ -1,0 +1,72 @@
+{
+  "addon": "composr_tutorials",
+  "date": "2026-11-30",
+  "issue": 132,
+  "security_followup": 133,
+  "status": "bounded_metadata_cache_blocks_and_native_templates_php_pass_no_source_change",
+  "source_commit": "dc39750995b21d6535cc34c87886e6bdc7ea14d8",
+  "source_files_changed": 0,
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated": {
+    "assertions_per_runtime": 913,
+    "total_assertions": 3652,
+    "internal_documents_per_runtime": 215,
+    "external_seed_rows_per_runtime": 45,
+    "diagnostics": [],
+    "stderr_empty": true,
+    "scope": "Bundled internal metadata/full/simple projections; seeded external metadata; schema/install/uninstall in memory; cold/warm cache; eight ordering criteria/tag filters; icon/code/SQL helpers; rating view increment and carousel template calls.",
+    "adapter_services": [
+      "database",
+      "sort_maps_by",
+      "URL/image lookup",
+      "Tempcode/rating rendering",
+      "CMS language/request services"
+    ]
+  },
+  "native": {
+    "templates": 4,
+    "cases_per_runtime": 12,
+    "total_cases": 48,
+    "assertions_per_runtime": 28,
+    "total_assertions": 112,
+    "diagnostics": [],
+    "stderr_empty": true,
+    "site_closed": "1",
+    "scope": "All four templates compiled/rendered with empty/populated rows, optional author/media/date/tag branches and escaped UTF-8 titles."
+  },
+  "syntax": {
+    "php_payloads": 12,
+    "probes": 2,
+    "total_checks": 56,
+    "all_pass": true
+  },
+  "packages": {
+    "payloads": 1454,
+    "missing": [],
+    "archives": 4,
+    "source_bytes_match": true,
+    "same_checkout_hashes_equal": true,
+    "tar_sha256": "f5ebc2b567e2dc83878b729310fea0b81a74a6491724422d57c869ea1293861b",
+    "hash_scope": "Same checkout/filesystem metadata only"
+  },
+  "limitations": "Direct-source CLI metadata/cache/order/tag/schema/rating/carousel checks use named CMS/database/URL/image/Tempcode/sort adapters; internal documentation read from source with temporary cache only. Native CMS templates use synthetic rows, strict diagnostics after bootstrap. No addon/zone installation, FPM/browser animation, actual SQL schema/rating/permissions, CMS CRUD/search/snippet routing, generators, full documentation Comcode rendering or external provider/link/content-accuracy acceptance. Existing upstream docs/links and optional recommendations for retired addons retained; source boundary review #133 remains unverified.",
+  "security": "Source-level tutorial_box tutorial-name/path boundary review logged in #133; no live unusual-path requests or exposure established. No exclusion.",
+  "vps": {
+    "initial_worktree": "/var/tmp/w15-tutorials-1130",
+    "final_worktree": "/var/tmp/w15-tutorials-final-1130",
+    "results": "/var/tmp/w15-tutorials-results-1130",
+    "fixtures_retained": true
+  },
+  "release": {
+    "published_alpha26_unchanged": true,
+    "reviewed_selection_next": 48,
+    "pending_production_php_files": 12,
+    "pending_selection_additions": 23
+  },
+  "next_addon": "content_oop_api"
+}
