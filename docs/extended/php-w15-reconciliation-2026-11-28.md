@@ -274,3 +274,12 @@ Direct-source CLI generator/grid/cell/registry and cached miniblock checks with 
 Evidence `php-w15-crosswordr-2026-11-30.json`; retained baseline/fixed worktrees and `/var/tmp/w15-crosswordr-results-1130`. Four same-checkout TARs SHA256 `3ddf25ef67ce6bba8d91dd3d47f8b93824b7a6384ad5826a9e00fbbb9a7e3ae`. No live site or immutable release asset changes.
 
 Full unsigned candidate:6 selection tests,50 TARs/3,379 source-matching payloads; catalogue SHA256 `67f124c27accd75c0539cb2346ee9ee2cfbabad54da677cdf1a966b6878f162a`. Hub PR40 merged `6876d0c70e433315da9f34a028026c2cb54d8598`; main/audit synchronized. Outputs retained under `/var/tmp/w15-crosswordr-results-1130/reviewed50`. No release/signing/site changes.
+
+
+### 2026-11-30 — custom_ratings (#139)
+
+Custom ratings #139: supported null-template cache key raises PHP8.5 deprecation in shared sources/feedback.php; normalize null to empty string for lookup/write, preserving old identity. Unchanged addon configuration plus corrected consumer pass460 isolated assertions/72 cases,72 actual CMS Tempcode cases/172 assertions across PHP8.2–8.5,20 syntax checks and four2-payload source-matching TARs. Native rating rows/already-rated checks are fixture adapters; no installation/FPM/real rating writes. Existing demo configuration reset recorded #140, not repaired/excluded in PHP-only scope. Queue entry51; pending production19/selection26. Next data_mappr.
+
+Demo configuration/source consumer checks only. Isolated stock feedback initializer renamed to coexist with addon; CMS/database/template helpers are named adapters. Native consumer function extracted/renamed from corrected Core, rating SELECT and already-rated calls replaced by named fixtures; actual CMS Tempcode and other helpers run after bootstrap with request-local configuration. No addon installation/actual override-loader/FPM/browser/rating submission/review posting/real rating SQL/points/authorization acceptance. Native strict diagnostics start after bootstrap. Existing loader-order configuration reset tracked in #140; addon retained, not excluded. No new apparent security issue established.
+
+Evidence `php-w15-custom-ratings-2026-11-30.json`; retained baseline/fixed/final worktrees and results. Four same-checkout TARs SHA256 `c93866e3ec47fa730ae7140b7af50b80a594f0baf5c3665b4f21448afc2a62ac`. Site closed1 rechecked by native CLI. Installed release/FPM version not freshly established here. Main release workflow Hub pin rechecked `8a40a1a328fc66c8a5f816e497b56b704921f61d` (current200MiB policy); no release dispatched.
