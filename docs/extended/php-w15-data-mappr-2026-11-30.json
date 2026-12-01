@@ -28,5 +28,16 @@
   "results_directory": "/var/tmp/w15-data-mappr-results-1130",
   "fixture_correction": "Initial adapter generated30-decimal binary-float text; coordinate fallback assertion corrected to numeric value. No production failure.",
   "limits": "Direct-source CLI registry/block/field/config/cache hooks use named in-memory CMS/catalogue/database/URL/language/Tempcode/float adapters. SQL fragments are captured, not executed; authorization is not established by these fixtures. Actual installed CMS compiler renders both templates with synthetic parameters and request-local map-key cache only; strict diagnostics start after bootstrap. No addon installation, FPM/browser/JavaScript/geolocation, live catalogue CRUD/field pairing, actual Google Maps/API/key/billing/cluster-provider availability or full security acceptance. Legacy external script URLs retained and not requested. Query grouping/privacy follow-up #141 remains source-only, no live exposure established; no exclusion.",
-  "publication": "queue unchanged reviewed entry52 after full candidate verification; alpha.26 unchanged"
+  "publication": "Reviewed entry52 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published; alpha.26 unchanged.",
+  "combined_validation": {
+    "tars": 52,
+    "catalogue_entries": 52,
+    "source_matching_payloads": 3391,
+    "catalogue_sha256": "86969a1251928660967493fa0302d363004564724d5aacdd4975e92836ba8c31",
+    "selection_tests": 6,
+    "hub_pr": 42,
+    "hub_merge": "67847ce505aa3ed38b04854fd2e4bbdbe798d0fe",
+    "unsigned": true,
+    "output": "/var/tmp/w15-data-mappr-results-1130/reviewed52"
+  }
 }
