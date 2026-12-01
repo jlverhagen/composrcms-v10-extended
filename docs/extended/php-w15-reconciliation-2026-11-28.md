@@ -387,3 +387,12 @@ Exact addon source executes with named in-memory database, forum, configuration,
 Evidence `php-w15-external-db-login-2026-11-30.json`; package SHA256 `67edecf320855b9f09d7cf3da377f7dd12a80e232b47ea0622a3af8c6a87dff9`. Passing fixture stderr/diagnostics empty; baseline sources/probes/logs retained. No live accounts, credentials, site settings, release or signing changes.
 
 Full unsigned59-addon candidate passes6 selection tests,59 TARs and3,433 source-matching payloads. Catalogue SHA256 ff8f4deb0ca52e5e4533100f131307f63ec038df5ea21677d4e6b6816488403b; Hub PR49 merged 3cc5c9aae17c073dc2af53f77c962e2e9ba33ed9, main/audit synchronized. Reviewed entry59 queued for next consolidated release; no release/signing/live-site changes.
+
+
+### 2026-11-30 - giftr (#154)
+
+Giftr #154: unchanged source passes840 isolated assertions/152 cases,28 actual Core-parent checks,32 syntax checks and four identical42-payload source-matching packages across PHP8.2–8.5. Shop/purchase/profile/admin/install/migration paths use named fixture services; no actual charges/messages or installed acceptance. Source-only purchase eligibility/price follow-up #153 stays separate. Queue entry60; pending production24/selection35. Existing free_article_import/gallery_syndication/geshi/getid3 evidence preserved without repeat. Next git_status.
+
+Direct-source registry/shop/profile/admin/install/upgrade/notification/navigation execution uses named in-memory database, forum, points, notification, upload, language, URL and Tempcode adapters. Actual packaged/seed image existence checked; no image decoding. Actual Core CRUD/notification parents load separately for declaration/metadata only. No installed addon, native CMS/bootstrap/template compilation, SQL/points charges/messages/uploads/deletion, actual permissions/concurrency/FPM/browser or full security acceptance. Purchase eligibility/price review #153 is source-only; no live exploit established. Native site access remains unavailable to the current terminal account.
+
+Evidence `php-w15-giftr-2026-11-30.json`; package SHA256 `3be2da187b56a52c9b795ac6a32fbd67bede5611dabb9b313622dc09367ecb44`. Passing stderr/diagnostics empty; probes/stages/logs retained. No production source, live site/data/settings, release/signing or alpha.26 changes.
