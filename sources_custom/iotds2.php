@@ -209,6 +209,9 @@ function delete_iotd($id)
 function set_iotd($id)
 {
     $rows = $GLOBALS['SITE_DB']->query_select('iotd', array('*'), array('id' => $id), '', 1);
+    if (!array_key_exists(0, $rows)) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
     $title = get_translated_text($rows[0]['i_title']);
     $submitter = $rows[0]['submitter'];
 

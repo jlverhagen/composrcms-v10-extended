@@ -460,3 +460,12 @@ Exact generator source in fixture namespace; final exit becomes fixture exceptio
 Evidence `php-w15-installprofile-generator-2026-12-01.json`; package SHA256 `7e426916dab79447e75eead6dce0aa9d52313bb6083804a47812f84a14af349c`. Passing stderr/diagnostics empty; probe/stage/logs retained. Fixture-only namespace error corrected. No production source, live site/settings/data, release/signing or alpha.26 changes.
 
 Full unsigned65-addon candidate passes6 selection tests,65 TARs and3,572 source-matching payloads. Catalogue SHA256 29b5d8ee80a365d54b25d6c29bd76d00b6acff0a1b441a7bf8745258cf5545ea; Hub PR56 merged fbdac778a2cc92debfb04536b49d387045f54dfa, main/audit synchronized. Reviewed entry65 queued; no release/signing/live-site changes. New bundled profiles/previews remain planned in #164, export hardening #165.
+
+
+### 2026-12-01 - iotds (#168)
+
+IOTDs #168: guard missing choose row; correct preview fallback table iotds to iotd and guard missing image. Eight baseline failures across PHP8.2–8.5 resolve;628 isolated assertions/148 cases,16 actual parent checks,92 syntax checks and four31-payload source-matching packages pass. Synthetic helper/block/preview/content/schema effects only, no native installed acceptance. Upload/feedback follow-up #167 separate. Queue entry66; pending production30/selection41. Next jestr.
+
+Actual helpers/main block/preview/trackback/setup block/module schema/install/uninstall use named in-memory DB/forum/language/thumbnail/translation/URL/Tempcode/points/notification/upload/sitemap adapters. Actual Core CRUD/notification parents load separately for declaration/metadata only. All effects captured. No native CMS/SQL/template compilation/image processing/uploads/deletion/real points/messages/installed/FPM/browser or authorization/security acceptance. Remaining RSS/search/Commandr/import/sitemap/page workflows not runtime accepted. Upload/feedback/visibility follow-up #167 remains separate; no exclusion.
+
+Evidence `php-w15-iotds-2026-12-01.json`; package SHA256 `fbc18b03d17e982511bec3d9a7c273c40eff6586323ef1df63f0901beead4780`. Passing stderr/diagnostics empty; baseline source/probes/stages/logs retained. No live source/settings/data, messages/points/uploads, release/signing or alpha.26 changes.

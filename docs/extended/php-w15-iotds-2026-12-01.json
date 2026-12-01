@@ -1,0 +1,39 @@
+{
+  "addon": "iotds",
+  "date": "2026-12-01",
+  "issue": 168,
+  "functional_followup": 167,
+  "source_checkpoint": "09ca83039ea98f2ef37f6c02e2b7ed5b9ec1f165",
+  "status": "bounded_php_pass_with_choose_and_preview_fixes",
+  "source_files_changed": 2,
+  "changed_production_files": [
+    "sources_custom/iotds2.php",
+    "sources_custom/hooks/systems/preview/iotd.php"
+  ],
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated_assertions": 628,
+  "isolated_cases": 148,
+  "actual_core_parent_checks": 16,
+  "baseline_expected_failures": 8,
+  "syntax_checks": 92,
+  "package_payload_files": 31,
+  "four_packages_identical": true,
+  "package_sha256": "fbc18b03d17e982511bec3d9a7c273c40eff6586323ef1df63f0901beead4780",
+  "passing_stderr": "empty",
+  "passing_diagnostics": [],
+  "probes": [
+    "probes/iotds-isolated.php",
+    "probes/iotds-class-load.php"
+  ],
+  "retained_stage": "/var/tmp/w15-iotds-1201",
+  "retained_results": "/var/tmp/w15-iotds-results-1201",
+  "runner_log": "/var/tmp/w15-iotds-run-1201.log",
+  "limits": "Actual helpers/main block/preview/trackback/setup block/module schema/install/uninstall use named in-memory DB/forum/language/thumbnail/translation/URL/Tempcode/points/notification/upload/sitemap adapters. Actual Core CRUD/notification parents load separately for declaration/metadata only. All effects captured. No native CMS/SQL/template compilation/image processing/uploads/deletion/real points/messages/installed/FPM/browser or authorization/security acceptance. Remaining RSS/search/Commandr/import/sitemap/page workflows not runtime accepted. Upload/feedback/visibility follow-up #167 remains separate; no exclusion.",
+  "publication": "Reviewed66 pending full candidate verification; no release published.",
+  "next": "jestr"
+}
