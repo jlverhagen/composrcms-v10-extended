@@ -376,3 +376,12 @@ Owner decision for extended_media_rendering: retain the whole addon; repair/remo
 Owner expressly declined whole-addon exclusion. No exclusion is applied, no CNN source/installed feature is removed, and no provider rewrite is attempted in this PHP audit. #150 now tracks repair or removal of only the CNN portion, without gating maintained publication. The four tested payloads and existing PHP8.2–8.5 results are unchanged; no additional replay is required for the scope decision. Reviewed entry58 awaits full candidate verification; native CMS/Flash/CNN playback remains outside this bounded pass.
 
 Final retained-addon verification:6 selection tests,58 TARs/58 catalogue entries and3,425 source-matching payload files pass. Catalogue SHA256 `28380be0b4d1847f32c24ac4c3ef1451652d7855ee721b9a791f720dbeb51b48`; Hub PR48 merged `e8a7d5bb2c5d1cfae116b1f504610cc436690989`, main/audit synchronized. Exact Core pin/output recorded in evidence. #150 remains open for CNN repair/removal and does not gate this addon. No live site/release/signing changes.
+
+
+### 2026-11-30 - external_db_login (#152)
+
+External database login #152: pass member argument to session sync; guard unconfigured external database; pad partial DOB components with null. Twelve baseline failures across PHP8.2–8.5 resolve;504 isolated assertions/212 cases,24 actual parent checks,40 syntax checks and four8-payload source-matching packages pass. Separate source review #151; no actual authentication acceptance. Queue entry59; pending production24/selection34. Next free_article_import (facebook_support already reviewed).
+
+Exact addon source executes with named in-memory database, forum, configuration, password, language, URL, HTTP, header and redirect adapters. Redirect exits become fixture exceptions. Actual stock Core module parents load separately for declaration/metadata checks only. No installed addon, native CMS bootstrap/SQL/authentication/session acceptance, real credentials/configuration, FPM/browser/provider or full security certification. All identity/password/network/header effects captured. Sample ASP.NET bridge requires programmer customization; source-only identity/password review #151 remains open. Native site access remains unavailable to the terminal account.
+
+Evidence `php-w15-external-db-login-2026-11-30.json`; package SHA256 `67edecf320855b9f09d7cf3da377f7dd12a80e232b47ea0622a3af8c6a87dff9`. Passing fixture stderr/diagnostics empty; baseline sources/probes/logs retained. No live accounts, credentials, site settings, release or signing changes.

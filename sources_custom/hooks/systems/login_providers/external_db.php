@@ -46,7 +46,7 @@ class Hook_login_provider_external_db
                 $member = $GLOBALS['FORUM_DRIVER']->get_member_from_username($record[$username_field]);
             }
             if (!is_null($member)) {
-                external_db_user_sync($record);
+                external_db_user_sync($member, $record);
 
                 // Return existing user
                 return $member;
