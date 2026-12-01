@@ -51,6 +51,6 @@ $message->setText('Fixture café');$message->setBadge(1);$message->setSound('def
 $payload=json_decode($message->getPayload(),true);
 mo_check($payload['aps']['alert']==='Fixture café'&&$payload['aps']['badge']===1,'local APNS payload');
 mo_check($payload['fixture']==='value'&&$message->getRecipientsNumber()===1,'local APNS properties');
-try{$message->setExpiry('bad');throw new RuntimeException('expected undefined variable warning');}
-catch(ErrorException $e){mo_check(strpos($e->getMessage(),'Undefined variable $nExpiryValue')!==false,'expiry rejection warning');$expected[]=array('case'=>'invalid_expiry','class'=>get_class($e),'message'=>$e->getMessage());}
+try{$message->setExpiry('bad');throw new RuntimeException('expected invalid expiry rejection');}
+catch(ApnsPHP_Message_Exception $e){mo_check(strpos($e->getMessage(),"Invalid seconds number 'bad'")!==false,'expiry rejection');}
 echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'payloads'=>count($files),'php_payloads'=>count(array_filter($files,function($f){return substr($f,-4)==='.php';})),'expected_failures'=>$expected,'unexpected_diagnostics'=>array(),'network_calls'=>0,'real_database_writes'=>0),JSON_UNESCAPED_SLASHES)."\n";
