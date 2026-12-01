@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "addon": "data_mappr",
+  "issue": 142,
+  "security_followup": 141,
+  "status": "bounded_isolated_and_native_template_php_pass_no_source_change",
+  "source_commit": "77474e3cc517f11e550ee48253587e0909c243d8",
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated_checks": 464,
+  "block_cases": 60,
+  "native_checks": 328,
+  "native_template_cases": 88,
+  "syntax_checks": 32,
+  "payload_files": 10,
+  "package_sha256": "202fceaa2d6298fb364fbf3f99db026fc2c87cd3eb342897f5008bc950fca3bc",
+  "production_files_changed": [],
+  "probes": [
+    "probes/data-mappr-isolated.php",
+    "probes/data-mappr-native.php"
+  ],
+  "site_closed": true,
+  "results_directory": "/var/tmp/w15-data-mappr-results-1130",
+  "fixture_correction": "Initial adapter generated30-decimal binary-float text; coordinate fallback assertion corrected to numeric value. No production failure.",
+  "limits": "Direct-source CLI registry/block/field/config/cache hooks use named in-memory CMS/catalogue/database/URL/language/Tempcode/float adapters. SQL fragments are captured, not executed; authorization is not established by these fixtures. Actual installed CMS compiler renders both templates with synthetic parameters and request-local map-key cache only; strict diagnostics start after bootstrap. No addon installation, FPM/browser/JavaScript/geolocation, live catalogue CRUD/field pairing, actual Google Maps/API/key/billing/cluster-provider availability or full security acceptance. Legacy external script URLs retained and not requested. Query grouping/privacy follow-up #141 remains source-only, no live exposure established; no exclusion.",
+  "publication": "queue unchanged reviewed entry52 after full candidate verification; alpha.26 unchanged"
+}
