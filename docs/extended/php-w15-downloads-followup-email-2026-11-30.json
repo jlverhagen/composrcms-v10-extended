@@ -33,5 +33,17 @@
   "results_directory": "/var/tmp/w15-downloads-followup-results-1130",
   "source_directory": "/var/tmp/w15-downloads-followup-1130",
   "limits": "Direct-source CLI cron/registry/notification fixtures use named in-memory database, member, language, URL, template, preference and mail-delivery adapters. Template fallback failures are reproduced by a named missing-template adapter, not the actual CMS compiler. Separate declaration/metadata probe loads the actual Core Hook_Notification parent without initialization. Native CMS/Tempcode/FPM/site access remains unavailable under the current terminal account; no installed acceptance or actual SMTP/private-topic/push dispatch, database query/schedule execution, live preferences/lockdown/category filtering/authorization or full security claim. All outgoing notices and watermark writes captured; no messages sent or site/user data/settings changed. Existing aggregate blank-category dispatch and recipient SQL retained as non-PHP behavior.",
-  "publication": "Reviewed entry56 pending full candidate verification; no release published."
+  "publication": "Reviewed entry56 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
+  "combined_validation": {
+    "tars": 56,
+    "catalogue_entries": 56,
+    "source_matching_payloads": 3417,
+    "catalogue_sha256": "803e43538464a1370581df2bb38694b63e1b61e7a6c91657883a11d54ed4eb90",
+    "selection_tests": 6,
+    "hub_pr": 46,
+    "hub_merge": "624bac648730ef23856d5abf906b04b92e36b4ce",
+    "unsigned": true,
+    "output": "/var/tmp/w15-downloads-followup-results-1130/reviewed56",
+    "core_commit": "e75fc91d7e5382edd233c78b11328d90fa50bfaa"
+  }
 }
