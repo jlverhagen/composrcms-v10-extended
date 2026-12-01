@@ -29,5 +29,17 @@
   "flash_eol_source": "https://www.adobe.com/products/flashplayer/end-of-life.html",
   "owner_decision": "Retain whole addon in maintained Extended publication. CNN repair/removal stays tracked in #150 and does not block addon publication.",
   "limits": "Actual Core Media_renderer_with_fallback and _create_media_template_parameters execute with named member/configuration/URL/meta/image/Comcode/template adapters; Stringable Tempcode fixture mirrors Core string conversion. Matching/nonmatching URLs, thumbnail paths, normal parameters and low-fi fallback are covered. No actual native CMS bootstrap, Tempcode compilation, FPM/browser/Flash/CNN playback/provider HTTP requests, image decoding/writes or full security acceptance. Full-player template uses retired Flash; repair/removal of the CNN portion stays tracked in #150. Owner explicitly retains the whole addon; the CNN limitation does not block maintained publication. Existing installations remain unchanged.",
-  "publication": "Reviewed entry58 queued pending full candidate verification; no exclusion, release or live site change."
+  "publication": "Reviewed entry58 queued; Hub main/audit synchronized, full unsigned candidate verified. CNN follow-up #150 does not block retained addon. No release published.",
+  "combined_validation": {
+    "tars": 58,
+    "catalogue_entries": 58,
+    "source_matching_payloads": 3425,
+    "catalogue_sha256": "28380be0b4d1847f32c24ac4c3ef1451652d7855ee721b9a791f720dbeb51b48",
+    "selection_tests": 6,
+    "hub_pr": 48,
+    "hub_merge": "e8a7d5bb2c5d1cfae116b1f504610cc436690989",
+    "unsigned": true,
+    "output": "/var/tmp/w15-extended-media-retain-results-1130/reviewed58",
+    "core_commit": "8b78e527b09dd01a0c29c4178338b4832b8dcc83"
+  }
 }
