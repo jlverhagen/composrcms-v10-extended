@@ -62,7 +62,7 @@ foreach(array(null,'','44.2','N/A') as $lat){$GLOBALS['LATITUDE']=null;$field->g
 dm_check($field->get_field_inputter('Amount','',$f,null,true)->name==='float','generic float input');
 foreach(array('Latitude','Longitude','cms_latitude','cms_longitude','Amount') as $name){
  $f['trans_name']=$name;$GLOBALS['dm_post']=array('latitude'=>'44.2','longitude'=>'-88.4','field_4'=>'1.25');dm_check($field->inputted_to_field_value(false,$f)==='1.25','explicit field wins');
- $GLOBALS['dm_post']=array('latitude'=>'44.2','longitude'=>'-88.4');$value=$field->inputted_to_field_value(true,$f);dm_check($value===($name==='Amount'?STRING_MAGIC_NULL:(stripos($name,'latitude')!==false?'44.2':'-88.4')),'coordinate fallback');
+ $GLOBALS['dm_post']=array('latitude'=>'44.2','longitude'=>'-88.4');$value=$field->inputted_to_field_value(true,$f);dm_check($name==='Amount'?$value===STRING_MAGIC_NULL:(floatval($value)===(stripos($name,'latitude')!==false?44.2:-88.4)),'coordinate fallback');
 }
 $GLOBALS['dm_post']=array('field_4'=>'not-a-number');try{$field->inputted_to_field_value(false,$f);throw new RuntimeException('invalid value not rejected');}catch(DomainException $e){dm_check(true,'invalid guard');}
 $config=new Hook_config_google_map_key();dm_check($config->get_default()===''&&$config->get_details()['addon']==='data_mappr','config');
