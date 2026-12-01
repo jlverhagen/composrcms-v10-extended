@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01",
+  "policy": "All cleanup scopes explicitly approved by user; no new historical deletion without approval.",
+  "first_batch": {
+    "old_unsigned_tars_removed": 1333,
+    "old_verified_clean_checkout_tracked_files_removed": 92362,
+    "retained": "All .git objects/dependencies, reports, active checkouts and current reviewed66 catalogue/TARs.",
+    "log_directory": "/var/tmp/w15-approved-cleanup-20261201-155617",
+    "root_resume_tars": 59,
+    "root_resume_allocated_bytes": 133472256
+  },
+  "second_batch": {
+    "approved_paths": "11 /root/composr-alpha{2,3,5,6,7,8,9,10,11,12}-preupgrade.* directories and exactly two crash directories below; exact target manifest in backup-crash-plan.json.",
+    "crash_directories": [
+      "/var/crash/127.0.0.1-2026-02-15-23:53:06",
+      "/var/crash/127.0.0.1-2026-09-08-21:35:21"
+    ],
+    "directories_removed": 13,
+    "allocated_gib_removed": 6.322,
+    "preserved_backups": [
+      "/root/composr-alpha22-recovery-kgfscxbd",
+      "/var/backups/composr-alpha25-20261128"
+    ],
+    "preservation_check": "Directory inodes and allocated size match before/after; no writes to newer backups.",
+    "log": "/var/tmp/w15-approved-cleanup-20261201-155617/backup-crash-result.json"
+  },
+  "settled_root_free_gib": 14.128,
+  "settled_root_usage_percent": 80,
+  "home_free_gib_rounded": 113,
+  "future_staging": "Use separate /home filesystem for new audit work; never prune .git dependencies or historical dirty/untracked stages without validation and explicit cleanup approval."
+}

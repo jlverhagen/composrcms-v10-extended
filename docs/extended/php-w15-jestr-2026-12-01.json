@@ -1,0 +1,51 @@
+{
+  "addon": "jestr",
+  "date": "2026-12-01",
+  "issue": 169,
+  "source_checkpoint": "c78fd648f48f2d8fce58f5223f629423d39cde07",
+  "verified_source_commit": "145703bcbfa3a73e93d649f0e9e7bdf87f2e8cc8",
+  "status": "bounded_php_pass_with_name_and_replacement_fixes",
+  "source_files_changed": 2,
+  "changed_production_files": [
+    "sources_custom/forum/cns.php",
+    "forum/pages/modules_custom/topicview.php"
+  ],
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated_assertions": 432,
+  "isolated_cases": 180,
+  "baseline_case_failures": 32,
+  "baseline_memory_exhaustion_probes": 4,
+  "syntax_checks": 64,
+  "syntax_scope": "44 addon PHP,16 supporting Core PHP,4 probe checks; final probe also replays from pinned checkout.",
+  "package_payload_files": 13,
+  "four_packages_identical": true,
+  "package_sha256": "66ef0c620e4ec7492a11a1c8ff050b38a597cbb84dbadc07f3c4c0358bf2dac0",
+  "passing_stderr": "empty",
+  "passing_diagnostics": [],
+  "probes": [
+    "probes/jestr-isolated.php"
+  ],
+  "retained_stage": "/home/jlverhagen/w15-jestr-1201",
+  "limits": "Actual addon source, extracted actual Core replacement helper, actual forum parent/modified driver declarations and transformed topic declaration. Named fixture options/selectcode/usergroups/member/avatar/escaping services. No native CMS initialization/real DB/installed/FPM/browser/Tempcode compilation/emoticon JavaScript or security acceptance.",
+  "harness_correction": "Initial fixture avatar URL matched the fixture base URL and entered an unstubbed local-file branch. Corrected to an external fixture avatar host; clean v3 baseline/final replay retained separately. No production effect.",
+  "publication": "Reviewed67 queued; Hub PR58 merged; no release published.",
+  "next": "language_ES",
+  "full_candidate": {
+    "selection_tests": 6,
+    "addons": 67,
+    "tars": 67,
+    "payload_files": 3616,
+    "catalogue_sha256": "73da447171dc29bdf2f9eaaee916713540f209380b746a9bbe89e4e2c21479fe",
+    "core_commit": "145703bcbfa3a73e93d649f0e9e7bdf87f2e8cc8",
+    "output": "/home/jlverhagen/w15-jestr-1201/reviewed67",
+    "hub_pr": 58,
+    "hub_merge": "5a9611531402ac921027b52471288f86912af1dd",
+    "signed": false
+  },
+  "staging_policy": "New Jestr baseline/final clones/results reside on separate /home filesystem; no further historical files deleted. Previously approved VPS cleanup documented separately."
+}
