@@ -438,3 +438,12 @@ Exact addon source executes in a fixture namespace. All22 category declarations,
 Evidence `php-w15-health-check-2026-12-01.json`; package SHA256 `e158bdef7772c88c2a43c47ac42416e117a85ce89864be58e49443694629d54c`. Passing stderr/diagnostics empty; baseline source/probes/stages/logs retained. Initial discovery-count assumption corrected in harness. No live source/settings/data, messages, repairs, release/signing or alpha.26 changes.
 
 Full unsigned63-addon candidate passes6 selection tests,63 TARs and3,562 source-matching payloads. Catalogue SHA256 fc7c25d9300742935fff62976413d18388ceb2ea37cc3529e584a2e13a486680; Hub PR54 merged 69ba4bdf4f9a61e7071ba561fc07b2ae06752948, main/audit synchronized. Initial Git alternate nesting limit resolved with fresh source checkout. Reviewed entry63 queued; no release/signing/live-site changes.
+
+
+### 2026-12-01 - idolisr (#163)
+
+Idolisr #163: normalize absent/null main_stars category to empty string after four baseline missing-key failures. PHP8.2–8.5 passes1,320 isolated assertions/152 cases,20 syntax checks and four7-payload source-matching packages. Registry/miniblocks/member hook execute with named services; static template checks only, no actual points/browser/native CMS acceptance. Retain addon. Queue entry64; pending production28/selection39. Next installprofile_generator.
+
+Exact registry/member-hook/miniblock sources use named in-memory SQL/forum/member/rank/signature/translation/URL/Tempcode adapters. SQL captured, not executed. Category/default/development/deleted-member/recent-transfer filters, anonymity flags and profile counts covered; static template markers only. No actual CMS/DB/template compiler/browser anonymity/points form or transfer/install/FPM/permissions/full security acceptance. Hardcoded role labels and Conversr-specific helpers retained; cross-forum portability/query authorization not established. No live points or user data changed.
+
+Evidence `php-w15-idolisr-2026-12-01.json`; package SHA256 `2c0f15d36ef7dbd186dea4a1843521fb5d66fa6f8f4899d04e170e6ee2272638`. Passing stderr/diagnostics empty; baseline source/probes/stages/logs retained. No live site/settings/data, release/signing or alpha.26 changes.
