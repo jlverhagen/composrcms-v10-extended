@@ -263,3 +263,12 @@ Unchanged two-file PHP developer library passes55 strict isolated checks/runtime
 Sixteen syntax checks and four two-payload source-matching TARs pass, same-checkout hashes identical. Evidence `php-w15-content-oop-api-2026-11-30.json`; probes `probes/content-oop-api-{isolated,native}.php`; retained `/var/tmp/w15-content-oop-1130` and results. No installed addon/FPM/full catalogue SQL/field translation/application consumer/cache-coherency/access-policy/security claim. No new apparent security issue established. Queue entry49,15 production PHP files/24 selection additions pending; alpha.26 unchanged. Next `crosswordr` (content_read_tracking already reviewed).
 
 Full unsigned local candidate verifies6 selection tests,49 TARs/3,368 source-matching payloads and49 catalogue entries. Hub PR39 merged `833d19be6d64fa2f80484d83083652a769eea8be`, main/audit synchronized. Catalogue SHA256 `91f72d1326b4901b1a2c49df9db9df23b1b38a629cdabd9b3cf947fa22b373dd`; output `/var/tmp/w15-content-oop-results-1130/reviewed49` retained. No release/signing/alpha.26 changes;200MiB runtime allowance still needs next installed Core upgrade.
+
+
+### 2026-11-30 — crosswordr (#137)
+
+Crosswordr #137: three PHP source fixes resolve eight reproduced fixture diagnostic groups (word-pool types, grid boundary, empty-word/null handling, reference sentinel, missing defaults, null XML word count and object/int comparison). Strict PHP8.2–8.5 passes140 assertions/56 cases,32 syntax checks and four11-payload source-matching TARs; no reportable diagnostics. Isolated CMS/cache/forum adapters only; no installed/native CMS/FPM/browser/full puzzle-quality claim. Legacy unused client follow-up #138 retained, no exclusion. Queue corrected entry50; pending production18/selection25. Next custom_ratings.
+
+Direct-source CLI generator/grid/cell/registry and cached miniblock checks with named synthetic forum/meta/cache/CMS adapters. No addon installation, native CMS bootstrap/Tempcode/database/FPM, browser puzzle interaction, live username pool/cache/authorization or full puzzle-generation quality acceptance. Unused legacy client is not runtime-tested: missing XML/HTTP helpers and obsolete generator API tracked separately in #138. No new apparent security issue established; not a security certification.
+
+Evidence `php-w15-crosswordr-2026-11-30.json`; retained baseline/fixed worktrees and `/var/tmp/w15-crosswordr-results-1130`. Four same-checkout TARs SHA256 `3ddf25ef67ce6bba8d91dd3d47f8b93824b7a6384ad5826a9e00fbbb9a7e3ae`. No live site or immutable release asset changes.
