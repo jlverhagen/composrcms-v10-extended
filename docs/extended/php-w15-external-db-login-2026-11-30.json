@@ -34,5 +34,17 @@
   "retained_results": "/var/tmp/w15-external-db-login-results-1130",
   "runner": "/var/tmp/w15-external-db-run-1130.py",
   "limits": "Exact addon source executes with named in-memory database, forum, configuration, password, language, URL, HTTP, header and redirect adapters. Redirect exits become fixture exceptions. Actual stock Core module parents load separately for declaration/metadata checks only. No installed addon, native CMS bootstrap/SQL/authentication/session acceptance, real credentials/configuration, FPM/browser/provider or full security certification. All identity/password/network/header effects captured. Sample ASP.NET bridge requires programmer customization; source-only identity/password review #151 remains open. Native site access remains unavailable to the terminal account.",
-  "publication": "Reviewed59 candidate pending; no published release changed."
+  "publication": "Reviewed59 queued; Hub PR49 merged; no release published.",
+  "full_candidate": {
+    "selection_tests": 6,
+    "addons": 59,
+    "tars": 59,
+    "payload_files": 3433,
+    "catalogue_sha256": "ff8f4deb0ca52e5e4533100f131307f63ec038df5ea21677d4e6b6816488403b",
+    "core_commit": "4fee9f93aff549f2005e64d10fd82f7edfd9f1fd",
+    "output": "/var/tmp/w15-external-db-login-results-1130/reviewed59",
+    "hub_pr": 49,
+    "hub_merge": "3cc5c9aae17c073dc2af53f77c962e2e9ba33ed9",
+    "signed": false
+  }
 }
