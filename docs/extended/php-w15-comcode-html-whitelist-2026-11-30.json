@@ -1,0 +1,64 @@
+{
+  "addon": "comcode_html_whitelist",
+  "issue": 128,
+  "date": "2026-11-30",
+  "status": "bounded_override_helpers_and_native_filter_php_pass_no_source_change",
+  "source_commit": "b0d7f8ab59c26b8cbab41232b22de43cc3f0622b",
+  "source_files_changed": 0,
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated": {
+    "assertions_per_runtime": 106,
+    "assertions_total": 424,
+    "filter_cases_per_runtime": 12,
+    "filter_cases_total": 48,
+    "diagnostics": [],
+    "stderr_empty": true,
+    "scope": "Exact override anchor application; direct renderer literal/regex/miss helpers; menu metadata; packaged regex validity; callback mapping; adapted HTML restoration/length/admin branch"
+  },
+  "native": {
+    "assertions_per_runtime": 42,
+    "assertions_total": 168,
+    "filter_cases_per_runtime": 12,
+    "filter_cases_total": 48,
+    "actual_cms_input_filter": true,
+    "guest_context": true,
+    "site_closed": "1",
+    "stderr_empty": true,
+    "diagnostics": [],
+    "fixture_correction": "Initial fixture called nonexistent global get_guest_id; corrected to actual forum driver method. Not an addon fault. Initial logs retained."
+  },
+  "syntax": {
+    "checks": 32,
+    "per_runtime": "Four PHP payloads, probe, both full transformed stock modules and extracted selected filter"
+  },
+  "packages": {
+    "payloads": 6,
+    "php_payloads": 4,
+    "archives": 4,
+    "source_bytes_match": true,
+    "same_checkout_hashes_equal": true,
+    "tar_sha256": "63eb610807ba2c0a51452fca75c807d6ca2e03cca3c2eb4163e1e9c7d22c81f9",
+    "hash_scope": "Same checkout/filesystem metadata only; initial worktree archives differ by metadata and are retained."
+  },
+  "limitations": "Bounded CLI: direct-source registry/menu/whitelist/callback tests and extracted transformed filter_html with actual native CMS filter in guest context, using harmless in-memory whitelist text. Override init names and selected filter function renamed to coexist with stock CMS; native read_text_file call replaced by named fixture adapter. No addon installation, full transformed parser/renderer execution, FPM/browser, real whitelist editing, privilege changes, arbitrary admin-regex behavior, provider or full authorization/security acceptance. Native strict diagnostics start after bootstrap.",
+  "security": "No new apparent security finding established; intended whitelist exceptions preserved and not certified as universally safe. Live security/privilege/whitelist settings unchanged.",
+  "vps": {
+    "initial_worktree": "/var/tmp/w15-whitelist-1130",
+    "final_worktree": "/var/tmp/w15-whitelist-final-1130",
+    "results": "/var/tmp/w15-whitelist-results-1130",
+    "retained": true
+  },
+  "next_addon": "composr_mobile_sdk",
+  "release": {
+    "published_alpha26_unchanged": true,
+    "pending_production_php_files": 12,
+    "pending_selection_additions": 22,
+    "workflow_hub_pin_rechecked": "59d0ffc5228d3f4bf093205e9656a527476ece47",
+    "workflow_pin_reconciliation_required": true
+  }
+}
