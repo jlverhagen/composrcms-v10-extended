@@ -4,7 +4,7 @@
   "addon": "extended_media_rendering",
   "issue": 149,
   "functional_followup": 150,
-  "status": "bounded_php_pass_with_thumbnail_fix_publication_scope_pending",
+  "status": "bounded_php_pass_with_thumbnail_fix_known_cnn_limitation",
   "source_checkpoint": "396b04b5e81a21687184b576681e617c647a2fc4",
   "runtimes": [
     "8.2.36",
@@ -27,7 +27,7 @@
   "source_directory": "/var/tmp/w15-extended-media-1130",
   "results_directory": "/var/tmp/w15-extended-media-results-1130",
   "flash_eol_source": "https://www.adobe.com/products/flashplayer/end-of-life.html",
-  "owner_decision": "pending: exclude from maintained packages pending replacement, or retain as legacy after PHP fix",
-  "limits": "Actual Core Media_renderer_with_fallback and _create_media_template_parameters execute with named member/configuration/URL/meta/image/Comcode/template adapters; Stringable Tempcode fixture mirrors Core string conversion. Matching/nonmatching URLs, thumbnail paths, normal parameters and low-fi fallback are covered. No actual native CMS bootstrap, Tempcode compilation, FPM/browser/Flash/CNN playback/provider HTTP requests, image decoding/writes or full security acceptance. Full-player template uses retired Flash; replacement/retirement #150 awaits owner choice. No maintained Hub addition or exclusion yet; historical source/installations unchanged except bounded PHP fix in repository.",
-  "publication": "Not added to reviewed selection; Hub remains57. No exclusion applied before owner decision. No release/signing/site changes."
+  "owner_decision": "Retain whole addon in maintained Extended publication. CNN repair/removal stays tracked in #150 and does not block addon publication.",
+  "limits": "Actual Core Media_renderer_with_fallback and _create_media_template_parameters execute with named member/configuration/URL/meta/image/Comcode/template adapters; Stringable Tempcode fixture mirrors Core string conversion. Matching/nonmatching URLs, thumbnail paths, normal parameters and low-fi fallback are covered. No actual native CMS bootstrap, Tempcode compilation, FPM/browser/Flash/CNN playback/provider HTTP requests, image decoding/writes or full security acceptance. Full-player template uses retired Flash; repair/removal of the CNN portion stays tracked in #150. Owner explicitly retains the whole addon; the CNN limitation does not block maintained publication. Existing installations remain unchanged.",
+  "publication": "Reviewed entry58 queued pending full candidate verification; no exclusion, release or live site change."
 }
