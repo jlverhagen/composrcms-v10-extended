@@ -296,3 +296,12 @@ Direct-source CLI registry/block/field/config/cache hooks use named in-memory CM
 Evidence `php-w15-data-mappr-2026-11-30.json`; retained worktrees and `/var/tmp/w15-data-mappr-results-1130`. Four same-checkout TARs SHA256 `202fceaa2d6298fb364fbf3f99db026fc2c87cd3eb342897f5008bc950fca3bc`. Native CLI rechecks site_closed1; installed release/FPM runtime not freshly established. No site files/configuration changes or immutable alpha.26 replacements.
 
 Full unsigned local candidate verifies6 selection tests,52 TARs/3,391 source-matching payloads and52 catalogue entries. Catalogue SHA256 `86969a1251928660967493fa0302d363004564724d5aacdd4975e92836ba8c31`; Hub PR42 merged `67847ce505aa3ed38b04854fd2e4bbdbe798d0fe`, main/audit synchronized. Outputs retained under `/var/tmp/w15-data-mappr-results-1130/reviewed52`. No release/signing/live site changes.
+
+
+### 2026-11-30 — ownership-blocked checkout reconciliation
+
+Resolved all four previously unreadable checkouts as their filesystem owner, without changing ownership, Git trust configuration or server security settings. Current HEADs in `/var/tmp/jv-audit74/hub`, `/var/tmp/w15-amazon-affiliate-1129/{core,hub}` and `/var/tmp/w15-analysr-1129/core` are already represented in the pushed Core/Hub targets. Both clean trees remain intact. The old Hub30 selection/README/test edits are superseded by reviewed52; no selected IDs are missing. Analysr's uncommitted cache fix exactly matches pushed blob `337ce8b209ce5d09d22ddc5479bfd9deca395178`.
+
+A temporary metadata graph with actual common object directories resolves misleading repo-local history divergence. Four distinct archived nonancestor commits need no duplicate push: TopPosters final file matches exactly; one Core and two Hub nested-CSV exclusion commits are covered by maintained source/policy. Four current nested-CSV regression tests pass. No missing verified changes remain in these four checkouts. All old files/refs retained; no reset, clean, force-push, deployment or immutable alpha.26 changes. This resolves these four blockers, not an exhaustive assertion about every VPS directory.
+
+Evidence `php-vps-four-checkout-reconciliation-2026-11-30.json`; retained report `/var/tmp/w15-four-checkout-reconciled-1130.json`. W15 queue remains `directory_protect`, reviewed52 with19 production PHP files/27 selection additions queued.
