@@ -27,5 +27,17 @@
     "sources_custom/hooks/systems/addon_registry/directory_protect.php": "b889b0dc9cf5a8cff355c33a952bf06de7b592a260b1dbe47d11ccca8a260bd2"
   },
   "limits": "CLI direct-source request body and namespaced registry with named CMS/page-permission/MIME/header/output-buffer adapters; actual temporary files and binary streams. Legacy error_reporting(0) intercepted to retain strict diagnostics. No addon installation, actual user/page authorization, Apache rewrite, HTTP/FPM/header emission or complete security acceptance.",
-  "publication": "Reviewed entry53 awaiting full candidate verification; no release published."
+  "publication": "Reviewed entry53 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
+  "combined_validation": {
+    "tars": 53,
+    "catalogue_entries": 53,
+    "source_matching_payloads": 3393,
+    "catalogue_sha256": "4d017aec00569f026176b6cedaf99b06670edcad6017cb8ced64119446ee6410",
+    "selection_tests": 6,
+    "hub_pr": 43,
+    "hub_merge": "25b542e89c9b71b33076cc961a52c7fd8f7b52a3",
+    "unsigned": true,
+    "output": "/var/tmp/w15-directory-protect-build-1130/reviewed53",
+    "core_commit": "6ae92e428bad13dbf71e5715d7a65a32ebc3433a"
+  }
 }
