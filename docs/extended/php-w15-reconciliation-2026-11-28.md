@@ -347,3 +347,12 @@ Direct-source CLI cron/registry/notification fixtures use named in-memory databa
 Evidence `php-w15-downloads-followup-email-2026-11-30.json`; package SHA256 `a8c1dc523d117ab3d64dc029a19a17dc1bd0b7f25f9dcbc960b92e43a114c5ad`. All stages/probes/results/baseline retained. Passing diagnostics/stderr empty. No live notices/private topics/user/settings/schedule changes, release/signing or alpha.26 replacement. Next `ebay_store`.
 
 Full unsigned candidate verifies6 selection tests,56 TARs/56 catalogue entries and3,417 source-matching payload files. Catalogue SHA256 `803e43538464a1370581df2bb38694b63e1b61e7a6c91657883a11d54ed4eb90`; Hub PR46 merged `624bac648730ef23856d5abf906b04b92e36b4ce`, main/audit synchronized. Exact Core pin/output retained in JSON evidence. Native CMS/templates/actual delivery remain untested; no messages sent. No release/signing/site changes.
+
+
+### 2026-11-30 - ebay_store (#148)
+
+eBay store #148: unchanged source passes964 isolated PHP8.2–8.5 assertions/264 cases,12 syntax checks and four identical4-payload source-matching TARs. Language/configuration/Tempcode services are named fixtures; template inspection is static. No native CMS/FPM/browser/Auction Nudge/eBay provider or purchase acceptance; no server-side response parser exists here. Queue reviewed entry57; pending production21/selection32. Excel support remains excluded; next extended_media_rendering.
+
+Direct-source registry/block CLI fixtures use named language/configuration/Tempcode adapters; template/language checks are static source inspection. No actual template compiler/rendering/Core initialization, addon installation, native CMS/FPM/browser/JavaScript/Auction Nudge/eBay provider availability or live seller inventory, HTTP/provider/purchase requests or full security acceptance. The block only hands parameters to a third-party script template; no server-side provider response parser exists in this addon. Native site access remains unavailable under the current terminal account. No production source change, site/user data/settings change or apparent new security issue established.
+
+Evidence `php-w15-ebay-store-2026-11-30.json`; package SHA256 `297bfa1fac6970173422381e92b54d01695a34597b98dee8f3a3ea426992247b`. Passing diagnostics/stderr empty; probes/stages/results retained. No production/source/site/release/signing/alpha.26 changes. Next `extended_media_rendering`.
