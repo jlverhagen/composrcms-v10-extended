@@ -123,7 +123,7 @@ class PHP_Crossword
 			$this->_full_tries++;
 
 			// pick and place first word
-			$this->__placeFirstWord();
+			if (!$this->__placeFirstWord()) { return FALSE; }
 
 			// try to find other words and place them
 			$this->__autoGenerate();
@@ -228,7 +228,7 @@ class PHP_Crossword
 
 			$w =& $this->grid->getRandomWord();
 
-			if ($w == PC_WORDS_FULLY_CROSSED)
+			if ($w === PC_WORDS_FULLY_CROSSED)
 			{
 				// echo "NOTE: All words fully crossed...";
 				break;
@@ -247,7 +247,12 @@ class PHP_Crossword
 				//dump( "TRYING CELL: [$cell->x/$cell->y]:". $cell->letter );
 				//dump( "COUNT CELLS: ". count($cells) );
 
-				$list =& $this->__getWordWithStart($cell, $axis);
+				$list = $this->__getWordWithStart($cell, $axis);
+				if ($list === NULL) {
+					$cells[$n]->setCanCross($axis, FALSE);
+					unset($cells[$n]);
+					continue;
+				}
 				$word = $list[0];
 				$start =& $list[1];
 
@@ -472,11 +477,13 @@ class PHP_Crossword
 	function __placeFirstWord()
 	{
 		$word = $this->__getRandomWord($this->grid->getCols());
+		if ($word === NULL) { return FALSE; }
 
 		$x = $this->grid->getCenterPos(PC_AXIS_H, $word);
 		$y = $this->grid->getCenterPos(PC_AXIS_V);
 
 		$this->grid->placeWord($word, $x, $y, PC_AXIS_H);
+		return TRUE;
 	}
 
 	/**
@@ -492,7 +499,7 @@ class PHP_Crossword
 			$all_members=$GLOBALS['FORUM_DRIVER']->get_top_posters(100);
 			foreach ($all_members as $member)
 			{
-				$this->word_pool[]=$GLOBALS['FORUM_DRIVER']->mrow_username($member);
+				$this->word_pool[$GLOBALS['FORUM_DRIVER']->mrow_username($member)]=true;
 			}
 
 			// From keywords
@@ -503,7 +510,7 @@ class PHP_Crossword
                 $this->word_pool[$trans]=true;
 			}
 
-            $this->word_pool=array_keys($this->word_pool);
+            $this->word_pool=array_map('strval', array_keys($this->word_pool));
 		}
 	}
 
@@ -582,7 +589,7 @@ class PHP_Crossword
 	 */
 	function getXML()
 	{
-		$words = $this->getWords();
+		$words = (array)$this->getWords();
 
 		if (!count($words))
 			return "<error>There are no words in the grid.</error>";
