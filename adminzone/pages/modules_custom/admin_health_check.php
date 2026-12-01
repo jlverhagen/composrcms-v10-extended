@@ -98,10 +98,6 @@ class Module_admin_health_check
     {
         if (cms_srv('REQUEST_METHOD') == 'POST') {
             $sections_to_run = isset($_POST['sections_to_run']) ? $_POST['sections_to_run'] : array();
-            if (@get_magic_quotes_gpc()) {
-                $sections_to_run = array_map('stripslashes', $sections_to_run);
-            }
-
             $passes = (post_param_integer('passes', 0) == 1);
             $skips = (post_param_integer('skips', 0) == 1);
             $manual_checks = (post_param_integer('manual_checks', 0) == 1);

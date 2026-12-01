@@ -427,3 +427,12 @@ Exact addon source bodies execute in a fixture namespace. Clock/date, SQL, forum
 Evidence `php-w15-group-points-2026-12-01.json`; package SHA256 `4135fa702624d5159ed38c4213b6958ca9f26f2aed87af454b71531a19522883`. Passing stderr/diagnostics empty; baseline source/probes/stages/logs retained. No live site/settings/data, release/signing or alpha.26 changes.
 
 Full unsigned62-addon candidate passes6 selection tests,62 TARs and3,490 source-matching payloads. Catalogue SHA256 a99bb5e0084cf0a01e3cd79aecd2b32f8c07c5608d7459a72f0f45cdf586d078; Hub PR53 merged 05b66c1a5c686dcff375932593e211a3dc9bd7be, main/audit synchronized. Reviewed entry62 queued; no release/signing/live-site changes.
+
+
+### 2026-12-01 - health_check (#162)
+
+Health check #162: remove removed magic-quotes call from admin POST and guard null Linux RAM shell response. Eight baseline failures across PHP8.2–8.5 resolve;1,372 isolated assertions/380 cases,248 syntax checks and four72-payload source-matching packages pass. All22 categories/80 sections and31 config hooks discovered; selected runtime paths only, not full operational scans. Extended catalogue/updater/service modernization deferred in #161 per owner. Queue entry63; pending production27/selection38. image_slider/image_syndication already reviewed; next idolisr.
+
+Exact addon source executes in a fixture namespace. All22 category declarations,80 section discovery and empty-selection routes in install/test/live contexts covered, plus31 config metadata hooks. Selected engine/result filtering/admin GET+empty POST/cron/helper/cache/RAM/PHP/PCRE bodies use named CMS/clock/shell/HTTP/notification/UI adapters. Not every operational check body. No actual network/shell scans, mail, automatic repair/accounts, native CMS/SQL/Tempcode/installed/FPM/browser or full security acceptance. Extended catalogue/updater and legacy service/check modernization deferred per owner in #161; addon retained.
+
+Evidence `php-w15-health-check-2026-12-01.json`; package SHA256 `e158bdef7772c88c2a43c47ac42416e117a85ce89864be58e49443694629d54c`. Passing stderr/diagnostics empty; baseline source/probes/stages/logs retained. Initial discovery-count assumption corrected in harness. No live source/settings/data, messages, repairs, release/signing or alpha.26 changes.
