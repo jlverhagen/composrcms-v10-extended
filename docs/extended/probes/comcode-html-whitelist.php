@@ -89,7 +89,7 @@ $cases=0;
 foreach(array('plain','<span class="w15-fixture">plain</span>','prefix <span class="w15-fixture">Café &amp; tea</span> suffix','') as $html){
  foreach(array('html','semihtml','none') as $mode){
   $source=$html.($mode==='none'?'':'[/'.$mode.']');$len=strlen($source);
-  wh_filter_html(false,$native?get_guest_id():0,0,$len,$source,$mode==='html',$mode==='semihtml');$cases++;
+  wh_filter_html(false,$native?$GLOBALS['FORUM_DRIVER']->get_guest_id():0,0,$len,$source,$mode==='html',$mode==='semihtml');$cases++;
   wh_check($len===strlen($source),'length updated');
   wh_check(strpos($source,'w15-fixture')!==false||strpos($html,'w15-fixture')===false,'whitelisted span restored');
   wh_check(strpos($source,'w15-whitelist-')===false,'no temporary path emitted');
