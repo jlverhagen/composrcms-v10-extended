@@ -53,5 +53,19 @@
     "pending_selection_additions": 24,
     "alpha26_unchanged": true
   },
-  "next_addon": "crosswordr"
+  "next_addon": "crosswordr",
+  "combined_hub_validation": {
+    "hub_candidate": "680731688b617047c26d9927d3baf86a556529cc",
+    "hub_merge": "833d19be6d64fa2f80484d83083652a769eea8be",
+    "pull_request": 39,
+    "source_commit": "b79520368716ec9f91a7d65ee2b39fc9cd6d414b",
+    "selection_tests": 6,
+    "tars": 49,
+    "matching_source_payloads": 3368,
+    "catalogue_entries": 49,
+    "catalogue_sha256": "91f72d1326b4901b1a2c49df9db9df23b1b38a629cdabd9b3cf947fa22b373dd",
+    "output": "/var/tmp/w15-content-oop-results-1130/reviewed49",
+    "unsigned": true,
+    "published": false
+  }
 }
