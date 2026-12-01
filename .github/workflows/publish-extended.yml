@@ -49,7 +49,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: jlverhagen/composrcms-v10-extended-hub
-          ref: 59d0ffc5228d3f4bf093205e9656a527476ece47
+          ref: a2adcb28de1d71776fef310e124c360506e615d9
           path: hub
           persist-credentials: false
       - name: Build and verify installers
