@@ -317,8 +317,9 @@ function get_rating_simple_array($content_url, $content_title, $content_type, $c
         $real_feedback_type = _real_feedback_type($content_type);
 
         global $RATING_DETAILS_CACHE;
-        if (isset($RATING_DETAILS_CACHE[$content_type][$content_id][$form_tpl])) {
-            return $RATING_DETAILS_CACHE[$content_type][$content_id][$form_tpl];
+        $cache_form_tpl = ($form_tpl === null) ? '' : $form_tpl;
+        if (isset($RATING_DETAILS_CACHE[$content_type][$content_id][$cache_form_tpl])) {
+            return $RATING_DETAILS_CACHE[$content_type][$content_id][$cache_form_tpl];
         }
 
         $liked_by = mixed();
@@ -433,7 +434,7 @@ function get_rating_simple_array($content_url, $content_title, $content_type, $c
         $ret = $tpl_params + array(
             'RATING_FORM' => $rating_form,
         );
-        $RATING_DETAILS_CACHE[$content_type][$content_id][$form_tpl] = $ret;
+        $RATING_DETAILS_CACHE[$content_type][$content_id][$cache_form_tpl] = $ret;
         return $ret;
     }
     return null;
