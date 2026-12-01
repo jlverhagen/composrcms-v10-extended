@@ -36,6 +36,20 @@
   "runner_log": "/var/tmp/w15-health-check-run-1201.log",
   "fixture_correction": "Discovery threshold initially assumed more than80 sections; actual80. Corrected fixture, not addon.",
   "limits": "Exact addon source executes in a fixture namespace. All22 category declarations,80 section discovery and empty-selection routes in install/test/live contexts covered, plus31 config metadata hooks. Selected engine/result filtering/admin GET+empty POST/cron/helper/cache/RAM/PHP/PCRE bodies use named CMS/clock/shell/HTTP/notification/UI adapters. Not every operational check body. No actual network/shell scans, mail, automatic repair/accounts, native CMS/SQL/Tempcode/installed/FPM/browser or full security acceptance. Extended catalogue/updater and legacy service/check modernization deferred per owner in #161; addon retained.",
-  "publication": "Reviewed63 pending full candidate verification; no release published.",
-  "next": "idolisr"
+  "publication": "Reviewed63 queued; Hub PR54 merged; no release published.",
+  "next": "idolisr",
+  "full_candidate": {
+    "selection_tests": 6,
+    "addons": 63,
+    "tars": 63,
+    "payload_files": 3562,
+    "catalogue_sha256": "fc7c25d9300742935fff62976413d18388ceb2ea37cc3529e584a2e13a486680",
+    "core_commit": "c66b9ce2aaf23edb125b9597aa1afc1e83e61433",
+    "output": "/var/tmp/w15-health-check-results-1201/reviewed63",
+    "core_checkout": "/var/tmp/w15-health-check-results-1201/core-verified",
+    "hub_pr": 54,
+    "hub_merge": "69ba4bdf4f9a61e7071ba561fc07b2ae06752948",
+    "signed": false,
+    "staging_issue": "Initial shared clone hit alternate-object nesting limit; fresh shallow network checkout passed."
+  }
 }
