@@ -16,11 +16,6 @@
 if (!function_exists('init__forum__cns')) {
     function init__forum__cns($in = null)
     {
-        $option = get_option('jestr_name_changes', true);
-        if (empty($option)) {
-            return $in;
-        }
-
         $in = override_str_replace_exactly(
             "return \$this->get_member_row_field(\$member, 'm_username');",
             "return jestr_name_filter(\$this->get_member_row_field(\$member, 'm_username'));",
@@ -31,7 +26,7 @@ if (!function_exists('init__forum__cns')) {
             "\$avatar = \$this->get_member_row_field(\$member, 'm_avatar_url');",
             "
             require_code('selectcode');
-            \$passes = (count(array_intersect(@selectcode_to_idlist_using_memory(get_option('jestr_avatar_switch_shown_for', true), \$GLOBALS['FORUM_DRIVER']->get_usergroup_list()), \$GLOBALS['FORUM_DRIVER']->get_members_groups(get_member()))) != 0);
+            \$passes = (count(array_intersect(selectcode_to_idlist_using_memory((string)get_option('jestr_avatar_switch_shown_for', true), \$GLOBALS['FORUM_DRIVER']->get_usergroup_list()), \$GLOBALS['FORUM_DRIVER']->get_members_groups(get_member()))) != 0);
             if (\$passes) {
                 \$avatar = (\$member == get_member()) ? '' : \$this->get_member_row_field(get_member(), 'm_avatar_url');
             } else {
@@ -47,8 +42,8 @@ if (!function_exists('init__forum__cns')) {
 
 function jestr_name_filter($in)
 {
-    $option = get_option('jestr_name_changes');
-    if ($option == '') {
+    $changes = get_option('jestr_name_changes');
+    if (($changes == '') || ($in === null) || ($in === '')) {
         return $in;
     }
 
@@ -63,10 +58,14 @@ function jestr_name_filter($in)
         return $in;
     }
 
-    $alphabetic = @explode("\n", $option);
+    $alphabetic = explode("\n", $changes);
 
-    if (strtoupper($in[0]) != strtolower($in[0])) {
-        return $alphabetic[ord(strtoupper($in[0])) - ord('A')] . ' ' . $in;
+    $first = strtoupper($in[0]);
+    if (($first >= 'A') && ($first <= 'Z')) {
+        $index = ord($first) - ord('A');
+        if ((isset($alphabetic[$index])) && ($alphabetic[$index] !== '')) {
+            return $alphabetic[$index] . ' ' . $in;
+        }
     }
     return $in;
 }
