@@ -29,12 +29,24 @@
   "retained_results": "/var/tmp/w15-giftr-results-1130",
   "runner": "/var/tmp/w15-giftr-run-1130.py",
   "limits": "Direct-source registry/shop/profile/admin/install/upgrade/notification/navigation execution uses named in-memory database, forum, points, notification, upload, language, URL and Tempcode adapters. Actual packaged/seed image existence checked; no image decoding. Actual Core CRUD/notification parents load separately for declaration/metadata only. No installed addon, native CMS/bootstrap/template compilation, SQL/points charges/messages/uploads/deletion, actual permissions/concurrency/FPM/browser or full security acceptance. Purchase eligibility/price review #153 is source-only; no live exploit established. Native site access remains unavailable to the current terminal account.",
-  "publication": "Reviewed60 pending; no release published.",
+  "publication": "Reviewed60 queued; Hub PR50 merged; no release published.",
   "previously_reviewed_skip": [
     "free_article_import",
     "gallery_syndication",
     "geshi",
     "getid3"
   ],
-  "next": "git_status"
+  "next": "git_status",
+  "full_candidate": {
+    "selection_tests": 6,
+    "addons": 60,
+    "tars": 60,
+    "payload_files": 3475,
+    "catalogue_sha256": "9f56f8d6bb1d33983922c0cb635b3c1aebe5e4a0bc2b3dece423c200e7696a50",
+    "core_commit": "4bebc5a0737e19bdada62bef3a9df2b757033cda",
+    "output": "/var/tmp/w15-giftr-results-1130/reviewed60",
+    "hub_pr": 50,
+    "hub_merge": "5a1c3e46c3b64b417bbb3100686bfc3e08edd381",
+    "signed": false
+  }
 }
