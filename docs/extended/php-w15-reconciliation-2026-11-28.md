@@ -481,3 +481,11 @@ Jestr #169: correct prefix-setting mixup and guard null/empty/unmapped names; en
 Evidence `php-w15-jestr-2026-12-01.json`; source pin `145703bcbfa3a73e93d649f0e9e7bdf87f2e8cc8`. Four identical packages SHA256 `66ef0c620e4ec7492a11a1c8ff050b38a597cbb84dbadc07f3c4c0358bf2dac0`. Final stderr empty. Baseline stage/probes/results retained under `/home/jlverhagen/w15-jestr-1201`; no live site/settings/user data or published alpha.26 changes.
 
 Full unsigned67-addon candidate passes6 selection tests,67 TARs/3,616 matching payloads; catalogue SHA256 `73da447171dc29bdf2f9eaaee916713540f209380b746a9bbe89e4e2c21479fe`. Hub PR58 merged `5a9611531402ac921027b52471288f86912af1dd`, main/audit synchronized. No release/signing.
+
+### 2026-12-01 - Spanish/Tamil language packs (#171)
+
+Spanish/Tamil packs #171: unchanged payloads pass108,032 assertions/34,816 cases,32 syntax checks and eight source-matching packages (131 ES/115 TA; four identical per language) on PHP8.2–8.5. Actual Core language loader/parser/lookup/English fallback and temporal C-locale conversion plus Tamil CSS filter; no installed/browser/linguistic acceptance. Translation coverage/placeholder/provenance maintenance deferred in #170; both retained. Queue entries68/69; pending production32/selection44. less/locations_catalogues already reviewed; next mediaelement.
+
+Evidence `php-w15-language-packs-2026-12-01.json`; probe `probes/language-packs-native.php`, verified source pin `feaff7bcfbd9d4bb8efe9e65fa99f1cced17f7bf`. Spanish:107 INI/5,187 entries; Tamil:98 INI/3,216 entries. All declared payloads exist/UTF-8; Extended keys fall back to English.32/16 placeholder-set differences are static review candidates, not PHP faults. Empty date joiner is intentional. Full inventories/results retained under `/home/jlverhagen/w15-language-packs-1201`. Cache disabled; no source/settings/site-data/publication changes.
+
+Full unsigned69-addon candidate passes6 selection tests,69 TARs/3,862 matching payloads. Catalogue SHA256 `16a5eae647839cb828c0f85b33fa61199278e1bbd9722ac4be0fcc16b5e0bf5e`; Hub PR59 merged `d047b5019507af4669712a917781a3c51d0c7a6d`, main/audit synchronized. Alpha.26/signed25 unchanged.

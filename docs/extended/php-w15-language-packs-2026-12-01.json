@@ -1,0 +1,89 @@
+{
+  "addons": [
+    "language_ES",
+    "language_TA"
+  ],
+  "date": "2026-12-01",
+  "issue": 171,
+  "translation_followup": 170,
+  "source_checkpoint": "809810d345e09a028eec8ddc1fb0102bf907c767",
+  "verified_source_commit": "feaff7bcfbd9d4bb8efe9e65fa99f1cced17f7bf",
+  "status": "bounded_php_pass_unchanged_translation_payloads",
+  "source_files_changed": 0,
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "assertions": 108032,
+  "cases": 34816,
+  "syntax_checks": 32,
+  "syntax_scope": "12 addon PHP checks (three files),16 supporting Core checks (four files),4 probe checks.",
+  "date_format_cases": 160,
+  "passing_stderr": "empty",
+  "passing_diagnostics": [],
+  "four_runtime_packages_identical_per_language": true,
+  "packs": {
+    "language_ES": {
+      "language": "ES",
+      "files": 131,
+      "ini_files": 107,
+      "entries": 5187,
+      "assertions": 66008,
+      "cases": 21376,
+      "corresponding_english_keys": 9792,
+      "missing_keys": 4745,
+      "orphan_keys": 140,
+      "placeholder_set_differences": 32,
+      "empty_values": 2,
+      "identical_english_values": 169,
+      "duplicate_keys": 0,
+      "compile_filter_changes": 0,
+      "package_sha256": "fe8178c122d5df51eb6d70caba9006337b3e40164819c311bc3e6346a9272b01"
+    },
+    "language_TA": {
+      "language": "TA",
+      "files": 115,
+      "ini_files": 98,
+      "entries": 3216,
+      "assertions": 42024,
+      "cases": 13440,
+      "corresponding_english_keys": 9468,
+      "missing_keys": 6338,
+      "orphan_keys": 86,
+      "placeholder_set_differences": 16,
+      "empty_values": 2,
+      "identical_english_values": 89,
+      "duplicate_keys": 0,
+      "compile_filter_changes": 0,
+      "package_sha256": "2e5d1cf06bf1bfcaafa25cbf45e1f4b1a03411bf440bc835a62a5b358e8c4c7c"
+    }
+  },
+  "data_quality_scope": "Per-file matching English inventories only; not whole-CMS coverage. Placeholder-set differences are review candidates, not proven rendering defects. Empty date_withinweek_joiner is intentional. Full missing/orphan/placeholder inventories retained in native-v3-82.out. No translation rewritten.",
+  "probes": [
+    "probes/language-packs-native.php"
+  ],
+  "retained_stage": "/home/jlverhagen/w15-language-packs-1201",
+  "harness_correction": "First pass omitted Core English filter brand_name dependency and stopped before package assertions; explicit Composr branding fixture added. Initial outputs retained; final v3 passes all runtimes. No production defect.",
+  "limits": "Actual registry/Core require_lang/compile/parser/do_lang English fallback and actual temporal Linux date conversion under C LC_TIME/UTC with pack substitutions. Actual Tamil CSS filter/Core parents. Cache disabled; runtime globals manually seeded and filesystem/path/brand/spelling/newline/dependency services are fixtures. No complete CMS initialization/install/FPM/browser/Comcode-page/Tempcode/OS Spanish-Tamil locale or font availability/linguistic/security acceptance.",
+  "publication": "Reviewed68/69 queued; Hub PR59 merged; no release/signing/live-site changes.",
+  "next": "mediaelement",
+  "already_reviewed_skipped": [
+    "less",
+    "locations_catalogues"
+  ],
+  "full_candidate": {
+    "selection_tests": 6,
+    "addons": 69,
+    "tars": 69,
+    "payload_files": 3862,
+    "catalogue_sha256": "16a5eae647839cb828c0f85b33fa61199278e1bbd9722ac4be0fcc16b5e0bf5e",
+    "core_commit": "feaff7bcfbd9d4bb8efe9e65fa99f1cced17f7bf",
+    "core_checkout": "/home/jlverhagen/w15-jestr-1201/core",
+    "output": "/home/jlverhagen/w15-language-packs-1201/reviewed69",
+    "hub_pr": 59,
+    "hub_merge": "d047b5019507af4669712a917781a3c51d0c7a6d",
+    "signed": false
+  }
+}
