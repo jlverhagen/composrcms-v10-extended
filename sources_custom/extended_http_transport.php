@@ -89,7 +89,7 @@ function extended_transport_resolve_public($host)
 function extended_transport_fetch($url, $directory, $max_bytes = 2097152, $allow_github_release_redirect = false)
 {
     if (!extension_loaded('curl')) throw new RuntimeException('PHP cURL is required');
-    if (!is_int($max_bytes) || $max_bytes < 1 || $max_bytes > 52428800) throw new RuntimeException('Invalid byte limit');
+    if (!is_int($max_bytes) || $max_bytes < 1 || $max_bytes > 209715200) throw new RuntimeException('Invalid byte limit');
     $host = extended_transport_validate_url($url);
     $addresses = extended_transport_resolve_public($host);
     if (!is_dir($directory) || !is_writable($directory)) throw new RuntimeException('Invalid temporary directory');
