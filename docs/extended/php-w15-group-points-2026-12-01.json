@@ -31,6 +31,18 @@
   "retained_results": "/var/tmp/w15-group-points-results-1201",
   "runner_log": "/var/tmp/w15-group-points-run-1201.log",
   "limits": "Exact addon source bodies execute in a fixture namespace. Clock/date, SQL, forum, stock total, points awards, configuration/watermarks, language, URL and Tempcode services are named adapters; all effects captured. No actual override-loader/native CMS/DB/Tempcode/installed/FPM/browser, real settings/points/watermarks/cron scheduling, authorization/concurrency or full security acceptance. Shared support-credit accounting preserved; one-off bonus/configuration review #159 separate, no exclusion. Native site access remains unavailable to the current terminal account.",
-  "publication": "Reviewed62 pending full candidate verification; no release published.",
-  "next": "health_check"
+  "publication": "Reviewed62 queued; Hub PR53 merged; no release published.",
+  "next": "health_check",
+  "full_candidate": {
+    "selection_tests": 6,
+    "addons": 62,
+    "tars": 62,
+    "payload_files": 3490,
+    "catalogue_sha256": "a99bb5e0084cf0a01e3cd79aecd2b32f8c07c5608d7459a72f0f45cdf586d078",
+    "core_commit": "c78c5bc8d858a31bf597bd05d1f589cbef804bb2",
+    "output": "/var/tmp/w15-group-points-results-1201/reviewed62",
+    "hub_pr": 53,
+    "hub_merge": "05b66c1a5c686dcff375932593e211a3dc9bd7be",
+    "signed": false
+  }
 }
