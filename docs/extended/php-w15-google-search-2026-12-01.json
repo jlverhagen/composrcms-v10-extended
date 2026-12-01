@@ -1,0 +1,32 @@
+{
+  "addon": "google_search",
+  "date": "2026-12-01",
+  "issue": 158,
+  "functional_followup": 157,
+  "source_checkpoint": "8fa30ea6f6d8cb0bb2defcf5e84e8d64ff4abcb2",
+  "status": "bounded_php_pass_unchanged_source",
+  "source_files_changed": 0,
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated_assertions": 2220,
+  "isolated_cases": 160,
+  "syntax_checks": 16,
+  "package_payload_files": 8,
+  "four_packages_identical": true,
+  "package_sha256": "97467559e2ca91399331ab97a1161d2031e5173f480bc2dc380b49c776188ac4",
+  "passing_stderr": "empty",
+  "passing_diagnostics": [],
+  "probes": [
+    "probes/google-search-isolated.php"
+  ],
+  "retained_stage": "/var/tmp/w15-google-search-1201",
+  "retained_results": "/var/tmp/w15-google-search-results-1201",
+  "runner_log": "/var/tmp/w15-google-search-run-1201.log",
+  "limits": "Direct-source registry/block/cache expressions use named configuration/language/Tempcode adapters; ID/result-page variations and both TTL modes covered. Template/page checks are static source inspection, not actual compilation/rendering. No native CMS/bootstrap/installed/FPM/browser/Google client/provider or full security acceptance; no HTTP requests/site writes. Client initialization/metadata follow-up #157 remains unverified; no exclusion. Native site access remains unavailable to the current terminal account.",
+  "publication": "Reviewed61 pending full candidate verification; no release published.",
+  "next": "group_points"
+}
