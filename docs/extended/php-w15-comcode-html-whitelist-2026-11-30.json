@@ -60,5 +60,19 @@
     "pending_selection_additions": 22,
     "workflow_hub_pin_rechecked": "59d0ffc5228d3f4bf093205e9656a527476ece47",
     "workflow_pin_reconciliation_required": true
+  },
+  "combined_hub_validation": {
+    "hub_candidate": "9a331bd3b50dcb28a9c381874d494417db9d1aa1",
+    "hub_merge": "05a7a5d4659a3a9fa8e62a56037e1d12c6abaa59",
+    "pull_request": 34,
+    "core_source": "b0d7f8ab59c26b8cbab41232b22de43cc3f0622b",
+    "selection_tests": 6,
+    "tars": 47,
+    "matching_source_payloads": 1912,
+    "catalogue_entries": 47,
+    "catalogue_sha256": "6326e8afed4ec9a7699d7575ed4683764bad571236afccfe5fa0407285e56de0",
+    "output": "/var/tmp/w15-whitelist-results-1130/reviewed47",
+    "unsigned": true,
+    "published": false
   }
 }
