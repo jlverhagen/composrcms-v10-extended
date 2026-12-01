@@ -39,5 +39,17 @@
     "Baseline harness initially continued into ordinary fixed-path cases after capturing expected errors; bounded baseline mode now returns after its four expected boundary cases. Not an additional addon failure."
   ],
   "limits": "Direct-source CLI cron/shop/install/upgrade/admin/navigation/notification checks use named in-memory database, points, notification, upload, language, URL and UI adapters. Actual Core CRUD/notification parent sources are loaded in a separate declaration/metadata probe without initialization. No live disease release, real points charges, messages, uploads or user rows changed. Native CMS class/Tempcode probe prepared but blocked before bootstrap by OS site-directory permissions; noninteractive service-account sudo requires a password and the existing Webmin Command Shell is unresponsive. No installed addon, actual CMS bootstrap/templates, SQL, cron scheduling, FPM/browser/HTTP/permissions or full gameplay/security acceptance.",
-  "publication": "Reviewed entry54 queued pending full candidate verification; no release published."
+  "publication": "Reviewed entry54 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
+  "combined_validation": {
+    "tars": 54,
+    "catalogue_entries": 54,
+    "source_matching_payloads": 3408,
+    "catalogue_sha256": "ee48559e3d4639a58bed8a66650361b085d2b0f7bd808af505dd63d74f5adacf",
+    "selection_tests": 6,
+    "hub_pr": 44,
+    "hub_merge": "23030dc593b8939d91fca4c96c723278e9a0df82",
+    "unsigned": true,
+    "output": "/var/tmp/w15-disastr-results-1130/reviewed54",
+    "core_commit": "03c5ba289600706fc43aa89ce6ae9bd6ccefdcaa"
+  }
 }
