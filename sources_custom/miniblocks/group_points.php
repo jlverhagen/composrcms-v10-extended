@@ -40,6 +40,10 @@ $my_groups = $GLOBALS['FORUM_DRIVER']->get_members_groups($id);
 $done = 0;
 
 foreach ($group_points as $group_id => $points) {
+    if (!isset($groups[$group_id])) {
+        continue;
+    }
+
     if (($points['p_points_one_off'] != 0) || (in_array($group_id, $my_groups))) {
         $group_name = $groups[$group_id];
         echo '<tr>

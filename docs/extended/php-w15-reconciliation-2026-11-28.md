@@ -416,3 +416,12 @@ Direct-source registry/block/cache expressions use named configuration/language/
 Evidence `php-w15-google-search-2026-12-01.json`; package SHA256 `97467559e2ca91399331ab97a1161d2031e5173f480bc2dc380b49c776188ac4`. Passing stderr/diagnostics empty; probes/stages/logs retained. No production source, live site/settings/data, release/signing or alpha.26 changes.
 
 Full unsigned61-addon candidate passes6 selection tests,61 TARs and3,483 source-matching payloads. Catalogue SHA256 e10d7b8b61453a6b6fc4f1dda9712a3fec36f03efb927b41746562b66d508dc6; Hub PR52 merged 985fa37e71dae77b218d4d00dad27652f1e68d52, main/audit synchronized. Reviewed entry61 queued; no release/signing/live-site changes.
+
+
+### 2026-12-01 - group_points (#160)
+
+Group points #160: skip deleted usergroups in miniblock after four reproduced missing-key failures. Fixed source passes668 isolated assertions/160 cases,32 syntax checks and four identical7-payload source-matching packages across PHP8.2–8.5. Named clock/DB/forum/points/UI adapters cover install/admin/helper/symbol/miniblock/monthly paging; no actual points/settings or installed acceptance. One-off bonus/configuration follow-up #159 separate; retain addon. Queue entry62; pending production25/selection37. Next health_check.
+
+Exact addon source bodies execute in a fixture namespace. Clock/date, SQL, forum, stock total, points awards, configuration/watermarks, language, URL and Tempcode services are named adapters; all effects captured. No actual override-loader/native CMS/DB/Tempcode/installed/FPM/browser, real settings/points/watermarks/cron scheduling, authorization/concurrency or full security acceptance. Shared support-credit accounting preserved; one-off bonus/configuration review #159 separate, no exclusion. Native site access remains unavailable to the current terminal account.
+
+Evidence `php-w15-group-points-2026-12-01.json`; package SHA256 `4135fa702624d5159ed38c4213b6958ca9f26f2aed87af454b71531a19522883`. Passing stderr/diagnostics empty; baseline source/probes/stages/logs retained. No live site/settings/data, release/signing or alpha.26 changes.
