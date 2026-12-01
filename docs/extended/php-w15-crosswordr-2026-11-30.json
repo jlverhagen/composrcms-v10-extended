@@ -29,5 +29,15 @@
   "probe": "probes/crosswordr-isolated.php",
   "results_directory": "/var/tmp/w15-crosswordr-results-1130",
   "limits": "Direct-source CLI generator/grid/cell/registry and cached miniblock checks with named synthetic forum/meta/cache/CMS adapters. No addon installation, native CMS bootstrap/Tempcode/database/FPM, browser puzzle interaction, live username pool/cache/authorization or full puzzle-generation quality acceptance. Unused legacy client is not runtime-tested: missing XML/HTTP helpers and obsolete generator API tracked separately in #138. No new apparent security issue established; not a security certification.",
-  "publication": "Queued reviewed entry50; full combined build pending; alpha.26 unchanged"
+  "publication": "Queued reviewed entry50; Hub main/audit synchronized, full candidate verified. No release published; alpha.26 unchanged.",
+  "combined_validation": {
+    "tars": 50,
+    "source_matching_payloads": 3379,
+    "catalogue_sha256": "67f124c27accd75c0539cb2346ee9ee2cfbabad54da677cdf1a966b6878f162a",
+    "selection_tests": 6,
+    "hub_merge": "6876d0c70e433315da9f34a028026c2cb54d8598",
+    "hub_pr": 40,
+    "output": "/var/tmp/w15-crosswordr-results-1130/reviewed50",
+    "unsigned": true
+  }
 }
