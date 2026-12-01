@@ -2,7 +2,7 @@
   "date": "2026-11-30",
   "issue": 134,
   "scope": "User-authorized 200 MiB addon archive allowance",
-  "status": "bounded_size_and_preflight_regressions_pass",
+  "status": "verified_200mib_allowance_catalogue_blocker_resolved",
   "core_source": "7c33fcce8804219837ebf56f9567950148883e4f",
   "hub_candidate": "e1e2b5c2a543a393663b3818ea1445b9303df180",
   "limits": {
@@ -42,17 +42,37 @@
     ],
     "actual_provider_network_calls": 0,
     "fixture_correction": "Namespaced transport adapter initially omitted global Throwable alias; corrected fixture semantics, not production leak.",
-    "results": "/var/tmp/w15-cap200-results-1130"
+    "results": "/var/tmp/w15-cap200-results-1130",
+    "existing_regression_tests": 28,
+    "syntax_checks": 12,
+    "selection_tests": 6
   },
   "limitations": "Read-only preflight/stock preview and adapted transport tests, not actual200MiB provider download, full install/uninstall or FPM acceptance. Existing30-second HTTP timeout unchanged; real transfer needs sufficient throughput and disk. No server PHP/upload/header/security settings changed; no immutable assets replaced.",
   "tutorials": {
     "php_evidence": "php-w15-composr-tutorials-2026-11-30.json",
     "hub_issue": 37,
-    "publication": "full48-addon build pending final verification"
+    "publication": "Reviewed selection48 added after full candidate build; live alpha.26 client cap remains50MiB until next Core upgrade."
   },
   "release": {
     "pending_production_php_files": 15,
     "pending_selection_additions": 23,
     "alpha26_unchanged": true
+  },
+  "hub_merge": "8a40a1a328fc66c8a5f816e497b56b704921f61d",
+  "hub_pull_request": 38,
+  "workflow": {
+    "pull_request": 135,
+    "main_merge": "fdcd620c8ba1f10d541ad005dfea287f6e7aa67c",
+    "hub_pin": "8a40a1a328fc66c8a5f816e497b56b704921f61d"
+  },
+  "combined_candidate": {
+    "tars": 48,
+    "matching_source_payloads": 3366,
+    "catalogue_entries": 48,
+    "catalogue_sha256": "675804a87dca59cee4884cab1105fc1e1d2251ec0680b8dffa56b903eb2565a7",
+    "output": "/var/tmp/w15-cap200-results-1130/reviewed48",
+    "unsigned": true,
+    "published": false,
+    "hub_merge": "8a40a1a328fc66c8a5f816e497b56b704921f61d"
   }
 }

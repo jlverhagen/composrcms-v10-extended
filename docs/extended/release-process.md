@@ -68,3 +68,8 @@ The verifier checks the detached signature before reading the manifest, matches 
 ## Retired legacy release addon
 
 `composr_release_build` is excluded from maintained Extended publication (#130). Its installed-tree/compo.sr release workflow is superseded by `.github/workflows/publish-extended.yml` and the Hub builders/verifiers. Do not maintain a second PHP release engine. The Hub rejects the legacy addon ID and its eight PHP entrypoints/helpers; omit those paths from new release staging. Preserve upstream source and existing installations, and retain shared installer SQL/templates, build readme and execute_temp bundle used by the current pipeline. An optional read-only Extended release dashboard is specified in #130, not required for releases. Generic schema/rewrite/GUID developer utilities may be reconsidered separately if a concrete need arises.
+
+
+## Addon package resource bounds
+
+Addon TARs and their download/local-preflight/stock-preview allowance are200MiB (209,715,200 bytes), coordinated between Core and Hub (#134). This replaces the original50MiB resource-policy cap; it is not a TAR-format constraint. Keep the existing200MiB aggregate extracted-content,10,000 entry,64KiB addon metadata and2MiB catalogue-document bounds. Publisher hashes and transport stream instead of loading whole archives. The30-second network timeout is unchanged, so actual transfers need adequate throughput and temporary disk; full installation can have separate runtime/resource needs. Large-archive regressions cover PHP8.2–8.5 preflight/stock preview under32MiB memory, not universal FPM/provider/install acceptance. Existing alpha.26 installations require a subsequent Core upgrade for the new runtime allowance; never replace their immutable release assets.
