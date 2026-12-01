@@ -449,3 +449,12 @@ Exact registry/member-hook/miniblock sources use named in-memory SQL/forum/membe
 Evidence `php-w15-idolisr-2026-12-01.json`; package SHA256 `2c0f15d36ef7dbd186dea4a1843521fb5d66fa6f8f4899d04e170e6ee2272638`. Passing stderr/diagnostics empty; baseline source/probes/stages/logs retained. No live site/settings/data, release/signing or alpha.26 changes.
 
 Full unsigned64-addon candidate passes6 selection tests,64 TARs and3,569 source-matching payloads. Catalogue SHA256 b22142113bb51f95ecdd08528a589b48c2c71af48ebe57686cd35473b49a6cae; Hub PR55 merged 91d4b6ab59cc72179ffd25cc19324b4773f09df3, main/audit synchronized. Original source file mode preserved. Reviewed entry64 queued; no release/signing/live-site changes.
+
+
+### 2026-12-01 - installprofile_generator (#166)
+
+Install profile generator #166: unchanged source passes1,032 isolated assertions/24 export cases,16 syntax checks and four3-payload source-matching packages across PHP8.2–8.5. Generated PHP class/settings/blocks/config writes round-trip with fixture services; no live export or native Setup Wizard acceptance. Fixture registry namespace corrected only. Owner feature issue #164 covers additional bundled profiles/descriptions/screenshots; export hardening #165 separate. Queue entry65; pending production28/selection40. Next iotds.
+
+Exact generator source in fixture namespace; final exit becomes fixture exception. Actual Core php_addslashes helper and replacement table, temporary fixture pages, compiled generated profile class and inert install_code round trips covered. CMS database/addon/hook-extraction/Comcode-parser/settings/headers/TAR services are named adapters. No actual streamed TAR engine, native CMS/Setup Wizard/hook-loader/Comcode/compiler integration/install/FPM/browser/full security acceptance or live configuration/credential/site-data inspection. Export hardening #165 remains open; owner-requested bundled profiles/descriptions/screenshots #164 is separate future work. No exclusion.
+
+Evidence `php-w15-installprofile-generator-2026-12-01.json`; package SHA256 `7e426916dab79447e75eead6dce0aa9d52313bb6083804a47812f84a14af349c`. Passing stderr/diagnostics empty; probe/stage/logs retained. Fixture-only namespace error corrected. No production source, live site/settings/data, release/signing or alpha.26 changes.
