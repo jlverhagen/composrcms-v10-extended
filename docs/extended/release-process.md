@@ -63,3 +63,8 @@ python3 hub/publisher/verify_release.py \
 ```
 
 The verifier checks the detached signature before reading the manifest, matches the requested release and archive hash, and compares the regular files against the inventory by path, mode, length and SHA-256 without unpacking the TAR. It reports the verified version, archive digest and file count as JSON. The archive hash is authenticated by the signed manifest. The inventory is a separate consistency check against that archive. `sha256sum -c SHA256SUMS` checks the archive and inventory digests against the checksum list.
+
+
+## Retired legacy release addon
+
+`composr_release_build` is excluded from maintained Extended publication (#130). Its installed-tree/compo.sr release workflow is superseded by `.github/workflows/publish-extended.yml` and the Hub builders/verifiers. Do not maintain a second PHP release engine. The Hub rejects the legacy addon ID and its eight PHP entrypoints/helpers; omit those paths from new release staging. Preserve upstream source and existing installations, and retain shared installer SQL/templates, build readme and execute_temp bundle used by the current pipeline. An optional read-only Extended release dashboard is specified in #130, not required for releases. Generic schema/rewrite/GUID developer utilities may be reconsidered separately if a concrete need arises.
