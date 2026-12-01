@@ -398,3 +398,10 @@ Direct-source registry/shop/profile/admin/install/upgrade/notification/navigatio
 Evidence `php-w15-giftr-2026-11-30.json`; package SHA256 `3be2da187b56a52c9b795ac6a32fbd67bede5611dabb9b313622dc09367ecb44`. Passing stderr/diagnostics empty; probes/stages/logs retained. No production source, live site/data/settings, release/signing or alpha.26 changes.
 
 Full unsigned60-addon candidate passes6 selection tests,60 TARs and3,475 source-matching payloads. Catalogue SHA256 9f56f8d6bb1d33983922c0cb635b3c1aebe5e4a0bc2b3dece423c200e7696a50; Hub PR50 merged 5a1c3e46c3b64b417bbb3100686bfc3e08edd381, main/audit synchronized. Reviewed entry60 queued for next consolidated release; no release/signing/live-site changes.
+
+
+### 2026-12-01 - git_status scope decision (#155)
+
+Git status #155 excluded per owner-authorized scope decision: no hardcoded upstream host, but CMS-checkout/origin-same-branch assumptions, slash/hyphen branch parsing failure and web command/delete/revert/export design require replacement. Read-only Extended-aware Git viewer specified. Hub PR51 enforces ID/six-path addon/installer/source-package guards;6 selection tests,20 maintenance-policy and32 installer fixture tests across PHP8.2–8.5,4 lint/export rejections and2 source-package tests pass. Core main PR156 updates Hub pin. No addon PHP pass, production source removal, live operation or release publication. Reviewed60/pending production24/selection35 unchanged. Next google_search.
+
+Evidence `php-w15-git-status-decision-2026-12-01.json`. Owner authorized the fix-or-exclude choice; a small repository-name edit cannot address these assumptions. Optional replacement criteria are in #155. Exclusion tests do not establish PHP compatibility of the retained addon. Hub main/audit synchronized at `7a692d5878858807ad991dea62931e0101e3f43e`; Core main workflow pin refreshed by PR156 (`843a1fe011c7efc2761a05a9e71817c44d9c790c`). Current reviewed60 candidate is historical evidence from the previous pass; no additional full catalogue rebuild claimed for this exclusion-only change.

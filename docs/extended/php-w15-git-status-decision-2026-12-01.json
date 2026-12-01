@@ -1,0 +1,61 @@
+{
+  "addon": "git_status",
+  "date": "2026-12-01",
+  "issue": 155,
+  "source_checkpoint": "a37e59f0f2795c48170c32b87d859d9e3d540ec9",
+  "status": "excluded_pending_extended_aware_readonly_replacement",
+  "php_compatibility_pass": false,
+  "decision": "Owner authorized adaptation or exclusion with useful replacement issue. Current browser Git deployment addon needs redesign rather than repo-name substitution.",
+  "findings": [
+    "No hardcoded compo.sr/GitHub/GitLab integration; uses CMS get_file_base checkout",
+    "Human status/word-only branch parsing rejects Extended slash/hyphen branches",
+    "Remote assumes origin/same local branch instead of configured upstream",
+    "Web shell command/path interpolation and destructive delete/revert/export functions require boundary redesign",
+    "Archive installs need not contain .git; Hub is a separate non-CMS repository"
+  ],
+  "replacement": "Optional admin-only read-only Git status/diff viewer for explicitly configured checkouts/upstreams, with argument-safe plumbing and no web write/deployment actions. Detailed acceptance criteria #155. Coordinate release-dashboard work #130.",
+  "policy": {
+    "hub_commit": "e4241a547181f2d2f7a0fa909b8e5428c6791e10",
+    "hub_merge": "7a692d5878858807ad991dea62931e0101e3f43e",
+    "hub_pr": 51,
+    "excluded_addon_id": true,
+    "rejected_payloads": [
+      "sources_custom/hooks/systems/addon_registry/git_status.php",
+      "sources_custom/hooks/systems/page_groupings/git_status.php",
+      "sources_custom/git_status.php",
+      "adminzone/pages/minimodules_custom/admin_git_status.php",
+      "themes/default/templates_custom/GIT_STATUS_SCREEN.tpl",
+      "themes/default/templates_custom/GIT_STATUS_DIFF_SCREEN.tpl"
+    ],
+    "historical_source_retained": true,
+    "existing_installations_not_modified": true,
+    "reviewed_selection_count": 60
+  },
+  "validation": {
+    "selection_tests": 6,
+    "selection_tests_repeated_on_four_runtimes": true,
+    "maintenance_tests": 20,
+    "installer_fixture_tests": 32,
+    "source_staging_package_tests": 2,
+    "all_six_payload_guards": true,
+    "syntax_checks": 4,
+    "explicit_export_rejections": 4,
+    "php_versions": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "results": "/var/tmp/w15-git-status-policy-results-1201",
+    "runner_log": "/var/tmp/w15-git-status-policy-run-1201.log",
+    "extra_log": "/var/tmp/w15-git-status-extra-1201.log",
+    "limits": "Publication-policy fixture tests and export rejection, not addon runtime/installed/native CMS/browser acceptance. No live Git operations, credentials, deletes, resets, archive exports or actual release publication."
+  },
+  "workflow": {
+    "pull_request": 156,
+    "main_merge": "843a1fe011c7efc2761a05a9e71817c44d9c790c",
+    "hub_pin": "7a692d5878858807ad991dea62931e0101e3f43e",
+    "release_dispatched": false
+  },
+  "next_untested_addon": "google_search"
+}
