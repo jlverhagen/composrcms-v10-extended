@@ -23,5 +23,17 @@
   "results_directory": "/var/tmp/w15-ebay-store-results-1130",
   "source_directory": "/var/tmp/w15-ebay-store-1130",
   "limits": "Direct-source registry/block CLI fixtures use named language/configuration/Tempcode adapters; template/language checks are static source inspection. No actual template compiler/rendering/Core initialization, addon installation, native CMS/FPM/browser/JavaScript/Auction Nudge/eBay provider availability or live seller inventory, HTTP/provider/purchase requests or full security acceptance. The block only hands parameters to a third-party script template; no server-side provider response parser exists in this addon. Native site access remains unavailable under the current terminal account. No production source change, site/user data/settings change or apparent new security issue established.",
-  "publication": "Reviewed entry57 pending full candidate verification; no release published."
+  "publication": "Reviewed entry57 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
+  "combined_validation": {
+    "tars": 57,
+    "catalogue_entries": 57,
+    "source_matching_payloads": 3421,
+    "catalogue_sha256": "c538e7df4620e63dc5ef86c7b37b4a888aeb41bb11cf9f47833937d01587f854",
+    "selection_tests": 6,
+    "hub_pr": 47,
+    "hub_merge": "c9b7485abb434e6cb6e08b395f4e903adb7c141f",
+    "unsigned": true,
+    "output": "/var/tmp/w15-ebay-store-results-1130/reviewed57",
+    "core_commit": "873044c804b81e7940be827a003ed8afe1911cf5"
+  }
 }
