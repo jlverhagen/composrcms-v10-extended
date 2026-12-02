@@ -513,3 +513,10 @@ Member filedumps #177: guard absent/unsafe username folders and library links, c
 Evidence php-w15-member-filedumps-2026-12-02.json, source e64473244ca08cf7fe5da9e24bd8777f3a070ba6. GitHub CI run46830826285 passes all four jobs plus previous MediaElement/member_comments regressions. Baseline diagnostics/assertions reproduced only in owned temporary fixtures; corrected null/blank/dot/traversal-name guards prevent root/sibling fixture listings. Recursive file URL separators preserved while spaces/reserved characters are encoded. No actual member files touched, migrations or deletions.
 
 Full unsigned72-addon candidate:6 selection tests,72 TARs/3,886 source-matching payloads; catalogue SHA256 0e1d5800a7ee07c39b8170ea9507751119627b3887fbb4d147a522f4e5ce1b22. Target TAR SHA256 d5d7769013544554e0b4ca68258ee6ac3f5720bb53c23fc8a95b7cdf042cf2a6 matches catalogue identity. Hub PR63 merged 506d3f410b74a059f93d8f84e4aafb1ecb24fddf, main/audit synchronized. CI snapshot timestamp normalization only; normal final release artifact verification still required. No release/signing/site/VPS changes.
+
+
+## 2026-12-02 - Mentorr compatibility and package audit
+
+Mentorr #179: guard empty queries/invalid inserted IDs/missing usernames; support configured group IDs and legacy names; match Core gift logging parameter. PHP8.2–8.5 passes4,704 assertions/432 cases,32 syntax checks and four identical5-payload source-matching TARs;172 baseline failed cases reproduced. Actual Core helper bodies with captured services; no live points/messages or CMS/SQL/override-loader/install/FPM/browser/security acceptance. Reward/assignment lifecycle follow-up #178 deferred; retained. Queue entry73; pending production PHP36/selection48 plus prior audio-template fix. Next meta_toolkit. Full unsigned73-addon candidate passes6 selection tests,73 TARs/3,891 source-matching payloads; audited target identity matches catalogue. Hub PR64 merged 8fd5be663828575b678be421e78c82fbe3350ae9.
+
+Evidence: `php-w15-mentorr-2026-12-02.json`. Fixture corrections are recorded separately from production defects. Eligibility/reward duration/concurrency/notification policies remain in #178.

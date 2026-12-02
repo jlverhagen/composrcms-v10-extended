@@ -1,0 +1,825 @@
+{
+  "addon": "mentorr",
+  "date": "2026-12-02",
+  "issue": 179,
+  "functional_followup": 178,
+  "source_checkpoint": "66a6d838f6ba90e5d98840d824d7d0b70266f2fb",
+  "verified_source_commit": "061e156e91c20cd27bb673c9141643de3fd94bc8",
+  "status": "bounded_php_pass_with_registration_and_points_override_fixes",
+  "source_files_changed": 2,
+  "changed_production_files": [
+    "sources_custom/hooks/systems/upon_query/add_mentor.php",
+    "sources_custom/points2.php"
+  ],
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "assertions": 4704,
+  "cases": 432,
+  "syntax_checks": 32,
+  "syntax_scope": "Four addon PHP files, probe, and three actual Core support files per runtime.",
+  "baseline_failed_cases": 172,
+  "baseline_failures_per_runtime": 43,
+  "package_payload_files": 5,
+  "four_packages_identical": true,
+  "package_sha256": "8d9f47ffbfb3474cddacca3804feec0a98eff2d6614b1487ef58ed0fb521961d",
+  "audited_tar_matches_full_candidate_identity": true,
+  "passing_diagnostics": [],
+  "passing_native_and_package_stderr": "empty, asserted by runner",
+  "probes": [
+    "docs/extended/probes/mentorr-isolated.php",
+    "hub:hub/tests/run_mentorr_audit.py"
+  ],
+  "limits": "Actual addon source and extracted actual Core Comcode/point_info/gift helper bodies; named DB/forum/config/language/points-field/topic/post/notification/promotion services. All effects captured in memory; SQL not executed. No real points/accounts/friendships/topics/messages, actual override loader/CMS/SQL/registration/expiry/permission/Tempcode/install/FPM/browser/security acceptance.",
+  "ci": {
+    "run_id": 46834830651,
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/46834830651",
+    "hub_pr": 64,
+    "hub_merge": "8fd5be663828575b678be421e78c82fbe3350ae9",
+    "runtimes": [
+      {
+        "php": "8.2.36",
+        "checks": 1176,
+        "cases": 108,
+        "failures": [],
+        "limits": "Actual addon source and extracted actual Core Comcode/point_info/gift helper bodies; named DB/forum/config/language/points-field/topic/post/notification/promotion services. All effects captured in memory; SQL not executed. No real points/accounts/friendships/topics/messages, actual override loader/CMS/SQL/registration/expiry/permission/Tempcode/install/FPM/browser/security acceptance.",
+        "baseline_failures": [
+          {
+            "case": "override signature",
+            "error": "RuntimeException: Core optional logging parameter"
+          },
+          {
+            "case": "ignored query ",
+            "error": "ErrorException: Uninitialized string offset 0"
+          },
+          {
+            "case": "invalid insert null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "invalid insert false",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "invalid insert 0",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "invalid insert -1",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "not returning ID",
+            "error": "RuntimeException: no assignment effects"
+          },
+          {
+            "case": "missing mentor_name null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "missing mentor_name \"\"",
+            "error": "RuntimeException: no assignment effects"
+          },
+          {
+            "case": "missing member_name null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "missing member_name \"\"",
+            "error": "RuntimeException: no assignment effects"
+          },
+          {
+            "case": "registration Super members 0 null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "registration Super members 1 null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "registration 7 0 null",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "registration 7 0 \"Mentor alias\"",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "registration 7 1 null",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "registration 7 1 \"Mentor alias\"",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "Core parity 0 -5",
+            "error": "RuntimeException: actual Core gift base-effect parity"
+          },
+          {
+            "case": "Core parity 0 7",
+            "error": "RuntimeException: actual Core gift base-effect parity"
+          },
+          {
+            "case": "gift [null,-5,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,-5,false,{\"10\":\"-5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,-5,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,-5,false,{\"10\":\"5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,{\"10\":\"7\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,{\"10\":\"17\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,{\"10\":\"-5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,{\"10\":\"5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,{\"10\":\"7\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,{\"10\":\"17\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,{\"10\":\"-5\",\"20\":\"-5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,{\"10\":\"5\",\"20\":\"15\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,{\"10\":\"7\",\"20\":\"7\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,{\"10\":\"17\",\"20\":\"27\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          }
+        ],
+        "core_commit": "061e156e91c20cd27bb673c9141643de3fd94bc8",
+        "snapshot_mtime_epoch": 1796197325,
+        "syntax_checks": 8,
+        "package_payloads": 5,
+        "package_sha256": "8d9f47ffbfb3474cddacca3804feec0a98eff2d6614b1487ef58ed0fb521961d",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "job_id": 143300592776
+      },
+      {
+        "php": "8.3.37",
+        "checks": 1176,
+        "cases": 108,
+        "failures": [],
+        "limits": "Actual addon source and extracted actual Core Comcode/point_info/gift helper bodies; named DB/forum/config/language/points-field/topic/post/notification/promotion services. All effects captured in memory; SQL not executed. No real points/accounts/friendships/topics/messages, actual override loader/CMS/SQL/registration/expiry/permission/Tempcode/install/FPM/browser/security acceptance.",
+        "baseline_failures": [
+          {
+            "case": "override signature",
+            "error": "RuntimeException: Core optional logging parameter"
+          },
+          {
+            "case": "ignored query ",
+            "error": "ErrorException: Uninitialized string offset 0"
+          },
+          {
+            "case": "invalid insert null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "invalid insert false",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "invalid insert 0",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "invalid insert -1",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "not returning ID",
+            "error": "RuntimeException: no assignment effects"
+          },
+          {
+            "case": "missing mentor_name null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "missing mentor_name \"\"",
+            "error": "RuntimeException: no assignment effects"
+          },
+          {
+            "case": "missing member_name null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "missing member_name \"\"",
+            "error": "RuntimeException: no assignment effects"
+          },
+          {
+            "case": "registration Super members 0 null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "registration Super members 1 null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "registration 7 0 null",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "registration 7 0 \"Mentor alias\"",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "registration 7 1 null",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "registration 7 1 \"Mentor alias\"",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "Core parity 0 -5",
+            "error": "RuntimeException: actual Core gift base-effect parity"
+          },
+          {
+            "case": "Core parity 0 7",
+            "error": "RuntimeException: actual Core gift base-effect parity"
+          },
+          {
+            "case": "gift [null,-5,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,-5,false,{\"10\":\"-5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,-5,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,-5,false,{\"10\":\"5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,{\"10\":\"7\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,{\"10\":\"17\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,{\"10\":\"-5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,{\"10\":\"5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,{\"10\":\"7\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,{\"10\":\"17\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,{\"10\":\"-5\",\"20\":\"-5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,{\"10\":\"5\",\"20\":\"15\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,{\"10\":\"7\",\"20\":\"7\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,{\"10\":\"17\",\"20\":\"27\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          }
+        ],
+        "core_commit": "061e156e91c20cd27bb673c9141643de3fd94bc8",
+        "snapshot_mtime_epoch": 1796197325,
+        "syntax_checks": 8,
+        "package_payloads": 5,
+        "package_sha256": "8d9f47ffbfb3474cddacca3804feec0a98eff2d6614b1487ef58ed0fb521961d",
+        "published": false,
+        "job_id": 143300593306
+      },
+      {
+        "php": "8.4.28",
+        "checks": 1176,
+        "cases": 108,
+        "failures": [],
+        "limits": "Actual addon source and extracted actual Core Comcode/point_info/gift helper bodies; named DB/forum/config/language/points-field/topic/post/notification/promotion services. All effects captured in memory; SQL not executed. No real points/accounts/friendships/topics/messages, actual override loader/CMS/SQL/registration/expiry/permission/Tempcode/install/FPM/browser/security acceptance.",
+        "baseline_failures": [
+          {
+            "case": "override signature",
+            "error": "RuntimeException: Core optional logging parameter"
+          },
+          {
+            "case": "ignored query ",
+            "error": "ErrorException: Uninitialized string offset 0"
+          },
+          {
+            "case": "invalid insert null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "invalid insert false",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "invalid insert 0",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "invalid insert -1",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "not returning ID",
+            "error": "RuntimeException: no assignment effects"
+          },
+          {
+            "case": "missing mentor_name null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "missing mentor_name \"\"",
+            "error": "RuntimeException: no assignment effects"
+          },
+          {
+            "case": "missing member_name null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "missing member_name \"\"",
+            "error": "RuntimeException: no assignment effects"
+          },
+          {
+            "case": "registration Super members 0 null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "registration Super members 1 null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "registration 7 0 null",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "registration 7 0 \"Mentor alias\"",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "registration 7 1 null",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "registration 7 1 \"Mentor alias\"",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "Core parity 0 -5",
+            "error": "RuntimeException: actual Core gift base-effect parity"
+          },
+          {
+            "case": "Core parity 0 7",
+            "error": "RuntimeException: actual Core gift base-effect parity"
+          },
+          {
+            "case": "gift [null,-5,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,-5,false,{\"10\":\"-5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,-5,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,-5,false,{\"10\":\"5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,{\"10\":\"7\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,{\"10\":\"17\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,{\"10\":\"-5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,{\"10\":\"5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,{\"10\":\"7\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,{\"10\":\"17\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,{\"10\":\"-5\",\"20\":\"-5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,{\"10\":\"5\",\"20\":\"15\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,{\"10\":\"7\",\"20\":\"7\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,{\"10\":\"17\",\"20\":\"27\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          }
+        ],
+        "core_commit": "061e156e91c20cd27bb673c9141643de3fd94bc8",
+        "snapshot_mtime_epoch": 1796197325,
+        "syntax_checks": 8,
+        "package_payloads": 5,
+        "package_sha256": "8d9f47ffbfb3474cddacca3804feec0a98eff2d6614b1487ef58ed0fb521961d",
+        "published": false,
+        "job_id": 143300593263
+      },
+      {
+        "php": "8.5.13",
+        "checks": 1176,
+        "cases": 108,
+        "failures": [],
+        "limits": "Actual addon source and extracted actual Core Comcode/point_info/gift helper bodies; named DB/forum/config/language/points-field/topic/post/notification/promotion services. All effects captured in memory; SQL not executed. No real points/accounts/friendships/topics/messages, actual override loader/CMS/SQL/registration/expiry/permission/Tempcode/install/FPM/browser/security acceptance.",
+        "baseline_failures": [
+          {
+            "case": "override signature",
+            "error": "RuntimeException: Core optional logging parameter"
+          },
+          {
+            "case": "ignored query ",
+            "error": "ErrorException: Uninitialized string offset 0"
+          },
+          {
+            "case": "invalid insert null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "invalid insert false",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "invalid insert 0",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "invalid insert -1",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "not returning ID",
+            "error": "RuntimeException: no assignment effects"
+          },
+          {
+            "case": "missing mentor_name null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "missing mentor_name \"\"",
+            "error": "RuntimeException: no assignment effects"
+          },
+          {
+            "case": "missing member_name null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "missing member_name \"\"",
+            "error": "RuntimeException: no assignment effects"
+          },
+          {
+            "case": "registration Super members 0 null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "registration Super members 1 null",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "registration 7 0 null",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "registration 7 0 \"Mentor alias\"",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "registration 7 1 null",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "registration 7 1 \"Mentor alias\"",
+            "error": "RuntimeException: friend/mentor effects"
+          },
+          {
+            "case": "Core parity 0 -5",
+            "error": "RuntimeException: actual Core gift base-effect parity"
+          },
+          {
+            "case": "Core parity 0 7",
+            "error": "RuntimeException: actual Core gift base-effect parity"
+          },
+          {
+            "case": "gift [null,-5,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,-5,false,{\"10\":\"-5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,-5,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,-5,false,{\"10\":\"5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,{\"10\":\"7\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [null,7,false,{\"10\":\"17\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,{\"10\":\"-5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,-5,false,{\"10\":\"5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,{\"10\":\"7\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [0,7,false,{\"10\":\"17\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,{\"10\":\"-5\",\"20\":\"-5\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,-5,false,{\"10\":\"5\",\"20\":\"15\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,false,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,{\"10\":\"7\",\"20\":\"7\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,true,\"cns\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          },
+          {
+            "case": "gift [20,7,false,{\"10\":\"17\",\"20\":\"27\"},\"none\"]",
+            "error": "RuntimeException: logging flag covers recipient/mentor history"
+          }
+        ],
+        "core_commit": "061e156e91c20cd27bb673c9141643de3fd94bc8",
+        "snapshot_mtime_epoch": 1796197325,
+        "syntax_checks": 8,
+        "package_payloads": 5,
+        "package_sha256": "8d9f47ffbfb3474cddacca3804feec0a98eff2d6614b1487ef58ed0fb521961d",
+        "published": false,
+        "job_id": 143300593189
+      }
+    ]
+  },
+  "snapshot_mtime_epoch": 1796197325,
+  "reproducibility": "Disposable CI source payload mtimes normalized to pinned source commit time; four matching TARs. Production timestamp policy remains Hub #61.",
+  "fix_scope": [
+    "Guard empty queries and invalid/missing inserted member IDs before assignment effects.",
+    "Accept stored mentor usergroup IDs and legacy group names.",
+    "Reject missing/empty raw usernames; fall back from missing display name to raw mentor name.",
+    "Match Core's optional include_in_log parameter, suppressing recipient and mentor gift-history inserts when false while preserving point/cache/promotion updates."
+  ],
+  "harness_corrections": [
+    "Read registry get_file_list through PHP instead of a regex that included later methods.",
+    "Match the complete validation predicate to avoid confusing gm_validated with m_validated.",
+    "Expect actual Core point_info empty-cache behavior when custom fields are absent."
+  ],
+  "publication": {
+    "reviewed_entry": 73,
+    "hub_main_and_audit": "8fd5be663828575b678be421e78c82fbe3350ae9",
+    "published": false,
+    "note": "Queued for next consolidated candidate; alpha.26 and signed25 unchanged. No live site, VPS, accounts, points, friendships, topics or messages changed."
+  },
+  "next": "meta_toolkit",
+  "full_candidate": {
+    "addons": 73,
+    "payloads": 3891,
+    "selection_tests": 6,
+    "catalogue_sha256": "bcc34f73ded49300e569e25dd0ce7a64e9db89582f43b206b619108c1cd3b945",
+    "signed": false
+  }
+}
