@@ -1,8 +1,14 @@
 # W15 audit handoff - 2026-12-02
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **pointstore_to_main**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **psds**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
-## Current continuation update after performance compiler exclusion
+## Current continuation update after Point Store eCommerce
+
+`pointstore_to_main` audit #194 is complete; broader payment/permission lifecycle remains #193. Corrected custom mail query/body key. Evidence `php-w15-pointstore-to-main-2026-12-02.json`, tested Core `07fd7583e49917ffce69946a19022182814858f2`, evidence commit `5b59efba187d741ec8ec3d4142aea72afe9e5606`. Hub main/audit synchronized to `94b95c812f078418dce21dc25969536c7c3f2c40` (PR72). Reviewed80/4,336 payloads; pending50 production PHP paths/55 selection additions plus audio/viewer JS fixes. Passing manual run46945694974 covers all four PHP versions; 1,704 assertions/380 fixture cases,20 syntax checks, identical3-file TARs. Named fixture services, no actual payments/SQL/grants/CMS/FPM/browser/security acceptance.
+
+Performance compiler remains excluded (#192); this matrix now also passes64 publication policy/package tests, supplying the previously missing PHP-backed checks. No compiler do/undo execution. Automatic PR events did not start runs; workflow_dispatch is now supported by w15-mediaelement.yml. A signed-in browser manual dispatch on the audit branch worked; connector has no dispatch tool. Check current tools before choosing browser fallback. No underlying event-failure cause established. No release/alpha.26/VPS/site changes. Next addon `psds`.
+
+## Previous continuation update after performance compiler exclusion
 
 Owner decision #192 excludes `performance_compile` because its helper explicitly supports Hip Hop PHP compilation. Do not audit or publish it. Both addon payloads are blocked from maintained packages; historical source/installations/data remain. See `php-w15-performance-compile-decision-2026-12-02.json`. Reviewed79/4,333 unchanged; pending49 production PHP paths/54 selection additions plus prior audio and viewer JS changes. Next `pointstore_to_main`. No compiler do/undo or live/VPS changes.
 
@@ -82,7 +88,7 @@ After API pushes, fetch and compare changed working file bytes with remote blobs
 
 The existing CI normalizes disposable checkout payload mtimes to pinned Core commit time to make target TAR identity match full candidate; broader production reproducibility policy remains Hub #61.
 
-For pointstore_to_main: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
+For psds: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
 
 ## User policy
 

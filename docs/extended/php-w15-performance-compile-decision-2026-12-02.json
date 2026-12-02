@@ -48,5 +48,25 @@
   "existing_installations_unchanged": true,
   "alpha26_unchanged": true,
   "live_site_vps_changes": false,
-  "compiler_do_undo_executed": false
+  "compiler_do_undo_executed": false,
+  "verification_followup": {
+    "issue": 192,
+    "tests_per_runtime": 16,
+    "total_tests": 64,
+    "groups": {
+      "new_scope": 3,
+      "php_addon_export": 5,
+      "real_package": 8
+    },
+    "result": "All pass with no skips on four runtimes. Policy verification only; excluded compiler itself not executed or accepted for compatibility.",
+    "evidence": "php-w15-pointstore-to-main-2026-12-02.json",
+    "run_id": 46945694974,
+    "hub_tested_head": "6d79f2af61fad11b07ca2f816a73bf6f833402c7",
+    "php_versions": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ]
+  }
 }
