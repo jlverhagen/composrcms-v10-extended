@@ -1,8 +1,12 @@
 # W15 audit handoff - 2026-12-02
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **pdf_viewer**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **performance_compile**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
-## Verified checkpoints
+## Current continuation update after PDF viewer
+
+PDF viewer is complete under #191; broader frontend/security work remains #190. See `php-w15-pdf-viewer-2026-12-02.json` and current issue #36 comments. Tested Core pin `dba8e33e0d4670e2c3e1940dc3ac3de89138007e`; evidence commit `9702f738168b8cdf1b0c208eaafb72c7386b8d7f`. Hub main and audit synchronized to `0624824eccbf8acfe0308ea8142730c0fb0e3201` (PR #70). Reviewed candidate:79 addons/4,333 payloads. Pending:48 production PHP paths/54 selection additions, prior audio template and new PDF viewer JS option. All PHP8.2–8.5 jobs passed in run46921147436. Actual renderer/services fixtures and extracted Node option/glyph checks only; no real CMS/Tempcode/FPM/browser/PDF/security acceptance. Viewer default eval is disabled per official CVE-2024-4367 workaround; old dependency modernization/maps/authorization review remains #190. No release/VPS/site changes or deletions. The historical checkpoint sections below describe the pre-PDF state; consult this update and current branches first.
+
+## Verified checkpoints (pre-PDF viewer snapshot)
 
 - Core: jlverhagen/composrcms-v10-extended, branch `audit/consolidated-package-inventory`.
 - Core head before this handoff: `0ceeb7dfee5fbe249468a15df88f84347de58be1`.
@@ -74,7 +78,7 @@ After API pushes, fetch and compare changed working file bytes with remote blobs
 
 The existing CI normalizes disposable checkout payload mtimes to pinned Core commit time to make target TAR identity match full candidate; broader production reproducibility policy remains Hub #61.
 
-For pdf_viewer: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
+For performance_compile: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
 
 ## User policy
 
