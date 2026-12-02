@@ -1,0 +1,85 @@
+<?php
+/** Direct registry/profile-tab source; all forum/database/notification/template effects are fixtures. */
+if (PHP_SAPI !== 'cli') { exit(2); }
+$root = $argv[1] ?? dirname(__DIR__, 3); $checks = 0; $cases = 0;
+error_reporting(E_ALL);
+set_error_handler(function ($n, $s, $f, $l) { if (error_reporting() & $n) { throw new ErrorException($s, 0, $n, $f, $l); } return false; });
+function ck($v, $s) { global $checks; ++$checks; if (!$v) { throw new RuntimeException($s); } }
+function cms_version_number() { return 10.0; }
+function require_lang($s) { ck($s === 'member_comments', 'language request'); }
+function require_code($s) { ck(in_array($s, array('cns_forums_action', 'notifications')), 'dependency'); }
+function do_lang($key) { return $GLOBALS['lang'][$key]; }
+function do_lang_tempcode($key) { return new CommentsFixtureTemplate('language', array('text' => do_lang($key))); }
+function has_interesting_post_fields() { ++$GLOBALS['post_probes']; return $GLOBALS['interesting']; }
+function db_get_first_id() { return 1; }
+function cns_make_forum(...$args) { $GLOBALS['created'][] = $args; $GLOBALS['forum_id'] = 55; return 55; }
+function _find_member_statistical_notification_type($id, $code) { ck($id === 10 && $code === 'comment_posted', 'notification policy adapter'); return 4; }
+function do_template($name, $params) { return new CommentsFixtureTemplate($name, $params); }
+class CommentsFixtureTemplate {
+    public $name; public $params; public $processed = false;
+    public function __construct($name, $params) { $this->name = $name; $this->params = $params; }
+    public function handle_symbol_preprocessing() { $this->processed = true; ++$GLOBALS['preprocess']; }
+}
+class CommentsFixtureForum {
+    public function forum_id_from_name($name) { ck($name === $GLOBALS['lang']['MEMBER_COMMENTS_FORUM_NAME'], 'forum lookup language'); return $GLOBALS['forum_id']; }
+    public function get_username($id) { ck($id === 10, 'owner lookup'); return $GLOBALS['username']; }
+}
+class CommentsFixtureDB {
+    public function query_select_value($table, $field) {
+        $GLOBALS['queries'][] = array($table, $field);
+        if ($table === 'f_forum_groupings' && $field === 'MIN(id)') { return $GLOBALS['grouping']; }
+        ck($table === 'f_forums' && $field === 'AVG(f_allows_anonymous_posts)', 'aggregate query'); return $GLOBALS['anonymous'];
+    }
+    public function query_select_value_if_there($table, $field, $map) {
+        ck($table === 'notifications_enabled' && $field === 'id', 'notification query');
+        $GLOBALS['notification_maps'][] = $map; return $GLOBALS['existing_notification'];
+    }
+    public function query_insert($table, $row) { ck($table === 'notifications_enabled', 'notification insert'); $GLOBALS['inserted'][] = $row; $GLOBALS['existing_notification'] = 99; }
+}
+function reset_comments($forum = 12, $notification = null, $name = 'Profile owner') {
+    $GLOBALS['forum_id'] = $forum; $GLOBALS['existing_notification'] = $notification; $GLOBALS['username'] = $name;
+    $GLOBALS['interesting'] = false; $GLOBALS['post_probes'] = 0; $GLOBALS['preprocess'] = 0;
+    $GLOBALS['created'] = array(); $GLOBALS['inserted'] = array(); $GLOBALS['queries'] = array(); $GLOBALS['notification_maps'] = array();
+    $GLOBALS['grouping'] = 3; $GLOBALS['anonymous'] = '0.5';
+}
+$GLOBALS['lang'] = parse_ini_file($root . '/lang_custom/EN/member_comments.ini', true, INI_SCANNER_RAW)['strings'];
+$GLOBALS['FORUM_DRIVER'] = new CommentsFixtureForum(); $GLOBALS['FORUM_DB'] = new CommentsFixtureDB(); $GLOBALS['SITE_DB'] = new CommentsFixtureDB();
+require $root . '/sources_custom/hooks/systems/addon_registry/member_comments.php';
+require $root . '/sources_custom/hooks/systems/profiles_tabs/comments.php';
+$r = new Hook_addon_registry_member_comments(); $files = $r->get_file_list();
+ck(count($files) === 4 && count(array_unique($files)) === 4, 'four unique payloads');
+foreach ($files as $file) { ck(is_file($root . '/' . $file), 'payload exists'); ck(preg_match('//u', file_get_contents($root . '/' . $file)) === 1, 'payload UTF-8'); }
+ck($r->get_version() === 10.0 && $r->get_category() === 'New Features', 'registry metadata');
+ck($r->get_dependencies() === array('requires' => array('Conversr'), 'recommends' => array(), 'conflicts_with' => array()), 'Conversr dependency');
+ck($r->get_chmod_array() === array() && $r->get_chmod_array(true) === array(), 'permissions');
+ck($r->get_applicable_tutorials() === array() && $r->get_copyright_attribution() === array(), 'registry lists');
+foreach (array('get_author', 'get_licence', 'get_description', 'get_default_icon') as $method) { ck($r->$method() !== '', 'registry text'); }
+$hook = new Hook_profiles_tabs_comments();
+foreach (array(0, 10, 11) as $viewer) { ++$cases; ck($hook->is_active(10, $viewer) === true, 'hook active (external profile gating not tested)'); }
+foreach (array(null, 12) as $forum) { foreach (array(null, 0, 17) as $notification) { foreach (array(false, true) as $defer) { foreach (array(false, true) as $post) { foreach (array('Profile owner', "O'Reilly & <name>", 'Renamed owner', null) as $name) {
+    ++$cases; reset_comments($forum, $notification, $name); $GLOBALS['interesting'] = $post;
+    $out = $hook->render_tab(10, 11, $defer);
+    ck(count($out) === 4 && $out[0]->params['text'] === 'Comments' && $out[2] === 25 && $out[3] === 'feedback/comment', 'tab tuple');
+    ck($GLOBALS['post_probes'] === ($defer ? 1 : 0), 'POST check short circuit');
+    if ($defer && !$post) {
+        ck($out[1] === null && $GLOBALS['created'] === array() && $GLOBALS['inserted'] === array() && $GLOBALS['queries'] === array() && $GLOBALS['notification_maps'] === array() && $GLOBALS['preprocess'] === 0, 'deferred tab has no effects');
+        continue;
+    }
+    ck(count($GLOBALS['created']) === ($forum === null ? 1 : 0), 'forum creation only when absent');
+    if ($forum === null) {
+        $a = $GLOBALS['created'][0]; ck(count($a) === 14 && $a[0] === 'Member comments' && $a[2] === 3 && $a[4] === 1 && $a[5] === 20 && $a[12] === 1 && $a[13] === 1, 'forum creation arguments');
+    }
+    ck(count($GLOBALS['inserted']) === ($notification === null ? 1 : 0), 'subscription insert only when absent');
+    ck($GLOBALS['notification_maps'][0] === array('l_member_id' => 10, 'l_notification_code' => 'comment_posted', 'l_code_category' => 'block_main_comments_' . $name . '_member'), 'current username-based notification category');
+    if ($notification === null) { ck($GLOBALS['inserted'][0]['l_setting'] === 4, 'statistical notification preference'); }
+    ck($out[1]->name === 'CNS_MEMBER_PROFILE_COMMENTS' && $out[1]->params['MEMBER_ID'] === '10' && $out[1]->params['FORUM_NAME'] === 'Member comments', 'template binding');
+    ck($out[1]->processed && $GLOBALS['preprocess'] === 1, 'preprocessing requested (adapter, no main_comments execution)');
+}}}}}
+foreach (array(null, 0, 3) as $grouping) { foreach (array(null, '0', '0.49', '0.5', '1') as $anonymous) {
+    ++$cases; reset_comments(null); $GLOBALS['grouping'] = $grouping; $GLOBALS['anonymous'] = $anonymous; $hook->render_tab(10, 10);
+    $a = $GLOBALS['created'][0]; ck($a[2] === $grouping && $a[13] === ($anonymous === null ? 1 : (int)round((float)$anonymous)), 'null/numeric aggregate policy');
+}}
+++$cases; reset_comments(null); $hook->render_tab(10, 11); $hook->render_tab(10, 11); ck(count($GLOBALS['created']) === 1 && count($GLOBALS['inserted']) === 1, 'repeat renders do not duplicate fixture effects');
+$template = file_get_contents($root . '/themes/default/templates_custom/CNS_MEMBER_PROFILE_COMMENTS.tpl');
+ck(strpos($template, '{$SET,current_anchor,tab__comments}') !== false && strpos($template, '{$BLOCK,block=main_comments,forum={FORUM_NAME},reviews=1,page={$USERNAME,{MEMBER_ID}},param=member}') !== false, 'static block contract');
+echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'diagnostics' => array(), 'limits' => 'Actual registry/profile-tab hook with fixture DB/forum/language/notification/Tempcode/preprocessing services; all writes captured in memory. Static template contract only; no native CMS/SQL/real forum or subscriptions/main_comments processing/posting/notification delivery/Tempcode compilation/install/FPM/browser/authorization/security acceptance. Null/renamed names show current category construction only, not valid profile-route acceptance.')) . "\n";
