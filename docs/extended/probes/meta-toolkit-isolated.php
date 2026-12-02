@@ -36,6 +36,7 @@ function get_db_site_host() { return 'offline.invalid'; }
 function get_base_url() { return 'https://offline.invalid'; }
 function get_domain() { return 'offline.invalid'; }
 function get_site_name() { return 'Fixture'; }
+function get_mime_type($ext, $download = false) { ck($ext === 'tar' && $download, 'TAR content type adapter'); return 'application/x-tar'; }
 function fallback_lang() { return 'EN'; }
 function get_lang_file_map($lang, $file, $ignore) { $p = get_file_base() . '/lang/' . $lang . '/' . $file . '.ini'; return is_file($p) ? (parse_ini_file($p, true, INI_SCANNER_RAW)['strings'] ?? array()) : array(); }
 function get_value($key) { return null; }
