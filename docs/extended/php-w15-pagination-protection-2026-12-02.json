@@ -1,0 +1,125 @@
+{
+  "addon": "pagination_protection",
+  "date": "2026-12-02",
+  "issue": 187,
+  "functional_followup": 186,
+  "source_checkpoint": "659b16f93c9d53ef64586b81dc72257839ca3231",
+  "verified_source_commit": "6801be15ef20bf1e8ed1f0e65b67599a569f8fde",
+  "status": "bounded_php_pass_unchanged_with_documented_limit_scope",
+  "source_files_changed": 0,
+  "changed_production_files": [],
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "assertions": 2892,
+  "cases": 984,
+  "syntax_checks": 16,
+  "syntax_scope": "Two addon PHP payloads, probe, actual Core global2 integer getter source:four per runtime.",
+  "production_source_unchanged": true,
+  "passing_diagnostics": [],
+  "passing_native_and_package_stderr": "empty, asserted by runner",
+  "package_payload_files": 2,
+  "four_packages_identical": true,
+  "package_sha256": "461cd048d9a143e3671b641ffde570965e8c513e649430c065d2c9689d52aa95",
+  "audited_tar_matches_full_candidate_identity": true,
+  "probes": [
+    "docs/extended/probes/pagination-protection-isolated.php",
+    "hub:hub/tests/run_pagination_protection_audit.py"
+  ],
+  "limits": "Actual unchanged addon registry/startup hook and extracted actual Core get_param_integer body with explicit __param/error/dependency fixtures. Native parse_str and PHP scalar/numeric/array conversions. Core startup three-argument call shape exercised directly; no actual CMS startup ordering/parser cache/HTTP/POST enforcement/SQL/result-limit/auth/install/FPM/browser/security acceptance. Known broad lowercase max substring/GET-only scope and Core slash/hash parsing behavior preserved.",
+  "ci": {
+    "run_id": 46845966865,
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/46845966865",
+    "hub_pr": 68,
+    "hub_merge": "66bf3fa91a9388bc1de7762183e278048710c923",
+    "runtimes": [
+      {
+        "php": "8.2.36",
+        "checks": 723,
+        "cases": 246,
+        "failures": [],
+        "limits": "Actual unchanged addon registry/startup hook and extracted actual Core get_param_integer body with explicit __param/error/dependency fixtures. Native parse_str and PHP scalar/numeric/array conversions. Core startup three-argument call shape exercised directly; no actual CMS startup ordering/parser cache/HTTP/POST enforcement/SQL/result-limit/auth/install/FPM/browser/security acceptance. Known broad lowercase max substring/GET-only scope and Core slash/hash parsing behavior preserved.",
+        "production_source_unchanged": true,
+        "core_commit": "6801be15ef20bf1e8ed1f0e65b67599a569f8fde",
+        "snapshot_mtime_epoch": 1796201753,
+        "syntax_checks": 4,
+        "package_payloads": 2,
+        "package_sha256": "461cd048d9a143e3671b641ffde570965e8c513e649430c065d2c9689d52aa95",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "job_id": 143338193815
+      },
+      {
+        "php": "8.3.37",
+        "checks": 723,
+        "cases": 246,
+        "failures": [],
+        "limits": "Actual unchanged addon registry/startup hook and extracted actual Core get_param_integer body with explicit __param/error/dependency fixtures. Native parse_str and PHP scalar/numeric/array conversions. Core startup three-argument call shape exercised directly; no actual CMS startup ordering/parser cache/HTTP/POST enforcement/SQL/result-limit/auth/install/FPM/browser/security acceptance. Known broad lowercase max substring/GET-only scope and Core slash/hash parsing behavior preserved.",
+        "production_source_unchanged": true,
+        "core_commit": "6801be15ef20bf1e8ed1f0e65b67599a569f8fde",
+        "snapshot_mtime_epoch": 1796201753,
+        "syntax_checks": 4,
+        "package_payloads": 2,
+        "package_sha256": "461cd048d9a143e3671b641ffde570965e8c513e649430c065d2c9689d52aa95",
+        "published": false,
+        "job_id": 143338193497
+      },
+      {
+        "php": "8.4.28",
+        "checks": 723,
+        "cases": 246,
+        "failures": [],
+        "limits": "Actual unchanged addon registry/startup hook and extracted actual Core get_param_integer body with explicit __param/error/dependency fixtures. Native parse_str and PHP scalar/numeric/array conversions. Core startup three-argument call shape exercised directly; no actual CMS startup ordering/parser cache/HTTP/POST enforcement/SQL/result-limit/auth/install/FPM/browser/security acceptance. Known broad lowercase max substring/GET-only scope and Core slash/hash parsing behavior preserved.",
+        "production_source_unchanged": true,
+        "core_commit": "6801be15ef20bf1e8ed1f0e65b67599a569f8fde",
+        "snapshot_mtime_epoch": 1796201753,
+        "syntax_checks": 4,
+        "package_payloads": 2,
+        "package_sha256": "461cd048d9a143e3671b641ffde570965e8c513e649430c065d2c9689d52aa95",
+        "published": false,
+        "job_id": 143338193699
+      },
+      {
+        "php": "8.5.13",
+        "checks": 723,
+        "cases": 246,
+        "failures": [],
+        "limits": "Actual unchanged addon registry/startup hook and extracted actual Core get_param_integer body with explicit __param/error/dependency fixtures. Native parse_str and PHP scalar/numeric/array conversions. Core startup three-argument call shape exercised directly; no actual CMS startup ordering/parser cache/HTTP/POST enforcement/SQL/result-limit/auth/install/FPM/browser/security acceptance. Known broad lowercase max substring/GET-only scope and Core slash/hash parsing behavior preserved.",
+        "production_source_unchanged": true,
+        "core_commit": "6801be15ef20bf1e8ed1f0e65b67599a569f8fde",
+        "snapshot_mtime_epoch": 1796201753,
+        "syntax_checks": 4,
+        "package_payloads": 2,
+        "package_sha256": "461cd048d9a143e3671b641ffde570965e8c513e649430c065d2c9689d52aa95",
+        "published": false,
+        "job_id": 143338193261
+      }
+    ]
+  },
+  "snapshot_mtime_epoch": 1796201753,
+  "reproducibility": "Disposable checkout payload mtimes normalized to pinned source commit time; four identical TARs. Production timestamp policy remains Hub #61.",
+  "coverage": [
+    "Boundary/numeric/decimal/scientific/signed/whitespace/string/array/null/bool/int/float GET values across lowercase max/nonpagination/uppercase/nonmatching/numeric/empty keys.",
+    "Native parse_str duplicate/array/encoded/compound query inputs.",
+    "Idempotency and actual Core startup three-argument call shape; POST/REQUEST preservation.",
+    "Extracted actual Core get_param_integer with explicit __param/error/dependency fixture, including slash/hash forms."
+  ],
+  "deferred_limitations": "Broad lowercase max substring matching and GET/numeric-string-only scope; max=101/ and max=101#x are left untouched but actual Core integer getter returns101 through its accepted normalization paths. Preserved behavior under compatibility policy; no complete cap/security enforcement acceptance. Configurable limits, parameter normalization, endpoint/startup/parser coverage and exemptions remain Core #186.",
+  "publication": {
+    "reviewed_entry": 77,
+    "hub_main_and_audit": "66bf3fa91a9388bc1de7762183e278048710c923",
+    "published": false,
+    "note": "Unchanged addon retained for next consolidated candidate. Alpha.26 and signed25 unchanged. No live request/settings/content/index/VPS changes."
+  },
+  "next": "password_censor",
+  "full_candidate": {
+    "addons": 77,
+    "payloads": 3919,
+    "selection_tests": 6,
+    "catalogue_sha256": "e761984ea78d5c597cc551c507cde148816901499c5324d998d3872302653b8f",
+    "signed": false
+  }
+}
