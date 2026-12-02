@@ -1,0 +1,88 @@
+# W15 audit handoff - 2026-12-02
+
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **pdf_viewer**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+
+## Verified checkpoints
+
+- Core: jlverhagen/composrcms-v10-extended, branch `audit/consolidated-package-inventory`.
+- Core head before this handoff: `0ceeb7dfee5fbe249468a15df88f84347de58be1`.
+- Hub: jlverhagen/composrcms-v10-extended-hub.
+- Hub `main` and `audit/installer-package-verification`: `a84ad27d027a0204783376bc1c54a289473ae009`.
+- Hub reviewed source pin: `2b01f52a716a46f604e214a3b27e0e75f954d644` (tested password_censor production source; later Core commits contain audit evidence).
+- Both accessible workspace checkouts were clean and matched fetched remote heads before writing this handoff.
+- Only two Git checkouts were found under /workspace/scratch: core and hub. No fresh VPS filesystem inventory was performed.
+- Local checkpoint/directory-protect-local commit698b46a55e0cb3ce61ad188e5d1da9429cafad4b is redundant: its probe is byte-identical upstream and its evidence is extended by newer pushed candidate-validation results. No missing code/probe needs cherry-picking. Preserve historical refs; do not overwrite current progress with that older snapshot.
+- Historical VPS reconciliation is recorded in docs/extended/php-vps-four-checkout-reconciliation-2026-11-30.json. It found no missing verified changes in its four named checkouts; it is historical, not a current exhaustive inventory.
+
+## Read first
+
+Core:
+- docs/extended/php-workflow-acceptance.json (W15 additional_reviewed_addons, next_untested_registry_addon and next_candidate_preparation).
+- docs/extended/php-w15-reconciliation-2026-11-28.md (rolling record, including December2 updates).
+- docs/extended/php-w15-password-censor-2026-12-02.json.
+- docs/extended/php-alpha26-postupgrade-2026-11-28.json.
+
+Hub:
+- hub/manifests/reviewed-addons.json.
+- .github/workflows/w15-mediaelement.yml (generic historical name; now runs several audits).
+- hub/tests/run_password_censor_audit.py and existing runners.
+- hub/tests/php-components.Dockerfile and hub/tests/test_reviewed_addons.py.
+
+Read Core issue #36 and recent comments. Check current issue/PR state rather than relying only on this document.
+
+## Latest completed work
+
+| Addon | Audit | Follow-up | Outcome |
+| --- | --- | --- | --- |
+| mentorr | #179 | #178 | Registration guards/group IDs/names and Core optional gift logging contract corrected; 4,704 assertions/432 cases across four runtimes. |
+| meta_toolkit | #181 | #180 | Schema argument order/missing related metadata, scanner paths/missing zones, missing upgrade files, SQL shell shortcut and legacy installer email default corrected; 388 helper assertions/80 cases plus28 page invocations. |
+| newsletter_no_members | #183 | #182 | Dependency metadata/cron context guards corrected; 1,148 assertions/116 cases plus96 synthetic SQLite cases. |
+| nusearch | #185 | #184 | Core initializer, optional-counter division by zero and trigger-token lookup corrected; 1,000 assertions/300 cases. Experimental search correctness limitations remain. |
+| pagination_protection | #187 | #186 | Source unchanged; 2,892 assertions/984 cases. GET/lowercase-max scope and Core slash/hash normalization bypasses documented. |
+| password_censor | #189 | #188 | External/missing forum DB guards, malformed DECRYPT args and URL heuristic exemption corrected; 1,364 assertions/576 cases,52 syntax checks and4 denied-permission processes. |
+
+Each has dated JSON evidence and a direct-source PHP probe under docs/extended/probes. All audit issues above are closed; their larger follow-ups remain open.
+
+multi_domain_login was already reviewed and selected. Current endpoint blob c62d1aea032cd05c78873b0af05c53225834c8cc matches its earlier native cookie/GD/loopback HTTP-tested fix. Completed PHP issue #88 was reconciled/closed; session transport/authorization issue #89 remains open. Do not restart it merely because an older queue pointer names it.
+
+Material deferred findings:
+- NuSearch CRC24 character-bit calculation makes same-length ASCII terms collide. Correction needs a versioned rebuild/search-correctness review (#184); current hashes were deliberately preserved. No search-result correctness acceptance.
+- Password censor retention documentation says60days while code/templates use30days. Explicit tags can miss the scheduled password-word prefilter; detection/notification/crypto/cache/index lifecycle work remains #188. Its native encryption fixtures use disposable legacy-format RSA1024-bit keys, not production key-strength approval.
+- Pagination protection does not enforce every request path: max=101/ and max=101#x can become101 through Core's integer getter (#186).
+- Meta Toolkit destructive defaults/headless config restoration and Extended build integration are deferred (#180).
+
+## Queued versus published
+
+- Reviewed selection: **78 addons**. Full unsigned candidate: **78 TARs /3,930 source-matching payload files**; six selection tests pass.
+- Latest matrix: https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/46918516083 ; PHP8.2.36/8.3.37/8.4.28/8.5.13 all successful.
+- Latest target package: password_censor,11 payloads, SHA25622a33786c037ba708661c920046154d557cc0f629e07d0c6dd5681d57383d07a; identical across four runtimes and matches full candidate catalogue identity.
+- Hub PR #69 merged at a84ad27d027a0204783376bc1c54a289473ae009.
+- Pending consolidated batch: **47 production PHP files /53 selection additions**, plus prior MediaElement audio-template dependency correction. Count PHP paths against installed alpha.26 source1a09e5ca0f64849aa8e7569650df05cf9ac25e88; exclude docs/_tests.
+- Published/installed baseline remains alpha.26; canonical signed addon release remains25 entries. These are prior verified states, not a new live-site/release check.
+- Do not replace immutable alpha.26 assets or confuse unsigned CI candidates with published/signed catalogues. Batch releases rather than release per addon. Recheck signing/catalogue validity and release source pins before a consolidated release.
+- Excluded: excel_support, nested_cpf_csv_lists, composr_homesite_support_credits, composr_release_build, git_status. Preserve decisions and existing replacement issues.
+
+## Test/access workflow
+
+Workspace paths at handoff: /workspace/scratch/91c93523808d/core and /workspace/scratch/91c93523808d/hub. They may not survive a new session; GitHub is durable source of truth. No extra Library copy is needed for repo-backed files.
+
+PHP is absent in this local runtime. Recent audits use GitHub Actions Docker PHP8.2–8.5 matrix. Containers run --network none with no real site configuration, using fixture services and owned disposable files. Do not claim actual CMS install/override-loader/SQL/FPM/browser/security acceptance from these tests. Native crypto, filesystem or SQLite scope must be separately stated. No live VPS/site changes were made in these recent passes.
+
+Git shell fetch works; shell push previously lacked credentials. GitHub connector create_tree/create_commit/update_ref with expected SHA worked. Preserve existing executable file modes. Core changes go to its audit branch. Hub changes go to audit/installer-package-verification, PR to main; merge only after checks, then synchronize audit ref to merge commit using expected head.
+
+After API pushes, fetch and compare changed working file bytes with remote blobs, including new files, before reconciling the local index/head. Never reset away unverified local changes. Inspect actual tool structuredContent and isError; don't print huge tree/file contents. Large documents can be read in chunks into tool-side JS.
+
+The existing CI normalizes disposable checkout payload mtimes to pinned Core commit time to make target TAR identity match full candidate; broader production reproducibility policy remains Hub #61.
+
+For pdf_viewer: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
+
+## User policy
+
+- Focus PHP errors/deprecations/stack traces. Fix straightforward issues; log larger improvements/security findings for later.
+- Do not exclude an entire addon because one media renderer is broken. CNN renderer issue #150 does not exclude extended_media_rendering.
+- Other hard addon failures/exclusions are decided case by case; do not silently remove useful addons.
+- Search bugs are lower priority unless they block compatibility; preserve explicit limitations.
+- Batch all passes for an addon and retain test fixtures until finished. Preserve existing user data.
+- Push regularly; keep both repositories synchronized. No prerelease per small fix.
+- No further VPS deletions without asking. Earlier disk cleanup was separately authorized/completed; that is not blanket authorization.
+- A future real VPS/FPM/browser pass must recheck authentication, installed version, site-closed state, runtime and retained fixtures. Do not assume old root/signed-in terminal sessions persist.
