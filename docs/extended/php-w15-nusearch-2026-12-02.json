@@ -1,0 +1,198 @@
+{
+  "addon": "nusearch",
+  "date": "2026-12-02",
+  "issue": 185,
+  "functional_followup": 184,
+  "source_checkpoint": "db763659d04f59734549b5be89b0f789e494fed5",
+  "verified_source_commit": "d8651ee1523785936a50c1aab15505ef7cef994c",
+  "status": "bounded_php_pass_with_initialization_counter_and_trigger_fixes",
+  "source_files_changed": 1,
+  "changed_production_files": [
+    "sources_custom/search.php"
+  ],
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "assertions": 1000,
+  "cases": 300,
+  "syntax_checks": 48,
+  "syntax_scope": "Nine addon PHP payloads, probe, actual Core search parent and global3 language-wrapper source:12 per runtime.",
+  "baseline_failed_cases": 16,
+  "baseline_php_diagnostics": "Eight DivisionByZeroError cases with optional token counters omitted across four runtimes. Eight additional initializer/trigger contract assertions.",
+  "passing_diagnostics": [],
+  "passing_native_and_package_stderr": "empty, asserted by runner",
+  "package_payload_files": 9,
+  "four_packages_identical": true,
+  "package_sha256": "3846538c613d36f5b7f50304c1d7e6d00874d79317610f17941ba2791445e84c",
+  "audited_tar_matches_full_candidate_identity": true,
+  "probes": [
+    "docs/extended/probes/nusearch-isolated.php",
+    "hub:hub/tests/run_nusearch_audit.py"
+  ],
+  "limits": "Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed.",
+  "ci": {
+    "run_id": 46843083797,
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/46843083797",
+    "hub_pr": 67,
+    "hub_merge": "5b96f33f3be58dee06b70fdeeb0b05e39a0ee871",
+    "runtimes": [
+      {
+        "php": "8.2.36",
+        "checks": 250,
+        "cases": 75,
+        "failures": [],
+        "limits": "Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed.",
+        "baseline_failures": [
+          {
+            "case": "Core initializer",
+            "error": "RuntimeException: Core autocomplete constants preserved"
+          },
+          {
+            "case": "selector trigger",
+            "error": "RuntimeException: selector contract"
+          },
+          {
+            "case": "index optional counter [null,false]",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "case": "index optional counter [null,true]",
+            "error": "DivisionByZeroError: Division by zero"
+          }
+        ],
+        "core_commit": "d8651ee1523785936a50c1aab15505ef7cef994c",
+        "snapshot_mtime_epoch": 1796200668,
+        "syntax_checks": 12,
+        "package_payloads": 9,
+        "package_sha256": "3846538c613d36f5b7f50304c1d7e6d00874d79317610f17941ba2791445e84c",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "job_id": 143328375780
+      },
+      {
+        "php": "8.3.37",
+        "checks": 250,
+        "cases": 75,
+        "failures": [],
+        "limits": "Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed.",
+        "baseline_failures": [
+          {
+            "case": "Core initializer",
+            "error": "RuntimeException: Core autocomplete constants preserved"
+          },
+          {
+            "case": "selector trigger",
+            "error": "RuntimeException: selector contract"
+          },
+          {
+            "case": "index optional counter [null,false]",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "case": "index optional counter [null,true]",
+            "error": "DivisionByZeroError: Division by zero"
+          }
+        ],
+        "core_commit": "d8651ee1523785936a50c1aab15505ef7cef994c",
+        "snapshot_mtime_epoch": 1796200668,
+        "syntax_checks": 12,
+        "package_payloads": 9,
+        "package_sha256": "3846538c613d36f5b7f50304c1d7e6d00874d79317610f17941ba2791445e84c",
+        "published": false,
+        "job_id": 143328375364
+      },
+      {
+        "php": "8.4.28",
+        "checks": 250,
+        "cases": 75,
+        "failures": [],
+        "limits": "Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed.",
+        "baseline_failures": [
+          {
+            "case": "Core initializer",
+            "error": "RuntimeException: Core autocomplete constants preserved"
+          },
+          {
+            "case": "selector trigger",
+            "error": "RuntimeException: selector contract"
+          },
+          {
+            "case": "index optional counter [null,false]",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "case": "index optional counter [null,true]",
+            "error": "DivisionByZeroError: Division by zero"
+          }
+        ],
+        "core_commit": "d8651ee1523785936a50c1aab15505ef7cef994c",
+        "snapshot_mtime_epoch": 1796200668,
+        "syntax_checks": 12,
+        "package_payloads": 9,
+        "package_sha256": "3846538c613d36f5b7f50304c1d7e6d00874d79317610f17941ba2791445e84c",
+        "published": false,
+        "job_id": 143328375767
+      },
+      {
+        "php": "8.5.13",
+        "checks": 250,
+        "cases": 75,
+        "failures": [],
+        "limits": "Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed.",
+        "baseline_failures": [
+          {
+            "case": "Core initializer",
+            "error": "RuntimeException: Core autocomplete constants preserved"
+          },
+          {
+            "case": "selector trigger",
+            "error": "RuntimeException: selector contract"
+          },
+          {
+            "case": "index optional counter [null,false]",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "case": "index optional counter [null,true]",
+            "error": "DivisionByZeroError: Division by zero"
+          }
+        ],
+        "core_commit": "d8651ee1523785936a50c1aab15505ef7cef994c",
+        "snapshot_mtime_epoch": 1796200668,
+        "syntax_checks": 12,
+        "package_payloads": 9,
+        "package_sha256": "3846538c613d36f5b7f50304c1d7e6d00874d79317610f17941ba2791445e84c",
+        "published": false,
+        "job_id": 143328375659
+      }
+    ]
+  },
+  "snapshot_mtime_epoch": 1796200668,
+  "reproducibility": "Disposable checkout payload mtimes normalized to pinned source commit time; four identical TARs. Production timestamp policy remains Hub #61.",
+  "fix_scope": [
+    "Call actual non_overridden__init__search to preserve Core autocomplete constants.",
+    "Maintain a local occurrence counter when the caller omits the optional counter, preserving caller null and cumulative nonnull semantics; avoid division by zero.",
+    "Inspect keys of all three query-token sets for configured trigger words instead of the outer tuple keys."
+  ],
+  "harness_corrections": [
+    "Initial matrix failed six key/filter-array assertions per runtime because the fixture assumed distinct words always produce distinct CRCs. Existing indexing coalesces collisions. Assertions now verify key/filter array lengths and values against actual collision-coalesced index-row count; no additional production change for this fixture correction."
+  ],
+  "deferred_material_limitation": "CRC24::calculate only tests the character high bit because $_j = 0x80 & (1 << $j). Same-length ASCII terms collide, including gamma/delta fixture words. Current checksum behavior preserved; correction requires index version/rebuild and SQL-level search acceptance. Core #184 tracks this with lifecycle, permissions, benchmark access, ranking and performance. No checksum standard/search-result correctness acceptance.",
+  "publication": {
+    "reviewed_entry": 76,
+    "hub_main_and_audit": "5b96f33f3be58dee06b70fdeeb0b05e39a0ee871",
+    "published": false,
+    "note": "Experimental addon retained with explicit limitations for next consolidated candidate. Alpha.26 and signed25 unchanged. No live indexes/schema/content/cron/site/VPS changes."
+  },
+  "next": "pagination_protection",
+  "full_candidate": {
+    "addons": 76,
+    "payloads": 3917,
+    "selection_tests": 6,
+    "catalogue_sha256": "86bc2a8fc4c682087c2a181bbbb1626d4b8ec8aea3c8e2483d9cf33e2cdf00e0",
+    "signed": false
+  }
+}
