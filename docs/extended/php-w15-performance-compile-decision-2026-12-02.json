@@ -1,0 +1,52 @@
+{
+  "addon": "performance_compile",
+  "date": "2026-12-02",
+  "issue": 192,
+  "status": "excluded_by_owner_hiphop_tooling_scope",
+  "php_compatibility_pass": false,
+  "source_review": {
+    "registry": "sources_custom/hooks/systems/addon_registry/performance_compile.php",
+    "helper": "data_custom/compile_in_includes.php",
+    "explicit_comment": "It also is necessary for Hip Hop PHP compilation.",
+    "other_purpose": "Precombine Composr overrides to reduce eval/dynamic rewriting and improve opcode-cache use."
+  },
+  "authorization": "Owner requests exclusion if any connection with Facebook high-performance PHP. Explicit Hip Hop PHP compilation purpose satisfies condition.",
+  "core_policy_commit": "9ecf0b1a62a58c4314b8bc7b7a750e052f6163fc",
+  "hub_pr": 71,
+  "hub_merge": "5da903531e9b448d8f1f7abcc7c254f7143ce752",
+  "excluded_payloads": [
+    "sources_custom/hooks/systems/addon_registry/performance_compile.php",
+    "data_custom/compile_in_includes.php"
+  ],
+  "enforcement": [
+    "Core site-side addon exporter skips ID",
+    "Hub automatic/explicit/mixed addon export rejects ID",
+    "Reviewed selection rejects ID",
+    "Installer builder rejects both payload paths",
+    "Package verifier rejects both paths",
+    "Source release staging flags both paths",
+    "Source release packager rejects both paths"
+  ],
+  "verification": {
+    "local_python_tests_passed": 15,
+    "groups": {
+      "performance_compile_scope": 3,
+      "reviewed_selection": 6,
+      "existing_git_scope": 2,
+      "existing_nested_csv_scope": 4
+    },
+    "php_backed_tests_skipped_locally": 13,
+    "ci": "GitHub Actions queries returned no run/check for this PR through final merge. No PHP matrix result is claimed. Established W15 matrix extended to execute these guards in subsequent runs.",
+    "limits": "Python staging/source-package/installer-inventory/selection checks only. No PHP syntax/runtime/TAR exporter or real four-format build result in this pass; no performance compiler execution or compatibility acceptance."
+  },
+  "reviewed_addons": 79,
+  "reviewed_payloads": 4333,
+  "pending_production_php_paths": 49,
+  "pending_selection_additions": 54,
+  "next_untested_registry_addon": "pointstore_to_main",
+  "source_retained": true,
+  "existing_installations_unchanged": true,
+  "alpha26_unchanged": true,
+  "live_site_vps_changes": false,
+  "compiler_do_undo_executed": false
+}

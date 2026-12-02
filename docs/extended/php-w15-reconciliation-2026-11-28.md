@@ -564,3 +564,12 @@ PDF viewer #191: actual registry/Core renderer/parameters/fallback pass4,352 ass
 Tested Core pin `dba8e33e0d4670e2c3e1940dc3ac3de89138007e`; [passing matrix](https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/46921147436). Evidence: `php-w15-pdf-viewer-2026-12-02.json`. One probe setup collision was corrected to use the actual Core media-mode stack before the passing pin. PHP/package stderr is empty; Actions dependency/runtime deprecation warnings are CI infrastructure, not addon PHP warnings.
 
 Mozilla advisory: https://github.com/mozilla/pdf.js/security/advisories/GHSA-wgrm-67xf-hhpq . Only the viewer option is changed; vendor library/worker API and old source maps remain. Custom JavaScript can override the viewer option. Coherent dependency replacement, map regeneration, delivery/permission/CORS review and actual browser PDFs remain #190. Hidden UI controls do not prevent saving/printing. No malicious document or live-site test was performed.
+
+
+## Performance compiler exclusion, 2026-12-02
+
+Owner decision #192 excludes performance_compile: data_custom/compile_in_includes.php explicitly supports Hip Hop PHP compilation, satisfying the any-connection condition. Skip PHP compatibility audit; block both payloads from maintained Extended/Hub publication. Retain historical source and existing installations. No do/undo execution. Reviewed selection stays79/4,333 payloads, pending49 production PHP paths/54 selection additions plus audio-template and viewer JS corrections. Next pointstore_to_main.
+
+Scope is publication exclusion, not a compatibility pass or source deletion. Source pin `9ecf0b1a62a58c4314b8bc7b7a750e052f6163fc` adds the site exporter guard. Hub PR71 adds addon ID/selection and both payload guards to release staging, installer building/verifying and source packaging; inert policy checks record their own evidence. No compiler execution, VPS deletion, deployment or alpha.26 asset replacement.
+
+Hub PR71 merged `5da903531e9b448d8f1f7abcc7c254f7143ce752`; audit/main synchronized.15 local Python policy tests pass;13 PHP-backed tests skipped because local PHP is absent. Actions queries returned no run/check through merge; no four-runtime policy or addon compatibility result claimed. Existing W15 matrix now runs exclusion tests on subsequent executions. Decision evidence: `php-w15-performance-compile-decision-2026-12-02.json`.
