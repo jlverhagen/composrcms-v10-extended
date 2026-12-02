@@ -127,7 +127,7 @@ function _password_censor($text, $scan_type = 1, $explicit_only = false)
                 if (!is_null($GLOBALS['FORUM_DRIVER']->get_member_from_username($m))) {
                     continue; // A username
                 }
-                if (preg_match('#://[^ ]*' . preg_quote($m, '#') . '#', $text) != 0) {
+                if ((strpos($m, '://') !== false) || (preg_match('#://[^ ]*' . preg_quote($m, '#') . '#', $text) != 0)) {
                     continue; // Part of a URL
                 }
 
