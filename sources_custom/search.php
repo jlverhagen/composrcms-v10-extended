@@ -72,6 +72,8 @@ And change create_table code
 
 function init__search()
 {
+    non_overridden__init__search();
+
     define('APPEARANCE_CONTEXT_title', 1);
     define('APPEARANCE_CONTEXT_meta', 2);
     define('APPEARANCE_CONTEXT_body', 3); // Nothing will be indexed in here that is indexed in one of the above, to avoid duplicated content records when doing non-appearance-filtered searches
@@ -118,7 +120,7 @@ function can_use_composr_fulltext_engine($hook, $query = null, $has_heavy_filter
     // Positive, must use for these reasons...
 
     if (($query !== null) && (!empty($trigger_words))) {
-        $test = array_intersect(array_map('cms_mb_strtolower', array_keys($ngrams)), $trigger_words);
+        $test = array_intersect(array_map('cms_mb_strtolower', array_keys($ngrams[0] + $ngrams[1] + $ngrams[2])), $trigger_words);
         if (!empty($test)) {
             return true; // We will use Composr fast custom index if there's certain stop words
         }
@@ -613,7 +615,11 @@ class Composr_fulltext_engine
             $combined_text .= ' ' . $text;
         }
 
-        $ngrams = $this->tokenise_text($combined_text, $lang, $ngrams_exclude, $total_singular_ngram_tokens, $statistics_map);
+        $count_for_occurrence = ($total_singular_ngram_tokens === null) ? 0 : $total_singular_ngram_tokens;
+        $ngrams = $this->tokenise_text($combined_text, $lang, $ngrams_exclude, $count_for_occurrence, $statistics_map);
+        if ($total_singular_ngram_tokens !== null) {
+            $total_singular_ngram_tokens = $count_for_occurrence;
+        }
 
         $fields = $key_map;
 
@@ -637,7 +643,7 @@ class Composr_fulltext_engine
                 'i_lang' => $lang,
                 'i_ngram' => $crc,
                 'i_ac' => $appearance_context,
-                'i_occurrence_rate' => floatval($count) / floatval($total_singular_ngram_tokens),
+                'i_occurrence_rate' => floatval($count) / floatval($count_for_occurrence),
             ) + $fields;
 
             // We are bulk-inserting, for speed
