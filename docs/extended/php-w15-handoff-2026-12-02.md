@@ -1,8 +1,12 @@
 # W15 audit handoff - 2026-12-02
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **psds**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **purrrr**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
-## Current continuation update after Point Store eCommerce
+## Current continuation update after PSD graphics
+
+`psds` #195 is complete with unchanged production source. Evidence `php-w15-psds-2026-12-02.json`, tested Core `3c76610a5a9d1a2e7fc888ff65a30f5bf2e03193`, evidence commit `6089376d192bd8439520ad771912330e21e70f18`. Hub main/audit synchronized to `efd30dfe48235ac385aee55f36701335a90b24dc` (PR73). Reviewed81/4,352 payloads; pending50 production PHP paths/56 selection additions plus audio/viewer JS fixes. Automatic PR run46997491001 passes four PHP versions:216 registry/native-header assertions,60 image headers,8 syntax checks, four identical16-file TARs. Each job separately decodes one PNG,53 GIF frames and3 PSD merged composites with Pillow11.1.0; no Photoshop layer editing/visual/browser/installed CMS/FPM/security acceptance. Automatic trigger worked this time; prior trigger issue cause unresolved, manual fallback retained. No release/alpha.26/VPS/site change. Next `purrrr`.
+
+## Previous continuation update after Point Store eCommerce
 
 `pointstore_to_main` audit #194 is complete; broader payment/permission lifecycle remains #193. Corrected custom mail query/body key. Evidence `php-w15-pointstore-to-main-2026-12-02.json`, tested Core `07fd7583e49917ffce69946a19022182814858f2`, evidence commit `5b59efba187d741ec8ec3d4142aea72afe9e5606`. Hub main/audit synchronized to `94b95c812f078418dce21dc25969536c7c3f2c40` (PR72). Reviewed80/4,336 payloads; pending50 production PHP paths/55 selection additions plus audio/viewer JS fixes. Passing manual run46945694974 covers all four PHP versions; 1,704 assertions/380 fixture cases,20 syntax checks, identical3-file TARs. Named fixture services, no actual payments/SQL/grants/CMS/FPM/browser/security acceptance.
 
@@ -88,7 +92,7 @@ After API pushes, fetch and compare changed working file bytes with remote blobs
 
 The existing CI normalizes disposable checkout payload mtimes to pinned Core commit time to make target TAR identity match full candidate; broader production reproducibility policy remains Hub #61.
 
-For psds: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
+For purrrr: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
 
 ## User policy
 
