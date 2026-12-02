@@ -1,0 +1,489 @@
+{
+  "addon": "psds",
+  "date": "2026-12-02",
+  "issue": 195,
+  "source_checkpoint": "0996cf343ae207c5e77b7dac09bc6f8b313397d8",
+  "verified_source_commit": "3c76610a5a9d1a2e7fc888ff65a30f5bf2e03193",
+  "status": "bounded_php_registry_native_headers_asset_decode_and_package_pass",
+  "source_files_changed": 0,
+  "production_source_unchanged": true,
+  "payload_inventory": {
+    "php_registry": 1,
+    "psd": 3,
+    "png": 1,
+    "gif": 11,
+    "total": 16,
+    "total_bytes": 1025002
+  },
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "assertions": 216,
+  "native_image_headers": 60,
+  "syntax_checks": 8,
+  "syntax_scope": "One addon registry PHP payload and isolated probe per runtime.",
+  "pillow_version": "11.1.0",
+  "asset_decoding_per_job": {
+    "files": 15,
+    "gif_frames": 53,
+    "psd_merged_composites": 3,
+    "png": 1,
+    "total_frames_or_composites": 57
+  },
+  "decoding_hashes_equal_across_four_jobs": true,
+  "reference_images": [
+    {
+      "path": "data_custom/images/psds/blank_emoticon.png",
+      "width": 20,
+      "height": 20,
+      "type": 3,
+      "sha256": "20a024f91b13b22f5582d53b8fa9f2222d9845dd860f3417a7f982581e03ad92"
+    },
+    {
+      "path": "data_custom/images/psds/chatcode.psd",
+      "width": 145,
+      "height": 325,
+      "type": 5,
+      "sha256": "77bc4fb9f2c90309c2ec9c875588a2b91e73433fa5f79cbea0edcaa83fe5ed81"
+    },
+    {
+      "path": "data_custom/images/psds/whisper.psd",
+      "width": 90,
+      "height": 34,
+      "type": 5,
+      "sha256": "ac4e2b2cd0417ad60217df645dd8773988a4727a6c6850f55233409aec7ed39e"
+    },
+    {
+      "path": "data_custom/images/psds/comcode.psd",
+      "width": 145,
+      "height": 400,
+      "type": 5,
+      "sha256": "bc1c178f6a3bfb05a0df5fd3dc8c3aa032ef6adaab25cd7ef65f37792a9971b5"
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/blink.gif",
+      "width": 20,
+      "height": 20,
+      "type": 1,
+      "sha256": "1550e8697f0f4e01250f6404881876bbe8d5a56d811c92d4093b6b48a2f0e168"
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/devil.gif",
+      "width": 27,
+      "height": 23,
+      "type": 1,
+      "sha256": "cf17642607f18385deb2e3897106b820930bd45d25e71100cc8c00a954d847c7"
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/guitar.gif",
+      "width": 24,
+      "height": 25,
+      "type": 1,
+      "sha256": "755f3652a6af9a6f670a291c18bc6c9e24b0edc1838e0963953a33ec65a1f955"
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/lol.gif",
+      "width": 20,
+      "height": 20,
+      "type": 1,
+      "sha256": "d46bdc1a12a13a478f7acd552838a9bbec1641274ee43822b79aadbffdb4bf78"
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/ninja2.gif",
+      "width": 19,
+      "height": 19,
+      "type": 1,
+      "sha256": "2e61e7aadcc4e451d7d651278961056f8f8a7afaee7e86672ae8edb9e2a7ed32"
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/nod.gif",
+      "width": 20,
+      "height": 20,
+      "type": 1,
+      "sha256": "bf61d566e8a8b039cab783be0a074da464ff3f7dec373138de0631e5548a25bc"
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/reallybadday.gif",
+      "width": 52,
+      "height": 52,
+      "type": 1,
+      "sha256": "1dd375889c5b3710b532a0f5947eacb01a1735b6045a3200cc93fe6d284a9fc6"
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/rockon.gif",
+      "width": 28,
+      "height": 27,
+      "type": 1,
+      "sha256": "228a144c946d0225cd727de9954f9441063e9ff2106ec7a7d43f813c38c44d73"
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/rolleyes.gif",
+      "width": 20,
+      "height": 20,
+      "type": 1,
+      "sha256": "625d656e0c6ab9a405d1d276c3d709ac99f2b2f42e22e2aee0472847523b7526"
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/shake.gif",
+      "width": 20,
+      "height": 20,
+      "type": 1,
+      "sha256": "fec99994b9f9c3d13947fd46cae581e6cfca89b0e552668b2c24d84a49b4ec11"
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/shutup.gif",
+      "width": 20,
+      "height": 20,
+      "type": 1,
+      "sha256": "8ff51eaa3d07623954194adc563b9e5eec5764fa0bb914a927364b47b08325c8"
+    }
+  ],
+  "reference_decoded_assets": [
+    {
+      "path": "data_custom/images/psds/blank_emoticon.png",
+      "format": "PNG",
+      "size": [
+        20,
+        20
+      ],
+      "decoded_frames_or_composites": 1,
+      "rgba_hashes": [
+        "f2d48c91c551469c8083d9f0c551221142f2646a56899e90de38751476395cc2"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/chatcode.psd",
+      "format": "PSD",
+      "size": [
+        145,
+        325
+      ],
+      "decoded_frames_or_composites": 1,
+      "rgba_hashes": [
+        "edc7047b70d15c8bc2a6a4d3d3676181bec819a8375831d9cc6d7ee86c00f1ba"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/whisper.psd",
+      "format": "PSD",
+      "size": [
+        90,
+        34
+      ],
+      "decoded_frames_or_composites": 1,
+      "rgba_hashes": [
+        "0fc5404f79967915e4382344a4ec3a64e95642bff34db2f0b84650497012d69d"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/comcode.psd",
+      "format": "PSD",
+      "size": [
+        145,
+        400
+      ],
+      "decoded_frames_or_composites": 1,
+      "rgba_hashes": [
+        "eaa4f371a65cffaf85e924c17f7ce9b5fb1a33b8397305fa351de69711571dba"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/blink.gif",
+      "format": "GIF",
+      "size": [
+        20,
+        20
+      ],
+      "decoded_frames_or_composites": 4,
+      "rgba_hashes": [
+        "3f3b655664b6ca2762320a22adaf7829b8bbfaa3c25b449d0da19f96e963461e",
+        "70361632090e1c28fe4ab4a35aece8bfaef6f2826af0621b63b351a40e10ebb7",
+        "3f3b655664b6ca2762320a22adaf7829b8bbfaa3c25b449d0da19f96e963461e",
+        "70361632090e1c28fe4ab4a35aece8bfaef6f2826af0621b63b351a40e10ebb7"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/devil.gif",
+      "format": "GIF",
+      "size": [
+        27,
+        23
+      ],
+      "decoded_frames_or_composites": 8,
+      "rgba_hashes": [
+        "a174db8e7096a08692a7ef9c90f81cbb0a57fa31c4a45dd320de7cc35fbf32b3",
+        "6cb55945a3586c12c3f0884c09aeb8b0a83f6837424b07dbca9212bde0cdb5cf",
+        "2bed067ab6faf4a24f8cad927e2977ba9542b340964d7c6de5cfdb0509b9de8c",
+        "2eee20076726c049d14917395f8d06534e76976702e236305a643a62672a5e1b",
+        "80e32435ee7f8ec957bfd4acce2f7998c9d88c6181893791693c844381f15f90",
+        "b4a32e602c4b49d3594b56ae37b27c566f94dbc42ef76cdfc340e26cee30109e",
+        "80e32435ee7f8ec957bfd4acce2f7998c9d88c6181893791693c844381f15f90",
+        "b24c983c3cef102d49ddac680bc785f1cc513cb58dfca0fe2bbd2f4970a41dd6"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/guitar.gif",
+      "format": "GIF",
+      "size": [
+        24,
+        25
+      ],
+      "decoded_frames_or_composites": 4,
+      "rgba_hashes": [
+        "149f57759c59a4a7f900bac3406a3fb6d93af77b03717f46d50efd018e79b5be",
+        "878cb08e8b3c4fb9b00d37c80a9fc7a0473a23e90620e54e2d9e7bdc51120f24",
+        "332a8e218772d1bbd33f988696b1e42dc718d1c958a823a6a010893b94b25701",
+        "f5f38180b068b19b9738c1d427efb89e0f613870ffe86ee8c899af9e373af5a8"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/lol.gif",
+      "format": "GIF",
+      "size": [
+        20,
+        20
+      ],
+      "decoded_frames_or_composites": 4,
+      "rgba_hashes": [
+        "bcc1ad8f2f3763713c2dec7b24eb1e9b278a31a9b2e8fdad078e0ea1e46de0d2",
+        "a7899a2d9462f008565964eaf87f604b3312edba3e3f039e2752fd196ef2ceb5",
+        "bcc1ad8f2f3763713c2dec7b24eb1e9b278a31a9b2e8fdad078e0ea1e46de0d2",
+        "a7899a2d9462f008565964eaf87f604b3312edba3e3f039e2752fd196ef2ceb5"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/ninja2.gif",
+      "format": "GIF",
+      "size": [
+        19,
+        19
+      ],
+      "decoded_frames_or_composites": 4,
+      "rgba_hashes": [
+        "d691c2de3e2111d0862db2f1db7b7bb06694efe285e17b1e4f00ba294f8953e1",
+        "475e41a1ab6a80534d9b1cbc4a0d2634034878f457bf0d662d7c34929b4252ac",
+        "484341cec9dd4022b9c1cc8327a8cd2e5ab0615947c8fc3139df9a2cdfa4e391",
+        "475e41a1ab6a80534d9b1cbc4a0d2634034878f457bf0d662d7c34929b4252ac"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/nod.gif",
+      "format": "GIF",
+      "size": [
+        20,
+        20
+      ],
+      "decoded_frames_or_composites": 4,
+      "rgba_hashes": [
+        "3eed75366554b4996dfcddaa958ad77061db242ae65c989b85ea70b52c81191d",
+        "412eb68f15c5430ac2edb8d806c6149458b7634dae2995af52b4feb5561b5226",
+        "3eed75366554b4996dfcddaa958ad77061db242ae65c989b85ea70b52c81191d",
+        "9e856a4ca6464b826089eb56007c44b440464900932b7ab8181a65e951ab218b"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/reallybadday.gif",
+      "format": "GIF",
+      "size": [
+        52,
+        52
+      ],
+      "decoded_frames_or_composites": 8,
+      "rgba_hashes": [
+        "e8c59c31c076b40eff26aded14b557a87937cb6c887acc2ac81f1fd26e4aad06",
+        "2a4f39f064ed83125292065246e59e2a7bf116748497242c5bc2ce127ce98115",
+        "5e195b43ed98c92eb11357c54d5c14dfbcf478199af851e536b52fd963b8e291",
+        "29248603e99162985b3dcaf63a480bede911644f1078d80555bb5bc5315d67b5",
+        "748046c8ecb1dee5d60577e4c3df5d82ed346e994798cf2338d691cfee11c721",
+        "89e114587d07389e64f07a67ce19dbcbee558ae08a6de5c3b668e97c1abdaeda",
+        "deb2e12442fba51aee7d9ccce09bfc524565880b7962de62b074f4023b5a0165",
+        "834536bbf1398544887dc6fa79d9d5855b554f58317df50d30be6eea5b7ba870"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/rockon.gif",
+      "format": "GIF",
+      "size": [
+        28,
+        27
+      ],
+      "decoded_frames_or_composites": 4,
+      "rgba_hashes": [
+        "daaee1430ac3a56fbfe347ac4b4649b268d0a555a975bf72be06922c118a43dc",
+        "54a7ea5ec540bd2140f3a2abb26ea6b85381d6c6713c7b861827629648c05719",
+        "0bba590a144c9b65148b3a859663dc6bf5761d4393c98d42ab586f3c78cb90ec",
+        "9432905bd232bae7453d48fb7b9a601f07cc6b1725081102029aa73457107391"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/rolleyes.gif",
+      "format": "GIF",
+      "size": [
+        20,
+        20
+      ],
+      "decoded_frames_or_composites": 5,
+      "rgba_hashes": [
+        "e4a16be42c2dae705561240edab1e0bdb6dfcc666508e9ed30baf5aeff5e7c60",
+        "1057b91488529bc22b52fbc8305b438180a55ff2e8217f28b4c2c44db3358b1f",
+        "26c8ca6930e123df075044c97c1eb46ac117aa30ad4dd4f3aa41814b148749e4",
+        "9c9cdad8c176db6998157b7b8f7ac0ec19e585fe5460907305c915b89d2eebea",
+        "6920a9bc7bef1b9b805cdf6d2e51b8b7ec898d76def574f6328ab7332c5f870e"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/shake.gif",
+      "format": "GIF",
+      "size": [
+        20,
+        20
+      ],
+      "decoded_frames_or_composites": 4,
+      "rgba_hashes": [
+        "3eed75366554b4996dfcddaa958ad77061db242ae65c989b85ea70b52c81191d",
+        "ea8b7a643de08fd229adfdea13198f37b7c283827fd2e04cf5034d269db428c3",
+        "3eed75366554b4996dfcddaa958ad77061db242ae65c989b85ea70b52c81191d",
+        "344a2a55d32bf696802bb8595d710fa709f2877de1237f81b4a6ac2ceb3a7a12"
+      ]
+    },
+    {
+      "path": "data_custom/images/psds/dark_emoticons/shutup.gif",
+      "format": "GIF",
+      "size": [
+        20,
+        20
+      ],
+      "decoded_frames_or_composites": 4,
+      "rgba_hashes": [
+        "73bfdc8fd2c48d4dcbd46a3a24745400ded1c677cbfc284e312855afd7f28046",
+        "25753ea62ca0068fee42a259ea0060e6c358b24eeebd261c3865f13daf84956a",
+        "a47f243e7bb01ba489b0486f6eac36246936b384afdc306da8a4a0ac544e2904",
+        "25753ea62ca0068fee42a259ea0060e6c358b24eeebd261c3865f13daf84956a"
+      ]
+    }
+  ],
+  "passing_diagnostics": [],
+  "passing_native_and_package_stderr": "empty, asserted by runner",
+  "package_payload_files": 16,
+  "four_packages_identical": true,
+  "package_sha256": "b7f83d4f917be5dda7989d7418885260ea41e70202a8855062666867cb7de374",
+  "audited_tar_matches_full_candidate_identity": true,
+  "probes": [
+    "docs/extended/probes/psds-isolated.php",
+    "hub:hub/tests/run_psds_audit.py"
+  ],
+  "limits": "Actual unchanged registry with cms_version_number fixture and native getimagesize/hash_file/file reads. Image headers only in PHP; Pillow decoding is separately reported. No CMS addon installation/loader/FPM/browser/Photoshop layer editing, visual appearance, text accuracy or security acceptance.",
+  "decoding_limits": "Pillow decodes one PNG, all 53 GIF animation frames and three PSD merged composites. Does not establish Photoshop layer/editing fidelity, browser animation/appearance, language/text accuracy, CMS integration or security acceptance.",
+  "local_precheck": {
+    "pillow": "13.0.0",
+    "decoded_files": 15,
+    "frames_or_composites": 57,
+    "initial_fixture_error": "PSD seek(0) raised EOFError because seek indexes layers rather than the initial merged composite; corrected helper reads the initially opened composite. No asset defect/source fix."
+  },
+  "ci": {
+    "run_id": 46997491001,
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/46997491001",
+    "event": "pull_request",
+    "automatic_pr_trigger": "Worked for this PR; earlier trigger-failure cause remains unknown. Manual fallback retained.",
+    "hub_pr": 73,
+    "hub_tested_head": "53d51f37669e2d84059dffd58239e4f26d5d3af9",
+    "hub_merge": "efd30dfe48235ac385aee55f36701335a90b24dc",
+    "runtimes": [
+      {
+        "php": "8.2.36",
+        "checks": 54,
+        "payloads": 16,
+        "native_image_headers": 15,
+        "diagnostics": [],
+        "limits": "Actual unchanged registry with cms_version_number fixture and native getimagesize/hash_file/file reads. Image headers only in PHP; Pillow decoding is separately reported. No CMS addon installation/loader/FPM/browser/Photoshop layer editing, visual appearance, text accuracy or security acceptance.",
+        "production_source_unchanged": true,
+        "pillow_version": "11.1.0",
+        "decoded_frames_or_composites": 57,
+        "decoding_limits": "Pillow decodes one PNG, all 53 GIF animation frames and three PSD merged composites. Does not establish Photoshop layer/editing fidelity, browser animation/appearance, language/text accuracy, CMS integration or security acceptance.",
+        "core_commit": "3c76610a5a9d1a2e7fc888ff65a30f5bf2e03193",
+        "snapshot_mtime_epoch": 1796255082,
+        "syntax_checks": 2,
+        "package_payloads": 16,
+        "package_sha256": "b7f83d4f917be5dda7989d7418885260ea41e70202a8855062666867cb7de374",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "job_id": 143880750374
+      },
+      {
+        "php": "8.3.37",
+        "checks": 54,
+        "payloads": 16,
+        "native_image_headers": 15,
+        "diagnostics": [],
+        "limits": "Actual unchanged registry with cms_version_number fixture and native getimagesize/hash_file/file reads. Image headers only in PHP; Pillow decoding is separately reported. No CMS addon installation/loader/FPM/browser/Photoshop layer editing, visual appearance, text accuracy or security acceptance.",
+        "production_source_unchanged": true,
+        "pillow_version": "11.1.0",
+        "decoded_frames_or_composites": 57,
+        "decoding_limits": "Pillow decodes one PNG, all 53 GIF animation frames and three PSD merged composites. Does not establish Photoshop layer/editing fidelity, browser animation/appearance, language/text accuracy, CMS integration or security acceptance.",
+        "core_commit": "3c76610a5a9d1a2e7fc888ff65a30f5bf2e03193",
+        "snapshot_mtime_epoch": 1796255082,
+        "syntax_checks": 2,
+        "package_payloads": 16,
+        "package_sha256": "b7f83d4f917be5dda7989d7418885260ea41e70202a8855062666867cb7de374",
+        "published": false,
+        "job_id": 143880750418
+      },
+      {
+        "php": "8.4.28",
+        "checks": 54,
+        "payloads": 16,
+        "native_image_headers": 15,
+        "diagnostics": [],
+        "limits": "Actual unchanged registry with cms_version_number fixture and native getimagesize/hash_file/file reads. Image headers only in PHP; Pillow decoding is separately reported. No CMS addon installation/loader/FPM/browser/Photoshop layer editing, visual appearance, text accuracy or security acceptance.",
+        "production_source_unchanged": true,
+        "pillow_version": "11.1.0",
+        "decoded_frames_or_composites": 57,
+        "decoding_limits": "Pillow decodes one PNG, all 53 GIF animation frames and three PSD merged composites. Does not establish Photoshop layer/editing fidelity, browser animation/appearance, language/text accuracy, CMS integration or security acceptance.",
+        "core_commit": "3c76610a5a9d1a2e7fc888ff65a30f5bf2e03193",
+        "snapshot_mtime_epoch": 1796255082,
+        "syntax_checks": 2,
+        "package_payloads": 16,
+        "package_sha256": "b7f83d4f917be5dda7989d7418885260ea41e70202a8855062666867cb7de374",
+        "published": false,
+        "job_id": 143880750447
+      },
+      {
+        "php": "8.5.13",
+        "checks": 54,
+        "payloads": 16,
+        "native_image_headers": 15,
+        "diagnostics": [],
+        "limits": "Actual unchanged registry with cms_version_number fixture and native getimagesize/hash_file/file reads. Image headers only in PHP; Pillow decoding is separately reported. No CMS addon installation/loader/FPM/browser/Photoshop layer editing, visual appearance, text accuracy or security acceptance.",
+        "production_source_unchanged": true,
+        "pillow_version": "11.1.0",
+        "decoded_frames_or_composites": 57,
+        "decoding_limits": "Pillow decodes one PNG, all 53 GIF animation frames and three PSD merged composites. Does not establish Photoshop layer/editing fidelity, browser animation/appearance, language/text accuracy, CMS integration or security acceptance.",
+        "core_commit": "3c76610a5a9d1a2e7fc888ff65a30f5bf2e03193",
+        "snapshot_mtime_epoch": 1796255082,
+        "syntax_checks": 2,
+        "package_payloads": 16,
+        "package_sha256": "b7f83d4f917be5dda7989d7418885260ea41e70202a8855062666867cb7de374",
+        "published": false,
+        "job_id": 143880749818
+      }
+    ]
+  },
+  "full_unsigned_candidate": {
+    "addons": 81,
+    "payloads": 4352,
+    "selection_tests": 6,
+    "catalogue_sha256": "6488b3f5881a3b727eaa2bfb7908d132c79c1f5f003f8fc859debbb11d0fd9a1",
+    "signed": false
+  },
+  "pending_consolidated": {
+    "production_php_paths": 50,
+    "selection_additions": 56,
+    "other_fixes": "Prior MediaElement audio-template and PDF viewer JS option."
+  },
+  "next_untested_registry_addon": "purrrr",
+  "published": false,
+  "live_site_or_vps_changes": false
+}
