@@ -1,0 +1,548 @@
+{
+  "addon": "member_filedumps",
+  "date": "2026-12-02",
+  "issue": 177,
+  "functional_followup": 176,
+  "source_checkpoint": "b2f531a380aa210e284dbabc10459d719034b4d0",
+  "verified_source_commit": "e64473244ca08cf7fe5da9e24bd8777f3a070ba6",
+  "status": "bounded_php_pass_with_username_and_url_fixes",
+  "source_files_changed": 2,
+  "changed_production_files": [
+    "sources_custom/miniblocks/myfiles.php",
+    "sources_custom/hooks/modules/members/filedump.php"
+  ],
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "assertions": 1536,
+  "cases": 192,
+  "syntax_checks": 24,
+  "syntax_scope": "Four addon PHP files, probe and actual Core files2 declarations checked on each runtime.",
+  "baseline_failed_cases": 104,
+  "baseline_php_diagnostics": 8,
+  "baseline_policy_or_url_assertions": 96,
+  "package_payload_files": 5,
+  "four_packages_identical": true,
+  "package_sha256": "d5d7769013544554e0b4ca68258ee6ac3f5720bb53c23fc8a95b7cdf042cf2a6",
+  "audited_tar_matches_full_candidate_identity": true,
+  "passing_native_and_package_stderr": "empty",
+  "passing_diagnostics": [],
+  "probes": [
+    "probes/member-filedumps-isolated.php"
+  ],
+  "limits": "Actual addon hooks/miniblock and Core get_directory_contents with native owned filesystem reads/filesize. Forum/DB/language/URL routing/Tempcode/privileges/file-ignore/formatting services are fixtures. Static template only. No live member files, real SQL/uploads/download routes/authorization/symlink containment/Tempcode/install/FPM/browser/security acceptance. Owned temporary fixtures are left for the disposable test environment to reclaim.",
+  "ci": {
+    "run_id": 46830826285,
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/46830826285",
+    "hub_head": "cabf7399a2879904d42ecc7feb7bdbc7b7a249ef",
+    "conclusion": "success",
+    "summaries": [
+      {
+        "php": "8.2.36",
+        "checks": 384,
+        "cases": 48,
+        "failures": [],
+        "fixture_root": "/tmp/w15-member-filedumps-3fc6589bfe8693e1",
+        "limits": "Actual addon hooks/miniblock and Core get_directory_contents with native owned filesystem reads/filesize. Forum/DB/language/URL routing/Tempcode/privileges/file-ignore/formatting services are fixtures. Static template only. No live member files, real SQL/uploads/download routes/authorization/symlink containment/Tempcode/install/FPM/browser/security acceptance. Owned temporary fixtures are left for the disposable test environment to reclaim.",
+        "baseline_failures": [
+          {
+            "case": "invalid block null 0",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "invalid block null 1",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "invalid link null",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \"\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \"\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \"\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \".\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \".\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \".\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \"..\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \"..\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \"..\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \"..\\/outside\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \"..\\/outside\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \"..\\/outside\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid link \"bad\\/name\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid link \"bad\\\\name\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid link \"bad\\u0000name\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "populated Owner 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Owner 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Jane Doe 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Jane Doe 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Caf\u00e9 & <x> 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Caf\u00e9 & <x> 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated 0 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated 0 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          }
+        ],
+        "core_commit": "e64473244ca08cf7fe5da9e24bd8777f3a070ba6",
+        "snapshot_mtime_epoch": 1796195457,
+        "syntax_checks": 6,
+        "package_payloads": 5,
+        "package_sha256": "d5d7769013544554e0b4ca68258ee6ac3f5720bb53c23fc8a95b7cdf042cf2a6",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "job_id": 143287175799
+      },
+      {
+        "php": "8.3.37",
+        "checks": 384,
+        "cases": 48,
+        "failures": [],
+        "fixture_root": "/tmp/w15-member-filedumps-f4813aff4331a17e",
+        "limits": "Actual addon hooks/miniblock and Core get_directory_contents with native owned filesystem reads/filesize. Forum/DB/language/URL routing/Tempcode/privileges/file-ignore/formatting services are fixtures. Static template only. No live member files, real SQL/uploads/download routes/authorization/symlink containment/Tempcode/install/FPM/browser/security acceptance. Owned temporary fixtures are left for the disposable test environment to reclaim.",
+        "baseline_failures": [
+          {
+            "case": "invalid block null 0",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "invalid block null 1",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "invalid link null",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \"\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \"\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \"\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \".\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \".\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \".\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \"..\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \"..\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \"..\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \"..\\/outside\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \"..\\/outside\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \"..\\/outside\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid link \"bad\\/name\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid link \"bad\\\\name\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid link \"bad\\u0000name\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "populated Owner 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Owner 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Jane Doe 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Jane Doe 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Caf\u00e9 & <x> 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Caf\u00e9 & <x> 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated 0 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated 0 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          }
+        ],
+        "core_commit": "e64473244ca08cf7fe5da9e24bd8777f3a070ba6",
+        "snapshot_mtime_epoch": 1796195457,
+        "syntax_checks": 6,
+        "package_payloads": 5,
+        "package_sha256": "d5d7769013544554e0b4ca68258ee6ac3f5720bb53c23fc8a95b7cdf042cf2a6",
+        "published": false,
+        "job_id": 143287176366
+      },
+      {
+        "php": "8.4.28",
+        "checks": 384,
+        "cases": 48,
+        "failures": [],
+        "fixture_root": "/tmp/w15-member-filedumps-566441b5f712caa8",
+        "limits": "Actual addon hooks/miniblock and Core get_directory_contents with native owned filesystem reads/filesize. Forum/DB/language/URL routing/Tempcode/privileges/file-ignore/formatting services are fixtures. Static template only. No live member files, real SQL/uploads/download routes/authorization/symlink containment/Tempcode/install/FPM/browser/security acceptance. Owned temporary fixtures are left for the disposable test environment to reclaim.",
+        "baseline_failures": [
+          {
+            "case": "invalid block null 0",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "invalid block null 1",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "invalid link null",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \"\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \"\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \"\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \".\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \".\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \".\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \"..\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \"..\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \"..\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \"..\\/outside\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \"..\\/outside\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \"..\\/outside\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid link \"bad\\/name\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid link \"bad\\\\name\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid link \"bad\\u0000name\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "populated Owner 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Owner 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Jane Doe 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Jane Doe 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Caf\u00e9 & <x> 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Caf\u00e9 & <x> 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated 0 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated 0 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          }
+        ],
+        "core_commit": "e64473244ca08cf7fe5da9e24bd8777f3a070ba6",
+        "snapshot_mtime_epoch": 1796195457,
+        "syntax_checks": 6,
+        "package_payloads": 5,
+        "package_sha256": "d5d7769013544554e0b4ca68258ee6ac3f5720bb53c23fc8a95b7cdf042cf2a6",
+        "published": false,
+        "job_id": 143287176210
+      },
+      {
+        "php": "8.5.13",
+        "checks": 384,
+        "cases": 48,
+        "failures": [],
+        "fixture_root": "/tmp/w15-member-filedumps-70bc8f38ba5cde5c",
+        "limits": "Actual addon hooks/miniblock and Core get_directory_contents with native owned filesystem reads/filesize. Forum/DB/language/URL routing/Tempcode/privileges/file-ignore/formatting services are fixtures. Static template only. No live member files, real SQL/uploads/download routes/authorization/symlink containment/Tempcode/install/FPM/browser/security acceptance. Owned temporary fixtures are left for the disposable test environment to reclaim.",
+        "baseline_failures": [
+          {
+            "case": "invalid block null 0",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "invalid block null 1",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "invalid link null",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \"\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \"\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \"\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \".\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \".\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \".\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \"..\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \"..\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \"..\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid block \"..\\/outside\" 0",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid block \"..\\/outside\" 1",
+            "error": "RuntimeException: invalid owner must not enumerate root/sibling files"
+          },
+          {
+            "case": "invalid link \"..\\/outside\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid link \"bad\\/name\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid link \"bad\\\\name\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "invalid link \"bad\\u0000name\"",
+            "error": "RuntimeException: invalid owner must not produce library link"
+          },
+          {
+            "case": "populated Owner 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Owner 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Jane Doe 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Jane Doe 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Caf\u00e9 & <x> 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated Caf\u00e9 & <x> 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated 0 0",
+            "error": "RuntimeException: encoded nested URL segments"
+          },
+          {
+            "case": "populated 0 1",
+            "error": "RuntimeException: encoded nested URL segments"
+          }
+        ],
+        "core_commit": "e64473244ca08cf7fe5da9e24bd8777f3a070ba6",
+        "snapshot_mtime_epoch": 1796195457,
+        "syntax_checks": 6,
+        "package_payloads": 5,
+        "package_sha256": "d5d7769013544554e0b4ca68258ee6ac3f5720bb53c23fc8a95b7cdf042cf2a6",
+        "published": false,
+        "job_id": 143287176309
+      }
+    ],
+    "regressions": "Existing MediaElement and member_comments checks also pass in all four jobs.",
+    "artifact_retention": "Five days; target TAR/baseline/final logs/summary and full-candidate metadata retained. Other whole-candidate TARs verified then discarded inside disposable CI."
+  },
+  "snapshot_mtime_epoch": 1796195457,
+  "reproducibility": "Only disposable CI checkout timestamps normalized, as for prior entries; normal publisher policy remains Hub#61. Normal final release exact-byte verification still required.",
+  "fix_scope": "Resolve username once; reject null/empty/dot/separator/NUL names before member-folder listing or library links; encode individual filename URL segments, retaining recursive directory separators. No file migration/deletion. Lexical guards are not full filesystem containment or authorization certification.",
+  "publication": "Reviewed entry72 queued; Hub PR63 merged, main/audit synchronized. No release/signing/live-site/VPS changes.",
+  "next": "mentorr",
+  "full_candidate": {
+    "addons": 72,
+    "payloads": 3886,
+    "selection_tests": 6,
+    "catalogue_sha256": "0e1d5800a7ee07c39b8170ea9507751119627b3887fbb4d147a522f4e5ce1b22",
+    "signed": false,
+    "core_commit": "e64473244ca08cf7fe5da9e24bd8777f3a070ba6",
+    "hub_pr": 63,
+    "hub_merge": "506d3f410b74a059f93d8f84e4aafb1ecb24fddf",
+    "ci_run": 46830826285
+  }
+}
