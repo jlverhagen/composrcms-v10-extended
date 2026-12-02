@@ -9939,10 +9939,13 @@ function find_files_in_dir($dir)
     $files = array();
 
     $d = get_file_base() . '/' . $dir;
+    if (!is_dir($d)) {
+        return $files;
+    }
 
     $dh = opendir($d);
     while (($f = readdir($dh)) !== false) {
-        if (is_dir($dir . '/' . $f) && $f != '.' && $f != '..' && strpos($f, 'custom') === false) {
+        if (is_dir($d . '/' . $f) && $f != '.' && $f != '..' && strpos($f, 'custom') === false) {
             $files = array_merge($files, find_files_in_dir($dir . '/' . $f));
         } else {
             if (substr($f, -4) == '.php') {
