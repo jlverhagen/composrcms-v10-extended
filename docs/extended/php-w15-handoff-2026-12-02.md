@@ -1,8 +1,12 @@
 # W15 audit handoff - 2026-12-02
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **purrrr**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **referrals**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
-## Current continuation update after PSD graphics
+## Current continuation update after Purrrr
+
+`purrrr` #197 is complete with unchanged production source. Evidence `php-w15-purrrr-2026-12-02.json`, tested Core `5c005bb87ccb44983f9cce176cc2591a5333db28`, evidence commit `72612cad04c89e4d50ec7ea60f1f9c88a8bc839c`. Hub main/audit synchronized to `e35105eae5e514260cb1d1bc5bfabd16a2109594` (PR74). Reviewed82/4,435 payloads; pending50 production PHP paths/57 selection additions plus audio/viewer JS fixes. Automatic PR run46998653900 passes four PHP versions:24,648 assertions/76 fixture cases,12 syntax checks, identical83-file TARs;80 JPEG headers/decodes per job. Actual registry/installer/wrapper/Core helper with captured DB/translation/double-submit/log/sitemap/Commandr/forum services, no real SQL/dedup/addon install/uninstall/deletion/CMS/FPM/browser/security/image-rights acceptance. Three current flags, repeat fresh seed attempts, empty uninstall/file ownership and photo provenance remain #196. No production fix/exclusion. No release/alpha.26/VPS/site change. Next `referrals`; `related_members` is already selected and should not be restarted just from alphabetical queue order.
+
+## Previous continuation update after PSD graphics
 
 `psds` #195 is complete with unchanged production source. Evidence `php-w15-psds-2026-12-02.json`, tested Core `3c76610a5a9d1a2e7fc888ff65a30f5bf2e03193`, evidence commit `6089376d192bd8439520ad771912330e21e70f18`. Hub main/audit synchronized to `efd30dfe48235ac385aee55f36701335a90b24dc` (PR73). Reviewed81/4,352 payloads; pending50 production PHP paths/56 selection additions plus audio/viewer JS fixes. Automatic PR run46997491001 passes four PHP versions:216 registry/native-header assertions,60 image headers,8 syntax checks, four identical16-file TARs. Each job separately decodes one PNG,53 GIF frames and3 PSD merged composites with Pillow11.1.0; no Photoshop layer editing/visual/browser/installed CMS/FPM/security acceptance. Automatic trigger worked this time; prior trigger issue cause unresolved, manual fallback retained. No release/alpha.26/VPS/site change. Next `purrrr`.
 
@@ -92,7 +96,7 @@ After API pushes, fetch and compare changed working file bytes with remote blobs
 
 The existing CI normalizes disposable checkout payload mtimes to pinned Core commit time to make target TAR identity match full candidate; broader production reproducibility policy remains Hub #61.
 
-For purrrr: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
+For referrals: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
 
 ## User policy
 
