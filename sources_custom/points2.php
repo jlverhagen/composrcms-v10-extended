@@ -20,6 +20,7 @@ if (!function_exists('system_gift_transfer')) {
      * @param  SHORT_TEXT $reason The reason for the transfer
      * @param  integer $amount The size of the transfer
      * @param  MEMBER $member_id The member the transfer is to
+     * @param  boolean $include_in_log Whether to record the gifts in history
      */
     function system_gift_transfer($reason, $amount, $member_id, $include_in_log = true)
     {
