@@ -137,6 +137,9 @@ class RemoteContentGrabber
         $id = $row[$opts['id_field']];
         $_id = is_integer($id) ? strval($id) : $id;
         $content = $row[$opts['content_field']];
+        if ($content === null) {
+            $content = '';
+        }
 
         // Work out save position
         if ($opts['has_subdirs']) {
