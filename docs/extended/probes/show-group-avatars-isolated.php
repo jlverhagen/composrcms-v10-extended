@@ -1,0 +1,113 @@
+<?php
+/** Actual registry/miniblock and selected Core helpers; all application/DB/forum/hook services are captured. */
+if (PHP_SAPI !== 'cli') { exit(2); }
+$root = $argv[1]; $checks = 0; $cases = 0; $failures = array();
+error_reporting(E_ALL);
+set_error_handler(function ($n, $s, $f, $l) { if (error_reporting() & $n) { throw new ErrorException($s, 0, $n, $f, $l); } return false; });
+function ck($v, $s) { ++$GLOBALS['checks']; if (!$v) { throw new RuntimeException($s); } }
+function tc($s, $f) { ++$GLOBALS['cases']; try { $f(); } catch (Throwable $e) { $GLOBALS['failures'][] = array('case' => $s, 'error' => get_class($e) . ': ' . $e->getMessage()); } }
+class Tempcode {
+    public $text;
+    public function __construct($s = '') { $this->text = $s; }
+    public function evaluate() { return $this->text; }
+    public function evaluate_echo() { echo $this->text; }
+}
+class DatabaseFixture {
+    public $calls = array(); public $rows = array(); public $group = 9;
+    public function translate_field_ref($f) { ck($f === 'g_name', 'translated group field'); return 'translated_g_name'; }
+    public function query_select_value_if_there($table, $field, $where) { $this->calls[] = array('group', $table, $field, $where); return $this->group; }
+    public function get_table_prefix() { return 'fixture_'; }
+    public function query($sql, $max = null) { $this->calls[] = array('sql', $sql, $max); return $this->rows; }
+}
+class ForumFixture {
+    public $calls = array(); public $username = 'User <One> & "Two"';
+    public function member_profile_url($id) { $this->calls[] = array('url', $id); return 'https://fixture.invalid/member?id=' . $id . '&source=avatar'; }
+    public function get_username($id) { $this->calls[] = array('name', $id); return $this->username; }
+}
+function cms_version_number() { return 10.0; }
+function get_forum_type() { return $GLOBALS['forum_type']; }
+function i_solemnly_declare($v) { ck($v === 7, 'declared contract'); }
+function db_function($name) { ck($name === 'RAND', 'database random function adapter'); return 'FIXTURE_RANDOM()'; }
+function db_string_equal_to($key, $value) { ck($key === 'm_validated_email_confirm_code' && $value === '', 'email confirmation predicate'); return $key . "=''"; }
+function addon_installed($name) { ck($name === 'unvalidated', 'optional member validation addon'); return $GLOBALS['unvalidated']; }
+function paragraph($s, $id, $class) { ck($id === '' && $class === 'nothing_here', 'missing group presentation'); return new Tempcode('paragraph:' . $s->evaluate()); }
+function do_lang_tempcode($name) { return new Tempcode($name); }
+function require_code($name) { $GLOBALS['effects']['requires'][] = $name; }
+function find_all_hooks($module, $type) { ck($module === 'modules' && $type === 'topicview', 'hook discovery'); return $GLOBALS['hooks']; }
+function filter_naughty_harsh($name) { ck(preg_match('/^[a-z]+$/D', $name) === 1, 'only named safe hook fixtures'); return $name; }
+function object_factory($name, $allow_failure) { ck($allow_failure === true, 'optional hook factory'); $GLOBALS['effects']['factories'][] = $name; return $name === 'Hook_topicview_missing' ? null : new stdClass(); }
+function get_custom_base_url() { return 'https://fixture.invalid/base'; }
+function get_charset() { return 'UTF-8'; }
+function render_member_box($id, $preview, $hooks, $objects, $show_avatar) { $GLOBALS['effects']['boxes'][] = array($id, $preview, $hooks, array_keys($objects), $show_avatar); return new Tempcode($GLOBALS['tooltip']); }
+define('I_UNDERSTAND_SQL_INJECTION', 1); define('I_UNDERSTAND_XSS', 2); define('I_UNDERSTAND_PATH_INJECTION', 4);
+function load_core_function($path, $name) {
+    $tokens = token_get_all(file_get_contents($path)); $n = count($tokens);
+    for ($i = 0; $i < $n; ++$i) {
+        if (!is_array($tokens[$i]) || $tokens[$i][0] !== T_FUNCTION) { continue; }
+        $j = $i + 1; while (is_array($tokens[$j]) && $tokens[$j][0] === T_WHITESPACE) { ++$j; }
+        if (!is_array($tokens[$j]) || $tokens[$j][1] !== $name) { continue; }
+        $code = ''; $depth = 0; $opened = false;
+        for ($j = $i; $j < $n; ++$j) {
+            $t = $tokens[$j]; $code .= is_array($t) ? $t[1] : $t;
+            if ($t === '{') { ++$depth; $opened = true; }
+            if ($t === '}') { --$depth; if ($opened && $depth === 0) { eval($code); return; } }
+        }
+    } throw new RuntimeException('Missing actual Core helper ' . $name);
+}
+load_core_function($root . '/sources/global3.php', 'escape_html');
+load_core_function($root . '/sources/urls.php', 'url_is_local');
+load_core_function($root . '/sources/tempcode.php', 'static_evaluate_tempcode');
+require $root . '/sources_custom/hooks/systems/addon_registry/show_group_avatars.php';
+function reset_fixture() {
+    $GLOBALS['SITE_DB'] = new DatabaseFixture(); $GLOBALS['FORUM_DB'] = new DatabaseFixture(); $GLOBALS['FORUM_DRIVER'] = new ForumFixture(); $GLOBALS['forum_type'] = 'cns';
+    $GLOBALS['effects'] = array('requires' => array(), 'factories' => array(), 'boxes' => array()); $GLOBALS['hooks'] = array(); $GLOBALS['unvalidated'] = false;
+    $GLOBALS['tooltip'] = "<strong>Benign 'quoted' \"label\"</strong>\nSecond \\ line & text";
+    $GLOBALS['XSS_DETECT'] = false; $GLOBALS['ESCAPE_HTML_OUTPUT'] = array(); $GLOBALS['DECLARATIONS_STATE'] = array(I_UNDERSTAND_XSS => true);
+}
+function run_miniblock($map) { ob_start(); try { include $GLOBALS['root'] . '/sources_custom/miniblocks/show_group_avatars.php'; return ob_get_contents(); } finally { ob_end_clean(); } }
+function query_call() { $calls = array_values(array_filter($GLOBALS['FORUM_DB']->calls, function ($c) { return $c[0] === 'sql'; })); ck(count($calls) === 1, 'one captured member query'); return $calls[0]; }
+tc('registry dependency and metadata', function () use ($root) {
+    $r = new Hook_addon_registry_show_group_avatars(); ck(count($r->get_file_list()) === 2 && count(array_unique($r->get_file_list())) === 2, 'two unique payloads'); foreach ($r->get_file_list() as $p) { ck(is_file($root . '/' . $p), 'payload exists'); }
+    ck($r->get_dependencies() === array('requires' => array('cns_forum'), 'recommends' => array(), 'conflicts_with' => array()), 'Conversr dependency');
+    ck($r->get_version() === 10.0 && $r->get_chmod_array() === array() && $r->get_chmod_array(true) === array() && $r->get_applicable_tutorials() === array() && $r->get_copyright_attribution() === array(), 'registry arrays');
+    foreach (array('get_author', 'get_category', 'get_description', 'get_licence', 'get_default_icon') as $m) { ck(is_string($r->$m()) && $r->$m() !== '', 'registry text'); }
+});
+foreach (array('none', 'phpbb3', 'missing_database', 'null_database') as $mode) { foreach (array(array(), array('param' => 'Team')) as $map) { tc('context guard ' . $mode . json_encode($map), function () use ($mode, $map) {
+    reset_fixture(); $db = $GLOBALS['FORUM_DB'];
+    if ($mode === 'missing_database') { unset($GLOBALS['FORUM_DB']); }
+    elseif ($mode === 'null_database') { $GLOBALS['FORUM_DB'] = null; }
+    else { $GLOBALS['forum_type'] = $mode; }
+    ck(run_miniblock($map) === '', 'unsupported context empty result'); ck($db->calls === array() && $GLOBALS['effects']['requires'] === array() && $GLOBALS['FORUM_DRIVER']->calls === array(), 'guard before forum/SQL/hooks');
+}); } }
+foreach (array(null, 'date', 'random', 'username', 'unknown') as $order) { foreach (array(null, '4', 'Team & Crew', '4.5') as $group) { foreach (array(null, 0, 5) as $limit) { foreach (array(false, true) as $unvalidated) {
+    tc('query options ' . json_encode(array($order, $group, $limit, $unvalidated)), function () use ($order, $group, $limit, $unvalidated) {
+        reset_fixture(); $GLOBALS['unvalidated'] = $unvalidated; $map = array(); if ($order !== null) { $map['order'] = $order; } if ($group !== null) { $map['param'] = $group; } if ($limit !== null) { $map['limit'] = $limit; }
+        $html = run_miniblock($map); $q = query_call(); ck($html === '<div class="float_surrounder"></div>', 'empty rows wrapper');
+        ck(strpos($q[1], "m_avatar_url<>'' AND m_validated_email_confirm_code=''") !== false, 'avatar/email predicates');
+        ck((strpos($q[1], ' AND m_validated=1') !== false) === $unvalidated, 'optional validation predicate');
+        $expected_order = $order === 'random' ? 'FIXTURE_RANDOM()' : ($order === 'username' ? 'm_username' : 'm_join_time DESC'); ck(substr($q[1], -strlen($expected_order)) === $expected_order, 'order whitelist');
+        ck($q[2] === ($limit ?? 200), 'limit forwarded, SQL not executed');
+        if ($group === null) { ck(strpos($q[1], 'm_primary_group=') === false && count($GLOBALS['FORUM_DB']->calls) === 1, 'all groups no lookup'); }
+        else { $id = is_numeric($group) ? (int)$group : 9; ck(strpos($q[1], 'm_primary_group=' . $id . ' OR EXISTS(SELECT gm_member_id FROM fixture_f_group_members x WHERE x.gm_member_id=m.id AND gm_validated=1 AND gm_group_id=' . $id . ')') !== false, 'primary/validated-secondary group query'); ck(count($GLOBALS['FORUM_DB']->calls) === (is_numeric($group) ? 1 : 2), 'ID/name lookup gate'); }
+        ck($GLOBALS['effects']['requires'] === array('cns_members2') && $GLOBALS['SITE_DB']->calls === array(), 'forum DB service only');
+    });
+} } } }
+tc('missing named group', function () { reset_fixture(); $GLOBALS['FORUM_DB']->group = null; $out = run_miniblock(array('param' => 'Missing')); ck($out === 'paragraph:MISSING_RESOURCE', 'controlled missing group'); ck(count($GLOBALS['FORUM_DB']->calls) === 1 && $GLOBALS['effects']['factories'] === array(), 'no rows/hooks after missing group'); });
+foreach (array('uploads/a.png', 'themes/a.png', 'https://external.invalid/a.png?x=1&y=2', 'http://external.invalid/a.png', 'relative/a.png', 'data:image/png;base64,AA==', '//external.invalid/a.png') as $avatar) { foreach (array('Alice', 'Zoë & <Bob> "Q"', '', null) as $name) { foreach (array(array(), array('alpha' => 'sources_custom', 'missing' => 'sources_custom', 'beta' => 'sources')) as $hooks) {
+    tc('render ' . json_encode(array($avatar, $name, array_keys($hooks))), function () use ($avatar, $name, $hooks) {
+        reset_fixture(); $GLOBALS['hooks'] = $hooks; $GLOBALS['FORUM_DRIVER']->username = $name; $GLOBALS['FORUM_DB']->rows = array(array('id' => 42, 'm_avatar_url' => $avatar));
+        $html = run_miniblock(array('param' => 4)); $local = url_is_local($avatar); $expected_avatar = ($local ? 'https://fixture.invalid/base/' : '') . $avatar;
+        ck(preg_match('/<img src="([^"]*)"/', $html, $m) === 1 && html_entity_decode($m[1], ENT_QUOTES, 'UTF-8') === $expected_avatar, 'native Core relative/avatar attribute roundtrip');
+        ck(preg_match('/<a href="([^"]*)" onblur=/', $html, $m) === 1 && html_entity_decode($m[1], ENT_QUOTES, 'UTF-8') === 'https://fixture.invalid/member?id=42&source=avatar', 'profile attribute roundtrip');
+        ck(strpos($html, '>' . escape_html($name) . '</a><br />') !== false, 'native Core escaped username, nullable blank preserved');
+        ck(strpos($html, '&lt;strong&gt;') !== false && strpos($html, '<strong>') === false && strpos($html, '\\nSecond') !== false, 'tooltip markup encoded/newline literal');
+        ck(count($GLOBALS['effects']['boxes']) === 1 && $GLOBALS['effects']['boxes'][0] === array(42, true, $hooks, $hooks ? array('alpha', 'beta') : array(), false), 'member box service/optional hook objects');
+        ck(count($GLOBALS['effects']['factories']) === count($hooks) && count($GLOBALS['effects']['requires']) === 1 + count($hooks), 'hook loading captured');
+        ck($GLOBALS['FORUM_DRIVER']->calls === array(array('url', 42), array('name', 42)), 'profile/name service order');
+        query_call();
+    });
+} } }
+tc('multiple rows and legacy numeric limits', function () { reset_fixture(); $GLOBALS['FORUM_DB']->rows = array(array('id' => 41, 'm_avatar_url' => 'uploads/a.png'), array('id' => 42, 'm_avatar_url' => 'https://external.invalid/b.png')); $out = run_miniblock(array('limit' => '-2')); ck(substr_count($out, 'class="box left float_separation"') === 2 && query_call()[2] === -2, 'raw legacy limit forwarded; real Core driver normalization not runtime accepted'); });
+tc('native Core null escaping contract', function () { reset_fixture(); ck(escape_html(null) === '' && escape_html('a"<&') === 'a&quot;&lt;&amp;', 'Core suppression and escaped scalar behavior preserved'); });
+echo json_encode(array('php' => PHP_VERSION, 'assertions' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual registry/miniblock and token-extracted Core escape_html/url_is_local/static_evaluate_tempcode. DB/forum/language/charset/hook factory/member-box services are fixtures; SQL not executed, tooltip Tempcode is synthetic. No actual users/groups/privacy/access/profile/member-box hook/native CMS/Tempcode compiler/install/FPM/browser/JavaScript/security/performance acceptance. Existing nullable blank label, URL policy and raw limits preserved; #206.'), JSON_PRETTY_PRINT) . "\n";
+exit(count($failures) === 0 ? 0 : 1);

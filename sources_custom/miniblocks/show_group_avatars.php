@@ -17,11 +17,15 @@
     Parameters:
 
     order=date|random|username
-    group_id
+    param (group ID or name)
     limit
 */
 
 i_solemnly_declare(I_UNDERSTAND_SQL_INJECTION | I_UNDERSTAND_XSS | I_UNDERSTAND_PATH_INJECTION);
+
+if ((get_forum_type() != 'cns') || (!isset($GLOBALS['FORUM_DB']))) {
+    return;
+}
 
 $order = 'm_join_time DESC';
 if (isset($map['order'])) {
