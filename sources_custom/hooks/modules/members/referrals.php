@@ -41,7 +41,7 @@ class Hook_members_referrals
 
         $ret = array();
 
-        $ini_file = parse_ini_file(get_custom_file_base() . '/text_custom/referrals.txt', true);
+        $ini_file = get_referral_schemes();
 
         foreach ($ini_file as $ini_file_section_name => $ini_file_section) {
             if ($ini_file_section_name != 'global') {
@@ -99,7 +99,7 @@ class Hook_members_referrals
 
         $ret = array();
 
-        $ini_file = parse_ini_file(get_custom_file_base() . '/text_custom/referrals.txt', true);
+        $ini_file = get_referral_schemes();
 
         foreach ($ini_file as $ini_file_section_name => $ini_file_section) {
             if ($ini_file_section_name != 'global') {

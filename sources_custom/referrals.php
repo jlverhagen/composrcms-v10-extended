@@ -13,6 +13,34 @@
  * @package    referrals
  */
 
+/** Read configured sections safely, retaining legacy top-level global flags. */
+function get_referral_schemes()
+{
+    $path = get_custom_file_base() . '/text_custom/referrals.txt';
+    if ((!is_file($path)) || (!is_readable($path))) {
+        return array();
+    }
+    $parsed = @parse_ini_file($path, true);
+    if (!is_array($parsed)) {
+        return array();
+    }
+    $ret = array();
+    foreach ($parsed as $name => $section) {
+        if (is_array($section)) {
+            $ret[$name] = array_filter($section, function ($value) { return !is_array($value); });
+        }
+    }
+    foreach (array('visible_referrer_field', 'referrer_cookies', 'notify_if_join_but_no_referral') as $key) {
+        if ((isset($parsed[$key])) && (!is_array($parsed[$key])) && (!isset($ret['global'][$key]))) {
+            if (!isset($ret['global'])) {
+                $ret['global'] = array();
+            }
+            $ret['global'][$key] = $parsed[$key];
+        }
+    }
+    return $ret;
+}
+
 function get_referral_scheme_stats_for($referrer, $scheme_name, $raw = false)
 {
     $num_total_by_referrer = count($GLOBALS['FORUM_DB']->query_select('f_invites', array('DISTINCT i_email_address'), array('i_inviter' => $referrer)));
@@ -30,7 +58,10 @@ function get_referral_scheme_stats_for($referrer, $scheme_name, $raw = false)
 
 function assign_referral_awards($referee, $trigger)
 {
-    $ini_file = parse_ini_file(get_custom_file_base() . '/text_custom/referrals.txt', true);
+    $ini_file = get_referral_schemes();
+    if ($ini_file === array()) {
+        return;
+    }
 
     $referee_username = $GLOBALS['FORUM_DRIVER']->get_username($referee);
     $referee_displayname = $GLOBALS['FORUM_DRIVER']->get_username($referee, true);
@@ -447,7 +478,7 @@ function referrer_is_qualified($scheme, $member_id)
 function referrer_report_script($ret = false)
 {
     $scheme_name = get_param_string('scheme', 'standard_scheme');
-    $ini_file = parse_ini_file(get_custom_file_base() . '/text_custom/referrals.txt', true);
+    $ini_file = get_referral_schemes();
     if (!isset($ini_file[$scheme_name])) {
         warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
     }

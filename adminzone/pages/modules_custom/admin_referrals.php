@@ -75,8 +75,12 @@ class Module_admin_referrals
 
         if ($type == 'adjust' || $type == '_adjust') {
             $scheme = get_param_string('scheme');
-            $ini_file = parse_ini_file(get_custom_file_base() . '/text_custom/referrals.txt', true);
-            $scheme_title = $ini_file[$scheme]['title'];
+            require_code('referrals');
+            $ini_file = get_referral_schemes();
+            if (($scheme === 'global') || (!isset($ini_file[$scheme]))) {
+                warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+            }
+            $scheme_title = isset($ini_file[$scheme]['title']) ? $ini_file[$scheme]['title'] : $scheme;
 
             $this->title = get_screen_title('MANUALLY_ADJUST_SCHEME_SETTINGS', true, array(escape_html($scheme_title)));
 
