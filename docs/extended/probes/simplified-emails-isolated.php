@@ -20,7 +20,6 @@ function get_file_base() { return $GLOBALS['root']; }
 function cms_preg_replace_safe($pattern, $replace, $subject) { $ret = preg_replace($pattern, $replace, $subject); if ($ret === null) { throw new RuntimeException('fixture PCRE failed'); } return $ret; }
 function _local_ctype_hack($enter) {} // No locale mutation; only ASCII locale codes/charset are lowercased.
 function do_lang($name, $a = null, $b = null, $c = null, $lang = null, $error = true) { ck($name === 'dir', 'only language direction lookup: ' . $name); return ($lang ?? user_lang()) === 'AR' ? 'rtl' : 'ltr'; }
-function do_lang_tempcode($name, ...$args) { throw new RuntimeException('unexpected template language error: ' . $name); }
 function running_script($name) { return false; }
 function find_all_hooks($a, $b) { ck($a === 'systems' && $b === 'symbols', 'symbol hook discovery service'); return array(); }
 function attach_message(...$args) { throw new RuntimeException('unexpected compiler message'); }
