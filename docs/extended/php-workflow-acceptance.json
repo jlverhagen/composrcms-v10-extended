@@ -1893,7 +1893,17 @@
         }
       },
       "next_untested_registry_addon": "transcoder",
-      "maintenance_decisions_pending": {},
+      "maintenance_decisions_pending": {
+        "transcoder": {
+          "issue": 219,
+          "evidence": "php-w15-transcoder-diagnostic-2026-12-03.json",
+          "status": "diagnostic_only_not_reviewed",
+          "compatibility_accepted": false,
+          "decision": "pending owner case-by-case keep/exclude decision",
+          "recommendation": "exclude pending safe authenticated job-based replacement",
+          "production_changed": false
+        }
+      },
       "owner_exclusions": {
         "stress_test": {
           "issue": 214,

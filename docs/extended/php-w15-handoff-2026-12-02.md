@@ -1,6 +1,14 @@
 # W15 audit handoff - 2026-12-02
 
-## Current continuation update after Thumbnail editor (2026-12-03)
+## Current diagnostic update - Transcoder decision pending (2026-12-03)
+
+Core #219 awaits the owner case-by-case keep/exclude decision. Recommend excluding legacy transcoder maintained publication pending a safe authenticated job-based replacement. No production source/exclusion-policy changes yet; transcoder remains unselected and the next queue pointer.
+
+Passing diagnostic-only PHP8.2.36/8.3.37/8.4.28/8.5.13 run47174010547:108 assertions/44 captured-service cases,24 syntax checks. Unchanged queue source reproduces pass-through input deletion without delivery, failed input unlink before fail rename, and malformed callback path. Native non-scalar/missing-request errors reproduced. Standalone receiver/move and callback reach captured operations without an authentication adapter; callback writes/updates after no matching old media row. This is source/defect evidence, not live exploitability/security or passing compatibility acceptance. All shell/network/config/directory/file/DB/HTTP effects are inert; no encoder, downloads, native filesystem mutation, actual CMS bootstrap, live site/FPM/browser/media-quality acceptance. No transcoder package is built.
+
+Tested Core3f744cd8a3d009eac4a8d55c62d8eb99fc3a552b; Hub337338a4c5207eb17636442fef7d7f2b13fee3ec; Hub PR87 merged960f0027509298f52d1bd7f4d13a306ef7893bdc and main/audit synchronized. Evidence php-w15-transcoder-diagnostic-2026-12-03.json. Full unsigned reviewed candidate stays92 addons/4,509 payloads,6 selection tests. Pending70 production PHP paths/67 selection additions plus audio-template/viewer JS fixes. Alpha.26 assets preserved. No VPS/user-data/deletions/release/signing changes. Keep pointer transcoder until owner decision; do not silently exclude it or classify this diagnostic as a reviewed addon.
+
+## Previous continuation update after Thumbnail editor (2026-12-03)
 
 Thumbnail editor #218: guard missing/non-scalar request fields, invalid/nonpositive dimensions/scale and failed metadata/decode; normalize preview coordinates; crop helper now saves requested thumbnail rather than original (one production PHP file). PHP8.2.36/8.3.37/8.4.28/8.5.13 with native GD passes424 assertions/212 cases in80 fixture processes,16 PHP syntax checks and8 JS syntax checks.156 historical failed cases include124 native PHP diagnostics (repeated matrix cases, not distinct defects). Four identical9-payload TARs SHA256c710e2c7aa46172e4da7856fc96e581d2c062910239e76b6d716952fc9b4786f match full unsigned92-addon candidate /4,509source-matching payloads,6 selection tests. Hub PR86 merged34fdb514676447b7d1988247436d67cbf254b76b; main/audit synchronized.
 
