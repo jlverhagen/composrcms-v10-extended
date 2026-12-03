@@ -1,6 +1,14 @@
 # W15 selected-addon reconciliation, 2026-11-28
 
-## Current update - Transcoder excluded by owner (2026-12-03)
+## Current diagnostic update - Transifex decision pending (2026-12-03)
+
+Core #220 awaits owner's case-by-case keep/exclude decision. Recommend excluding the legacy Transifex integration pending supported APIv3/tx CLI replacement with Extended-owned configurable project/org. Source uses www.transifex.com/api/2, username/password credentials, ocproducts/team39268 and old response shapes. Official Transifex sources document v2 phase-out and current JSON:API/Bearer authentication; links are preserved in evidence/#220. This is source/documentation comparison, not a measured legacy provider HTTP status. No live provider operations attempted.
+
+Diagnostic-only run47176873730 succeeds on PHP8.2.36/8.3.37/8.4.28/8.5.13:120 assertions/68cases,24syntax checks;28 native diagnostic observations (repeated cases, not distinct defects) cover null decode, missing/malformed JSON/content, null language-list foreach and zero totals. Exact old GET/POST/PUT/DELETE transport captured with synthetic credentials. Actual source/registry/minimodule and exact page expression use isolated HTTP/CMS/cache/files/TAR services. No initializer scan/real bootstrap/project creation/upload/delete/download/translation overwrite/generated registry/provider/CMS/FPM/browser/security or full PHP compatibility acceptance. No transifex archive built; all6 production payloads unchanged. Larger generated-code/path/credential/overwrite/default/ownership issues logged #220.
+
+Tested Coreffddf816fd7f06cd17a98d491a1e5efedb3d8dbd; Hubbe23f9e878b0ea304e0d5087473cb749f02dfbcf; PR89 merged3587b8c5effb3d2fb5d3aad1746e661225eb4b63 and main/audit synchronized. Evidence php-w15-transifex-diagnostic-2026-12-03.json. Reviewed selection stays92addons/4,509payloads,6 selection tests. Pending70production PHP paths/67selection additions plus earlier audio-template/viewer JS fixes. No exclusion-policy change yet; pointer stays transifex until owner decision. Existing translations/source/data retained; no VPS/deletion/release/signing/alpha.26 changes.
+
+## Previous update - Transcoder excluded by owner (2026-12-03)
 
 Owner approved excluding transcoder from Extended and Extended Hub. Both standalone PHP endpoints, registry and complete transcoder/ server directory are blocked from Core addon export, Hub explicit/mixed/automatic exports and reviewed selection, installer inventories, staging/release package generation and package verification. Historical source and existing installations/data retained. No additional approval is needed to enforce this exclusion. Core #219 now tracks a potential authenticated, job-identity-based data-preserving replacement; the legacy addon is not accepted as compatible.
 

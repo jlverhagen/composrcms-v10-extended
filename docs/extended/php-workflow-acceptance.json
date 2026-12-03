@@ -1893,7 +1893,17 @@
         }
       },
       "next_untested_registry_addon": "transifex",
-      "maintenance_decisions_pending": {},
+      "maintenance_decisions_pending": {
+        "transifex": {
+          "issue": 220,
+          "evidence": "php-w15-transifex-diagnostic-2026-12-03.json",
+          "status": "diagnostic_only_not_reviewed",
+          "compatibility_accepted": false,
+          "decision": "pending owner case-by-case keep/exclude decision",
+          "recommendation": "exclude pending supported API/CLI replacement",
+          "production_changed": false
+        }
+      },
       "owner_exclusions": {
         "stress_test": {
           "issue": 214,
