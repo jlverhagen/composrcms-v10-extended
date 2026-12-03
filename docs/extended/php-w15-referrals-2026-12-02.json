@@ -1,0 +1,633 @@
+{
+  "addon": "referrals",
+  "date": "2026-12-02",
+  "issue": 199,
+  "functional_followup": 198,
+  "source_checkpoint": "d3a70a87f9077964b88045765776c1f1f9a83946",
+  "verified_source_commit": "4bc378b60972ae9dccd0458cf7720ca126f10ba4",
+  "status": "bounded_php_pass_with_safe_ini_globals_dependency_and_admin_guards",
+  "source_files_changed": 7,
+  "changed_production_files": [
+    "sources_custom/hooks/systems/addon_registry/referrals.php",
+    "sources_custom/cns_join.php",
+    "sources_custom/referrals.php",
+    "sources_custom/hooks/systems/page_groupings/referrals.php",
+    "sources_custom/hooks/modules/members/referrals.php",
+    "adminzone/pages/modules_custom/admin_referrals.php",
+    "sources_custom/hooks/systems/startup/referrals.php"
+  ],
+  "changes": [
+    "Safe section/scalar INI loader; missing/malformed/unreadable configuration returns empty array.",
+    "Documented [global] flags honored, legacy top-level flags retained.",
+    "Conversr dependency corrected to cns_forum.",
+    "Backfill skips global section; no historical rows are deleted or migrated.",
+    "Invalid/global admin schemes produce controlled missing-resource error; optional title falls back to scheme name."
+  ],
+  "payload_inventory": {
+    "total": 17,
+    "php": 12,
+    "png": 2,
+    "config": 1,
+    "language": 1,
+    "comcode": 1,
+    "total_bytes": 79901
+  },
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "assertions": 1204,
+  "cases": 456,
+  "syntax_checks": 72,
+  "transformed_syntax_checks": 12,
+  "syntax_scope": "12 addon PHP payloads, probe, five actual Core support files:18 per runtime; three generated stock override outputs separately syntax checked per runtime.",
+  "baseline_failed_cases": 72,
+  "baseline_php_diagnostics": 56,
+  "passing_diagnostics": [],
+  "passing_native_and_package_stderr": "empty, asserted by runner",
+  "icon_decodes": 8,
+  "pillow_version": "11.1.0",
+  "reference_icons": [
+    {
+      "path": "themes/default/images_custom/icons/24x24/menu/referrals.png",
+      "size": [
+        24,
+        24
+      ],
+      "rgba_sha256": "3b7ce273bb374bb80d0fcd42cb94fd6bd26b8b09da2f2a7f7f38a8c0e8a4110f"
+    },
+    {
+      "path": "themes/default/images_custom/icons/48x48/menu/referrals.png",
+      "size": [
+        48,
+        48
+      ],
+      "rgba_sha256": "076565e6bd3107773f8211a1b03447412f0051f2358155de4d67c7eed8da3e58"
+    }
+  ],
+  "package_payload_files": 17,
+  "four_packages_identical": true,
+  "package_sha256": "9e5ebbda710f7f843a383e451ed5f041aabcee68020dbf93e0f30a90c7b7812e",
+  "audited_tar_matches_full_candidate_identity": true,
+  "probes": [
+    "docs/extended/probes/referrals-isolated.php",
+    "hub:hub/tests/run_referrals_audit.py"
+  ],
+  "limits": "Actual addon helpers/hooks/registry/admin report/adjustment code with native disposable INI files and selected actual Core override helper/notification-parent declarations. DB/forum/config/language/URL/form/Tempcode/cookie/notification/CSV/permission services are captured fixtures; SQL is not executed. Transformed stock join/usergroup/cart source is syntax-checked separately, not installed or executed as real workflows. Endpoint contract is static only. No real registrations/payments/points/cookies/mail/SQL/override loader/CMS/install/FPM/browser/report-count/qualification/CSV quoting/security/privacy correctness acceptance. Larger lifecycle/report/stat/SQL concerns remain #198.",
+  "deferred_findings": [
+    "Wrong q_referee/referrer statistics selector remains unchanged; fixture validates call shape, not correct referral totals.",
+    "Report uses forum DB for site-owned qualification count and estimated pagination; no SQL execution/accuracy acceptance.",
+    "Shopping SQL OR grouping/legacy statuses/false per-product rule and AND/group semantics remain unchanged.",
+    "Payment/registration/award replay, cookie/URL consent lifecycle, report privacy/CSV protections and override loader integration remain #198.",
+    "Existing historical global qualification rows are not migrated/deleted."
+  ],
+  "ci": {
+    "run_id": 47020019072,
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47020019072",
+    "event": "pull_request",
+    "hub_pr": 75,
+    "hub_tested_head": "db3dce9fcf8500da753429cad8f5bee6ea9784b1",
+    "hub_merge": "8fe23b29d63f0f31d12a3f22bd6b1940342f922a",
+    "runtimes": [
+      {
+        "php": "8.2.36",
+        "checks": 301,
+        "cases": 114,
+        "failures": [],
+        "images": [
+          {
+            "path": "themes/default/images_custom/icons/24x24/menu/referrals.png",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "path": "themes/default/images_custom/icons/48x48/menu/referrals.png",
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "baseline": false,
+        "limits": "Actual addon helpers/hooks/registry/admin report/adjustment code with native disposable INI files and selected actual Core override helper/notification-parent declarations. DB/forum/config/language/URL/form/Tempcode/cookie/notification/CSV/permission services are captured fixtures; SQL is not executed. Transformed stock join/usergroup/cart source is syntax-checked separately, not installed or executed as real workflows. Endpoint contract is static only. No real registrations/payments/points/cookies/mail/SQL/override loader/CMS/install/FPM/browser/report-count/qualification/CSV quoting/security/privacy correctness acceptance. Larger lifecycle/report/stat/SQL concerns remain #198.",
+        "baseline_failures": [
+          {
+            "case": "registry",
+            "error": "RuntimeException: current Conversr dependency"
+          },
+          {
+            "case": "install [\"cns\",null]",
+            "error": "RuntimeException: only real schemes backfilled"
+          },
+          {
+            "case": "invalid config missing awards",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.2/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing members",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.2/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing install",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.2/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing join",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.2/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing startup",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.2/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config malformed awards",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.2/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed members",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.2/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed menu",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.2/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed install",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.2/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed join",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.2/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed startup",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.2/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "global cookie flag",
+            "error": "RuntimeException: documented global cookie disable honored"
+          },
+          {
+            "case": "join transformations",
+            "error": "RuntimeException: global hidden field honored"
+          },
+          {
+            "case": "admin scheme absent",
+            "error": "ErrorException: Undefined array key \"absent\""
+          },
+          {
+            "case": "admin scheme global",
+            "error": "ErrorException: Undefined array key \"title\""
+          },
+          {
+            "case": "admin scheme untitled",
+            "error": "ErrorException: Undefined array key \"title\""
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/referrals.php",
+          "sources_custom/cns_join.php",
+          "sources_custom/referrals.php",
+          "sources_custom/hooks/systems/page_groupings/referrals.php",
+          "sources_custom/hooks/modules/members/referrals.php",
+          "adminzone/pages/modules_custom/admin_referrals.php",
+          "sources_custom/hooks/systems/startup/referrals.php"
+        ],
+        "transformed_syntax_checks": 3,
+        "pillow_version": "11.1.0",
+        "decoded_assets": [
+          {
+            "path": "themes/default/images_custom/icons/24x24/menu/referrals.png",
+            "size": [
+              24,
+              24
+            ],
+            "rgba_sha256": "3b7ce273bb374bb80d0fcd42cb94fd6bd26b8b09da2f2a7f7f38a8c0e8a4110f"
+          },
+          {
+            "path": "themes/default/images_custom/icons/48x48/menu/referrals.png",
+            "size": [
+              48,
+              48
+            ],
+            "rgba_sha256": "076565e6bd3107773f8211a1b03447412f0051f2358155de4d67c7eed8da3e58"
+          }
+        ],
+        "core_commit": "4bc378b60972ae9dccd0458cf7720ca126f10ba4",
+        "snapshot_mtime_epoch": 1796264879,
+        "syntax_checks": 18,
+        "package_payloads": 17,
+        "package_sha256": "9e5ebbda710f7f843a383e451ed5f041aabcee68020dbf93e0f30a90c7b7812e",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "job_id": 143959075466
+      },
+      {
+        "php": "8.3.37",
+        "checks": 301,
+        "cases": 114,
+        "failures": [],
+        "images": [
+          {
+            "path": "themes/default/images_custom/icons/24x24/menu/referrals.png",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "path": "themes/default/images_custom/icons/48x48/menu/referrals.png",
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "baseline": false,
+        "limits": "Actual addon helpers/hooks/registry/admin report/adjustment code with native disposable INI files and selected actual Core override helper/notification-parent declarations. DB/forum/config/language/URL/form/Tempcode/cookie/notification/CSV/permission services are captured fixtures; SQL is not executed. Transformed stock join/usergroup/cart source is syntax-checked separately, not installed or executed as real workflows. Endpoint contract is static only. No real registrations/payments/points/cookies/mail/SQL/override loader/CMS/install/FPM/browser/report-count/qualification/CSV quoting/security/privacy correctness acceptance. Larger lifecycle/report/stat/SQL concerns remain #198.",
+        "baseline_failures": [
+          {
+            "case": "registry",
+            "error": "RuntimeException: current Conversr dependency"
+          },
+          {
+            "case": "install [\"cns\",null]",
+            "error": "RuntimeException: only real schemes backfilled"
+          },
+          {
+            "case": "invalid config missing awards",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.3/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing members",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.3/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing install",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.3/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing join",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.3/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing startup",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.3/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config malformed awards",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.3/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed members",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.3/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed menu",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.3/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed install",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.3/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed join",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.3/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed startup",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.3/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "global cookie flag",
+            "error": "RuntimeException: documented global cookie disable honored"
+          },
+          {
+            "case": "join transformations",
+            "error": "RuntimeException: global hidden field honored"
+          },
+          {
+            "case": "admin scheme absent",
+            "error": "ErrorException: Undefined array key \"absent\""
+          },
+          {
+            "case": "admin scheme global",
+            "error": "ErrorException: Undefined array key \"title\""
+          },
+          {
+            "case": "admin scheme untitled",
+            "error": "ErrorException: Undefined array key \"title\""
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/referrals.php",
+          "sources_custom/cns_join.php",
+          "sources_custom/referrals.php",
+          "sources_custom/hooks/systems/page_groupings/referrals.php",
+          "sources_custom/hooks/modules/members/referrals.php",
+          "adminzone/pages/modules_custom/admin_referrals.php",
+          "sources_custom/hooks/systems/startup/referrals.php"
+        ],
+        "transformed_syntax_checks": 3,
+        "pillow_version": "11.1.0",
+        "decoded_assets": [
+          {
+            "path": "themes/default/images_custom/icons/24x24/menu/referrals.png",
+            "size": [
+              24,
+              24
+            ],
+            "rgba_sha256": "3b7ce273bb374bb80d0fcd42cb94fd6bd26b8b09da2f2a7f7f38a8c0e8a4110f"
+          },
+          {
+            "path": "themes/default/images_custom/icons/48x48/menu/referrals.png",
+            "size": [
+              48,
+              48
+            ],
+            "rgba_sha256": "076565e6bd3107773f8211a1b03447412f0051f2358155de4d67c7eed8da3e58"
+          }
+        ],
+        "core_commit": "4bc378b60972ae9dccd0458cf7720ca126f10ba4",
+        "snapshot_mtime_epoch": 1796264879,
+        "syntax_checks": 18,
+        "package_payloads": 17,
+        "package_sha256": "9e5ebbda710f7f843a383e451ed5f041aabcee68020dbf93e0f30a90c7b7812e",
+        "published": false,
+        "job_id": 143959075099
+      },
+      {
+        "php": "8.4.28",
+        "checks": 301,
+        "cases": 114,
+        "failures": [],
+        "images": [
+          {
+            "path": "themes/default/images_custom/icons/24x24/menu/referrals.png",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "path": "themes/default/images_custom/icons/48x48/menu/referrals.png",
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "baseline": false,
+        "limits": "Actual addon helpers/hooks/registry/admin report/adjustment code with native disposable INI files and selected actual Core override helper/notification-parent declarations. DB/forum/config/language/URL/form/Tempcode/cookie/notification/CSV/permission services are captured fixtures; SQL is not executed. Transformed stock join/usergroup/cart source is syntax-checked separately, not installed or executed as real workflows. Endpoint contract is static only. No real registrations/payments/points/cookies/mail/SQL/override loader/CMS/install/FPM/browser/report-count/qualification/CSV quoting/security/privacy correctness acceptance. Larger lifecycle/report/stat/SQL concerns remain #198.",
+        "baseline_failures": [
+          {
+            "case": "registry",
+            "error": "RuntimeException: current Conversr dependency"
+          },
+          {
+            "case": "install [\"cns\",null]",
+            "error": "RuntimeException: only real schemes backfilled"
+          },
+          {
+            "case": "invalid config missing awards",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.4/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing members",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.4/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing install",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.4/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing join",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.4/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing startup",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.4/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config malformed awards",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.4/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed members",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.4/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed menu",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.4/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed install",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.4/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed join",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.4/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed startup",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.4/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "global cookie flag",
+            "error": "RuntimeException: documented global cookie disable honored"
+          },
+          {
+            "case": "join transformations",
+            "error": "RuntimeException: global hidden field honored"
+          },
+          {
+            "case": "admin scheme absent",
+            "error": "ErrorException: Undefined array key \"absent\""
+          },
+          {
+            "case": "admin scheme global",
+            "error": "ErrorException: Undefined array key \"title\""
+          },
+          {
+            "case": "admin scheme untitled",
+            "error": "ErrorException: Undefined array key \"title\""
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/referrals.php",
+          "sources_custom/cns_join.php",
+          "sources_custom/referrals.php",
+          "sources_custom/hooks/systems/page_groupings/referrals.php",
+          "sources_custom/hooks/modules/members/referrals.php",
+          "adminzone/pages/modules_custom/admin_referrals.php",
+          "sources_custom/hooks/systems/startup/referrals.php"
+        ],
+        "transformed_syntax_checks": 3,
+        "pillow_version": "11.1.0",
+        "decoded_assets": [
+          {
+            "path": "themes/default/images_custom/icons/24x24/menu/referrals.png",
+            "size": [
+              24,
+              24
+            ],
+            "rgba_sha256": "3b7ce273bb374bb80d0fcd42cb94fd6bd26b8b09da2f2a7f7f38a8c0e8a4110f"
+          },
+          {
+            "path": "themes/default/images_custom/icons/48x48/menu/referrals.png",
+            "size": [
+              48,
+              48
+            ],
+            "rgba_sha256": "076565e6bd3107773f8211a1b03447412f0051f2358155de4d67c7eed8da3e58"
+          }
+        ],
+        "core_commit": "4bc378b60972ae9dccd0458cf7720ca126f10ba4",
+        "snapshot_mtime_epoch": 1796264879,
+        "syntax_checks": 18,
+        "package_payloads": 17,
+        "package_sha256": "9e5ebbda710f7f843a383e451ed5f041aabcee68020dbf93e0f30a90c7b7812e",
+        "published": false,
+        "job_id": 143959075485
+      },
+      {
+        "php": "8.5.13",
+        "checks": 301,
+        "cases": 114,
+        "failures": [],
+        "images": [
+          {
+            "path": "themes/default/images_custom/icons/24x24/menu/referrals.png",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "path": "themes/default/images_custom/icons/48x48/menu/referrals.png",
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "baseline": false,
+        "limits": "Actual addon helpers/hooks/registry/admin report/adjustment code with native disposable INI files and selected actual Core override helper/notification-parent declarations. DB/forum/config/language/URL/form/Tempcode/cookie/notification/CSV/permission services are captured fixtures; SQL is not executed. Transformed stock join/usergroup/cart source is syntax-checked separately, not installed or executed as real workflows. Endpoint contract is static only. No real registrations/payments/points/cookies/mail/SQL/override loader/CMS/install/FPM/browser/report-count/qualification/CSV quoting/security/privacy correctness acceptance. Larger lifecycle/report/stat/SQL concerns remain #198.",
+        "baseline_failures": [
+          {
+            "case": "registry",
+            "error": "RuntimeException: current Conversr dependency"
+          },
+          {
+            "case": "install [\"cns\",null]",
+            "error": "RuntimeException: only real schemes backfilled"
+          },
+          {
+            "case": "invalid config missing awards",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.5/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing members",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.5/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing install",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.5/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing join",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.5/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config missing startup",
+            "error": "ErrorException: parse_ini_file(/checkpoint/results/8.5/referrals/baseline-state/config/text_custom/referrals.txt): Failed to open stream: No such file or directory"
+          },
+          {
+            "case": "invalid config malformed awards",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.5/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed members",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.5/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed menu",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.5/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed install",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.5/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed join",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.5/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "invalid config malformed startup",
+            "error": "ErrorException: syntax error, unexpected end of file, expecting ']' in /checkpoint/results/8.5/referrals/baseline-state/config/text_custom/referrals.txt on line 1\n"
+          },
+          {
+            "case": "global cookie flag",
+            "error": "RuntimeException: documented global cookie disable honored"
+          },
+          {
+            "case": "join transformations",
+            "error": "RuntimeException: global hidden field honored"
+          },
+          {
+            "case": "admin scheme absent",
+            "error": "ErrorException: Undefined array key \"absent\""
+          },
+          {
+            "case": "admin scheme global",
+            "error": "ErrorException: Undefined array key \"title\""
+          },
+          {
+            "case": "admin scheme untitled",
+            "error": "ErrorException: Undefined array key \"title\""
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/referrals.php",
+          "sources_custom/cns_join.php",
+          "sources_custom/referrals.php",
+          "sources_custom/hooks/systems/page_groupings/referrals.php",
+          "sources_custom/hooks/modules/members/referrals.php",
+          "adminzone/pages/modules_custom/admin_referrals.php",
+          "sources_custom/hooks/systems/startup/referrals.php"
+        ],
+        "transformed_syntax_checks": 3,
+        "pillow_version": "11.1.0",
+        "decoded_assets": [
+          {
+            "path": "themes/default/images_custom/icons/24x24/menu/referrals.png",
+            "size": [
+              24,
+              24
+            ],
+            "rgba_sha256": "3b7ce273bb374bb80d0fcd42cb94fd6bd26b8b09da2f2a7f7f38a8c0e8a4110f"
+          },
+          {
+            "path": "themes/default/images_custom/icons/48x48/menu/referrals.png",
+            "size": [
+              48,
+              48
+            ],
+            "rgba_sha256": "076565e6bd3107773f8211a1b03447412f0051f2358155de4d67c7eed8da3e58"
+          }
+        ],
+        "core_commit": "4bc378b60972ae9dccd0458cf7720ca126f10ba4",
+        "snapshot_mtime_epoch": 1796264879,
+        "syntax_checks": 18,
+        "package_payloads": 17,
+        "package_sha256": "9e5ebbda710f7f843a383e451ed5f041aabcee68020dbf93e0f30a90c7b7812e",
+        "published": false,
+        "job_id": 143959075460
+      }
+    ]
+  },
+  "full_unsigned_candidate": {
+    "addons": 83,
+    "payloads": 4452,
+    "selection_tests": 6,
+    "catalogue_sha256": "111e47db14622be511da6fe9f7a7121fad09df1e02b1fe7e86cb5fc1daa0bc6d",
+    "signed": false
+  },
+  "pending_consolidated": {
+    "production_php_paths": 57,
+    "selection_additions": 58,
+    "other_fixes": "Prior MediaElement audio-template and PDF viewer JS option."
+  },
+  "queue_reconciliation": "related_members already reviewed/selected; next untested registry entry is remote_content_grabber.",
+  "next_untested_registry_addon": "remote_content_grabber",
+  "published": false,
+  "live_site_or_vps_changes": false
+}
