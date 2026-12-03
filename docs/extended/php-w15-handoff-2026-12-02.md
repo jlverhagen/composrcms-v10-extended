@@ -2,7 +2,15 @@
 
 Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **stress_test**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
-## Current continuation update after Stealr (2026-12-03)
+## Current diagnostic update - stress_test decision pending (2026-12-03)
+
+Core #214 remains open for the owner case-by-case keep/exclude decision. Recommend excluding this explicitly unmaintained bulk-data loader pending a disposable-instance generator rewrite. No production edits or publication-policy changes yet; source/data retained and stress_test is not in reviewed selection. Next pointer stays stress_test until decision.
+
+Diagnostic-only matrix run47140118262 passes PHP8.2.36/8.3.37/8.4.28/8.5.13:220 assertions/120 cases and12 syntax checks. Reproduces native mt_rand range failures at targets1/2, undefined fields with0/5 product fields, zero/negative-target captured mutations and field-ID/value mismatch. All effects captured by inert services; loader bootstrap never runs. This is defect evidence, not PHP/CMS/schema/stress/performance/security acceptance. Provisional2-file TAR is source-consistent across runtimes, SHA2564881d062a05715603ea3d1fa7e106d1c41df20ac45a05133081e782f91a3d97e; not ready-to-publish acceptance.
+
+Tested Core143b9cf2db18438b489df9757c582c9d8338d616; Hube269cb4782484ceba771340da2698e0ba0d7b6ab; Hub PR83 merged35ceca07bd7398c7320fc09ebb264009959dd425 and main/audit synchronized. Evidence php-w15-stress-test-diagnostic-2026-12-03.json. Reviewed selection remains90 addons/4,482 payloads. Pending batch remains68 production PHP paths/65 selection additions plus audio-template/viewer JS corrections. No release/signing/alpha.26/VPS/user-data/deletion changes.
+
+## Previous continuation update after Stealr (2026-12-03)
 
 Stealr #213: guard unsupported contexts/nonpositive victim counts/empty group/null random result; support ID and legacy-name groups and cns_forum dependency (two production PHP files). PHP8.2–8.5 passes3,540 assertions/532 cases,32 syntax checks;84 historical failed cases include64 native PHP errors/warnings. Four identical7-payload TARs match full unsigned90-addon candidate (4,482 payloads,6 selection tests). Hub PR82 mergedf80010e51481a7d3129d82ed08c5d8a78a75727a; main/audit synchronized. Actual addon/extracted Core conventional group helper in fixture namespace; clock/config/SQL/forum/points/language/topics/notifications captured, implicit/probation/LDAP disabled. No real balances/SQL/cron/groups/messages/CMS/install/FPM/browser/authorization/security/economy/lifecycle acceptance. Existing watermark/timestamp collision/recipientless charge/negative amount policy explicitly preserved, not accepted; #212 open. Pending68 production PHP paths/65 selection additions plus audio-template/viewer JS fixes. Next stress_test. Evidence `php-w15-stealr-2026-12-03.json`, tested Core `d350c30eb0c09e178069ae1d2213f6a15caae5b4`, tested Hub `b4e6fdb3fc6bba1c492dd203c1e3f33ef1832598`.
 

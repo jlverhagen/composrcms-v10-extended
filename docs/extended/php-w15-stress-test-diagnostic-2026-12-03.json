@@ -1,0 +1,276 @@
+{
+  "date": "2026-12-03",
+  "addon": "stress_test",
+  "issue": 214,
+  "status": "diagnostic_only_pending_owner_decision",
+  "compatibility_accepted": false,
+  "publication": "Not added to reviewed selection; no exclusion policy change pending owner case-by-case decision.",
+  "recommendation": "Exclude from maintained Extended and Extended Hub publication pending a disposable-instance generator rewrite. Preserve historical source and existing data.",
+  "reviewed_selection": {
+    "addons": 90,
+    "payload_files": 4482,
+    "changed": false
+  },
+  "pending_consolidated_release": {
+    "production_php_paths": 68,
+    "addon_additions": 65,
+    "other": "Earlier audio-template and PDF viewer JS corrections; alpha.26 assets preserved."
+  },
+  "source": {
+    "production_changed": false,
+    "payload_sha256": {
+      "data_custom/stress_test_loader.php": "c50a04dfc33cb087e1f9e6d8faa2a51315d9d36152cda0d0181d104c835e155d",
+      "sources_custom/hooks/systems/addon_registry/stress_test.php": "ffb902c99c4f9206b47bfd0dcfbdb67a142fee5d5a681a63bca5abfe3f0f785d"
+    }
+  },
+  "findings": [
+    "Registry explicitly says not maintained across versions and may take days.",
+    "Loader changes settings and seeds many modules with fixed-ID/schema assumptions; no real loader run performed.",
+    "Targets 1 and 2 reach native mt_rand invalid ranges after captured partial work.",
+    "Missing products catalogue fields reach undefined array offsets after captured partial work.",
+    "Zero/negative requested counts still capture settings and unconditional creation calls.",
+    "Shopping cart product values use catalogue field IDs rather than entry values."
+  ],
+  "verification": {
+    "core_commit": "143b9cf2db18438b489df9757c582c9d8338d616",
+    "hub_commit": "e269cb4782484ceba771340da2698e0ba0d7b6ab",
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47140118262",
+    "status": "diagnostic harness successful; addon remains unsupported and not accepted",
+    "hub_merge_commit": "35ceca07bd7398c7320fc09ebb264009959dd425",
+    "hub_pr": 83,
+    "assertions_total": 220,
+    "diagnostic_cases_total": 120,
+    "syntax_checks_total": 12,
+    "runtime_results": [
+      {
+        "php": "8.4.28",
+        "assertions": 55,
+        "diagnostic_cases": 30,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "target": -1,
+            "settings_and_creation_calls": 7,
+            "kind": "nonpositive target still mutates captured state"
+          },
+          {
+            "target": 0,
+            "settings_and_creation_calls": 7,
+            "kind": "nonpositive target still mutates captured state"
+          },
+          {
+            "target": 1,
+            "partial_calls_before_failure": 8,
+            "error": "ValueError: mt_rand(): Argument #2 ($max) must be greater than or equal to argument #1 ($min)"
+          },
+          {
+            "target": 2,
+            "partial_calls_before_failure": 23,
+            "error": "ValueError: mt_rand(): Argument #2 ($max) must be greater than or equal to argument #1 ($min)"
+          },
+          {
+            "field_count": 0,
+            "partial_calls_before_failure": 121,
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "field_count": 5,
+            "partial_calls_before_failure": 121,
+            "error": "ErrorException: Undefined array key 5"
+          },
+          {
+            "target": 3,
+            "captured_effects": 133,
+            "kind": "synthetic service run only, no schema/API correctness"
+          }
+        ],
+        "maintenance_decision": "pending_owner_case_by_case",
+        "compatibility_accepted": false,
+        "limits": "Only token-extracted unchanged do_work/random helper bodies and registry. CLI exit becomes fixture exception; all configuration/DB/create/points/notification/zone/file/API effects are inert services with synthetic IDs/rows. Loader bootstrap never invoked. No real CMS/schema/SQL/data/permissions/seed correctness/FPM/browser/stress/load/performance or full PHP compatibility acceptance. Expected errors establish defects, not a passing addon.",
+        "core_commit": "143b9cf2db18438b489df9757c582c9d8338d616",
+        "snapshot_mtime_epoch": 1796312013,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "unchanged_from": "feb2c44e1776ab0d36c9e7ad5057e29c38ffb0d9",
+        "changed_payloads": [],
+        "package_sha256": "4881d062a05715603ea3d1fa7e106d1c41df20ac45a05133081e782f91a3d97e",
+        "published": false,
+        "reviewed_selection_unchanged": true,
+        "package_scope": "diagnostic archive consistency only; not ready-to-publish acceptance"
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 55,
+        "diagnostic_cases": 30,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "target": -1,
+            "settings_and_creation_calls": 7,
+            "kind": "nonpositive target still mutates captured state"
+          },
+          {
+            "target": 0,
+            "settings_and_creation_calls": 7,
+            "kind": "nonpositive target still mutates captured state"
+          },
+          {
+            "target": 1,
+            "partial_calls_before_failure": 8,
+            "error": "ValueError: mt_rand(): Argument #2 ($max) must be greater than or equal to argument #1 ($min)"
+          },
+          {
+            "target": 2,
+            "partial_calls_before_failure": 23,
+            "error": "ValueError: mt_rand(): Argument #2 ($max) must be greater than or equal to argument #1 ($min)"
+          },
+          {
+            "field_count": 0,
+            "partial_calls_before_failure": 121,
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "field_count": 5,
+            "partial_calls_before_failure": 121,
+            "error": "ErrorException: Undefined array key 5"
+          },
+          {
+            "target": 3,
+            "captured_effects": 133,
+            "kind": "synthetic service run only, no schema/API correctness"
+          }
+        ],
+        "maintenance_decision": "pending_owner_case_by_case",
+        "compatibility_accepted": false,
+        "limits": "Only token-extracted unchanged do_work/random helper bodies and registry. CLI exit becomes fixture exception; all configuration/DB/create/points/notification/zone/file/API effects are inert services with synthetic IDs/rows. Loader bootstrap never invoked. No real CMS/schema/SQL/data/permissions/seed correctness/FPM/browser/stress/load/performance or full PHP compatibility acceptance. Expected errors establish defects, not a passing addon.",
+        "core_commit": "143b9cf2db18438b489df9757c582c9d8338d616",
+        "snapshot_mtime_epoch": 1796312013,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "unchanged_from": "feb2c44e1776ab0d36c9e7ad5057e29c38ffb0d9",
+        "changed_payloads": [],
+        "package_sha256": "4881d062a05715603ea3d1fa7e106d1c41df20ac45a05133081e782f91a3d97e",
+        "published": false,
+        "reviewed_selection_unchanged": true,
+        "package_scope": "diagnostic archive consistency only; not ready-to-publish acceptance"
+      },
+      {
+        "php": "8.2.36",
+        "assertions": 55,
+        "diagnostic_cases": 30,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "target": -1,
+            "settings_and_creation_calls": 7,
+            "kind": "nonpositive target still mutates captured state"
+          },
+          {
+            "target": 0,
+            "settings_and_creation_calls": 7,
+            "kind": "nonpositive target still mutates captured state"
+          },
+          {
+            "target": 1,
+            "partial_calls_before_failure": 8,
+            "error": "ValueError: mt_rand(): Argument #2 ($max) must be greater than or equal to argument #1 ($min)"
+          },
+          {
+            "target": 2,
+            "partial_calls_before_failure": 23,
+            "error": "ValueError: mt_rand(): Argument #2 ($max) must be greater than or equal to argument #1 ($min)"
+          },
+          {
+            "field_count": 0,
+            "partial_calls_before_failure": 121,
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "field_count": 5,
+            "partial_calls_before_failure": 121,
+            "error": "ErrorException: Undefined array key 5"
+          },
+          {
+            "target": 3,
+            "captured_effects": 133,
+            "kind": "synthetic service run only, no schema/API correctness"
+          }
+        ],
+        "maintenance_decision": "pending_owner_case_by_case",
+        "compatibility_accepted": false,
+        "limits": "Only token-extracted unchanged do_work/random helper bodies and registry. CLI exit becomes fixture exception; all configuration/DB/create/points/notification/zone/file/API effects are inert services with synthetic IDs/rows. Loader bootstrap never invoked. No real CMS/schema/SQL/data/permissions/seed correctness/FPM/browser/stress/load/performance or full PHP compatibility acceptance. Expected errors establish defects, not a passing addon.",
+        "core_commit": "143b9cf2db18438b489df9757c582c9d8338d616",
+        "snapshot_mtime_epoch": 1796312013,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "unchanged_from": "feb2c44e1776ab0d36c9e7ad5057e29c38ffb0d9",
+        "changed_payloads": [],
+        "package_sha256": "4881d062a05715603ea3d1fa7e106d1c41df20ac45a05133081e782f91a3d97e",
+        "published": false,
+        "reviewed_selection_unchanged": true,
+        "package_scope": "diagnostic archive consistency only; not ready-to-publish acceptance"
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 55,
+        "diagnostic_cases": 30,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "target": -1,
+            "settings_and_creation_calls": 7,
+            "kind": "nonpositive target still mutates captured state"
+          },
+          {
+            "target": 0,
+            "settings_and_creation_calls": 7,
+            "kind": "nonpositive target still mutates captured state"
+          },
+          {
+            "target": 1,
+            "partial_calls_before_failure": 8,
+            "error": "ValueError: mt_rand(): Argument #2 ($max) must be greater than or equal to argument #1 ($min)"
+          },
+          {
+            "target": 2,
+            "partial_calls_before_failure": 23,
+            "error": "ValueError: mt_rand(): Argument #2 ($max) must be greater than or equal to argument #1 ($min)"
+          },
+          {
+            "field_count": 0,
+            "partial_calls_before_failure": 121,
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "field_count": 5,
+            "partial_calls_before_failure": 121,
+            "error": "ErrorException: Undefined array key 5"
+          },
+          {
+            "target": 3,
+            "captured_effects": 133,
+            "kind": "synthetic service run only, no schema/API correctness"
+          }
+        ],
+        "maintenance_decision": "pending_owner_case_by_case",
+        "compatibility_accepted": false,
+        "limits": "Only token-extracted unchanged do_work/random helper bodies and registry. CLI exit becomes fixture exception; all configuration/DB/create/points/notification/zone/file/API effects are inert services with synthetic IDs/rows. Loader bootstrap never invoked. No real CMS/schema/SQL/data/permissions/seed correctness/FPM/browser/stress/load/performance or full PHP compatibility acceptance. Expected errors establish defects, not a passing addon.",
+        "core_commit": "143b9cf2db18438b489df9757c582c9d8338d616",
+        "snapshot_mtime_epoch": 1796312013,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "unchanged_from": "feb2c44e1776ab0d36c9e7ad5057e29c38ffb0d9",
+        "changed_payloads": [],
+        "package_sha256": "4881d062a05715603ea3d1fa7e106d1c41df20ac45a05133081e782f91a3d97e",
+        "published": false,
+        "reviewed_selection_unchanged": true,
+        "package_scope": "diagnostic archive consistency only; not ready-to-publish acceptance"
+      }
+    ]
+  },
+  "limits": "Diagnostic-only token-extracted unchanged do_work/random helpers and registry. Loader top-level/bootstrap never executed. All configuration/DB/create/points/notification/zone/file effects use inert services. No real CMS/SQL/schema/data/permissions/FPM/browser/stress/load/performance/security or full PHP compatibility acceptance. Expected defects are observations, not a passing addon.",
+  "harness_corrections": [
+    "First run omitted get_charset adapter in CLI rejection path; completed fixture adapter only, no production correction."
+  ],
+  "live_operations": "None. No VPS/user-data/deletion/release/signing/alpha.26 changes."
+}
