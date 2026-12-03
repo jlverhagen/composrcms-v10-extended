@@ -1862,16 +1862,15 @@
           "limits": "Actual registry/config/cron and extracted Core cns_get_group_members_raw in fixture namespace. Clock/config/SQL/forum/points/language/topic/notification services are captured; conventional primary/secondary membership executes with fixture rows, implicit/probation/LDAP disabled. Context/selection/query guards and ID/legacy group support corrected. No real balances/SQL/cron/groups/messages/native CMS/install/FPM/browser/security/authorization/points economy/lifecycle acceptance. Existing watermark/zero fallback/timestamp collision/recipientless charges/raw negative amount policy preserved; Core #212; retained."
         }
       },
-      "next_untested_registry_addon": "stress_test",
-      "maintenance_decisions_pending": {
+      "next_untested_registry_addon": "tester",
+      "maintenance_decisions_pending": {},
+      "owner_exclusions": {
         "stress_test": {
           "issue": 214,
-          "evidence": "php-w15-stress-test-diagnostic-2026-12-03.json",
-          "status": "diagnostic_only_not_reviewed",
-          "compatibility_accepted": false,
-          "decision": "pending owner case-by-case keep/exclude decision",
-          "recommendation": "exclude pending disposable-instance rewrite",
-          "production_changed": false
+          "evidence": "php-w15-stress-test-exclusion-2026-12-03.json",
+          "decision": "owner excluded from maintained Extended and Hub publication",
+          "source_and_data_retained": true,
+          "compatibility_accepted": false
         }
       }
     },

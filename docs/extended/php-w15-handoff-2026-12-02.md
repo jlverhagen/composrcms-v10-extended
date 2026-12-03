@@ -1,8 +1,16 @@
 # W15 audit handoff - 2026-12-02
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **stress_test**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+## Current update - stress_test excluded by owner (2026-12-03)
 
-## Current diagnostic update - stress_test decision pending (2026-12-03)
+Owner approved exclusion from Extended and Extended Hub. Both payloads are blocked from Core addon export, Hub explicit/mixed/automatic export and reviewed selection, installer inventories, staging/package generation and verification. Retain historical source and existing installations/data. Core #214 now tracks a potential disposable-instance replacement; the legacy addon is not accepted as compatible. No additional approval is needed to enforce this decision.
+
+Passing PHP8.2.36/8.3.37/8.4.28/8.5.13 matrix run47141393111 checks publication policy (19 package/policy test methods per runtime),12 actual Core export fixture processes across four runtimes, and diagnostic defect reproduction (220 assertions/120 cases,12 source/probe syntax checks). No stress_test archive is generated. Only inert services and disposable package fixtures; no live CMS/SQL/FPM/browser/schema/stress/performance/security acceptance. Reviewed selection remains90 addons/4,482payloads; pending68 production PHP paths/65 selection additions plus audio-template/viewer JS fixes. Alpha.26 assets preserved; no VPS/data/deletion operations.
+
+Tested Corec4d58582594f29f81ec2fe229fd679bf0bf8391f; Hubcba52c242dee103dcd59aff32e8009713f8dfdbc; Hub PR84 mergeda8a9266a54913f862129ccc23f25e8c1cc334338 and main/audit synchronized. Evidence php-w15-stress-test-exclusion-2026-12-03.json. Next untested addon: tester. Earlier pending-decision notes below are historical and superseded.
+
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **tester**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+
+## Previous diagnostic update - stress_test decision pending (2026-12-03)
 
 Core #214 remains open for the owner case-by-case keep/exclude decision. Recommend excluding this explicitly unmaintained bulk-data loader pending a disposable-instance generator rewrite. No production edits or publication-policy changes yet; source/data retained and stress_test is not in reviewed selection. Next pointer stays stress_test until decision.
 
