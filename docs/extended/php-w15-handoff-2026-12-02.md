@@ -1,8 +1,12 @@
 # W15 audit handoff - 2026-12-02
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **remote_content_grabber**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **reported_content**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
-## Current continuation update after Referrals
+## Current continuation update after Remote content grabber
+
+Remote content grabber #201: normalize nullable content before regex (one production PHP file). PHP8.2–8.5 passes1,848 assertions/192 fixture cases,12 syntax checks and four identical2-payload TARs;4 historical null-subject diagnostics reproduced. Full unsigned84-addon candidate passes6 selection tests/4,454 source-matching payloads; target identity matches. Hub PR76 merged362de358fb125ce76d95d9c607119c4f1c9b972a; main/audit synchronized. Actual addon source with captured HTTP/DB/permission/sync services and native owned disposable files; no actual network/SQL/CMS/install/FPM/browser/provider/security, safe dry-run or migration acceptance. testing_mode file writes and broader filename/download/rewrite review remain #200; retained as developer utility. Pending58 production PHP paths/59 selection additions plus audio-template/viewer JS fixes. Next reported_content. Evidence `php-w15-remote-content-grabber-2026-12-02.json`, tested Core `883e9780a754ce301d2b4c717d37311e8cb7fb19`, tested Hub `a880d67e6204cc9b7d365cbe20373cfd646dff4d`. Evidence date uses America/Chicago Dec2 although CI is UTC Dec3.
+
+## Previous continuation update after Referrals
 
 `referrals` #199 is complete; larger counting/qualification/report/SQL/lifecycle/privacy work remains #198. Evidence `php-w15-referrals-2026-12-02.json`, tested Core `4bc378b60972ae9dccd0458cf7720ca126f10ba4`, evidence commit `c0af92642469f8ad783d992e917f779ed1ca4544`. Hub main/audit synchronized to `8fe23b29d63f0f31d12a3f22bd6b1940342f922a` (PR75). Reviewed83/4,452 payloads; pending57 production PHP paths/58 selection additions plus audio/viewer JS fixes. Automatic PR run47020019072 passes four PHP versions:1,204 assertions/456 fixture cases,72 source syntax checks plus12 generated override syntax checks, identical17-file TARs. Seven production PHP fixes cover safe INI/global flags/dependency/backfill/admin scheme boundaries. Native disposable INI and captured DB/forum/notification/cookie/CSV/Tempcode services; no actual SQL/CMS/registration/payment/points/notification/browser/privacy/security or report-count/qualification correctness acceptance. Existing bad global rows are not migrated or deleted. No release/alpha.26/VPS/site change. related_members already selected; next `remote_content_grabber`. Evidence date uses America/Chicago Dec2 although CI timestamp is UTC Dec3.
 
@@ -100,7 +104,7 @@ After API pushes, fetch and compare changed working file bytes with remote blobs
 
 The existing CI normalizes disposable checkout payload mtimes to pinned Core commit time to make target TAR identity match full candidate; broader production reproducibility policy remains Hub #61.
 
-For remote_content_grabber: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
+For reported_content: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
 
 ## User policy
 
