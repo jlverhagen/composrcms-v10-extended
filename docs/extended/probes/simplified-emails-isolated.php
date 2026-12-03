@@ -42,8 +42,11 @@ function load_core_function($path, $name) {
 }
 $XSS_DETECT = false; $DEV_MODE = false; $SMART_CACHE = null; $ESCAPE_HTML_OUTPUT = array(); $KNOWN_TRUE_HTML = array();
 $fixture_lang = 'EN';
-$PHP_REP_FROM = array('\\', "\n", '$', '"', "\0");
-$PHP_REP_TO = array('\\\\', '\n', '\$', '\\"', '\0'); // Actual Core init__global3 replacement table.
+// Initialize all three escaping replacement tables from the actual Core initializer statements.
+foreach (array('PHP_REP_FROM', 'PHP_REP_TO', 'PHP_REP_TO_TWICE') as $table) {
+    ck(preg_match('/^    \$' . $table . ' = .*;$/m', file_get_contents($root . '/sources/global3.php'), $match) === 1, 'Core escaping table ' . $table);
+    eval($match[0]);
+}
 load_core_function($root . '/sources/global3.php', 'php_addslashes');
 load_core_function($root . '/sources/global3.php', 'cms_mb_strtolower');
 require $root . '/sources/tempcode.php';
