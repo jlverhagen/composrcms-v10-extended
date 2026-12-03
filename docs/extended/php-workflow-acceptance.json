@@ -1875,9 +1875,24 @@
           "production_php_fixes": 1,
           "publication": "queued next consolidated addon build; entry91",
           "limits": "Actual18-payload addon sources, native regex/array/string/INI; DB/schema/permissions/forum/form/Tempcode/feedback/UI effects captured. Install/uninstall are inert call records only. No real SQL/CMS/install/upgrade/uninstall/FPM/browser/feedback/access/security or full functional acceptance. Existing stats/inheritance/unscoped statuses and edit-child contracts preserved and logged #215."
+        },
+        "thumbnail_editor": {
+          "issue": 218,
+          "followup_issue": 217,
+          "evidence": "php-w15-thumbnail-editor-2026-12-03.json",
+          "status": "bounded_native_php_gd_pass_with_guards_and_destination_fix",
+          "runtimes": [
+            "8.5.13",
+            "8.3.37",
+            "8.4.28",
+            "8.2.36"
+          ],
+          "production_php_fixes": 1,
+          "publication": "queued next consolidated addon build; entry92",
+          "limits": "Native GD/PNG/JPEG on owned files, actual helpers/endpoint with bootstrap/CMS services isolated. GET still rewrites original, logged #217. No live CMS/FPM/browser/jQuery/authorization/CSRF/path/format/security acceptance."
         }
       },
-      "next_untested_registry_addon": "thumbnail_editor",
+      "next_untested_registry_addon": "transcoder",
       "maintenance_decisions_pending": {},
       "owner_exclusions": {
         "stress_test": {

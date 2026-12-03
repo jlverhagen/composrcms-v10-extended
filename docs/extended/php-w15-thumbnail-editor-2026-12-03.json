@@ -1,0 +1,1257 @@
+{
+  "date": "2026-12-03",
+  "addon": "thumbnail_editor",
+  "audit_issue": 218,
+  "followup_issue": 217,
+  "status": "bounded_native_php_gd_pass_with_guards_and_destination_fix",
+  "changed_production_payloads": [
+    "data_custom/upload-crop/upload_crop_v1.2.php"
+  ],
+  "fixes": [
+    "Use CMS scalar/integer request accessors and safe defaults for missing fields.",
+    "Reject nonpositive thumbnail/crop sizes before division/GD; guard invalid scale/decode/metadata.",
+    "Write the cropped image to requested thumbnail destination; report that path on write failure.",
+    "Encode normalized integer preview coordinates instead of accessing missing POST offsets."
+  ],
+  "payload_files": 9,
+  "payload_sha256": {
+    "sources_custom/hooks/systems/addon_registry/thumbnail_editor.php": "240067ecd33241f4e873cbcd2be63f34f4370a59108978f899617cc2934690ae",
+    "themes/default/templates_custom/MEDIA_IMAGE_WEBSAFE.tpl": "509358b4b1be7fd0a893da175bc1ab10b96e74ce95c87c01bbc1396a8685bf0f",
+    "sources_custom/hooks/systems/cleanup/image_thumbs.php": "997b3c50dcb381e87f07eaab8770745a66fcc706af1875dfc9f54ca816c6583b",
+    "data_custom/upload-crop/upload_crop_v1.2.php": "e97e9986cb4bde8f4830b61657e58265858f46d714c5530217c8bbbcb8201d1d",
+    "data_custom/upload-crop/js/jquery.imgareaselect.min.js": "eacb8e342414d1eaf57462a0d046628f67eb371bfe0d89b4265614e5514f7cbe",
+    "data_custom/upload-crop/js/jquery-pack.js": "eee15ef02f2a2a8a4bd685bf430e0f5b61ce628c6f7630aa3e002eb886a23e8d",
+    "data_custom/upload-crop/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data_custom/upload-crop/js/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data_custom/upload-crop/upload_pic/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": {
+    "core_commit": "9c98dd1d1dffd8d6d481a53dfe435bc4d01a77c2",
+    "hub_commit": "11e5c0831854442e536388f33ce825977307b3ce",
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47144426402",
+    "conclusion": "success",
+    "assertions_total": 424,
+    "cases_total": 212,
+    "fixture_processes_total": 80,
+    "syntax_checks_total": 16,
+    "javascript_syntax_checks_total": 8,
+    "baseline_failed_cases_total": 156,
+    "baseline_native_php_diagnostics_total": 124,
+    "runtime_results": [
+      {
+        "php": "8.5.13",
+        "gd": "bundled (2.1.0 compatible)",
+        "mode": "helpers",
+        "assertions": 106,
+        "cases": 53,
+        "failures": [],
+        "limits": "Native GD/PNG/JPEG on owned disposable files; actual addon function bodies and endpoint with bootstrap removed and exit replaced by fixture exception. Actual extracted Core image metadata/load/save with PNG repair/compression, sync/permissions and CMS request/auth/UI adapters isolated. No real CMS/FPM/browser/jQuery/attachment authorization/CSRF/path or data/format-preservation security acceptance. GET source rewrite remains known #217.",
+        "process_results": [
+          {
+            "mode": "helpers",
+            "assertions": 64,
+            "cases": 34,
+            "failures": []
+          },
+          {
+            "mode": "normal",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "denied",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_file_param",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_thumb_param",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "array_file",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "bad_path",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "traversal",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_source",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "corrupt_source",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "default_size",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "zero_thumb",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "negative_thumb",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "crop",
+            "assertions": 4,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "zero_crop",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_crop",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "array_crop",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "partial_preview",
+            "assertions": 3,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "post_size",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "large_get",
+            "assertions": 3,
+            "cases": 1,
+            "failures": []
+          }
+        ],
+        "core_commit": "9c98dd1d1dffd8d6d481a53dfe435bc4d01a77c2",
+        "snapshot_mtime_epoch": 1796313297,
+        "syntax_checks": 4,
+        "package_payloads": 9,
+        "baseline_failures": [
+          {
+            "case": "native crop destination png 0.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination png 1",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination png 1.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination jpg 0.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination jpg 1",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination jpg 1.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "invalid metadata getWidth missing.png",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "invalid metadata getHeight missing.png",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "invalid decode missing.png",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid metadata getWidth bad.png",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "invalid metadata getHeight bad.png",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "invalid decode bad.png",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [0,8,1,false]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [0,8,1,true]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [8,0,1,false]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [8,0,1,true]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [-1,8,1,false]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [-1,8,1,true]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [8,8,0,false]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [8,8,0,true]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [8,8,-1,false]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [8,8,-1,true]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",false]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",true]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",false]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",true]",
+            "error": "ErrorException: Cannot use bool as array"
+          },
+          {
+            "case": "endpoint missing_file_param",
+            "error": "ErrorException: Undefined array key \"file\""
+          },
+          {
+            "case": "endpoint missing_thumb_param",
+            "error": "ErrorException: Undefined array key \"thumb\""
+          },
+          {
+            "case": "endpoint array_file",
+            "error": "TypeError: preg_match(): Argument #2 ($subject) must be of type string, array given"
+          },
+          {
+            "case": "endpoint missing_source",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "endpoint corrupt_source",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "endpoint default_size",
+            "error": "ErrorException: Undefined array key \"thumb_width\""
+          },
+          {
+            "case": "endpoint zero_thumb",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "case": "endpoint negative_thumb",
+            "error": "RuntimeException: expected endpoint stop Invalid thumbnail dimensions"
+          },
+          {
+            "case": "endpoint crop",
+            "error": "RuntimeException: destination exists"
+          },
+          {
+            "case": "endpoint zero_crop",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "case": "endpoint missing_crop",
+            "error": "ErrorException: Undefined array key \"w\""
+          },
+          {
+            "case": "endpoint array_crop",
+            "error": "TypeError: Unsupported operand types: int / array"
+          },
+          {
+            "case": "endpoint partial_preview",
+            "error": "ErrorException: Undefined array key \"h\""
+          }
+        ],
+        "changed_payloads": [
+          "data_custom/upload-crop/upload_crop_v1.2.php"
+        ],
+        "package_sha256": "c710e2c7aa46172e4da7856fc96e581d2c062910239e76b6d716952fc9b4786f",
+        "published": false
+      },
+      {
+        "php": "8.3.37",
+        "gd": "bundled (2.1.0 compatible)",
+        "mode": "helpers",
+        "assertions": 106,
+        "cases": 53,
+        "failures": [],
+        "limits": "Native GD/PNG/JPEG on owned disposable files; actual addon function bodies and endpoint with bootstrap removed and exit replaced by fixture exception. Actual extracted Core image metadata/load/save with PNG repair/compression, sync/permissions and CMS request/auth/UI adapters isolated. No real CMS/FPM/browser/jQuery/attachment authorization/CSRF/path or data/format-preservation security acceptance. GET source rewrite remains known #217.",
+        "process_results": [
+          {
+            "mode": "helpers",
+            "assertions": 64,
+            "cases": 34,
+            "failures": []
+          },
+          {
+            "mode": "normal",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "denied",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_file_param",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_thumb_param",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "array_file",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "bad_path",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "traversal",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_source",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "corrupt_source",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "default_size",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "zero_thumb",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "negative_thumb",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "crop",
+            "assertions": 4,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "zero_crop",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_crop",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "array_crop",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "partial_preview",
+            "assertions": 3,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "post_size",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "large_get",
+            "assertions": 3,
+            "cases": 1,
+            "failures": []
+          }
+        ],
+        "core_commit": "9c98dd1d1dffd8d6d481a53dfe435bc4d01a77c2",
+        "snapshot_mtime_epoch": 1796313297,
+        "syntax_checks": 4,
+        "package_payloads": 9,
+        "baseline_failures": [
+          {
+            "case": "native crop destination png 0.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination png 1",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination png 1.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination jpg 0.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination jpg 1",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination jpg 1.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "invalid metadata getWidth missing.png",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "invalid metadata getHeight missing.png",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "invalid decode missing.png",
+            "error": "TypeError: imagecolortransparent(): Argument #1 ($image) must be of type GdImage, false given"
+          },
+          {
+            "case": "invalid metadata getWidth bad.png",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "invalid metadata getHeight bad.png",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "invalid decode bad.png",
+            "error": "TypeError: imagecolortransparent(): Argument #1 ($image) must be of type GdImage, false given"
+          },
+          {
+            "case": "invalid dimensions [0,8,1,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [0,8,1,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,0,1,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #2 ($height) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,0,1,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #2 ($height) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [-1,8,1,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [-1,8,1,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,0,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,0,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,-1,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,-1,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",false]",
+            "error": "TypeError: imagecreatetruecolor(): Argument #1 ($width) must be of type int, float given"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",true]",
+            "error": "TypeError: imagecreatetruecolor(): Argument #1 ($width) must be of type int, float given"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",false]",
+            "error": "TypeError: imagecreatetruecolor(): Argument #1 ($width) must be of type int, float given"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",true]",
+            "error": "TypeError: imagecreatetruecolor(): Argument #1 ($width) must be of type int, float given"
+          },
+          {
+            "case": "endpoint missing_file_param",
+            "error": "ErrorException: Undefined array key \"file\""
+          },
+          {
+            "case": "endpoint missing_thumb_param",
+            "error": "ErrorException: Undefined array key \"thumb\""
+          },
+          {
+            "case": "endpoint array_file",
+            "error": "TypeError: preg_match(): Argument #2 ($subject) must be of type string, array given"
+          },
+          {
+            "case": "endpoint missing_source",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "endpoint corrupt_source",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "endpoint default_size",
+            "error": "ErrorException: Undefined array key \"thumb_width\""
+          },
+          {
+            "case": "endpoint zero_thumb",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "case": "endpoint negative_thumb",
+            "error": "RuntimeException: expected endpoint stop Invalid thumbnail dimensions"
+          },
+          {
+            "case": "endpoint crop",
+            "error": "RuntimeException: destination exists"
+          },
+          {
+            "case": "endpoint zero_crop",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "case": "endpoint missing_crop",
+            "error": "ErrorException: Undefined array key \"w\""
+          },
+          {
+            "case": "endpoint array_crop",
+            "error": "TypeError: Unsupported operand types: int / array"
+          },
+          {
+            "case": "endpoint partial_preview",
+            "error": "ErrorException: Undefined array key \"h\""
+          }
+        ],
+        "changed_payloads": [
+          "data_custom/upload-crop/upload_crop_v1.2.php"
+        ],
+        "package_sha256": "c710e2c7aa46172e4da7856fc96e581d2c062910239e76b6d716952fc9b4786f",
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "gd": "bundled (2.1.0 compatible)",
+        "mode": "helpers",
+        "assertions": 106,
+        "cases": 53,
+        "failures": [],
+        "limits": "Native GD/PNG/JPEG on owned disposable files; actual addon function bodies and endpoint with bootstrap removed and exit replaced by fixture exception. Actual extracted Core image metadata/load/save with PNG repair/compression, sync/permissions and CMS request/auth/UI adapters isolated. No real CMS/FPM/browser/jQuery/attachment authorization/CSRF/path or data/format-preservation security acceptance. GET source rewrite remains known #217.",
+        "process_results": [
+          {
+            "mode": "helpers",
+            "assertions": 64,
+            "cases": 34,
+            "failures": []
+          },
+          {
+            "mode": "normal",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "denied",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_file_param",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_thumb_param",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "array_file",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "bad_path",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "traversal",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_source",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "corrupt_source",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "default_size",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "zero_thumb",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "negative_thumb",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "crop",
+            "assertions": 4,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "zero_crop",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_crop",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "array_crop",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "partial_preview",
+            "assertions": 3,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "post_size",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "large_get",
+            "assertions": 3,
+            "cases": 1,
+            "failures": []
+          }
+        ],
+        "core_commit": "9c98dd1d1dffd8d6d481a53dfe435bc4d01a77c2",
+        "snapshot_mtime_epoch": 1796313297,
+        "syntax_checks": 4,
+        "package_payloads": 9,
+        "baseline_failures": [
+          {
+            "case": "native crop destination png 0.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination png 1",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination png 1.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination jpg 0.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination jpg 1",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination jpg 1.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "invalid metadata getWidth missing.png",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "invalid metadata getHeight missing.png",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "invalid decode missing.png",
+            "error": "TypeError: imagecolortransparent(): Argument #1 ($image) must be of type GdImage, false given"
+          },
+          {
+            "case": "invalid metadata getWidth bad.png",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "invalid metadata getHeight bad.png",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "invalid decode bad.png",
+            "error": "TypeError: imagecolortransparent(): Argument #1 ($image) must be of type GdImage, false given"
+          },
+          {
+            "case": "invalid dimensions [0,8,1,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [0,8,1,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,0,1,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #2 ($height) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,0,1,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #2 ($height) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [-1,8,1,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [-1,8,1,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,0,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,0,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,-1,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,-1,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",false]",
+            "error": "TypeError: imagecreatetruecolor(): Argument #1 ($width) must be of type int, float given"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",true]",
+            "error": "TypeError: imagecreatetruecolor(): Argument #1 ($width) must be of type int, float given"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",false]",
+            "error": "TypeError: imagecreatetruecolor(): Argument #1 ($width) must be of type int, float given"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",true]",
+            "error": "TypeError: imagecreatetruecolor(): Argument #1 ($width) must be of type int, float given"
+          },
+          {
+            "case": "endpoint missing_file_param",
+            "error": "ErrorException: Undefined array key \"file\""
+          },
+          {
+            "case": "endpoint missing_thumb_param",
+            "error": "ErrorException: Undefined array key \"thumb\""
+          },
+          {
+            "case": "endpoint array_file",
+            "error": "TypeError: preg_match(): Argument #2 ($subject) must be of type string, array given"
+          },
+          {
+            "case": "endpoint missing_source",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "endpoint corrupt_source",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "endpoint default_size",
+            "error": "ErrorException: Undefined array key \"thumb_width\""
+          },
+          {
+            "case": "endpoint zero_thumb",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "case": "endpoint negative_thumb",
+            "error": "RuntimeException: expected endpoint stop Invalid thumbnail dimensions"
+          },
+          {
+            "case": "endpoint crop",
+            "error": "RuntimeException: destination exists"
+          },
+          {
+            "case": "endpoint zero_crop",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "case": "endpoint missing_crop",
+            "error": "ErrorException: Undefined array key \"w\""
+          },
+          {
+            "case": "endpoint array_crop",
+            "error": "TypeError: Unsupported operand types: int / array"
+          },
+          {
+            "case": "endpoint partial_preview",
+            "error": "ErrorException: Undefined array key \"h\""
+          }
+        ],
+        "changed_payloads": [
+          "data_custom/upload-crop/upload_crop_v1.2.php"
+        ],
+        "package_sha256": "c710e2c7aa46172e4da7856fc96e581d2c062910239e76b6d716952fc9b4786f",
+        "published": false
+      },
+      {
+        "php": "8.2.36",
+        "gd": "bundled (2.1.0 compatible)",
+        "mode": "helpers",
+        "assertions": 106,
+        "cases": 53,
+        "failures": [],
+        "limits": "Native GD/PNG/JPEG on owned disposable files; actual addon function bodies and endpoint with bootstrap removed and exit replaced by fixture exception. Actual extracted Core image metadata/load/save with PNG repair/compression, sync/permissions and CMS request/auth/UI adapters isolated. No real CMS/FPM/browser/jQuery/attachment authorization/CSRF/path or data/format-preservation security acceptance. GET source rewrite remains known #217.",
+        "process_results": [
+          {
+            "mode": "helpers",
+            "assertions": 64,
+            "cases": 34,
+            "failures": []
+          },
+          {
+            "mode": "normal",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "denied",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_file_param",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_thumb_param",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "array_file",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "bad_path",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "traversal",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_source",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "corrupt_source",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "default_size",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "zero_thumb",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "negative_thumb",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "crop",
+            "assertions": 4,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "zero_crop",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "missing_crop",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "array_crop",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "partial_preview",
+            "assertions": 3,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "post_size",
+            "assertions": 2,
+            "cases": 1,
+            "failures": []
+          },
+          {
+            "mode": "large_get",
+            "assertions": 3,
+            "cases": 1,
+            "failures": []
+          }
+        ],
+        "core_commit": "9c98dd1d1dffd8d6d481a53dfe435bc4d01a77c2",
+        "snapshot_mtime_epoch": 1796313297,
+        "syntax_checks": 4,
+        "package_payloads": 9,
+        "baseline_failures": [
+          {
+            "case": "native crop destination png 0.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination png 1",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination png 1.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination jpg 0.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination jpg 1",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "native crop destination jpg 1.5",
+            "error": "RuntimeException: crop preserves original and writes thumbnail"
+          },
+          {
+            "case": "invalid metadata getWidth missing.png",
+            "error": "ErrorException: Trying to access array offset on value of type bool"
+          },
+          {
+            "case": "invalid metadata getHeight missing.png",
+            "error": "ErrorException: Trying to access array offset on value of type bool"
+          },
+          {
+            "case": "invalid decode missing.png",
+            "error": "TypeError: imagecolortransparent(): Argument #1 ($image) must be of type GdImage, bool given"
+          },
+          {
+            "case": "invalid metadata getWidth bad.png",
+            "error": "ErrorException: Trying to access array offset on value of type bool"
+          },
+          {
+            "case": "invalid metadata getHeight bad.png",
+            "error": "ErrorException: Trying to access array offset on value of type bool"
+          },
+          {
+            "case": "invalid decode bad.png",
+            "error": "TypeError: imagecolortransparent(): Argument #1 ($image) must be of type GdImage, bool given"
+          },
+          {
+            "case": "invalid dimensions [0,8,1,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [0,8,1,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,0,1,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #2 ($height) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,0,1,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #2 ($height) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [-1,8,1,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [-1,8,1,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,0,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,0,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,-1,false]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,-1,true]",
+            "error": "ValueError: imagecreatetruecolor(): Argument #1 ($width) must be greater than 0"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",false]",
+            "error": "TypeError: imagecreatetruecolor(): Argument #1 ($width) must be of type int, float given"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",true]",
+            "error": "TypeError: imagecreatetruecolor(): Argument #1 ($width) must be of type int, float given"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",false]",
+            "error": "TypeError: imagecreatetruecolor(): Argument #1 ($width) must be of type int, float given"
+          },
+          {
+            "case": "invalid dimensions [8,8,\"nonfinite\",true]",
+            "error": "TypeError: imagecreatetruecolor(): Argument #1 ($width) must be of type int, float given"
+          },
+          {
+            "case": "endpoint missing_file_param",
+            "error": "ErrorException: Undefined array key \"file\""
+          },
+          {
+            "case": "endpoint missing_thumb_param",
+            "error": "ErrorException: Undefined array key \"thumb\""
+          },
+          {
+            "case": "endpoint array_file",
+            "error": "TypeError: preg_match(): Argument #2 ($subject) must be of type string, array given"
+          },
+          {
+            "case": "endpoint missing_source",
+            "error": "ErrorException: Trying to access array offset on value of type bool"
+          },
+          {
+            "case": "endpoint corrupt_source",
+            "error": "ErrorException: Trying to access array offset on value of type bool"
+          },
+          {
+            "case": "endpoint default_size",
+            "error": "ErrorException: Undefined array key \"thumb_width\""
+          },
+          {
+            "case": "endpoint zero_thumb",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "case": "endpoint negative_thumb",
+            "error": "RuntimeException: expected endpoint stop Invalid thumbnail dimensions"
+          },
+          {
+            "case": "endpoint crop",
+            "error": "RuntimeException: destination exists"
+          },
+          {
+            "case": "endpoint zero_crop",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "case": "endpoint missing_crop",
+            "error": "ErrorException: Undefined array key \"w\""
+          },
+          {
+            "case": "endpoint array_crop",
+            "error": "TypeError: Unsupported operand types: int / array"
+          },
+          {
+            "case": "endpoint partial_preview",
+            "error": "ErrorException: Undefined array key \"h\""
+          }
+        ],
+        "changed_payloads": [
+          "data_custom/upload-crop/upload_crop_v1.2.php"
+        ],
+        "package_sha256": "c710e2c7aa46172e4da7856fc96e581d2c062910239e76b6d716952fc9b4786f",
+        "published": false,
+        "full_candidate_identity_matches": true
+      }
+    ],
+    "hub_pr": 86,
+    "hub_merge_commit": "34fdb514676447b7d1988247436d67cbf254b76b"
+  },
+  "limits": "Native GD/PNG/JPEG on owned disposable files. Actual addon helpers and transformed endpoint with bootstrap removed and exit replaced by fixture exception. Actual extracted Core metadata/load/save functions with PNG repair/compression and filesystem sync/permissions isolated. CMS request/auth/UI are adapters; no real CMS/FPM/browser/jQuery/attachment authorization/path/CSRF/security, complete alpha/animation/format or live integration acceptance.",
+  "known_behavior": "GET still rescales/rewrites original source; captured only on owned files and explicitly logged #217, not functional/data-preservation acceptance.",
+  "pending_consolidated_release": {
+    "production_php_paths": 70,
+    "addon_selection_additions": 67,
+    "other": "Earlier audio-template/viewer JS corrections"
+  },
+  "next_untested_registry_addon": "transcoder",
+  "live_operations": "None; no VPS/user-data/deletion/release/signing/alpha.26 changes.",
+  "reviewed_candidate": {
+    "addons": 92,
+    "payloads": 4509,
+    "selection_tests": 6,
+    "catalogue_sha256": "99772be2bd19a4678f36f83a1b60e0c21ba8d04a81eb483570eb95b7f364ee1c",
+    "signed": false,
+    "target_tar_sha256": "c710e2c7aa46172e4da7856fc96e581d2c062910239e76b6d716952fc9b4786f",
+    "target_matches_candidate": true,
+    "four_runtime_hashes_identical": true
+  }
+}

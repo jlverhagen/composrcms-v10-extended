@@ -1,6 +1,12 @@
 # W15 selected-addon reconciliation, 2026-11-28
 
-## Current continuation update after Tester (2026-12-03)
+## Current continuation update after Thumbnail editor (2026-12-03)
+
+Thumbnail editor #218: guard missing/non-scalar request fields, invalid/nonpositive dimensions/scale and failed metadata/decode; normalize preview coordinates; crop helper now saves requested thumbnail rather than original (one production PHP file). PHP8.2.36/8.3.37/8.4.28/8.5.13 with native GD passes424 assertions/212 cases in80 fixture processes,16 PHP syntax checks and8 JS syntax checks.156 historical failed cases include124 native PHP diagnostics (repeated matrix cases, not distinct defects). Four identical9-payload TARs SHA256c710e2c7aa46172e4da7856fc96e581d2c062910239e76b6d716952fc9b4786f match full unsigned92-addon candidate /4,509source-matching payloads,6 selection tests. Hub PR86 merged34fdb514676447b7d1988247436d67cbf254b76b; main/audit synchronized.
+
+Actual addon helpers and transformed endpoint plus extracted Core image metadata/load/save functions. Native GD PNG/JPEG resize/crop dimensions/pixels and output paths use owned disposable files; bootstrap/exit, CMS request/auth/UI, PNG repair/compression and sync/permissions isolated. No real CMS/FPM/browser/jQuery/attachment authorization/path/CSRF/security or full alpha/animation/format acceptance. Legacy GET still rewrites/resizes original; this is reproduced only on owned files and explicitly not accepted as data-preserving design. Workflow/security/frontend/resource/format work remains #217; retained. Pending70 production PHP paths/67 selection additions plus audio-template/viewer JS fixes. No release/signing/alpha.26/VPS/user-data/deletion changes. Next transcoder. Evidence php-w15-thumbnail-editor-2026-12-03.json, tested Core9c98dd1d1dffd8d6d481a53dfe435bc4d01a77c2, Hub11e5c0831854442e536388f33ce825977307b3ce, passing run47144426402.
+
+## Previous continuation update after Tester (2026-12-03)
 
 Tester #216: negate inverted report missing-record guard (one production PHP file); existing report proceeds and absent row exits before row0 access. PHP8.2.36/8.3.37/8.4.28/8.5.13 matrix run47142756125 passes588 assertions/212 cases,28 syntax checks;8 baseline failed cases include4 native undefined-row diagnostics. Four identical18-payload TARs SHA256d25f419abfc4d2ec3c2997ee6faa444b1bc52267cf165a954e5fbe3bee1a60c5 match the full unsigned91-addon candidate /4,500 source-matching payloads,6 selection tests. Hub PR85 merged6748228d53b3a7d4c7d17ec3f53ad363f42fb2b6; main/audit synchronized.
 
