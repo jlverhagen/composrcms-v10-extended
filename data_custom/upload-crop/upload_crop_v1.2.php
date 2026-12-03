@@ -63,11 +63,11 @@ if (!has_zone_access(get_member(), 'adminzone')) {
 require_code('images');
 
 $max_width = 800;
-$large_image_location = $_GET['file'];
+$large_image_location = get_param_string('file', '');
 if ((function_exists('get_magic_quotes_gpc')) && (@get_magic_quotes_gpc())) {
     $large_image_location = stripslashes($large_image_location);
 }
-$thumb_image_location = $_GET['thumb'];
+$thumb_image_location = get_param_string('thumb', '');
 if ((function_exists('get_magic_quotes_gpc')) && (@get_magic_quotes_gpc())) {
     $thumb_image_location = stripslashes($thumb_image_location);
 }
@@ -83,8 +83,11 @@ if (preg_match('#^uploads/(attachments|attachments_thumbs|filedump)/#', $thumb_i
 if (strpos($thumb_image_location, '..') !== false) {
     exit('Security error on ' . $thumb_image_location);
 }
-$thumb_width = intval(isset($_POST['thumb_width']) ? $_POST['thumb_width'] : $_GET['thumb_width']);                        // Width of thumbnail image
-$thumb_height = intval(isset($_POST['thumb_height']) ? $_POST['thumb_height'] : $_GET['thumb_height']);                        // Height of thumbnail image
+$thumb_width = isset($_POST['thumb_width']) ? post_param_integer('thumb_width') : get_param_integer('thumb_width', intval(get_option('thumb_width')));                        // Width of thumbnail image
+$thumb_height = isset($_POST['thumb_height']) ? post_param_integer('thumb_height') : get_param_integer('thumb_height', intval(get_option('thumb_width')));                        // Height of thumbnail image
+if ($thumb_width <= 0 || $thumb_height <= 0) {
+    warn_exit('Invalid thumbnail dimensions');
+}
 // Only one of these image types should be allowed for upload
 $allowed_image_types = array('image/pjpeg' => "jpg", 'image/jpeg' => "jpg", 'image/jpg' => "jpg", 'image/png' => "png", 'image/x-png' => "png", 'image/gif' => "gif");
 $allowed_image_ext = array_unique($allowed_image_types); // do not change this
@@ -100,12 +103,18 @@ foreach ($allowed_image_ext as $mime_type => $ext) {
 ##########################################################################################################
 function resizeImage($image, $width, $height, $scale)
 {
-    list($imagewidth, $imageheight) = cms_getimagesize($image);
-    $newImageWidth = ceil($width * $scale);
-    $newImageHeight = ceil($height * $scale);
+    if ($width <= 0 || $height <= 0 || !is_numeric($scale) || !is_finite((float)$scale) || $scale <= 0) {
+        warn_exit('Invalid image dimensions');
+    }
+    $newImageWidth = (int)ceil($width * $scale);
+    $newImageHeight = (int)ceil($height * $scale);
     $newImage = imagecreatetruecolor($newImageWidth, $newImageHeight);
 
     $source = cms_imagecreatefrom($image);
+
+    if ($source === false) {
+        warn_exit('Invalid source image');
+    }
 
     $transparent = imagecolortransparent($source);
     if ($transparent >= imagecolorstotal($source)) { // Workaround for corrupt images
@@ -127,13 +136,19 @@ function resizeImage($image, $width, $height, $scale)
 //You do not need to alter these functions
 function resizeThumbnailImage($thumb_image_name, $image, $width, $height, $start_width, $start_height, $scale)
 {
-    list($imagewidth, $imageheight) = cms_getimagesize($image);
-    $newImageWidth = ceil($width * $scale);
-    $newImageHeight = ceil($height * $scale);
+    if ($width <= 0 || $height <= 0 || !is_numeric($scale) || !is_finite((float)$scale) || $scale <= 0) {
+        warn_exit('Invalid image dimensions');
+    }
+    $newImageWidth = (int)ceil($width * $scale);
+    $newImageHeight = (int)ceil($height * $scale);
 
     $newImage = imagecreatetruecolor($newImageWidth, $newImageHeight);
 
     $source = cms_imagecreatefrom($image);
+
+    if ($source === false) {
+        warn_exit('Invalid source image');
+    }
 
     $transparent = imagecolortransparent($source);
     if ($transparent >= imagecolorstotal($source)) { // Workaround for corrupt images
@@ -147,7 +162,7 @@ function resizeThumbnailImage($thumb_image_name, $image, $width, $height, $start
 
     imagecopyresampled($newImage, $source, 0, 0, $start_width, $start_height, $newImageWidth, $newImageHeight, $width, $height);
 
-    cms_imagesave($newImage, $image) or intelligent_write_error($image);
+    cms_imagesave($newImage, $thumb_image_name) or intelligent_write_error($thumb_image_name);
 
     return $thumb_image_name;
 }
@@ -156,6 +171,9 @@ function resizeThumbnailImage($thumb_image_name, $image, $width, $height, $start
 function getHeight($image)
 {
     $size = cms_getimagesize($image);
+    if ($size === false || $size[1] <= 0) {
+        warn_exit('Invalid source image');
+    }
     $height = $size[1];
     return $height;
 }
@@ -164,6 +182,9 @@ function getHeight($image)
 function getWidth($image)
 {
     $size = cms_getimagesize($image);
+    if ($size === false || $size[0] <= 0) {
+        warn_exit('Invalid source image');
+    }
     $width = $size[0];
     return $width;
 }
@@ -197,12 +218,15 @@ $message = '';
 
 if (isset($_POST["upload_thumbnail"]) && strlen($large_photo_exists) > 0) {
     //Get the new coordinates to crop the image.
-    $x1 = $_POST["x1"];
-    $y1 = $_POST["y1"];
-    $x2 = $_POST["x2"];
-    $y2 = $_POST["y2"];
-    $w = $_POST["w"];
-    $h = $_POST["h"];
+    $x1 = post_param_integer('x1', 0);
+    $y1 = post_param_integer('y1', 0);
+    $x2 = post_param_integer('x2', 0);
+    $y2 = post_param_integer('y2', 0);
+    $w = post_param_integer('w', 0);
+    $h = post_param_integer('h', 0);
+    if ($w <= 0 || $h <= 0) {
+        warn_exit('Invalid crop dimensions');
+    }
     //Scale the image to the thumb_width set above
     $scale = $thumb_width / $w;
     $cropped = resizeThumbnailImage($thumb_image_location, $large_image_location, $w, $h, $x1, $y1, $scale);
@@ -293,7 +317,7 @@ if (strlen($large_photo_exists) > 0) {
             });
             <?php
                 if (isset($_POST['w']))
-                    {echo 'preview($(\'#thumbnail\'), { width:'.$_POST['w'].', height:'.$_POST['h'].', x1:'.$_POST['x1'].', x2:'.$_POST['x2'].', y1:'.$_POST['y1'].', y2:'.$_POST['y2'].' });';}
+                    {echo 'preview($(\'#thumbnail\'), ' . json_encode(array('width' => post_param_integer('w', 0), 'height' => post_param_integer('h', 0), 'x1' => post_param_integer('x1', 0), 'x2' => post_param_integer('x2', 0), 'y1' => post_param_integer('y1', 0), 'y2' => post_param_integer('y2', 0))) . ');';}
             ?>
         });
 
