@@ -1,6 +1,12 @@
 # W15 selected-addon reconciliation, 2026-11-28
 
-## Current update - stress_test excluded by owner (2026-12-03)
+## Current continuation update after Tester (2026-12-03)
+
+Tester #216: negate inverted report missing-record guard (one production PHP file); existing report proceeds and absent row exits before row0 access. PHP8.2.36/8.3.37/8.4.28/8.5.13 matrix run47142756125 passes588 assertions/212 cases,28 syntax checks;8 baseline failed cases include4 native undefined-row diagnostics. Four identical18-payload TARs SHA256d25f419abfc4d2ec3c2997ee6faa444b1bc52267cf165a954e5fbe3bee1a60c5 match the full unsigned91-addon candidate /4,500 source-matching payloads,6 selection tests. Hub PR85 merged6748228d53b3a7d4c7d17ec3f53ad363f42fb2b6; main/audit synchronized.
+
+Actual addon registry/module/config/content/navigation with captured DB/schema/forum/permissions/forms/Tempcode/feedback/UI services and native regex/string/array/INI. Install/uninstall are inert call records. No real SQL/CMS/install/upgrade/uninstall/FPM/browser/feedback/authorization/security/full functional acceptance. Existing stats overwrite, inherited lowercase rows, raw statuses and child-ID edit scope are preserved, not accepted as correct; #215 remains open. Stress_test exclusion remains enforced. Pending69 production PHP paths/66 selection additions plus earlier audio-template/viewer JS fixes. No release/signing/alpha.26/VPS/user-data/deletion changes. Next thumbnail_editor. Evidence php-w15-tester-2026-12-03.json; tested Core4d06a0f4ba4b23c5b5256585b96853248bf1046e, Hub5f49c3770a5e486d51af674094bb0582f7ccd392.
+
+## Previous update - stress_test excluded by owner (2026-12-03)
 
 Owner approved exclusion from Extended and Extended Hub. Both payloads are blocked from Core addon export, Hub explicit/mixed/automatic export and reviewed selection, installer inventories, staging/package generation and verification. Retain historical source and existing installations/data. Core #214 now tracks a potential disposable-instance replacement; the legacy addon is not accepted as compatible. No additional approval is needed to enforce this decision.
 

@@ -1860,9 +1860,24 @@
           "source_files_changed": 2,
           "publication": "Reviewed entry90 queued; Hub PR82 merged, main/audit synchronized. No release/signing/live-site/VPS changes.",
           "limits": "Actual registry/config/cron and extracted Core cns_get_group_members_raw in fixture namespace. Clock/config/SQL/forum/points/language/topic/notification services are captured; conventional primary/secondary membership executes with fixture rows, implicit/probation/LDAP disabled. Context/selection/query guards and ID/legacy group support corrected. No real balances/SQL/cron/groups/messages/native CMS/install/FPM/browser/security/authorization/points economy/lifecycle acceptance. Existing watermark/zero fallback/timestamp collision/recipientless charges/raw negative amount policy preserved; Core #212; retained."
+        },
+        "tester": {
+          "issue": 216,
+          "followup_issue": 215,
+          "evidence": "php-w15-tester-2026-12-03.json",
+          "status": "bounded_php_pass_with_report_guard_fix",
+          "runtimes": [
+            "8.2.36",
+            "8.3.37",
+            "8.4.28",
+            "8.5.13"
+          ],
+          "production_php_fixes": 1,
+          "publication": "queued next consolidated addon build; entry91",
+          "limits": "Actual18-payload addon sources, native regex/array/string/INI; DB/schema/permissions/forum/form/Tempcode/feedback/UI effects captured. Install/uninstall are inert call records only. No real SQL/CMS/install/upgrade/uninstall/FPM/browser/feedback/access/security or full functional acceptance. Existing stats/inheritance/unscoped statuses and edit-child contracts preserved and logged #215."
         }
       },
-      "next_untested_registry_addon": "tester",
+      "next_untested_registry_addon": "thumbnail_editor",
       "maintenance_decisions_pending": {},
       "owner_exclusions": {
         "stress_test": {
