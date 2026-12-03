@@ -114,7 +114,7 @@ class Block_side_shoutbox
             $evaluated = $_message['the_message']->evaluate();
 
             // We are only interested in private-message system messages and flood-control system messages, no other kinds of system message
-            if (($_message['system_message'] == 1) && (strpos($evaluated, '[private') === false) && (preg_match('#' . str_replace('\{1\}', '\d+', preg_quote(do_lang('FLOOD_CONTROL_BLOCKED'), '#')) . '#', $evaluated) == 0)) {
+            if (($_message['system_message'] == 1) && (strpos($evaluated, '[private') === false) && (preg_match('#' . str_replace('\{1\}', '\d+', preg_quote(do_lang('FLOOD_CONTROL_BLOCKED'))) . '#', $evaluated) == 0)) {
                 continue;
             }
 
