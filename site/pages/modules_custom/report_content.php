@@ -131,16 +131,27 @@ class Module_report_content
         return new Tempcode();
     }
 
-    public function form()
+    protected function get_report_forum_id()
     {
-        require_code('form_templates');
-
         require_code('cns_forums');
+
+        if ((get_forum_type() != 'cns') || (!isset($GLOBALS['FORUM_DB']))) {
+            warn_exit(do_lang_tempcode('cns:NO_REPORTED_POST_FORUM'));
+        }
 
         $forum_id = $GLOBALS['FORUM_DRIVER']->forum_id_from_name(get_option('reported_posts_forum'));
         if (is_null($forum_id)) {
             warn_exit(do_lang_tempcode('cns:NO_REPORTED_POST_FORUM'));
         }
+
+        return $forum_id;
+    }
+
+    public function form()
+    {
+        require_code('form_templates');
+
+        $forum_id = $this->get_report_forum_id();
 
         $url = get_param_string('url', false, true);
         $content_type = get_param_string('content_type'); // Equates to a content_meta_aware hook
@@ -157,7 +168,10 @@ class Module_report_content
             warn_exit(do_lang_tempcode('ALREADY_REPORTED_CONTENT'));
         }
 
-        list($content_title, $poster_id,) = content_get_details($content_type, $content_id);
+        list($content_title, $poster_id, $cma_info) = content_get_details($content_type, $content_id);
+        if (is_null($cma_info)) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
         if ($content_title == '') {
             $content_title = $content_type . ' #' . $content_id;
         }
@@ -165,9 +179,11 @@ class Module_report_content
         // Show form with input field and CAPTCHA, like forum's report post...
 
         $poster = do_lang('UNKNOWN');
+        $member = $poster;
         if ((!is_null($poster_id)) && (!is_guest($poster_id))) {
-            $poster = $GLOBALS['FORUM_DRIVER']->get_username($poster_id);
-            if (!is_null($poster)) {
+            $username = $GLOBALS['FORUM_DRIVER']->get_username($poster_id);
+            if (!is_null($username)) {
+                $poster = $username;
                 $member = '{{' . $poster . '}}';
             }
         }
@@ -216,6 +232,8 @@ class Module_report_content
 
     public function actualiser()
     {
+        $forum_id = $this->get_report_forum_id();
+
         // Test CAPTCHA
         if (addon_installed('captcha')) {
             require_code('captcha');
@@ -236,9 +254,11 @@ class Module_report_content
             warn_exit(do_lang_tempcode('ALREADY_REPORTED_CONTENT'));
         }
         list($content_title, , $cma_info, , $content_url) = content_get_details($content_type, $content_id);
+        if (is_null($cma_info)) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
 
         // Create reported post...
-        $forum_id = $GLOBALS['FORUM_DRIVER']->forum_id_from_name(get_option('reported_posts_forum'));
         // See if post already reported...
         $post = post_param_string('post');
         $anonymous = post_param_integer('anonymous', 0);

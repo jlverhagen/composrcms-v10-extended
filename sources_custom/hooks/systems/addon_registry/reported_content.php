@@ -163,7 +163,7 @@ So, you are probably thinking: what does [tt]_SEARCH:report_content:content_type
     public function get_dependencies()
     {
         return array(
-            'requires' => array(),
+            'requires' => array('cns_reported_posts'),
             'recommends' => array(),
             'conflicts_with' => array()
         );
