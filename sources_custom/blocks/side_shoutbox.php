@@ -60,7 +60,7 @@ class Block_side_shoutbox
         require_javascript('ajax');
 
         $room_id = array_key_exists('param', $map) ? intval($map['param']) : null;
-        $num_messages = array_key_exists('max', $map) ? intval($map['max']) : 5;
+        $num_messages = array_key_exists('max', $map) ? max(0, intval($map['max'])) : 5;
 
         if (is_null($room_id)) {
             $room_id = $GLOBALS['SITE_DB']->query_select_value_if_there('chat_rooms', 'MIN(id)', array('is_im' => 0/*, 'room_language' => user_lang()*/));
@@ -114,7 +114,7 @@ class Block_side_shoutbox
             $evaluated = $_message['the_message']->evaluate();
 
             // We are only interested in private-message system messages and flood-control system messages, no other kinds of system message
-            if (($_message['system_message'] == 1) && (strpos($evaluated, '[private') === false) && (preg_match('#' . str_replace('\{1\}', '\d+', preg_quote(do_lang('FLOOD_CONTROL_BLOCKED'))) . '#', $evaluated) == 0)) {
+            if (($_message['system_message'] == 1) && (strpos($evaluated, '[private') === false) && (preg_match('#' . str_replace('\{1\}', '\d+', preg_quote(do_lang('FLOOD_CONTROL_BLOCKED'), '#')) . '#', $evaluated) == 0)) {
                 continue;
             }
 
