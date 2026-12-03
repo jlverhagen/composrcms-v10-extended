@@ -1,8 +1,12 @@
 # W15 audit handoff - 2026-12-02
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **static_export**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **stealr**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
-## Current continuation update after Simplified emails (2026-12-03)
+## Current continuation update after Static export (2026-12-03)
+
+Static export #211: guard absent records/files/optional dates/null mailer HTTP, correct download URL field and staff_messaging dependency (three production PHP files). PHP8.2–8.5 passes752 assertions/228 cases,20 source/probe syntax checks plus4 generated-mailer syntax checks;56 baseline failures include52 PHP diagnostics. Four identical4-payload TARs match full unsigned89-addon candidate (4,475 payloads,6 selection tests). Hub PR81 mergedf5fb1d93efe596e6cfdb7a257fea409f687cc0dd; main/audit synchronized. Actual four sources in fixture namespace with captured config/session/HTTP/SQL/sitemap/TAR/export filesystem/UI services; native metadata/generated syntax uses owned disposable files only. No real export/extraction/CMS/FPM/browser/guest privacy/path/mailer/security/deployment acceptance. Existing settings auto-open and exception guest-restoration gap reproduced, not accepted; #210 remains open. Pending66 production PHP paths/64 selection additions plus audio-template/viewer JS fixes. Next stealr. Evidence `php-w15-static-export-2026-12-03.json`, tested Core `a3f484ac40a2a9857deb5739ca22682c51cb8f8a`, tested Hub `e30e6ba17dfddd434b3b341bcd385df504a1ceca`. Do not run the legacy export on the VPS as an implication of fixture acceptance; actual settings/files/session changes need separate review.
+
+## Previous continuation update after Simplified emails (2026-12-03)
 
 Simplified emails #209: unchanged3-payload addon passes13,928 assertions/776 fixture cases,32 syntax checks and four identical3-payload TARs on PHP8.2–8.5. Actual Core Tempcode/compiler/symbol functions with named isolated environment services; HTML/plain/body/title/CSS/binding/cache contracts pass. Full unsigned88-addon candidate passes6 selection tests/4,471 matching payloads; target identity matches. Hub PR80 merged1d01a7726a72dea49ec0eb9c09cb47ab85dc1a97; main/audit synchronized. No real mail_wrap/Comcode/CSS pipeline/theme lookup/queue/SMTP/delivery/native CMS/install/FPM/browser/mail-client/security/full integration acceptance. Initial duplicate-helper/missing-table fixture bootstraps corrected; no production defect. Remaining styling/branding/client/accessibility work #208; retained unchanged. Pending63 production PHP paths/63 selection additions plus audio-template/viewer JS fixes. sortable_tables already reviewed; next static_export. Evidence `php-w15-simplified-emails-2026-12-03.json`, tested Core `10cda4851c6aa8e31e1afa6a056e8d997541b1e8`, tested Hub `c4403756fe113538c59aa3a68f32e4f2d8e096ec`.
 
@@ -120,7 +124,7 @@ After API pushes, fetch and compare changed working file bytes with remote blobs
 
 The existing CI normalizes disposable checkout payload mtimes to pinned Core commit time to make target TAR identity match full candidate; broader production reproducibility policy remains Hub #61.
 
-For static_export: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
+For stealr: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
 
 ## User policy
 

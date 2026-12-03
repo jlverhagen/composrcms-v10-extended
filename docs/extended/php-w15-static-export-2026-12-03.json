@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "addon": "static_export",
+  "date": "2026-12-03",
+  "date_timezone": "America/Chicago",
+  "audit_issue": 211,
+  "followup_issue": 210,
+  "status": "bounded_php_pass_source_and_http_guards",
+  "reviewed_core_commit": "a3f484ac40a2a9857deb5739ca22682c51cb8f8a",
+  "reviewed_hub_commit": "e30e6ba17dfddd434b3b341bcd385df504a1ceca",
+  "hub_merge_commit": "f5fb1d93efe596e6cfdb7a257fea409f687cc0dd",
+  "hub_pr": 81,
+  "baseline_core_commit": "48fd78a45e5ea6ce2b91497d63fabbd3d03d219c",
+  "workflow": {
+    "run_id": 47075177735,
+    "event": "pull_request",
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47075177735",
+    "jobs": [
+      {
+        "job_id": 144144420998,
+        "name": "audit (8.5)",
+        "conclusion": "success",
+        "php": "8.5.13",
+        "assertions": 188,
+        "cases": 57,
+        "failures": [],
+        "limits": "Actual four addon sources in fixture namespace. Only native regex/string/date/owned-file metadata and generated PHP syntax; SQL/config/session/HTTP/sitemap/TAR/headers/temp writes/deletes/directory extraction/mail/UI are captured adapters. Entry exit is replaced by fixture exception; callback string namespace resolved by fixture dispatcher. No real CMS/FPM/browser/SQL/export archive/extraction/site changes/guest privacy/path/mail/security or deployment acceptance. Existing auto-open/settings and exceptional guest gap preserved and logged #210.",
+        "generated_mailer_syntax_checks": 1,
+        "core_commit": "a3f484ac40a2a9857deb5739ca22682c51cb8f8a",
+        "snapshot_mtime_epoch": 1796289626,
+        "syntax_checks": 5,
+        "package_payloads": 4,
+        "baseline_failures": [
+          {
+            "case": "registry/menu",
+            "error": "RuntimeException: staff dependency"
+          },
+          {
+            "case": "dependency [\"attachment\",false,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"attachment\",true,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"attachment\",true,\"missing_file\"]",
+            "error": "ErrorException: filemtime(): stat failed for /tmp/static-export-baseline-8z776vvk/scratch/uploads/file.bin"
+          },
+          {
+            "case": "dependency [\"dload\",false,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"dload\",true,\"existing\"]",
+            "error": "ErrorException: Undefined array key \"a_url\""
+          },
+          {
+            "case": "dependency [\"dload\",true,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"dload\",true,\"missing_file\"]",
+            "error": "ErrorException: Undefined array key \"a_url\""
+          },
+          {
+            "case": "dependency [\"catalogue_file\",true,\"missing_file\"]",
+            "error": "ErrorException: filemtime(): stat failed for /tmp/static-export-baseline-8z776vvk/scratch/uploads/catalogues/item.bin"
+          },
+          {
+            "case": "sitemap callback optional_dates",
+            "error": "ErrorException: Undefined array key \"extra_meta\""
+          },
+          {
+            "case": "entry export [0,false,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "entry export [0,true,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "entry export [1,false,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "entry export [1,true,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/static_export.php",
+          "adminzone/pages/minimodules_custom/static_export.php",
+          "sources_custom/static_export.php"
+        ],
+        "package_sha256": "b0979c02f1dbc20dcf592683b3bf76f8f989b44e7777143b0c7e640898b1ef22",
+        "published": false
+      },
+      {
+        "job_id": 144144421275,
+        "name": "audit (8.4)",
+        "conclusion": "success",
+        "php": "8.4.28",
+        "assertions": 188,
+        "cases": 57,
+        "failures": [],
+        "limits": "Actual four addon sources in fixture namespace. Only native regex/string/date/owned-file metadata and generated PHP syntax; SQL/config/session/HTTP/sitemap/TAR/headers/temp writes/deletes/directory extraction/mail/UI are captured adapters. Entry exit is replaced by fixture exception; callback string namespace resolved by fixture dispatcher. No real CMS/FPM/browser/SQL/export archive/extraction/site changes/guest privacy/path/mail/security or deployment acceptance. Existing auto-open/settings and exceptional guest gap preserved and logged #210.",
+        "generated_mailer_syntax_checks": 1,
+        "core_commit": "a3f484ac40a2a9857deb5739ca22682c51cb8f8a",
+        "snapshot_mtime_epoch": 1796289626,
+        "syntax_checks": 5,
+        "package_payloads": 4,
+        "baseline_failures": [
+          {
+            "case": "registry/menu",
+            "error": "RuntimeException: staff dependency"
+          },
+          {
+            "case": "dependency [\"attachment\",false,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"attachment\",true,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"attachment\",true,\"missing_file\"]",
+            "error": "ErrorException: filemtime(): stat failed for /tmp/static-export-baseline-h0vdr0t5/scratch/uploads/file.bin"
+          },
+          {
+            "case": "dependency [\"dload\",false,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"dload\",true,\"existing\"]",
+            "error": "ErrorException: Undefined array key \"a_url\""
+          },
+          {
+            "case": "dependency [\"dload\",true,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"dload\",true,\"missing_file\"]",
+            "error": "ErrorException: Undefined array key \"a_url\""
+          },
+          {
+            "case": "dependency [\"catalogue_file\",true,\"missing_file\"]",
+            "error": "ErrorException: filemtime(): stat failed for /tmp/static-export-baseline-h0vdr0t5/scratch/uploads/catalogues/item.bin"
+          },
+          {
+            "case": "sitemap callback optional_dates",
+            "error": "ErrorException: Undefined array key \"extra_meta\""
+          },
+          {
+            "case": "entry export [0,false,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "entry export [0,true,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "entry export [1,false,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "entry export [1,true,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/static_export.php",
+          "adminzone/pages/minimodules_custom/static_export.php",
+          "sources_custom/static_export.php"
+        ],
+        "package_sha256": "b0979c02f1dbc20dcf592683b3bf76f8f989b44e7777143b0c7e640898b1ef22",
+        "published": false
+      },
+      {
+        "job_id": 144144421518,
+        "name": "audit (8.2)",
+        "conclusion": "success",
+        "php": "8.2.36",
+        "assertions": 188,
+        "cases": 57,
+        "failures": [],
+        "limits": "Actual four addon sources in fixture namespace. Only native regex/string/date/owned-file metadata and generated PHP syntax; SQL/config/session/HTTP/sitemap/TAR/headers/temp writes/deletes/directory extraction/mail/UI are captured adapters. Entry exit is replaced by fixture exception; callback string namespace resolved by fixture dispatcher. No real CMS/FPM/browser/SQL/export archive/extraction/site changes/guest privacy/path/mail/security or deployment acceptance. Existing auto-open/settings and exceptional guest gap preserved and logged #210.",
+        "generated_mailer_syntax_checks": 1,
+        "core_commit": "a3f484ac40a2a9857deb5739ca22682c51cb8f8a",
+        "snapshot_mtime_epoch": 1796289626,
+        "syntax_checks": 5,
+        "package_payloads": 4,
+        "baseline_failures": [
+          {
+            "case": "registry/menu",
+            "error": "RuntimeException: staff dependency"
+          },
+          {
+            "case": "dependency [\"attachment\",false,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"attachment\",true,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"attachment\",true,\"missing_file\"]",
+            "error": "ErrorException: filemtime(): stat failed for /tmp/static-export-baseline-pya3yirg/scratch/uploads/file.bin"
+          },
+          {
+            "case": "dependency [\"dload\",false,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"dload\",true,\"existing\"]",
+            "error": "ErrorException: Undefined array key \"a_url\""
+          },
+          {
+            "case": "dependency [\"dload\",true,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"dload\",true,\"missing_file\"]",
+            "error": "ErrorException: Undefined array key \"a_url\""
+          },
+          {
+            "case": "dependency [\"catalogue_file\",true,\"missing_file\"]",
+            "error": "ErrorException: filemtime(): stat failed for /tmp/static-export-baseline-pya3yirg/scratch/uploads/catalogues/item.bin"
+          },
+          {
+            "case": "sitemap callback optional_dates",
+            "error": "ErrorException: Undefined array key \"extra_meta\""
+          },
+          {
+            "case": "entry export [0,false,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "entry export [0,true,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "entry export [1,false,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "entry export [1,true,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/static_export.php",
+          "adminzone/pages/minimodules_custom/static_export.php",
+          "sources_custom/static_export.php"
+        ],
+        "package_sha256": "b0979c02f1dbc20dcf592683b3bf76f8f989b44e7777143b0c7e640898b1ef22",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "job_id": 144144421598,
+        "name": "audit (8.3)",
+        "conclusion": "success",
+        "php": "8.3.37",
+        "assertions": 188,
+        "cases": 57,
+        "failures": [],
+        "limits": "Actual four addon sources in fixture namespace. Only native regex/string/date/owned-file metadata and generated PHP syntax; SQL/config/session/HTTP/sitemap/TAR/headers/temp writes/deletes/directory extraction/mail/UI are captured adapters. Entry exit is replaced by fixture exception; callback string namespace resolved by fixture dispatcher. No real CMS/FPM/browser/SQL/export archive/extraction/site changes/guest privacy/path/mail/security or deployment acceptance. Existing auto-open/settings and exceptional guest gap preserved and logged #210.",
+        "generated_mailer_syntax_checks": 1,
+        "core_commit": "a3f484ac40a2a9857deb5739ca22682c51cb8f8a",
+        "snapshot_mtime_epoch": 1796289626,
+        "syntax_checks": 5,
+        "package_payloads": 4,
+        "baseline_failures": [
+          {
+            "case": "registry/menu",
+            "error": "RuntimeException: staff dependency"
+          },
+          {
+            "case": "dependency [\"attachment\",false,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"attachment\",true,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"attachment\",true,\"missing_file\"]",
+            "error": "ErrorException: filemtime(): stat failed for /tmp/static-export-baseline-yh28moqi/scratch/uploads/file.bin"
+          },
+          {
+            "case": "dependency [\"dload\",false,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"dload\",true,\"existing\"]",
+            "error": "ErrorException: Undefined array key \"a_url\""
+          },
+          {
+            "case": "dependency [\"dload\",true,\"missing_row\"]",
+            "error": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "dependency [\"dload\",true,\"missing_file\"]",
+            "error": "ErrorException: Undefined array key \"a_url\""
+          },
+          {
+            "case": "dependency [\"catalogue_file\",true,\"missing_file\"]",
+            "error": "ErrorException: filemtime(): stat failed for /tmp/static-export-baseline-yh28moqi/scratch/uploads/catalogues/item.bin"
+          },
+          {
+            "case": "sitemap callback optional_dates",
+            "error": "ErrorException: Undefined array key \"extra_meta\""
+          },
+          {
+            "case": "entry export [0,false,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "entry export [0,true,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "entry export [1,false,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "case": "entry export [1,true,true]",
+            "error": "ErrorException: preg_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/static_export.php",
+          "adminzone/pages/minimodules_custom/static_export.php",
+          "sources_custom/static_export.php"
+        ],
+        "package_sha256": "b0979c02f1dbc20dcf592683b3bf76f8f989b44e7777143b0c7e640898b1ef22",
+        "published": false
+      }
+    ]
+  },
+  "totals": {
+    "php_assertions": 752,
+    "fixture_cases": 228,
+    "source_and_probe_syntax_checks": 20,
+    "generated_mailer_syntax_checks": 4,
+    "baseline_failed_cases": 56,
+    "baseline_php_diagnostics": 52,
+    "identical_four_payload_tars": 4
+  },
+  "full_unsigned_candidate": {
+    "addons": 89,
+    "payloads": 4475,
+    "selection_tests": 6,
+    "catalogue_sha256": "1a03e67400fb5f6523b6595f142b22be90a719b71f3b6aea3bb65cc6b57d494d",
+    "signed": false
+  },
+  "production_changes": [
+    {
+      "path": "sources_custom/hooks/systems/addon_registry/static_export.php",
+      "change": "Declare hard staff_messaging dependency used by minimodule."
+    },
+    {
+      "path": "sources_custom/static_export.php",
+      "change": "Default absent optional sitemap timestamps to null. Preserve original links for missing attachment/download records or unavailable local dependency metadata. Use projected url field for downloads rather than a_url."
+    },
+    {
+      "path": "adminzone/pages/minimodules_custom/static_export.php",
+      "change": "Log and skip failed generated-mailer HTTP fetch after captured temporary cleanup, avoiding preg_replace(null) and empty mailer export."
+    }
+  ],
+  "scope": {
+    "executed": "Actual four payload sources eval-loaded into fixture namespace.57 cases/runtime cover registry/menu, ASCII byte boundaries, attachment/download/catalogue dependencies, thumbnail, missing data/files, URL callback filters/dates/form cleanup/warnings, preflight settings branches, single/multilingual stream/directory export branches, skipped stages and known exception restoration gap.",
+    "test_only_adaptations": [
+      "Native entry exit token becomes throw new StreamStop(), preserving stream-end control flow within process",
+      "Regex callback names dispatched to namespaced actual addon helper",
+      "Configuration/session/HTTP/SQL/sitemap/TAR/headers/export temporary writes/deletes/directory extraction/UI are captured services",
+      "Native fixture setup creates/rewrites/removes only its own disposable source files; callbacks read their actual is_file/filemtime metadata",
+      "Generated mailer PHP emitted to owned temporary files for php -l only; never executed or sent",
+      "Namespace file_exists/get_directory_contents/mkdir/unlink services model entry paths without touching real export/site files"
+    ],
+    "limits": "Actual registry/menu/helper/minimodule source in fixture namespace; entry exit replaced with fixture exception and regex callback names routed by fixture dispatcher. Native regex/string/date and owned source-file metadata only; configuration/session/HTTP/SQL/sitemap/TAR/headers/temp writes/deletes/extraction/UI captured. Generated PHP syntax checked, not mail executed. Missing records/files/download field/optional dates/null HTTP guarded; hard staff_messaging dependency declared. No real CMS/FPM/browser/export/extraction/site changes/guest privacy/path/mail/security/full deployment acceptance. Existing settings/auto-open and exceptional session gap remain Core #210; retained.",
+    "not_accepted": [
+      "real guest/public/private sitemap export correctness",
+      "native SQL/CMS/session/configuration/HTTP/TAR export/extraction/filesystem boundary behavior",
+      "generated mailer runtime/headers/upload/spam/security behavior",
+      "site deployment/browser/rewrite/robots/JavaScript/CSS/provider behavior or FPM",
+      "path containment/privacy/authorization/security/atomicity/rollback/full integration"
+    ]
+  },
+  "deferred_findings": [
+    "Existing preflight persistently changes settings and opens closed site",
+    "Existing exception path leaves guest session active; no finally restoration",
+    "Archive/media/temp path containment/private data/files/mailer_temp overwrite and cleanup",
+    "Generated mailer/headers/attachments/cookie-only anti-spam; forms/language/rewrite/date/asset and directory-export lifecycle"
+  ],
+  "selection": {
+    "addons": 89,
+    "payload_files": 4475,
+    "pending_production_php_paths": 66,
+    "pending_addon_selection_additions": 64,
+    "earlier_pending_non_php": "audio template and viewer JavaScript corrections",
+    "next_untested_addon": "stealr"
+  },
+  "preservation": {
+    "published": false,
+    "signed": false,
+    "alpha26_assets_unchanged": true,
+    "vps_site_user_data_untouched": true,
+    "real_site_opened_or_settings_changed": false,
+    "real_sessions_mail_or_exports_changed": false,
+    "vps_files_deleted": false
+  },
+  "payloads": [
+    {
+      "path": "sources_custom/hooks/systems/addon_registry/static_export.php",
+      "bytes": 3206,
+      "sha256": "7a4b90093b0bd845d3f08a49fe45a4b70016ac8cd2a372415004c5722cf510e0"
+    },
+    {
+      "path": "adminzone/pages/minimodules_custom/static_export.php",
+      "bytes": 13986,
+      "sha256": "de94e194d2c8a0368d8d755f45de3a48b1b64c0b1612facaab7e7dd28302afc2"
+    },
+    {
+      "path": "sources_custom/static_export.php",
+      "bytes": 11261,
+      "sha256": "42ee7c20fd1250101f3eee42f670c802a3b8ab8d8596ba06a0610e680a1e2092"
+    },
+    {
+      "path": "sources_custom/hooks/systems/page_groupings/static_export.php",
+      "bytes": 1466,
+      "sha256": "9d9642e5139b6f3e83aaa9d6eba4b18038ec76843bbd422f8562bd92e05f89c3"
+    }
+  ],
+  "payload_bytes": 29919
+}
