@@ -1,8 +1,12 @@
 # W15 audit handoff - 2026-12-02
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **show_group_avatars**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **simplified_emails**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
-## Current continuation update after Shoutr (2026-12-03)
+## Current continuation update after Show group avatars (2026-12-03)
+
+Show group avatars #207: require Conversr and guard external/missing forum DB before queries/helpers; correct existing param comment (two production PHP payloads). PHP8.2–8.5 passes10,224 assertions/752 cases,24 syntax checks and four identical2-payload TARs;36 historical failed cases include16 native PHP errors/warnings. Full unsigned87-addon candidate passes6 selection tests/4,468 source-matching payloads; target identity matches. Hub PR79 mergedfe74d62836cb369f3e8467f35035ac6de11ada5e; main/audit synchronized. Actual registry/miniblock and extracted Core escaping/relative URL/Tempcode evaluation with captured services; no actual SQL/users/groups/member-box hooks/native CMS/compiler/install/FPM/browser/privacy/access/security/performance acceptance. Existing blank null label, URL and raw-limit policies preserved; #206 remains open. Pending63 production PHP paths/62 selection additions plus audio-template/viewer JS fixes. Next simplified_emails; sortable_tables already reviewed. Evidence `php-w15-show-group-avatars-2026-12-03.json`, tested Core `4bc88d18790faea6570e2c65a5e12c16751828b9`, tested Hub `196c310db66c86980829f0e562166e2c08ec895e`.
+
+## Previous continuation update after Shoutr (2026-12-03)
 
 Shoutr #205: clamp negative max to zero (one production PHP line/file). PHP8.2–8.5 passes9,500 assertions/580 main cases plus32 assertions in4 dedicated negative-limit processes; historical source times out after2seconds/runtime while all121 nonnegative baseline cases/runtime pass.12 PHP syntax/12 JS syntax checks and84 isolated Node assertions pass. Four identical7-payload TARs match full unsigned86-addon candidate (4,466 payloads,6 selection tests). Hub PR78 merged2412fe29cb2c7ccc6332bf956ff2b172ac593066; main/audit synchronized. Captured application services/static template-CSS and synthetic Node DOM/timer/AJAX only; no actual chat/SQL/posts/presence/Tempcode compilation/install/FPM/browser/privacy/security or full polling-animation acceptance. Existing iframe-loop bug reproduced, not accepted; #204 remains open. Initial regex suspicion was disproved; redundant edit removed and harness corrected. Pending61 production PHP paths/61 selection additions plus audio-template/viewer JS fixes. Next show_group_avatars. Evidence `php-w15-shoutr-2026-12-03.json`, tested Core `cb1dcc982a3b2205517e51969bfaab1045c057a2`, tested Hub `736a42052002d65aee1c598da808980257cdb1f7`. Date uses America/Chicago Dec3.
 
@@ -112,7 +116,7 @@ After API pushes, fetch and compare changed working file bytes with remote blobs
 
 The existing CI normalizes disposable checkout payload mtimes to pinned Core commit time to make target TAR identity match full candidate; broader production reproducibility policy remains Hub #61.
 
-For show_group_avatars: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
+For simplified_emails: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
 
 ## User policy
 

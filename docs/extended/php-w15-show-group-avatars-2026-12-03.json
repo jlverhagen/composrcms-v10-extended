@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "addon": "show_group_avatars",
+  "date": "2026-12-03",
+  "date_timezone": "America/Chicago",
+  "audit_issue": 207,
+  "followup_issue": 206,
+  "status": "bounded_php_pass_conversr_dependency_and_runtime_guard",
+  "reviewed_core_commit": "4bc88d18790faea6570e2c65a5e12c16751828b9",
+  "reviewed_hub_commit": "196c310db66c86980829f0e562166e2c08ec895e",
+  "hub_merge_commit": "fe74d62836cb369f3e8467f35035ac6de11ada5e",
+  "hub_pr": 79,
+  "baseline_core_commit": "529ae538c35d1ae16dd62902321e7915d659a0c1",
+  "workflow": {
+    "run_id": 47059064334,
+    "event": "pull_request",
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47059064334",
+    "jobs": [
+      {
+        "job_id": 144089667713,
+        "name": "audit (8.3)",
+        "conclusion": "success",
+        "php": "8.3.37",
+        "assertions": 2556,
+        "cases": 188,
+        "failures": [],
+        "limits": "Actual registry/miniblock and token-extracted Core escape_html/url_is_local/static_evaluate_tempcode. DB/forum/language/charset/hook factory/member-box services are fixtures; SQL not executed, tooltip Tempcode is synthetic. No actual users/groups/privacy/access/profile/member-box hook/native CMS/Tempcode compiler/install/FPM/browser/JavaScript/security/performance acceptance. Existing nullable blank label, URL policy and raw limits preserved; #206.",
+        "core_commit": "4bc88d18790faea6570e2c65a5e12c16751828b9",
+        "snapshot_mtime_epoch": 1796283225,
+        "syntax_checks": 6,
+        "package_payloads": 2,
+        "baseline_failures": [
+          {
+            "case": "registry dependency and metadata",
+            "error": "RuntimeException: Conversr dependency"
+          },
+          {
+            "case": "context guard none[]",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard none{\"param\":\"Team\"}",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard phpbb3[]",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard phpbb3{\"param\":\"Team\"}",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard missing_database[]",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "context guard missing_database{\"param\":\"Team\"}",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "context guard null_database[]",
+            "error": "Error: Call to a member function get_table_prefix() on null"
+          },
+          {
+            "case": "context guard null_database{\"param\":\"Team\"}",
+            "error": "Error: Call to a member function query_select_value_if_there() on null"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/show_group_avatars.php",
+          "sources_custom/miniblocks/show_group_avatars.php"
+        ],
+        "package_sha256": "7cfcb30c2e7e91d976c7c0c1a46b085e68e942572e3e158eecae0ed7746b07fd",
+        "published": false
+      },
+      {
+        "job_id": 144089667723,
+        "name": "audit (8.2)",
+        "conclusion": "success",
+        "php": "8.2.36",
+        "assertions": 2556,
+        "cases": 188,
+        "failures": [],
+        "limits": "Actual registry/miniblock and token-extracted Core escape_html/url_is_local/static_evaluate_tempcode. DB/forum/language/charset/hook factory/member-box services are fixtures; SQL not executed, tooltip Tempcode is synthetic. No actual users/groups/privacy/access/profile/member-box hook/native CMS/Tempcode compiler/install/FPM/browser/JavaScript/security/performance acceptance. Existing nullable blank label, URL policy and raw limits preserved; #206.",
+        "core_commit": "4bc88d18790faea6570e2c65a5e12c16751828b9",
+        "snapshot_mtime_epoch": 1796283225,
+        "syntax_checks": 6,
+        "package_payloads": 2,
+        "baseline_failures": [
+          {
+            "case": "registry dependency and metadata",
+            "error": "RuntimeException: Conversr dependency"
+          },
+          {
+            "case": "context guard none[]",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard none{\"param\":\"Team\"}",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard phpbb3[]",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard phpbb3{\"param\":\"Team\"}",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard missing_database[]",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "context guard missing_database{\"param\":\"Team\"}",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "context guard null_database[]",
+            "error": "Error: Call to a member function get_table_prefix() on null"
+          },
+          {
+            "case": "context guard null_database{\"param\":\"Team\"}",
+            "error": "Error: Call to a member function query_select_value_if_there() on null"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/show_group_avatars.php",
+          "sources_custom/miniblocks/show_group_avatars.php"
+        ],
+        "package_sha256": "7cfcb30c2e7e91d976c7c0c1a46b085e68e942572e3e158eecae0ed7746b07fd",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "job_id": 144089667756,
+        "name": "audit (8.4)",
+        "conclusion": "success",
+        "php": "8.4.28",
+        "assertions": 2556,
+        "cases": 188,
+        "failures": [],
+        "limits": "Actual registry/miniblock and token-extracted Core escape_html/url_is_local/static_evaluate_tempcode. DB/forum/language/charset/hook factory/member-box services are fixtures; SQL not executed, tooltip Tempcode is synthetic. No actual users/groups/privacy/access/profile/member-box hook/native CMS/Tempcode compiler/install/FPM/browser/JavaScript/security/performance acceptance. Existing nullable blank label, URL policy and raw limits preserved; #206.",
+        "core_commit": "4bc88d18790faea6570e2c65a5e12c16751828b9",
+        "snapshot_mtime_epoch": 1796283225,
+        "syntax_checks": 6,
+        "package_payloads": 2,
+        "baseline_failures": [
+          {
+            "case": "registry dependency and metadata",
+            "error": "RuntimeException: Conversr dependency"
+          },
+          {
+            "case": "context guard none[]",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard none{\"param\":\"Team\"}",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard phpbb3[]",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard phpbb3{\"param\":\"Team\"}",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard missing_database[]",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "context guard missing_database{\"param\":\"Team\"}",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "context guard null_database[]",
+            "error": "Error: Call to a member function get_table_prefix() on null"
+          },
+          {
+            "case": "context guard null_database{\"param\":\"Team\"}",
+            "error": "Error: Call to a member function query_select_value_if_there() on null"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/show_group_avatars.php",
+          "sources_custom/miniblocks/show_group_avatars.php"
+        ],
+        "package_sha256": "7cfcb30c2e7e91d976c7c0c1a46b085e68e942572e3e158eecae0ed7746b07fd",
+        "published": false
+      },
+      {
+        "job_id": 144089668244,
+        "name": "audit (8.5)",
+        "conclusion": "success",
+        "php": "8.5.13",
+        "assertions": 2556,
+        "cases": 188,
+        "failures": [],
+        "limits": "Actual registry/miniblock and token-extracted Core escape_html/url_is_local/static_evaluate_tempcode. DB/forum/language/charset/hook factory/member-box services are fixtures; SQL not executed, tooltip Tempcode is synthetic. No actual users/groups/privacy/access/profile/member-box hook/native CMS/Tempcode compiler/install/FPM/browser/JavaScript/security/performance acceptance. Existing nullable blank label, URL policy and raw limits preserved; #206.",
+        "core_commit": "4bc88d18790faea6570e2c65a5e12c16751828b9",
+        "snapshot_mtime_epoch": 1796283225,
+        "syntax_checks": 6,
+        "package_payloads": 2,
+        "baseline_failures": [
+          {
+            "case": "registry dependency and metadata",
+            "error": "RuntimeException: Conversr dependency"
+          },
+          {
+            "case": "context guard none[]",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard none{\"param\":\"Team\"}",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard phpbb3[]",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard phpbb3{\"param\":\"Team\"}",
+            "error": "RuntimeException: unsupported context empty result"
+          },
+          {
+            "case": "context guard missing_database[]",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "context guard missing_database{\"param\":\"Team\"}",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "context guard null_database[]",
+            "error": "Error: Call to a member function get_table_prefix() on null"
+          },
+          {
+            "case": "context guard null_database{\"param\":\"Team\"}",
+            "error": "Error: Call to a member function query_select_value_if_there() on null"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/show_group_avatars.php",
+          "sources_custom/miniblocks/show_group_avatars.php"
+        ],
+        "package_sha256": "7cfcb30c2e7e91d976c7c0c1a46b085e68e942572e3e158eecae0ed7746b07fd",
+        "published": false
+      }
+    ]
+  },
+  "totals": {
+    "php_assertions": 10224,
+    "fixture_cases": 752,
+    "php_syntax_checks": 24,
+    "baseline_failed_cases": 36,
+    "baseline_native_php_errors_or_warnings": 16,
+    "baseline_dependency_or_context_assertions": 20,
+    "identical_two_payload_tars": 4
+  },
+  "full_unsigned_candidate": {
+    "addons": 87,
+    "payloads": 4468,
+    "selection_tests": 6,
+    "catalogue_sha256": "ce630c133962fa1f67d523eea2bac9e848e2687e3fb3971523cd8546c238110a",
+    "signed": false
+  },
+  "production_changes": [
+    {
+      "path": "sources_custom/hooks/systems/addon_registry/show_group_avatars.php",
+      "change": "Declare required cns_forum dependency for direct Conversr table/helper usage."
+    },
+    {
+      "path": "sources_custom/miniblocks/show_group_avatars.php",
+      "change": "Return before SQL/helper/hook use when forum type is not cns or FORUM_DB is unavailable. Correct parameter comment to existing param (group ID or name), without adding an alias."
+    }
+  ],
+  "scope": {
+    "executed": "Actual registry and included miniblock plus token-extracted unmodified Core escape_html, url_is_local and static_evaluate_tempcode.188 cases/runtime: metadata/dependency,8 unsupported-context guards,120 order/group/limit/validation query-contract cases,56 avatar/name/hook render variations, missing named group, multiple rows/raw limits and native Core null escaping.",
+    "captured_services": [
+      "database selects/group name translation/SQL/prefix; member SQL is captured, not executed",
+      "forum profile URL/username lookup",
+      "topicview discovery/filter/object factory; hook bodies are NOT executed",
+      "render_member_box returns synthetic Tempcode, not actual member profile rendering",
+      "charset/language/paragraph/custom base URL/solemn declaration services"
+    ],
+    "core_helper_limits": "Native Core escape_html suppression for null labels is preserved and explicitly checked. Relative-URL classification follows existing actual Core behavior, including protocol-relative values. Core database negative max normalization was inspected in source but is not runtime accepted here; raw limit remains unchanged.",
+    "limits": "Actual registry/miniblock and token-extracted Core escape_html/url_is_local/static_evaluate_tempcode. Database/forum/charset/language/hook-factory/member-box services are captured fixtures; SQL not executed and tooltip Tempcode is synthetic. Conversr dependency/unsupported-context guard added; parameter comment corrected. No actual users/groups/member privacy/access/profile hooks/native CMS/Tempcode compiler/install/FPM/browser/JavaScript/security/performance acceptance. Existing null-label/URL policy/raw limits preserved; review Core #206; retained.",
+    "not_accepted": [
+      "real SQL/group membership/validation filtering or performance",
+      "actual profile/member-box hook/permissions/private-group visibility",
+      "full Core CMS/bootstrap/Tempcode/Comcode compiler or addon installation",
+      "browser/tooltip JavaScript/layout/accessibility/remote-image privacy/security"
+    ]
+  },
+  "deferred_findings": [
+    "Public/member/group visibility and profile tooltip access policies",
+    "Per-member topicview hooks/default200/upper-limit query cost/pagination",
+    "Deleted/renamed users with blank labels; localized group lookup and stable identity",
+    "Tooltip HTML/inline JavaScript/control characters, avatar URL policy/accessibility/privacy"
+  ],
+  "selection": {
+    "addons": 87,
+    "payload_files": 4468,
+    "pending_production_php_paths": 63,
+    "pending_addon_selection_additions": 62,
+    "earlier_pending_non_php": "audio template and viewer JavaScript corrections",
+    "next_untested_addon": "simplified_emails",
+    "already_reviewed_skip": "sortable_tables"
+  },
+  "preservation": {
+    "published": false,
+    "signed": false,
+    "alpha26_assets_unchanged": true,
+    "vps_site_user_data_untouched": true,
+    "real_users_groups_avatars_or_database_changed": false
+  },
+  "payloads": [
+    {
+      "path": "sources_custom/hooks/systems/addon_registry/show_group_avatars.php",
+      "bytes": 3016,
+      "sha256": "c7c4fa159b164da9245679cd623ff85aefad7e15de3bbbc927ab7ceef104e242"
+    },
+    {
+      "path": "sources_custom/miniblocks/show_group_avatars.php",
+      "bytes": 3486,
+      "sha256": "5cf588f55fc83b5a066e036bee97105df96f42852a985290ab8e990a4e04f13e"
+    }
+  ],
+  "payload_bytes": 6502
+}
