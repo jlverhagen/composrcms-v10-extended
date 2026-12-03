@@ -1,8 +1,12 @@
 # W15 audit handoff - 2026-12-02
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **shoutr**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **show_group_avatars**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
-## Current continuation update after Reported content
+## Current continuation update after Shoutr (2026-12-03)
+
+Shoutr #205: clamp negative max to zero (one production PHP line/file). PHP8.2–8.5 passes9,500 assertions/580 main cases plus32 assertions in4 dedicated negative-limit processes; historical source times out after2seconds/runtime while all121 nonnegative baseline cases/runtime pass.12 PHP syntax/12 JS syntax checks and84 isolated Node assertions pass. Four identical7-payload TARs match full unsigned86-addon candidate (4,466 payloads,6 selection tests). Hub PR78 merged2412fe29cb2c7ccc6332bf956ff2b172ac593066; main/audit synchronized. Captured application services/static template-CSS and synthetic Node DOM/timer/AJAX only; no actual chat/SQL/posts/presence/Tempcode compilation/install/FPM/browser/privacy/security or full polling-animation acceptance. Existing iframe-loop bug reproduced, not accepted; #204 remains open. Initial regex suspicion was disproved; redundant edit removed and harness corrected. Pending61 production PHP paths/61 selection additions plus audio-template/viewer JS fixes. Next show_group_avatars. Evidence `php-w15-shoutr-2026-12-03.json`, tested Core `cb1dcc982a3b2205517e51969bfaab1045c057a2`, tested Hub `736a42052002d65aee1c598da808980257cdb1f7`. Date uses America/Chicago Dec3.
+
+## Previous continuation update after Reported content
 
 Reported content #203: define author/member fallback, guard missing forum/content and require Conversr reporting dependency (two production PHP files). PHP8.2–8.5 passes12,572 assertions/1,156 fixture cases,20 syntax checks and four identical5-payload TARs;608 baseline failures include588 PHP diagnostics. Full unsigned85-addon candidate passes6 selection tests/4,459 source-matching payloads; target identity matches. Hub PR77 merged3d111582dab12c735e24fbe5f35b8562135c9cee; main/audit synchronized. Actual addon code/extracted Core composite ID helper with captured services, static template/native INI contracts only; no real SQL/reports/posts/unvalidation/install/deletion/CMS/FPM/browser/moderation authorization/privacy/security or full lifecycle acceptance. Larger moderation/unvalidation work remains #202; retained. Pending60 production PHP paths/60 selection additions plus audio-template/viewer JS fixes. Next shoutr. Evidence `php-w15-reported-content-2026-12-02.json`, tested Core `f6d4772003cce89afd7e94a98f443dbc9aabefd0`, tested Hub `e0ccd610442681aa6480f4ba9d87f4f295539621`. Evidence date uses America/Chicago Dec2 although CI is UTC Dec3.
 
@@ -108,7 +112,7 @@ After API pushes, fetch and compare changed working file bytes with remote blobs
 
 The existing CI normalizes disposable checkout payload mtimes to pinned Core commit time to make target TAR identity match full candidate; broader production reproducibility policy remains Hub #61.
 
-For shoutr: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
+For show_group_avatars: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
 
 ## User policy
 

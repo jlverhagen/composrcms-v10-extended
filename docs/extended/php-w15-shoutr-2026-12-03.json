@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "addon": "shoutr",
+  "date": "2026-12-03",
+  "date_timezone": "America/Chicago",
+  "audit_issue": 205,
+  "followup_issue": 204,
+  "status": "bounded_php_pass_negative_limit_guard",
+  "reviewed_core_commit": "cb1dcc982a3b2205517e51969bfaab1045c057a2",
+  "reviewed_hub_commit": "736a42052002d65aee1c598da808980257cdb1f7",
+  "hub_merge_commit": "2412fe29cb2c7ccc6332bf956ff2b172ac593066",
+  "hub_pr": 78,
+  "baseline_core_commit": "3bcdf6a24c13c48642222ff06f371fe8c7f64b96",
+  "workflow": {
+    "run_id": 47054006503,
+    "event": "pull_request",
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47054006503",
+    "jobs": [
+      {
+        "job_id": 144072738733,
+        "name": "audit (8.3)",
+        "conclusion": "success",
+        "php": "8.3.37",
+        "assertions": 2375,
+        "cases": 145,
+        "failures": [],
+        "baseline": false,
+        "limits": "Actual registry/block source with captured database/chat/forum/access/language/Tempcode/post/asset services. Static template/CSS contracts only. No actual SQL/messages/posts/presence/privacy/permissions/CMS/Tempcode compilation/FPM/browser/security or full polling/animation acceptance. Existing integration behavior preserved; #204.",
+        "core_commit": "cb1dcc982a3b2205517e51969bfaab1045c057a2",
+        "snapshot_mtime_epoch": 1796280993,
+        "syntax_checks": 3,
+        "package_payloads": 7,
+        "baseline_failures": [],
+        "baseline_passing_cases": 121,
+        "changed_payloads": [
+          "sources_custom/blocks/side_shoutbox.php"
+        ],
+        "negative_limit_fixed": {
+          "php": "8.3.37",
+          "negative_probe": "terminated",
+          "assertions": 8
+        },
+        "baseline_negative_limit": "timeout_after_2_seconds",
+        "package_sha256": "407606d284cefe384479f5c0a21f72c43202dc6ef4aa7c11e92bf598288ee4ad",
+        "published": false,
+        "node": {
+          "node": "v24.22.3",
+          "assertions": 21,
+          "scripts": 3,
+          "failures": [],
+          "known_iframe_counter_bug_reproduced": true,
+          "limits": "Actual unmodified bundled scripts with synthetic DOM/timer/AJAX/parent services only; no real browser/Tempcode/HTTP/animation/layout/accessibility/privacy/security acceptance. Existing iframe counter defect and string timer callback preserved; #204."
+        }
+      },
+      {
+        "job_id": 144072738941,
+        "name": "audit (8.2)",
+        "conclusion": "success",
+        "php": "8.2.36",
+        "assertions": 2375,
+        "cases": 145,
+        "failures": [],
+        "baseline": false,
+        "limits": "Actual registry/block source with captured database/chat/forum/access/language/Tempcode/post/asset services. Static template/CSS contracts only. No actual SQL/messages/posts/presence/privacy/permissions/CMS/Tempcode compilation/FPM/browser/security or full polling/animation acceptance. Existing integration behavior preserved; #204.",
+        "core_commit": "cb1dcc982a3b2205517e51969bfaab1045c057a2",
+        "snapshot_mtime_epoch": 1796280993,
+        "syntax_checks": 3,
+        "package_payloads": 7,
+        "baseline_failures": [],
+        "baseline_passing_cases": 121,
+        "changed_payloads": [
+          "sources_custom/blocks/side_shoutbox.php"
+        ],
+        "negative_limit_fixed": {
+          "php": "8.2.36",
+          "negative_probe": "terminated",
+          "assertions": 8
+        },
+        "baseline_negative_limit": "timeout_after_2_seconds",
+        "package_sha256": "407606d284cefe384479f5c0a21f72c43202dc6ef4aa7c11e92bf598288ee4ad",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "node": {
+          "node": "v24.22.3",
+          "assertions": 21,
+          "scripts": 3,
+          "failures": [],
+          "known_iframe_counter_bug_reproduced": true,
+          "limits": "Actual unmodified bundled scripts with synthetic DOM/timer/AJAX/parent services only; no real browser/Tempcode/HTTP/animation/layout/accessibility/privacy/security acceptance. Existing iframe counter defect and string timer callback preserved; #204."
+        }
+      },
+      {
+        "job_id": 144072738980,
+        "name": "audit (8.4)",
+        "conclusion": "success",
+        "php": "8.4.28",
+        "assertions": 2375,
+        "cases": 145,
+        "failures": [],
+        "baseline": false,
+        "limits": "Actual registry/block source with captured database/chat/forum/access/language/Tempcode/post/asset services. Static template/CSS contracts only. No actual SQL/messages/posts/presence/privacy/permissions/CMS/Tempcode compilation/FPM/browser/security or full polling/animation acceptance. Existing integration behavior preserved; #204.",
+        "core_commit": "cb1dcc982a3b2205517e51969bfaab1045c057a2",
+        "snapshot_mtime_epoch": 1796280993,
+        "syntax_checks": 3,
+        "package_payloads": 7,
+        "baseline_failures": [],
+        "baseline_passing_cases": 121,
+        "changed_payloads": [
+          "sources_custom/blocks/side_shoutbox.php"
+        ],
+        "negative_limit_fixed": {
+          "php": "8.4.28",
+          "negative_probe": "terminated",
+          "assertions": 8
+        },
+        "baseline_negative_limit": "timeout_after_2_seconds",
+        "package_sha256": "407606d284cefe384479f5c0a21f72c43202dc6ef4aa7c11e92bf598288ee4ad",
+        "published": false,
+        "node": {
+          "node": "v24.22.3",
+          "assertions": 21,
+          "scripts": 3,
+          "failures": [],
+          "known_iframe_counter_bug_reproduced": true,
+          "limits": "Actual unmodified bundled scripts with synthetic DOM/timer/AJAX/parent services only; no real browser/Tempcode/HTTP/animation/layout/accessibility/privacy/security acceptance. Existing iframe counter defect and string timer callback preserved; #204."
+        }
+      },
+      {
+        "job_id": 144072738995,
+        "name": "audit (8.5)",
+        "conclusion": "success",
+        "php": "8.5.13",
+        "assertions": 2375,
+        "cases": 145,
+        "failures": [],
+        "baseline": false,
+        "limits": "Actual registry/block source with captured database/chat/forum/access/language/Tempcode/post/asset services. Static template/CSS contracts only. No actual SQL/messages/posts/presence/privacy/permissions/CMS/Tempcode compilation/FPM/browser/security or full polling/animation acceptance. Existing integration behavior preserved; #204.",
+        "core_commit": "cb1dcc982a3b2205517e51969bfaab1045c057a2",
+        "snapshot_mtime_epoch": 1796280993,
+        "syntax_checks": 3,
+        "package_payloads": 7,
+        "baseline_failures": [],
+        "baseline_passing_cases": 121,
+        "changed_payloads": [
+          "sources_custom/blocks/side_shoutbox.php"
+        ],
+        "negative_limit_fixed": {
+          "php": "8.5.13",
+          "negative_probe": "terminated",
+          "assertions": 8
+        },
+        "baseline_negative_limit": "timeout_after_2_seconds",
+        "package_sha256": "407606d284cefe384479f5c0a21f72c43202dc6ef4aa7c11e92bf598288ee4ad",
+        "published": false,
+        "node": {
+          "node": "v24.22.3",
+          "assertions": 21,
+          "scripts": 3,
+          "failures": [],
+          "known_iframe_counter_bug_reproduced": true,
+          "limits": "Actual unmodified bundled scripts with synthetic DOM/timer/AJAX/parent services only; no real browser/Tempcode/HTTP/animation/layout/accessibility/privacy/security acceptance. Existing iframe counter defect and string timer callback preserved; #204."
+        }
+      }
+    ]
+  },
+  "totals": {
+    "main_php_assertions": 9500,
+    "main_php_fixture_cases": 580,
+    "php_syntax_checks": 12,
+    "dedicated_negative_limit_processes": 4,
+    "dedicated_negative_limit_assertions": 32,
+    "historical_negative_limit_timeouts": 4,
+    "timeout_seconds_per_process": 2,
+    "historical_nonnegative_passing_cases": 484,
+    "baseline_php_diagnostics": 0,
+    "javascript_syntax_checks": 12,
+    "node_assertions": 84,
+    "node_runs": 4,
+    "identical_seven_payload_tars": 4
+  },
+  "full_unsigned_candidate": {
+    "addons": 86,
+    "payloads": 4466,
+    "selection_tests": 6,
+    "catalogue_sha256": "ddd33ac74aa58ad019cb0d0f1b93d68bd56ece2d79c674f6eba1aaa6c90fd408",
+    "signed": false
+  },
+  "production_changes": [
+    {
+      "path": "sources_custom/blocks/side_shoutbox.php",
+      "change": "Normalize negative max to zero before message retrieval/trimming; preserves zero and all nonnegative cases. One production line changed."
+    }
+  ],
+  "scope": {
+    "executed": "Actual registry/block source with named captured services.145 main cases/runtime plus dedicated negative-limit process; registry/metadata, missing dependency/default/explicit room lookup/existence/access/race guards, message counts, post results, system/flood/private filters, deleted/guest profiles and nullable timestamps.",
+    "captured_services": [
+      "database room reads (in-memory fixture)",
+      "chat_post_message and chat_get_room_content (arguments captured, responses configured)",
+      "chatroom access, forum names/member/profile helpers",
+      "language/Tempcode/template/URL/asset services"
+    ],
+    "frontend": "Actual unmodified three JavaScript payloads in Node VM with synthetic DOM/timer/AJAX/parent inventory.21 assertions/job; benign bootstrap/duplicate/ghost/shake handling, timers, coordinates/cleanup. Existing nested iframe-loop counter interference reproduced, not accepted as correct. PHP template/CSS markers static only; no native Tempcode/Comcode compiler.",
+    "limits": "Actual registry/block source with captured database/chat/forum/access/language/Tempcode/post/asset services; static template/CSS contracts and isolated bundled Node VM with synthetic DOM/timer/AJAX only. Negative limits normalized to zero. Historical translated regex behavior passes unchanged. No actual messages/SQL/posts/presence/Tempcode compilation/install/FPM/browser/privacy/security or full polling/animation acceptance. Existing iframe counter defect reproduced, not accepted; frontend/chat integration work Core #204; retained.",
+    "not_accepted": [
+      "actual SQL/chat messages/posts/room presence/notifications",
+      "native CMS/permission/flood/CSRF/spam/private message enforcement",
+      "real Tempcode/Comcode/layout/animations/browser/iframes",
+      "privacy/security/accessibility/reduced-motion or full addon integration"
+    ]
+  },
+  "initial_failed_attempt": {
+    "run_id": 47053690010,
+    "core_commit": "f7563307a404d5c3884c5632976dd448afe25d49",
+    "hub_commit": "c4305e7edf9898a93631de7bb9e31f8bb9bca15c",
+    "reason": "Harness incorrectly expected historical translated-regex diagnostics. All121 nonnegative baseline cases passed; assertion failed before timeout/package verification. The redundant delimiter edit was removed and baseline expectation corrected. Final passing run above includes the actual historical negative-limit timeout. No translated-regex production defect claimed."
+  },
+  "deferred_findings": [
+    "Nested var-i iframe loop skips subsequent signals; polling cursor/global/multi-block/string timer lifecycle",
+    "Shake restores selected relative positioning to static and needs reduced-motion/style restoration review",
+    "Rendered ghost HTML/chat filtering/authorization/private-system visibility/CSRF/spam/flood integration",
+    "Unbounded positive max, duplicate room query/presence and installed browser endpoint behavior"
+  ],
+  "selection": {
+    "addons": 86,
+    "payload_files": 4466,
+    "pending_production_php_paths": 61,
+    "pending_addon_selection_additions": 61,
+    "earlier_pending_non_php": "audio template and viewer JavaScript corrections",
+    "next_untested_addon": "show_group_avatars"
+  },
+  "preservation": {
+    "published": false,
+    "signed": false,
+    "alpha26_assets_unchanged": true,
+    "vps_site_user_data_untouched": true,
+    "actual_chat_messages_posts_or_room_changes": false
+  },
+  "payloads": [
+    {
+      "path": "sources_custom/hooks/systems/addon_registry/shoutr.php",
+      "bytes": 4040,
+      "sha256": "3240bca2be9a89d2cc6f821c4fae1d4e253ca0c8f2308360838f5f07db5a87ea"
+    },
+    {
+      "path": "themes/default/javascript_custom/shake.js",
+      "bytes": 1501,
+      "sha256": "471356da92bfd05f930a0d4216b5206ddf082bec4980842bb87a000c1388f1ed"
+    },
+    {
+      "path": "themes/default/javascript_custom/shoutbox.js",
+      "bytes": 2127,
+      "sha256": "834a29b5769e9ad50e01b36e603137e72082a64bf2ef489e4eef232222fc6048"
+    },
+    {
+      "path": "themes/default/javascript_custom/text_ghosts.js",
+      "bytes": 756,
+      "sha256": "b08ae0c1fc7e95b27d0756478f70bc9de57428980fca3587e2c93e4a60e85dc2"
+    },
+    {
+      "path": "sources_custom/blocks/side_shoutbox.php",
+      "bytes": 5756,
+      "sha256": "efbb64c838e01dc8627a3fb2718863462f287beaec4519d8fc9b14706395b097"
+    },
+    {
+      "path": "themes/default/templates_custom/BLOCK_SIDE_SHOUTBOX.tpl",
+      "bytes": 1664,
+      "sha256": "9688c3385f4b5c173248b66109cd766fd4ae417573d2f68fbc577cf6bb4e2147"
+    },
+    {
+      "path": "themes/default/css_custom/shoutbox.css",
+      "bytes": 437,
+      "sha256": "afe840fa854a8b53e39bd003fad558971cf7fd6c94a2ac7d40c94a8386d37153"
+    }
+  ],
+  "payload_bytes": 16281
+}
