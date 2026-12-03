@@ -154,7 +154,7 @@ class Module_tester
         if ($type == 'report') {
             $id = get_param_integer('id');
             $test_row = $GLOBALS['SITE_DB']->query_select('tests t LEFT JOIN ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'test_sections s ON t.t_section=s.id', array('*'), array('t.id' => $id), '', 1);
-            if (array_key_exists(0, $test_row)) {
+            if (!array_key_exists(0, $test_row)) {
                 warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
             }
 
