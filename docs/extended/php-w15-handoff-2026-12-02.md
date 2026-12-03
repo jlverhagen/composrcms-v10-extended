@@ -1,6 +1,14 @@
 # W15 audit handoff - 2026-12-02
 
-## Current diagnostic update - Transcoder decision pending (2026-12-03)
+## Current update - Transcoder excluded by owner (2026-12-03)
+
+Owner approved excluding transcoder from Extended and Extended Hub. Both standalone PHP endpoints, registry and complete transcoder/ server directory are blocked from Core addon export, Hub explicit/mixed/automatic exports and reviewed selection, installer inventories, staging/release package generation and package verification. Historical source and existing installations/data retained. No additional approval is needed to enforce this exclusion. Core #219 now tracks a potential authenticated, job-identity-based data-preserving replacement; the legacy addon is not accepted as compatible.
+
+Passing PHP8.2.36/8.3.37/8.4.28/8.5.13 matrix run47175718407:22 policy/package test methods per runtime (88 invocations),13 transcoder-specific path cases (all12 registry files plus future server payload),12 Core export fixture processes, and108 assertions/44 diagnostic cases,24 syntax checks. Exports reject transcoder before source execution; no transcoder archive is generated. All legacy shell/network/filesystem/config/DB/HTTP effects captured; no encoder, downloads, actual CMS/queue/data/FPM/browser/media quality/security acceptance.
+
+Tested Coref560b0433f26c726f61b26c747720f8743d389b2; Hub6e8f06b464195f9b512601638ac575f029731ca3; Hub PR88 merged8edd98cd4d82da63eff99d10c688296474770237 and main/audit synchronized. Evidence php-w15-transcoder-exclusion-2026-12-03.json. Full unsigned reviewed candidate stays92addons/4,509payloads,6 selection tests. Pending70 production PHP paths/67selection additions plus prior audio-template/viewer JS fixes. No release/signing/alpha.26/VPS/user-data/deletion changes. Next untested addon: transifex. Earlier pending-decision notes below are historical and superseded.
+
+## Previous diagnostic update - Transcoder decision pending (2026-12-03)
 
 Core #219 awaits the owner case-by-case keep/exclude decision. Recommend excluding legacy transcoder maintained publication pending a safe authenticated job-based replacement. No production source/exclusion-policy changes yet; transcoder remains unselected and the next queue pointer.
 
@@ -28,7 +36,7 @@ Passing PHP8.2.36/8.3.37/8.4.28/8.5.13 matrix run47141393111 checks publication 
 
 Tested Corec4d58582594f29f81ec2fe229fd679bf0bf8391f; Hubcba52c242dee103dcd59aff32e8009713f8dfdbc; Hub PR84 mergeda8a9266a54913f862129ccc23f25e8c1cc334338 and main/audit synchronized. Evidence php-w15-stress-test-exclusion-2026-12-03.json. Next untested addon: tester. Earlier pending-decision notes below are historical and superseded.
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **transcoder**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **transifex**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
 ## Previous diagnostic update - stress_test decision pending (2026-12-03)
 

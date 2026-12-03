@@ -1,6 +1,14 @@
 # W15 selected-addon reconciliation, 2026-11-28
 
-## Current diagnostic update - Transcoder decision pending (2026-12-03)
+## Current update - Transcoder excluded by owner (2026-12-03)
+
+Owner approved excluding transcoder from Extended and Extended Hub. Both standalone PHP endpoints, registry and complete transcoder/ server directory are blocked from Core addon export, Hub explicit/mixed/automatic exports and reviewed selection, installer inventories, staging/release package generation and package verification. Historical source and existing installations/data retained. No additional approval is needed to enforce this exclusion. Core #219 now tracks a potential authenticated, job-identity-based data-preserving replacement; the legacy addon is not accepted as compatible.
+
+Passing PHP8.2.36/8.3.37/8.4.28/8.5.13 matrix run47175718407:22 policy/package test methods per runtime (88 invocations),13 transcoder-specific path cases (all12 registry files plus future server payload),12 Core export fixture processes, and108 assertions/44 diagnostic cases,24 syntax checks. Exports reject transcoder before source execution; no transcoder archive is generated. All legacy shell/network/filesystem/config/DB/HTTP effects captured; no encoder, downloads, actual CMS/queue/data/FPM/browser/media quality/security acceptance.
+
+Tested Coref560b0433f26c726f61b26c747720f8743d389b2; Hub6e8f06b464195f9b512601638ac575f029731ca3; Hub PR88 merged8edd98cd4d82da63eff99d10c688296474770237 and main/audit synchronized. Evidence php-w15-transcoder-exclusion-2026-12-03.json. Full unsigned reviewed candidate stays92addons/4,509payloads,6 selection tests. Pending70 production PHP paths/67selection additions plus prior audio-template/viewer JS fixes. No release/signing/alpha.26/VPS/user-data/deletion changes. Next untested addon: transifex. Earlier pending-decision notes below are historical and superseded.
+
+## Previous diagnostic update - Transcoder decision pending (2026-12-03)
 
 Core #219 awaits the owner case-by-case keep/exclude decision. Recommend excluding legacy transcoder maintained publication pending a safe authenticated job-based replacement. No production source/exclusion-policy changes yet; transcoder remains unselected and the next queue pointer.
 

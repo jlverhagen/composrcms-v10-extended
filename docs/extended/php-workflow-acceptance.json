@@ -1892,22 +1892,19 @@
           "limits": "Native GD/PNG/JPEG on owned files, actual helpers/endpoint with bootstrap/CMS services isolated. GET still rewrites original, logged #217. No live CMS/FPM/browser/jQuery/authorization/CSRF/path/format/security acceptance."
         }
       },
-      "next_untested_registry_addon": "transcoder",
-      "maintenance_decisions_pending": {
-        "transcoder": {
-          "issue": 219,
-          "evidence": "php-w15-transcoder-diagnostic-2026-12-03.json",
-          "status": "diagnostic_only_not_reviewed",
-          "compatibility_accepted": false,
-          "decision": "pending owner case-by-case keep/exclude decision",
-          "recommendation": "exclude pending safe authenticated job-based replacement",
-          "production_changed": false
-        }
-      },
+      "next_untested_registry_addon": "transifex",
+      "maintenance_decisions_pending": {},
       "owner_exclusions": {
         "stress_test": {
           "issue": 214,
           "evidence": "php-w15-stress-test-exclusion-2026-12-03.json",
+          "decision": "owner excluded from maintained Extended and Hub publication",
+          "source_and_data_retained": true,
+          "compatibility_accepted": false
+        },
+        "transcoder": {
+          "issue": 219,
+          "evidence": "php-w15-transcoder-exclusion-2026-12-03.json",
           "decision": "owner excluded from maintained Extended and Hub publication",
           "source_and_data_retained": true,
           "compatibility_accepted": false

@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-03",
+  "addon": "transcoder",
+  "decision": "owner_authorized_exclusion",
+  "issue": 219,
+  "replacement": "Potential authenticated, job-identity-based data-preserving worker; legacy source not accepted as compatible.",
+  "payloads": [
+    "sources_custom/hooks/systems/addon_registry/transcoder.php",
+    "data_custom/receive_transcoded_file.php",
+    "transcoder/go.bat",
+    "transcoder/go.sh",
+    "transcoder/move_to_sent.php",
+    "transcoder/queue.php",
+    "transcoder/receive_script.php",
+    "transcoder/done/index.html",
+    "transcoder/fail/index.html",
+    "transcoder/queue/index.html",
+    "transcoder/sent/index.html",
+    "transcoder/index.html"
+  ],
+  "blocked_server_prefix": "transcoder/",
+  "source_and_existing_data_retained": true,
+  "blocked_paths": [
+    "Core build_addons export",
+    "Hub explicit/mixed/automatic TAR export",
+    "reviewed selection including injected entries",
+    "installer inventory including injected entries",
+    "release staging",
+    "release package builder",
+    "package verification"
+  ],
+  "verification": {
+    "core_commit": "f560b0433f26c726f61b26c747720f8743d389b2",
+    "hub_commit": "6e8f06b464195f9b512601638ac575f029731ca3",
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47175718407",
+    "status": "successful publication policy verification; no addon compatibility acceptance",
+    "hub_pr": 88,
+    "hub_merge_commit": "8edd98cd4d82da63eff99d10c688296474770237",
+    "runtime_results": [
+      {
+        "php": "8.5.13",
+        "assertions": 27,
+        "diagnostic_cases": 11,
+        "syntax_checks": 6,
+        "maintenance_decision": "owner_excluded",
+        "publication_rejected": true,
+        "core_export_fixture_processes": 3,
+        "compatibility_accepted": false,
+        "package_built": false,
+        "published": false,
+        "harness_failures": []
+      },
+      {
+        "php": "8.2.36",
+        "assertions": 27,
+        "diagnostic_cases": 11,
+        "syntax_checks": 6,
+        "maintenance_decision": "owner_excluded",
+        "publication_rejected": true,
+        "core_export_fixture_processes": 3,
+        "compatibility_accepted": false,
+        "package_built": false,
+        "published": false,
+        "harness_failures": []
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 27,
+        "diagnostic_cases": 11,
+        "syntax_checks": 6,
+        "maintenance_decision": "owner_excluded",
+        "publication_rejected": true,
+        "core_export_fixture_processes": 3,
+        "compatibility_accepted": false,
+        "package_built": false,
+        "published": false,
+        "harness_failures": []
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 27,
+        "diagnostic_cases": 11,
+        "syntax_checks": 6,
+        "maintenance_decision": "owner_excluded",
+        "publication_rejected": true,
+        "core_export_fixture_processes": 3,
+        "compatibility_accepted": false,
+        "package_built": false,
+        "published": false,
+        "harness_failures": []
+      }
+    ],
+    "policy_package_test_methods_per_runtime": 22,
+    "policy_package_test_method_invocations_total": 88,
+    "transcoder_payload_path_cases": 13,
+    "local_selection_tests": 6,
+    "core_export_fixture_processes_total": 12,
+    "diagnostic_assertions_total": 108,
+    "diagnostic_cases_total": 44,
+    "syntax_checks_total": 24
+  },
+  "reviewed_selection": {
+    "addons": 92,
+    "payload_files": 4509,
+    "changed": false
+  },
+  "pending_consolidated_release": {
+    "production_php_paths": 70,
+    "addon_selection_additions": 67,
+    "other": "Earlier audio-template and viewer JS corrections"
+  },
+  "next_untested_registry_addon": "transifex",
+  "limits": "Publication policy tests and isolated captured-service defect diagnostics only. All shell/network/filesystem/config/DB/HTTP effects inert; no real encoders, downloads, CMS/FPM/browser/media quality/security acceptance. No transcoder archive generated.",
+  "prior_diagnostic_evidence": "php-w15-transcoder-diagnostic-2026-12-03.json",
+  "live_operations": "None; no VPS/user-data/deletion/release/signing/alpha.26 changes.",
+  "reviewed_candidate": {
+    "addons": 92,
+    "payloads": 4509,
+    "selection_tests": 6,
+    "catalogue_sha256": "2484fb3adbf873f2b406aba4b197c8521817bfad4b9a6833885cc733f99f1c6a",
+    "signed": false
+  }
+}
