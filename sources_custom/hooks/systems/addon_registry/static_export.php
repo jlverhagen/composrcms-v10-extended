@@ -107,7 +107,7 @@ class Hook_addon_registry_static_export
     public function get_dependencies()
     {
         return array(
-            'requires' => array(),
+            'requires' => array('staff_messaging'),
             'recommends' => array(),
             'conflicts_with' => array()
         );

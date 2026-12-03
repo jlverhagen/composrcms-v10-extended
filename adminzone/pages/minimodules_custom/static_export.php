@@ -294,6 +294,10 @@ if (trim($post)!="")
         $session_cookie_id = get_session_cookie();
         $data = http_download_file(static_evaluate_tempcode(build_url(array('page' => 'mailer_temp', 'keep_lang' => (count($langs) != 1) ? $lang : null), '', null, false, false, true)), null, false, false, 'Composr', null, array($session_cookie_id => get_rand_password()));
         unlink($mailer_path);
+        if ($data === null) {
+            $STATIC_EXPORT_WARNINGS[] = 'Could not download generated mailer page for ' . $lang;
+            continue;
+        }
         $data = preg_replace('#<title>.*</title>#', '<title>' . escape_html(get_site_name()) . '</title>', $data);
         $relative_root = (count($langs) != 1) ? '../' : '';
         tar_add_file($STATIC_EXPORT_TAR, ((count($langs) != 1) ? ($lang . '/') : '') . 'mailer.php', static_remove_dynamic_references($data, $relative_root), 0644, time(), false);
