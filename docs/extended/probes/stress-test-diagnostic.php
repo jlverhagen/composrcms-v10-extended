@@ -16,6 +16,7 @@ function set_mass_import_mode(){$GLOBALS['effects'][]=array('import_mode');}
 function db_get_first_id(){return 1;}
 function get_member(){return 2;}
 function get_option($s){return 'fixture';}
+function get_charset(){return 'utf-8';}
 function get_logo_url(){return 'https://fixture.invalid/logo.png';}
 function get_base_url(){return 'https://fixture.invalid';}
 function fallback_lang(){return 'EN';}
