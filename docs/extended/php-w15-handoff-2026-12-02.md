@@ -1,8 +1,12 @@
 # W15 audit handoff - 2026-12-02
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **reported_content**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **shoutr**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
-## Current continuation update after Remote content grabber
+## Current continuation update after Reported content
+
+Reported content #203: define author/member fallback, guard missing forum/content and require Conversr reporting dependency (two production PHP files). PHP8.2–8.5 passes12,572 assertions/1,156 fixture cases,20 syntax checks and four identical5-payload TARs;608 baseline failures include588 PHP diagnostics. Full unsigned85-addon candidate passes6 selection tests/4,459 source-matching payloads; target identity matches. Hub PR77 merged3d111582dab12c735e24fbe5f35b8562135c9cee; main/audit synchronized. Actual addon code/extracted Core composite ID helper with captured services, static template/native INI contracts only; no real SQL/reports/posts/unvalidation/install/deletion/CMS/FPM/browser/moderation authorization/privacy/security or full lifecycle acceptance. Larger moderation/unvalidation work remains #202; retained. Pending60 production PHP paths/60 selection additions plus audio-template/viewer JS fixes. Next shoutr. Evidence `php-w15-reported-content-2026-12-02.json`, tested Core `f6d4772003cce89afd7e94a98f443dbc9aabefd0`, tested Hub `e0ccd610442681aa6480f4ba9d87f4f295539621`. Evidence date uses America/Chicago Dec2 although CI is UTC Dec3.
+
+## Previous continuation update after Remote content grabber
 
 Remote content grabber #201: normalize nullable content before regex (one production PHP file). PHP8.2–8.5 passes1,848 assertions/192 fixture cases,12 syntax checks and four identical2-payload TARs;4 historical null-subject diagnostics reproduced. Full unsigned84-addon candidate passes6 selection tests/4,454 source-matching payloads; target identity matches. Hub PR76 merged362de358fb125ce76d95d9c607119c4f1c9b972a; main/audit synchronized. Actual addon source with captured HTTP/DB/permission/sync services and native owned disposable files; no actual network/SQL/CMS/install/FPM/browser/provider/security, safe dry-run or migration acceptance. testing_mode file writes and broader filename/download/rewrite review remain #200; retained as developer utility. Pending58 production PHP paths/59 selection additions plus audio-template/viewer JS fixes. Next reported_content. Evidence `php-w15-remote-content-grabber-2026-12-02.json`, tested Core `883e9780a754ce301d2b4c717d37311e8cb7fb19`, tested Hub `a880d67e6204cc9b7d365cbe20373cfd646dff4d`. Evidence date uses America/Chicago Dec2 although CI is UTC Dec3.
 
@@ -104,7 +108,7 @@ After API pushes, fetch and compare changed working file bytes with remote blobs
 
 The existing CI normalizes disposable checkout payload mtimes to pinned Core commit time to make target TAR identity match full candidate; broader production reproducibility policy remains Hub #61.
 
-For reported_content: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
+For shoutr: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
 
 ## User policy
 

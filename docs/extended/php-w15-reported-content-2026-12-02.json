@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "addon": "reported_content",
+  "date": "2026-12-02",
+  "date_timezone": "America/Chicago",
+  "audit_issue": 203,
+  "followup_issue": 202,
+  "status": "bounded_php_pass_author_forum_content_and_dependency_guards",
+  "reviewed_core_commit": "f6d4772003cce89afd7e94a98f443dbc9aabefd0",
+  "reviewed_hub_commit": "e0ccd610442681aa6480f4ba9d87f4f295539621",
+  "hub_merge_commit": "3d111582dab12c735e24fbe5f35b8562135c9cee",
+  "hub_pr": 77,
+  "baseline_core_commit": "da77dc8ecfb3008173a3616004e450eab44832a8",
+  "workflow": {
+    "run_id": 47030581153,
+    "event": "pull_request",
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47030581153",
+    "jobs": [
+      {
+        "job_id": 143994156488,
+        "name": "audit (8.3)",
+        "conclusion": "success",
+        "php": "8.3.37",
+        "assertions": 3143,
+        "cases": 289,
+        "failures": [],
+        "limits": "Actual addon code and extracted Core composite ID helper, all DB/forum/content-detail/translation/URL/Tempcode/form/post/CAPTCHA/cache services captured. Template/language contracts static/native INI only. No real SQL/reports/posts/unvalidation/install/uninstall/loader/CMS/FPM/browser/moderation authorization/privacy/security or full content lifecycle acceptance. Known permission bypass/title matching/session threshold/database guess preserved; #202.",
+        "core_commit": "f6d4772003cce89afd7e94a98f443dbc9aabefd0",
+        "snapshot_mtime_epoch": 1796269723,
+        "syntax_checks": 5,
+        "package_payloads": 5,
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/reported_content.php",
+          "site/pages/modules_custom/report_content.php"
+        ],
+        "package_sha256": "9a87bba5ee74852394d8fde939884a2b468b94048d7fee9447039077fbdee188",
+        "published": false,
+        "baseline": {
+          "failed_cases": 152,
+          "php_diagnostics": 147,
+          "error_groups": {
+            "RuntimeException: reporting dependency": 1,
+            "ErrorException: Undefined variable $member": 145,
+            "RuntimeException: Expected controlled cns:NO_REPORTED_POST_FORUM": 4,
+            "ErrorException: Undefined global variable $FORUM_DB": 1,
+            "ErrorException: Trying to access array offset on null": 1
+          }
+        }
+      },
+      {
+        "job_id": 143994156889,
+        "name": "audit (8.2)",
+        "conclusion": "success",
+        "php": "8.2.36",
+        "assertions": 3143,
+        "cases": 289,
+        "failures": [],
+        "limits": "Actual addon code and extracted Core composite ID helper, all DB/forum/content-detail/translation/URL/Tempcode/form/post/CAPTCHA/cache services captured. Template/language contracts static/native INI only. No real SQL/reports/posts/unvalidation/install/uninstall/loader/CMS/FPM/browser/moderation authorization/privacy/security or full content lifecycle acceptance. Known permission bypass/title matching/session threshold/database guess preserved; #202.",
+        "core_commit": "f6d4772003cce89afd7e94a98f443dbc9aabefd0",
+        "snapshot_mtime_epoch": 1796269723,
+        "syntax_checks": 5,
+        "package_payloads": 5,
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/reported_content.php",
+          "site/pages/modules_custom/report_content.php"
+        ],
+        "package_sha256": "9a87bba5ee74852394d8fde939884a2b468b94048d7fee9447039077fbdee188",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "baseline": {
+          "failed_cases": 152,
+          "php_diagnostics": 147,
+          "error_groups": {
+            "RuntimeException: reporting dependency": 1,
+            "ErrorException: Undefined variable $member": 145,
+            "RuntimeException: Expected controlled cns:NO_REPORTED_POST_FORUM": 4,
+            "ErrorException: Undefined global variable $FORUM_DB": 1,
+            "ErrorException: Trying to access array offset on value of type null": 1
+          }
+        }
+      },
+      {
+        "job_id": 143994156927,
+        "name": "audit (8.5)",
+        "conclusion": "success",
+        "php": "8.5.13",
+        "assertions": 3143,
+        "cases": 289,
+        "failures": [],
+        "limits": "Actual addon code and extracted Core composite ID helper, all DB/forum/content-detail/translation/URL/Tempcode/form/post/CAPTCHA/cache services captured. Template/language contracts static/native INI only. No real SQL/reports/posts/unvalidation/install/uninstall/loader/CMS/FPM/browser/moderation authorization/privacy/security or full content lifecycle acceptance. Known permission bypass/title matching/session threshold/database guess preserved; #202.",
+        "core_commit": "f6d4772003cce89afd7e94a98f443dbc9aabefd0",
+        "snapshot_mtime_epoch": 1796269723,
+        "syntax_checks": 5,
+        "package_payloads": 5,
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/reported_content.php",
+          "site/pages/modules_custom/report_content.php"
+        ],
+        "package_sha256": "9a87bba5ee74852394d8fde939884a2b468b94048d7fee9447039077fbdee188",
+        "published": false,
+        "baseline": {
+          "failed_cases": 152,
+          "php_diagnostics": 147,
+          "error_groups": {
+            "RuntimeException: reporting dependency": 1,
+            "ErrorException: Undefined variable $member": 145,
+            "RuntimeException: Expected controlled cns:NO_REPORTED_POST_FORUM": 4,
+            "ErrorException: Undefined global variable $FORUM_DB": 1,
+            "ErrorException: Trying to access array offset on null": 1
+          }
+        }
+      },
+      {
+        "job_id": 143994157024,
+        "name": "audit (8.4)",
+        "conclusion": "success",
+        "php": "8.4.28",
+        "assertions": 3143,
+        "cases": 289,
+        "failures": [],
+        "limits": "Actual addon code and extracted Core composite ID helper, all DB/forum/content-detail/translation/URL/Tempcode/form/post/CAPTCHA/cache services captured. Template/language contracts static/native INI only. No real SQL/reports/posts/unvalidation/install/uninstall/loader/CMS/FPM/browser/moderation authorization/privacy/security or full content lifecycle acceptance. Known permission bypass/title matching/session threshold/database guess preserved; #202.",
+        "core_commit": "f6d4772003cce89afd7e94a98f443dbc9aabefd0",
+        "snapshot_mtime_epoch": 1796269723,
+        "syntax_checks": 5,
+        "package_payloads": 5,
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/reported_content.php",
+          "site/pages/modules_custom/report_content.php"
+        ],
+        "package_sha256": "9a87bba5ee74852394d8fde939884a2b468b94048d7fee9447039077fbdee188",
+        "published": false,
+        "baseline": {
+          "failed_cases": 152,
+          "php_diagnostics": 147,
+          "error_groups": {
+            "RuntimeException: reporting dependency": 1,
+            "ErrorException: Undefined variable $member": 145,
+            "RuntimeException: Expected controlled cns:NO_REPORTED_POST_FORUM": 4,
+            "ErrorException: Undefined global variable $FORUM_DB": 1,
+            "ErrorException: Trying to access array offset on null": 1
+          }
+        }
+      }
+    ]
+  },
+  "totals": {
+    "assertions": 12572,
+    "fixture_cases": 1156,
+    "syntax_checks": 20,
+    "baseline_failed_cases": 608,
+    "baseline_php_diagnostics": 588,
+    "identical_five_payload_tars": 4
+  },
+  "full_unsigned_candidate": {
+    "addons": 85,
+    "payloads": 4459,
+    "selection_tests": 6,
+    "catalogue_sha256": "5c42b3cd2b51195b6d7a415d93fcf1770af38f367450669fd52d9b0ec99acbb3",
+    "signed": false
+  },
+  "production_changes": [
+    {
+      "path": "sources_custom/hooks/systems/addon_registry/reported_content.php",
+      "change": "Require cns_reported_posts, which itself requires cns_forum and owns reported_posts_forum configuration."
+    },
+    {
+      "path": "site/pages/modules_custom/report_content.php",
+      "change": "Define unknown/deleted/guest author fallback. Resolve and guard Conversr DB/report forum in both form and actualiser. Stop on missing content metadata before form rendering or report/post/unvalidation effects."
+    }
+  ],
+  "scope": {
+    "executed": "Actual addon module/registry/config and token-extracted actual Core get_content_where_for_str_id helper.289 cases/runtime: schema/install/upgrade/uninstall captures, metadata/routes,192 form combinations, missing forum/content/duplicate guards,72 actualiser threshold/topic/table/anonymity combinations, CAPTCHA failure, posted redirect and composite ID mapping.",
+    "captured_services": [
+      "SQL/database reads/writes/schema operations (in-memory captures only)",
+      "forum lookup/usernames/anonymity policy",
+      "content_get_details (includes actual Core null-tuple contract, but service itself is a fixture)",
+      "language/HTML/URL/Tempcode/form services",
+      "CAPTCHA, topic/post creation, cache and redirect services"
+    ],
+    "static_contracts": [
+      "Language INI parsed with native PHP RAW scanner; no linguistic/translation-rendering acceptance",
+      "FCOMCODE template escape/parameter markers only; no native compiler/rendering",
+      "Core post/topic positional signatures inspected, not native posting workflow execution"
+    ],
+    "limits": "Actual report module/registry/config and extracted Core composite-ID helper with captured database/forum/content-detail/language/URL/Tempcode/form/CAPTCHA/post/cache services; template/language contracts static/native INI only. No actual reports/SQL/posts/unvalidation/install/uninstall/CMS/FPM/browser/moderation authorization/privacy/security or full lifecycle acceptance. Defined author fallback, missing forum/content guards and reporting dependency corrected. Session thresholds/permission bypass/title-key topic matching/database guess remain Core #202; retained.",
+    "not_accepted": [
+      "actual reports/forum posts/SQL/content unvalidation",
+      "native CMS/database permissions/CSRF/request method/CAPTCHA integration",
+      "full Tempcode/Comcode/browser/FPM/installed addon acceptance",
+      "moderation authorization/privacy/security/threshold/session/concurrency correctness",
+      "content-selected connection/caches/rereport/topic title collision lifecycle"
+    ]
+  },
+  "deferred_findings": [
+    "Explicit post/topic permission bypass, posted anonymity and URL, content visibility/reporting privileges",
+    "Session identity/rate limits/threshold validity/races and auto-unvalidation lifecycle",
+    "Title-key topic reuse collisions and metadata database connection selection",
+    "Manual template integration and missing content hooks"
+  ],
+  "selection": {
+    "addons": 85,
+    "payload_files": 4459,
+    "pending_production_php_paths": 60,
+    "pending_addon_selection_additions": 60,
+    "earlier_pending_non_php": "audio template and viewer JavaScript corrections",
+    "next_untested_addon": "shoutr"
+  },
+  "preservation": {
+    "published": false,
+    "signed": false,
+    "alpha26_assets_unchanged": true,
+    "vps_site_user_data_untouched": true,
+    "real_reports_posts_or_unvalidation": false,
+    "real_tables_dropped": false
+  },
+  "payloads": [
+    {
+      "path": "sources_custom/hooks/systems/addon_registry/reported_content.php",
+      "bytes": 5431,
+      "sha256": "e946234add56d0c91e00baf55189690d1c6d92fc16bd83b9ea93b98be0f986b6"
+    },
+    {
+      "path": "lang_custom/EN/report_content.ini",
+      "bytes": 734,
+      "sha256": "3677d3fcaea785c51f0ae40f330ed9ae003ef7a023ece64c39c79ea11c8f9651"
+    },
+    {
+      "path": "site/pages/modules_custom/report_content.php",
+      "bytes": 12650,
+      "sha256": "1075c4a7b448f08d2b6dfed8fdca06a3a4f88cdc807fe667bf18be9e528014b9"
+    },
+    {
+      "path": "themes/default/templates_custom/REPORTED_CONTENT_FCOMCODE.tpl",
+      "bytes": 111,
+      "sha256": "d610233276275cd28cd92ab38e0153a10ef46493ca912414f1b755fb0e39aba8"
+    },
+    {
+      "path": "sources_custom/hooks/systems/config/reported_times.php",
+      "bytes": 1134,
+      "sha256": "6d23c17de4b346fbcb1684cdb3d72d92ad54f9eb99191240aa8e3ce5eb056fae"
+    }
+  ],
+  "payload_bytes": 20060
+}
