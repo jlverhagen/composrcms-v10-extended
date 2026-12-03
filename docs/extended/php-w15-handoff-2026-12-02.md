@@ -1,8 +1,12 @@
 # W15 audit handoff - 2026-12-02
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **stealr**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **stress_test**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
-## Current continuation update after Static export (2026-12-03)
+## Current continuation update after Stealr (2026-12-03)
+
+Stealr #213: guard unsupported contexts/nonpositive victim counts/empty group/null random result; support ID and legacy-name groups and cns_forum dependency (two production PHP files). PHP8.2–8.5 passes3,540 assertions/532 cases,32 syntax checks;84 historical failed cases include64 native PHP errors/warnings. Four identical7-payload TARs match full unsigned90-addon candidate (4,482 payloads,6 selection tests). Hub PR82 mergedf80010e51481a7d3129d82ed08c5d8a78a75727a; main/audit synchronized. Actual addon/extracted Core conventional group helper in fixture namespace; clock/config/SQL/forum/points/language/topics/notifications captured, implicit/probation/LDAP disabled. No real balances/SQL/cron/groups/messages/CMS/install/FPM/browser/authorization/security/economy/lifecycle acceptance. Existing watermark/timestamp collision/recipientless charge/negative amount policy explicitly preserved, not accepted; #212 open. Pending68 production PHP paths/65 selection additions plus audio-template/viewer JS fixes. Next stress_test. Evidence `php-w15-stealr-2026-12-03.json`, tested Core `d350c30eb0c09e178069ae1d2213f6a15caae5b4`, tested Hub `b4e6fdb3fc6bba1c492dd203c1e3f33ef1832598`.
+
+## Previous continuation update after Static export (2026-12-03)
 
 Static export #211: guard absent records/files/optional dates/null mailer HTTP, correct download URL field and staff_messaging dependency (three production PHP files). PHP8.2–8.5 passes752 assertions/228 cases,20 source/probe syntax checks plus4 generated-mailer syntax checks;56 baseline failures include52 PHP diagnostics. Four identical4-payload TARs match full unsigned89-addon candidate (4,475 payloads,6 selection tests). Hub PR81 mergedf5fb1d93efe596e6cfdb7a257fea409f687cc0dd; main/audit synchronized. Actual four sources in fixture namespace with captured config/session/HTTP/SQL/sitemap/TAR/export filesystem/UI services; native metadata/generated syntax uses owned disposable files only. No real export/extraction/CMS/FPM/browser/guest privacy/path/mailer/security/deployment acceptance. Existing settings auto-open and exception guest-restoration gap reproduced, not accepted; #210 remains open. Pending66 production PHP paths/64 selection additions plus audio-template/viewer JS fixes. Next stealr. Evidence `php-w15-static-export-2026-12-03.json`, tested Core `a3f484ac40a2a9857deb5739ca22682c51cb8f8a`, tested Hub `e30e6ba17dfddd434b3b341bcd385df504a1ceca`. Do not run the legacy export on the VPS as an implication of fixture acceptance; actual settings/files/session changes need separate review.
 
@@ -124,7 +128,7 @@ After API pushes, fetch and compare changed working file bytes with remote blobs
 
 The existing CI normalizes disposable checkout payload mtimes to pinned Core commit time to make target TAR identity match full candidate; broader production reproducibility policy remains Hub #61.
 
-For stealr: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
+For stress_test: inspect registry and ALL payloads first, verify it is not already completed, then batch bounded compatibility and packaging checks. Fix small obvious problems, log larger functionality/security work. Native/frontend/provider tests need their own evidence; syntax/static template checks alone are not browser/PDF rendering acceptance.
 
 ## User policy
 
