@@ -46,7 +46,7 @@ class Hook_implicit_usergroups_usergroup_field_match
             persistent_cache_set('LIST_CPFS', $list_cpfs);
         }
         foreach ($list_cpfs as $c) {
-            $values = explode('|', $c['cf_default']);
+            $values = explode('|', $c['cf_default'] ?? '');
             foreach ($values as $v) {
                 if (($v != '') && (isset($groups[$v]))) {
                     if (!isset($out[$groups[$v]])) {
@@ -83,13 +83,16 @@ class Hook_implicit_usergroups_usergroup_field_match
         $out = array();
 
         $structure = $this->_get_structure();
-        $for_group = $structure[$group_id];
+        $for_group = $structure[$group_id] ?? array();
         foreach ($for_group as $pairs) {
             $cpf_key = 'field_' . strval($pairs[0]);
             $_members = $GLOBALS['FORUM_DB']->query_select('f_member_custom_fields', array('mf_member_id'), array($cpf_key => $pairs[1]), '', $max, $start);
             foreach ($_members as $m) {
                 $member_id = $m['mf_member_id'];
-                $out[$member_id] = $GLOBALS['FORUM_DRIVER']->get_member_row($member_id);
+                $member_row = $GLOBALS['FORUM_DRIVER']->get_member_row($member_id);
+                if ((is_array($member_row)) && (isset($member_row['id']))) {
+                    $out[$member_id] = $member_row;
+                }
             }
         }
 
@@ -105,7 +108,7 @@ class Hook_implicit_usergroups_usergroup_field_match
     public function get_member_list_count($group_id)
     {
         $structure = $this->_get_structure();
-        $for_group = $structure[$group_id];
+        $for_group = $structure[$group_id] ?? array();
 
         if (count($for_group) == 1) {
             $pairs = $for_group[0];
@@ -139,7 +142,7 @@ class Hook_implicit_usergroups_usergroup_field_match
         static $cache = array(); // So finding if member in each, is quick
 
         $structure = $this->_get_structure();
-        $for_group = $structure[$group_id];
+        $for_group = $structure[$group_id] ?? array();
 
         foreach ($for_group as $pairs) {
             $cpf_key = 'field_' . strval($pairs[0]);
