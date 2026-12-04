@@ -1,6 +1,16 @@
 # W15 audit handoff - 2026-12-02
 
-## Current update - Weather owner-approved exclusion (2026-12-04, America/Chicago)
+## Current update - WordPress-style Page Children (2026-12-04, America/Chicago)
+
+WordPress-style Page Children #242 retained unchanged; both2production payloads byte-identical to8d1e94877184bf99780e6b319566f3c7f6d4b614. Actual registry and overridden BLOCK_MAIN_COMCODE_PAGE_CHILDREN template pass native Core Tempcode/compiler/symbol/string-helper checks. Regex/image/excerpt/request-global context and rendering lifecycle work remains #241.
+
+Full automatic run47397797491 passes PHP8.2.36/8.3.37/8.4.28/8.5.13:704assertions/64fixture cases,8PHP syntax checks. Four identical2-payload TARs SHA256498e844401f2a4a318fad1dc78360e9d0c3db8d7d33c9c5451bf000d5d38551e match source; PHP8.2 target identity matches unsigned100-addon /4,728payload candidate (6selection tests). Covers empty/multiple children, escaped titles, heading/figure/staff/comment removal, benign first-image extraction/dimension rewrites, image state reset, short/long plain excerpts, named URL construction and existing repeated-block suppression.
+
+Native Core Tempcode/compiler/symbols and exact string/escaping helper bodies use named environment/language/config/PCRE/URL/loader services. Unbound compilation makes16empty page/zone requests per runtime through inert synthetic request_page/context adapters; bound child bodies come from prepopulated synthetic cache. No real page loading/Comcode/CMS/bootstrap/cache/permissions/install/FPM/browser/long HTML/xhtml truncation/security/visual acceptance. Initial run47396944795 omitted loader-context fixture services; run47397365746 passed literal array to by-reference Tempcode bind. Both failed harness runs remain unaccepted; corrected mutable map and explicit adapters, no production fix.
+
+Tested Core 70e51369fa46c6a8d024e5f457a9b9d14caefaab; Hub bc227afbaa25f9826d1153d69e78e7723588865c; PR104 merged eabde7b1dd85f3eb22914b622416bce709805d8d with Hub main/audit/local synchronized. Evidence php-w15-wordpress-children-2026-12-04.json. Pending75production PHP paths/75selection additions plus earlier audio-template/viewer JS fixes. Weather and all owner exclusions enforced. Existing full suite including RSA passes this run; earlier intermittent RSA failures #188 remain unexplained, no crypto fix. No VPS/user-data/configuration/deletion/deployment/release/signing/alpha.26 changes. Next untested addon workflows.
+
+## Previous update - Weather owner-approved exclusion (2026-12-04, America/Chicago)
 
 Owner-approved Weather exclusion verified. All5registered Weather addon payloads are blocked across Core/Hub explicit and automatic exports, reviewed selection, installer inventory, staging/release packages and verification. Installed cached_weather_codes/block configuration, historical source and shared Spanish translation-pack content preserved; no uninstall/data deletion. Replacement #239 stays open; enforcement #240 complete; no owner decision pending.
 
