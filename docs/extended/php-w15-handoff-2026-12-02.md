@@ -1,6 +1,16 @@
 # W15 audit handoff - 2026-12-02
 
-## Current diagnostic update - Twitter feed decision pending (2026-12-04, America/Chicago)
+## Current update - Twitter feed excluded by owner (2026-12-04, America/Chicago)
+
+Owner approved excluding twitter_feed_integration_block from maintained Extended and Hub publication pending a supported replacement. All26 registry payloads and future files in its image directory are blocked across Core/Hub exports, reviewed selection, installer inventories, staging/release package generation and package verification. Historical source and existing installations/config/content/data preserved. Shared twitter_support remains separately reviewed, not excluded. #225 tracks replacement; #226 exclusion enforcement complete. No further owner decision pending.
+
+Full automatic PHP8.2.36/8.3.37/8.4.28/8.5.13 run47282328960 passes:35 policy/package/selection methods per runtime (140 invocations),27 Twitter-feed path cases/runtime plus shared-client positive checks;12 Core export fixture processes. Actual publisher rejects the addon on all four runtimes and builds no Twitter feed archive. Diagnostic fixtures reproduce672 assertions/176cases,24 syntax checks,72 PNG decodes,64 native diagnostic-case observations and28 semantic observations (repeated cases); these are defect evidence only. Full unsigned reviewed candidate remains94addons/4,693 source-matching payloads with6 selection tests.
+
+Captured registry/config/block/legacy client transport and named CMS/Tempcode/config/date services; no provider/real credentials/CMS/bootstrap/FPM/browser/widget/cache privacy/security/visual compatibility acceptance. No claim legacy endpoint is universally inaccessible; official documentation/deprecation evidence remains in prior diagnostic file/#225. Existing dependency TLS issue #87 remains open. Full suite passes this run including RSA fixtures, but earlier intermittent RSA failures #188 remain unexplained; no crypto fix or universal roundtrip acceptance.
+
+Tested Core4f877eb0102aa2ca0948b05585d8513689fe0b11; Hub87c152dc133d626a8de3d1efd819d20ac4b89f42; Hub PR94 mergedabe50791c6bb56a1135bb160bb3cf07daf0d8562 with main/audit/local synchronized. Evidence php-w15-twitter-feed-exclusion-2026-12-04.json. Pending72production PHP paths/69selection additions plus earlier audio-template/viewer JS corrections. No VPS/user-data/deletion/release/signing/alpha.26 changes. Next untested addon under18s. Earlier pending Twitter-feed decision notes are historical and superseded.
+
+## Previous diagnostic update - Twitter feed decision pending (2026-12-04, America/Chicago)
 
 Twitter Feed Integration Block #226 is diagnostic-only; owner keep/exclude decision pending #225. Recommend excluding maintained Extended/Hub publication pending a supported replacement. All26 production payloads unchanged; not added to reviewed selection and no exclusion policy assumed. Current X docs label API1.1 legacy and record search/tweets deprecation on2023-09-28; no real provider request or measured endpoint shutdown/entitlement claim.
 
