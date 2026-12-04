@@ -1,6 +1,16 @@
 # W15 audit handoff - 2026-12-02
 
-## Current update - Weather decision pending (2026-12-04, America/Chicago)
+## Current update - Weather owner-approved exclusion (2026-12-04, America/Chicago)
+
+Owner-approved Weather exclusion verified. All5registered Weather addon payloads are blocked across Core/Hub explicit and automatic exports, reviewed selection, installer inventory, staging/release packages and verification. Installed cached_weather_codes/block configuration, historical source and shared Spanish translation-pack content preserved; no uninstall/data deletion. Replacement #239 stays open; enforcement #240 complete; no owner decision pending.
+
+Full automatic run47395877348 passes PHP8.2.36/8.3.37/8.4.28/8.5.13 on initial attempt:43policy/package/selection methods per runtime (172invocations),5registered exclusion paths per runtime,12Core export fixture processes. Actual publisher rejects weather and builds no archive on all four runtimes. Existing captured-service diagnostics reproduce448assertions/144cases,16PHP syntax checks and68defect observations; defect evidence only, not compatibility/provider/CMS/FPM/browser/security acceptance.
+
+Full unsigned reviewed candidate stays99addons/4,726source-matching payloads,6selection tests. Actual block/registry/notification/Core parent declarations use named HTTP/DB/schema/cache/member/notification/loader/template services; all install/uninstall/cache/notification effects captured. No live provider, real SQL/schema/data/cache/configuration/CMS/bootstrap/Tempcode compilation/install/FPM/browser/visual/security/lifecycle acceptance.
+
+Tested Core d419a66b116b68d4bdb3d3e94c29e1411e695c00; Hub 463868657a18a573d4c2f60bc94c10c9c4245bbb; PR103 merged 3d7cb26f849f9f0e8267f2ac0bd5d8514d2e3796 with Hub main/audit/local synchronized. Evidence php-w15-weather-exclusion-2026-12-04.json. Pending75production PHP paths/74selection additions plus earlier audio-template/viewer JS fixes. All owner exclusions enforced. Full existing suite including RSA passes this run, but prior intermittent RSA failures #188 remain unexplained; no crypto fix. No VPS/user-data/configuration/deletion/deployment/release/signing/alpha.26 changes. webdav already reviewed; next untested addon wordpress_style_page_children. Earlier pending-decision notes are superseded by explicit owner approval.
+
+## Previous update - Weather decision pending (2026-12-04, America/Chicago)
 
 Weather #240 diagnostic checkpoint complete; owner keep/exclude decision pending #239. Recommend excluding legacy weather from maintained Extended/Hub publication pending supported provider replacement. Actual source uses unauthenticated plaintext Yahoo YQL geo.places/weather.forecast. Apache maintainer retirement record https://issues.apache.org/jira/browse/CAMEL-13039 confirms YQL retired; official historical Yahoo pages inaccessible to research tool. No live provider request or supported alternative selected. All5production payloads unchanged; weather neither added to reviewed selection nor newly excluded.
 
