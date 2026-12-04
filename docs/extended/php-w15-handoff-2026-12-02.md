@@ -1,6 +1,16 @@
 # W15 audit handoff - 2026-12-02
 
-## Current continuation update after Unslider (2026-12-04, America/Chicago)
+## Current continuation update after User Mappr (2026-12-04, America/Chicago)
+
+User Mappr #232: guard unresolved coordinate CPFs after repair; use false SQL predicate for empty group filters; normalize failed query results and discard/reindex malformed/orphaned/incomplete member rows before count/marker output (one production PHP file). Shared float/config/form production files unchanged, rechecked separately. Retained; coordinate privacy/consent/write/provider/frontend/shared-ownership lifecycle remains #231.
+
+Full automatic run47309161523 passes PHP8.2.36/8.3.37/8.4.28/8.5.13:864PHP assertions/200main-template cases,464shared data_mappr checks/60shared block cases;180Node assertions across52marker arrays/144parsed inline scripts,8SQLite statement cases,36PHP/4JS syntax checks. Historical source reproduces44failed cases:28native PHP diagnostics and16semantic/invalid-SQL fixture failures (repeated cases; not real MySQL execution). Four identical10-payload TARs SHA2562eb3cf1a43bd08cd3833b4e471978fff02d9e320afe625649294c13ca5a675ac match unsigned97-addon candidate /4,722source-matching payloads,6selection tests.
+
+Actual block/registry/CPF/config, Core float formatter/CDATA/CPF installer, extracted coordinate setter and exact tooltip post-bootstrap tail with named DB/forum/request/header/template/member-box/field-creation services; all updates/field creation captured. Native Core Tempcode/compiler renders map/shared form templates; Node evaluates marker arrays and parses inline scripts without running Google/DOM/geolocation/AJAX. Simple SQLite statements and separate shared data_mappr/float source recheck. No real users/coordinates/profile writes/DB/MySQL/CMS/bootstrap/install/FPM/browser/provider/key/billing/geolocation/access/consent/CSRF/security/visual acceptance. Existing publication/write/zero-coordinate/manual serialization/tooltip/global callback/config ownership policies preserved #231. Full existing suite passes including RSA fixtures this run; earlier intermittent RSA failures #188 remain unexplained, no crypto fix.
+
+Tested Core9b126186fc6278ad9c4edd61267de4c5141d3092; Hubaa8b7bd266f85e33f175ed5f3dc709d2e11c8f6e; Hub PR97 mergede31ee53aefd303d674ba6024a9ef6c58d58dd57c with main/audit/local synchronized. Evidence php-w15-user-mappr-2026-12-04.json. Pending74production PHP paths/72selection additions plus earlier audio-template/viewer JS fixes. Owner exclusions enforced. No VPS/user-data/member/location/profile/group/permission/deletion/release/signing/alpha.26 changes. user_simple_csv_sync already reviewed; next untested addon user_sync.
+
+## Previous continuation update after Unslider (2026-12-04, America/Chicago)
 
 Unslider #230: unchanged17-payload addon passes bounded PHP/native template/component checks, retained. No production PHP or frontend fixes. Existing keyboard option omission, redundant template swipe traversal, associative duplicate-page collapse, blank/whitespace suffix/default ID/timing/CSS/sample/media behavior preserved; modernization #229 remains open.
 
