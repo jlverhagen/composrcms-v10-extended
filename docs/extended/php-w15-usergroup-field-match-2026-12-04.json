@@ -1,0 +1,806 @@
+{
+  "date": "2026-12-04",
+  "addon": "usergroup_field_match",
+  "audit_issue": 236,
+  "followup_issue": 235,
+  "status": "bounded_php_core_group_sqlite_pass_with_guards",
+  "changed_production_payloads": [
+    "sources_custom/hooks/systems/cns_implicit_usergroups/usergroup_field_match.php"
+  ],
+  "verification": {
+    "core_commit": "516ee2306ebb3e89a17e2dba518de527e5ca07f3",
+    "hub_commit": "0bd4894201e3e6be7c49ea4e9d2ce2fc0132011d",
+    "hub_merge_commit": "3a38776bba8c55df92b3ec9dec677155067fcc76",
+    "hub_pr": 100,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47367760851",
+    "trigger": "automatic PR; full matrix; initial attempt",
+    "conclusion": "success",
+    "php_assertions_total": 904,
+    "php_fixture_cases_total": 544,
+    "php_syntax_checks_total": 12,
+    "baseline_failed_cases_total": 76,
+    "baseline_native_diagnostic_cases_total": 44,
+    "baseline_semantic_fixture_failures_total": 32,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 226,
+        "cases": 136,
+        "scenarios": [
+          {
+            "php": "8.2.36",
+            "scenario": "normal",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.2.36",
+            "scenario": "null-default",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.2.36",
+            "scenario": "empty",
+            "assertions": 8,
+            "cases": 5,
+            "failures": [],
+            "sqlite_select_calls": 2,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.2.36",
+            "scenario": "early",
+            "assertions": 8,
+            "cases": 5,
+            "failures": [],
+            "sqlite_select_calls": 0,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.2.36",
+            "scenario": "cached",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.2.36",
+            "scenario": "duplicate",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.2.36",
+            "scenario": "false-orphan",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 49,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.2.36",
+            "scenario": "empty-orphan",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 49,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          }
+        ],
+        "failures": [],
+        "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235.",
+        "core_commit": "516ee2306ebb3e89a17e2dba518de527e5ca07f3",
+        "snapshot_mtime_epoch": 1796398924,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "baseline_results": [
+          {
+            "php": "8.2.36",
+            "scenario": "normal",
+            "assertions": 27,
+            "cases": 21,
+            "failures": [
+              {
+                "case": "unbound list",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound count",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound within",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "deduplicated list and orphan guard",
+                "error": "RuntimeException: union de-dupes and ignores orphan"
+              },
+              {
+                "case": "zero and closed",
+                "error": "ErrorException: Undefined array key 12"
+              },
+              {
+                "case": "paging [null,0,[2,3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "paging [1,1,[3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "Core list false",
+                "error": "RuntimeException: no orphan passed to Core"
+              },
+              {
+                "case": "Core list true",
+                "error": "ErrorException: Trying to access array offset on value of type null"
+              }
+            ],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.2.36",
+            "scenario": "null-default",
+            "assertions": 26,
+            "cases": 21,
+            "failures": [
+              {
+                "case": "bound groups",
+                "error": "ErrorException: explode(): Passing null to parameter #2 ($string) of type string is deprecated"
+              },
+              {
+                "case": "unbound list",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound count",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound within",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "deduplicated list and orphan guard",
+                "error": "RuntimeException: union de-dupes and ignores orphan"
+              },
+              {
+                "case": "zero and closed",
+                "error": "ErrorException: Undefined array key 12"
+              },
+              {
+                "case": "paging [null,0,[2,3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "paging [1,1,[3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "Core list false",
+                "error": "RuntimeException: no orphan passed to Core"
+              },
+              {
+                "case": "Core list true",
+                "error": "ErrorException: Trying to access array offset on value of type null"
+              }
+            ],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/cns_implicit_usergroups/usergroup_field_match.php"
+        ],
+        "package_sha256": "602f5dc979cace9cb4806a2db57e9ba1c15212125f816bbf1f442ffd86de4cca",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 226,
+        "cases": 136,
+        "scenarios": [
+          {
+            "php": "8.3.37",
+            "scenario": "normal",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.3.37",
+            "scenario": "null-default",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.3.37",
+            "scenario": "empty",
+            "assertions": 8,
+            "cases": 5,
+            "failures": [],
+            "sqlite_select_calls": 2,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.3.37",
+            "scenario": "early",
+            "assertions": 8,
+            "cases": 5,
+            "failures": [],
+            "sqlite_select_calls": 0,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.3.37",
+            "scenario": "cached",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.3.37",
+            "scenario": "duplicate",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.3.37",
+            "scenario": "false-orphan",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 49,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.3.37",
+            "scenario": "empty-orphan",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 49,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          }
+        ],
+        "failures": [],
+        "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235.",
+        "core_commit": "516ee2306ebb3e89a17e2dba518de527e5ca07f3",
+        "snapshot_mtime_epoch": 1796398924,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "baseline_results": [
+          {
+            "php": "8.3.37",
+            "scenario": "normal",
+            "assertions": 27,
+            "cases": 21,
+            "failures": [
+              {
+                "case": "unbound list",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound count",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound within",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "deduplicated list and orphan guard",
+                "error": "RuntimeException: union de-dupes and ignores orphan"
+              },
+              {
+                "case": "zero and closed",
+                "error": "ErrorException: Undefined array key 12"
+              },
+              {
+                "case": "paging [null,0,[2,3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "paging [1,1,[3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "Core list false",
+                "error": "RuntimeException: no orphan passed to Core"
+              },
+              {
+                "case": "Core list true",
+                "error": "ErrorException: Trying to access array offset on null"
+              }
+            ],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.3.37",
+            "scenario": "null-default",
+            "assertions": 26,
+            "cases": 21,
+            "failures": [
+              {
+                "case": "bound groups",
+                "error": "ErrorException: explode(): Passing null to parameter #2 ($string) of type string is deprecated"
+              },
+              {
+                "case": "unbound list",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound count",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound within",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "deduplicated list and orphan guard",
+                "error": "RuntimeException: union de-dupes and ignores orphan"
+              },
+              {
+                "case": "zero and closed",
+                "error": "ErrorException: Undefined array key 12"
+              },
+              {
+                "case": "paging [null,0,[2,3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "paging [1,1,[3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "Core list false",
+                "error": "RuntimeException: no orphan passed to Core"
+              },
+              {
+                "case": "Core list true",
+                "error": "ErrorException: Trying to access array offset on null"
+              }
+            ],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/cns_implicit_usergroups/usergroup_field_match.php"
+        ],
+        "package_sha256": "602f5dc979cace9cb4806a2db57e9ba1c15212125f816bbf1f442ffd86de4cca",
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 226,
+        "cases": 136,
+        "scenarios": [
+          {
+            "php": "8.4.28",
+            "scenario": "normal",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.4.28",
+            "scenario": "null-default",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.4.28",
+            "scenario": "empty",
+            "assertions": 8,
+            "cases": 5,
+            "failures": [],
+            "sqlite_select_calls": 2,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.4.28",
+            "scenario": "early",
+            "assertions": 8,
+            "cases": 5,
+            "failures": [],
+            "sqlite_select_calls": 0,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.4.28",
+            "scenario": "cached",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.4.28",
+            "scenario": "duplicate",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.4.28",
+            "scenario": "false-orphan",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 49,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.4.28",
+            "scenario": "empty-orphan",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 49,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          }
+        ],
+        "failures": [],
+        "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235.",
+        "core_commit": "516ee2306ebb3e89a17e2dba518de527e5ca07f3",
+        "snapshot_mtime_epoch": 1796398924,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "baseline_results": [
+          {
+            "php": "8.4.28",
+            "scenario": "normal",
+            "assertions": 27,
+            "cases": 21,
+            "failures": [
+              {
+                "case": "unbound list",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound count",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound within",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "deduplicated list and orphan guard",
+                "error": "RuntimeException: union de-dupes and ignores orphan"
+              },
+              {
+                "case": "zero and closed",
+                "error": "ErrorException: Undefined array key 12"
+              },
+              {
+                "case": "paging [null,0,[2,3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "paging [1,1,[3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "Core list false",
+                "error": "RuntimeException: no orphan passed to Core"
+              },
+              {
+                "case": "Core list true",
+                "error": "ErrorException: Trying to access array offset on null"
+              }
+            ],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.4.28",
+            "scenario": "null-default",
+            "assertions": 26,
+            "cases": 21,
+            "failures": [
+              {
+                "case": "bound groups",
+                "error": "ErrorException: explode(): Passing null to parameter #2 ($string) of type string is deprecated"
+              },
+              {
+                "case": "unbound list",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound count",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound within",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "deduplicated list and orphan guard",
+                "error": "RuntimeException: union de-dupes and ignores orphan"
+              },
+              {
+                "case": "zero and closed",
+                "error": "ErrorException: Undefined array key 12"
+              },
+              {
+                "case": "paging [null,0,[2,3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "paging [1,1,[3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "Core list false",
+                "error": "RuntimeException: no orphan passed to Core"
+              },
+              {
+                "case": "Core list true",
+                "error": "ErrorException: Trying to access array offset on null"
+              }
+            ],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/cns_implicit_usergroups/usergroup_field_match.php"
+        ],
+        "package_sha256": "602f5dc979cace9cb4806a2db57e9ba1c15212125f816bbf1f442ffd86de4cca",
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 226,
+        "cases": 136,
+        "scenarios": [
+          {
+            "php": "8.5.13",
+            "scenario": "normal",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.5.13",
+            "scenario": "null-default",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.5.13",
+            "scenario": "empty",
+            "assertions": 8,
+            "cases": 5,
+            "failures": [],
+            "sqlite_select_calls": 2,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.5.13",
+            "scenario": "early",
+            "assertions": 8,
+            "cases": 5,
+            "failures": [],
+            "sqlite_select_calls": 0,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.5.13",
+            "scenario": "cached",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.5.13",
+            "scenario": "duplicate",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.5.13",
+            "scenario": "false-orphan",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 49,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.5.13",
+            "scenario": "empty-orphan",
+            "assertions": 35,
+            "cases": 21,
+            "failures": [],
+            "sqlite_select_calls": 49,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          }
+        ],
+        "failures": [],
+        "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235.",
+        "core_commit": "516ee2306ebb3e89a17e2dba518de527e5ca07f3",
+        "snapshot_mtime_epoch": 1796398924,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "baseline_results": [
+          {
+            "php": "8.5.13",
+            "scenario": "normal",
+            "assertions": 27,
+            "cases": 21,
+            "failures": [
+              {
+                "case": "unbound list",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound count",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound within",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "deduplicated list and orphan guard",
+                "error": "RuntimeException: union de-dupes and ignores orphan"
+              },
+              {
+                "case": "zero and closed",
+                "error": "ErrorException: Undefined array key 12"
+              },
+              {
+                "case": "paging [null,0,[2,3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "paging [1,1,[3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "Core list false",
+                "error": "RuntimeException: no orphan passed to Core"
+              },
+              {
+                "case": "Core list true",
+                "error": "ErrorException: Trying to access array offset on null"
+              }
+            ],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          },
+          {
+            "php": "8.5.13",
+            "scenario": "null-default",
+            "assertions": 26,
+            "cases": 21,
+            "failures": [
+              {
+                "case": "bound groups",
+                "error": "ErrorException: explode(): Passing null to parameter #2 ($string) of type string is deprecated"
+              },
+              {
+                "case": "unbound list",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound count",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "unbound within",
+                "error": "ErrorException: Undefined array key 999"
+              },
+              {
+                "case": "deduplicated list and orphan guard",
+                "error": "RuntimeException: union de-dupes and ignores orphan"
+              },
+              {
+                "case": "zero and closed",
+                "error": "ErrorException: Undefined array key 12"
+              },
+              {
+                "case": "paging [null,0,[2,3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "paging [1,1,[3]]",
+                "error": "RuntimeException: existing per-CPF offset union"
+              },
+              {
+                "case": "Core list false",
+                "error": "RuntimeException: no orphan passed to Core"
+              },
+              {
+                "case": "Core list true",
+                "error": "ErrorException: Trying to access array offset on null"
+              }
+            ],
+            "sqlite_select_calls": 54,
+            "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235."
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/cns_implicit_usergroups/usergroup_field_match.php"
+        ],
+        "package_sha256": "602f5dc979cace9cb4806a2db57e9ba1c15212125f816bbf1f442ffd86de4cca",
+        "published": false
+      }
+    ],
+    "full_candidate": {
+      "addons": 98,
+      "payloads": 4724,
+      "selection_tests": 6,
+      "catalogue_sha256": "46f435fa44f969f51630ee93da8deb01d88c2d5399f91cca922b6852f278ed76",
+      "signed": false
+    },
+    "package_payloads": 2,
+    "package_sha256": "602f5dc979cace9cb4806a2db57e9ba1c15212125f816bbf1f442ffd86de4cca",
+    "superseded_harness_run": {
+      "run_id": 47367602910,
+      "conclusion": "failure_not_acceptance",
+      "reason": "Owned SQLite conventional-members fixture lacked its empty table. Core count adapter raised undefined array key 0. Added fixture table and retained actual native PDO queries; no further production change."
+    }
+  },
+  "limits": "Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235.",
+  "preserved_behavior": "Per-CPF pagination/union, orphan-inclusive count, duplicate translated group names, localization and persistent/request-static cache semantics retained; follow-up #235.",
+  "publication": {
+    "reviewed_addons": 98,
+    "reviewed_payloads": 4724,
+    "production_php_paths_pending": 75,
+    "selection_additions_pending": 73,
+    "signed": false,
+    "alpha26_assets_unchanged": true
+  },
+  "next_untested_addon": "usergroup_intersection",
+  "operations": "No VPS, real users/groups/profile/DB/configuration/data deletion/deployment/release/signing or alpha.26 changes. All owner exclusions remain enforced. RSA fixtures pass this run; earlier intermittent failures #188 remain unexplained and no crypto fix is claimed."
+}

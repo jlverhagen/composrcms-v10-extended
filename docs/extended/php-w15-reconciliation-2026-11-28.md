@@ -1,6 +1,16 @@
 # W15 selected-addon reconciliation, 2026-11-28
 
-## Current update - User Sync excluded by owner (2026-12-04, America/Chicago)
+## Current update - Usergroup Field Match (2026-12-04, America/Chicago)
+
+Usergroup Field Match #236 retained with one production PHP hook correction: missing/unbound group mappings return empty list/count/false; null CPF defaults become empty lists; member lists omit orphan/invalid member rows. No membership writes. Broader mapping/localization/name collisions/cache/paging/authorization and orphan-inclusive count lifecycle remains #235.
+
+Full automatic run47367760851 passes PHP8.2.36/8.3.37/8.4.28/8.5.13 on its initial attempt:904assertions/544fixture cases across32isolated processes,12PHP syntax checks. Previous source reproduces76failed fixture cases, including44native PHP warning/deprecation cases and32semantic assertions (repeated cases across runtimes/scenarios). Four identical2-payload TARs SHA256602f5dc979cace9cb4806a2db57e9ba1c15212125f816bbf1f442ffd86de4cca match source; PHP8.2 target identity matches the full unsigned98-addon /4,724payload candidate (6selection tests). Prior run47367602910 failed due to missing empty conventional-members SQLite fixture schema; superseded, not acceptance.
+
+Actual native hook/registry and extracted Core cns_get_members_groups/cns_get_group_members_raw/count bodies; named translation/cache/forum/loader services and owned native PDO SQLite schema. LDAP/probation/secondary membership services disabled or empty. No real users/groups/profile writes/SQL/MySQL/CMS/bootstrap/install/FPM/browser/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, duplicate names and static cache behavior retained #235. Existing full suite passes including RSA this run; prior intermittent RSA failures #188 remain unexplained, no crypto fix.
+
+Tested Core 516ee2306ebb3e89a17e2dba518de527e5ca07f3; Hub 0bd4894201e3e6be7c49ea4e9d2ce2fc0132011d; PR100 merged 3a38776bba8c55df92b3ec9dec677155067fcc76 with Hub main/audit/local synchronized. Evidence php-w15-usergroup-field-match-2026-12-04.json. Pending75production PHP paths/73selection additions plus earlier audio-template/viewer JS fixes. All owner exclusions enforced. No VPS/real user-data/configuration/deletion/deployment/release/signing/alpha.26 changes. Next untested addon usergroup_intersection.
+
+## Previous update - User Sync excluded by owner (2026-12-04, America/Chicago)
 
 Owner approved excluding user_sync from maintained Extended and Extended Hub publication pending supported replacement. All5registered payloads plus active sources_custom/user_sync__customise.php are blocked across Core/Hub exports, reviewed selection, installer inventories, staging/release packages and verification. Preserve historical source, existing customization and all local/remote account data. Separate user_simple_csv_sync remains reviewed. Replacement #233 remains open; enforcement #234 complete; no owner decision pending.
 
