@@ -22,7 +22,7 @@ function object_factory($s){return new Hook_implicit_usergroups_usergroup_field_
 class DatabaseFixture {
  public $db;public $calls=array();
  function __construct(){ $this->db=new \PDO('sqlite::memory:');$this->db->setAttribute(\PDO::ATTR_ERRMODE,\PDO::ERRMODE_EXCEPTION);
- foreach(array('CREATE TABLE f_groups(id INTEGER,g_name TEXT,g_open_membership INTEGER)', 'CREATE TABLE f_custom_fields(id INTEGER,cf_default TEXT,cf_type TEXT)', 'CREATE TABLE f_member_custom_fields(mf_member_id INTEGER,field_1 TEXT,field_2 TEXT,field_4 TEXT)', 'CREATE TABLE f_members(id INTEGER,m_username TEXT,m_primary_group INTEGER)')as$s){$this->db->exec($s);}
+ foreach(array('CREATE TABLE f_group_members(gm_group_id INTEGER,gm_member_id INTEGER,gm_validated INTEGER)', 'CREATE TABLE f_groups(id INTEGER,g_name TEXT,g_open_membership INTEGER)', 'CREATE TABLE f_custom_fields(id INTEGER,cf_default TEXT,cf_type TEXT)', 'CREATE TABLE f_member_custom_fields(mf_member_id INTEGER,field_1 TEXT,field_2 TEXT,field_4 TEXT)', 'CREATE TABLE f_members(id INTEGER,m_username TEXT,m_primary_group INTEGER)')as$s){$this->db->exec($s);}
  $this->db->exec("INSERT INTO f_groups VALUES(10,'Alpha',1),(11,'Beta',1),(12,'Closed',0),(13,'0',1),(14,'No match',1)");
  $this->db->exec("INSERT INTO f_custom_fields VALUES(1,'Alpha|Beta|Closed','list'),(2,'Alpha|Other','list'),(4,'0','list'),(5,'Closed','short_text')");
  $this->db->exec("INSERT INTO f_members VALUES(2,'Two',3),(3,'Three',3),(4,'Four',3)");
@@ -30,7 +30,7 @@ class DatabaseFixture {
  function get_table_prefix(){return '';}
  function query_select($t,$cols,$where=array(),$extra='',$max=null,$start=0){
  $this->calls[]=array($t,$cols,$where,$extra,$max,$start);
- if(strpos($t,'f_group_members')===0){return array();}
+ if(strpos($t,'f_group_members m LEFT JOIN')===0){return array();}
  $sql='SELECT '.implode(',',$cols).' FROM '.$t;$params=array();$parts=array();foreach($where as$k=>$v){$parts[]=$k.'=?';$params[]=$v;}
  if($parts){$sql.=' WHERE '.implode(' AND ',$parts);}$sql.=' '.$extra;
  if($max!==null || $start){$sql.=' LIMIT '.($max===null?'-1':strval($max)).' OFFSET '.strval($start);}
