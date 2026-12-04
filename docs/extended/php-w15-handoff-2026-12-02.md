@@ -1,6 +1,14 @@
 # W15 audit handoff - 2026-12-02
 
-## Current update - Transifex excluded by owner (2026-12-03, America/Chicago)
+## Current continuation update after Translation (2026-12-03, America/Chicago)
+
+Translation #222: guard invalid serialized language metadata/rows, non-string provider/cache text, HTTP JSON types and request encoding failures (one production PHP file). Retained Google Basic v2 integration; official docs support current endpoint and API-key auth. No provider calls made. Passing automatic full PR run47249265833 on PHP8.2.36/8.3.37/8.4.28/8.5.13:408 assertions/204cases,20syntax checks;60 baseline failed cases include36 native PHP diagnostics. Four identical5-payload TARs SHA2567165836eea014ca54d4412821c30275d91efc37ea9184aaefc0c4048ae838d02 match unsigned93-addon candidate /4,514source-matching payloads,6 selection tests.
+
+Actual addon registry/startup/symbol/helpers and extracted Core cache body with named callback dispatch, native JSON/serialize/string and owned disposable cache files. HTTP/key/DB/schema/UI/language services captured. No paid/provider/credentials/user-content/SQL/install/uninstall/bootstrap/actual Tempcode/FPM/browser/privacy/HTML/security acceptance. ASCII skip/unknown context/HTML/cache policies preserved; broader work #221 remains open. Initial registry-parser harness error corrected. Full audit passes in this run, including RSA fixtures; earlier RSA failures remain unexplained in #188, no crypto source change or universal roundtrip acceptance. Manual audit_target=translation remains available to isolate this addon; full remains default.
+
+Tested Coreda438e859dcd4a68b3b5be72a93d963e781c623c; Hub9869566ef6775b77bdecf621b9c774b81f044464; Hub PR91 mergedaada8f4276e21106c267e7350e225774e728dd05 and main/audit synchronized. Evidence php-w15-translation-2026-12-03.json. Pending71production PHP paths/68selection additions plus earlier audio-template/viewer JS fixes. No release/signing/alpha.26/VPS/user-data/deletion changes. Next transliteration. Owner exclusions (including Transifex/transcoder/stress_test/performance_compile) remain enforced.
+
+## Previous update - Transifex excluded by owner (2026-12-03, America/Chicago)
 
 Owner approved excluding transifex from maintained Extended and Hub publication pending a supported replacement. All6 legacy integration payloads blocked in Core/Hub exports, reviewed selection, installer inventories, staging/release packaging and verification. Preserve historical source, translations/language addons and existing installations/data. Core #220 now tracks a supported APIv3/tx CLI replacement; no owner decision remains pending. Next untested addon: translation.
 
@@ -54,7 +62,7 @@ Passing PHP8.2.36/8.3.37/8.4.28/8.5.13 matrix run47141393111 checks publication 
 
 Tested Corec4d58582594f29f81ec2fe229fd679bf0bf8391f; Hubcba52c242dee103dcd59aff32e8009713f8dfdbc; Hub PR84 mergeda8a9266a54913f862129ccc23f25e8c1cc334338 and main/audit synchronized. Evidence php-w15-stress-test-exclusion-2026-12-03.json. Next untested addon: tester. Earlier pending-decision notes below are historical and superseded.
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **translation**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **transliteration**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
 ## Previous diagnostic update - stress_test decision pending (2026-12-03)
 

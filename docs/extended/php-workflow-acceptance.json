@@ -1658,7 +1658,11 @@
             "issue": 188,
             "run": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47240063895",
             "observed": "PHP8.5.13 native legacy RSA roundtrip failed at lengths118/240 with disposable fixture keys; cause not established; do not treat older passing results as current universal roundtrip acceptance.",
-            "production_changed": false
+            "production_changed": false,
+            "subsequent_pass": {
+              "run": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47249265833",
+              "note": "All four runtime suites pass here; previous failure cause not established, not a crypto source fix."
+            }
           }
         },
         "pdf_viewer": {
@@ -1898,9 +1902,24 @@
           "production_php_fixes": 1,
           "publication": "queued next consolidated addon build; entry92",
           "limits": "Native GD/PNG/JPEG on owned files, actual helpers/endpoint with bootstrap/CMS services isolated. GET still rewrites original, logged #217. No live CMS/FPM/browser/jQuery/authorization/CSRF/path/format/security acceptance."
+        },
+        "translation": {
+          "issue": 222,
+          "followup_issue": 221,
+          "evidence": "php-w15-translation-2026-12-03.json",
+          "status": "bounded_php_pass_with_cache_provider_type_guards",
+          "runtimes": [
+            "8.2.36",
+            "8.4.28",
+            "8.3.37",
+            "8.5.13"
+          ],
+          "production_php_fixes": 1,
+          "publication": "queued next consolidated addon build; entry93",
+          "limits": "Actual addon source/startup/symbol/registry plus token-extracted Core cache body with named callback dispatch. Native PHP JSON/serialize/strings and owned disposable cache files only. HTTP/API key/DB/schema/UI/language services captured. No paid/provider/real credentials/user content/SQL/install/uninstall/bootstrap/actual Tempcode/FPM/browser/privacy/HTML/security acceptance; existing ASCII skip, unknown context and HTML/cache policies preserved #221."
         }
       },
-      "next_untested_registry_addon": "translation",
+      "next_untested_registry_addon": "transliteration",
       "maintenance_decisions_pending": {},
       "owner_exclusions": {
         "stress_test": {
