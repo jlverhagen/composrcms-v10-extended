@@ -1,6 +1,18 @@
 # W15 audit handoff - 2026-12-02
 
-## Current continuation update after Under18s (2026-12-04, America/Chicago)
+## Current continuation update after Unslider (2026-12-04, America/Chicago)
+
+Unslider #230: unchanged17-payload addon passes bounded PHP/native template/component checks, retained. No production PHP or frontend fixes. Existing keyboard option omission, redundant template swipe traversal, associative duplicate-page collapse, blank/whitespace suffix/default ID/timing/CSS/sample/media behavior preserved; modernization #229 remains open.
+
+Accepted full automatic run47286693293 passes PHP8.2.36/8.3.37/8.4.28/8.5.13:3,540PHP assertions/536fixture cases,1,908Node assertions including264rendered initializers and8bundled plugin fixtures,16PHP syntax checks/8JS syntax checks,16JPEG decodes. Four identical17-payload TARs SHA2569c6f5ef3c282e37cf8ed305b34d24e6a7e46a9fd522debe461294ca6e05b032c match unsigned96-addon candidate /4,712 source-matching payloads,6selection tests. All17production payloads unchanged fromab9cf3e1c589fb240716c4336ab534c0901c8d3d.
+
+Actual block/registry and native Core Tempcode/compiler/evaluator/symbols/path filter; language/charset/config/locale/loader/PCRE/resources captured, LOAD_PAGE uses only pre-populated synthetic page cache. Rendered JS and actual bundled plugin IIFE use synthetic Node jQuery/DOM/animation/timers; full gesture bundle syntax-checked, not gesture-executed. Separate Pillow JPEG decoding. No real page loader/access/Comcode/CSS pipeline/CMS/bootstrap/install/FPM/browser/gesture/media/security/visual acceptance.
+
+Important harness correction: run47286271024 was nominally green but is NOT acceptance. Node initializer assertion compared post-bind 0/1 strings with booleans, and tee masked its failure. Corrected assertion from actual Core bind behavior, added set -euo pipefail and verified both successful Node summaries in each job of accepted run47286693293. Full existing suite including RSA fixtures passes this run; prior intermittent RSA failures remain unexplained #188, no crypto fix.
+
+Tested Corec7f0dadc39e4029aa9c57a026808b22084204ba0; Hub03a2d3f17827074e9fa84593d53bee2a4d09cb14; Hub PR96 merged6918ab61ced9585d80beb849b4248342cc7b08c7 with main/audit/local synchronized. Evidence php-w15-unslider-2026-12-04.json. Pending73production PHP paths/71selection additions plus earlier audio-template/viewer JS fixes. All owner exclusions enforced. No VPS/user-data/deletion/release/signing/alpha.26 changes. Next untested addon user_mappr.
+
+## Previous continuation update after Under18s (2026-12-04, America/Chicago)
 
 Under18s #228: guard a missing/non-array current-member row or absent DOB keys before array reads (one production PHP payload). Explicit null-field comparisons retained. Registry remains a developer example requiring group customization, not a ready-made age-assurance policy. Hardcoded standard probation offset, inclusive eighteenth birthday, server-date/invalid-DOB/cache semantics preserved; broader lifecycle/configuration work #227 remains open. No exclusion.
 

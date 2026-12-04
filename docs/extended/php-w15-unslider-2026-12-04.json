@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-04",
+  "addon": "unslider",
+  "audit_issue": 230,
+  "followup_issue": 229,
+  "status": "bounded_php_native_tempcode_component_pass_unchanged",
+  "production_changed": false,
+  "changed_production_payloads": [],
+  "verification": {
+    "core_commit": "c7f0dadc39e4029aa9c57a026808b22084204ba0",
+    "hub_commit": "03a2d3f17827074e9fa84593d53bee2a4d09cb14",
+    "hub_merge_commit": "6918ab61ced9585d80beb849b4248342cc7b08c7",
+    "hub_pr": 96,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47286693293",
+    "trigger": "automatic PR; full matrix",
+    "conclusion": "success",
+    "php_assertions_total": 3540,
+    "php_fixture_cases_total": 536,
+    "node_assertions_total": 1908,
+    "rendered_initializer_cases_total": 264,
+    "bundled_plugin_fixtures_total": 8,
+    "php_syntax_checks_total": 16,
+    "javascript_syntax_checks_total": 8,
+    "jpeg_decodes_total": 16,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 351,
+        "cases": 68,
+        "failures": [],
+        "limits": "Actual unchanged block/registry with captured language/CSS/template services, native PHP strings/arrays/INI/image headers. Native Core Tempcode is tested in a separate process with pre-populated synthetic page cache. No actual page loading/permissions/Comcode/SQL/install/CMS/FPM/browser/gesture/media/security or visual acceptance; duplicate suffix/blank page/options policies preserved #229.",
+        "native_tempcode": {
+          "php": "8.2.36",
+          "assertions": 534,
+          "cases": 66,
+          "failures": [],
+          "actual_core_tempcode_compiler_and_evaluator": true,
+          "limits": "Actual Core Tempcode/compiler/symbols/path filter; language/charset/config/locale/loader/PCRE/resources captured. LOAD_PAGE reads only pre-populated synthetic Tempcode cache, no actual page loader or Comcode parsing/permissions. No real CMS/bootstrap/cache/theme/install/FPM/browser/jQuery/gesture/media/security/visual acceptance; #229."
+        },
+        "jpeg_decodes": 4,
+        "core_commit": "c7f0dadc39e4029aa9c57a026808b22084204ba0",
+        "snapshot_mtime_epoch": 1796367735,
+        "syntax_checks": 4,
+        "package_payloads": 17,
+        "unchanged_from": "ab9cf3e1c589fb240716c4336ab534c0901c8d3d",
+        "changed_payloads": [],
+        "package_sha256": "9c6f5ef3c282e37cf8ed305b34d24e6a7e46a9fd522debe461294ca6e05b032c",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "node_results": [
+          {
+            "assertions": 15,
+            "fixtures": 2,
+            "limits": "Unmodified bundled plugin IIFE only, synthetic jQuery/DOM/animation/timer adapters. Gesture modules syntax-checked but not executed. No browser/layout/real events/timing/media/security acceptance; #229."
+          },
+          {
+            "rendered_initializers": 66,
+            "assertions": 462,
+            "limits": "Rendered actual Core template JavaScript with synthetic load/jQuery only; no browser, DOM, page or gesture acceptance. Missing keys option is known defect evidence #229."
+          }
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 351,
+        "cases": 68,
+        "failures": [],
+        "limits": "Actual unchanged block/registry with captured language/CSS/template services, native PHP strings/arrays/INI/image headers. Native Core Tempcode is tested in a separate process with pre-populated synthetic page cache. No actual page loading/permissions/Comcode/SQL/install/CMS/FPM/browser/gesture/media/security or visual acceptance; duplicate suffix/blank page/options policies preserved #229.",
+        "native_tempcode": {
+          "php": "8.3.37",
+          "assertions": 534,
+          "cases": 66,
+          "failures": [],
+          "actual_core_tempcode_compiler_and_evaluator": true,
+          "limits": "Actual Core Tempcode/compiler/symbols/path filter; language/charset/config/locale/loader/PCRE/resources captured. LOAD_PAGE reads only pre-populated synthetic Tempcode cache, no actual page loader or Comcode parsing/permissions. No real CMS/bootstrap/cache/theme/install/FPM/browser/jQuery/gesture/media/security/visual acceptance; #229."
+        },
+        "jpeg_decodes": 4,
+        "core_commit": "c7f0dadc39e4029aa9c57a026808b22084204ba0",
+        "snapshot_mtime_epoch": 1796367735,
+        "syntax_checks": 4,
+        "package_payloads": 17,
+        "unchanged_from": "ab9cf3e1c589fb240716c4336ab534c0901c8d3d",
+        "changed_payloads": [],
+        "package_sha256": "9c6f5ef3c282e37cf8ed305b34d24e6a7e46a9fd522debe461294ca6e05b032c",
+        "published": false,
+        "node_results": [
+          {
+            "assertions": 15,
+            "fixtures": 2,
+            "limits": "Unmodified bundled plugin IIFE only, synthetic jQuery/DOM/animation/timer adapters. Gesture modules syntax-checked but not executed. No browser/layout/real events/timing/media/security acceptance; #229."
+          },
+          {
+            "rendered_initializers": 66,
+            "assertions": 462,
+            "limits": "Rendered actual Core template JavaScript with synthetic load/jQuery only; no browser, DOM, page or gesture acceptance. Missing keys option is known defect evidence #229."
+          }
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 351,
+        "cases": 68,
+        "failures": [],
+        "limits": "Actual unchanged block/registry with captured language/CSS/template services, native PHP strings/arrays/INI/image headers. Native Core Tempcode is tested in a separate process with pre-populated synthetic page cache. No actual page loading/permissions/Comcode/SQL/install/CMS/FPM/browser/gesture/media/security or visual acceptance; duplicate suffix/blank page/options policies preserved #229.",
+        "native_tempcode": {
+          "php": "8.4.28",
+          "assertions": 534,
+          "cases": 66,
+          "failures": [],
+          "actual_core_tempcode_compiler_and_evaluator": true,
+          "limits": "Actual Core Tempcode/compiler/symbols/path filter; language/charset/config/locale/loader/PCRE/resources captured. LOAD_PAGE reads only pre-populated synthetic Tempcode cache, no actual page loader or Comcode parsing/permissions. No real CMS/bootstrap/cache/theme/install/FPM/browser/jQuery/gesture/media/security/visual acceptance; #229."
+        },
+        "jpeg_decodes": 4,
+        "core_commit": "c7f0dadc39e4029aa9c57a026808b22084204ba0",
+        "snapshot_mtime_epoch": 1796367735,
+        "syntax_checks": 4,
+        "package_payloads": 17,
+        "unchanged_from": "ab9cf3e1c589fb240716c4336ab534c0901c8d3d",
+        "changed_payloads": [],
+        "package_sha256": "9c6f5ef3c282e37cf8ed305b34d24e6a7e46a9fd522debe461294ca6e05b032c",
+        "published": false,
+        "node_results": [
+          {
+            "assertions": 15,
+            "fixtures": 2,
+            "limits": "Unmodified bundled plugin IIFE only, synthetic jQuery/DOM/animation/timer adapters. Gesture modules syntax-checked but not executed. No browser/layout/real events/timing/media/security acceptance; #229."
+          },
+          {
+            "rendered_initializers": 66,
+            "assertions": 462,
+            "limits": "Rendered actual Core template JavaScript with synthetic load/jQuery only; no browser, DOM, page or gesture acceptance. Missing keys option is known defect evidence #229."
+          }
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 351,
+        "cases": 68,
+        "failures": [],
+        "limits": "Actual unchanged block/registry with captured language/CSS/template services, native PHP strings/arrays/INI/image headers. Native Core Tempcode is tested in a separate process with pre-populated synthetic page cache. No actual page loading/permissions/Comcode/SQL/install/CMS/FPM/browser/gesture/media/security or visual acceptance; duplicate suffix/blank page/options policies preserved #229.",
+        "native_tempcode": {
+          "php": "8.5.13",
+          "assertions": 534,
+          "cases": 66,
+          "failures": [],
+          "actual_core_tempcode_compiler_and_evaluator": true,
+          "limits": "Actual Core Tempcode/compiler/symbols/path filter; language/charset/config/locale/loader/PCRE/resources captured. LOAD_PAGE reads only pre-populated synthetic Tempcode cache, no actual page loader or Comcode parsing/permissions. No real CMS/bootstrap/cache/theme/install/FPM/browser/jQuery/gesture/media/security/visual acceptance; #229."
+        },
+        "jpeg_decodes": 4,
+        "core_commit": "c7f0dadc39e4029aa9c57a026808b22084204ba0",
+        "snapshot_mtime_epoch": 1796367735,
+        "syntax_checks": 4,
+        "package_payloads": 17,
+        "unchanged_from": "ab9cf3e1c589fb240716c4336ab534c0901c8d3d",
+        "changed_payloads": [],
+        "package_sha256": "9c6f5ef3c282e37cf8ed305b34d24e6a7e46a9fd522debe461294ca6e05b032c",
+        "published": false,
+        "node_results": [
+          {
+            "assertions": 15,
+            "fixtures": 2,
+            "limits": "Unmodified bundled plugin IIFE only, synthetic jQuery/DOM/animation/timer adapters. Gesture modules syntax-checked but not executed. No browser/layout/real events/timing/media/security acceptance; #229."
+          },
+          {
+            "rendered_initializers": 66,
+            "assertions": 462,
+            "limits": "Rendered actual Core template JavaScript with synthetic load/jQuery only; no browser, DOM, page or gesture acceptance. Missing keys option is known defect evidence #229."
+          }
+        ]
+      }
+    ]
+  },
+  "payload_files": 17,
+  "source_unchanged_from": "ab9cf3e1c589fb240716c4336ab534c0901c8d3d",
+  "target_tar_sha256": "9c6f5ef3c282e37cf8ed305b34d24e6a7e46a9fd522debe461294ca6e05b032c",
+  "four_runtime_tar_hashes_identical": true,
+  "target_matches_candidate": true,
+  "reviewed_candidate": {
+    "addons": 96,
+    "payloads": 4712,
+    "selection_tests": 6,
+    "catalogue_sha256": "2b953561314c6519ee610834021a720a89517ce16bc33c5e5433bf6680c49fc4",
+    "signed": false
+  },
+  "scope": "Actual unchanged block/registry, native Core Tempcode/compiler/symbols/path filter with named language/charset/config/locale/loader/PCRE/resources and pre-populated synthetic page cache. Isolated rendered initializer and bundled plugin IIFE with synthetic jQuery/DOM/animation/timers; full gesture bundle syntax-checked, not gesture-executed. Separate Pillow JPEG decodes. No actual page loader/access/Comcode/CSS pipeline/CMS/bootstrap/install/FPM/browser/gesture/media/security/visual acceptance.",
+  "preserved_known_behaviors": [
+    "Template omits plugin keys option despite KEYPRESSES input.",
+    "Template swipe handlers redundantly call jQuery traversal methods; plugin installs its own handlers.",
+    "Repeated suffixes collapse through associative background map; blank/whitespace suffixes, repeated default IDs, timing/CSS/options and HTTP sample content remain unchanged."
+  ],
+  "harness_corrections": [
+    "Run47286271024 was nominally green but not accepted: Node initializer assertion incorrectly compared post-bind 0/1 strings with booleans, and tee masked the Node exit code. Corrected expectation using actual Core bind semantics, enabled set -euo pipefail, and required explicit successful Node summary output from all four jobs in run47286693293. No production source fix."
+  ],
+  "separate_rsa_note": "Full run47286693293 passes including existing password_censor checks; earlier intermittent RSA failures remain unexplained #188. No crypto fix or universal roundtrip acceptance.",
+  "pending_consolidated_release": {
+    "production_php_paths": 73,
+    "addon_selection_additions": 71,
+    "other": "Earlier audio-template and viewer JS fixes"
+  },
+  "next_untested_registry_addon": "user_mappr",
+  "live_operations": "No VPS/user-data/deletion/release/signing/alpha.26 changes.",
+  "source_sha256": {
+    "sources_custom/hooks/systems/addon_registry/unslider.php": "c4bc0a4ba94f1a8cdd72460447fe23d968cb9cea0a06e25e311dd91ceddeebd6",
+    "sources_custom/blocks/main_unslider.php": "59fc47ae604c17ad6ea6ce96b5f0bba20f1e8a9a145f0ac11e6087a7baef337a",
+    "themes/default/css_custom/unslider.css": "9089e42c2356558c94b1b02b5684bf1b61113064ca91836a7b533ae6187a54a2",
+    "themes/default/templates_custom/BLOCK_MAIN_UNSLIDER.tpl": "a39776242cb09cdabb5dbaa9c3339d4e0fee7ef3f988029aac3133cd2cf2994b",
+    "themes/default/javascript_custom/unslider.js": "d776b69bfefb80907378913ae6675aa25316b0d70d1afe321f269e70eac4e4e9",
+    "pages/comcode_custom/EN/_unslider_slide1.txt": "e562998e6597d72ce9e39a53f62c8cd2d6deab2e833fab7a993be79212390e3d",
+    "pages/comcode_custom/EN/_unslider_slide2.txt": "c88ec9421c05c2452830d1dcd695a50de373746a84d31e697140e8902e526b2e",
+    "pages/comcode_custom/EN/_unslider_slide3.txt": "4567baed579f8f7009d90aaff070ea83d12c5c3a436ccc60e00a7bfe4cedde8b",
+    "pages/comcode_custom/EN/_unslider_slide4.txt": "ee40d2010c4dfade745d1a0ac5d7cf39176611e53f97240a50c8df25eb7a19bd",
+    "pages/comcode_custom/EN/_unslider_slide5.txt": "92bdd703b872bedabb962466cd48ced89fb6bfec1ea50cb882fe045694b6423e",
+    "pages/comcode_custom/EN/_unslider_slide6.txt": "3f3b874f0676c3e684c01e55e5514d015bb2d7afd9da1f40a82ad9f222c4a812",
+    "lang_custom/EN/unslider.ini": "4a9133d1c4389f2c9288b14a9e0bd4dd23637b255882358cb41fece000a36597",
+    "themes/default/images_custom/unslider_backgrounds/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "themes/default/images_custom/unslider_backgrounds/shop.jpg": "0cd581a590a1de3094fb98f72c835656511ac6352876029aaf60aa845aedb9bd",
+    "themes/default/images_custom/unslider_backgrounds/subway.jpg": "411ce11de0623b323e3549a83acff5cab00e2f0f1287e082577025f7e364c9b9",
+    "themes/default/images_custom/unslider_backgrounds/sunset.jpg": "d5b5f890dbc439530084e8dfee30fcad578f52c243f794ad2523cf54bbea70ac",
+    "themes/default/images_custom/unslider_backgrounds/wood.jpg": "4545d86b7698adf40e6bdaa044afee3ffa0145b78210aeffa9db07c2e57e82db"
+  }
+}
