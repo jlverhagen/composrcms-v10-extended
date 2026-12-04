@@ -1,0 +1,386 @@
+{
+  "date": "2026-12-04",
+  "addon": "usergroup_intersection",
+  "audit_issue": 238,
+  "followup_issue": 237,
+  "status": "bounded_php_core_group_sqlite_pass_unchanged_developer_example",
+  "changed_production_payloads": [],
+  "source_unchanged_from": "a35a34f1a01fca88ea65685172c31d61c0bae695",
+  "verification": {
+    "core_commit": "37b6e33d2132bcdc431d54c8b4847d311c6c5827",
+    "hub_commit": "c6498c8ce1fffbd0ee17362f92988e2bcf158673",
+    "hub_merge_commit": "222477ba19d966d8fdfbe1e83b293984003d6614",
+    "hub_pr": 101,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47368935259",
+    "trigger": "automatic PR; full matrix; initial attempt",
+    "conclusion": "success",
+    "php_assertions_total": 3880,
+    "php_fixture_cases_total": 1764,
+    "nonempty_configuration_assertions_total": 3840,
+    "nonempty_configuration_cases_total": 1744,
+    "empty_configuration_diagnostic_assertions_total": 40,
+    "empty_configuration_diagnostic_cases_total": 20,
+    "empty_configuration_native_sqlite_error_observations_total": 12,
+    "php_syntax_checks_total": 12,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 970,
+        "cases": 441,
+        "scenarios": [
+          {
+            "php": "8.2.36",
+            "scenario": "normal",
+            "assertions": 227,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 7,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.2.36",
+            "scenario": "prefix",
+            "assertions": 227,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 7,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.2.36",
+            "scenario": "single",
+            "assertions": 253,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 20,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.2.36",
+            "scenario": "duplicate",
+            "assertions": 253,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 20,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.2.36",
+            "scenario": "empty",
+            "assertions": 10,
+            "cases": 5,
+            "failures": [],
+            "diagnostic_observations": [
+              {
+                "case": "empty list",
+                "native_error": "SQLSTATE[HY000]: General error: 1 incomplete input"
+              },
+              {
+                "case": "empty count",
+                "native_error": "SQLSTATE[HY000]: General error: 1 incomplete input"
+              },
+              {
+                "case": "empty other",
+                "native_error": "SQLSTATE[HY000]: General error: 1 near \")\": syntax error"
+              }
+            ],
+            "matching_fixture_members": 32,
+            "database_select_calls": 6,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          }
+        ],
+        "failures": [],
+        "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237.",
+        "core_commit": "37b6e33d2132bcdc431d54c8b4847d311c6c5827",
+        "snapshot_mtime_epoch": 1796399305,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "changed_payloads": [],
+        "package_sha256": "d8a7c379fb9b81dadaf8c0e23de2cf435c188759116822e606f22ae116d9d7be",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 970,
+        "cases": 441,
+        "scenarios": [
+          {
+            "php": "8.3.37",
+            "scenario": "normal",
+            "assertions": 227,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 7,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.3.37",
+            "scenario": "prefix",
+            "assertions": 227,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 7,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.3.37",
+            "scenario": "single",
+            "assertions": 253,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 20,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.3.37",
+            "scenario": "duplicate",
+            "assertions": 253,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 20,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.3.37",
+            "scenario": "empty",
+            "assertions": 10,
+            "cases": 5,
+            "failures": [],
+            "diagnostic_observations": [
+              {
+                "case": "empty list",
+                "native_error": "SQLSTATE[HY000]: General error: 1 incomplete input"
+              },
+              {
+                "case": "empty count",
+                "native_error": "SQLSTATE[HY000]: General error: 1 incomplete input"
+              },
+              {
+                "case": "empty other",
+                "native_error": "SQLSTATE[HY000]: General error: 1 near \")\": syntax error"
+              }
+            ],
+            "matching_fixture_members": 32,
+            "database_select_calls": 6,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          }
+        ],
+        "failures": [],
+        "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237.",
+        "core_commit": "37b6e33d2132bcdc431d54c8b4847d311c6c5827",
+        "snapshot_mtime_epoch": 1796399305,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "changed_payloads": [],
+        "package_sha256": "d8a7c379fb9b81dadaf8c0e23de2cf435c188759116822e606f22ae116d9d7be",
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 970,
+        "cases": 441,
+        "scenarios": [
+          {
+            "php": "8.4.28",
+            "scenario": "normal",
+            "assertions": 227,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 7,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.4.28",
+            "scenario": "prefix",
+            "assertions": 227,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 7,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.4.28",
+            "scenario": "single",
+            "assertions": 253,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 20,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.4.28",
+            "scenario": "duplicate",
+            "assertions": 253,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 20,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.4.28",
+            "scenario": "empty",
+            "assertions": 10,
+            "cases": 5,
+            "failures": [],
+            "diagnostic_observations": [
+              {
+                "case": "empty list",
+                "native_error": "SQLSTATE[HY000]: General error: 1 incomplete input"
+              },
+              {
+                "case": "empty count",
+                "native_error": "SQLSTATE[HY000]: General error: 1 incomplete input"
+              },
+              {
+                "case": "empty other",
+                "native_error": "SQLSTATE[HY000]: General error: 1 near \")\": syntax error"
+              }
+            ],
+            "matching_fixture_members": 32,
+            "database_select_calls": 6,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          }
+        ],
+        "failures": [],
+        "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237.",
+        "core_commit": "37b6e33d2132bcdc431d54c8b4847d311c6c5827",
+        "snapshot_mtime_epoch": 1796399305,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "changed_payloads": [],
+        "package_sha256": "d8a7c379fb9b81dadaf8c0e23de2cf435c188759116822e606f22ae116d9d7be",
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 970,
+        "cases": 441,
+        "scenarios": [
+          {
+            "php": "8.5.13",
+            "scenario": "normal",
+            "assertions": 227,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 7,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.5.13",
+            "scenario": "prefix",
+            "assertions": 227,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 7,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.5.13",
+            "scenario": "single",
+            "assertions": 253,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 20,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.5.13",
+            "scenario": "duplicate",
+            "assertions": 253,
+            "cases": 109,
+            "failures": [],
+            "diagnostic_observations": [],
+            "matching_fixture_members": 20,
+            "database_select_calls": 367,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          },
+          {
+            "php": "8.5.13",
+            "scenario": "empty",
+            "assertions": 10,
+            "cases": 5,
+            "failures": [],
+            "diagnostic_observations": [
+              {
+                "case": "empty list",
+                "native_error": "SQLSTATE[HY000]: General error: 1 incomplete input"
+              },
+              {
+                "case": "empty count",
+                "native_error": "SQLSTATE[HY000]: General error: 1 incomplete input"
+              },
+              {
+                "case": "empty other",
+                "native_error": "SQLSTATE[HY000]: General error: 1 near \")\": syntax error"
+              }
+            ],
+            "matching_fixture_members": 32,
+            "database_select_calls": 6,
+            "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237."
+          }
+        ],
+        "failures": [],
+        "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237.",
+        "core_commit": "37b6e33d2132bcdc431d54c8b4847d311c6c5827",
+        "snapshot_mtime_epoch": 1796399305,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "changed_payloads": [],
+        "package_sha256": "d8a7c379fb9b81dadaf8c0e23de2cf435c188759116822e606f22ae116d9d7be",
+        "published": false
+      }
+    ],
+    "full_candidate": {
+      "addons": 99,
+      "payloads": 4726,
+      "selection_tests": 6,
+      "catalogue_sha256": "9f21be29daec59d0069f0b18c20ccae1d10a3e6df488b4f564ea5cdfda81888e",
+      "signed": false
+    },
+    "package_payloads": 2,
+    "package_sha256": "d8a7c379fb9b81dadaf8c0e23de2cf435c188759116822e606f22ae116d9d7be"
+  },
+  "limits": "Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237.",
+  "preserved_behavior": "Developer example hardcodes target11 and input5/7/8. Other configurations tested through subclass override only, not changed production. Empty input has current-member true versus invalid SQL; no compatibility acceptance for this configuration. Conventional primary/validated-secondary intersection only. Probation/current-versus-other, explicit configuration and cache/authorization lifecycle remain #237.",
+  "publication": {
+    "reviewed_addons": 99,
+    "reviewed_payloads": 4726,
+    "production_php_paths_pending": 75,
+    "selection_additions_pending": 74,
+    "signed": false,
+    "alpha26_assets_unchanged": true
+  },
+  "next_untested_addon": "weather",
+  "operations": "No VPS, real users/groups/profile/DB/configuration/data deletion/deployment/release/signing or alpha.26 changes. All owner exclusions remain enforced. RSA fixtures pass this run; earlier intermittent failures #188 remain unexplained and no crypto fix is claimed."
+}

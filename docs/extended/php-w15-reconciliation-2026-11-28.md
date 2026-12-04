@@ -1,6 +1,16 @@
 # W15 selected-addon reconciliation, 2026-11-28
 
-## Current update - Usergroup Field Match (2026-12-04, America/Chicago)
+## Current update - Usergroup Intersection (2026-12-04, America/Chicago)
+
+Usergroup Intersection #238 retained unchanged as a developer example; no production fixes. Existing target11/input5/7/8 must be customized for a real site. Configuration/empty-input/current-versus-other probation/cache/authorization lifecycle remains #237.
+
+Full automatic run47368935259 passes PHP8.2.36/8.3.37/8.4.28/8.5.13 on its initial attempt:3,880assertions/1,764fixture cases across20processes,12PHP syntax checks. Of these,3,840assertions/1,744cases cover nonempty default/prefix/single/duplicate input configurations;40assertions/20cases diagnose empty input, with12expected native SQLite error observations. Empty current-member input returns true, while list/count/other-member SQL fails; this known configuration defect is not compatibility acceptance. Both production files byte-identical to a35a34f1a01fca88ea65685172c31d61c0bae695.
+
+Four identical2-payload TARs SHA256d8a7c379fb9b81dadaf8c0e23de2cf435c188759116822e606f22ae116d9d7be match source; PHP8.2 target identity matches full unsigned99-addon /4,726payload candidate (6selection tests). Actual hook/registry and exact extracted Core list_to_map/cns_get_members_groups/cns_get_group_members_raw/count bodies use named DB/forum/current-member/loader services and owned native PDO SQLite schema.32member combinations per configured scenario cover primary/validated/unvalidated/duplicate secondary membership; native LIMIT/OFFSET uses fixture insertion order, no production ordering guarantee. LDAP/probation inactive and group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/users/groups/profile writes/authorization/security or lifecycle acceptance.
+
+Tested Core 37b6e33d2132bcdc431d54c8b4847d311c6c5827; Hub c6498c8ce1fffbd0ee17362f92988e2bcf158673; PR101 merged 222477ba19d966d8fdfbe1e83b293984003d6614 with Hub main/audit/local synchronized. Evidence php-w15-usergroup-intersection-2026-12-04.json. Pending75production PHP paths/74selection additions plus earlier audio-template/viewer JS fixes. All owner exclusions enforced. Existing full suite passes including RSA this run, but prior intermittent RSA failures #188 remain unexplained; no crypto fix. No VPS/real user-data/configuration/deletion/deployment/release/signing/alpha.26 changes. Next untested addon weather.
+
+## Previous update - Usergroup Field Match (2026-12-04, America/Chicago)
 
 Usergroup Field Match #236 retained with one production PHP hook correction: missing/unbound group mappings return empty list/count/false; null CPF defaults become empty lists; member lists omit orphan/invalid member rows. No membership writes. Broader mapping/localization/name collisions/cache/paging/authorization and orphan-inclusive count lifecycle remains #235.
 
