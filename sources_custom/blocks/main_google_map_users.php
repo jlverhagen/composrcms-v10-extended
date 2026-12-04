@@ -100,7 +100,9 @@ class Block_main_google_map_users
 
             $latitude_cpf_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_custom_fields', 'id', array($GLOBALS['FORUM_DB']->translate_field_ref('cf_name') => 'cms_latitude'));
             $longitude_cpf_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_custom_fields', 'id', array($GLOBALS['FORUM_DB']->translate_field_ref('cf_name') => 'cms_longitude'));
-            //return paragraph('The maps block has not been installed correctly, the CPFs are missing.', '', 'nothing_here');
+            if (is_null($longitude_cpf_id) || is_null($latitude_cpf_id)) {
+                return paragraph('The maps block has not been installed correctly, the CPFs are missing.', '', 'nothing_here');
+            }
         }
 
         // Data query
@@ -113,14 +115,18 @@ class Block_main_google_map_users
         if ($map['filter_usergroup'] != '') {
             require_code('selectcode');
             $allowed_groups = selectcode_to_idlist_using_memory($map['filter_usergroup'], $GLOBALS['FORUM_DRIVER']->get_usergroup_list());
-            $query .= ' AND (';
-            foreach ($allowed_groups as $i => $bit) {
-                if ($i != 0) {
-                    $query .= ' OR ';
+            if (empty($allowed_groups)) {
+                $query .= ' AND 1=0';
+            } else {
+                $query .= ' AND (';
+                foreach ($allowed_groups as $i => $bit) {
+                    if ($i != 0) {
+                        $query .= ' OR ';
+                    }
+                    $query .= 'm_primary_group=' . $bit;
                 }
-                $query .= 'm_primary_group=' . $bit;
+                $query .= ')';
             }
-            $query .= ')';
         }
         if (!array_key_exists('filter_term', $map)) {
             $map['filter_term'] = '';
@@ -131,6 +137,9 @@ class Block_main_google_map_users
 
         // Get results
         $members_to_show = $GLOBALS['FORUM_DB']->query($query);
+        $members_to_show = is_array($members_to_show) ? array_values(array_filter($members_to_show, function ($row) use ($latitude_cpf_id, $longitude_cpf_id) {
+            return is_array($row) && isset($row['m_username'], $row['m_primary_group'], $row['field_' . strval($latitude_cpf_id)], $row['field_' . strval($longitude_cpf_id)]);
+        })) : array();
 
         if (count($members_to_show) == 0) { // If there's nothing to show
             if ($geolocate_user == '0') {// Exit, but only if we can't geolocate users via the block (i.e. self-healing)
