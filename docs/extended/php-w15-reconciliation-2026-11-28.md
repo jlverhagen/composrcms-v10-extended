@@ -1,6 +1,16 @@
 # W15 selected-addon reconciliation, 2026-11-28
 
-## Current update - Twitter feed excluded by owner (2026-12-04, America/Chicago)
+## Current continuation update after Under18s (2026-12-04, America/Chicago)
+
+Under18s #228: guard a missing/non-array current-member row or absent DOB keys before array reads (one production PHP payload). Explicit null-field comparisons retained. Registry remains a developer example requiring group customization, not a ready-made age-assurance policy. Hardcoded standard probation offset, inclusive eighteenth birthday, server-date/invalid-DOB/cache semantics preserved; broader lifecycle/configuration work #227 remains open. No exclusion.
+
+Full automatic run47283825612 passes PHP8.2.36/8.3.37/8.4.28/8.5.13:640 assertions/292 fixture cases,180 separately executed SQLite predicate cases,12 syntax checks. Historical source reproduces20 native missing-row/field warnings (five cases repeated across runtimes). Four identical2-payload TARs SHA256322364e912b406698265a21e06b1f845f7f872bde53472f69a621ba1ac260d6b match unsigned95-addon candidate /4,695 source-matching payloads,6 selection tests.
+
+Actual registry/hook and extracted Core list_to_map/cns_get_members_groups/cns_get_group_members_raw/count with named DB/forum/loader/hook/date services. Native PHP comparisons/date; Python SQLite checks captured simple predicates, not production SQL. LDAP/probation/secondary rows disabled, group cache reset. No real users/groups/permissions/CMS/bootstrap/install/FPM/browser/MySQL/age assurance/security or lifecycle acceptance. Initial baseline harness expected six warnings but actual present-null row has none; corrected to five. Final guard checks key presence and verifies explicit-null semantics. Full existing suite passes this run including RSA fixtures; earlier intermittent RSA failures #188 remain unexplained, no crypto fix.
+
+Tested Core6abbb8807d0a16485b866e539a4f5e253a3124dd; Hub907097ffdcb8fbaee0d424e8a434524a444a3d5a; Hub PR95 merged47ad5d402c1479f181329b3507c95772042db95d with main/audit/local synchronized. Evidence php-w15-under18s-2026-12-04.json. Pending73production PHP paths/70selection additions plus earlier audio-template/viewer JS corrections. Owner exclusions remain enforced. No VPS/user-data/group/permission/deletion/release/signing/alpha.26 changes. Next untested addon unslider.
+
+## Previous update - Twitter feed excluded by owner (2026-12-04, America/Chicago)
 
 Owner approved excluding twitter_feed_integration_block from maintained Extended and Hub publication pending a supported replacement. All26 registry payloads and future files in its image directory are blocked across Core/Hub exports, reviewed selection, installer inventories, staging/release package generation and package verification. Historical source and existing installations/config/content/data preserved. Shared twitter_support remains separately reviewed, not excluded. #225 tracks replacement; #226 exclusion enforcement complete. No further owner decision pending.
 
