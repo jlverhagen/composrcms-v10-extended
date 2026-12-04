@@ -1,6 +1,14 @@
 # W15 audit handoff - 2026-12-02
 
-## Current continuation update after Translation (2026-12-03, America/Chicago)
+## Current continuation update after Transliteration (2026-12-03, America/Chicago)
+
+Transliteration #224: require zero pending UTF-8 continuation bytes before conversion (one production PHP file). All175 bank files /44,636 stored non-ASCII mappings per runtime retain exact existing output. Full automatic run47251318348 passes PHP8.2.36/8.3.37/8.4.28/8.5.13:358,120 assertions/188cases including synthetic pre-existing function protection,720 syntax checks. Historical validator reproduces72 failed fixture cases across four runtimes (semantic validation/byte-loss assertions, no native PHP diagnostics). Four identical179-payload TARs SHA256fa596b7f0039fd88989ce37f4d00cfdcd4c07ec786c6a5b8c3aaf09d56d8d141 match unsigned94-addon candidate /4,693 source-matching payloads,6 selection tests.
+
+Actual registry/startup/wrapper/vendor/tables and extracted Core transliterate_string; native PHP/PCRE with named loader/charset adapters. Pre-existing function probe is synthetic, not real intl. No live CMS/bootstrap/install/FPM/browser/URL persistence/collision/migration/ICU equivalence/security or linguistic accuracy acceptance. Existing mappings and ignored ICU rule/lowercase contract preserved. Rule/provenance/licence/URL lifecycle work #223 remains open. Full existing suite passes this run, but earlier RSA failures remain unexplained #188; no crypto fix or universal roundtrip acceptance.
+
+Tested Core78b4ab287601f4fb61a72166c1b440a985099a30; Hub2602fc3cdac04415f989ce4f6d6c626ee636da16; Hub PR92 mergedc9a3268d1414de2f77f3a9fd48a29a75d0848c17 and main/audit/local synchronized. Evidence php-w15-transliteration-2026-12-03.json. Pending72 production PHP paths/69 selection additions plus earlier audio-template/viewer JS corrections. No VPS/user-data/deletion/release/signing/alpha.26 changes. Owner exclusions remain enforced. trickstr and twitter_support already selected; next untested addon twitter_feed_integration_block.
+
+## Previous continuation update after Translation (2026-12-03, America/Chicago)
 
 Translation #222: guard invalid serialized language metadata/rows, non-string provider/cache text, HTTP JSON types and request encoding failures (one production PHP file). Retained Google Basic v2 integration; official docs support current endpoint and API-key auth. No provider calls made. Passing automatic full PR run47249265833 on PHP8.2.36/8.3.37/8.4.28/8.5.13:408 assertions/204cases,20syntax checks;60 baseline failed cases include36 native PHP diagnostics. Four identical5-payload TARs SHA2567165836eea014ca54d4412821c30275d91efc37ea9184aaefc0c4048ae838d02 match unsigned93-addon candidate /4,514source-matching payloads,6 selection tests.
 

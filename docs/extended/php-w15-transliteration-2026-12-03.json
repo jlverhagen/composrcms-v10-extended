@@ -1,0 +1,462 @@
+{
+  "date": "2026-12-03",
+  "addon": "transliteration",
+  "audit_issue": 224,
+  "followup_issue": 223,
+  "status": "bounded_php_pass_with_incomplete_utf8_guard",
+  "changed_production_payloads": [
+    "sources_custom/Transliterator/Transliterator.php"
+  ],
+  "verification": {
+    "core_commit": "78b4ab287601f4fb61a72166c1b440a985099a30",
+    "hub_commit": "2602fc3cdac04415f989ce4f6d6c626ee636da16",
+    "hub_merge_commit": "c9a3268d1414de2f77f3a9fd48a29a75d0848c17",
+    "hub_pr": 92,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47251318348",
+    "trigger": "automatic PR; full audit default",
+    "conclusion": "success",
+    "assertions_total": 358120,
+    "cases_total": 188,
+    "syntax_checks_total": 720,
+    "baseline_failed_cases_total": 72,
+    "baseline_native_php_diagnostics_total": 0,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "mode": "fallback",
+        "assertions": 89527,
+        "cases": 46,
+        "bank_entries": 44636,
+        "failures": [],
+        "limits": "Actual addon registry/startup/wrapper/vendor/tables and extracted Core transliterate_string. Native PHP/PCRE/string only; named loader/charset adapters, synthetic pre-existing function (not real intl). No CMS bootstrap/install/FPM/browser/URL persistence/collision/migration/ICU equivalence/security or linguistic accuracy acceptance. Stored mappings and ignored rule contract preserved; provenance/rule/URL lifecycle follow-up #223.",
+        "preexisting_function_probe": {
+          "php": "8.2.36",
+          "mode": "existing",
+          "assertions": 3,
+          "cases": 1,
+          "bank_entries": 0,
+          "failures": [],
+          "limits": "Actual addon registry/startup/wrapper/vendor/tables and extracted Core transliterate_string. Native PHP/PCRE/string only; named loader/charset adapters, synthetic pre-existing function (not real intl). No CMS bootstrap/install/FPM/browser/URL persistence/collision/migration/ICU equivalence/security or linguistic accuracy acceptance. Stored mappings and ignored rule contract preserved; provenance/rule/URL lifecycle follow-up #223."
+        },
+        "core_commit": "78b4ab287601f4fb61a72166c1b440a985099a30",
+        "snapshot_mtime_epoch": 1796350992,
+        "syntax_checks": 180,
+        "package_payloads": 179,
+        "baseline_failures": [
+          {
+            "case": "invalid validation 0",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 0",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 1",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 1",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 2",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 2",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 3",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 3",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 4",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 4",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 5",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 5",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 6",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 6",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 7",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 7",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 8",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 8",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/Transliterator/Transliterator.php"
+        ],
+        "package_sha256": "fa596b7f0039fd88989ce37f4d00cfdcd4c07ec786c6a5b8c3aaf09d56d8d141",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "php": "8.3.37",
+        "mode": "fallback",
+        "assertions": 89527,
+        "cases": 46,
+        "bank_entries": 44636,
+        "failures": [],
+        "limits": "Actual addon registry/startup/wrapper/vendor/tables and extracted Core transliterate_string. Native PHP/PCRE/string only; named loader/charset adapters, synthetic pre-existing function (not real intl). No CMS bootstrap/install/FPM/browser/URL persistence/collision/migration/ICU equivalence/security or linguistic accuracy acceptance. Stored mappings and ignored rule contract preserved; provenance/rule/URL lifecycle follow-up #223.",
+        "preexisting_function_probe": {
+          "php": "8.3.37",
+          "mode": "existing",
+          "assertions": 3,
+          "cases": 1,
+          "bank_entries": 0,
+          "failures": [],
+          "limits": "Actual addon registry/startup/wrapper/vendor/tables and extracted Core transliterate_string. Native PHP/PCRE/string only; named loader/charset adapters, synthetic pre-existing function (not real intl). No CMS bootstrap/install/FPM/browser/URL persistence/collision/migration/ICU equivalence/security or linguistic accuracy acceptance. Stored mappings and ignored rule contract preserved; provenance/rule/URL lifecycle follow-up #223."
+        },
+        "core_commit": "78b4ab287601f4fb61a72166c1b440a985099a30",
+        "snapshot_mtime_epoch": 1796350992,
+        "syntax_checks": 180,
+        "package_payloads": 179,
+        "baseline_failures": [
+          {
+            "case": "invalid validation 0",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 0",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 1",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 1",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 2",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 2",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 3",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 3",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 4",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 4",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 5",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 5",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 6",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 6",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 7",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 7",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 8",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 8",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/Transliterator/Transliterator.php"
+        ],
+        "package_sha256": "fa596b7f0039fd88989ce37f4d00cfdcd4c07ec786c6a5b8c3aaf09d56d8d141",
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "mode": "fallback",
+        "assertions": 89527,
+        "cases": 46,
+        "bank_entries": 44636,
+        "failures": [],
+        "limits": "Actual addon registry/startup/wrapper/vendor/tables and extracted Core transliterate_string. Native PHP/PCRE/string only; named loader/charset adapters, synthetic pre-existing function (not real intl). No CMS bootstrap/install/FPM/browser/URL persistence/collision/migration/ICU equivalence/security or linguistic accuracy acceptance. Stored mappings and ignored rule contract preserved; provenance/rule/URL lifecycle follow-up #223.",
+        "preexisting_function_probe": {
+          "php": "8.4.28",
+          "mode": "existing",
+          "assertions": 3,
+          "cases": 1,
+          "bank_entries": 0,
+          "failures": [],
+          "limits": "Actual addon registry/startup/wrapper/vendor/tables and extracted Core transliterate_string. Native PHP/PCRE/string only; named loader/charset adapters, synthetic pre-existing function (not real intl). No CMS bootstrap/install/FPM/browser/URL persistence/collision/migration/ICU equivalence/security or linguistic accuracy acceptance. Stored mappings and ignored rule contract preserved; provenance/rule/URL lifecycle follow-up #223."
+        },
+        "core_commit": "78b4ab287601f4fb61a72166c1b440a985099a30",
+        "snapshot_mtime_epoch": 1796350992,
+        "syntax_checks": 180,
+        "package_payloads": 179,
+        "baseline_failures": [
+          {
+            "case": "invalid validation 0",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 0",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 1",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 1",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 2",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 2",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 3",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 3",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 4",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 4",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 5",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 5",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 6",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 6",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 7",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 7",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 8",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 8",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/Transliterator/Transliterator.php"
+        ],
+        "package_sha256": "fa596b7f0039fd88989ce37f4d00cfdcd4c07ec786c6a5b8c3aaf09d56d8d141",
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "mode": "fallback",
+        "assertions": 89527,
+        "cases": 46,
+        "bank_entries": 44636,
+        "failures": [],
+        "limits": "Actual addon registry/startup/wrapper/vendor/tables and extracted Core transliterate_string. Native PHP/PCRE/string only; named loader/charset adapters, synthetic pre-existing function (not real intl). No CMS bootstrap/install/FPM/browser/URL persistence/collision/migration/ICU equivalence/security or linguistic accuracy acceptance. Stored mappings and ignored rule contract preserved; provenance/rule/URL lifecycle follow-up #223.",
+        "preexisting_function_probe": {
+          "php": "8.5.13",
+          "mode": "existing",
+          "assertions": 3,
+          "cases": 1,
+          "bank_entries": 0,
+          "failures": [],
+          "limits": "Actual addon registry/startup/wrapper/vendor/tables and extracted Core transliterate_string. Native PHP/PCRE/string only; named loader/charset adapters, synthetic pre-existing function (not real intl). No CMS bootstrap/install/FPM/browser/URL persistence/collision/migration/ICU equivalence/security or linguistic accuracy acceptance. Stored mappings and ignored rule contract preserved; provenance/rule/URL lifecycle follow-up #223."
+        },
+        "core_commit": "78b4ab287601f4fb61a72166c1b440a985099a30",
+        "snapshot_mtime_epoch": 1796350992,
+        "syntax_checks": 180,
+        "package_payloads": 179,
+        "baseline_failures": [
+          {
+            "case": "invalid validation 0",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 0",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 1",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 1",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 2",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 2",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 3",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 3",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 4",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 4",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 5",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 5",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 6",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 6",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 7",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 7",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          },
+          {
+            "case": "invalid validation 8",
+            "error": "RuntimeException: invalid/truncated UTF-8 rejected"
+          },
+          {
+            "case": "invalid byte preservation 8",
+            "error": "RuntimeException: invalid input preserved instead of empty conversion"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/Transliterator/Transliterator.php"
+        ],
+        "package_sha256": "fa596b7f0039fd88989ce37f4d00cfdcd4c07ec786c6a5b8c3aaf09d56d8d141",
+        "published": false
+      }
+    ]
+  },
+  "reviewed_candidate": {
+    "addons": 94,
+    "payloads": 4693,
+    "selection_tests": 6,
+    "catalogue_sha256": "df3bf5152f8ac79731974d5d2605b5ad32373264687bc863400868685134e4f3",
+    "signed": false
+  },
+  "target_tar_sha256": "fa596b7f0039fd88989ce37f4d00cfdcd4c07ec786c6a5b8c3aaf09d56d8d141",
+  "four_runtime_tar_hashes_identical": true,
+  "target_matches_candidate": true,
+  "payload_files": 179,
+  "mapping_banks": 175,
+  "stored_non_ascii_entries_per_runtime": 44636,
+  "scope": "Actual addon registry/startup/wrapper/vendor/tables and extracted Core transliterate_string. Native PHP/PCRE/string only; named loader/charset adapters, synthetic pre-existing function (not real intl). No CMS bootstrap/install/FPM/browser/URL persistence/collision/migration/ICU equivalence/security or linguistic accuracy acceptance. Stored mappings and ignored rule contract preserved; provenance/rule/URL lifecycle follow-up #223.",
+  "fixes": [
+    "Require zero pending continuation bytes at end of validUtf8; incomplete sequences stay unchanged through the public fallback rather than converting to empty text."
+  ],
+  "preserved_policies": [
+    "All stored valid-text mappings",
+    "Existing invalid byte preservation",
+    "Ignored ICU rule string, including lowercasing; no native ICU equivalence"
+  ],
+  "separate_rsa_note": "Full run47251318348 passed, including password_censor fixtures. Earlier intermittent RSA failures remain unexplained in #188; no crypto production fix or universal roundtrip acceptance.",
+  "pending_consolidated_release": {
+    "production_php_paths": 72,
+    "addon_selection_additions": 69,
+    "other": "Earlier audio-template and viewer JS corrections"
+  },
+  "next_untested_registry_addon": "twitter_feed_integration_block",
+  "live_operations": "None; no VPS/user-data/deletion/release/signing/alpha.26 changes.",
+  "source_sha256": "09c91245190a1d55b843642348ef3a46c22ede7857ab6335e3559827e2ff0601"
+}
