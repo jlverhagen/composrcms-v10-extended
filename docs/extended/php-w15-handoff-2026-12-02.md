@@ -1,6 +1,16 @@
 # W15 audit handoff - 2026-12-02
 
-## Current update - Usergroup Intersection (2026-12-04, America/Chicago)
+## Current update - Weather decision pending (2026-12-04, America/Chicago)
+
+Weather #240 diagnostic checkpoint complete; owner keep/exclude decision pending #239. Recommend excluding legacy weather from maintained Extended/Hub publication pending supported provider replacement. Actual source uses unauthenticated plaintext Yahoo YQL geo.places/weather.forecast. Apache maintainer retirement record https://issues.apache.org/jira/browse/CAMEL-13039 confirms YQL retired; official historical Yahoo pages inaccessible to research tool. No live provider request or supported alternative selected. All5production payloads unchanged; weather neither added to reviewed selection nor newly excluded.
+
+Full automatic run47370110773 passes diagnostics on PHP8.2.36/8.3.37/8.4.28/8.5.13 on its initial attempt:448assertions/144fixture cases,16PHP syntax checks,68diagnostic observations including60native diagnostic-case and8semantic observations (repeated across runtimes). Null/array geocoding/forecast/description, incomplete channel sections, invalid forecast collections and array parameters raise native PHP diagnostics; invalid dates and negative max_days behavior preserved. Four identical diagnostic-only5-payload TARs SHA256b6fdcf861c83ee6c356991a213b2629f6aa412b12d5d86dcfb5733ad6c1d7fed match unchanged source, not accepted or published. Full unsigned reviewed candidate remains99addons/4,726source-matching payloads (6selection tests).
+
+Actual block/registry/notification and exact Core notification parent declarations, with native PHP JSON/regex/date/string operations. HTTP/schema/cache/DB/member/notification/language/loader/template services captured, including install/uninstall effects; no real provider/credentials/SQL/schema/data/CMS/bootstrap/Tempcode compilation/install/FPM/browser/security/visual/lifecycle acceptance. Existing cache/error visibility/notification policy exercised only through named services. Retired provider needs replacement, not only PHP guards; no production changes.
+
+Tested Core ef02f472a2f5a68d611470880d9af38cd1ea8f64; Hub 5d94ccef4c14586c1c17e46bf982f38994f0c5f1; PR102 merged beec9923fc9410a3b24e8800aa46b9fc83029300 with Hub main/audit/local synchronized. Evidence php-w15-weather-diagnostic-2026-12-04.json. Pending75production PHP paths/74selection additions plus earlier audio-template/viewer JS fixes. All existing owner exclusions enforced. Full suite including RSA passes this run, but prior intermittent RSA failures #188 remain unexplained; no crypto fix. No VPS/real cached_weather_codes/block configuration/schema/notification/user-data/deletion/deployment/release/signing/alpha.26 changes. Pointer stays weather pending owner decision; webdav already reviewed, next untested wordpress_style_page_children.
+
+## Previous update - Usergroup Intersection (2026-12-04, America/Chicago)
 
 Usergroup Intersection #238 retained unchanged as a developer example; no production fixes. Existing target11/input5/7/8 must be customized for a real site. Configuration/empty-input/current-versus-other probation/cache/authorization lifecycle remains #237.
 
