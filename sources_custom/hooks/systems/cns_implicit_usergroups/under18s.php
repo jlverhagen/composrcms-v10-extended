@@ -73,7 +73,7 @@ class Hook_implicit_usergroups_under18s
 
             $eago = intval(date('Y')) - 18;
             $row = $GLOBALS['FORUM_DRIVER']->get_member_row($member_id);
-            if (!is_array($row) || !isset($row['m_dob_year'], $row['m_dob_month'], $row['m_dob_day'])) {
+            if (!is_array($row) || !array_key_exists('m_dob_year', $row) || !array_key_exists('m_dob_month', $row) || !array_key_exists('m_dob_day', $row)) {
                 return false;
             }
             $dob_year = $row['m_dob_year'];
