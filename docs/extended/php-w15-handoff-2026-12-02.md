@@ -1,6 +1,16 @@
 # W15 audit handoff - 2026-12-02
 
-## Current diagnostic update - Transifex decision pending (2026-12-03)
+## Current update - Transifex excluded by owner (2026-12-03, America/Chicago)
+
+Owner approved excluding transifex from maintained Extended and Hub publication pending a supported replacement. All6 legacy integration payloads blocked in Core/Hub exports, reviewed selection, installer inventories, staging/release packaging and verification. Preserve historical source, translations/language addons and existing installations/data. Core #220 now tracks a supported APIv3/tx CLI replacement; no owner decision remains pending. Next untested addon: translation.
+
+Focused PHP8.2.36/8.3.37/8.4.28/8.5.13 policy run47240544398 passes:25 policy/package and6 selection test methods per runtime (124 total method invocations), all6 Transifex path cases,12 actual Core export fixture processes,120 diagnostic assertions/68 cases and24 syntax checks. Both exporters reject the addon; no Transifex archive generated. Actual PHP with synthetic credentials/HTTP/CMS/cache/files/TAR only; no live provider/projects/translation writes/credentials/CMS/FPM/browser/security compatibility acceptance.
+
+Important separate limitation: broader run47240063895 exposed password_censor native legacy RSA roundtrip failures at118/240 on PHP8.5.13 with disposable1024-bit fixture keys. Cause not established, no crypto production change; logged #188 and ledger revalidation note. Do not claim the full audit matrix passes. New workflow publication_policy_only=true supports focused verification; default remains full audit. Automatic PR event did not schedule; signed-in GitHub UI manual dispatch worked, cause unknown.
+
+Tested Core51210db3f7917fb9510ac58e6455dc2fdd9cee19; tested Hub74822a578144fe17e2fda89a5f88c77a93e790b7; PR90 merged5e2329e5790e41b16d885a0d7215d6a4b0f964f9 and main/audit synchronized. Evidence php-w15-transifex-exclusion-2026-12-03.json. Selection stays92addons/4,509payloads (unchanged; no fresh full-candidate build in focused mode). Pending70production PHP paths/67selection additions plus earlier audio-template/viewer JS fixes. Alpha.26 assets preserved; no VPS/user-data/deletion/release/signing changes. Earlier pending-decision notes below are historical and superseded.
+
+## Previous diagnostic update - Transifex decision pending (2026-12-03)
 
 Core #220 awaits owner's case-by-case keep/exclude decision. Recommend excluding the legacy Transifex integration pending supported APIv3/tx CLI replacement with Extended-owned configurable project/org. Source uses www.transifex.com/api/2, username/password credentials, ocproducts/team39268 and old response shapes. Official Transifex sources document v2 phase-out and current JSON:API/Bearer authentication; links are preserved in evidence/#220. This is source/documentation comparison, not a measured legacy provider HTTP status. No live provider operations attempted.
 
@@ -44,7 +54,7 @@ Passing PHP8.2.36/8.3.37/8.4.28/8.5.13 matrix run47141393111 checks publication 
 
 Tested Corec4d58582594f29f81ec2fe229fd679bf0bf8391f; Hubcba52c242dee103dcd59aff32e8009713f8dfdbc; Hub PR84 mergeda8a9266a54913f862129ccc23f25e8c1cc334338 and main/audit synchronized. Evidence php-w15-stress-test-exclusion-2026-12-03.json. Next untested addon: tester. Earlier pending-decision notes below are historical and superseded.
 
-Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **transifex**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
+Continue the ComposrCMS v10 Extended PHP 8.2–8.5 compatibility audit. The next untested addon is **translation**. Read current branches and tracking issue #36 before starting; do not treat this snapshot as permanently current.
 
 ## Previous diagnostic update - stress_test decision pending (2026-12-03)
 
