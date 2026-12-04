@@ -11,7 +11,7 @@ function get_option($s) { return $s === 'output_streaming' ? '0' : '1'; }
 function get_param_integer($s, $default = 0) { return $default; }
 function get_param_string($s, $default = '') { return $default; }
 function get_value($s) { return null; }
-function require_code($s) { ck(in_array($s, array('symbols', 'symbols2', 'lang', 'urls'), true), 'only named compiler environment service ' . $s); }
+function require_code($s) { ck(in_array($s, array('symbols', 'symbols2', 'lang', 'urls', 'urls2'), true), 'only named compiler environment service ' . $s); }
 function addon_installed($s) { ck($s === 'ssl', 'compiler SSL capability'); return true; }
 function user_lang() { return $GLOBALS['fixture_lang']; }
 function fallback_lang() { return 'EN'; }
@@ -58,11 +58,13 @@ init__symbols(); init__tempcode(); init__tempcode_compiler();
 
 $GLOBALS['SUPPRESS_ERROR_DEATH']=false;
 foreach(array('escape_html','strip_html','cms_mb_strlen','cms_mb_substr')as$name){load_core_function($root.'/sources/global3.php',$name);}
+function set_execution_context(...$args){return array(array(),'site','index');}
+function request_page($page,$arg=false,$zone='site',...$rest){$GLOBALS['fixture_page_requests'][]=array($page,$zone);return make_string_tempcode($GLOBALS['fixture_pages'][$zone.':'.$page]??'');}
 function page_link_decode($link){$parts=explode(':',$link,2);return array($parts[0],array('page'=>$parts[1]),'');}
 function _build_url($map,$zone,...$a){return 'https://fixture.invalid/'.rawurlencode($zone).'/'.rawurlencode($map['page']);}
 require $root.'/sources_custom/hooks/systems/addon_registry/wordpress_style_page_children.php';
 $template=file_get_contents($root.'/themes/default/templates_custom/BLOCK_MAIN_COMCODE_PAGE_CHILDREN.tpl');
-function render_children($children,$pages,$reset=true){if($reset){$GLOBALS['TEMPCODE_SETGET']=array();}$GLOBALS['PAGES_CACHE']=array();$GLOBALS['RECORD_TEMPLATES_TREE']=false;foreach($pages as$key=>$html){$parts=explode(':',$key,2);$GLOBALS['PAGES_CACHE'][serialize(array($parts[1],$parts[0],'1','1'))]=make_string_tempcode($html);}$c=template_to_tempcode($GLOBALS['template'],0,false,'W15_WORDPRESS_CHILDREN','default','EN');return $c->bind(array('CHILDREN'=>$children,'THE_PAGE'=>'parent','THE_ZONE'=>'site'),'W15_WORDPRESS_CHILDREN')->evaluate('EN');}
+function render_children($children,$pages,$reset=true){if($reset){$GLOBALS['TEMPCODE_SETGET']=array();}$GLOBALS['fixture_pages']=$pages;$GLOBALS['PAGES_CACHE']=array();$GLOBALS['RECORD_TEMPLATES_TREE']=false;foreach($pages as$key=>$html){$parts=explode(':',$key,2);$GLOBALS['PAGES_CACHE'][serialize(array($parts[1],$parts[0],'1','1'))]=make_string_tempcode($html);}$c=template_to_tempcode($GLOBALS['template'],0,false,'W15_WORDPRESS_CHILDREN','default','EN');return $c->bind(array('CHILDREN'=>$children,'THE_PAGE'=>'parent','THE_ZONE'=>'site'),'W15_WORDPRESS_CHILDREN')->evaluate('EN');}
 function row($page,$title='Fixture title',$zone='site'){return array('PAGE'=>$page,'ZONE'=>$zone,'TITLE'=>$title,'ORDER'=>0);}
 tc('registry',function()use($root){$r=new Hook_addon_registry_wordpress_style_page_children();ck(count($r->get_file_list())===2,'two payloads');foreach($r->get_file_list()as$p){ck(is_file($root.'/'.$p),'exists');}ck($r->get_category()==='Graphical','category');});
 tc('empty children',function(){ck(trim(render_children(array(),array()))==='','no children');ck($GLOBALS['TEMPCODE_SETGET']['done_includes']==='1','done state');});
@@ -72,4 +74,4 @@ tc('multiple children',function(){$out=render_children(array(row('a','First'),ro
 tc('image state reset per child',function(){$out=render_children(array(row('a'),row('b')),array('site:a'=>'<img src="first.png" />','site:b'=>'<p>No image</p>'));ck(substr_count($out,'right float_separation')===1,'no previous image leak');});
 tc('non-default zone',function(){$out=render_children(array(row('child','Fixture','welcome')),array('welcome:child'=>'Plain text'));ck(strpos($out,'https://fixture.invalid/welcome/child')!==false,'zone parameter');});
 tc('request-global repeated block suppression',function(){$one=render_children(array(row('a')),array('site:a'=>'A'));$two=render_children(array(row('b')),array('site:b'=>'B'),false);ck(strpos($one,'buttons__more')!==false&&trim($two)==='','existing global guard suppresses later blocks #241');});
-echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual unchanged registry/template with native Core Tempcode/compiler/symbols and exact Core string/escaping helpers. Language/config/charset/loader/PCRE and URL decode/build services named; LOAD_PAGE only reads prepopulated synthetic page cache. Long plain text exercises native truncator; long HTML/xhtml truncation, real page loader/Comcode/cache/permissions/CMS/bootstrap/install/FPM/browser/security/visual acceptance not established. Existing regex/image/STRIP_TAGS argument/global guard policies preserved #241.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
+echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'captured_page_requests'=>$GLOBALS['fixture_page_requests']??array(),'limits'=>'Actual unchanged registry/template with native Core Tempcode/compiler/symbols and exact Core string/escaping helpers. Language/config/charset/loader/PCRE and URL decode/build services named; LOAD_PAGE uses synthetic page cache and named inert request_page/execution-context adapters; no real page loader. Long plain text exercises native truncator; long HTML/xhtml truncation, real page loader/Comcode/cache/permissions/CMS/bootstrap/install/FPM/browser/security/visual acceptance not established. Existing regex/image/STRIP_TAGS argument/global guard policies preserved #241.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
