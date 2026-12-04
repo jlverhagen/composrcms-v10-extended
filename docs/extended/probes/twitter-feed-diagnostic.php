@@ -3,7 +3,7 @@ namespace W15TwitterFeed;
 use Exception;
 if(PHP_SAPI!=='cli'){exit(2);}
 $root=$argv[1];$checks=0;$cases=0;$failures=array();$observed=array();$clock=1700000000;
-error_reporting(E_ALL);set_error_handler(function($n,$s,$f,$l){if(error_reporting()&$n){$GLOBALS['native_errors'][]=array('severity'=>$n,'message'=>$s);}return false;});
+error_reporting(E_ALL);set_error_handler(function($n,$s,$f,$l){if(error_reporting()&$n){$GLOBALS['native_errors'][]=array('severity'=>$n,'message'=>$s);return true;}return false;});
 function ck($v,$s){++$GLOBALS['checks'];if(!$v){throw new \RuntimeException($s);}}
 function tc($s,$f){++$GLOBALS['cases'];$GLOBALS['native_errors']=array();try{$f();ck($GLOBALS['native_errors']===array(),'no unexpected native diagnostics');}catch(\Throwable$e){$GLOBALS['failures'][]=array('case'=>$s,'error'=>get_class($e).': '.$e->getMessage());}}
 function defect($s,$f){tc($s,function()use($s,$f){try{$v=$f();}catch(\Throwable$e){$GLOBALS['observed'][]=array('case'=>$s,'diagnostic'=>get_class($e).': '.$e->getMessage(),'native_warnings'=>$GLOBALS['native_errors']);$GLOBALS['native_errors']=array();return;}if($GLOBALS['native_errors']!==array()){$GLOBALS['observed'][]=array('case'=>$s,'diagnostic'=>'native PHP warning/deprecation','native_warnings'=>$GLOBALS['native_errors']);$GLOBALS['native_errors']=array();return;}ck($v===true,'expected legacy behavior reproduced');$GLOBALS['observed'][]=array('case'=>$s,'diagnostic'=>'semantic defect reproduced');});}
