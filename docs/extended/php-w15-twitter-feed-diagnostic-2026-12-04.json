@@ -1,0 +1,1966 @@
+{
+  "date": "2026-12-04",
+  "addon": "twitter_feed_integration_block",
+  "audit_issue": 226,
+  "followup_issue": 225,
+  "dependency_security_issue": 87,
+  "status": "diagnostics_complete_pending_owner_decision",
+  "compatibility_accepted": false,
+  "recommendation": "Exclude from maintained Extended/Hub publication pending a supported X API integration and deliberate credential/cache/rendering design. Owner decision not yet given.",
+  "official_sources": [
+    {
+      "url": "https://docs.x.com/x-api/fundamentals/versioning",
+      "supports": "X v1.1 is legacy with limited support; v2 recommended for new integrations."
+    },
+    {
+      "url": "https://docs.x.com/changelog",
+      "supports": "X records search/tweets v1.1 deprecation on 2023-09-28."
+    },
+    {
+      "url": "https://docs.x.com/x-api/migrate/x-api-endpoint-map",
+      "supports": "v2 equivalents exist for the timeline and search endpoints used by this source."
+    }
+  ],
+  "provider_verification": "Source/documentation comparison only; no real credentials/provider calls, current entitlement or measured legacy HTTP status.",
+  "production_changed": false,
+  "reviewed_selection": {
+    "addons": 94,
+    "payloads": 4693,
+    "selection_tests": 6,
+    "catalogue_sha256": "e7ed9e8b27a61b43d383e66a3c57775491864496b14cb32b3e24b3fe81465d62",
+    "signed": false,
+    "changed": false
+  },
+  "pending_consolidated_release": {
+    "production_php_paths": 72,
+    "addon_selection_additions": 69,
+    "other": "Earlier audio-template and viewer JS corrections"
+  },
+  "verification": {
+    "core_commit": "ed6f0bb2746a94210f30fa558d102ef2c21d8de9",
+    "hub_commit": "21217cd6326f6ecebb8e35ce3fb087c75437d65a",
+    "hub_merge_commit": "6cbd214047f4e57f21bf0a46593910dfad27edca",
+    "hub_pr": 93,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47281370701",
+    "status": "Diagnostic harness and full existing matrix successful; addon not accepted as compatible",
+    "assertions_total": 672,
+    "diagnostic_cases_total": 176,
+    "syntax_checks_total": 24,
+    "png_decodes_total": 72,
+    "native_diagnostic_case_observations_total": 64,
+    "semantic_defect_observations_total": 28,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 168,
+        "cases": 44,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "invalid timeline 0",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid timeline 1",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, bool given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid timeline 2",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, string given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid search 0",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              }
+            ]
+          },
+          {
+            "case": "invalid search 1",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"statuses\""
+              }
+            ]
+          },
+          {
+            "case": "invalid search 2",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid search 3",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, string given",
+            "native_warnings": []
+          },
+          {
+            "case": "missing status text",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"text\""
+              },
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "missing status user",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              }
+            ]
+          },
+          {
+            "case": "missing status created_at",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"created_at\""
+              },
+              {
+                "severity": 8192,
+                "message": "strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"created_at\""
+              }
+            ]
+          },
+          {
+            "case": "null status text",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "null status created_at",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "nullable profile description",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "nullable profile screen_name",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "current/future date 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined variable $time_ago"
+              }
+            ]
+          },
+          {
+            "case": "current/future date -10",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined variable $time_ago"
+              }
+            ]
+          },
+          {
+            "case": "future row inherits previous label",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits consumer_key",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits consumer_secret",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits access_token",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits access_token_secret",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits template_tweet",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "template metadata mismatch",
+            "diagnostic": "semantic defect reproduced"
+          }
+        ],
+        "compatibility_accepted": false,
+        "limits": "Actual registry/config/block and real legacy Twitter constructor/setters/timeline/search methods; subclass captures only doCall, no cURL/network. Named loader/config/cache/date-now/Tempcode/language/escaping services. Native PHP strings/regex/date/INI/PNG headers. No actual provider/credentials/SQL/CMS/bootstrap/cache isolation/Tempcode compiler/widget/installation/FPM/browser/security/visual acceptance. Diagnostic observations are defect evidence, not compatibility acceptance. No production changes or selection addition; owner keep/exclude decision pending #225/#226.",
+        "syntax_checks": 6,
+        "png_decodes": 18,
+        "reviewed_selection_unchanged": true,
+        "core_commit": "ed6f0bb2746a94210f30fa558d102ef2c21d8de9",
+        "source_unchanged_from": "714c9b2250e7becbfef3b7c098d3c435373dbc12",
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/twitter_feed_integration_block.php": "445e9ccfb74c5d8ae15046f7db1b42c65850f99afe64246fb07d212e7689075b",
+          "lang_custom/EN/twitter_feed.ini": "02472b507869893cb5720069f64a098178b05b0763040d52abd61f591d6d0ace",
+          "sources_custom/blocks/twitter_feed.php": "3c35cf4dd09e5e832f70b42c83163cfba49564bb7a27e22f1bcfa3bef54457d4",
+          "themes/default/templates_custom/BLOCK_TWITTER_FEED.tpl": "dcfe6644ca8a7e1bbb4bf0412531d7e1b7f0c365cac5f813b10c90eb397dd69f",
+          "themes/default/templates_custom/BLOCK_TWITTER_FEED_TWEET.tpl": "8a4f830cf31a7da627759c13e00d83c9748d0eb87ede55edcef383a485242f35",
+          "themes/default/images_custom/twitter_feed/bird_black_16.png": "7f855dc56ccb282512b8b4e50de1f8c3386324226ee631a8ce08c7f8411fc7fe",
+          "themes/default/images_custom/twitter_feed/bird_black_32.png": "a65d32cadef413f431e3d2f68bc46d761084ee0cc15789fed22cbc99f64d9bf4",
+          "themes/default/images_custom/twitter_feed/bird_black_48.png": "172ca65ba869e4a5767215858e8fc1b14ed2b1335f4ec62445a868b37dca8fcc",
+          "themes/default/images_custom/twitter_feed/bird_blue_16.png": "765031d4a707374f26c36787d27e70e761d25da53737df7baee925e04edc02eb",
+          "themes/default/images_custom/twitter_feed/bird_blue_32.png": "cf6c016ddaf618692ab54db0b0bca13fc8248a080ae7dd456feecde6770dc00f",
+          "themes/default/images_custom/twitter_feed/bird_blue_48.png": "948c74e6e03fc56b8456797090be744c6b50d12c8ea1bb31eb3a6323ae6b9461",
+          "themes/default/images_custom/twitter_feed/bird_gray_16.png": "49986dc5c565f9cb7e6aae661b9aaf645f29998dc8568c7e82b696586558702f",
+          "themes/default/images_custom/twitter_feed/bird_gray_32.png": "0cb2f273b9407bae01fecc688bec0d621a34cd606510d8e8b0ab248d0ad18a63",
+          "themes/default/images_custom/twitter_feed/bird_gray_48.png": "181e95a7332f9503fedefd2d5890cbc925e4703c21c58a2c114d0eaf191a6d6b",
+          "themes/default/images_custom/twitter_feed/favorite.png": "7b9977c8146f6a0a90650065f11de891691e970a9cac92dd89f0584243d2d7fd",
+          "themes/default/images_custom/twitter_feed/favorite_hover.png": "2a67fbd21ba4c5067d733fdab74a1f5eb6b7462c63bb62de5ac2707f396e3087",
+          "themes/default/images_custom/twitter_feed/favorite_on.png": "c5aafc72f20d724ef6bcdcdff8c5a937eee641f781582bddb5da0a25f1db0720",
+          "themes/default/images_custom/twitter_feed/twitter_feed_icon.png": "0f4536cf1536f63428df664ab0ba8c92bf3824c14ad4d00fdcc9b6c8af4885b0",
+          "themes/default/images_custom/twitter_feed/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "themes/default/images_custom/twitter_feed/reply.png": "5962e6c157fbca820800338d34098a4f06140ae7d7f11bd2479a1ff99774d2e1",
+          "themes/default/images_custom/twitter_feed/reply_hover.png": "93f5a0c31b1b93d98ba6e011730c1dad2ad0b966785740cd94f474d79192ffad",
+          "themes/default/images_custom/twitter_feed/retweet.png": "8cb2e3dd3f849c396e9ac79441c70732ad76379fdea9a01ae814691e2a80853c",
+          "themes/default/images_custom/twitter_feed/retweet_hover.png": "bb219d2b063e4c91a7b03cf8569850119f9b05a8f3bb5d135a9058ca7e9aec83",
+          "themes/default/images_custom/twitter_feed/retweet_on.png": "cdf7e0f5bc1306a0560c7695289cb6a8e17ec0e1078c90f964a7778653cfdc36",
+          "sources_custom/hooks/systems/config/twitterfeed_update_time.php": "4c303f0cc1f7da56c2ddbd9635f64492a08b6adfcbae1e75ad0fa4252ac61d22",
+          "sources_custom/hooks/systems/config/twitterfeed_use_twitter_support_config.php": "54239e67473fc53a4cf6ddbb972e718369ef8dfb4ac850784fe1ea98332c7ebf"
+        },
+        "maintenance_decision": "pending_owner_keep_or_exclude",
+        "diagnostic_package_payloads": 26,
+        "diagnostic_package_sha256": "c98f5f9cf6d173e5d5ed9d95b6226ba6711dcae138b67b07a54b70028505b780",
+        "published": false
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 168,
+        "cases": 44,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "invalid timeline 0",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid timeline 1",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, false given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid timeline 2",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, string given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid search 0",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "invalid search 1",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"statuses\""
+              }
+            ]
+          },
+          {
+            "case": "invalid search 2",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid search 3",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, string given",
+            "native_warnings": []
+          },
+          {
+            "case": "missing status text",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"text\""
+              },
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "missing status user",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "missing status created_at",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"created_at\""
+              },
+              {
+                "severity": 8192,
+                "message": "strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"created_at\""
+              }
+            ]
+          },
+          {
+            "case": "null status text",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "null status created_at",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "nullable profile description",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "nullable profile screen_name",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "current/future date 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined variable $time_ago"
+              }
+            ]
+          },
+          {
+            "case": "current/future date -10",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined variable $time_ago"
+              }
+            ]
+          },
+          {
+            "case": "future row inherits previous label",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits consumer_key",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits consumer_secret",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits access_token",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits access_token_secret",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits template_tweet",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "template metadata mismatch",
+            "diagnostic": "semantic defect reproduced"
+          }
+        ],
+        "compatibility_accepted": false,
+        "limits": "Actual registry/config/block and real legacy Twitter constructor/setters/timeline/search methods; subclass captures only doCall, no cURL/network. Named loader/config/cache/date-now/Tempcode/language/escaping services. Native PHP strings/regex/date/INI/PNG headers. No actual provider/credentials/SQL/CMS/bootstrap/cache isolation/Tempcode compiler/widget/installation/FPM/browser/security/visual acceptance. Diagnostic observations are defect evidence, not compatibility acceptance. No production changes or selection addition; owner keep/exclude decision pending #225/#226.",
+        "syntax_checks": 6,
+        "png_decodes": 18,
+        "reviewed_selection_unchanged": true,
+        "core_commit": "ed6f0bb2746a94210f30fa558d102ef2c21d8de9",
+        "source_unchanged_from": "714c9b2250e7becbfef3b7c098d3c435373dbc12",
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/twitter_feed_integration_block.php": "445e9ccfb74c5d8ae15046f7db1b42c65850f99afe64246fb07d212e7689075b",
+          "lang_custom/EN/twitter_feed.ini": "02472b507869893cb5720069f64a098178b05b0763040d52abd61f591d6d0ace",
+          "sources_custom/blocks/twitter_feed.php": "3c35cf4dd09e5e832f70b42c83163cfba49564bb7a27e22f1bcfa3bef54457d4",
+          "themes/default/templates_custom/BLOCK_TWITTER_FEED.tpl": "dcfe6644ca8a7e1bbb4bf0412531d7e1b7f0c365cac5f813b10c90eb397dd69f",
+          "themes/default/templates_custom/BLOCK_TWITTER_FEED_TWEET.tpl": "8a4f830cf31a7da627759c13e00d83c9748d0eb87ede55edcef383a485242f35",
+          "themes/default/images_custom/twitter_feed/bird_black_16.png": "7f855dc56ccb282512b8b4e50de1f8c3386324226ee631a8ce08c7f8411fc7fe",
+          "themes/default/images_custom/twitter_feed/bird_black_32.png": "a65d32cadef413f431e3d2f68bc46d761084ee0cc15789fed22cbc99f64d9bf4",
+          "themes/default/images_custom/twitter_feed/bird_black_48.png": "172ca65ba869e4a5767215858e8fc1b14ed2b1335f4ec62445a868b37dca8fcc",
+          "themes/default/images_custom/twitter_feed/bird_blue_16.png": "765031d4a707374f26c36787d27e70e761d25da53737df7baee925e04edc02eb",
+          "themes/default/images_custom/twitter_feed/bird_blue_32.png": "cf6c016ddaf618692ab54db0b0bca13fc8248a080ae7dd456feecde6770dc00f",
+          "themes/default/images_custom/twitter_feed/bird_blue_48.png": "948c74e6e03fc56b8456797090be744c6b50d12c8ea1bb31eb3a6323ae6b9461",
+          "themes/default/images_custom/twitter_feed/bird_gray_16.png": "49986dc5c565f9cb7e6aae661b9aaf645f29998dc8568c7e82b696586558702f",
+          "themes/default/images_custom/twitter_feed/bird_gray_32.png": "0cb2f273b9407bae01fecc688bec0d621a34cd606510d8e8b0ab248d0ad18a63",
+          "themes/default/images_custom/twitter_feed/bird_gray_48.png": "181e95a7332f9503fedefd2d5890cbc925e4703c21c58a2c114d0eaf191a6d6b",
+          "themes/default/images_custom/twitter_feed/favorite.png": "7b9977c8146f6a0a90650065f11de891691e970a9cac92dd89f0584243d2d7fd",
+          "themes/default/images_custom/twitter_feed/favorite_hover.png": "2a67fbd21ba4c5067d733fdab74a1f5eb6b7462c63bb62de5ac2707f396e3087",
+          "themes/default/images_custom/twitter_feed/favorite_on.png": "c5aafc72f20d724ef6bcdcdff8c5a937eee641f781582bddb5da0a25f1db0720",
+          "themes/default/images_custom/twitter_feed/twitter_feed_icon.png": "0f4536cf1536f63428df664ab0ba8c92bf3824c14ad4d00fdcc9b6c8af4885b0",
+          "themes/default/images_custom/twitter_feed/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "themes/default/images_custom/twitter_feed/reply.png": "5962e6c157fbca820800338d34098a4f06140ae7d7f11bd2479a1ff99774d2e1",
+          "themes/default/images_custom/twitter_feed/reply_hover.png": "93f5a0c31b1b93d98ba6e011730c1dad2ad0b966785740cd94f474d79192ffad",
+          "themes/default/images_custom/twitter_feed/retweet.png": "8cb2e3dd3f849c396e9ac79441c70732ad76379fdea9a01ae814691e2a80853c",
+          "themes/default/images_custom/twitter_feed/retweet_hover.png": "bb219d2b063e4c91a7b03cf8569850119f9b05a8f3bb5d135a9058ca7e9aec83",
+          "themes/default/images_custom/twitter_feed/retweet_on.png": "cdf7e0f5bc1306a0560c7695289cb6a8e17ec0e1078c90f964a7778653cfdc36",
+          "sources_custom/hooks/systems/config/twitterfeed_update_time.php": "4c303f0cc1f7da56c2ddbd9635f64492a08b6adfcbae1e75ad0fa4252ac61d22",
+          "sources_custom/hooks/systems/config/twitterfeed_use_twitter_support_config.php": "54239e67473fc53a4cf6ddbb972e718369ef8dfb4ac850784fe1ea98332c7ebf"
+        },
+        "maintenance_decision": "pending_owner_keep_or_exclude",
+        "diagnostic_package_payloads": 26,
+        "diagnostic_package_sha256": "c98f5f9cf6d173e5d5ed9d95b6226ba6711dcae138b67b07a54b70028505b780",
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 168,
+        "cases": 44,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "invalid timeline 0",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid timeline 1",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, false given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid timeline 2",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, string given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid search 0",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "invalid search 1",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"statuses\""
+              }
+            ]
+          },
+          {
+            "case": "invalid search 2",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid search 3",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, string given",
+            "native_warnings": []
+          },
+          {
+            "case": "missing status text",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"text\""
+              },
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "missing status user",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "missing status created_at",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"created_at\""
+              },
+              {
+                "severity": 8192,
+                "message": "strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"created_at\""
+              }
+            ]
+          },
+          {
+            "case": "null status text",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "null status created_at",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "nullable profile description",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "nullable profile screen_name",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "current/future date 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined variable $time_ago"
+              }
+            ]
+          },
+          {
+            "case": "current/future date -10",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined variable $time_ago"
+              }
+            ]
+          },
+          {
+            "case": "future row inherits previous label",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits consumer_key",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits consumer_secret",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits access_token",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits access_token_secret",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits template_tweet",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "template metadata mismatch",
+            "diagnostic": "semantic defect reproduced"
+          }
+        ],
+        "compatibility_accepted": false,
+        "limits": "Actual registry/config/block and real legacy Twitter constructor/setters/timeline/search methods; subclass captures only doCall, no cURL/network. Named loader/config/cache/date-now/Tempcode/language/escaping services. Native PHP strings/regex/date/INI/PNG headers. No actual provider/credentials/SQL/CMS/bootstrap/cache isolation/Tempcode compiler/widget/installation/FPM/browser/security/visual acceptance. Diagnostic observations are defect evidence, not compatibility acceptance. No production changes or selection addition; owner keep/exclude decision pending #225/#226.",
+        "syntax_checks": 6,
+        "png_decodes": 18,
+        "reviewed_selection_unchanged": true,
+        "core_commit": "ed6f0bb2746a94210f30fa558d102ef2c21d8de9",
+        "source_unchanged_from": "714c9b2250e7becbfef3b7c098d3c435373dbc12",
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/twitter_feed_integration_block.php": "445e9ccfb74c5d8ae15046f7db1b42c65850f99afe64246fb07d212e7689075b",
+          "lang_custom/EN/twitter_feed.ini": "02472b507869893cb5720069f64a098178b05b0763040d52abd61f591d6d0ace",
+          "sources_custom/blocks/twitter_feed.php": "3c35cf4dd09e5e832f70b42c83163cfba49564bb7a27e22f1bcfa3bef54457d4",
+          "themes/default/templates_custom/BLOCK_TWITTER_FEED.tpl": "dcfe6644ca8a7e1bbb4bf0412531d7e1b7f0c365cac5f813b10c90eb397dd69f",
+          "themes/default/templates_custom/BLOCK_TWITTER_FEED_TWEET.tpl": "8a4f830cf31a7da627759c13e00d83c9748d0eb87ede55edcef383a485242f35",
+          "themes/default/images_custom/twitter_feed/bird_black_16.png": "7f855dc56ccb282512b8b4e50de1f8c3386324226ee631a8ce08c7f8411fc7fe",
+          "themes/default/images_custom/twitter_feed/bird_black_32.png": "a65d32cadef413f431e3d2f68bc46d761084ee0cc15789fed22cbc99f64d9bf4",
+          "themes/default/images_custom/twitter_feed/bird_black_48.png": "172ca65ba869e4a5767215858e8fc1b14ed2b1335f4ec62445a868b37dca8fcc",
+          "themes/default/images_custom/twitter_feed/bird_blue_16.png": "765031d4a707374f26c36787d27e70e761d25da53737df7baee925e04edc02eb",
+          "themes/default/images_custom/twitter_feed/bird_blue_32.png": "cf6c016ddaf618692ab54db0b0bca13fc8248a080ae7dd456feecde6770dc00f",
+          "themes/default/images_custom/twitter_feed/bird_blue_48.png": "948c74e6e03fc56b8456797090be744c6b50d12c8ea1bb31eb3a6323ae6b9461",
+          "themes/default/images_custom/twitter_feed/bird_gray_16.png": "49986dc5c565f9cb7e6aae661b9aaf645f29998dc8568c7e82b696586558702f",
+          "themes/default/images_custom/twitter_feed/bird_gray_32.png": "0cb2f273b9407bae01fecc688bec0d621a34cd606510d8e8b0ab248d0ad18a63",
+          "themes/default/images_custom/twitter_feed/bird_gray_48.png": "181e95a7332f9503fedefd2d5890cbc925e4703c21c58a2c114d0eaf191a6d6b",
+          "themes/default/images_custom/twitter_feed/favorite.png": "7b9977c8146f6a0a90650065f11de891691e970a9cac92dd89f0584243d2d7fd",
+          "themes/default/images_custom/twitter_feed/favorite_hover.png": "2a67fbd21ba4c5067d733fdab74a1f5eb6b7462c63bb62de5ac2707f396e3087",
+          "themes/default/images_custom/twitter_feed/favorite_on.png": "c5aafc72f20d724ef6bcdcdff8c5a937eee641f781582bddb5da0a25f1db0720",
+          "themes/default/images_custom/twitter_feed/twitter_feed_icon.png": "0f4536cf1536f63428df664ab0ba8c92bf3824c14ad4d00fdcc9b6c8af4885b0",
+          "themes/default/images_custom/twitter_feed/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "themes/default/images_custom/twitter_feed/reply.png": "5962e6c157fbca820800338d34098a4f06140ae7d7f11bd2479a1ff99774d2e1",
+          "themes/default/images_custom/twitter_feed/reply_hover.png": "93f5a0c31b1b93d98ba6e011730c1dad2ad0b966785740cd94f474d79192ffad",
+          "themes/default/images_custom/twitter_feed/retweet.png": "8cb2e3dd3f849c396e9ac79441c70732ad76379fdea9a01ae814691e2a80853c",
+          "themes/default/images_custom/twitter_feed/retweet_hover.png": "bb219d2b063e4c91a7b03cf8569850119f9b05a8f3bb5d135a9058ca7e9aec83",
+          "themes/default/images_custom/twitter_feed/retweet_on.png": "cdf7e0f5bc1306a0560c7695289cb6a8e17ec0e1078c90f964a7778653cfdc36",
+          "sources_custom/hooks/systems/config/twitterfeed_update_time.php": "4c303f0cc1f7da56c2ddbd9635f64492a08b6adfcbae1e75ad0fa4252ac61d22",
+          "sources_custom/hooks/systems/config/twitterfeed_use_twitter_support_config.php": "54239e67473fc53a4cf6ddbb972e718369ef8dfb4ac850784fe1ea98332c7ebf"
+        },
+        "maintenance_decision": "pending_owner_keep_or_exclude",
+        "diagnostic_package_payloads": 26,
+        "diagnostic_package_sha256": "c98f5f9cf6d173e5d5ed9d95b6226ba6711dcae138b67b07a54b70028505b780",
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 168,
+        "cases": 44,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "invalid timeline 0",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid timeline 1",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, false given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid timeline 2",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, string given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid search 0",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "invalid search 1",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"statuses\""
+              }
+            ]
+          },
+          {
+            "case": "invalid search 2",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid search 3",
+            "diagnostic": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, string given",
+            "native_warnings": []
+          },
+          {
+            "case": "missing status text",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"text\""
+              },
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "missing status user",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"user\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "missing status created_at",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"created_at\""
+              },
+              {
+                "severity": 8192,
+                "message": "strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"created_at\""
+              }
+            ]
+          },
+          {
+            "case": "null status text",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "null status created_at",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "nullable profile description",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "htmlentities(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "nullable profile screen_name",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "urlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "current/future date 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined variable $time_ago"
+              }
+            ]
+          },
+          {
+            "case": "current/future date -10",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined variable $time_ago"
+              }
+            ]
+          },
+          {
+            "case": "future row inherits previous label",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits consumer_key",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits consumer_secret",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits access_token",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits access_token_secret",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cache identity omits template_tweet",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "template metadata mismatch",
+            "diagnostic": "semantic defect reproduced"
+          }
+        ],
+        "compatibility_accepted": false,
+        "limits": "Actual registry/config/block and real legacy Twitter constructor/setters/timeline/search methods; subclass captures only doCall, no cURL/network. Named loader/config/cache/date-now/Tempcode/language/escaping services. Native PHP strings/regex/date/INI/PNG headers. No actual provider/credentials/SQL/CMS/bootstrap/cache isolation/Tempcode compiler/widget/installation/FPM/browser/security/visual acceptance. Diagnostic observations are defect evidence, not compatibility acceptance. No production changes or selection addition; owner keep/exclude decision pending #225/#226.",
+        "syntax_checks": 6,
+        "png_decodes": 18,
+        "reviewed_selection_unchanged": true,
+        "core_commit": "ed6f0bb2746a94210f30fa558d102ef2c21d8de9",
+        "source_unchanged_from": "714c9b2250e7becbfef3b7c098d3c435373dbc12",
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/twitter_feed_integration_block.php": "445e9ccfb74c5d8ae15046f7db1b42c65850f99afe64246fb07d212e7689075b",
+          "lang_custom/EN/twitter_feed.ini": "02472b507869893cb5720069f64a098178b05b0763040d52abd61f591d6d0ace",
+          "sources_custom/blocks/twitter_feed.php": "3c35cf4dd09e5e832f70b42c83163cfba49564bb7a27e22f1bcfa3bef54457d4",
+          "themes/default/templates_custom/BLOCK_TWITTER_FEED.tpl": "dcfe6644ca8a7e1bbb4bf0412531d7e1b7f0c365cac5f813b10c90eb397dd69f",
+          "themes/default/templates_custom/BLOCK_TWITTER_FEED_TWEET.tpl": "8a4f830cf31a7da627759c13e00d83c9748d0eb87ede55edcef383a485242f35",
+          "themes/default/images_custom/twitter_feed/bird_black_16.png": "7f855dc56ccb282512b8b4e50de1f8c3386324226ee631a8ce08c7f8411fc7fe",
+          "themes/default/images_custom/twitter_feed/bird_black_32.png": "a65d32cadef413f431e3d2f68bc46d761084ee0cc15789fed22cbc99f64d9bf4",
+          "themes/default/images_custom/twitter_feed/bird_black_48.png": "172ca65ba869e4a5767215858e8fc1b14ed2b1335f4ec62445a868b37dca8fcc",
+          "themes/default/images_custom/twitter_feed/bird_blue_16.png": "765031d4a707374f26c36787d27e70e761d25da53737df7baee925e04edc02eb",
+          "themes/default/images_custom/twitter_feed/bird_blue_32.png": "cf6c016ddaf618692ab54db0b0bca13fc8248a080ae7dd456feecde6770dc00f",
+          "themes/default/images_custom/twitter_feed/bird_blue_48.png": "948c74e6e03fc56b8456797090be744c6b50d12c8ea1bb31eb3a6323ae6b9461",
+          "themes/default/images_custom/twitter_feed/bird_gray_16.png": "49986dc5c565f9cb7e6aae661b9aaf645f29998dc8568c7e82b696586558702f",
+          "themes/default/images_custom/twitter_feed/bird_gray_32.png": "0cb2f273b9407bae01fecc688bec0d621a34cd606510d8e8b0ab248d0ad18a63",
+          "themes/default/images_custom/twitter_feed/bird_gray_48.png": "181e95a7332f9503fedefd2d5890cbc925e4703c21c58a2c114d0eaf191a6d6b",
+          "themes/default/images_custom/twitter_feed/favorite.png": "7b9977c8146f6a0a90650065f11de891691e970a9cac92dd89f0584243d2d7fd",
+          "themes/default/images_custom/twitter_feed/favorite_hover.png": "2a67fbd21ba4c5067d733fdab74a1f5eb6b7462c63bb62de5ac2707f396e3087",
+          "themes/default/images_custom/twitter_feed/favorite_on.png": "c5aafc72f20d724ef6bcdcdff8c5a937eee641f781582bddb5da0a25f1db0720",
+          "themes/default/images_custom/twitter_feed/twitter_feed_icon.png": "0f4536cf1536f63428df664ab0ba8c92bf3824c14ad4d00fdcc9b6c8af4885b0",
+          "themes/default/images_custom/twitter_feed/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "themes/default/images_custom/twitter_feed/reply.png": "5962e6c157fbca820800338d34098a4f06140ae7d7f11bd2479a1ff99774d2e1",
+          "themes/default/images_custom/twitter_feed/reply_hover.png": "93f5a0c31b1b93d98ba6e011730c1dad2ad0b966785740cd94f474d79192ffad",
+          "themes/default/images_custom/twitter_feed/retweet.png": "8cb2e3dd3f849c396e9ac79441c70732ad76379fdea9a01ae814691e2a80853c",
+          "themes/default/images_custom/twitter_feed/retweet_hover.png": "bb219d2b063e4c91a7b03cf8569850119f9b05a8f3bb5d135a9058ca7e9aec83",
+          "themes/default/images_custom/twitter_feed/retweet_on.png": "cdf7e0f5bc1306a0560c7695289cb6a8e17ec0e1078c90f964a7778653cfdc36",
+          "sources_custom/hooks/systems/config/twitterfeed_update_time.php": "4c303f0cc1f7da56c2ddbd9635f64492a08b6adfcbae1e75ad0fa4252ac61d22",
+          "sources_custom/hooks/systems/config/twitterfeed_use_twitter_support_config.php": "54239e67473fc53a4cf6ddbb972e718369ef8dfb4ac850784fe1ea98332c7ebf"
+        },
+        "maintenance_decision": "pending_owner_keep_or_exclude",
+        "diagnostic_package_payloads": 26,
+        "diagnostic_package_sha256": "c98f5f9cf6d173e5d5ed9d95b6226ba6711dcae138b67b07a54b70028505b780",
+        "published": false
+      }
+    ]
+  },
+  "diagnostic_package": {
+    "payloads": 26,
+    "four_runtime_hashes_identical": true,
+    "sha256": "c98f5f9cf6d173e5d5ed9d95b6226ba6711dcae138b67b07a54b70028505b780",
+    "published": false,
+    "compatible": false
+  },
+  "scope": "Actual registry/config/block and real legacy Twitter constructor/setters/timeline/search methods; subclass captures only doCall, no cURL/network. Named loader/config/cache/date-now/Tempcode/language/escaping services. Native PHP strings/regex/date/INI/PNG headers. No actual provider/credentials/SQL/CMS/bootstrap/cache isolation/Tempcode compiler/widget/installation/FPM/browser/security/visual acceptance. Diagnostic observations are defect evidence, not compatibility acceptance. No production changes or selection addition; owner keep/exclude decision pending #225/#226.",
+  "harness_corrections": [
+    "Initial run47281028812 promoted PHP warnings to exceptions, changing the addon's catch(Exception) flow. Corrected fixture to record/consume native warnings without exception promotion; first/intermediate harness runs are not acceptance."
+  ],
+  "separate_rsa_note": "Full run47281370701 passed including existing password_censor checks. Earlier intermittent native RSA failures remain unexplained #188; no crypto source fix or universal roundtrip acceptance.",
+  "next_untested_registry_addon": "twitter_feed_integration_block",
+  "next_after_decision": "under18s (trickstr/twitter_support already reviewed)",
+  "live_operations": "No VPS/user-data/deletion/release/signing/alpha.26 changes; historical addon/config/data retained."
+}

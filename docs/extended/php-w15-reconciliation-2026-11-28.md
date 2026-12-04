@@ -1,6 +1,16 @@
 # W15 selected-addon reconciliation, 2026-11-28
 
-## Current continuation update after Transliteration (2026-12-03, America/Chicago)
+## Current diagnostic update - Twitter feed decision pending (2026-12-04, America/Chicago)
+
+Twitter Feed Integration Block #226 is diagnostic-only; owner keep/exclude decision pending #225. Recommend excluding maintained Extended/Hub publication pending a supported replacement. All26 production payloads unchanged; not added to reviewed selection and no exclusion policy assumed. Current X docs label API1.1 legacy and record search/tweets deprecation on2023-09-28; no real provider request or measured endpoint shutdown/entitlement claim.
+
+Full automatic run47281370701 passes PHP8.2.36/8.3.37/8.4.28/8.5.13:672 assertions/176cases,24 syntax checks,72 Pillow PNG decodes. It reproduces64 native diagnostic case observations and28 semantic cache/date/metadata observations (repeated across runtimes). Four identical diagnostic-only26-payload TARs SHA256c98f5f9cf6d173e5d5ed9d95b6226ba6711dcae138b67b07a54b70028505b780 match unchanged source bytes. These packages are not accepted/published. Full unsigned reviewed candidate remains94addons/4,693 matching payloads,6 selection tests.
+
+Actual registry/config/block and legacy Twitter constructor/setters/timeline/search methods with doCall captured by subclass. Native strings/regex/date/INI/PNG headers; named loader/config/date-now/Tempcode/language/escaping services. No actual provider/credentials/CMS/bootstrap/cache-privacy/Tempcode compiler/widget/install/FPM/browser/security/visual acceptance. Initial harness exception promotion changed addon catch flow; corrected to capture native warnings without promotion. Earlier failed/intermediate harness runs are not acceptance. Existing dependency TLS issue #87 remains separate; twitter_support stays reviewed. Full suite passes this run including RSA fixtures, but earlier intermittent RSA failures #188 remain unexplained; no crypto fix.
+
+Tested Coreed6f0bb2746a94210f30fa558d102ef2c21d8de9; Hub21217cd6326f6ecebb8e35ce3fb087c75437d65a; Hub PR93 merged6cbd214047f4e57f21bf0a46593910dfad27edca with main/audit/local synchronized. Evidence php-w15-twitter-feed-diagnostic-2026-12-04.json. Pending72 production PHP paths/69selection additions plus earlier audio-template/viewer JS corrections. No VPS/user-data/deletion/release/signing/alpha.26 changes. Pointer remains twitter_feed_integration_block pending owner decision; next after that under18s (twitter_support already reviewed).
+
+## Previous continuation update after Transliteration (2026-12-03, America/Chicago)
 
 Transliteration #224: require zero pending UTF-8 continuation bytes before conversion (one production PHP file). All175 bank files /44,636 stored non-ASCII mappings per runtime retain exact existing output. Full automatic run47251318348 passes PHP8.2.36/8.3.37/8.4.28/8.5.13:358,120 assertions/188cases including synthetic pre-existing function protection,720 syntax checks. Historical validator reproduces72 failed fixture cases across four runtimes (semantic validation/byte-loss assertions, no native PHP diagnostics). Four identical179-payload TARs SHA256fa596b7f0039fd88989ce37f4d00cfdcd4c07ec786c6a5b8c3aaf09d56d8d141 match unsigned94-addon candidate /4,693 source-matching payloads,6 selection tests.
 
