@@ -1,6 +1,16 @@
 # W15 selected-addon reconciliation, 2026-11-28
 
-## Current diagnostic update - User Sync decision pending (2026-12-04, America/Chicago)
+## Current update - User Sync excluded by owner (2026-12-04, America/Chicago)
+
+Owner approved excluding user_sync from maintained Extended and Extended Hub publication pending supported replacement. All5registered payloads plus active sources_custom/user_sync__customise.php are blocked across Core/Hub exports, reviewed selection, installer inventories, staging/release packages and verification. Preserve historical source, existing customization and all local/remote account data. Separate user_simple_csv_sync remains reviewed. Replacement #233 remains open; enforcement #234 complete; no owner decision pending.
+
+Full automatic run47365730633 passes PHP8.2.36/8.3.37/8.4.28/8.5.13:39policy/package/selection methods per runtime (156invocations),6exclusion paths per runtime plus positive CSV-sync checks;12Core export fixture processes. Actual publisher rejects user_sync on all four runtimes and builds no archive. Existing diagnostics reproduce156assertions/116cases,24syntax checks,36native diagnostic-case and20semantic observations (repeated cases); these are defect evidence only. Full unsigned reviewed candidate remains97addons/4,722source-matching payloads,6selection tests.
+
+Actual unchanged sync/registry/cron/query hooks, PDO construction redirected only to owned sqlite::memory: schema; native PDO query/exec/fetch/quote, SQLite CONCAT adapter and synthetic configuration/CMS account/group/checkpoint/logging services. Inbound member loop not reached after native query failure. No real remote/local users/DB/credentials/MySQL/replication/CMS/bootstrap/install/FPM/browser/security/lifecycle acceptance. Current full run passes initially including RSA fixtures; prior PHP8.2/8.5 intermittent RSA failures remain unexplained #188; no crypto fix or universal roundtrip acceptance.
+
+Tested Coref46d5ebf1ecfea4bd6e29ec9db0db26d1c3eb8c7; Hub9550d15c6c114ffa3f8b959245d5d0e9e9b1898b; Hub PR99 merged8429f98f9bfdace22dd549a7ba3dd42b8df7eb54 with main/audit/local synchronized. Evidence php-w15-user-sync-exclusion-2026-12-04.json. Pending74production PHP paths/72selection additions plus earlier audio-template/viewer JS fixes. No VPS/user-data/account/configuration/deletion/release/signing/alpha.26 changes. Next untested addon usergroup_field_match. Earlier pending-decision notes are historical and superseded by owner approval.
+
+## Previous diagnostic update - User Sync decision pending (2026-12-04, America/Chicago)
 
 User Sync #234 is diagnostic-only; owner keep/exclude decision pending #233. Recommend excluding maintained Extended/Hub publication pending supported account-sync replacement/redesign. All5production payloads unchanged; not added to reviewed selection and no new exclusion assumed.
 

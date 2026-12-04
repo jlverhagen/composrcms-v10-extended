@@ -1,0 +1,391 @@
+{
+  "date": "2026-12-04",
+  "addon": "user_sync",
+  "audit_issue": 234,
+  "replacement_issue": 233,
+  "decision": "owner_excluded_pending_supported_replacement",
+  "owner_authorization": "Yes, let's exclude user_sync from Extended and Extended Hub pending replacement.",
+  "compatibility_accepted": false,
+  "historical_source_existing_configuration_and_account_data_retained": true,
+  "scope": "Block all five registered addon payloads plus sources_custom/user_sync__customise.php from maintained Core/Hub exports, reviewed selection, installer inventories, staging/release packages and package verification. No uninstall or existing configuration/account migration. Separate user_simple_csv_sync remains reviewed.",
+  "verification": {
+    "core_commit": "f46d5ebf1ecfea4bd6e29ec9db0db26d1c3eb8c7",
+    "hub_commit": "9550d15c6c114ffa3f8b959245d5d0e9e9b1898b",
+    "hub_merge_commit": "8429f98f9bfdace22dd549a7ba3dd42b8df7eb54",
+    "hub_pr": 99,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47365730633",
+    "trigger": "automatic PR; full matrix",
+    "conclusion": "success",
+    "policy_test_methods_per_runtime": 39,
+    "policy_test_method_invocations": 156,
+    "exclusion_paths_per_runtime": 6,
+    "core_export_fixture_processes": 12,
+    "diagnostic_assertions_total": 156,
+    "diagnostic_cases_total": 116,
+    "syntax_checks_total": 24,
+    "native_diagnostic_case_observations_total": 36,
+    "semantic_defect_observations_total": 20,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 39,
+        "cases": 29,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "malformed remap 0",
+            "diagnostic": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "malformed remap 1",
+            "diagnostic": "ErrorException: Undefined array key 1"
+          },
+          {
+            "case": "malformed remap 2",
+            "diagnostic": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "malformed remap 3",
+            "diagnostic": "ErrorException: Array to string conversion"
+          },
+          {
+            "case": "native inbound PDO query arguments and exceptional state",
+            "diagnostic": "TypeError: PDO::query(): Argument #2 ($fetchMode) must be of type ?int, float given"
+          },
+          {
+            "case": "disabled inbound still leaves switches disabled",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cron checkpoint precedes failed import",
+            "diagnostic": "TypeError: PDO::query(): Argument #2 ($fetchMode) must be of type ?int, float given"
+          },
+          {
+            "case": "outbound insert silently loses mapped email",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "composite outbound repeats last username column",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "existing remote user not updated",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "missing local member row",
+            "diagnostic": "ErrorException: Trying to access array offset on value of type null"
+          },
+          {
+            "case": "null outbound quoted value",
+            "diagnostic": "ErrorException: PDO::quote(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "edit/delete handlers are no-ops",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "empty query warning",
+            "diagnostic": "ErrorException: Uninitialized string offset 0"
+          }
+        ],
+        "pdo_drivers": [
+          "sqlite"
+        ],
+        "compatibility_accepted": false,
+        "limits": "Actual unchanged helpers/registry/cron/query hook. Only PDO construction redirected to owned sqlite::memory: schema; native PDO query/exec/fetch/quote used, no remote DSN or real credentials. SQLite CONCAT adapter and ISO-8859-1 fixture skip MySQL SET NAMES. CMS account/group/config/checkpoint/logging/loader services captured. Inbound member loop not reached after native query failure; no real replication/DB/MySQL/member/password/permission/CMS/install/FPM/browser/security/lifecycle acceptance. Owner excluded from maintained publication pending replacement #233/#234.",
+        "core_commit": "f46d5ebf1ecfea4bd6e29ec9db0db26d1c3eb8c7",
+        "source_unchanged_from": "651c29cd58fb66100dd696256dae6c3296498fb4",
+        "syntax_checks": 6,
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/user_sync.php": "c7876c12627875e8a066af5a2956c66f1b1c308289974a9f6b3bc4955f60532f",
+          "sources_custom/hooks/systems/cron/user_sync.php": "3f51bc2d949833866d1d5804105632034c266cc0f482a17a19eee90958159fb1",
+          "sources_custom/hooks/systems/upon_query/user_sync.php": "2af35f4934e4682f666ebe51824d99cf2c74fb7d838d45b49864a21b3cee90f6",
+          "sources_custom/user_sync.php": "c85d880ebcd86670290d37bff8a0cdf70ad15bdb92e2a131154b9c087e02e410",
+          "sources_custom/user_sync__customise.php.example": "6afa61fa62d3aa5b74d7b8671d7e31d02901393c5a50447341d0f0a20acb3157"
+        },
+        "maintenance_decision": "owner_excluded_pending_replacement",
+        "reviewed_selection_unchanged": true,
+        "core_export_fixture_processes": 3,
+        "publication_rejected": true,
+        "package_built": false,
+        "published": false
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 39,
+        "cases": 29,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "malformed remap 0",
+            "diagnostic": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "malformed remap 1",
+            "diagnostic": "ErrorException: Undefined array key 1"
+          },
+          {
+            "case": "malformed remap 2",
+            "diagnostic": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "malformed remap 3",
+            "diagnostic": "ErrorException: Array to string conversion"
+          },
+          {
+            "case": "native inbound PDO query arguments and exceptional state",
+            "diagnostic": "TypeError: PDO::query(): Argument #2 ($fetchMode) must be of type ?int, float given"
+          },
+          {
+            "case": "disabled inbound still leaves switches disabled",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cron checkpoint precedes failed import",
+            "diagnostic": "TypeError: PDO::query(): Argument #2 ($fetchMode) must be of type ?int, float given"
+          },
+          {
+            "case": "outbound insert silently loses mapped email",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "composite outbound repeats last username column",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "existing remote user not updated",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "missing local member row",
+            "diagnostic": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "null outbound quoted value",
+            "diagnostic": "ErrorException: PDO::quote(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "edit/delete handlers are no-ops",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "empty query warning",
+            "diagnostic": "ErrorException: Uninitialized string offset 0"
+          }
+        ],
+        "pdo_drivers": [
+          "sqlite"
+        ],
+        "compatibility_accepted": false,
+        "limits": "Actual unchanged helpers/registry/cron/query hook. Only PDO construction redirected to owned sqlite::memory: schema; native PDO query/exec/fetch/quote used, no remote DSN or real credentials. SQLite CONCAT adapter and ISO-8859-1 fixture skip MySQL SET NAMES. CMS account/group/config/checkpoint/logging/loader services captured. Inbound member loop not reached after native query failure; no real replication/DB/MySQL/member/password/permission/CMS/install/FPM/browser/security/lifecycle acceptance. Owner excluded from maintained publication pending replacement #233/#234.",
+        "core_commit": "f46d5ebf1ecfea4bd6e29ec9db0db26d1c3eb8c7",
+        "source_unchanged_from": "651c29cd58fb66100dd696256dae6c3296498fb4",
+        "syntax_checks": 6,
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/user_sync.php": "c7876c12627875e8a066af5a2956c66f1b1c308289974a9f6b3bc4955f60532f",
+          "sources_custom/hooks/systems/cron/user_sync.php": "3f51bc2d949833866d1d5804105632034c266cc0f482a17a19eee90958159fb1",
+          "sources_custom/hooks/systems/upon_query/user_sync.php": "2af35f4934e4682f666ebe51824d99cf2c74fb7d838d45b49864a21b3cee90f6",
+          "sources_custom/user_sync.php": "c85d880ebcd86670290d37bff8a0cdf70ad15bdb92e2a131154b9c087e02e410",
+          "sources_custom/user_sync__customise.php.example": "6afa61fa62d3aa5b74d7b8671d7e31d02901393c5a50447341d0f0a20acb3157"
+        },
+        "maintenance_decision": "owner_excluded_pending_replacement",
+        "reviewed_selection_unchanged": true,
+        "core_export_fixture_processes": 3,
+        "publication_rejected": true,
+        "package_built": false,
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 39,
+        "cases": 29,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "malformed remap 0",
+            "diagnostic": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "malformed remap 1",
+            "diagnostic": "ErrorException: Undefined array key 1"
+          },
+          {
+            "case": "malformed remap 2",
+            "diagnostic": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "malformed remap 3",
+            "diagnostic": "ErrorException: Array to string conversion"
+          },
+          {
+            "case": "native inbound PDO query arguments and exceptional state",
+            "diagnostic": "TypeError: PDO::query(): Argument #2 ($fetchMode) must be of type ?int, float given"
+          },
+          {
+            "case": "disabled inbound still leaves switches disabled",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cron checkpoint precedes failed import",
+            "diagnostic": "TypeError: PDO::query(): Argument #2 ($fetchMode) must be of type ?int, float given"
+          },
+          {
+            "case": "outbound insert silently loses mapped email",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "composite outbound repeats last username column",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "existing remote user not updated",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "missing local member row",
+            "diagnostic": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "null outbound quoted value",
+            "diagnostic": "ErrorException: PDO::quote(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "edit/delete handlers are no-ops",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "empty query warning",
+            "diagnostic": "ErrorException: Uninitialized string offset 0"
+          }
+        ],
+        "pdo_drivers": [
+          "sqlite"
+        ],
+        "compatibility_accepted": false,
+        "limits": "Actual unchanged helpers/registry/cron/query hook. Only PDO construction redirected to owned sqlite::memory: schema; native PDO query/exec/fetch/quote used, no remote DSN or real credentials. SQLite CONCAT adapter and ISO-8859-1 fixture skip MySQL SET NAMES. CMS account/group/config/checkpoint/logging/loader services captured. Inbound member loop not reached after native query failure; no real replication/DB/MySQL/member/password/permission/CMS/install/FPM/browser/security/lifecycle acceptance. Owner excluded from maintained publication pending replacement #233/#234.",
+        "core_commit": "f46d5ebf1ecfea4bd6e29ec9db0db26d1c3eb8c7",
+        "source_unchanged_from": "651c29cd58fb66100dd696256dae6c3296498fb4",
+        "syntax_checks": 6,
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/user_sync.php": "c7876c12627875e8a066af5a2956c66f1b1c308289974a9f6b3bc4955f60532f",
+          "sources_custom/hooks/systems/cron/user_sync.php": "3f51bc2d949833866d1d5804105632034c266cc0f482a17a19eee90958159fb1",
+          "sources_custom/hooks/systems/upon_query/user_sync.php": "2af35f4934e4682f666ebe51824d99cf2c74fb7d838d45b49864a21b3cee90f6",
+          "sources_custom/user_sync.php": "c85d880ebcd86670290d37bff8a0cdf70ad15bdb92e2a131154b9c087e02e410",
+          "sources_custom/user_sync__customise.php.example": "6afa61fa62d3aa5b74d7b8671d7e31d02901393c5a50447341d0f0a20acb3157"
+        },
+        "maintenance_decision": "owner_excluded_pending_replacement",
+        "reviewed_selection_unchanged": true,
+        "core_export_fixture_processes": 3,
+        "publication_rejected": true,
+        "package_built": false,
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 39,
+        "cases": 29,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "malformed remap 0",
+            "diagnostic": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "malformed remap 1",
+            "diagnostic": "ErrorException: Undefined array key 1"
+          },
+          {
+            "case": "malformed remap 2",
+            "diagnostic": "ErrorException: Undefined array key 0"
+          },
+          {
+            "case": "malformed remap 3",
+            "diagnostic": "ErrorException: Array to string conversion"
+          },
+          {
+            "case": "native inbound PDO query arguments and exceptional state",
+            "diagnostic": "TypeError: PDO::query(): Argument #2 ($fetchMode) must be of type ?int, float given"
+          },
+          {
+            "case": "disabled inbound still leaves switches disabled",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "cron checkpoint precedes failed import",
+            "diagnostic": "TypeError: PDO::query(): Argument #2 ($fetchMode) must be of type ?int, float given"
+          },
+          {
+            "case": "outbound insert silently loses mapped email",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "composite outbound repeats last username column",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "existing remote user not updated",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "missing local member row",
+            "diagnostic": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "null outbound quoted value",
+            "diagnostic": "ErrorException: PDO::quote(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "edit/delete handlers are no-ops",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "empty query warning",
+            "diagnostic": "ErrorException: Uninitialized string offset 0"
+          }
+        ],
+        "pdo_drivers": [
+          "sqlite"
+        ],
+        "compatibility_accepted": false,
+        "limits": "Actual unchanged helpers/registry/cron/query hook. Only PDO construction redirected to owned sqlite::memory: schema; native PDO query/exec/fetch/quote used, no remote DSN or real credentials. SQLite CONCAT adapter and ISO-8859-1 fixture skip MySQL SET NAMES. CMS account/group/config/checkpoint/logging/loader services captured. Inbound member loop not reached after native query failure; no real replication/DB/MySQL/member/password/permission/CMS/install/FPM/browser/security/lifecycle acceptance. Owner excluded from maintained publication pending replacement #233/#234.",
+        "core_commit": "f46d5ebf1ecfea4bd6e29ec9db0db26d1c3eb8c7",
+        "source_unchanged_from": "651c29cd58fb66100dd696256dae6c3296498fb4",
+        "syntax_checks": 6,
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/user_sync.php": "c7876c12627875e8a066af5a2956c66f1b1c308289974a9f6b3bc4955f60532f",
+          "sources_custom/hooks/systems/cron/user_sync.php": "3f51bc2d949833866d1d5804105632034c266cc0f482a17a19eee90958159fb1",
+          "sources_custom/hooks/systems/upon_query/user_sync.php": "2af35f4934e4682f666ebe51824d99cf2c74fb7d838d45b49864a21b3cee90f6",
+          "sources_custom/user_sync.php": "c85d880ebcd86670290d37bff8a0cdf70ad15bdb92e2a131154b9c087e02e410",
+          "sources_custom/user_sync__customise.php.example": "6afa61fa62d3aa5b74d7b8671d7e31d02901393c5a50447341d0f0a20acb3157"
+        },
+        "maintenance_decision": "owner_excluded_pending_replacement",
+        "reviewed_selection_unchanged": true,
+        "core_export_fixture_processes": 3,
+        "publication_rejected": true,
+        "package_built": false,
+        "published": false
+      }
+    ]
+  },
+  "reviewed_candidate": {
+    "addons": 97,
+    "payloads": 4722,
+    "selection_tests": 6,
+    "catalogue_sha256": "de3bb8b829d3ad54b476e54872558528c8b4acd35f0c21a1a41d44b7ba6309d6",
+    "signed": false,
+    "selection_changed": false
+  },
+  "publication_rejected_all_runtimes": true,
+  "user_sync_package_built": false,
+  "diagnostic_limits": "Actual unchanged helpers/registry/cron/query hook. Only PDO construction redirected to owned sqlite::memory: schema; native PDO query/exec/fetch/quote used, no remote DSN or real credentials. SQLite CONCAT adapter and ISO-8859-1 fixture skip MySQL SET NAMES. CMS account/group/config/checkpoint/logging/loader services captured. Inbound member loop not reached after native query failure; no real replication/DB/MySQL/member/password/permission/CMS/install/FPM/browser/security/lifecycle acceptance. Owner excluded from maintained publication pending replacement #233/#234.",
+  "prior_diagnostic_evidence": "php-w15-user-sync-diagnostic-2026-12-04.json; historical pending-decision status is superseded by owner approval.",
+  "separate_rsa_note": "Current full run47365730633 passes on the initial attempt, including existing password_censor fixtures. Prior PHP8.2/8.5 intermittent native RSA failures remain unexplained #188. No crypto fix or universal roundtrip acceptance.",
+  "pending_consolidated_release": {
+    "production_php_paths": 74,
+    "addon_selection_additions": 72,
+    "other": "Earlier audio-template and viewer JS fixes"
+  },
+  "next_untested_registry_addon": "usergroup_field_match",
+  "live_operations": "No VPS/real local or remote accounts/databases/credentials/configuration/user-data/deletion/release/signing/alpha.26 changes."
+}
