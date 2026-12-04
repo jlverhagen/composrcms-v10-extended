@@ -1,6 +1,18 @@
 # W15 audit handoff - 2026-12-02
 
-## Current continuation update after User Mappr (2026-12-04, America/Chicago)
+## Current diagnostic update - User Sync decision pending (2026-12-04, America/Chicago)
+
+User Sync #234 is diagnostic-only; owner keep/exclude decision pending #233. Recommend excluding maintained Extended/Hub publication pending supported account-sync replacement/redesign. All5production payloads unchanged; not added to reviewed selection and no new exclusion assumed.
+
+Accepted run47321676694 attempt2 completes diagnostics on PHP8.2.36/8.3.37/8.4.28/8.5.13:156assertions/116cases,24syntax checks including customization sample,36native diagnostic-case observations and20semantic observations (repeated cases). Native PDO query raises fetchMode TypeError; native SQLite inserts lose mapped fields via repeated wrong columns, edit/delete are no-ops, failure flags/checkpoint are not restored. Four identical diagnostic-only5-payload TARs SHA256a52831a2c0b067ca89de997a114ccea722eb6abb2b45375139bc9e0abc0fd110 match unchanged source bytes; not compatible/published. Full unsigned reviewed candidate remains97addons/4,722source-matching payloads,6selection tests.
+
+Actual unchanged helpers/registry/cron/query hook. Only PDO construction redirected to owned sqlite::memory:; native query/exec/fetch/quote used. SQLite CONCAT adapter, synthetic configuration and ISO-8859-1 fixture skip MySQL SET NAMES. CMS account/group/config/checkpoint/logging/loader services captured. Inbound member loop never reached after query failure. No real remote/local accounts/DB/credentials/MySQL/password/group/CMS/bootstrap/install/FPM/browser/security/replication or lifecycle acceptance.
+
+Separate RSA recurrence #188: attempt1 PHP8.2.36 job145002467096 failed native legacy RSA roundtrip fixtures at118/240 with owned ephemeral1024-bit keys and synthetic text, skipping later User Sync tests. Requested job retry; attempt2 PHP8.2 job145003555769 and latest full matrix pass. Prior failure is retained; root cause unestablished, retry success is not a crypto fix or universal roundtrip acceptance. No crypto production change.
+
+Tested Corea8aa16f9ec67a584d8cb98c390b7bcad87d0f470; Hub1c00431a90ce762e0219cb5b3cefeedfc3c4a96e; Hub PR98 merged43c042014df194fc9ccfff667de55b7619e515cc with main/audit/local synchronized. Evidence php-w15-user-sync-diagnostic-2026-12-04.json. Pending74production PHP paths/72selection additions plus earlier audio-template/viewer JS fixes. No VPS/user-data/deletion/release/signing/alpha.26 changes. Pointer remains user_sync until owner decision; next afterward usergroup_field_match.
+
+## Previous continuation update after User Mappr (2026-12-04, America/Chicago)
 
 User Mappr #232: guard unresolved coordinate CPFs after repair; use false SQL predicate for empty group filters; normalize failed query results and discard/reindex malformed/orphaned/incomplete member rows before count/marker output (one production PHP file). Shared float/config/form production files unchanged, rechecked separately. Retained; coordinate privacy/consent/write/provider/frontend/shared-ownership lifecycle remains #231.
 
