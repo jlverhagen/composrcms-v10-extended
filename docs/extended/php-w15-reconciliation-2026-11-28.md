@@ -1,6 +1,18 @@
 # W15 selected-addon reconciliation, 2026-11-28
 
-## Current update - Workflows owner-approved exclusion (2026-12-04, America/Chicago)
+## Current update - World Regions (2026-12-05, America/Chicago)
+
+World Regions #246 retained with two production symbol guards: unknown state code/name results normalize from null to empty string before Core escaping. Low-level nullable lookup APIs, region data, location selection and CPF definitions remain unchanged; larger data/selection/profile migration lifecycle #245 stays open.
+
+Full automatic corrected run47531899421 passes PHP8.2.36/8.3.37/8.4.28/8.5.13:9,392assertions/332fixture cases,32PHP syntax checks. Previous source reproduces24failed cases including16native rawurlencode null-deprecation cases and8symbol string-contract assertions (repeated across runtimes). Four identical9-payload TARs SHA25651cd8761c25d51eb6f697ed2bb2da36a00f07bcb98bcbffe54a0a35ce3e82b37 match source; PHP8.2 target identity matches unsigned101-addon /4,737payload candidate (6selection tests).
+
+Actual registry/US/UK data/helpers/location override/address installer/state hooks, native Core Tempcode/compiler/symbol dispatcher/escaping/country-list initializer and helpers. Named request/country/member/state CPF/form grouping/field creation/config/language/loader/PCRE services; all6address-field creations captured. Source counts51US entries/12UK region containers/253unique Core country codes with254continent placements are data observations, not geographic certification. Existing Core duplicate CY placements, Alaska trailing space, US guest/missing-state null region, arbitrary keep_region/state values and UK integration gap preserved #245. No actual profiles/fields/schema/DB/GeoIP/targeting access/CMS/bootstrap/override-loader/install/FPM/browser/security/visual/ISO or geographic accuracy/migration acceptance.
+
+Initial run47531671333 is not accepted: fixture assumed unique continent-country option values and omitted cns language loader. Corrected source multiplicity checks and named language service; no additional production/data changes. Existing full suite including RSA passes this run; earlier intermittent RSA failures #188 remain unexplained, no crypto fix.
+
+Tested Core cfe19e4a9cbb43119e38785759c32bb6bc33726f; Hub 40d7d0ebb58af4f891112a4509620ba693eca688; PR107 merged 0defb3e3399c56efc90bac56c1e7e24dedc414c0 with Hub main/audit/local synchronized. Evidence php-w15-world-regions-2026-12-05.json. Pending77production PHP paths/76selection additions plus earlier audio-template/viewer JS fixes. All owner exclusions including Workflows enforced. No VPS/profiles/fields/user-data/configuration/deletion/deployment/release/signing/alpha.26 changes. Next untested addon youtube_channel_integration_block.
+
+## Previous update - Workflows owner-approved exclusion (2026-12-04, America/Chicago)
 
 Owner-approved Workflows exclusion verified. All18registered addon payloads are blocked across Core/Hub explicit and automatic exports, reviewed selection, installer inventory, staging/release packages and verification. No reviewed selected addon has overlapping payloads. Original Core gallery/form/unvalidated fallbacks and shared Spanish translation-pack content remain allowed. Existing workflow definitions, approval/status records, galleries/content/configuration and historical source preserved; no uninstall/data deletion. Repair/replacement #243 stays open; enforcement #244 complete; no owner decision pending.
 
