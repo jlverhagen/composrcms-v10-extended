@@ -14,7 +14,16 @@ function do_template($n,$p){return new Tempcode($n,$p);}function i_solemnly_decl
 function get_option($k,$missing=false){return $GLOBALS['options'][$k]??null;}
 function delete_config_option($k){$GLOBALS['deleted'][]=$k;}
 function file_get_contents($url,...$a){$parts=parse_url($url);ck($parts['scheme']==='https'&&$parts['host']==='www.googleapis.com','only captured v3 API host');parse_str($parts['query'],$q);$method=basename($parts['path']);$GLOBALS['requests'][]=array('method'=>$method,'query'=>$q);if(isset($GLOBALS['transport'][$method])){return $GLOBALS['transport'][$method];}if($method==='channels'){return json_encode(array('items'=>array(array('contentDetails'=>array('relatedPlaylists'=>array('uploads'=>'PLfixture'))))));}if($method==='playlistItems'){return json_encode(array('pageInfo'=>array('totalResults'=>is_array($GLOBALS['entries'])?count($GLOBALS['entries']):3),'items'=>$GLOBALS['entries']));}if($method==='videos'){return json_encode($GLOBALS['metadata'][$q['id']]??video_fixture());}throw new \RuntimeException('unexpected endpoint');}
-function entry_fixture($id='videoA',$privacy='public'){return array('status'=>array('privacyStatus'=>$privacy),'snippet'=>array('title'=>'Fixture video','description'=>'Fixture description','channelTitle'=>'Fixture channel','channelId'=>'UCfixture','publishedAt'=>'2026-12-05T12:00:00Z','resourceId'=>array('videoId'=>$id),'thumbnails'=>array('default'=>array('url'=>'https://i.ytimg.com/vi/'.$id.'/default.jpg','width'=>120,'height'=>90),'medium'=>array('url'=>'https://i.ytimg.com/vi/'.$id.'/mqdefault.jpg','width'=>320,'height'=>180),'high'=>array('url'=>'https://i.ytimg.com/vi/'.$id.'/hqdefault.jpg','width'=>480,'height'=>360)))));}
+function entry_fixture($id='videoA',$privacy='public') {
+    $thumbs = array(
+        'default'=>array('url'=>'https://i.ytimg.com/vi/'.$id.'/default.jpg','width'=>120,'height'=>90),
+        'medium'=>array('url'=>'https://i.ytimg.com/vi/'.$id.'/mqdefault.jpg','width'=>320,'height'=>180),
+        'high'=>array('url'=>'https://i.ytimg.com/vi/'.$id.'/hqdefault.jpg','width'=>480,'height'=>360),
+    );
+    $snippet = array('title'=>'Fixture video','description'=>'Fixture description','channelTitle'=>'Fixture channel','channelId'=>'UCfixture','publishedAt'=>'2026-12-05T12:00:00Z','resourceId'=>array('videoId'=>$id),'thumbnails'=>$thumbs);
+    return array('status'=>array('privacyStatus'=>$privacy),'snippet'=>$snippet);
+}
+
 function video_fixture($duration='PT2M3S'){return array('items'=>array(array('contentDetails'=>array('duration'=>$duration),'statistics'=>array('viewCount'=>'10','favoriteCount'=>'0','likeCount'=>'8','dislikeCount'=>'2'),'status'=>array('embeddable'=>true))));}
 function reset_fixture(){$GLOBALS['entries']=array(entry_fixture());$GLOBALS['metadata']=array();$GLOBALS['transport']=array();$GLOBALS['requests']=array();$GLOBALS['deleted']=array();$GLOBALS['options']=array('youtube_channel_block_api_key'=>'synthetic-key','youtube_channel_block_update_time'=>'60','channel_update_time'=>null);}
 function run_block($map=array()){$map+=array('playlist_id'=>'PLfixture');$p=(new Block_youtube_channel())->run($map);$main=$p->params;unset($main['CONTENT']);$styles=array();foreach($p->params['CONTENT']->pieces as$piece){$styles[]=$piece->params;}$GLOBALS['vectors'][]=array('main'=>$main,'styles'=>$styles);return $p;}
