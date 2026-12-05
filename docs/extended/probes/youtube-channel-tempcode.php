@@ -57,6 +57,7 @@ init__symbols(); init__tempcode(); init__tempcode_compiler();
 
 
 load_core_function($root.'/sources/global3.php','escape_html');
+load_core_function($root.'/sources/global3.php','float_to_raw_string');
 $LAX_COMCODE=false;
 function comcode_to_tempcode($text,...$a){return make_string_tempcode(htmlspecialchars($text,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8'));}
 function utctime_to_usertime($t){return $t;}function cms_strftime($f,$t){return 'Fixture formatted date';}function get_member(){return 2;}
