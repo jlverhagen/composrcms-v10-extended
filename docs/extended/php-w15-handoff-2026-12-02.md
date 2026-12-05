@@ -1,4 +1,18 @@
-## Current update - inventory and pilot catalogues (2026-12-05, America/Chicago)
+## Current update - live102-addon pilots and automation complete (2026-12-05, America/Chicago)
+
+Owner request249 is implemented: both `extended-github-pilot` and `extended-mirror-pilot` now verify **102addons /4,749source-matching payloads** from immutable Hub prerelease `addons-2026.12.1-alpha.90`. All13 owner exclusions are absent. Dropdown defaults to GitHub; switching scopes the table and download-review selector. Three expired initial-test registrations retired with recoverable configuration backup; fixture files, trust/high-water records, private keys and CMS user data retained. No addon installation/uninstall.
+
+Core UI implementation `1e9f9d3097ec788f4be514f8ac17d24449a1ea98`; Hub implementation merge `edaef036d825833324cf130da152f8e70d59ce2c`, documentation/main/audit `4c68e8292167cee63218e9d8fd84d08788104a92`. Native PHP8.2.36/8.3.37/8.4.28/8.5.13: seven browser tests each, eight syntax checks, both102-entry signed catalogues verified per runtime. All seven site enforcement checks pass. Full final publisher-fix matrix47574611947 passes all four; corrected full publication run47573947544 passes and publishes102TARs. Independently downloaded all102TARs on VPS: every digest and all4,749payload bytes match reviewed source. Evidence `php-w15-pilot-catalogue-sync-2026-12-05.json`.
+
+Live PHP8.2-FPM configured site: default and mirror switching pass; GitHub PDF Viewer403-file review and mirror YouTube12-file review both cancelled without installation. These are live catalogue/handoff checks, not addon install/PDF rendering/provider/full-CMS acceptance. Existing addon fixtures retain their recorded limits.
+
+Automatic workflow publishes new immutable addon prereleases after complete matrix success when reviewed inventory changes on Hub main. Root `composr-addon-pilot-renewal` now reconciles both existing source identities every30minutes, verifies current reviewed pin/membership, asset URLs/sizes/GitHub hashes/TAR identities and advertised remote bytes, then signs/approves through existing pins/high-water checks. First service run2026-12-05 16:04:34 CST exited0 with both current catalogues unchanged. Unchanged feeds renew within3days of7day expiry. Root settings/backups/logs under `/root/composr-catalogue-refresh-20261205`. Publication container UID failure and public-directory UMask403 were corrected and retained in evidence; failed attempts uploaded no release assets or advanced no approval respectively.
+
+**Publication queue is now0 reviewed selection additions** (77 additions since alpha26 were published). Consolidated Core release remains pending with **80 production PHP paths changed since alpha26**, including the two deployed browser PHP files, plus earlier audio/PDF-viewer/YouTube template fixes. Installed Core version and immutable alpha26 assets remain unchanged.
+
+Full optional inventory:118hooks=102reviewed+13owner exclusions+mobile SDK deferred129+two uncovered hooks250. Next uncovered addon `community_billboard`, then `composer`; overall W15 incomplete. The separate canonical `extended-hub`25-entry signed feed was not changed by this pilot-only task; expiry2026-12-06T03:20:12Z, follow-up251. Do not confuse canonical metadata with current102-entry pilots.
+
+## Previous update - inventory and pilot catalogues (2026-12-05, America/Chicago)
 
 Full optional registry reconciliation: **118 hooks =102 reviewed +13 owner exclusions +1 deferred mobile SDK (#129) +2 uncovered hooks (#250)**. Evidence `php-w15-inventory-reconciliation-2026-12-05.json`. The next uncovered addon is `community_billboard`, then `composer`; the earlier alphabetical-end note is superseded as a completion indicator. Reviewed count remains102 /4,749payloads.
 
