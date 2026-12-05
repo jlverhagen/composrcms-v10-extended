@@ -145,7 +145,7 @@ class Block_youtube_channel
                 $channel = json_decode(@file_get_contents("https://www.googleapis.com/youtube/v3/channels?part=contentDetails&forUsername=$channel_name&fields=items(contentDetails(relatedPlaylists(uploads)))&key=$youtube_api_key"));
 
                 // Check if we got a user upload playlist and assign it to a variable. If not, set an error.
-                if (isset($channel->items[0]->contentDetails->relatedPlaylists->uploads)) {
+                if (isset($channel->items) && is_array($channel->items) && isset($channel->items[0]->contentDetails->relatedPlaylists->uploads)) {
                     $playlist_id = $channel->items[0]->contentDetails->relatedPlaylists->uploads;
                 } else {
                     $channel_error .= 'Error: Unable to get uploads playlist for <b>' . $channel_name_param . '</b>. Verify you have the correct user name and API key.<br />';
@@ -158,12 +158,12 @@ class Block_youtube_channel
                 $channel = json_decode(@file_get_contents("https://www.googleapis.com/youtube/v3/channels?part=snippet,contentDetails&id=$channel_id&fields=items(contentDetails(relatedPlaylists(uploads)))&key=$youtube_api_key"));
 
                 // Get channel title (channel name)
-                if (isset($channel->items[0]->items->snippet->title)) {
+                if (isset($channel->items) && is_array($channel->items) && isset($channel->items[0]->items->snippet->title)) {
                     $channel_name = $channel->items[0]->items->snippet->title;
                 }
 
                 // Check if we got a user upload playlist and assign it to a variable. If not, set an error.
-                if (isset($channel->items[0]->contentDetails->relatedPlaylists->uploads)) {
+                if (isset($channel->items) && is_array($channel->items) && isset($channel->items[0]->contentDetails->relatedPlaylists->uploads)) {
                     $playlist_id = $channel->items[0]->contentDetails->relatedPlaylists->uploads;
                 } else {
                     $channel_error .= 'Error: Unable to get uploads playlist for <b>' . $channel_name_param . '</b>. Verify you have the correct channel ID and API key.<br />';
@@ -176,7 +176,7 @@ class Block_youtube_channel
                 $channel = json_decode(@file_get_contents("https://www.googleapis.com/youtube/v3/channels?part=contentDetails&forUsername=$channel_name&fields=items(contentDetails(relatedPlaylists(uploads)))&key=$youtube_api_key"));
 
                 // Check if we got a user upload playlist and assign it to a variable. If not, set an error.
-                if (isset($channel->items[0]->contentDetails->relatedPlaylists->uploads)) {
+                if (isset($channel->items) && is_array($channel->items) && isset($channel->items[0]->contentDetails->relatedPlaylists->uploads)) {
                     $playlist_id = $channel->items[0]->contentDetails->relatedPlaylists->uploads;
                 } else {
                     $channel_error .= 'Error: Unable to get uploads playlist for <b>' . $channel_name . '</b>. Verify you have the correct user name and API key. If you entered a YouTube Channel ID, be sure the ID is prefixed with <b>id=</b>.<br />';
@@ -192,6 +192,9 @@ class Block_youtube_channel
 
         // Get playlist video list from YouTube API v3
         $playlist_items = json_decode(@file_get_contents("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet%2Cstatus&maxResults=$channel_maxvideos&playlistId=$playlist_id&fields=items(snippet(title%2CchannelId%2CchannelTitle%2Cdescription%2Cthumbnails%2CpublishedAt%2CresourceId(videoId))%2Cstatus(privacyStatus))%2CpageInfo(totalResults)&key=$youtube_api_key"));
+        if (isset($playlist_items->items) && !is_array($playlist_items->items)) {
+            unset($playlist_items->items);
+        }
         if (isset($playlist_items->pageInfo->totalResults)) {
             $total_playlist_items = $playlist_items->pageInfo->totalResults;
         } else {
@@ -256,7 +259,7 @@ class Block_youtube_channel
                     $video_metadata = json_decode(@file_get_contents("https://www.googleapis.com/youtube/v3/videos?part=contentDetails%2Cstatistics%2Cstatus&id=$video_id&fields=items(contentDetails(duration)%2Cstatistics(viewCount%2CfavoriteCount%2ClikeCount%2CdislikeCount)%2Cstatus(embeddable))&key=$youtube_api_key"));
 
                     // Check if we got a result. If not, set error and move on.
-                    if (!isset($video_metadata->items[0]->contentDetails->duration) || !is_string($video_metadata->items[0]->contentDetails->duration)) {
+                    if (!isset($video_metadata->items) || !is_array($video_metadata->items) || !isset($video_metadata->items[0]->contentDetails->duration) || !is_string($video_metadata->items[0]->contentDetails->duration)) {
                         $channel_error .= 'Error: Failed to get data for video #' . strval($i) . '<br />';
                         $i++;
                         continue;
