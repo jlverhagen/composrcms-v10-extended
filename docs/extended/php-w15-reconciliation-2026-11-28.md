@@ -1,6 +1,20 @@
 # W15 selected-addon reconciliation, 2026-11-28
 
-## Current update - World Regions (2026-12-05, America/Chicago)
+## Current update - YouTube Channel; alphabetical cursor at end (2026-12-05, America/Chicago)
+
+YouTube Channel #248 retained with one production PHP block correction and one style-template fix. Numeric controls normalized; empty/error channel name initialized; API item collections guarded before indexing; malformed/nonpublic rows, invalid durations and optional metadata handled; all thumbnail slots gain defined URL/dimension fallbacks. Native embed-policy condition corrected. Current APIv3 supported as documented by Google, but no live API request performed; larger API/transport/key/cache/quota/rendering/security/full-duration/license work remains #247.
+
+Full final automatic run47560117442 passes PHP8.2.36/8.3.37/8.4.28/8.5.13:3,012assertions/400fixture cases (1,344block assertions/252cases plus1,668native Tempcode assertions/148cases),24PHP syntax checks,16GIF/PNG decodes. Previous source reproduces128failed cases:108block failures including76native PHP diagnostics and32thumbnail-contract failures, plus20template contract/rendering failures. Four identical12-payload TARs SHA256d8a16769d2a568d22d0e89974aae156c98cf6106c600601db0720762c0e7a78e match source; PHP8.2 target identity matches unsigned102-addon /4,749payload candidate (6selection tests).
+
+Actual block/registry/config and exact Core float formatter with native PHP JSON/date/DateTime/DateInterval/regex/arithmetic; only namespace HTTP stream redirected to synthetic v3 responses. Config reads/legacy-option deletion and template calls captured. Actual Core Tempcode/compiler/symbols evaluate addon main/style templates with named Comcode/date/admin environment; IMG uses Core fallback paths, no actual theme-image lookup. No real API/key/quota/HTTP/CMS/bootstrap/cache/Comcode/install/FPM/browser/player/iframe/privacy/security/visual/full ISO duration acceptance. Existing day/long-duration display bugs, raw query/key handling, cache omissions, duplicate style/star/HTML/timestamp/Comcode behavior preserved #247. No real configuration/key deletion.
+
+Superseded runs47559577605 and47559748372 failed a synthetic-entry fixture parse error; the latter added the native formatter but retained that parse error. Neither is acceptance. Run47559828187 then exposed the remaining production object-as-array item access, corrected with collection guards and new channel/video regression cases. Final source above passes initially; no failed run silently accepted. Existing full suite including RSA passes, but earlier intermittent RSA failures #188 remain unexplained; no crypto fix.
+
+Tested Core da275434f1a286a5c72b755939852e0002897090; Hub 42bfc3676a2bcbec4062a72705c6aa3bea75c130; PR108 merged 46123c099ba48f8221e3fee27d9469284d1931a3 with Hub main/audit/local synchronized. Evidence php-w15-youtube-channel-2026-12-05.json. Pending78production PHP paths/77selection additions plus earlier audio/PDF-viewer fixes and YouTube template fix. All owner exclusions enforced. No VPS/user-data/real configuration/deletion/deployment/release/signing/alpha.26 changes.
+
+Alphabetical registry cursor reached its end, not overall W15 acceptance. No next alphabetical addon; next step is complete registry reconciliation against reviewed/excluded/deferred scope, then consolidated release and live acceptance planning. W15 remains incomplete; fixture results do not establish installed CMS/FPM/browser/provider acceptance.
+
+## Previous update - World Regions (2026-12-05, America/Chicago)
 
 World Regions #246 retained with two production symbol guards: unknown state code/name results normalize from null to empty string before Core escaping. Low-level nullable lookup APIs, region data, location selection and CPF definitions remain unchanged; larger data/selection/profile migration lifecycle #245 stays open.
 

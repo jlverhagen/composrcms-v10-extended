@@ -1,0 +1,719 @@
+{
+  "date": "2026-12-05",
+  "addon": "youtube_channel_integration_block",
+  "audit_issue": 248,
+  "followup_issue": 247,
+  "status": "bounded_native_php_tempcode_pass_with_guards",
+  "changed_production_payloads": [
+    "sources_custom/blocks/youtube_channel.php",
+    "themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL_STYLE.tpl"
+  ],
+  "verification": {
+    "core_commit": "da275434f1a286a5c72b755939852e0002897090",
+    "hub_commit": "42bfc3676a2bcbec4062a72705c6aa3bea75c130",
+    "hub_merge_commit": "46123c099ba48f8221e3fee27d9469284d1931a3",
+    "hub_pr": 108,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47560117442",
+    "trigger": "automatic PR; full matrix; initial attempt for final corrected source",
+    "conclusion": "success",
+    "php_block_assertions_total": 1344,
+    "native_tempcode_assertions_total": 1668,
+    "total_assertions": 3012,
+    "block_fixture_cases_total": 252,
+    "tempcode_fixture_cases_total": 148,
+    "total_fixture_cases": 400,
+    "php_syntax_checks_total": 24,
+    "image_decodes_total": 16,
+    "baseline_block_failures_total": 108,
+    "baseline_native_php_failures_total": 76,
+    "baseline_thumbnail_contract_failures_total": 32,
+    "baseline_template_contract_and_rendering_failures_total": 20,
+    "baseline_all_failures_total": 128,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 336,
+        "cases": 63,
+        "failures": [],
+        "render_vectors": 60,
+        "limits": "Actual block/registry/config and exact Core float formatter; native PHP JSON/date/DateInterval/regex/string/arithmetic. Only namespace file_get_contents redirected to captured synthetic API v3 responses; no live HTTP/API key/quota. Config reads/deletion and Tempcode calls captured. No real CMS/bootstrap/cache/Comcode/install/FPM/browser/provider/credential/security/visual/full ISO duration acceptance; larger work #247.",
+        "native_tempcode": {
+          "php": "8.2.36",
+          "assertions": 417,
+          "cases": 37,
+          "failures": [],
+          "limits": "Actual Core Tempcode/compiler/symbols and addon main/style templates; named config/language/charset/loader/Comcode/date/admin services. IMG uses Core fallback paths, no actual theme-image resolution. No real Comcode/date locale/CMS/bootstrap/provider/player/iframe/browser/CSS/media/security/visual acceptance. Existing duplicate styles/star rounding/HTML/data output remain #247."
+        },
+        "baseline_failures": [
+          {
+            "case": "empty playlist",
+            "error": "ErrorException: Undefined variable $channel_name"
+          },
+          {
+            "case": "failed transport playlistItems",
+            "error": "ErrorException: Undefined variable $channel_name"
+          },
+          {
+            "case": "numeric start_video nonsense",
+            "error": "TypeError: Unsupported operand types: string - int"
+          },
+          {
+            "case": "numeric show_player nonsense",
+            "error": "TypeError: Unsupported operand types: string + string"
+          },
+          {
+            "case": "numeric thumbnail 2.5",
+            "error": "ErrorException: Undefined array key \"2.5\""
+          },
+          {
+            "case": "malformed row 0",
+            "error": "ErrorException: Attempt to read property \"status\" on null"
+          },
+          {
+            "case": "malformed row 1",
+            "error": "ErrorException: Attempt to read property \"status\" on array"
+          },
+          {
+            "case": "malformed row 2",
+            "error": "ErrorException: Undefined property: stdClass::$status"
+          },
+          {
+            "case": "malformed row 3",
+            "error": "ErrorException: Attempt to read property \"publishedAt\" on array"
+          },
+          {
+            "case": "non-array items",
+            "error": "Error: Cannot use object of type stdClass as array"
+          },
+          {
+            "case": "non-array channels",
+            "error": "Error: Cannot use object of type stdClass as array"
+          },
+          {
+            "case": "non-array videos",
+            "error": "Error: Cannot use object of type stdClass as array"
+          },
+          {
+            "case": "missing snippet publishedAt",
+            "error": "ErrorException: Undefined property: stdClass::$publishedAt"
+          },
+          {
+            "case": "missing snippet thumbnails",
+            "error": "ErrorException: Undefined property: stdClass::$thumbnails"
+          },
+          {
+            "case": "sparse thumbnail 0",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 1",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 2",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 3",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 4",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 5",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 6",
+            "error": "RuntimeException: selected thumbnail populated"
+          },
+          {
+            "case": "sparse thumbnail 7",
+            "error": "RuntimeException: selected thumbnail populated"
+          },
+          {
+            "case": "invalid duration 0",
+            "error": "ErrorException: Undefined array key 2"
+          },
+          {
+            "case": "invalid duration 1",
+            "error": "ErrorException: Undefined array key 2"
+          },
+          {
+            "case": "invalid duration 3",
+            "error": "TypeError: preg_match_all(): Argument #2 ($subject) must be of type string, array given"
+          },
+          {
+            "case": "missing status/statistics",
+            "error": "ErrorException: Undefined property: stdClass::$status"
+          },
+          {
+            "case": "malformed statistics",
+            "error": "TypeError: Unsupported operand types: string + array"
+          }
+        ],
+        "baseline_template_failures": [
+          {
+            "case": "embed condition contract",
+            "error": "RuntimeException: malformed embed condition corrected"
+          },
+          {
+            "case": "style [1,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          },
+          {
+            "case": "style [2,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          },
+          {
+            "case": "style [3,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          },
+          {
+            "case": "style [4,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          }
+        ],
+        "image_decodes": 4,
+        "core_commit": "da275434f1a286a5c72b755939852e0002897090",
+        "snapshot_mtime_epoch": 1796499096,
+        "syntax_checks": 6,
+        "package_payloads": 12,
+        "changed_payloads": [
+          "sources_custom/blocks/youtube_channel.php",
+          "themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL_STYLE.tpl"
+        ],
+        "package_sha256": "d8a16769d2a568d22d0e89974aae156c98cf6106c600601db0720762c0e7a78e",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 336,
+        "cases": 63,
+        "failures": [],
+        "render_vectors": 60,
+        "limits": "Actual block/registry/config and exact Core float formatter; native PHP JSON/date/DateInterval/regex/string/arithmetic. Only namespace file_get_contents redirected to captured synthetic API v3 responses; no live HTTP/API key/quota. Config reads/deletion and Tempcode calls captured. No real CMS/bootstrap/cache/Comcode/install/FPM/browser/provider/credential/security/visual/full ISO duration acceptance; larger work #247.",
+        "native_tempcode": {
+          "php": "8.3.37",
+          "assertions": 417,
+          "cases": 37,
+          "failures": [],
+          "limits": "Actual Core Tempcode/compiler/symbols and addon main/style templates; named config/language/charset/loader/Comcode/date/admin services. IMG uses Core fallback paths, no actual theme-image resolution. No real Comcode/date locale/CMS/bootstrap/provider/player/iframe/browser/CSS/media/security/visual acceptance. Existing duplicate styles/star rounding/HTML/data output remain #247."
+        },
+        "baseline_failures": [
+          {
+            "case": "empty playlist",
+            "error": "ErrorException: Undefined variable $channel_name"
+          },
+          {
+            "case": "failed transport playlistItems",
+            "error": "ErrorException: Undefined variable $channel_name"
+          },
+          {
+            "case": "numeric start_video nonsense",
+            "error": "TypeError: Unsupported operand types: string - int"
+          },
+          {
+            "case": "numeric show_player nonsense",
+            "error": "TypeError: Unsupported operand types: string + string"
+          },
+          {
+            "case": "numeric thumbnail 2.5",
+            "error": "ErrorException: Undefined array key \"2.5\""
+          },
+          {
+            "case": "malformed row 0",
+            "error": "ErrorException: Attempt to read property \"status\" on null"
+          },
+          {
+            "case": "malformed row 1",
+            "error": "ErrorException: Attempt to read property \"status\" on array"
+          },
+          {
+            "case": "malformed row 2",
+            "error": "ErrorException: Undefined property: stdClass::$status"
+          },
+          {
+            "case": "malformed row 3",
+            "error": "ErrorException: Attempt to read property \"publishedAt\" on array"
+          },
+          {
+            "case": "non-array items",
+            "error": "Error: Cannot use object of type stdClass as array"
+          },
+          {
+            "case": "non-array channels",
+            "error": "Error: Cannot use object of type stdClass as array"
+          },
+          {
+            "case": "non-array videos",
+            "error": "Error: Cannot use object of type stdClass as array"
+          },
+          {
+            "case": "missing snippet publishedAt",
+            "error": "ErrorException: Undefined property: stdClass::$publishedAt"
+          },
+          {
+            "case": "missing snippet thumbnails",
+            "error": "ErrorException: Undefined property: stdClass::$thumbnails"
+          },
+          {
+            "case": "sparse thumbnail 0",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 1",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 2",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 3",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 4",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 5",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 6",
+            "error": "RuntimeException: selected thumbnail populated"
+          },
+          {
+            "case": "sparse thumbnail 7",
+            "error": "RuntimeException: selected thumbnail populated"
+          },
+          {
+            "case": "invalid duration 0",
+            "error": "ErrorException: Undefined array key 2"
+          },
+          {
+            "case": "invalid duration 1",
+            "error": "ErrorException: Undefined array key 2"
+          },
+          {
+            "case": "invalid duration 3",
+            "error": "TypeError: preg_match_all(): Argument #2 ($subject) must be of type string, array given"
+          },
+          {
+            "case": "missing status/statistics",
+            "error": "ErrorException: Undefined property: stdClass::$status"
+          },
+          {
+            "case": "malformed statistics",
+            "error": "TypeError: Unsupported operand types: string + array"
+          }
+        ],
+        "baseline_template_failures": [
+          {
+            "case": "embed condition contract",
+            "error": "RuntimeException: malformed embed condition corrected"
+          },
+          {
+            "case": "style [1,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          },
+          {
+            "case": "style [2,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          },
+          {
+            "case": "style [3,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          },
+          {
+            "case": "style [4,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          }
+        ],
+        "image_decodes": 4,
+        "core_commit": "da275434f1a286a5c72b755939852e0002897090",
+        "snapshot_mtime_epoch": 1796499096,
+        "syntax_checks": 6,
+        "package_payloads": 12,
+        "changed_payloads": [
+          "sources_custom/blocks/youtube_channel.php",
+          "themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL_STYLE.tpl"
+        ],
+        "package_sha256": "d8a16769d2a568d22d0e89974aae156c98cf6106c600601db0720762c0e7a78e",
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 336,
+        "cases": 63,
+        "failures": [],
+        "render_vectors": 60,
+        "limits": "Actual block/registry/config and exact Core float formatter; native PHP JSON/date/DateInterval/regex/string/arithmetic. Only namespace file_get_contents redirected to captured synthetic API v3 responses; no live HTTP/API key/quota. Config reads/deletion and Tempcode calls captured. No real CMS/bootstrap/cache/Comcode/install/FPM/browser/provider/credential/security/visual/full ISO duration acceptance; larger work #247.",
+        "native_tempcode": {
+          "php": "8.4.28",
+          "assertions": 417,
+          "cases": 37,
+          "failures": [],
+          "limits": "Actual Core Tempcode/compiler/symbols and addon main/style templates; named config/language/charset/loader/Comcode/date/admin services. IMG uses Core fallback paths, no actual theme-image resolution. No real Comcode/date locale/CMS/bootstrap/provider/player/iframe/browser/CSS/media/security/visual acceptance. Existing duplicate styles/star rounding/HTML/data output remain #247."
+        },
+        "baseline_failures": [
+          {
+            "case": "empty playlist",
+            "error": "ErrorException: Undefined variable $channel_name"
+          },
+          {
+            "case": "failed transport playlistItems",
+            "error": "ErrorException: Undefined variable $channel_name"
+          },
+          {
+            "case": "numeric start_video nonsense",
+            "error": "TypeError: Unsupported operand types: string - int"
+          },
+          {
+            "case": "numeric show_player nonsense",
+            "error": "TypeError: Unsupported operand types: string + string"
+          },
+          {
+            "case": "numeric thumbnail 2.5",
+            "error": "ErrorException: Undefined array key \"2.5\""
+          },
+          {
+            "case": "malformed row 0",
+            "error": "ErrorException: Attempt to read property \"status\" on null"
+          },
+          {
+            "case": "malformed row 1",
+            "error": "ErrorException: Attempt to read property \"status\" on array"
+          },
+          {
+            "case": "malformed row 2",
+            "error": "ErrorException: Undefined property: stdClass::$status"
+          },
+          {
+            "case": "malformed row 3",
+            "error": "ErrorException: Attempt to read property \"publishedAt\" on array"
+          },
+          {
+            "case": "non-array items",
+            "error": "Error: Cannot use object of type stdClass as array"
+          },
+          {
+            "case": "non-array channels",
+            "error": "Error: Cannot use object of type stdClass as array"
+          },
+          {
+            "case": "non-array videos",
+            "error": "Error: Cannot use object of type stdClass as array"
+          },
+          {
+            "case": "missing snippet publishedAt",
+            "error": "ErrorException: Undefined property: stdClass::$publishedAt"
+          },
+          {
+            "case": "missing snippet thumbnails",
+            "error": "ErrorException: Undefined property: stdClass::$thumbnails"
+          },
+          {
+            "case": "sparse thumbnail 0",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 1",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 2",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 3",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 4",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 5",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 6",
+            "error": "RuntimeException: selected thumbnail populated"
+          },
+          {
+            "case": "sparse thumbnail 7",
+            "error": "RuntimeException: selected thumbnail populated"
+          },
+          {
+            "case": "invalid duration 0",
+            "error": "ErrorException: Undefined array key 2"
+          },
+          {
+            "case": "invalid duration 1",
+            "error": "ErrorException: Undefined array key 2"
+          },
+          {
+            "case": "invalid duration 3",
+            "error": "TypeError: preg_match_all(): Argument #2 ($subject) must be of type string, array given"
+          },
+          {
+            "case": "missing status/statistics",
+            "error": "ErrorException: Undefined property: stdClass::$status"
+          },
+          {
+            "case": "malformed statistics",
+            "error": "TypeError: Unsupported operand types: string + array"
+          }
+        ],
+        "baseline_template_failures": [
+          {
+            "case": "embed condition contract",
+            "error": "RuntimeException: malformed embed condition corrected"
+          },
+          {
+            "case": "style [1,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          },
+          {
+            "case": "style [2,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          },
+          {
+            "case": "style [3,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          },
+          {
+            "case": "style [4,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          }
+        ],
+        "image_decodes": 4,
+        "core_commit": "da275434f1a286a5c72b755939852e0002897090",
+        "snapshot_mtime_epoch": 1796499096,
+        "syntax_checks": 6,
+        "package_payloads": 12,
+        "changed_payloads": [
+          "sources_custom/blocks/youtube_channel.php",
+          "themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL_STYLE.tpl"
+        ],
+        "package_sha256": "d8a16769d2a568d22d0e89974aae156c98cf6106c600601db0720762c0e7a78e",
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 336,
+        "cases": 63,
+        "failures": [],
+        "render_vectors": 60,
+        "limits": "Actual block/registry/config and exact Core float formatter; native PHP JSON/date/DateInterval/regex/string/arithmetic. Only namespace file_get_contents redirected to captured synthetic API v3 responses; no live HTTP/API key/quota. Config reads/deletion and Tempcode calls captured. No real CMS/bootstrap/cache/Comcode/install/FPM/browser/provider/credential/security/visual/full ISO duration acceptance; larger work #247.",
+        "native_tempcode": {
+          "php": "8.5.13",
+          "assertions": 417,
+          "cases": 37,
+          "failures": [],
+          "limits": "Actual Core Tempcode/compiler/symbols and addon main/style templates; named config/language/charset/loader/Comcode/date/admin services. IMG uses Core fallback paths, no actual theme-image resolution. No real Comcode/date locale/CMS/bootstrap/provider/player/iframe/browser/CSS/media/security/visual acceptance. Existing duplicate styles/star rounding/HTML/data output remain #247."
+        },
+        "baseline_failures": [
+          {
+            "case": "empty playlist",
+            "error": "ErrorException: Undefined variable $channel_name"
+          },
+          {
+            "case": "failed transport playlistItems",
+            "error": "ErrorException: Undefined variable $channel_name"
+          },
+          {
+            "case": "numeric start_video nonsense",
+            "error": "TypeError: Unsupported operand types: string - int"
+          },
+          {
+            "case": "numeric show_player nonsense",
+            "error": "TypeError: Unsupported operand types: string + string"
+          },
+          {
+            "case": "numeric thumbnail 2.5",
+            "error": "ErrorException: Undefined array key \"2.5\""
+          },
+          {
+            "case": "malformed row 0",
+            "error": "ErrorException: Attempt to read property \"status\" on null"
+          },
+          {
+            "case": "malformed row 1",
+            "error": "ErrorException: Attempt to read property \"status\" on array"
+          },
+          {
+            "case": "malformed row 2",
+            "error": "ErrorException: Undefined property: stdClass::$status"
+          },
+          {
+            "case": "malformed row 3",
+            "error": "ErrorException: Attempt to read property \"publishedAt\" on array"
+          },
+          {
+            "case": "non-array items",
+            "error": "Error: Cannot use object of type stdClass as array"
+          },
+          {
+            "case": "non-array channels",
+            "error": "Error: Cannot use object of type stdClass as array"
+          },
+          {
+            "case": "non-array videos",
+            "error": "Error: Cannot use object of type stdClass as array"
+          },
+          {
+            "case": "missing snippet publishedAt",
+            "error": "ErrorException: Undefined property: stdClass::$publishedAt"
+          },
+          {
+            "case": "missing snippet thumbnails",
+            "error": "ErrorException: Undefined property: stdClass::$thumbnails"
+          },
+          {
+            "case": "sparse thumbnail 0",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 1",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 2",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 3",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 4",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 5",
+            "error": "RuntimeException: all widths normalized"
+          },
+          {
+            "case": "sparse thumbnail 6",
+            "error": "RuntimeException: selected thumbnail populated"
+          },
+          {
+            "case": "sparse thumbnail 7",
+            "error": "RuntimeException: selected thumbnail populated"
+          },
+          {
+            "case": "invalid duration 0",
+            "error": "ErrorException: Undefined array key 2"
+          },
+          {
+            "case": "invalid duration 1",
+            "error": "ErrorException: Undefined array key 2"
+          },
+          {
+            "case": "invalid duration 3",
+            "error": "TypeError: preg_match_all(): Argument #2 ($subject) must be of type string, array given"
+          },
+          {
+            "case": "missing status/statistics",
+            "error": "ErrorException: Undefined property: stdClass::$status"
+          },
+          {
+            "case": "malformed statistics",
+            "error": "TypeError: Unsupported operand types: string + array"
+          }
+        ],
+        "baseline_template_failures": [
+          {
+            "case": "embed condition contract",
+            "error": "RuntimeException: malformed embed condition corrected"
+          },
+          {
+            "case": "style [1,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          },
+          {
+            "case": "style [2,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          },
+          {
+            "case": "style [3,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          },
+          {
+            "case": "style [4,true,false,true]",
+            "error": "RuntimeException: native embed policy condition"
+          }
+        ],
+        "image_decodes": 4,
+        "core_commit": "da275434f1a286a5c72b755939852e0002897090",
+        "snapshot_mtime_epoch": 1796499096,
+        "syntax_checks": 6,
+        "package_payloads": 12,
+        "changed_payloads": [
+          "sources_custom/blocks/youtube_channel.php",
+          "themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL_STYLE.tpl"
+        ],
+        "package_sha256": "d8a16769d2a568d22d0e89974aae156c98cf6106c600601db0720762c0e7a78e",
+        "published": false
+      }
+    ],
+    "full_candidate": {
+      "addons": 102,
+      "payloads": 4749,
+      "selection_tests": 6,
+      "catalogue_sha256": "bb9a49284c21a7b0d8585756738bd3d4d76a453c94635ec4427c05ed320c908a",
+      "signed": false
+    },
+    "package_payloads": 12,
+    "package_sha256": "d8a16769d2a568d22d0e89974aae156c98cf6106c600601db0720762c0e7a78e",
+    "superseded_runs": [
+      {
+        "run_id": 47559577605,
+        "accepted": false,
+        "reason": "Synthetic entry fixture had an extra closing parenthesis; no PHP probe execution."
+      },
+      {
+        "run_id": 47559748372,
+        "accepted": false,
+        "reason": "Formatter dependency was added, but the same entry-fixture parse error remained; no acceptance."
+      },
+      {
+        "run_id": 47559828187,
+        "accepted": false,
+        "reason": "Regression test exposed remaining production stdClass items indexed before collection guard. Added channel/playlist/video collection guards and endpoint regression cases."
+      }
+    ]
+  },
+  "provider_references": [
+    "https://developers.google.com/youtube/data/reference/rest/v3/channels/list",
+    "https://developers.google.com/youtube/data/reference/rest/v3/videos"
+  ],
+  "limits": "Actual block/registry/config and exact Core float formatter; native PHP JSON/date/DateInterval/regex/string/arithmetic. Only namespace file_get_contents redirected to captured synthetic API v3 responses; no live HTTP/API key/quota. Config reads/deletion and Tempcode calls captured. No real CMS/bootstrap/cache/Comcode/install/FPM/browser/provider/credential/security/visual/full ISO duration acceptance; larger work #247.",
+  "template_limits": "Actual Core Tempcode/compiler/symbols and addon main/style templates; named config/language/charset/loader/Comcode/date/admin services. IMG uses Core fallback paths, no actual theme-image resolution. No real Comcode/date locale/CMS/bootstrap/provider/player/iframe/browser/CSS/media/security/visual acceptance. Existing duplicate styles/star rounding/HTML/data output remain #247.",
+  "scope": "Native JSON/date/DateTime/DateInterval/regex/arithmetic, actual block/config/registry and exact Core float formatter with only namespace HTTP stream redirected to synthetic v3 responses; captured config deletion and template services. Actual Core Tempcode/compiler/symbols evaluate addon templates with named Comcode/date/admin environment. Pillow decodes existing3GIF/1PNG per runtime. No real API/credential/quota/stream-wrapper/CMS/cache/Comcode/install/FPM/browser/player/media/security/privacy/visual/full ISO duration acceptance.",
+  "preserved_behavior": "API v3 retained. Existing raw query/key handling, cache identity omissions, long/day duration display bugs, duplicate style/star/HTML/timestamp/Comcode handling and source/license policy remain #247. No real configuration/key/legacy-option deletion.",
+  "publication": {
+    "reviewed_addons": 102,
+    "reviewed_payloads": 4749,
+    "production_php_paths_pending": 78,
+    "selection_additions_pending": 77,
+    "additional_pending_template_fixes": [
+      "earlier audio dependency template",
+      "YouTube embed-policy condition"
+    ],
+    "additional_pending_javascript_fix": "earlier PDF viewer JavaScript fix",
+    "signed": false,
+    "alpha26_assets_unchanged": true
+  },
+  "next_untested_registry_addon": null,
+  "registry_cursor_status": "alphabetical cursor reached end; complete registry reconciliation still required",
+  "next_audit_step": "Reconcile all optional registry entries against reviewed, excluded and deferred scope; consolidate release and live acceptance queue. W15 overall remains incomplete.",
+  "operations": "No VPS/real API keys/configuration/user data/deletion/deployment/release/signing/alpha.26 changes. All owner exclusions enforced. Full existing suite including RSA passes this run, but earlier intermittent failures #188 remain unexplained; no crypto fix."
+}
