@@ -1,3 +1,13 @@
+## Current update - inventory and pilot catalogues (2026-12-05, America/Chicago)
+
+Full optional registry reconciliation: **118 hooks =102 reviewed +13 owner exclusions +1 deferred mobile SDK (#129) +2 uncovered hooks (#250)**. Evidence `php-w15-inventory-reconciliation-2026-12-05.json`. The next uncovered addon is `community_billboard`, then `composer`; the earlier alphabetical-end note is superseded as a completion indicator. Reviewed count remains102 /4,749payloads.
+
+Owner requested pilot catalogue synchronization and repository dropdown (#249). Core implementation `1e9f9d3097ec788f4be514f8ac17d24449a1ea98` is deployed on the closed site: default GitHub pilot, explicit mirror selection and matching download selector verified live. Seven focused tests each pass on native PHP8.2.36/8.3.37/8.4.28/8.5.13; eight syntax checks pass using explicit executables. An earlier shell alias made version/lint headings report8.5 repeatedly; corrected exact-executable run retained as `browser-tests-exact.log`, while Python subprocesses use each explicit PATH.
+
+Three obsolete test registrations (`test-fixture`, `fixture-two`, `handoff-smoke`) contain expired initial fixtures. Removed only their browser configuration entries with recoverable backup under `/root/composr-catalogue-refresh-20261205/before-browser-deploy`. All fixture files, trust/high-water records and CMS user data retained. Initial preflight assumed absent manifests, found a retained fixture file, and aborted before changing live files; follow-up confirmed expiry before the configuration change. All seven exact enforcement hashes pass after guarded deployment.
+
+Hub PR109 expands publication: full PHP matrix gates immutable addon prerelease; operator verifies exact current reviewed Core pin/membership, GitHub asset hashes, TAR identities and advertised remote bytes before signing/approving both existing pilot identities. Existing keys/pins retained; old renewal merely preserved four entries. Initial full run47572507681 passed; expanded run47573282275 is in progress at this checkpoint. New operator settings are prepared but no102-entry catalogue is yet published/approved, no timer replacement yet verified. Both pilots still display4 until publication completes. No alpha.26 asset replacement or addon installation/uninstall/provider acceptance.
+
 # W15 audit handoff - 2026-12-02
 
 ## Current update - YouTube Channel; alphabetical cursor at end (2026-12-05, America/Chicago)

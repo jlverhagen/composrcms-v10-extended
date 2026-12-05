@@ -2075,7 +2075,7 @@
           "limits": "Actual block/registry/config and exact Core float formatter; native PHP JSON/date/DateInterval/regex/string/arithmetic. Only namespace file_get_contents redirected to captured synthetic API v3 responses; no live HTTP/API key/quota. Config reads/deletion and Tempcode calls captured. No real CMS/bootstrap/cache/Comcode/install/FPM/browser/provider/credential/security/visual/full ISO duration acceptance; larger work #247. Actual Core Tempcode/compiler/symbols and addon main/style templates; named config/language/charset/loader/Comcode/date/admin services. IMG uses Core fallback paths, no actual theme-image resolution. No real Comcode/date locale/CMS/bootstrap/provider/player/iframe/browser/CSS/media/security/visual acceptance. Existing duplicate styles/star rounding/HTML/data output remain #247."
         }
       },
-      "next_untested_registry_addon": null,
+      "next_untested_registry_addon": "community_billboard",
       "maintenance_decisions_pending": {},
       "owner_exclusions": {
         "stress_test": {
@@ -2132,8 +2132,9 @@
           "compatibility_accepted": false
         }
       },
-      "registry_cursor_status": "alphabetical cursor reached end; full registry reconciliation pending",
-      "next_audit_step": "Reconcile all optional registry entries against reviewed/excluded/deferred scope; consolidate release/live acceptance queue. Overall W15 remains incomplete."
+      "registry_cursor_status": "Full optional registry reconciliation: 118 hooks =102 reviewed +13 owner exclusions +1 deferred (#129) +2 uncovered (#250). Alphabetic end was not complete coverage.",
+      "next_audit_step": "Complete pilot catalogue synchronization (#249), then audit uncovered community_billboard and composer (#250), retain composr_mobile_sdk deferred (#129), then consolidate release/live acceptance queue.",
+      "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json"
     },
     {
       "id": "W16",
