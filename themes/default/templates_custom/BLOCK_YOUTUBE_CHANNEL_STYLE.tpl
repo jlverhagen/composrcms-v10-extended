@@ -10,7 +10,7 @@
         {+START,IF,{$NOT,{NOTHUMBPLAYER}}}
             {$SET,nothumbplayer,0}
         {+END}
-        {+START,IF,($EQ,{EMBED_ALLOWED},1}}
+        {+START,IF,{$EQ,{EMBED_ALLOWED},1}}
             {+START,IF,{$AND,{SHOWPLAYER},{$NOT,{EMBEDPLAYER_ALLOWED}}}}
                 {$SET,nothumbplayer,1}
                 {$SET,showplayer,0}
