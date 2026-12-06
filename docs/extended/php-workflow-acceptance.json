@@ -972,17 +972,20 @@
         "browser_bookmarks": {
           "issue": 115,
           "evidence": "php-w15-browser-bookmarks-2026-11-29.json",
-          "status": "bounded_isolated_export_php_pass_no_source_change",
+          "status": "bounded_installed_php82_85_native_export_and_debug_controller_pass",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "queue unchanged reviewed entry37 in next consolidated Hub build",
-          "limits": "CLI with synthetic sitemap/URL/Tempcode only; no installed CMS/database/FPM/native HTTP attachment header validation. No full sitemap hook/provider coverage, real CMS permission enforcement, browser import or live sitemap acceptance. Debug and non-debug branches run under CLI; attachment headers not observable/asserted here."
+          "publication": "Signed Hub alpha101 three-file package installed and exactly matches reviewed source; no source change/republish",
+          "limits": "Actual unchanged minimodule/native CMS/FPM sitemap/headers through exit, native escaping/recursive renderer fixtures, eight normal/debug processes and eight debug-controller observations. One navigation timeout followed by expected output and successful refresh. Native attachment headers observed in-process before probe response normalization; no raw attachment download/browser import or full permission/login matrix. Zero PHP diagnostics; one Apache switch-window backend pair retained.",
+          "installed_evidence": "php-w15-browser-bookmarks-installed-2026-12-06.json",
+          "installed_checks": 116,
+          "installed_debug_page_reads": 8
         },
         "browser_detect": {
           "issue": 117,
@@ -2176,7 +2179,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue bounded installed workflows with browser_bookmarks. Core #260 still has three queued paths for next consolidated release/Bantr installed retest. Preserve existing data, owned fixture accounts/topics/bookings, disabled bookables and Bantr random cron pause. Registry118-hook inventory stays complete.",
+      "next_audit_step": "Continue installed workflows with browser_detect. Core #260 three paths/Bantr #113 still await consolidated release and installed retest. Preserve existing data and retained fixtures; Bantr random cron stays paused. Registry118-hook component/package inventory stays complete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2211,7 +2214,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "browser_bookmarks"
+      "installed_acceptance_next_addon": "browser_detect"
     },
     {
       "id": "W16",
