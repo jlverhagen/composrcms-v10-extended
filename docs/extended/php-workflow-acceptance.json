@@ -1051,17 +1051,21 @@
         "calendar_from_6am": {
           "issue": 121,
           "evidence": "php-w15-calendar-from-6am-2026-11-30.json",
-          "status": "bounded_native_cms_tempcode_php_pass_no_source_change",
+          "status": "bounded_installed_native_templates_calendar_controller_php82_85_pass",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "queue unchanged reviewed entry41 in next consolidated Hub build",
-          "limits": "Real CMS Tempcode execution on CLI only, with synthetic data; no installed Calendar addon/event database workflow or FPM/browser rendering claim. The Calendar dependency is absent on site; bootstrap/shared-date template fixtures do not establish full addon installation or page routing. Strict diagnostics apply after CMS bootstrap, not blanket site bootstrap acceptance. Week start/mobile behavior uses current site environment; not every mobile/theme/week-start permutation. Site closed flag rechecked; installed release bytes/FPM version not freshly established by these CLI runs."
+          "publication": "Signed Hub alpha101 five-payload package exactly matches installed reviewed source; no new fix or republish",
+          "limits": "69 final native CMS/Tempcode/Calendar checks per FPM runtime,27 installed-template cases/version,32 real native-SU day/week quiet/overnight page reads. Quiet18rows/6am, overnight23rows/1am. Two owned unvalidated private events retained for member7. No member/category permission changes. Source-module loader and browser locator harness mistakes corrected outside final acceptance; one catalogue navigation timeout outside matrix. Zero matrix PHP diagnostics; two Apache backend pairs retained. Core #261 test-only transport adapter used. No ordinary credentials/POST/CSRF/privacy/all-themes/week-start/mobile/DST/recurrence/provider/notification/concurrency/uninstall/restore acceptance.",
+          "installed_evidence": "php-w15-calendar-from-6am-installed-2026-12-06.json",
+          "installed_checks": 276,
+          "installed_page_observations": 32,
+          "installed_new_production_source_changes": 0
         },
         "challengr": {
           "issue": 122,
@@ -2228,7 +2232,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "calendar_from_6am"
+      "installed_acceptance_next_addon": "challengr"
     },
     {
       "id": "W16",
