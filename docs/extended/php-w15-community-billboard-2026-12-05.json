@@ -1,0 +1,418 @@
+{
+  "date": "2026-12-05",
+  "timezone": "America/Chicago",
+  "addon": "community_billboard",
+  "audit_issue": 253,
+  "followup_issue": 252,
+  "status": "bounded_native_sqlite_tempcode_and_package_pass_with_guards",
+  "changed_production_payloads": [
+    "sources_custom/hooks/systems/symbols/COMMUNITY_BILLBOARD.php",
+    "sources_custom/hooks/modules/pointstore/community_billboard.php"
+  ],
+  "fixes": [
+    "Return configured system fallback on suppressed null query result before count(); do not cache database failure.",
+    "Require positive final purchase duration before points lookup, row insertion, charge or notification, matching preview."
+  ],
+  "verification": {
+    "core_commit": "dd51836f43ce761fd51a037e2067f5ab8a997538",
+    "hub_commit": "0c36f4d654c88c440727a7623005cad1c8b83088",
+    "hub_pr": 115,
+    "actions_run": 47587568889,
+    "native_vps_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 620,
+        "cases": 106,
+        "failures": [],
+        "stderr": ""
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 620,
+        "cases": 106,
+        "failures": [],
+        "stderr": ""
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 620,
+        "cases": 106,
+        "failures": [],
+        "stderr": ""
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 620,
+        "cases": 106,
+        "failures": [],
+        "stderr": ""
+      }
+    ],
+    "native_vps_package_preflight": {
+      "accepted": false,
+      "historical_regression_controls_passed_on_php": "8.2.36",
+      "blocked_after_syntax_checks": "Python3.11 operator environment has no Pillow; PNG/TAR checks delegated to existing isolated Actions image, no system dependency installation."
+    },
+    "superseded_actions_run": {
+      "id": 47587433367,
+      "accepted": false,
+      "reason": "Selection test still expected102; updated to103 and explicitly asserts Community Billboard membership. Corrected-head full matrix runs47587568889."
+    },
+    "conclusion": "success",
+    "hub_merge_commit": "8428d38b028f54eab075d2d06b87483c17dcdb7e",
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47587568889",
+    "php_assertions_total": 2480,
+    "fixture_cases_total": 424,
+    "php_syntax_checks_total": 52,
+    "native_png_decodes_total": 8,
+    "baseline_failed_cases_total": 56,
+    "baseline_native_count_null_typeerror_cases_total": 8,
+    "baseline_invalid_duration_contract_failures_total": 48,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 620,
+        "cases": 106,
+        "failures": [],
+        "limits": "Actual addon registry/helpers/symbol/pointstore/admin/config/checklist/import/notification/navigation and four templates; actual Core CRUD/notification parent declarations and Tempcode/compiler/symbols/escaping/number formatting. Owned native PDO SQLite row operations; CMS database, schema migration, translation/Comcode, fields/results/paging, language, points, privilege, cache, notification, URL and lifecycle services named/captured. Seeded native PRNG controls symbol branches. No real CMS/bootstrap/MySQL/permissions/CSRF/provider/notifications/cache persistence/install/FPM/browser/visual/transaction acceptance; queue-label/expiry/pricing/concurrency work252 remains.",
+        "baseline_failures": [
+          {
+            "case": "symbol suppressed query failure 0",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          },
+          {
+            "case": "symbol suppressed query failure 1",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          },
+          {
+            "case": "reject final nonpositive days [-3,false,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-3,false,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-3,true,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-3,true,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,false,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,false,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,true,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,true,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,false,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,false,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,true,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,true,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          }
+        ],
+        "native_image_checks": 2,
+        "core_commit": "dd51836f43ce761fd51a037e2067f5ab8a997538",
+        "snapshot_mtime_epoch": 1796516493,
+        "syntax_checks": 13,
+        "package_payloads": 20,
+        "changed_payloads": [
+          "sources_custom/hooks/systems/symbols/COMMUNITY_BILLBOARD.php",
+          "sources_custom/hooks/modules/pointstore/community_billboard.php"
+        ],
+        "package_sha256": "15206948bb31890938fc46dfd5b6bece0a11605c53227d33625284db8898e41f",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 620,
+        "cases": 106,
+        "failures": [],
+        "limits": "Actual addon registry/helpers/symbol/pointstore/admin/config/checklist/import/notification/navigation and four templates; actual Core CRUD/notification parent declarations and Tempcode/compiler/symbols/escaping/number formatting. Owned native PDO SQLite row operations; CMS database, schema migration, translation/Comcode, fields/results/paging, language, points, privilege, cache, notification, URL and lifecycle services named/captured. Seeded native PRNG controls symbol branches. No real CMS/bootstrap/MySQL/permissions/CSRF/provider/notifications/cache persistence/install/FPM/browser/visual/transaction acceptance; queue-label/expiry/pricing/concurrency work252 remains.",
+        "baseline_failures": [
+          {
+            "case": "symbol suppressed query failure 0",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          },
+          {
+            "case": "symbol suppressed query failure 1",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          },
+          {
+            "case": "reject final nonpositive days [-3,false,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-3,false,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-3,true,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-3,true,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,false,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,false,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,true,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,true,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,false,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,false,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,true,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,true,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          }
+        ],
+        "native_image_checks": 2,
+        "core_commit": "dd51836f43ce761fd51a037e2067f5ab8a997538",
+        "snapshot_mtime_epoch": 1796516493,
+        "syntax_checks": 13,
+        "package_payloads": 20,
+        "changed_payloads": [
+          "sources_custom/hooks/systems/symbols/COMMUNITY_BILLBOARD.php",
+          "sources_custom/hooks/modules/pointstore/community_billboard.php"
+        ],
+        "package_sha256": "15206948bb31890938fc46dfd5b6bece0a11605c53227d33625284db8898e41f",
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 620,
+        "cases": 106,
+        "failures": [],
+        "limits": "Actual addon registry/helpers/symbol/pointstore/admin/config/checklist/import/notification/navigation and four templates; actual Core CRUD/notification parent declarations and Tempcode/compiler/symbols/escaping/number formatting. Owned native PDO SQLite row operations; CMS database, schema migration, translation/Comcode, fields/results/paging, language, points, privilege, cache, notification, URL and lifecycle services named/captured. Seeded native PRNG controls symbol branches. No real CMS/bootstrap/MySQL/permissions/CSRF/provider/notifications/cache persistence/install/FPM/browser/visual/transaction acceptance; queue-label/expiry/pricing/concurrency work252 remains.",
+        "baseline_failures": [
+          {
+            "case": "symbol suppressed query failure 0",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          },
+          {
+            "case": "symbol suppressed query failure 1",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          },
+          {
+            "case": "reject final nonpositive days [-3,false,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-3,false,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-3,true,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-3,true,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,false,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,false,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,true,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,true,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,false,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,false,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,true,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,true,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          }
+        ],
+        "native_image_checks": 2,
+        "core_commit": "dd51836f43ce761fd51a037e2067f5ab8a997538",
+        "snapshot_mtime_epoch": 1796516493,
+        "syntax_checks": 13,
+        "package_payloads": 20,
+        "changed_payloads": [
+          "sources_custom/hooks/systems/symbols/COMMUNITY_BILLBOARD.php",
+          "sources_custom/hooks/modules/pointstore/community_billboard.php"
+        ],
+        "package_sha256": "15206948bb31890938fc46dfd5b6bece0a11605c53227d33625284db8898e41f",
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 620,
+        "cases": 106,
+        "failures": [],
+        "limits": "Actual addon registry/helpers/symbol/pointstore/admin/config/checklist/import/notification/navigation and four templates; actual Core CRUD/notification parent declarations and Tempcode/compiler/symbols/escaping/number formatting. Owned native PDO SQLite row operations; CMS database, schema migration, translation/Comcode, fields/results/paging, language, points, privilege, cache, notification, URL and lifecycle services named/captured. Seeded native PRNG controls symbol branches. No real CMS/bootstrap/MySQL/permissions/CSRF/provider/notifications/cache persistence/install/FPM/browser/visual/transaction acceptance; queue-label/expiry/pricing/concurrency work252 remains.",
+        "baseline_failures": [
+          {
+            "case": "symbol suppressed query failure 0",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          },
+          {
+            "case": "symbol suppressed query failure 1",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          },
+          {
+            "case": "reject final nonpositive days [-3,false,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-3,false,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-3,true,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-3,true,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,false,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,false,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,true,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [-1,true,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,false,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,false,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,true,0]",
+            "error": "RuntimeException: both actions reject invalid days"
+          },
+          {
+            "case": "reject final nonpositive days [0,true,10000]",
+            "error": "RuntimeException: both actions reject invalid days"
+          }
+        ],
+        "native_image_checks": 2,
+        "core_commit": "dd51836f43ce761fd51a037e2067f5ab8a997538",
+        "snapshot_mtime_epoch": 1796516493,
+        "syntax_checks": 13,
+        "package_payloads": 20,
+        "changed_payloads": [
+          "sources_custom/hooks/systems/symbols/COMMUNITY_BILLBOARD.php",
+          "sources_custom/hooks/modules/pointstore/community_billboard.php"
+        ],
+        "package_sha256": "15206948bb31890938fc46dfd5b6bece0a11605c53227d33625284db8898e41f",
+        "published": false
+      }
+    ],
+    "full_candidate": {
+      "addons": 103,
+      "payloads": 4769,
+      "selection_tests": 6,
+      "catalogue_sha256": "213e0049e6100cefe3c3f7ba46d3c175e491ca02ab3a4ac113b4a740358ae49d",
+      "signed": false
+    }
+  },
+  "scope": {
+    "owned_database": "PDO SQLite :memory:; synthetic community_billboard rows only",
+    "actual_core": "Tempcode/compiler/symbols/escaping/string/number-format helper bodies, CRUD and notification parent declarations",
+    "captured_services": [
+      "CMS DB adapter and schema declarations",
+      "points and privilege",
+      "cache",
+      "notification",
+      "translation/Comcode",
+      "language",
+      "URL, forms, results and paging",
+      "configuration and lifecycle"
+    ]
+  },
+  "limits": "No installed CMS/bootstrap/MySQL/permissions/CSRF/FPM/browser/visual/provider/real points or notifications/cache persistence/transaction acceptance. Queue status, expiry, pricing, concurrency and admin validation remain #252.",
+  "fixture_setup_corrections": [
+    "Removed duplicate global language/template declarations; bind addon template calls in a namespace.",
+    "Added exact Core float formatter and named SEMI_DEV_MODE; corrected captured log count.",
+    "Direct template test cases use captured loader with native Core compiler/evaluator. These harness failures are not addon compatibility failures."
+  ],
+  "publication": {
+    "reviewed_addons_proposed": 103,
+    "reviewed_payloads_expected": 4769,
+    "production_php_paths_pending": 82,
+    "alpha26_assets_unchanged": true,
+    "reviewed_addons": 103,
+    "reviewed_payloads": 4769,
+    "selection_additions_pending": 1,
+    "main_publication_run": 47587747129
+  },
+  "operations": "No live addon install/uninstall, real CMS writes, points charges, notifications, user-data deletion or installed Core upgrade. Native fixture work only on protected audit checkout and owned in-memory rows.",
+  "next_untested_addon": "composer"
+}

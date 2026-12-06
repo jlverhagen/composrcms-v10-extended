@@ -1,3 +1,13 @@
+## Current update - Community Billboard component/package audit (2026-12-05, America/Chicago)
+
+Community Billboard #253 is retained with two bounded production guards: suppressed null query results return the configured system fallback before count(), without caching the failure; final purchases require positive days before points lookup or side effects. Larger queue status, expiry, pricing and transaction work remains #252.
+
+Core dd51836f43ce761fd51a037e2067f5ab8a997538; Hub PR115 merged8428d38b028f54eab075d2d06b87483c17dcdb7e. Full PR Actions47587568889 passes PHP8.2.36/8.3.37/8.4.28/8.5.13:2,480assertions/424cases,52PHP syntax checks and8PNG decodes. Historical source reproduces56failed cases (8native count-null TypeErrors,48invalid-duration assertions). Four identical20-payload TARs SHA25615206948bb31890938fc46dfd5b6bece0a11605c53227d33625284db8898e41f match source. PHP8.2 target matches unsigned103-addon /4,769payload full candidate;6selection tests pass. Native VPS fixtures independently pass620assertions/106cases per runtime with empty stderr; package preflight there stops at missing Pillow and is not package acceptance.
+
+Actual addon code, Core parent declarations/helper bodies and native Core Tempcode/compiler/symbols; owned PDO SQLite rows and captured CMS services. No installed CMS/bootstrap/MySQL/permissions/CSRF/FPM/browser/real points/notifications/cache persistence/transaction acceptance. Fixture setup failures were corrected without extra production changes. Evidence php-w15-community-billboard-2026-12-05.json.
+
+Reviewed selection103/4,769; automatic main publication47587747129 is in progress, so pilots/canonical remain at the previous102 until synchronization verifies the new release. Consolidated Core has82production PHP paths pending since alpha26, plus prior audio/PDF-viewer/YouTube template fixes. Existing alpha26 assets, user data and installed Core remain unchanged. Optional registry118=103reviewed+13exclusions+deferred mobileSDK129+uncovered composer250. **Next addon: composer**; W15 remains incomplete.
+
 # W15 selected-addon reconciliation, 2026-11-28
 
 ## Current update - YouTube Channel; alphabetical cursor at end (2026-12-05, America/Chicago)

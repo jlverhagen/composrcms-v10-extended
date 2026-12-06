@@ -1,16 +1,15 @@
 {
   "date": "2026-12-05",
-  "core_inventory_commit": "1e9f9d3097ec788f4be514f8ac17d24449a1ea98",
-  "hub_selection_commit": "cd59c013e8d35f3e9ab3da425d2fc06022cbbb70",
+  "core_inventory_commit": "dd51836f43ce761fd51a037e2067f5ab8a997538",
+  "hub_selection_commit": "8428d38b028f54eab075d2d06b87483c17dcdb7e",
   "total_optional_registry_hooks": 118,
-  "reviewed_count": 102,
-  "reviewed_payloads": 4749,
+  "reviewed_count": 103,
+  "reviewed_payloads": 4769,
   "owner_exclusions_count": 13,
   "explicitly_deferred": {
     "composr_mobile_sdk": 129
   },
   "uncovered_hooks": [
-    "community_billboard",
     "composer"
   ],
   "uncovered_tracking_issue": 250,
@@ -39,7 +38,7 @@
     "columns": "reviewed",
     "comcode_flip_tag": "reviewed",
     "comcode_html_whitelist": "reviewed",
-    "community_billboard": "uncovered_250",
+    "community_billboard": "reviewed_253",
     "composer": "uncovered_250",
     "composr_homesite": "reviewed",
     "composr_homesite_support_credits": "owner_excluded",
