@@ -313,8 +313,7 @@ function cns_read_in_topic($topic_id, $start, $max, $view_poll_results = false, 
                 array('side_cns_private_topics', null),
                 array('_new_pp', null),
                 array('_get_pts', null),
-                get_member()
-            ));
+            ), null, get_member());
         }
         // Check validated
         if (($topic_info['t_validated'] == 0) && (addon_installed('unvalidated'))) {
