@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-05",
+  "timezone": "America/Chicago",
+  "status": "published_verified_awaiting_user_operated_upgrade",
+  "version": "2026.12.1-alpha.27",
+  "source": {
+    "core": "ac04d59b90f10d08468320ab11d02d0a7b150be8",
+    "hub": "cc43ef07fe7210c8378a7f4040172886a95ca1a0",
+    "release_merge": "56128af5b023755e9387d322f9380f2de00e5bf1",
+    "workflow_main": "c41b4bd7b489558b29ec1c92c09026c8e4da9a68",
+    "pull_requests": [
+      256,
+      257
+    ],
+    "release_tree_equals_reviewed_audit_tree": true
+  },
+  "delta_from_installed_alpha26": {
+    "baseline": "1a09e5ca0f64849aa8e7569650df05cf9ac25e88",
+    "production_php_paths": 82,
+    "additional_payloads": [
+      "data_custom/pdf_viewer/web/viewer.js",
+      "themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL_STYLE.tpl",
+      "themes/default/templates_custom/MEDIA_AUDIO_WEBSAFE.tpl"
+    ],
+    "limitation": "82 is the reviewed source delta, not 82 files necessarily shipped in the Core upgrader. Optional addon payloads are separately published in the Hub."
+  },
+  "validation": {
+    "runtime_versions": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "native_lint_per_runtime": 82,
+    "native_lint_total": 328,
+    "core_formats": 4,
+    "package_verification_runtime_count": 4,
+    "core_payload_files": 6265,
+    "integrity_entries": 6264,
+    "guarded_files": 7,
+    "checks": [
+      "approved publication exclusions",
+      "SHA256SUMS",
+      "matching four-format payloads",
+      "quick installer index offsets",
+      "integrity inventory and CRCs",
+      "enforcement checksums",
+      "Extended version stamp"
+    ],
+    "github_actions_run": 47594605374,
+    "github_actions_conclusion": "success",
+    "public_assets_independently_downloaded": 6,
+    "all_public_bytes_match_native_candidate": true,
+    "limits": "Syntax and archive consistency plus existing per-addon bounded evidence. No new installed upgrade, full installer execution, CMS/FPM/provider or final W15 acceptance."
+  },
+  "assets": [
+    {
+      "name": "catalogue-enforcement-2026.12.1-alpha.27.sha256",
+      "bytes": 791,
+      "sha256": "cf3c2c8364dccd9551ebd82731a789b82d76ef1f3b80dde98f36789a685a9395",
+      "url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/download/2026.12.1-alpha.27/catalogue-enforcement-2026.12.1-alpha.27.sha256"
+    },
+    {
+      "name": "composr-2026.12.1-alpha.27.tar.gz",
+      "bytes": 17758165,
+      "sha256": "e6342e8f221ae540b4bc879e1582737bb90bc4caacf05893f9e663b1f9669b1c",
+      "url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/download/2026.12.1-alpha.27/composr-2026.12.1-alpha.27.tar.gz"
+    },
+    {
+      "name": "composr_manualextraction_installer-2026.12.1-alpha.27.zip",
+      "bytes": 21221513,
+      "sha256": "29b02f56b54f34e97e17e1167fa9017f91b77bcd83d5472561e8e524cf14fd2d",
+      "url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/download/2026.12.1-alpha.27/composr_manualextraction_installer-2026.12.1-alpha.27.zip"
+    },
+    {
+      "name": "composr_quick_installer-2026.12.1-alpha.27.zip",
+      "bytes": 17883873,
+      "sha256": "43377197474acfdcbe6cfbf26d60095240e07e81b4bcd58cd400ec107ee75015",
+      "url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/download/2026.12.1-alpha.27/composr_quick_installer-2026.12.1-alpha.27.zip"
+    },
+    {
+      "name": "composr_upgrader-2026.12.1-alpha.27.cms",
+      "bytes": 55654400,
+      "sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+      "url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/download/2026.12.1-alpha.27/composr_upgrader-2026.12.1-alpha.27.cms"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 557,
+      "sha256": "c6902d460a8c2942749a626716f26f255bca4b1d33bb63560ba5e6f41b001586",
+      "url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/download/2026.12.1-alpha.27/SHA256SUMS"
+    }
+  ],
+  "publication": {
+    "release_url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/tag/2026.12.1-alpha.27",
+    "prerelease": true,
+    "draft": false,
+    "alpha26_assets_preserved": true,
+    "addons_release": "addons-2026.12.1-alpha.101",
+    "reviewed_addons": 104,
+    "reviewed_payloads": 4772,
+    "optional_hooks": 118,
+    "owner_exclusions": 13,
+    "deferred_mobile_sdk_issue": 129,
+    "uncovered_hooks": 0,
+    "pending_reviewed_addon_publications": 0
+  },
+  "preupgrade": {
+    "installed_version": "2026.11.1-alpha.26",
+    "site_closed_notice_observed": true,
+    "installed_guarded_files_match_published_release": 7,
+    "guard_reconfiguration_performed": false,
+    "backups": {
+      "affected_files": {
+        "archive": "upgrade-touched-files.tar.gz",
+        "members": 4721,
+        "bytes": 15788533,
+        "readable": true,
+        "includes": "Existing release-targeted paths, changed optional PHP paths and _config.php; preserves absent paths and unrelated data"
+      },
+      "database": {
+        "archive": "virtualmin-database.tar.gz",
+        "members": 3,
+        "bytes": 1711401,
+        "readable": true,
+        "method": "Virtualmin mysql feature",
+        "restore_tested": false
+      }
+    },
+    "private_evidence_directory": "/root/composr-core-candidate-20261205",
+    "site_files_php_selection_and_user_data_changed": false
+  },
+  "setup_notes": [
+    "Initial lint inventory stopped because the shallow VPS checkout lacked alpha.26; fetched the immutable baseline before the successful run.",
+    "A failed sed edit was replaced by a Python edit before execution; build/verifier used /bin/python3.11.",
+    "Initial summary command syntax was corrected; source and packages were unaffected.",
+    "Initial direct root MariaDB backup query was denied. The supported Virtualmin mysql backup then completed successfully; no database authentication changes.",
+    "The first UI dispatch did not create a run; the verified resubmission produced exactly run 47594605374."
+  ],
+  "next_steps": [
+    "User keeps the test site closed, applies composr_upgrader-2026.12.1-alpha.27.cms and clears caches.",
+    "Confirm installed version/source/guards; capture baseline logs and identify retained installed optional addons and payload differences.",
+    "Batch native installed/FPM startup, login/Adminzone, addon list/repository, ratings/cache and affected installed-addon checks across PHP 8.2–8.5; restore PHP8.2 afterwards.",
+    "Refresh affected installed optional payloads from the verified Hub packages with dependency/data preservation, retaining fixtures through each complete batch.",
+    "Keep W15/R05/R06 and W16 acceptance open until their actual installed/package workflow evidence is recorded."
+  ]
+}
