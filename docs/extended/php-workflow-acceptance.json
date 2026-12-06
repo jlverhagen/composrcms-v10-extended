@@ -954,17 +954,20 @@
         "booking": {
           "issue": 114,
           "evidence": "php-w15-booking-2026-11-29.json",
-          "status": "bounded_isolated_demo_php_pass_no_source_change",
+          "status": "bounded_installed_demo_php82_85_helpers_and_form_render_pass",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "queue reviewed demo entry36 in next consolidated Hub build",
-          "limits": "User identified booking as incomplete demo. No general bug hunt, feature completion or production-readiness claim. CLI helper and syntax acceptance only. No installation, actual CMS database, FPM, templates/admin forms, reservation lifecycle, iCalendar response, notifications, payment or provider workflow acceptance. Syntax lint does not establish inherited CMS class/runtime compatibility or unexecuted method behavior."
+          "publication": "Published Booking43 payloads from Hub alpha101 match installed source exactly; no optional source/package change",
+          "limits": "Incomplete demo retained. Real CMS/FPM/MySQL/Tempcode creation/pricing/capacity/save/read/display helpers pass32 checks/runtime;16 admin page/form render observations, three navigation timeouts followed by expected DOM and successful refresh. No normal-member login/controller POST/CSRF, enabled public form/checkout/payment/email/provider/feed/concurrency/restore/uninstall acceptance. Six Apache switch-window backend lines retained separately; no PHP diagnostics. Four disabled owned bookables/16 unpaid rows retained.",
+          "installed_evidence": "php-w15-booking-installed-2026-12-06.json",
+          "installed_checks": 128,
+          "installed_page_reads": 16
         },
         "browser_bookmarks": {
           "issue": 115,
@@ -2173,7 +2176,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue installed workflows with booking; batch Core #260 into the next consolidated release and repeat installed Bantr/cache acceptance afterward. Preserve owned fixture accounts7/8/topics5-9, all existing user data, alpha27 originals and random cron pause. Registry118-hook inventory remains complete.",
+      "next_audit_step": "Continue bounded installed workflows with browser_bookmarks. Core #260 still has three queued paths for next consolidated release/Bantr installed retest. Preserve existing data, owned fixture accounts/topics/bookings, disabled bookables and Bantr random cron pause. Registry118-hook inventory stays complete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2208,7 +2211,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "booking"
+      "installed_acceptance_next_addon": "browser_bookmarks"
     },
     {
       "id": "W16",
