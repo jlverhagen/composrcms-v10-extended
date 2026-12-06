@@ -915,17 +915,21 @@
         "banner_click_points": {
           "issue": 112,
           "evidence": "php-w15-banner-click-points-2026-11-29.json",
-          "status": "bounded_isolated_php_pass_no_source_change",
+          "status": "installed_native_php82_85_component_and_readonly_controller_pass",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "queue reviewed entry34 in next consolidated Hub build",
-          "limits": "47 direct-source in-memory adapter checks/runtime. No live banner requests, real points, CMS/database/FPM acceptance; count-based reward behavior preserved."
+          "publication": "Published in Hub addons-2026.12.1-alpha.101; two installed files exactly match reviewed source",
+          "limits": "30 actual CMS/FPM/MySQL/banners/points checks per runtime with native fixture SU; 16 administrator controller loads/refreshes. Endpoint invisible-guest convention and member-context reward differences preserved and tracked in #259. No ordinary credential login, full HTTP endpoint authentication, concurrency, uninstall or restore acceptance. Matrix has zero PHP diagnostics plus one Apache backend connection-refused pair during runtime switches.",
+          "installed_evidence": "php-w15-banner-click-points-installed-2026-12-06.json",
+          "installed_checks": 120,
+          "installed_controller_requests": 16,
+          "followup_issue": 259
         },
         "bantr": {
           "issue": 113,
@@ -2164,7 +2168,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Banner Click Points112 installed acceptance: inspect banners prerequisite and owned banner/click/points fixtures, reusing Points. Bankr110/111 installed bounded checks complete; lifecycle258 remains. Do not restart completed118-hook inventory.",
+      "next_audit_step": "Continue bounded installed acceptance with bantr; retain alpha27, all existing user data and owned fixtures. The 118-hook registry component/package inventory remains complete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2199,7 +2203,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "banner_click_points"
+      "installed_acceptance_next_addon": "bantr"
     },
     {
       "id": "W16",
