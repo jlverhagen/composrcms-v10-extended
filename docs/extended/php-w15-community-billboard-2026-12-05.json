@@ -404,14 +404,27 @@
     "Direct template test cases use captured loader with native Core compiler/evaluator. These harness failures are not addon compatibility failures."
   ],
   "publication": {
-    "reviewed_addons_proposed": 103,
-    "reviewed_payloads_expected": 4769,
     "production_php_paths_pending": 82,
     "alpha26_assets_unchanged": true,
     "reviewed_addons": 103,
     "reviewed_payloads": 4769,
-    "selection_additions_pending": 1,
-    "main_publication_run": 47587747129
+    "selection_additions_pending": 0,
+    "main_publication_run": 47587747129,
+    "release": "addons-2026.12.1-alpha.98",
+    "main_publication_conclusion": "success",
+    "catalogue_synchronization": "success",
+    "addons_per_pilot": 103,
+    "canonical_addons": 103,
+    "canonical_run": 47588374072,
+    "canonical_commit": "7a323ac91d152d29529dea92a98b7e28912ec80b",
+    "canonical_manifest_sha256": "b72e803d297c83a060b6c04b3d768fbb7c242bc4b76fc7237d8f282c808a8cc4",
+    "canonical_expires_utc": "2026-12-13T00:32:26+00:00",
+    "vps_service_exit": 0,
+    "vps_service_completed_local": "2026-12-05 18:32:27 America/Chicago",
+    "hub_final_documentation_merge": "4e61cd3cda53b75fcb56d2c46e2fa78c120d615c",
+    "live_browser": "Adminzone both pilots verified103; GitHub selected by default; Community Billboard in table and archive selector. No addon installed.",
+    "independent_vps_download_matches_actions_tar": true,
+    "vps_evidence": "/root/composr-catalogue-refresh-20261205/community-publication-verification.json"
   },
   "operations": "No live addon install/uninstall, real CMS writes, points charges, notifications, user-data deletion or installed Core upgrade. Native fixture work only on protected audit checkout and owned in-memory rows.",
   "next_untested_addon": "composer"
