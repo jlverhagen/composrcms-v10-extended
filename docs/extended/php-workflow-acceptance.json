@@ -2101,7 +2101,7 @@
             "8.5.13"
           ],
           "production_php_fixes": 0,
-          "publication": "reviewed entry104; automatic publication47591806486 in progress",
+          "publication": "published in immutable addons-2026.12.1-alpha.101; entry104; both pilots and canonical verified104",
           "limits": "Actual unchanged three-file bridge; named base/version adapters and owned synthetic loader/root/cwd files with native require/errors/JSON/SPL. No Composer CLI/generated loader/dependency install or compatibility/full CMS bootstrap/FPM/browser/installer/uninstaller/package trust acceptance; site manifest ownership/lifecycle254."
         }
       },
@@ -2167,21 +2167,21 @@
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
-        "evidence": "php-w15-community-billboard-2026-12-05.json",
+        "evidence": "php-w15-composer-2026-12-05.json",
         "issue": 249,
-        "release": "addons-2026.12.1-alpha.98",
-        "addons_per_pilot": 103,
-        "published_payloads": 4769,
+        "release": "addons-2026.12.1-alpha.101",
+        "addons_per_pilot": 104,
+        "published_payloads": 4772,
         "live_scope": "Repository default/switching, verified download/file review and cancellation only; no addon installation/provider acceptance"
       },
       "canonical_catalogue_publication": {
         "date": "2026-12-05",
         "issue": 251,
-        "evidence": "php-w15-community-billboard-2026-12-05.json",
-        "addons": 103,
+        "evidence": "php-w15-composer-2026-12-05.json",
+        "addons": 104,
         "source_id": "extended-hub",
-        "manifest_sha256": "b72e803d297c83a060b6c04b3d768fbb7c242bc4b76fc7237d8f282c808a8cc4",
-        "expires_utc": "2026-12-13T00:32:26+00:00",
+        "manifest_sha256": "0a1b3154294228a3add1c3c8f5082a84ee228066a0431583598220ee3da97b36",
+        "expires_utc": "2026-12-13T01:17:03+00:00",
         "automatic_renewal": true
       }
     },
