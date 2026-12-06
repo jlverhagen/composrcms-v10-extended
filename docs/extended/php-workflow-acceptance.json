@@ -991,17 +991,22 @@
           "issue": 117,
           "security_followup": 116,
           "evidence": "php-w15-browser-detect-2026-11-29.json",
-          "status": "bounded_native_parser_and_adapted_block_php_pass_with_version_fallback",
+          "status": "installed_native_parser_miniblock_php82_85_pass_with_commandr_transport_adapter",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 1,
-          "publication": "queue corrected reviewed entry38 in next consolidated Hub build",
-          "limits": "Native CLI parser and adapted miniblock checks only; no installed CMS/FPM/actual Tempcode rendering acceptance. No exhaustive modern browser-recognition or upgrade-advice accuracy claim; legacy recognition rules and advice retained. Partial-agent diagnostics were fixture reproductions; full security review and live exposure investigation remain outside this PHP pass."
+          "publication": "Signed Hub alpha101 four-file package exactly matches installed reviewed source; existing19-read parser fallback included, no new source/package change",
+          "limits": "Final four-runtime121 checks each and eight private UI observations pass native parser/do_block(cache=0)/language/Tempcode/box/MESSAGE queue. Initial Commandr response failed after PHP8.4 rendering flush; three application fatal entries retained separately. XML transport adapter avoids late production headers; Core #261 remains open. Final seven-log window0PHP/backend diagnostics. Synthetic UAs/high thresholds, not modern recognition/advice accuracy, real devices, cross-user caching or full auth/security. Prior summary-escaping #116 remains open.",
+          "installed_evidence": "php-w15-browser-detect-installed-2026-12-06.json",
+          "installed_checks": 484,
+          "installed_page_observations": 8,
+          "installed_new_production_source_changes": 0,
+          "commandr_followup_issue": 261
         },
         "buildr": {
           "issue": 118,
@@ -2179,7 +2184,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue installed workflows with browser_detect. Core #260 three paths/Bantr #113 still await consolidated release and installed retest. Preserve existing data and retained fixtures; Bantr random cron stays paused. Registry118-hook component/package inventory stays complete.",
+      "next_audit_step": "Continue bounded installed workflows with buildr. Core #260 three patched paths/Bantr #113 await consolidated release/retest; new Commandr flush/late-header issue #261 remains open and unpatched. Preserve all existing data/private fixtures and Bantr cron pause. Completed118-hook registry inventory stays complete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2214,7 +2219,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "browser_detect"
+      "installed_acceptance_next_addon": "buildr"
     },
     {
       "id": "W16",
@@ -2308,7 +2313,10 @@
       "candidate_native_pass": true,
       "installed_originals_restored": true,
       "next_consolidated_release_retest_required": true
-    }
+    },
+    "additional_open_runtime_findings": [
+      261
+    ]
   },
   "installed_candidate": {
     "version": "2026.12.1-alpha.27",
