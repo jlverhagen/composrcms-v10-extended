@@ -1011,17 +1011,21 @@
         "buildr": {
           "issue": 118,
           "evidence": "php-w15-buildr-2026-11-29.json",
-          "status": "bounded_isolated_helpers_and_native_gd_php_pass_no_source_change",
+          "status": "bounded_installed_native_helpers_templates_gd_php82_85_pass",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "queue unchanged reviewed entry39 in next consolidated Hub build",
-          "limits": "Bounded CLI/helper/native GD checks only; no installed CMS/database/FPM/actual Tempcode rendering or HTTP header acceptance. Declared points/pointstore/chat dependencies not installed for this pass; real points transfers and persistent world data not exercised. No complete gameplay, travel/password/portal, item purchase/economy/concurrency, CRUD forms, install/uninstall acceptance or general bug-checking claim. Only selected helper/action/screen paths execute; other packaged PHP paths receive syntax coverage. Native GD output tests use synthetic room/history/member rows."
+          "publication": "Signed Hub alpha101113-payload package exactly matches installed reviewed source; no new fix/republish",
+          "limits": "29 real CMS/FPM/MySQL/Tempcode/GD helper checks/runtime,16 native-SU room/inventory controller reads. Four private-flagged fixture realms/eight rooms/items/messages retained for actors7/8. Native decoded PNG250x160 identical across runtimes; in-process HEAD empty. Stored member assigned/spent fields, charge/gift counts and default-world helper snapshot unchanged. Core #261 transport adapter used. No full gameplay/economy/POST/CSRF/permissions/concurrency/map HTTP authorization/uninstall/restore acceptance. Zero matrix PHP diagnostics; one Apache backend pair retained.",
+          "installed_evidence": "php-w15-buildr-installed-2026-12-06.json",
+          "installed_checks": 116,
+          "installed_page_observations": 16,
+          "installed_new_production_source_changes": 0
         },
         "calculatr": {
           "issue": 119,
@@ -2184,7 +2188,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue bounded installed workflows with buildr. Core #260 three patched paths/Bantr #113 await consolidated release/retest; new Commandr flush/late-header issue #261 remains open and unpatched. Preserve all existing data/private fixtures and Bantr cron pause. Completed118-hook registry inventory stays complete.",
+      "next_audit_step": "Continue installed workflows with calculatr. Preserve default Buildr world and owned realms/actors plus existing fixtures/data. Core #260 three patched paths/Bantr #113 still await consolidated release/retest; #261 remains unpatched. Registry118-hook inventory remains complete and Bantr cron stays paused.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2219,7 +2223,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "buildr"
+      "installed_acceptance_next_addon": "calculatr"
     },
     {
       "id": "W16",

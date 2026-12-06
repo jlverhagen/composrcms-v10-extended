@@ -1,0 +1,623 @@
+{
+  "date": "2026-12-06",
+  "timezone": "America/Chicago",
+  "addon": "buildr",
+  "issue": 118,
+  "status": "bounded_installed_native_helpers_templates_gd_php82_85_pass",
+  "core_source": "907ecabf2a5e6e502f7767596d9a057b1c9e894b",
+  "installed_release": "2026.12.1-alpha.27",
+  "new_production_source_changes": 0,
+  "installation": {
+    "backup": "/root/composr-buildr-live-20261206/before-addon.tar.gz",
+    "backup_method": "Virtualmin mysql feature",
+    "backup_bytes": 1554157,
+    "restore_tested": false,
+    "dependencies_already_installed": [
+      "points",
+      "pointstore",
+      "chat"
+    ],
+    "preexisting_w_rooms": false,
+    "preexisting_w_members": false,
+    "preexisting_mud_prices": 0,
+    "method": "Signed GitHub-pilot download/review/native stock install",
+    "payloads": 113,
+    "installed_exact_matches": 113,
+    "hub_release": "addons-2026.12.1-alpha.101",
+    "published_tar_sha256": "02b48b04425575273831e75bb19edc3051fd95d4bd4bce02c14c324dd206bd86",
+    "native_default_world_created": true,
+    "setup_note": "One ad-hoc pre-install price-inventory command returned Commandr Internal error; corrected native database-helper inventory succeeded. It was read-only, outside the certified matrix window, and is not treated as a demonstrated addon defect or clean preflight assertion.",
+    "normal_new_zone_and_privilege_registration": true
+  },
+  "probe": {
+    "native": "docs/extended/probes/buildr-installed.php",
+    "transport": "Early-header XML metadata adapter avoids existing Core Commandr #261. Map's in-process PNG headers are observed then reset to XML before native message rendering flushes. No production Commandr fix or acceptance.",
+    "sha256": {
+      "buildr-installed.php": "74319226938369df08f3d2ce64b549e25e1caa17832befcc856daf54bf7d6557",
+      "buildr-installed-commandr.php": "db3e02d9a9898d52c4f05278a7dc7644f36549e70c8ef6ed2ea37deaa08904f3"
+    },
+    "syntax_passes": 8,
+    "checks_per_runtime": 29,
+    "total_checks": 116,
+    "strict": "E_ALL; reportable diagnostics throw; intentional @ suppression respected. Error handler/reporting restored.",
+    "results": [
+      {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "realm": 120602,
+        "item": "W15_item_82",
+        "checks": {
+          "dependencies_registered": true,
+          "site_closed": true,
+          "bantr_cron_paused": true,
+          "owned_actor_identities": true,
+          "unique_runtime_pass": true,
+          "unique_private_realm": true,
+          "native_fixture_su": true,
+          "native_room_existence": true,
+          "new_owned_world_player_7": true,
+          "new_owned_world_player_8": true,
+          "native_location": true,
+          "native_same_room": true,
+          "native_different_room": true,
+          "native_travel_history": true,
+          "native_hurt": true,
+          "native_health_restored": true,
+          "native_room_item_increment": true,
+          "native_item_held": true,
+          "native_pickup_decrements_room": true,
+          "native_inventory_increment_decrement": true,
+          "native_gd_png_dimensions_decode": true,
+          "native_png_content_type": true,
+          "native_head_empty_body": true,
+          "native_inventory_template": true,
+          "native_room_template": true,
+          "native_message_template": true,
+          "all_member_assignment_spent_fields_unchanged": true,
+          "no_point_charge_or_gift_rows": true,
+          "default_world_unchanged": true
+        },
+        "png": {
+          "width": 250,
+          "height": 160,
+          "sha256": "1c24d163517bebb0b6cac861d63069a55168bb235e573fb9e5ff6e5ac93d91c5"
+        },
+        "scope": "Native owned world/room/inventory/health/message helpers, actual MySQL/Tempcode/GD and in-process PNG headers/HEAD. Native fixture SU, not ordinary credentials, full controller POST, gameplay/economy/portal/concurrency or raw map HTTP authorization acceptance."
+      },
+      {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "realm": 120603,
+        "item": "W15_item_83",
+        "checks": {
+          "dependencies_registered": true,
+          "site_closed": true,
+          "bantr_cron_paused": true,
+          "owned_actor_identities": true,
+          "unique_runtime_pass": true,
+          "unique_private_realm": true,
+          "native_fixture_su": true,
+          "native_room_existence": true,
+          "retained_owned_world_player_7": true,
+          "retained_owned_world_player_8": true,
+          "native_location": true,
+          "native_same_room": true,
+          "native_different_room": true,
+          "native_travel_history": true,
+          "native_hurt": true,
+          "native_health_restored": true,
+          "native_room_item_increment": true,
+          "native_item_held": true,
+          "native_pickup_decrements_room": true,
+          "native_inventory_increment_decrement": true,
+          "native_gd_png_dimensions_decode": true,
+          "native_png_content_type": true,
+          "native_head_empty_body": true,
+          "native_inventory_template": true,
+          "native_room_template": true,
+          "native_message_template": true,
+          "all_member_assignment_spent_fields_unchanged": true,
+          "no_point_charge_or_gift_rows": true,
+          "default_world_unchanged": true
+        },
+        "png": {
+          "width": 250,
+          "height": 160,
+          "sha256": "1c24d163517bebb0b6cac861d63069a55168bb235e573fb9e5ff6e5ac93d91c5"
+        },
+        "scope": "Native owned world/room/inventory/health/message helpers, actual MySQL/Tempcode/GD and in-process PNG headers/HEAD. Native fixture SU, not ordinary credentials, full controller POST, gameplay/economy/portal/concurrency or raw map HTTP authorization acceptance."
+      },
+      {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "realm": 120604,
+        "item": "W15_item_84",
+        "checks": {
+          "dependencies_registered": true,
+          "site_closed": true,
+          "bantr_cron_paused": true,
+          "owned_actor_identities": true,
+          "unique_runtime_pass": true,
+          "unique_private_realm": true,
+          "native_fixture_su": true,
+          "native_room_existence": true,
+          "retained_owned_world_player_7": true,
+          "retained_owned_world_player_8": true,
+          "native_location": true,
+          "native_same_room": true,
+          "native_different_room": true,
+          "native_travel_history": true,
+          "native_hurt": true,
+          "native_health_restored": true,
+          "native_room_item_increment": true,
+          "native_item_held": true,
+          "native_pickup_decrements_room": true,
+          "native_inventory_increment_decrement": true,
+          "native_gd_png_dimensions_decode": true,
+          "native_png_content_type": true,
+          "native_head_empty_body": true,
+          "native_inventory_template": true,
+          "native_room_template": true,
+          "native_message_template": true,
+          "all_member_assignment_spent_fields_unchanged": true,
+          "no_point_charge_or_gift_rows": true,
+          "default_world_unchanged": true
+        },
+        "png": {
+          "width": 250,
+          "height": 160,
+          "sha256": "1c24d163517bebb0b6cac861d63069a55168bb235e573fb9e5ff6e5ac93d91c5"
+        },
+        "scope": "Native owned world/room/inventory/health/message helpers, actual MySQL/Tempcode/GD and in-process PNG headers/HEAD. Native fixture SU, not ordinary credentials, full controller POST, gameplay/economy/portal/concurrency or raw map HTTP authorization acceptance."
+      },
+      {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "realm": 120605,
+        "item": "W15_item_85",
+        "checks": {
+          "dependencies_registered": true,
+          "site_closed": true,
+          "bantr_cron_paused": true,
+          "owned_actor_identities": true,
+          "unique_runtime_pass": true,
+          "unique_private_realm": true,
+          "native_fixture_su": true,
+          "native_room_existence": true,
+          "retained_owned_world_player_7": true,
+          "retained_owned_world_player_8": true,
+          "native_location": true,
+          "native_same_room": true,
+          "native_different_room": true,
+          "native_travel_history": true,
+          "native_hurt": true,
+          "native_health_restored": true,
+          "native_room_item_increment": true,
+          "native_item_held": true,
+          "native_pickup_decrements_room": true,
+          "native_inventory_increment_decrement": true,
+          "native_gd_png_dimensions_decode": true,
+          "native_png_content_type": true,
+          "native_head_empty_body": true,
+          "native_inventory_template": true,
+          "native_room_template": true,
+          "native_message_template": true,
+          "all_member_assignment_spent_fields_unchanged": true,
+          "no_point_charge_or_gift_rows": true,
+          "default_world_unchanged": true
+        },
+        "png": {
+          "width": 250,
+          "height": 160,
+          "sha256": "1c24d163517bebb0b6cac861d63069a55168bb235e573fb9e5ff6e5ac93d91c5"
+        },
+        "scope": "Native owned world/room/inventory/health/message helpers, actual MySQL/Tempcode/GD and in-process PNG headers/HEAD. Native fixture SU, not ordinary credentials, full controller POST, gameplay/economy/portal/concurrency or raw map HTTP authorization acceptance."
+      }
+    ],
+    "method": "Actual installed low-level world/room/item/inventory/movement/health/message helpers and real MySQL/Tempcode/GD. Controlled native SU to owned member7, no language/template/database/GD stubs.",
+    "png_consistency": "All four decoded250x160 PNG bodies have identical SHA2561c24d163517bebb0b6cac861d63069a55168bb235e573fb9e5ff6e5ac93d91c5.",
+    "head_scope": "Native download_map() under request-local REQUEST_METHOD=HEAD produces no body; original method restored. Not an external HTTP HEAD authorization/header test."
+  },
+  "browser": {
+    "observations": [
+      {
+        "php": "8.2.36",
+        "type": "room",
+        "refresh": false,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tBuildr\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.2.36",
+        "type": "room",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tBuildr\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.2.36",
+        "type": "inventory",
+        "refresh": false,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tInventory of ‘w15_bankr_1205’\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.2.36",
+        "type": "inventory",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tInventory of ‘w15_bankr_1205’\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.3.37",
+        "type": "room",
+        "refresh": false,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tBuildr\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.3.37",
+        "type": "room",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tBuildr\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.3.37",
+        "type": "inventory",
+        "refresh": false,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tInventory of ‘w15_bankr_1205’\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.3.37",
+        "type": "inventory",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tInventory of ‘w15_bankr_1205’\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.4.28",
+        "type": "room",
+        "refresh": false,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tBuildr\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.4.28",
+        "type": "room",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tBuildr\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.4.28",
+        "type": "inventory",
+        "refresh": false,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tInventory of ‘w15_bankr_1205’\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.4.28",
+        "type": "inventory",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tInventory of ‘w15_bankr_1205’\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.5.13",
+        "type": "room",
+        "refresh": false,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tBuildr\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.5.13",
+        "type": "room",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tBuildr\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.5.13",
+        "type": "inventory",
+        "refresh": false,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tInventory of ‘w15_bankr_1205’\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      },
+      {
+        "php": "8.5.13",
+        "type": "inventory",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "",
+          "\n\tInventory of ‘w15_bankr_1205’\n\n\t\n"
+        ],
+        "content_present": true,
+        "diagnostic": false
+      }
+    ],
+    "requests": 16,
+    "scope": "Actual Buildr room and inventory controller first loads/refreshes using existing administrator session with native SU to fixture7. Room message iframe is part of native page rendering; no full ordinary credentials/POST/gameplay acceptance."
+  },
+  "fixture": {
+    "actors": {
+      "7": "w15_bankr_1205",
+      "8": "w15_bantr_1206"
+    },
+    "realms": [
+      {
+        "id": 0,
+        "owner": null,
+        "r_private": 0
+      },
+      {
+        "id": 120602,
+        "owner": 7,
+        "r_private": 1
+      },
+      {
+        "id": 120603,
+        "owner": 7,
+        "r_private": 1
+      },
+      {
+        "id": 120604,
+        "owner": 7,
+        "r_private": 1
+      },
+      {
+        "id": 120605,
+        "owner": 7,
+        "r_private": 1
+      }
+    ],
+    "owned_private_flagged_realms": 4,
+    "owned_rooms": 8,
+    "default_rooms": 3,
+    "total_rooms": 11,
+    "item_definitions": 4,
+    "retained_inventory": [
+      {
+        "item_owner": 7,
+        "item_name": "W15_item_82",
+        "item_count": 1
+      },
+      {
+        "item_owner": 7,
+        "item_name": "W15_item_83",
+        "item_count": 1
+      },
+      {
+        "item_owner": 7,
+        "item_name": "W15_item_84",
+        "item_count": 1
+      },
+      {
+        "item_owner": 7,
+        "item_name": "W15_item_85",
+        "item_count": 1
+      }
+    ],
+    "messages": [
+      {
+        "originator_id": 7,
+        "destination": 8,
+        "location_realm": 120602
+      },
+      {
+        "originator_id": 7,
+        "destination": 8,
+        "location_realm": 120603
+      },
+      {
+        "originator_id": 7,
+        "destination": 8,
+        "location_realm": 120604
+      },
+      {
+        "originator_id": 7,
+        "destination": 8,
+        "location_realm": 120605
+      }
+    ],
+    "state": {
+      "owned_players": true,
+      "runs": {
+        "8.2": {
+          "realm": 120602,
+          "complete": true,
+          "item": "W15_item_82",
+          "map_sha256": "1c24d163517bebb0b6cac861d63069a55168bb235e573fb9e5ff6e5ac93d91c5"
+        },
+        "8.3": {
+          "realm": 120603,
+          "complete": true,
+          "item": "W15_item_83",
+          "map_sha256": "1c24d163517bebb0b6cac861d63069a55168bb235e573fb9e5ff6e5ac93d91c5"
+        },
+        "8.4": {
+          "realm": 120604,
+          "complete": true,
+          "item": "W15_item_84",
+          "map_sha256": "1c24d163517bebb0b6cac861d63069a55168bb235e573fb9e5ff6e5ac93d91c5"
+        },
+        "8.5": {
+          "realm": 120605,
+          "complete": true,
+          "item": "W15_item_85",
+          "map_sha256": "1c24d163517bebb0b6cac861d63069a55168bb235e573fb9e5ff6e5ac93d91c5"
+        }
+      }
+    },
+    "helper_default_world_snapshot_unchanged": true,
+    "all_member_spent_and_assigned_point_fields_unchanged": true,
+    "new_charge_or_gift_rows": 0,
+    "economy_actions_called": false,
+    "retained": true,
+    "limits": "Private flags describe fixture data, not a cross-role privacy/security assessment. Direct player-row initialization is restricted to new owned fixture IDs7/8, then only those character locations change across runtimes. Real forum member rows/permissions are not changed.",
+    "fixture_changes_existing_forum_accounts_or_permissions": false
+  },
+  "logs": {
+    "window": "After installation and probe deployment; includes all four native runs,16 counted controller reads and PHP8.2 restoration. Installation/setup log interval is not separately certified.",
+    "rows": {
+      "/home/composr/public_html/data_custom/errorlog.php": {
+        "complete": true,
+        "growth": 0,
+        "lines": 0,
+        "php_diagnostics": 0,
+        "apache_codes": []
+      },
+      "/home/composr/logs/php_log": {
+        "complete": true,
+        "growth": 0,
+        "lines": 0,
+        "php_diagnostics": 0,
+        "apache_codes": []
+      },
+      "/home/composr/logs/error_log": {
+        "complete": true,
+        "growth": 456,
+        "lines": 2,
+        "php_diagnostics": 0,
+        "apache_codes": [
+          "AH02454",
+          "AH01079"
+        ]
+      },
+      "/var/opt/remi/php82/log/php-fpm/error.log": {
+        "complete": true,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostics": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php83/log/php-fpm/error.log": {
+        "complete": true,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostics": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php84/log/php-fpm/error.log": {
+        "complete": true,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostics": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php85/log/php-fpm/error.log": {
+        "complete": true,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostics": 0,
+        "apache_codes": []
+      }
+    },
+    "php_diagnostics": 0,
+    "apache_note": "456bytes/two lines: one AH02454/AH01079 backend connection-refused pair in runtime-switch window. Retained separately; not an entirely clean infrastructure-log claim.",
+    "private_root": "/root/composr-buildr-live-20261206"
+  },
+  "final": {
+    "php": "8.2.36",
+    "release": "2026.12.1-alpha.27",
+    "site_closed": true,
+    "bantr_pause": "2147483647",
+    "protected_release_matches": 7,
+    "cache_caller_alpha27_originals_match": 3,
+    "restoration_timer": "inactive",
+    "private_metadata_files": 4,
+    "pending_core_fix": 260,
+    "pending_core_paths": 3,
+    "additional_open_core_issue": 261,
+    "next_installed_addon": "calculatr"
+  },
+  "preservation": {
+    "private_probe_state": "/home/composr/w15-buildr-live-20261206",
+    "addon_default_world_and_owned_fixture_worlds_retained": true,
+    "no_release_or_hub_republish": true
+  },
+  "limits": [
+    "Bounded native helper/selected controller/GD acceptance, not complete gameplay, realm/room/item management forms, portal/password/travel-policy/ban/death/pickpocket or economy/points purchase acceptance.",
+    "Direct low-level helper calls intentionally bypass interactive purchase/charge wrappers. No real balances spent, no full controller POST/CSRF/permissions/concurrency assessment.",
+    "PNG type/inline behavior observed in process, body decoded by native GD; no raw map HTTP endpoint authorization/security or real multi-user device matrix.",
+    "No schema migration, uninstall, existing-world upgrade or backup restore acceptance; no original world existed before this install.",
+    "Commandr #261 remains open; transport adapter is test-only. Core #260/Bantr #113 still await consolidated release/installed retest. Overall W15/R05/R06/W16 remains incomplete."
+  ]
+}
