@@ -17,6 +17,7 @@ function user_lang() { return $GLOBALS['fixture_lang']; }
 function fallback_lang() { return 'EN'; }
 function get_charset() { return 'UTF-8'; }
 function get_file_base() { return $GLOBALS['root']; }
+function get_custom_file_base() { return $GLOBALS['root']; }
 function cms_preg_replace_safe($pattern, $replace, $subject) { $ret = preg_replace($pattern, $replace, $subject); if ($ret === null) { throw new RuntimeException('fixture PCRE failed'); } return $ret; }
 function _local_ctype_hack($enter) {} // No locale mutation; only ASCII locale codes/charset are lowercased.
 function scalar_fixture($v) { return is_object($v) ? $v->evaluate() : (is_array($v) ? implode('|',array_map('scalar_fixture',$v)) : (string)$v); }
