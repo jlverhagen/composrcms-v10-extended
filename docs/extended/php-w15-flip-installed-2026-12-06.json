@@ -1,0 +1,1839 @@
+{
+  "date": "2026-12-06",
+  "addon": "comcode_flip_tag",
+  "issue": 127,
+  "status": "bounded_installed_native_comcode_parser_browser_flip_revert_php82_85_pass",
+  "source_base": "7e380777baaadcda4be1bf1c6b4ac516094ade78",
+  "installed_release": "2026.12.1-alpha.27",
+  "installation": {
+    "method": "Signed extended-github-pilot review and native stock installer",
+    "backup": "/root/composr-flip-live-20261206/before-addon.tar.gz",
+    "backup_method": "Virtualmin mysql feature",
+    "backup_bytes": 1567200,
+    "backup_archive_readable": true,
+    "payloads": {
+      "total": 5,
+      "exact_matches": 5
+    },
+    "archive_hash_not_remeasured": true,
+    "bundled_dependencies": [
+      "jquery",
+      "jquery_ui"
+    ]
+  },
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "fpm-fcgi",
+    "native_checks_per_runtime": 47,
+    "native_checks_total": 188,
+    "parser_cases_per_runtime": 4,
+    "parser_cases_total": 16,
+    "strict": "E_ALL with reportable diagnostics throwing during actual parser/hook/template/asset checks; bootstrap uses native CMS diagnostic handling.",
+    "reports": {
+      "run-php82": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "addon_registered": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "native_hook_discovered": true,
+          "parser_tile_A": true,
+          "generated_numeric_id_A": true,
+          "matching_script_references_A": true,
+          "back_content_bound_A": true,
+          "numeric_speed_A": true,
+          "colour_prefix_A": true,
+          "front_content_A": true,
+          "parser_tile_B": true,
+          "generated_numeric_id_B": true,
+          "matching_script_references_B": true,
+          "back_content_bound_B": true,
+          "numeric_speed_B": true,
+          "colour_prefix_B": true,
+          "front_content_B": true,
+          "nested_front_comcode": true,
+          "parser_tile_C": true,
+          "generated_numeric_id_C": true,
+          "matching_script_references_C": true,
+          "back_content_bound_C": true,
+          "numeric_speed_C": true,
+          "colour_prefix_C": true,
+          "front_content_C": true,
+          "parser_tile_empty": true,
+          "generated_numeric_id_empty": true,
+          "matching_script_references_empty": true,
+          "back_content_bound_empty": true,
+          "numeric_speed_empty": true,
+          "colour_prefix_empty": true,
+          "front_content_empty": true,
+          "unique_native_tile_ids": true,
+          "parser_loaded_production_hook": true,
+          "native_css_queued": true,
+          "native_js_queued_jquery": true,
+          "native_js_cache_jquery": true,
+          "native_js_queued_jquery_ui": true,
+          "native_js_cache_jquery_ui": true,
+          "native_js_queued_jquery_flip": true,
+          "native_js_cache_jquery_flip": true,
+          "native_dependency_order": true,
+          "native_css_cache": true,
+          "owned_private_page": true,
+          "complete_page_four_tiles": true,
+          "complete_page_unique_ids": true
+        },
+        "parser_cases": 4,
+        "page": "w15_flip_1206",
+        "page_sha256": "261474997e7833f346ad12c9d4fa4bfb6602ddf31d6271b3984de2d0626b60d1",
+        "scope": "Native installed Comcode parser/hook discovery/Tempcode, dependency queues and cache enforcement; private administrator page. Browser flip/revert checked separately. No source or parser adapters."
+      },
+      "run-php83": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "addon_registered": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "native_hook_discovered": true,
+          "parser_tile_A": true,
+          "generated_numeric_id_A": true,
+          "matching_script_references_A": true,
+          "back_content_bound_A": true,
+          "numeric_speed_A": true,
+          "colour_prefix_A": true,
+          "front_content_A": true,
+          "parser_tile_B": true,
+          "generated_numeric_id_B": true,
+          "matching_script_references_B": true,
+          "back_content_bound_B": true,
+          "numeric_speed_B": true,
+          "colour_prefix_B": true,
+          "front_content_B": true,
+          "nested_front_comcode": true,
+          "parser_tile_C": true,
+          "generated_numeric_id_C": true,
+          "matching_script_references_C": true,
+          "back_content_bound_C": true,
+          "numeric_speed_C": true,
+          "colour_prefix_C": true,
+          "front_content_C": true,
+          "parser_tile_empty": true,
+          "generated_numeric_id_empty": true,
+          "matching_script_references_empty": true,
+          "back_content_bound_empty": true,
+          "numeric_speed_empty": true,
+          "colour_prefix_empty": true,
+          "front_content_empty": true,
+          "unique_native_tile_ids": true,
+          "parser_loaded_production_hook": true,
+          "native_css_queued": true,
+          "native_js_queued_jquery": true,
+          "native_js_cache_jquery": true,
+          "native_js_queued_jquery_ui": true,
+          "native_js_cache_jquery_ui": true,
+          "native_js_queued_jquery_flip": true,
+          "native_js_cache_jquery_flip": true,
+          "native_dependency_order": true,
+          "native_css_cache": true,
+          "owned_private_page": true,
+          "complete_page_four_tiles": true,
+          "complete_page_unique_ids": true
+        },
+        "parser_cases": 4,
+        "page": "w15_flip_1206",
+        "page_sha256": "261474997e7833f346ad12c9d4fa4bfb6602ddf31d6271b3984de2d0626b60d1",
+        "scope": "Native installed Comcode parser/hook discovery/Tempcode, dependency queues and cache enforcement; private administrator page. Browser flip/revert checked separately. No source or parser adapters."
+      },
+      "run-php84": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "addon_registered": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "native_hook_discovered": true,
+          "parser_tile_A": true,
+          "generated_numeric_id_A": true,
+          "matching_script_references_A": true,
+          "back_content_bound_A": true,
+          "numeric_speed_A": true,
+          "colour_prefix_A": true,
+          "front_content_A": true,
+          "parser_tile_B": true,
+          "generated_numeric_id_B": true,
+          "matching_script_references_B": true,
+          "back_content_bound_B": true,
+          "numeric_speed_B": true,
+          "colour_prefix_B": true,
+          "front_content_B": true,
+          "nested_front_comcode": true,
+          "parser_tile_C": true,
+          "generated_numeric_id_C": true,
+          "matching_script_references_C": true,
+          "back_content_bound_C": true,
+          "numeric_speed_C": true,
+          "colour_prefix_C": true,
+          "front_content_C": true,
+          "parser_tile_empty": true,
+          "generated_numeric_id_empty": true,
+          "matching_script_references_empty": true,
+          "back_content_bound_empty": true,
+          "numeric_speed_empty": true,
+          "colour_prefix_empty": true,
+          "front_content_empty": true,
+          "unique_native_tile_ids": true,
+          "parser_loaded_production_hook": true,
+          "native_css_queued": true,
+          "native_js_queued_jquery": true,
+          "native_js_cache_jquery": true,
+          "native_js_queued_jquery_ui": true,
+          "native_js_cache_jquery_ui": true,
+          "native_js_queued_jquery_flip": true,
+          "native_js_cache_jquery_flip": true,
+          "native_dependency_order": true,
+          "native_css_cache": true,
+          "owned_private_page": true,
+          "complete_page_four_tiles": true,
+          "complete_page_unique_ids": true
+        },
+        "parser_cases": 4,
+        "page": "w15_flip_1206",
+        "page_sha256": "261474997e7833f346ad12c9d4fa4bfb6602ddf31d6271b3984de2d0626b60d1",
+        "scope": "Native installed Comcode parser/hook discovery/Tempcode, dependency queues and cache enforcement; private administrator page. Browser flip/revert checked separately. No source or parser adapters."
+      },
+      "run-php85": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "addon_registered": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "native_hook_discovered": true,
+          "parser_tile_A": true,
+          "generated_numeric_id_A": true,
+          "matching_script_references_A": true,
+          "back_content_bound_A": true,
+          "numeric_speed_A": true,
+          "colour_prefix_A": true,
+          "front_content_A": true,
+          "parser_tile_B": true,
+          "generated_numeric_id_B": true,
+          "matching_script_references_B": true,
+          "back_content_bound_B": true,
+          "numeric_speed_B": true,
+          "colour_prefix_B": true,
+          "front_content_B": true,
+          "nested_front_comcode": true,
+          "parser_tile_C": true,
+          "generated_numeric_id_C": true,
+          "matching_script_references_C": true,
+          "back_content_bound_C": true,
+          "numeric_speed_C": true,
+          "colour_prefix_C": true,
+          "front_content_C": true,
+          "parser_tile_empty": true,
+          "generated_numeric_id_empty": true,
+          "matching_script_references_empty": true,
+          "back_content_bound_empty": true,
+          "numeric_speed_empty": true,
+          "colour_prefix_empty": true,
+          "front_content_empty": true,
+          "unique_native_tile_ids": true,
+          "parser_loaded_production_hook": true,
+          "native_css_queued": true,
+          "native_js_queued_jquery": true,
+          "native_js_cache_jquery": true,
+          "native_js_queued_jquery_ui": true,
+          "native_js_cache_jquery_ui": true,
+          "native_js_queued_jquery_flip": true,
+          "native_js_cache_jquery_flip": true,
+          "native_dependency_order": true,
+          "native_css_cache": true,
+          "owned_private_page": true,
+          "complete_page_four_tiles": true,
+          "complete_page_unique_ids": true
+        },
+        "parser_cases": 4,
+        "page": "w15_flip_1206",
+        "page_sha256": "261474997e7833f346ad12c9d4fa4bfb6602ddf31d6271b3984de2d0626b60d1",
+        "scope": "Native installed Comcode parser/hook discovery/Tempcode, dependency queues and cache enforcement; private administrator page. Browser flip/revert checked separately. No source or parser adapters."
+      }
+    },
+    "probes": [
+      "docs/extended/probes/flip-installed.php",
+      "docs/extended/probes/flip-installed-commandr.php"
+    ],
+    "probe_sha256": {
+      "flip-installed.php": "a410a1500735705c2ddd4b8be817ce5422b23f8fc5950951aca088e121b0608b",
+      "flip-installed-commandr.php": "258efb8fea0f22f8df06c6a5182ef5f6d67b13efe9427fd4f4bedf823770165c"
+    },
+    "syntax": {
+      "82": {
+        "production_files": 2,
+        "production_passes": 2,
+        "probe_files": 2,
+        "probe_passes": 2
+      },
+      "83": {
+        "production_files": 2,
+        "production_passes": 2,
+        "probe_files": 2,
+        "probe_passes": 2
+      },
+      "84": {
+        "production_files": 2,
+        "production_passes": 2,
+        "probe_files": 2,
+        "probe_passes": 2
+      },
+      "85": {
+        "production_files": 2,
+        "production_passes": 2,
+        "probe_files": 2,
+        "probe_passes": 2
+      }
+    },
+    "production_syntax_checks": 8,
+    "probe_syntax_checks": 8,
+    "method": "Actual installed full Comcode parser, hook discovery/loading, template evaluation, random numeric IDs, parameter defaults/colour/speed, nested front formatting, asset queues/order and native cache enforcement. No parser, registration or asset adapters.",
+    "cache_scope": "Native cache helpers and ordinary page first-load/refresh asset paths; cold-cache rebuild/invalidation not forced separately on every runtime.",
+    "transport": "Test-only early-header XML adapter avoids unresolved production #261; no production Commandr acceptance."
+  },
+  "browser": {
+    "page_loads": 4,
+    "real_clicks": 24,
+    "successful_flip_revert_pairs": 12,
+    "post_click_observations": 24,
+    "method": "Native semantic clicks and waits for visible expected content. DOM-backed text, nested formatting, dimensions and computed colour observations. No browser-injected flip calls or application state changes.",
+    "cases": {
+      "A": {
+        "front": "FrontA",
+        "back": "BackA",
+        "colour": "rgb(136, 170, 255)",
+        "configured_speed": "100"
+      },
+      "B": {
+        "front": "FrontB",
+        "front_bold": true,
+        "back": "BackB café & quote's",
+        "back_italic": true,
+        "colour": "rgb(170, 187, 204)",
+        "configured_speed": "100"
+      },
+      "C": {
+        "front": "FrontC",
+        "back": "BackC",
+        "colour": "rgb(221, 221, 221)",
+        "default_speed": "1000"
+      }
+    },
+    "reverted_colour": "rgb(255, 144, 0)",
+    "tile_dimensions": [
+      140,
+      140
+    ],
+    "results": [
+      {
+        "runtime": "8.2.36",
+        "phase": "A_back",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(136, 170, 255)",
+            "height": 140,
+            "id": "flipbox_1755488225",
+            "italic": 0,
+            "text": "BackA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_697806034",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_131924856",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_482152725",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.2.36",
+        "phase": "A_reverted",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1755488225",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_697806034",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_131924856",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_482152725",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.2.36",
+        "phase": "B_back",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1755488225",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(170, 187, 204)",
+            "height": 140,
+            "id": "flipbox_697806034",
+            "italic": 1,
+            "text": "BackB café & quote's",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_131924856",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_482152725",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.2.36",
+        "phase": "B_reverted",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1755488225",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_697806034",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_131924856",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_482152725",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.2.36",
+        "phase": "C_back",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1755488225",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_697806034",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(221, 221, 221)",
+            "height": 140,
+            "id": "flipbox_131924856",
+            "italic": 0,
+            "text": "BackC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_482152725",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.2.36",
+        "phase": "C_reverted",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1755488225",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_697806034",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_131924856",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_482152725",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.3.37",
+        "phase": "A_back",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(136, 170, 255)",
+            "height": 140,
+            "id": "flipbox_474749004",
+            "italic": 0,
+            "text": "BackA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1098789389",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1457887152",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_938251903",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.3.37",
+        "phase": "A_reverted",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_474749004",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1098789389",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1457887152",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_938251903",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.3.37",
+        "phase": "B_back",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_474749004",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(170, 187, 204)",
+            "height": 140,
+            "id": "flipbox_1098789389",
+            "italic": 1,
+            "text": "BackB café & quote's",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1457887152",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_938251903",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.3.37",
+        "phase": "B_reverted",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_474749004",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1098789389",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1457887152",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_938251903",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.3.37",
+        "phase": "C_back",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_474749004",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1098789389",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(221, 221, 221)",
+            "height": 140,
+            "id": "flipbox_1457887152",
+            "italic": 0,
+            "text": "BackC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_938251903",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.3.37",
+        "phase": "C_reverted",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_474749004",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1098789389",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1457887152",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_938251903",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.4.28",
+        "phase": "A_back",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(136, 170, 255)",
+            "height": 140,
+            "id": "flipbox_817694444",
+            "italic": 0,
+            "text": "BackA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_488177044",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_2129696322",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1586091460",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.4.28",
+        "phase": "A_reverted",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_817694444",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_488177044",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_2129696322",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1586091460",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.4.28",
+        "phase": "B_back",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_817694444",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(170, 187, 204)",
+            "height": 140,
+            "id": "flipbox_488177044",
+            "italic": 1,
+            "text": "BackB café & quote's",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_2129696322",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1586091460",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.4.28",
+        "phase": "B_reverted",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_817694444",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_488177044",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_2129696322",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1586091460",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.4.28",
+        "phase": "C_back",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_817694444",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_488177044",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(221, 221, 221)",
+            "height": 140,
+            "id": "flipbox_2129696322",
+            "italic": 0,
+            "text": "BackC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1586091460",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.4.28",
+        "phase": "C_reverted",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_817694444",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_488177044",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_2129696322",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1586091460",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.5.13",
+        "phase": "A_back",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(136, 170, 255)",
+            "height": 140,
+            "id": "flipbox_693407606",
+            "italic": 0,
+            "text": "BackA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1539996145",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1579042221",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1305636548",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.5.13",
+        "phase": "A_reverted",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_693407606",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1539996145",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1579042221",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1305636548",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.5.13",
+        "phase": "B_back",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_693407606",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(170, 187, 204)",
+            "height": 140,
+            "id": "flipbox_1539996145",
+            "italic": 1,
+            "text": "BackB café & quote's",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1579042221",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1305636548",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.5.13",
+        "phase": "B_reverted",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_693407606",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1539996145",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1579042221",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1305636548",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.5.13",
+        "phase": "C_back",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_693407606",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1539996145",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(221, 221, 221)",
+            "height": 140,
+            "id": "flipbox_1579042221",
+            "italic": 0,
+            "text": "BackC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1305636548",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      },
+      {
+        "runtime": "8.5.13",
+        "phase": "C_reverted",
+        "ready": "complete",
+        "tiles": [
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_693407606",
+            "italic": 0,
+            "text": "FrontA",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 1,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1539996145",
+            "italic": 0,
+            "text": "FrontB",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1579042221",
+            "italic": 0,
+            "text": "FrontC",
+            "visibility": "visible",
+            "width": 140
+          },
+          {
+            "bold": 0,
+            "colour": "rgb(255, 144, 0)",
+            "height": 140,
+            "id": "flipbox_1305636548",
+            "italic": 0,
+            "text": "",
+            "visibility": "visible",
+            "width": 140
+          }
+        ]
+      }
+    ],
+    "navigation_timeouts": 0,
+    "filtered_flip_console_messages": [],
+    "console_scope": "Captured warning/error messages filtered by flip; not a complete console/network-status audit.",
+    "asset_notes": "Initial PHP8.2 page used native deferred script.php?script=jquery_flip and sheet.php styles; later normal reloads used compiled jquery_flip.js and flip.css. Actual successful animation/colours/dimensions supplement asset queue evidence.",
+    "assets_by_runtime": {
+      "8.5.13": {
+        "scripts": [
+          {
+            "file": "jquery.js",
+            "script": null
+          },
+          {
+            "file": "global.js",
+            "script": null
+          },
+          {
+            "file": "modalwindow.js",
+            "script": null
+          },
+          {
+            "file": "notification_poller.js",
+            "script": null
+          },
+          {
+            "file": "ajax.js",
+            "script": null
+          },
+          {
+            "file": "columns.js",
+            "script": null
+          },
+          {
+            "file": "menu_popup.js",
+            "script": null
+          },
+          {
+            "file": "jquery_ui.js",
+            "script": null
+          },
+          {
+            "file": "jquery_flip.js",
+            "script": null
+          },
+          {
+            "file": "javascript.php",
+            "script": "sound"
+          },
+          {
+            "file": "transitions.js",
+            "script": null
+          },
+          {
+            "file": "staff.js",
+            "script": null
+          },
+          {
+            "file": "button_commandr.js",
+            "script": null
+          }
+        ],
+        "styles": [
+          "global.css",
+          "columns.css",
+          "adminzone.css",
+          "menu__dropdown.css",
+          "helper_panel.css",
+          "flip.css",
+          "screen_actions.css",
+          "font_sizer.css",
+          "login.css"
+        ]
+      },
+      "8.4.28": {
+        "scripts": [
+          {
+            "file": "jquery.js",
+            "script": null
+          },
+          {
+            "file": "global.js",
+            "script": null
+          },
+          {
+            "file": "modalwindow.js",
+            "script": null
+          },
+          {
+            "file": "notification_poller.js",
+            "script": null
+          },
+          {
+            "file": "ajax.js",
+            "script": null
+          },
+          {
+            "file": "columns.js",
+            "script": null
+          },
+          {
+            "file": "menu_popup.js",
+            "script": null
+          },
+          {
+            "file": "jquery_ui.js",
+            "script": null
+          },
+          {
+            "file": "jquery_flip.js",
+            "script": null
+          },
+          {
+            "file": "javascript.php",
+            "script": "sound"
+          },
+          {
+            "file": "transitions.js",
+            "script": null
+          },
+          {
+            "file": "staff.js",
+            "script": null
+          },
+          {
+            "file": "button_commandr.js",
+            "script": null
+          }
+        ],
+        "styles": [
+          "global.css",
+          "columns.css",
+          "adminzone.css",
+          "menu__dropdown.css",
+          "helper_panel.css",
+          "flip.css",
+          "screen_actions.css",
+          "font_sizer.css",
+          "login.css"
+        ]
+      },
+      "8.3.37": {
+        "scripts": [
+          {
+            "file": "jquery.js",
+            "script": null
+          },
+          {
+            "file": "global.js",
+            "script": null
+          },
+          {
+            "file": "modalwindow.js",
+            "script": null
+          },
+          {
+            "file": "notification_poller.js",
+            "script": null
+          },
+          {
+            "file": "ajax.js",
+            "script": null
+          },
+          {
+            "file": "columns.js",
+            "script": null
+          },
+          {
+            "file": "menu_popup.js",
+            "script": null
+          },
+          {
+            "file": "jquery_ui.js",
+            "script": null
+          },
+          {
+            "file": "jquery_flip.js",
+            "script": null
+          },
+          {
+            "file": "javascript.php",
+            "script": "sound"
+          },
+          {
+            "file": "transitions.js",
+            "script": null
+          },
+          {
+            "file": "staff.js",
+            "script": null
+          },
+          {
+            "file": "button_commandr.js",
+            "script": null
+          }
+        ],
+        "styles": [
+          "global.css",
+          "columns.css",
+          "adminzone.css",
+          "menu__dropdown.css",
+          "helper_panel.css",
+          "flip.css",
+          "screen_actions.css",
+          "font_sizer.css"
+        ]
+      },
+      "8.2.36": {
+        "scripts": [
+          {
+            "file": "jquery.js",
+            "script": null
+          },
+          {
+            "file": "global.js",
+            "script": null
+          },
+          {
+            "file": "modalwindow.js",
+            "script": null
+          },
+          {
+            "file": "ajax.js",
+            "script": null
+          },
+          {
+            "file": "notification_poller.js",
+            "script": null
+          },
+          {
+            "file": "columns.js",
+            "script": null
+          },
+          {
+            "file": "menu_popup.js",
+            "script": null
+          },
+          {
+            "file": "javascript.php",
+            "script": "sound"
+          },
+          {
+            "file": "transitions.js",
+            "script": null
+          },
+          {
+            "file": "staff.js",
+            "script": null
+          },
+          {
+            "file": "button_commandr.js",
+            "script": null
+          },
+          {
+            "file": "jquery_ui.js",
+            "script": null
+          },
+          {
+            "file": "script.php",
+            "script": "jquery_flip"
+          }
+        ],
+        "styles": [
+          "global.css",
+          "columns.css",
+          "adminzone.css",
+          "menu__dropdown.css",
+          "helper_panel.css",
+          "sheet.php",
+          "sheet.php",
+          "font_sizer.css"
+        ]
+      }
+    }
+  },
+  "fixtures": {
+    "page": "adminzone/pages/comcode_custom/EN/w15_flip_1206.txt",
+    "page_sha256": "261474997e7833f346ad12c9d4fa4bfb6602ddf31d6271b3984de2d0626b60d1",
+    "tiles": 4,
+    "named_interaction_tiles": 3,
+    "empty_front_tile": "Native parser and DOM presence only; not clicked.",
+    "private_adminzone": true,
+    "retained": true,
+    "public_grants": 0,
+    "real_user_content_edits": 0,
+    "payments_points_or_provider_operations": 0,
+    "deletions": 0
+  },
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    }
+  },
+  "log_window": {
+    "start_epoch": 1796599002.2003925,
+    "end_epoch": 1796599362.1221607
+  },
+  "log_notes": "All seven inode/offset windows complete. No PHP diagnostics or Apache backend errors; FPM lifecycle notices retained. Raw increments/root backup private.",
+  "restoration": {
+    "php": "8.2.36",
+    "site_closed": "1",
+    "bantr_pause": "2147483647",
+    "timer": "inactive",
+    "guarded_files_match_alpha27": 7,
+    "cache_originals_match_alpha27": 3
+  },
+  "licensing": "Registry's existing 'Based on open code posted without a license' provenance caveat retained; not resolved or reviewed for legal adequacy in this PHP audit.",
+  "limitations": [
+    "One desktop administrator page/theme/browser only; no ordinary login/guest, mobile/responsive, keyboard/accessibility or cross-browser acceptance.",
+    "Configured speeds/colours parsed and final state observed; precise animation duration, intermediate frame quality, rapid/repeated/concurrent clicks and empty-front click/revert not accepted.",
+    "No cold-cache/invalidation, every-Comcode-content-field, hostile-input/full-security/dependency-vulnerability, uninstall or backup-restore acceptance.",
+    "No new apparent security finding demonstrated by these ordinary nested/quoted/UTF-8 content paths; not security certification.",
+    "#261 remains unfixed in production; test-only early XML headers are a transport workaround."
+  ],
+  "production_source_changes": 0,
+  "new_core_or_hub_release": false,
+  "hub_publication_unchanged": "104 addons / 4772 payload files; 118 hooks accounted for.",
+  "pending": [
+    "#260/Bantr #113 consolidated release and installed retest",
+    "#261 Commandr late headers",
+    "#262 GNU case mismatch",
+    "#123 height context",
+    "Overall W15/R05/R06/W16"
+  ],
+  "next_installed_workflow": "comcode_html_whitelist (verify current issue and prerequisites)"
+}

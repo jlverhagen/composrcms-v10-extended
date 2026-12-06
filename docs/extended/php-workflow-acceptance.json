@@ -1150,17 +1150,22 @@
         "comcode_flip_tag": {
           "issue": 127,
           "evidence": "php-w15-comcode-flip-tag-2026-11-30.json",
-          "status": "bounded_hook_and_native_template_php_pass_no_source_change",
+          "status": "bounded_installed_native_comcode_parser_browser_flip_revert_php82_85_pass",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "queue unchanged reviewed entry46 in next consolidated Hub build",
-          "limits": "Direct-source hook/registry CLI and actual installed CMS Tempcode with synthetic parameters only. No addon installation, hook discovery through Comcode parser, FPM/routing, actual browser animation/JavaScript/jQuery compatibility or full authorization/security acceptance. Strict native diagnostics start after CMS bootstrap. Registry states third-party open code posted without a license; existing provenance caveat retained."
+          "publication": "Signed Hub alpha101 five-payload package installed via verified pilot/native stock installer; all5 installed payloads match reviewed source. No new fix or republish.",
+          "limits": "47native FPM checks/runtime;actual installed Comcode parser/hook discovery/template,4cases/runtime,numeric unique IDs/defaults/speed/colour,nested front formatting,asset queues/order/enforcement. Four normal private adminzone page loads,24real clicks/24post-click observations across PHP8.2–8.5:custom/nestedUnicode-apostrophe/default tiles flip/revert with expectedtext/colour/formatting/140x140dimensions. Emptyfront tile nativeparser/DOMonly,notclicked. No navigation timeouts/production fixes. Native deferred first-page assets and compiled later loads coexist with retained Columns startup. Seven complete logs/zeroPHPdiagnostics/noApacheerrors;FPMlifecycleonly. PHP8.2restored/closed/Bantrpaused/timerinactive/guards7/cacheoriginals3verified. Private w15_flip_1206 retained,no real-user-content edits/public grants/payments/deletions. No mobile/keyboard/accessibility/ordinarylogin/guest/crossbrowser/precisetiming/rapidconcurrentclicks/fullsecurity/uninstall/restore/cold-cache claim. Production261unfixed,testtransportonly. Existing licensing provenance caveat retained.",
+          "installed_evidence": "php-w15-flip-installed-2026-12-06.json",
+          "installed_checks": 188,
+          "installed_browser_clicks": 24,
+          "installed_browser_flip_revert_pairs": 12,
+          "installed_new_production_source_changes": 0
         },
         "comcode_html_whitelist": {
           "issue": 128,
@@ -2216,7 +2221,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue installed prerequisites for comcode_flip_tag (#127); Columns #126 bounded installed native startup/asset/browser scope is complete in php-w15-columns-installed-2026-12-06.json. Preserve private Columns/earlier fixtures,real data/addons,Bantr pause. Core260/Bantr113 await consolidated release/installed retest;261unfixed;262/123open. All118hooks accounted for;Hub104/4772published;overallW15/R05/R06/W16incomplete.",
+      "next_audit_step": "Continue installed prerequisites for comcode_html_whitelist (#128); comcode_flip_tag #127 bounded installed parser/animation scope complete in php-w15-flip-installed-2026-12-06.json. Preserve private fixtures/real data/addons and Bantr pause. Core260/Bantr113 await consolidated release/installed retest;261unfixed;262/123open. All118hooks accounted for;Hub104/4772published;overallW15/R05/R06/W16incomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2251,7 +2256,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "comcode_flip_tag"
+      "installed_acceptance_next_addon": "comcode_html_whitelist"
     },
     {
       "id": "W16",
