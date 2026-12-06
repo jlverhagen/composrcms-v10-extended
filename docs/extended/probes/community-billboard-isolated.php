@@ -82,15 +82,25 @@ function core_class($path,$name) {
 core_class($root.'/sources/notifications.php','Hook_Notification');
 core_class($root.'/sources/notifications.php','Hook_notification__Staff');
 ck(preg_match("/define\\('A_NA', [^;]+;/",file_get_contents($root.'/sources/global3.php'),$constant)===1,'actual notification constant');eval($constant[0]);
+$GLOBALS['SUPPRESS_ERROR_DEATH']=false;$LAX_COMCODE=false;
 $source_root=($argv[2]??'current')==='current'?$root:$argv[2];
-function addon_source($path) { $overlay=$GLOBALS['source_root'].'/'.$path;require is_file($overlay)?$overlay:$GLOBALS['root'].'/'.$path; }
+// Bind the addon's template boundary to the fixture; native Core do_template remains unchanged.
+eval('namespace W15Community; function do_template($name,$params=array()){return \community_fixture_template($name,$params);}');
+function addon_source($path) { $overlay=$GLOBALS['source_root'].'/'.$path;$file=is_file($overlay)?$overlay:$GLOBALS['root'].'/'.$path;eval('namespace W15Community; use \Tempcode; use \Standard_crud_module; use \Hook_notification__Staff;'.substr(file_get_contents($file),5)); }
+
 $registry='sources_custom/hooks/systems/addon_registry/community_billboard.php';addon_source($registry);
 addon_source('sources_custom/community_billboard.php');
 foreach(array('sources_custom/hooks/systems/symbols/COMMUNITY_BILLBOARD.php','sources_custom/hooks/modules/pointstore/community_billboard.php','adminzone/pages/modules_custom/admin_community_billboard.php','sources_custom/hooks/blocks/main_staff_checklist/community_billboard.php','sources_custom/hooks/modules/admin_import_types/community_billboard.php','sources_custom/hooks/systems/notifications/pointstore_request_community_billboard.php','sources_custom/hooks/systems/page_groupings/community_billboard.php','sources_custom/hooks/systems/config/system_community_billboard.php','sources_custom/hooks/systems/config/community_billboard.php','sources_custom/hooks/systems/config/is_on_community_billboard_buy.php')as$path)addon_source($path);
 
+foreach(get_declared_classes()as$class){if(str_starts_with($class,'W15Community\\'))class_alias($class,substr($class,strlen('W15Community\\')));}
+function add_community_billboard_message(...$args){return \W15Community\add_community_billboard_message(...$args);}
+function edit_community_billboard_message(...$args){return \W15Community\edit_community_billboard_message(...$args);}
+function delete_community_billboard_message(...$args){return \W15Community\delete_community_billboard_message(...$args);}
+function choose_community_billboard_message(...$args){return \W15Community\choose_community_billboard_message(...$args);}
+function create_selection_list_community_billboard_messages(...$args){return \W15Community\create_selection_list_community_billboard_messages(...$args);}
+
 function require_css($s){ck($s==='community_billboard','named CSS request');}
 function require_lang($s){ck(in_array($s,array('community_billboard','pointstore'),true),'named language request');}
-function do_lang_tempcode($s,...$a){return make_string_tempcode(do_lang($s,...$a));}
 function get_site_name(){return 'Fixture & Site';}function is_mobile(...$a){return $GLOBALS['mobile'];}
 function get_member(){return 2;}function get_site_default_lang(){return 'EN';}
 function get_module_zone($m){return 'adminzone';}
@@ -137,7 +147,7 @@ function rename_config_option(...$args){$GLOBALS['renames'][]=$args;}
 function comcode_lang_string($s){return make_string_tempcode($s);}
 function do_next_manager(...$args){$GLOBALS['next_manager']=$args;return make_string_tempcode('NEXT');}
 function log_hack_attack_and_exit($kind){throw new DomainException($kind);}
-function do_template($name,$params=array()) {
+function community_fixture_template($name,$params=array()) {
     $GLOBALS['templates'][]=array('name'=>$name,'params'=>$params);
     $path=$GLOBALS['root'].'/themes/default/templates_custom/'.$name.'.tpl';
     if(in_array($name,array('COMMUNITY_BILLBOARD_DETAILS','COMMUNITY_BILLBOARD_STORE_LIST_LINE','POINTSTORE_COMMUNITY_BILLBOARD_SCREEN','POINTSTORE_COMMUNITY_BILLBOARD_2'),true)){
