@@ -1,0 +1,102 @@
+{
+  "addon": "composr_tutorials",
+  "date": "2026-11-30",
+  "issue": 132,
+  "security_followup": 133,
+  "status": "bounded_php_pass_catalogue_blocker_resolved_200mib",
+  "source_commit": "dc39750995b21d6535cc34c87886e6bdc7ea14d8",
+  "source_files_changed": 0,
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated": {
+    "assertions_per_runtime": 913,
+    "total_assertions": 3652,
+    "internal_documents_per_runtime": 215,
+    "external_seed_rows_per_runtime": 45,
+    "diagnostics": [],
+    "stderr_empty": true,
+    "scope": "Bundled internal metadata/full/simple projections; seeded external metadata; schema/install/uninstall in memory; cold/warm cache; eight ordering criteria/tag filters; icon/code/SQL helpers; rating view increment and carousel template calls.",
+    "adapter_services": [
+      "database",
+      "sort_maps_by",
+      "URL/image lookup",
+      "Tempcode/rating rendering",
+      "CMS language/request services"
+    ]
+  },
+  "native": {
+    "templates": 4,
+    "cases_per_runtime": 12,
+    "total_cases": 48,
+    "assertions_per_runtime": 28,
+    "total_assertions": 112,
+    "diagnostics": [],
+    "stderr_empty": true,
+    "site_closed": "1",
+    "scope": "All four templates compiled/rendered with empty/populated rows, optional author/media/date/tag branches and escaped UTF-8 titles."
+  },
+  "syntax": {
+    "php_payloads": 12,
+    "probes": 2,
+    "total_checks": 56,
+    "all_pass": true
+  },
+  "packages": {
+    "payloads": 1454,
+    "missing": [],
+    "archives": 4,
+    "source_bytes_match": true,
+    "same_checkout_hashes_equal": true,
+    "tar_sha256": "f5ebc2b567e2dc83878b729310fea0b81a74a6491724422d57c869ea1293861b",
+    "hash_scope": "Same checkout/filesystem metadata only"
+  },
+  "limitations": "Direct-source CLI metadata/cache/order/tag/schema/rating/carousel checks use named CMS/database/URL/image/Tempcode/sort adapters; internal documentation read from source with temporary cache only. Native CMS templates use synthetic rows, strict diagnostics after bootstrap. No addon/zone installation, FPM/browser animation, actual SQL schema/rating/permissions, CMS CRUD/search/snippet routing, generators, full documentation Comcode rendering or external provider/link/content-accuracy acceptance. Existing upstream docs/links and optional recommendations for retired addons retained; source boundary review #133 remains unverified.",
+  "security": "Source-level tutorial_box tutorial-name/path boundary review logged in #133; no live unusual-path requests or exposure established. No exclusion.",
+  "vps": {
+    "initial_worktree": "/var/tmp/w15-tutorials-1130",
+    "final_worktree": "/var/tmp/w15-tutorials-final-1130",
+    "results": "/var/tmp/w15-tutorials-results-1130",
+    "fixtures_retained": true
+  },
+  "release": {
+    "published_alpha26_unchanged": true,
+    "reviewed_selection_count": 48,
+    "pending_production_php_files": 15,
+    "pending_selection_additions": 23,
+    "old_clients_need_upgrade_for_200mib": true
+  },
+  "next_addon": "content_oop_api",
+  "publication_blocker": {
+    "hub_issue": 37,
+    "hub_candidate": "b5451b8c7903f34a4827817e8f4723664579aa7b",
+    "hub_main_unchanged": "a2adcb28de1d71776fef310e124c360506e615d9",
+    "error": "CatalogueError: invalid tar size",
+    "tutorial_tar_bytes": 97283584,
+    "catalogue_archive_limit_bytes": 209715200,
+    "catalogue_created": true,
+    "candidate_tars": 48,
+    "matching_source_payloads": 3366,
+    "selection_tests": 6,
+    "package_limits_unchanged": true,
+    "addon_excluded": false,
+    "followup": "Split documentation/attachments or separate reviewed distribution, preserve links and test within existing limits.",
+    "results": "/var/tmp/w15-tutorials-results-1130/publication-blocker.json",
+    "resolved_by_core_issue": 134,
+    "resolution": "User-authorized200MiB policy coordinated across publisher/download/preflight/handoff; full48 candidate build passes.",
+    "previous_limit_bytes": 52428800
+  },
+  "combined_hub_validation": {
+    "tars": 48,
+    "matching_source_payloads": 3366,
+    "catalogue_entries": 48,
+    "catalogue_sha256": "675804a87dca59cee4884cab1105fc1e1d2251ec0680b8dffa56b903eb2565a7",
+    "output": "/var/tmp/w15-cap200-results-1130/reviewed48",
+    "unsigned": true,
+    "published": false,
+    "hub_merge": "8a40a1a328fc66c8a5f816e497b56b704921f61d"
+  }
+}

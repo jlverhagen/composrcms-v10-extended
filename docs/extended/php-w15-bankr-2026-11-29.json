@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-29",
+  "addon": "bankr",
+  "issue": 110,
+  "security_issue": 111,
+  "status": "bounded_isolated_php_pass_with_validation_fix",
+  "source_base": "a36c036bacddaa1a6f251b31404409ff0a8b344c",
+  "tested_commit": "00ae4a23515582bdee0f6d9c12446d7a4cfaece4",
+  "fix": {
+    "path": "sources_custom/hooks/modules/pointstore/bank.php",
+    "blob": "91569229a56bc2b40eb4750504eed510cd85c3fe",
+    "sha256": "8fe3bf2cdbf5bd161ad389844b5a9634c62336a05fcd5d9b6940cac010dc7825",
+    "change": "Reject nonpositive deposit amounts before any point charge or bank-row insertion. Use existing warning text; preserve valid deposits and positive administrator allowance.",
+    "classification": "Small input-validation security correction encountered during PHP compatibility audit, not a PHP deprecation fix."
+  },
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "cli",
+    "checks_per_runtime": 31,
+    "total_checks": 124,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stderr": "empty on all four",
+    "strict": "E_ALL; reportable diagnostics throw",
+    "test": "docs/extended/probes/bankr-isolated.php",
+    "test_sha256": "07b8fef41bf4f34173b0079c6241fdcf203afc71af3b05165fb4a0d458647ed0",
+    "method": "Directly require four actual addon PHP files; named in-memory CMS/database/point-transfer/template adapters. No dynamic source evaluation, CMS bootstrap, connection credentials or service requests in this final test.",
+    "coverage": [
+      "Registry dependencies, install/upgrade/removal and configuration metadata",
+      "Missing-table guards; shop/form dispatch and balance warning",
+      "Nonpositive amount rejection with/without administrator allowance; no charge/insert",
+      "Positive deposits at 1/10/100 and existing positive administrator allowance",
+      "Cron absent/null/empty result handling; native numeric calculation and removal of paid fixture only"
+    ],
+    "production_php_lint_per_runtime": 4,
+    "test_lint_per_runtime": 1,
+    "syntax_passes_total": 20
+  },
+  "package": {
+    "archives": 4,
+    "payload_files_per_archive": 6,
+    "all_payload_bytes_match_source": true,
+    "all_four_tar_sha256": "d162dd401ceda5b199e0a877670c85afe2b1b4280daa59ccac0ac72a1e2f0729",
+    "builder": "Current reviewed Hub builder in retained checkout; no generated TAR committed",
+    "stage": "/var/tmp/w15-bankr-isolated-results-1129"
+  },
+  "preservation": {
+    "checkout": "/var/tmp/w15-bankr-isolated-1129",
+    "retained_prior_staging": "/home/composr/w15-bankr-1129",
+    "prior_checkouts_not_reset": true,
+    "final_method_changed_site_data": false,
+    "installed": false,
+    "dependencies": "points and pointstore absent on last site preflight; not installed as part of this isolated run",
+    "site_runtime_last_observed": "8.2.36 fpm-fcgi",
+    "site_closed_last_observed": true,
+    "release_changed": false
+  },
+  "limits": [
+    "Final pass is isolated CLI coverage only; no installed dependency, real CMS/template/database/FPM or normal browser deposit/cron workflow acceptance.",
+    "Earlier native-CMS attempts and setup errors are not promoted to final fixed-source acceptance. Prior fixtures retained; final run does not execute them.",
+    "Cron still uses the current configured rate; no payout-policy redesign or concurrency claim.",
+    "Bankr remains included for bounded PHP maintenance; no exclusion requested or performed."
+  ],
+  "next_untested_registry_addon": "banner_click_points",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "00ae4a23515582bdee0f6d9c12446d7a4cfaece4",
+    "hub_tested_commit": "37a3d1e45aca23fcb895a02b5e2f8e3b048a40a8",
+    "hub_main_and_audit": "a3677e434e098063b07e53572b8f08aa427c710b",
+    "pull_request": 20,
+    "reviewed_addons": 33,
+    "matching_source_payload_files": 1669,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "b8669e3c14449c24e94d1048814d18bb0687a5169de30be5fac0687bc6322287",
+    "stage": "/var/tmp/w15-bankr-isolated-results-1129/reviewed33",
+    "published": false
+  }
+}

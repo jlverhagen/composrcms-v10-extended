@@ -1,0 +1,410 @@
+{
+  "date": "2026-12-03",
+  "addon": "transifex",
+  "decision": "owner_authorized_exclusion_pending_supported_replacement",
+  "issue": 220,
+  "payloads": [
+    "sources_custom/hooks/systems/addon_registry/transifex.php",
+    "sources_custom/transifex.php",
+    "data_custom/transifex_pull.php",
+    "data_custom/transifex_push.php",
+    "site/pages/minimodules_custom/transifex.php",
+    "themes/default/templates_custom/TRANSIFEX_SCREEN.tpl"
+  ],
+  "historical_source_translations_language_addons_and_data_retained": true,
+  "blocked_paths": [
+    "Core build_addons export",
+    "Hub explicit/mixed/automatic TAR export",
+    "reviewed selection including injected entries",
+    "installer inventory including injected entries",
+    "release staging",
+    "release package builder",
+    "package verification"
+  ],
+  "verification": {
+    "core_commit": "51210db3f7917fb9510ac58e6455dc2fdd9cee19",
+    "hub_commit": "74822a578144fe17e2fda89a5f88c77a93e790b7",
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47240544398",
+    "status": "focused publication policy verification successful; no full audit/compatibility acceptance",
+    "trigger": "workflow_dispatch via signed-in GitHub UI; automatic PR event did not schedule a run, cause not established",
+    "hub_merge_commit": "5e2329e5790e41b16d885a0d7215d6a4b0f964f9",
+    "hub_pr": 90,
+    "scope_input": {
+      "publication_policy_only": true
+    },
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 30,
+        "diagnostic_cases": 17,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "GET",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "POST",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "PUT",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "DELETE",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "native_null_content",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "kind": "unchecked_content_shape",
+            "body": "null",
+            "error": "ErrorException: Trying to access array offset on value of type null"
+          },
+          {
+            "kind": "unchecked_content_shape",
+            "body": "{}",
+            "error": "ErrorException: Undefined array key \"content\""
+          },
+          {
+            "kind": "unchecked_content_shape",
+            "body": "not-json",
+            "error": "ErrorException: Trying to access array offset on value of type null"
+          },
+          {
+            "kind": "zero_segment_total",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "kind": "cli_push_flags_default_false"
+          },
+          {
+            "kind": "unchecked_language_list",
+            "error": "ErrorException: foreach() argument must be of type array|object, null given"
+          },
+          {
+            "kind": "page_zero_segment_total",
+            "error": "DivisionByZeroError: Division by zero"
+          }
+        ],
+        "captured_http_calls": 11,
+        "compatibility_accepted": false,
+        "maintenance_decision": "owner_excluded",
+        "limits": "Actual addon source/registry/minimodule plus exact page expression; only native PHP regex/string/array/JSON/division. HTTP, synthetic credentials, CMS/cache/translation/files/TAR services isolated. No initializer filesystem scan, real bootstrap/project creation/upload/delete/download/translation overwrite/generated registry/credentials/provider/CMS/FPM/browser/security or full compatibility acceptance. API migration requirement comes from source and official documentation, not a live endpoint request.",
+        "publication_rejected": true,
+        "core_export_fixture_processes": 3,
+        "syntax_checks": 6,
+        "reviewed_selection_unchanged": true,
+        "core_commit": "51210db3f7917fb9510ac58e6455dc2fdd9cee19",
+        "source_unchanged_from": "35e555277d7651bbe454c26d912e2692d910fafb",
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/transifex.php": "f0a1713d7620abf62c4cb029427a9b3d47ef1359d96f027f912e321893026ad5",
+          "sources_custom/transifex.php": "86bf4eb8eaa3d84e42adcab54a8e3d17489a2b1f6f977d73ae8905b793c74dd8",
+          "data_custom/transifex_pull.php": "62a0155ffef59a57066f3cc91ef069d8264a849a142a846beecd80d6b97cb83c",
+          "data_custom/transifex_push.php": "8fbb0f71f24dfc5c4ba9e04aa5cf4068f56e57942a83b7bcdce3f584a8848871",
+          "site/pages/minimodules_custom/transifex.php": "011eda67526115589700dafefad763531a38d992308377bba3a2a9b992561c22",
+          "themes/default/templates_custom/TRANSIFEX_SCREEN.tpl": "cf665513f688104b3f3eced6c12d4b65bc9918123aed785afaa1b96c3971a586"
+        },
+        "package_built": false,
+        "published": false
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 30,
+        "diagnostic_cases": 17,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "GET",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "POST",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "PUT",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "DELETE",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "native_null_content",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "kind": "unchecked_content_shape",
+            "body": "null",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "kind": "unchecked_content_shape",
+            "body": "{}",
+            "error": "ErrorException: Undefined array key \"content\""
+          },
+          {
+            "kind": "unchecked_content_shape",
+            "body": "not-json",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "kind": "zero_segment_total",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "kind": "cli_push_flags_default_false"
+          },
+          {
+            "kind": "unchecked_language_list",
+            "error": "ErrorException: foreach() argument must be of type array|object, null given"
+          },
+          {
+            "kind": "page_zero_segment_total",
+            "error": "DivisionByZeroError: Division by zero"
+          }
+        ],
+        "captured_http_calls": 11,
+        "compatibility_accepted": false,
+        "maintenance_decision": "owner_excluded",
+        "limits": "Actual addon source/registry/minimodule plus exact page expression; only native PHP regex/string/array/JSON/division. HTTP, synthetic credentials, CMS/cache/translation/files/TAR services isolated. No initializer filesystem scan, real bootstrap/project creation/upload/delete/download/translation overwrite/generated registry/credentials/provider/CMS/FPM/browser/security or full compatibility acceptance. API migration requirement comes from source and official documentation, not a live endpoint request.",
+        "publication_rejected": true,
+        "core_export_fixture_processes": 3,
+        "syntax_checks": 6,
+        "reviewed_selection_unchanged": true,
+        "core_commit": "51210db3f7917fb9510ac58e6455dc2fdd9cee19",
+        "source_unchanged_from": "35e555277d7651bbe454c26d912e2692d910fafb",
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/transifex.php": "f0a1713d7620abf62c4cb029427a9b3d47ef1359d96f027f912e321893026ad5",
+          "sources_custom/transifex.php": "86bf4eb8eaa3d84e42adcab54a8e3d17489a2b1f6f977d73ae8905b793c74dd8",
+          "data_custom/transifex_pull.php": "62a0155ffef59a57066f3cc91ef069d8264a849a142a846beecd80d6b97cb83c",
+          "data_custom/transifex_push.php": "8fbb0f71f24dfc5c4ba9e04aa5cf4068f56e57942a83b7bcdce3f584a8848871",
+          "site/pages/minimodules_custom/transifex.php": "011eda67526115589700dafefad763531a38d992308377bba3a2a9b992561c22",
+          "themes/default/templates_custom/TRANSIFEX_SCREEN.tpl": "cf665513f688104b3f3eced6c12d4b65bc9918123aed785afaa1b96c3971a586"
+        },
+        "package_built": false,
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 30,
+        "diagnostic_cases": 17,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "GET",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "POST",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "PUT",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "DELETE",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "native_null_content",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "kind": "unchecked_content_shape",
+            "body": "null",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "kind": "unchecked_content_shape",
+            "body": "{}",
+            "error": "ErrorException: Undefined array key \"content\""
+          },
+          {
+            "kind": "unchecked_content_shape",
+            "body": "not-json",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "kind": "zero_segment_total",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "kind": "cli_push_flags_default_false"
+          },
+          {
+            "kind": "unchecked_language_list",
+            "error": "ErrorException: foreach() argument must be of type array|object, null given"
+          },
+          {
+            "kind": "page_zero_segment_total",
+            "error": "DivisionByZeroError: Division by zero"
+          }
+        ],
+        "captured_http_calls": 11,
+        "compatibility_accepted": false,
+        "maintenance_decision": "owner_excluded",
+        "limits": "Actual addon source/registry/minimodule plus exact page expression; only native PHP regex/string/array/JSON/division. HTTP, synthetic credentials, CMS/cache/translation/files/TAR services isolated. No initializer filesystem scan, real bootstrap/project creation/upload/delete/download/translation overwrite/generated registry/credentials/provider/CMS/FPM/browser/security or full compatibility acceptance. API migration requirement comes from source and official documentation, not a live endpoint request.",
+        "publication_rejected": true,
+        "core_export_fixture_processes": 3,
+        "syntax_checks": 6,
+        "reviewed_selection_unchanged": true,
+        "core_commit": "51210db3f7917fb9510ac58e6455dc2fdd9cee19",
+        "source_unchanged_from": "35e555277d7651bbe454c26d912e2692d910fafb",
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/transifex.php": "f0a1713d7620abf62c4cb029427a9b3d47ef1359d96f027f912e321893026ad5",
+          "sources_custom/transifex.php": "86bf4eb8eaa3d84e42adcab54a8e3d17489a2b1f6f977d73ae8905b793c74dd8",
+          "data_custom/transifex_pull.php": "62a0155ffef59a57066f3cc91ef069d8264a849a142a846beecd80d6b97cb83c",
+          "data_custom/transifex_push.php": "8fbb0f71f24dfc5c4ba9e04aa5cf4068f56e57942a83b7bcdce3f584a8848871",
+          "site/pages/minimodules_custom/transifex.php": "011eda67526115589700dafefad763531a38d992308377bba3a2a9b992561c22",
+          "themes/default/templates_custom/TRANSIFEX_SCREEN.tpl": "cf665513f688104b3f3eced6c12d4b65bc9918123aed785afaa1b96c3971a586"
+        },
+        "package_built": false,
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 30,
+        "diagnostic_cases": 17,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "GET",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "POST",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "PUT",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "legacy_api_v2_transport",
+            "verb": "DELETE",
+            "url": "https://www.transifex.com/api/2/project/synthetic/",
+            "auth": "username_password_pair"
+          },
+          {
+            "kind": "native_null_content",
+            "error": "ErrorException: str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated"
+          },
+          {
+            "kind": "unchecked_content_shape",
+            "body": "null",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "kind": "unchecked_content_shape",
+            "body": "{}",
+            "error": "ErrorException: Undefined array key \"content\""
+          },
+          {
+            "kind": "unchecked_content_shape",
+            "body": "not-json",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "kind": "zero_segment_total",
+            "error": "DivisionByZeroError: Division by zero"
+          },
+          {
+            "kind": "cli_push_flags_default_false"
+          },
+          {
+            "kind": "unchecked_language_list",
+            "error": "ErrorException: foreach() argument must be of type array|object, null given"
+          },
+          {
+            "kind": "page_zero_segment_total",
+            "error": "DivisionByZeroError: Division by zero"
+          }
+        ],
+        "captured_http_calls": 11,
+        "compatibility_accepted": false,
+        "maintenance_decision": "owner_excluded",
+        "limits": "Actual addon source/registry/minimodule plus exact page expression; only native PHP regex/string/array/JSON/division. HTTP, synthetic credentials, CMS/cache/translation/files/TAR services isolated. No initializer filesystem scan, real bootstrap/project creation/upload/delete/download/translation overwrite/generated registry/credentials/provider/CMS/FPM/browser/security or full compatibility acceptance. API migration requirement comes from source and official documentation, not a live endpoint request.",
+        "publication_rejected": true,
+        "core_export_fixture_processes": 3,
+        "syntax_checks": 6,
+        "reviewed_selection_unchanged": true,
+        "core_commit": "51210db3f7917fb9510ac58e6455dc2fdd9cee19",
+        "source_unchanged_from": "35e555277d7651bbe454c26d912e2692d910fafb",
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/transifex.php": "f0a1713d7620abf62c4cb029427a9b3d47ef1359d96f027f912e321893026ad5",
+          "sources_custom/transifex.php": "86bf4eb8eaa3d84e42adcab54a8e3d17489a2b1f6f977d73ae8905b793c74dd8",
+          "data_custom/transifex_pull.php": "62a0155ffef59a57066f3cc91ef069d8264a849a142a846beecd80d6b97cb83c",
+          "data_custom/transifex_push.php": "8fbb0f71f24dfc5c4ba9e04aa5cf4068f56e57942a83b7bcdce3f584a8848871",
+          "site/pages/minimodules_custom/transifex.php": "011eda67526115589700dafefad763531a38d992308377bba3a2a9b992561c22",
+          "themes/default/templates_custom/TRANSIFEX_SCREEN.tpl": "cf665513f688104b3f3eced6c12d4b65bc9918123aed785afaa1b96c3971a586"
+        },
+        "package_built": false,
+        "published": false
+      }
+    ],
+    "policy_package_test_methods_per_runtime": 25,
+    "selection_test_methods_per_runtime": 6,
+    "total_test_method_invocations": 124,
+    "transifex_payload_path_cases": 6,
+    "core_export_fixture_processes_total": 12,
+    "diagnostic_assertions_total": 120,
+    "diagnostic_cases_total": 68,
+    "syntax_checks_total": 24
+  },
+  "reviewed_selection": {
+    "addons": 92,
+    "payload_files": 4509,
+    "changed": false
+  },
+  "pending_consolidated_release": {
+    "production_php_paths": 70,
+    "addon_selection_additions": 67,
+    "other": "Earlier audio-template/viewer JS fixes"
+  },
+  "next_untested_registry_addon": "translation",
+  "limits": "Publication policy and captured-service defect diagnostics only. No actual credentials/provider/projects/uploads/deletes/downloads/translations/generated registry/CMS/FPM/browser/security acceptance. No transifex archive generated.",
+  "prior_diagnostic_evidence": "php-w15-transifex-diagnostic-2026-12-03.json",
+  "live_operations": "None; no VPS/user-data/deletion/release/signing/alpha.26 changes.",
+  "broader_audit_limitation": {
+    "run": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47240063895",
+    "hub_commit": "c5e334838f43925d9f6cf0564e868a098f42c244",
+    "observed": "Existing password_censor native legacy RSA fixture roundtrip failed at lengths118/240 on PHP8.5.13 before Transifex checks. Cause not established; logged #188. No full matrix pass claimed.",
+    "production_crypto_changed": false
+  }
+}

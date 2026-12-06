@@ -41,6 +41,10 @@ class Hook_members_filedump
         require_lang('filedump');
 
         $path = $GLOBALS['FORUM_DRIVER']->get_username($member_id);
+        if (($path === null) || ($path === '') || ($path === '.') || ($path === '..') || (strpos($path, '/') !== false) || (strpos($path, chr(92)) !== false) || (strpos($path, chr(0)) !== false)) {
+            return array();
+        }
+
 
         return array(array('content', do_lang_tempcode('FILEDUMP'), build_url(array('page' => 'filedump', 'type' => 'browse', 'place' => '/' . $path . '/'), $zone), 'menu/cms/filedump'));
     }

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "addon": "disastr",
+  "issue": 144,
+  "status": "bounded_isolated_and_core_parent_load_php_pass_with_cron_fix",
+  "source_checkpoint": "ed6a4a9e3789d6ae65e4323e53b13f6e7b589df8",
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "baseline_expected_errors": 16,
+  "baseline_error_groups": [
+    "array_rand empty eligible list: no friends",
+    "array_rand empty eligible list: only guest",
+    "array_rand empty eligible list: already sick friend",
+    "do_notification_lang undefined before notification library load"
+  ],
+  "isolated_checks": 660,
+  "isolated_cases": 220,
+  "class_load_checks": 32,
+  "syntax_checks": 36,
+  "payload_files": 15,
+  "package_sha256": "e12508c6c6b828a57cf70daee9de6ef5d0a7f802d730ea1a838574c23066994c",
+  "production_files_changed": [
+    "sources_custom/hooks/systems/cron/disastr.php"
+  ],
+  "probes": [
+    "probes/disastr-isolated.php",
+    "probes/disastr-class-load.php",
+    "probes/disastr-native.php"
+  ],
+  "native_CMS_status": "blocked_before_bootstrap_not_an_addon_failure",
+  "results_directory": "/var/tmp/w15-disastr-results-1130",
+  "source_directory": "/var/tmp/w15-disastr-1130",
+  "fixture_corrections": [
+    "Baseline harness initially continued into ordinary fixed-path cases after capturing expected errors; bounded baseline mode now returns after its four expected boundary cases. Not an additional addon failure."
+  ],
+  "limits": "Direct-source CLI cron/shop/install/upgrade/admin/navigation/notification checks use named in-memory database, points, notification, upload, language, URL and UI adapters. Actual Core CRUD/notification parent sources are loaded in a separate declaration/metadata probe without initialization. No live disease release, real points charges, messages, uploads or user rows changed. Native CMS class/Tempcode probe prepared but blocked before bootstrap by OS site-directory permissions; noninteractive service-account sudo requires a password and the existing Webmin Command Shell is unresponsive. No installed addon, actual CMS bootstrap/templates, SQL, cron scheduling, FPM/browser/HTTP/permissions or full gameplay/security acceptance.",
+  "publication": "Reviewed entry54 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
+  "combined_validation": {
+    "tars": 54,
+    "catalogue_entries": 54,
+    "source_matching_payloads": 3408,
+    "catalogue_sha256": "ee48559e3d4639a58bed8a66650361b085d2b0f7bd808af505dd63d74f5adacf",
+    "selection_tests": 6,
+    "hub_pr": 44,
+    "hub_merge": "23030dc593b8939d91fca4c96c723278e9a0df82",
+    "unsigned": true,
+    "output": "/var/tmp/w15-disastr-results-1130/reviewed54",
+    "core_commit": "03c5ba289600706fc43aa89ce6ae9bd6ccefdcaa"
+  }
+}

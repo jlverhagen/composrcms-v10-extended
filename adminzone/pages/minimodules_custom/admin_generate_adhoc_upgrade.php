@@ -234,7 +234,7 @@ if ($type == 'go') {
     foreach ($addons['non_bundled'] + $addons['bundled'] as $addon => $files) {
         if (post_param_integer('addon_' . $addon, 0) == 1) {
             foreach ($files as $file) {
-                if (preg_match('#^_config.php$#', $file) == 0) {
+                if ((preg_match('#^_config.php$#', $file) == 0) && (is_file(get_file_base() . '/' . $file))) {
                     if (filemtime(get_file_base() . '/' . $file) > $cutoff_point) {
                         $old = @file_get_contents($probe_dir . '/' . $file);
                         if ($old === false) {

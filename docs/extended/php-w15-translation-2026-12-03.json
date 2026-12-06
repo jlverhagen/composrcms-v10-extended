@@ -1,0 +1,378 @@
+{
+  "date": "2026-12-03",
+  "addon": "translation",
+  "audit_issue": 222,
+  "followup_issue": 221,
+  "status": "bounded_php_pass_with_cache_provider_type_guards",
+  "changed_production_payloads": [
+    "sources_custom/translation.php"
+  ],
+  "verification": {
+    "core_commit": "da438e859dcd4a68b3b5be72a93d963e781c623c",
+    "hub_commit": "9869566ef6775b77bdecf621b9c774b81f044464",
+    "hub_merge_commit": "aada8f4276e21106c267e7350e225774e728dd05",
+    "hub_pr": 91,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47249265833",
+    "trigger": "automatic PR synchronize; full audit default",
+    "conclusion": "success",
+    "assertions_total": 408,
+    "cases_total": 204,
+    "syntax_checks_total": 20,
+    "baseline_failed_cases_total": 60,
+    "baseline_native_php_diagnostics_total": 36,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 102,
+        "cases": 51,
+        "failures": [],
+        "limits": "Actual addon source/startup/symbol/registry plus token-extracted Core cache body with named callback dispatch. Native PHP JSON/serialize/strings and owned disposable cache files only. HTTP/API key/DB/schema/UI/language services captured. No paid/provider/real credentials/user content/SQL/install/uninstall/bootstrap/actual Tempcode/FPM/browser/privacy/HTML/security acceptance; existing ASCII skip, unknown context and HTML/cache policies preserved #221.",
+        "core_commit": "da438e859dcd4a68b3b5be72a93d963e781c623c",
+        "snapshot_mtime_epoch": 1796349953,
+        "syntax_checks": 5,
+        "package_payloads": 5,
+        "baseline_failures": [
+          {
+            "case": "invalid cached metadata 0",
+            "error": "ErrorException: unserialize(): Passing null to parameter #1 ($data) of type string is deprecated"
+          },
+          {
+            "case": "invalid cached metadata 2",
+            "error": "ErrorException: unserialize(): Error at offset 0 of 2 bytes"
+          },
+          {
+            "case": "invalid cached metadata 3",
+            "error": "ErrorException: unserialize(): Error at offset 0 of 7 bytes"
+          },
+          {
+            "case": "invalid cached metadata 6",
+            "error": "ErrorException: foreach() argument must be of type array|object, string given"
+          },
+          {
+            "case": "invalid cached metadata 7",
+            "error": "ErrorException: Trying to access array offset on value of type null"
+          },
+          {
+            "case": "provider reply 2",
+            "error": "TypeError: json_decode(): Argument #1 ($json) must be of type string, array given"
+          },
+          {
+            "case": "provider reply 3",
+            "error": "RuntimeException: provider shape controlled"
+          },
+          {
+            "case": "invalid JSON request stops transport",
+            "error": "RuntimeException: encoding failure before HTTP"
+          },
+          {
+            "case": "cached translated value 1",
+            "error": "TypeError: trim(): Argument #1 ($string) must be of type string, array given"
+          },
+          {
+            "case": "cached translated value 2",
+            "error": "RuntimeException: invalid/equal cached value fallback"
+          },
+          {
+            "case": "cached translated value 3",
+            "error": "RuntimeException: invalid/equal cached value fallback"
+          },
+          {
+            "case": "cached translated value 4",
+            "error": "TypeError: trim(): Argument #1 ($string) must be of type string, stdClass given"
+          },
+          {
+            "case": "invalid translatedText 0",
+            "error": "TypeError: trim(): Argument #1 ($string) must be of type string, array given"
+          },
+          {
+            "case": "invalid translatedText 1",
+            "error": "RuntimeException: typed translation fallback"
+          },
+          {
+            "case": "invalid translatedText 2",
+            "error": "RuntimeException: typed translation fallback"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/translation.php"
+        ],
+        "package_sha256": "7165836eea014ca54d4412821c30275d91efc37ea9184aaefc0c4048ae838d02",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 102,
+        "cases": 51,
+        "failures": [],
+        "limits": "Actual addon source/startup/symbol/registry plus token-extracted Core cache body with named callback dispatch. Native PHP JSON/serialize/strings and owned disposable cache files only. HTTP/API key/DB/schema/UI/language services captured. No paid/provider/real credentials/user content/SQL/install/uninstall/bootstrap/actual Tempcode/FPM/browser/privacy/HTML/security acceptance; existing ASCII skip, unknown context and HTML/cache policies preserved #221.",
+        "core_commit": "da438e859dcd4a68b3b5be72a93d963e781c623c",
+        "snapshot_mtime_epoch": 1796349953,
+        "syntax_checks": 5,
+        "package_payloads": 5,
+        "baseline_failures": [
+          {
+            "case": "invalid cached metadata 0",
+            "error": "ErrorException: unserialize(): Passing null to parameter #1 ($data) of type string is deprecated"
+          },
+          {
+            "case": "invalid cached metadata 2",
+            "error": "ErrorException: unserialize(): Error at offset 0 of 2 bytes"
+          },
+          {
+            "case": "invalid cached metadata 3",
+            "error": "ErrorException: unserialize(): Error at offset 0 of 7 bytes"
+          },
+          {
+            "case": "invalid cached metadata 6",
+            "error": "ErrorException: foreach() argument must be of type array|object, string given"
+          },
+          {
+            "case": "invalid cached metadata 7",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "provider reply 2",
+            "error": "TypeError: json_decode(): Argument #1 ($json) must be of type string, array given"
+          },
+          {
+            "case": "provider reply 3",
+            "error": "RuntimeException: provider shape controlled"
+          },
+          {
+            "case": "invalid JSON request stops transport",
+            "error": "RuntimeException: encoding failure before HTTP"
+          },
+          {
+            "case": "cached translated value 1",
+            "error": "TypeError: trim(): Argument #1 ($string) must be of type string, array given"
+          },
+          {
+            "case": "cached translated value 2",
+            "error": "RuntimeException: invalid/equal cached value fallback"
+          },
+          {
+            "case": "cached translated value 3",
+            "error": "RuntimeException: invalid/equal cached value fallback"
+          },
+          {
+            "case": "cached translated value 4",
+            "error": "TypeError: trim(): Argument #1 ($string) must be of type string, stdClass given"
+          },
+          {
+            "case": "invalid translatedText 0",
+            "error": "TypeError: trim(): Argument #1 ($string) must be of type string, array given"
+          },
+          {
+            "case": "invalid translatedText 1",
+            "error": "RuntimeException: typed translation fallback"
+          },
+          {
+            "case": "invalid translatedText 2",
+            "error": "RuntimeException: typed translation fallback"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/translation.php"
+        ],
+        "package_sha256": "7165836eea014ca54d4412821c30275d91efc37ea9184aaefc0c4048ae838d02",
+        "published": false
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 102,
+        "cases": 51,
+        "failures": [],
+        "limits": "Actual addon source/startup/symbol/registry plus token-extracted Core cache body with named callback dispatch. Native PHP JSON/serialize/strings and owned disposable cache files only. HTTP/API key/DB/schema/UI/language services captured. No paid/provider/real credentials/user content/SQL/install/uninstall/bootstrap/actual Tempcode/FPM/browser/privacy/HTML/security acceptance; existing ASCII skip, unknown context and HTML/cache policies preserved #221.",
+        "core_commit": "da438e859dcd4a68b3b5be72a93d963e781c623c",
+        "snapshot_mtime_epoch": 1796349953,
+        "syntax_checks": 5,
+        "package_payloads": 5,
+        "baseline_failures": [
+          {
+            "case": "invalid cached metadata 0",
+            "error": "ErrorException: unserialize(): Passing null to parameter #1 ($data) of type string is deprecated"
+          },
+          {
+            "case": "invalid cached metadata 2",
+            "error": "ErrorException: unserialize(): Error at offset 0 of 2 bytes"
+          },
+          {
+            "case": "invalid cached metadata 3",
+            "error": "ErrorException: unserialize(): Error at offset 0 of 7 bytes"
+          },
+          {
+            "case": "invalid cached metadata 6",
+            "error": "ErrorException: foreach() argument must be of type array|object, string given"
+          },
+          {
+            "case": "invalid cached metadata 7",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "provider reply 2",
+            "error": "TypeError: json_decode(): Argument #1 ($json) must be of type string, array given"
+          },
+          {
+            "case": "provider reply 3",
+            "error": "RuntimeException: provider shape controlled"
+          },
+          {
+            "case": "invalid JSON request stops transport",
+            "error": "RuntimeException: encoding failure before HTTP"
+          },
+          {
+            "case": "cached translated value 1",
+            "error": "TypeError: trim(): Argument #1 ($string) must be of type string, array given"
+          },
+          {
+            "case": "cached translated value 2",
+            "error": "RuntimeException: invalid/equal cached value fallback"
+          },
+          {
+            "case": "cached translated value 3",
+            "error": "RuntimeException: invalid/equal cached value fallback"
+          },
+          {
+            "case": "cached translated value 4",
+            "error": "TypeError: trim(): Argument #1 ($string) must be of type string, stdClass given"
+          },
+          {
+            "case": "invalid translatedText 0",
+            "error": "TypeError: trim(): Argument #1 ($string) must be of type string, array given"
+          },
+          {
+            "case": "invalid translatedText 1",
+            "error": "RuntimeException: typed translation fallback"
+          },
+          {
+            "case": "invalid translatedText 2",
+            "error": "RuntimeException: typed translation fallback"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/translation.php"
+        ],
+        "package_sha256": "7165836eea014ca54d4412821c30275d91efc37ea9184aaefc0c4048ae838d02",
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 102,
+        "cases": 51,
+        "failures": [],
+        "limits": "Actual addon source/startup/symbol/registry plus token-extracted Core cache body with named callback dispatch. Native PHP JSON/serialize/strings and owned disposable cache files only. HTTP/API key/DB/schema/UI/language services captured. No paid/provider/real credentials/user content/SQL/install/uninstall/bootstrap/actual Tempcode/FPM/browser/privacy/HTML/security acceptance; existing ASCII skip, unknown context and HTML/cache policies preserved #221.",
+        "core_commit": "da438e859dcd4a68b3b5be72a93d963e781c623c",
+        "snapshot_mtime_epoch": 1796349953,
+        "syntax_checks": 5,
+        "package_payloads": 5,
+        "baseline_failures": [
+          {
+            "case": "invalid cached metadata 0",
+            "error": "ErrorException: unserialize(): Passing null to parameter #1 ($data) of type string is deprecated"
+          },
+          {
+            "case": "invalid cached metadata 2",
+            "error": "ErrorException: unserialize(): Error at offset 0 of 2 bytes"
+          },
+          {
+            "case": "invalid cached metadata 3",
+            "error": "ErrorException: unserialize(): Error at offset 0 of 7 bytes"
+          },
+          {
+            "case": "invalid cached metadata 6",
+            "error": "ErrorException: foreach() argument must be of type array|object, string given"
+          },
+          {
+            "case": "invalid cached metadata 7",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "provider reply 2",
+            "error": "TypeError: json_decode(): Argument #1 ($json) must be of type string, array given"
+          },
+          {
+            "case": "provider reply 3",
+            "error": "RuntimeException: provider shape controlled"
+          },
+          {
+            "case": "invalid JSON request stops transport",
+            "error": "RuntimeException: encoding failure before HTTP"
+          },
+          {
+            "case": "cached translated value 1",
+            "error": "TypeError: trim(): Argument #1 ($string) must be of type string, array given"
+          },
+          {
+            "case": "cached translated value 2",
+            "error": "RuntimeException: invalid/equal cached value fallback"
+          },
+          {
+            "case": "cached translated value 3",
+            "error": "RuntimeException: invalid/equal cached value fallback"
+          },
+          {
+            "case": "cached translated value 4",
+            "error": "TypeError: trim(): Argument #1 ($string) must be of type string, stdClass given"
+          },
+          {
+            "case": "invalid translatedText 0",
+            "error": "TypeError: trim(): Argument #1 ($string) must be of type string, array given"
+          },
+          {
+            "case": "invalid translatedText 1",
+            "error": "RuntimeException: typed translation fallback"
+          },
+          {
+            "case": "invalid translatedText 2",
+            "error": "RuntimeException: typed translation fallback"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/translation.php"
+        ],
+        "package_sha256": "7165836eea014ca54d4412821c30275d91efc37ea9184aaefc0c4048ae838d02",
+        "published": false
+      }
+    ]
+  },
+  "reviewed_candidate": {
+    "addons": 93,
+    "payloads": 4514,
+    "selection_tests": 6,
+    "catalogue_sha256": "6a741b0fd861e76bf5e3b988dcb2d7ff2030ee527c3342d33139d399dd57c780",
+    "signed": false
+  },
+  "target_tar_sha256": "7165836eea014ca54d4412821c30275d91efc37ea9184aaefc0c4048ae838d02",
+  "four_runtime_tar_hashes_identical": true,
+  "target_matches_candidate": true,
+  "payload_files": 5,
+  "source_sha256": "72c6ca584317e8f651d447a0ab4f5f71d254b2d401fb23c537bdf924a48e2abe",
+  "scope": "Actual addon source/startup/symbol/registry plus token-extracted Core cache body with named callback dispatch. Native PHP JSON/serialize/strings and owned disposable cache files only. HTTP/API key/DB/schema/UI/language services captured. No paid/provider/real credentials/user content/SQL/install/uninstall/bootstrap/actual Tempcode/FPM/browser/privacy/HTML/security acceptance; existing ASCII skip, unknown context and HTML/cache policies preserved #221.",
+  "fixes": [
+    "Guard invalid cached language serialization/container/rows and disable object construction in unserialize.",
+    "Reject non-string translated text from provider or cache before insertion/trim.",
+    "Handle non-string/scalar JSON responses and request JSON encoding failure before transport."
+  ],
+  "preserved_policies": [
+    "ASCII-English skip heuristic",
+    "Unknown numeric context returns empty result",
+    "Existing HTML attribution/output and cache lifecycle"
+  ],
+  "official_provider_sources": [
+    "https://docs.cloud.google.com/translate/docs/reference/rest/v2/translate",
+    "https://docs.cloud.google.com/translate/docs/authentication"
+  ],
+  "provider_scope": "Official Basic v2/API-key support verified via docs only; no real key, paid call, user text or provider acceptance.",
+  "harness_corrections": [
+    "Initial runner parsed subsequent registry schema methods as payloads. Restricted extraction to file-list array; no production defect. Initial runs47248959522/47249140395 are not acceptance."
+  ],
+  "separate_rsa_note": "Full run47249265833 passes including password_censor fixtures; earlier RSA failures remain unexplained #188. No crypto production fix or universal roundtrip acceptance.",
+  "pending_consolidated_release": {
+    "production_php_paths": 71,
+    "addon_selection_additions": 68,
+    "other": "Earlier audio-template and viewer JS corrections"
+  },
+  "next_untested_registry_addon": "transliteration",
+  "live_operations": "None; no VPS/user-data/deletion/release/signing/alpha.26 changes."
+}

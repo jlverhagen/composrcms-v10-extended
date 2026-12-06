@@ -23,6 +23,10 @@ class Hook_cron_password_censor
      */
     public function run()
     {
+        if ((get_forum_type() != 'cns') || (!isset($GLOBALS['FORUM_DB']))) {
+            return;
+        }
+
         $last = get_value('last_password_censor_time');
         if ((is_null($last)) || (intval($last) < time() - 60 * 60 * 12)) {
             set_value('last_password_censor_time', strval(time()));

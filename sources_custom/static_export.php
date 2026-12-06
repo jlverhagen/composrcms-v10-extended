@@ -25,8 +25,8 @@ function _page_link_to_static($node)
         return;
     }
 
-    $add_date = $node['extra_meta']['add_date'];
-    $edit_date = $node['extra_meta']['edit_date'];
+    $add_date = isset($node['extra_meta']['add_date']) ? $node['extra_meta']['add_date'] : null;
+    $edit_date = isset($node['extra_meta']['edit_date']) ? $node['extra_meta']['edit_date'] : null;
 
     if (strpos($page_link, ':static_export') === false) {
         global $STATIC_EXPORT_TAR, $STATIC_EXPORT_WARNINGS;
@@ -177,6 +177,9 @@ function _static_export_scriptrep_callback($matches)
                 $field = 'a_thumb_url';
             }
             $attachment = $GLOBALS['SITE_DB']->query_select('attachments', array('id', $field, 'a_original_filename'), array('id' => $id), '', 1);
+            if (!isset($attachment[0])) {
+                return '"' . $matches[1] . '"';
+            }
 
             if (url_is_local($attachment[0][$field])) {
                 $prefix = ($thumb ? 'thumbnail__' : '') . $attachment[0]['id'] . '__';
@@ -187,7 +190,11 @@ function _static_export_scriptrep_callback($matches)
 
                 if (get_param_integer('save__deps_files', 1) == 1) {
                     $full_path = get_custom_file_base() . '/' . urldecode($attachment[0][$field]);
-                    tar_add_file($STATIC_EXPORT_TAR, 'media/' . $prefix . $attachment[0]['a_original_filename'], $full_path, 0644, filemtime($full_path), true, true);
+                    $mtime = is_file($full_path) ? @filemtime($full_path) : false;
+                    if ($mtime === false) {
+                        return '"' . $matches[1] . '"';
+                    }
+                    tar_add_file($STATIC_EXPORT_TAR, 'media/' . $prefix . $attachment[0]['a_original_filename'], $full_path, 0644, $mtime, true, true);
                 }
             } else {
                 $new_url = $attachment[0][$field];
@@ -203,7 +210,11 @@ function _static_export_scriptrep_callback($matches)
 
             if (get_param_integer('save__deps_files', 1) == 1) {
                 $full_path = get_custom_file_base() . '/uploads/catalogues/' . $file;
-                tar_add_file($STATIC_EXPORT_TAR, 'catalogue_files/' . md5($file) . '__' . $original_filename, $full_path, 0644, filemtime($full_path), true, true);
+                $mtime = is_file($full_path) ? @filemtime($full_path) : false;
+                if ($mtime === false) {
+                    return '"' . $matches[1] . '"';
+                }
+                tar_add_file($STATIC_EXPORT_TAR, 'catalogue_files/' . md5($file) . '__' . $original_filename, $full_path, 0644, $mtime, true, true);
             }
 
             break;
@@ -211,8 +222,11 @@ function _static_export_scriptrep_callback($matches)
         case 'dload':
             $id = intval($matches[3]);
 
-            $field = 'a_url';
+            $field = 'url';
             $download = $GLOBALS['SITE_DB']->query_select('download_downloads', array('id', 'url', 'original_filename'), array('id' => $id), '', 1);
+            if (!isset($download[0])) {
+                return '"' . $matches[1] . '"';
+            }
 
             if (url_is_local($download[0]['url'])) {
                 $download[0]['original_filename'] = _static_export_make_ascii($download[0]['original_filename']);
@@ -221,7 +235,11 @@ function _static_export_scriptrep_callback($matches)
 
                 if (get_param_integer('save__deps_files', 1) == 1) {
                     $full_path = get_custom_file_base() . '/' . urldecode($download[0][$field]);
-                    tar_add_file($STATIC_EXPORT_TAR, 'files/' . $download[0]['id'] . '__' . $download[0]['original_filename'], $full_path, 0644, filemtime($full_path), true, true);
+                    $mtime = is_file($full_path) ? @filemtime($full_path) : false;
+                    if ($mtime === false) {
+                        return '"' . $matches[1] . '"';
+                    }
+                    tar_add_file($STATIC_EXPORT_TAR, 'files/' . $download[0]['id'] . '__' . $download[0]['original_filename'], $full_path, 0644, $mtime, true, true);
                 }
             } else {
                 $new_url = $download[0]['url'];

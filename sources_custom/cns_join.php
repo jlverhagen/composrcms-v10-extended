@@ -16,8 +16,9 @@
 function init__cns_join($in = null)
 {
     // More referral fields in form
-    $ini_file = parse_ini_file(get_custom_file_base() . '/text_custom/referrals.txt', true);
-    if ((!isset($ini_file['visible_referrer_field'])) || ($ini_file['visible_referrer_field'] == '1')) {
+    require_code('referrals');
+    $ini_file = get_referral_schemes();
+    if ((!isset($ini_file['global']['visible_referrer_field'])) || ($ini_file['global']['visible_referrer_field'] == '1')) {
         $extra_code = "\$fields->attach(get_referrer_field(true));";
     } else {
         $extra_code = "\$hidden->attach(get_referrer_field(false));";

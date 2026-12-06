@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "addon": "simplified_emails",
+  "date": "2026-12-03",
+  "date_timezone": "America/Chicago",
+  "audit_issue": 209,
+  "followup_issue": 208,
+  "status": "bounded_native_tempcode_pass_unchanged_payloads",
+  "reviewed_core_commit": "10cda4851c6aa8e31e1afa6a056e8d997541b1e8",
+  "reviewed_hub_commit": "c4403756fe113538c59aa3a68f32e4f2d8e096ec",
+  "hub_merge_commit": "1d01a7726a72dea49ec0eb9c09cb47ab85dc1a97",
+  "hub_pr": 80,
+  "unchanged_production_from": "9fc2ce489d39bdcd74319724507e4e8cf327829d",
+  "workflow": {
+    "run_id": 47065788613,
+    "event": "pull_request",
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47065788613",
+    "jobs": [
+      {
+        "job_id": 144112312078,
+        "name": "audit (8.4)",
+        "conclusion": "success",
+        "php": "8.4.28",
+        "assertions": 3482,
+        "cases": 194,
+        "failures": [],
+        "actual_core_tempcode_compiler_and_evaluator": true,
+        "limits": "Actual Core Tempcode/compiler/symbols and selected Core string helper bodies in isolated environment. Language direction/charset/config/locale/loader/hook/PCRE services are named fixtures; no full CMS bootstrap. No real mail_wrap/Comcode/CSS pipeline/cache/theme discovery/SMTP/queue/delivery/client layout/installation/FPM/browser/security or full email integration acceptance. Synthetic CSS replacement is a caller analogue only; #208.",
+        "core_commit": "10cda4851c6aa8e31e1afa6a056e8d997541b1e8",
+        "snapshot_mtime_epoch": 1796286075,
+        "syntax_checks": 8,
+        "package_payloads": 3,
+        "unchanged_from": "9fc2ce489d39bdcd74319724507e4e8cf327829d",
+        "changed_payloads": [],
+        "package_sha256": "7d2b5d4888e35c5cd79666197b82001e5f281ef4a0be70dcd9aaafaab4c04bf5",
+        "published": false
+      },
+      {
+        "job_id": 144112312482,
+        "name": "audit (8.3)",
+        "conclusion": "success",
+        "php": "8.3.37",
+        "assertions": 3482,
+        "cases": 194,
+        "failures": [],
+        "actual_core_tempcode_compiler_and_evaluator": true,
+        "limits": "Actual Core Tempcode/compiler/symbols and selected Core string helper bodies in isolated environment. Language direction/charset/config/locale/loader/hook/PCRE services are named fixtures; no full CMS bootstrap. No real mail_wrap/Comcode/CSS pipeline/cache/theme discovery/SMTP/queue/delivery/client layout/installation/FPM/browser/security or full email integration acceptance. Synthetic CSS replacement is a caller analogue only; #208.",
+        "core_commit": "10cda4851c6aa8e31e1afa6a056e8d997541b1e8",
+        "snapshot_mtime_epoch": 1796286075,
+        "syntax_checks": 8,
+        "package_payloads": 3,
+        "unchanged_from": "9fc2ce489d39bdcd74319724507e4e8cf327829d",
+        "changed_payloads": [],
+        "package_sha256": "7d2b5d4888e35c5cd79666197b82001e5f281ef4a0be70dcd9aaafaab4c04bf5",
+        "published": false
+      },
+      {
+        "job_id": 144112312573,
+        "name": "audit (8.2)",
+        "conclusion": "success",
+        "php": "8.2.36",
+        "assertions": 3482,
+        "cases": 194,
+        "failures": [],
+        "actual_core_tempcode_compiler_and_evaluator": true,
+        "limits": "Actual Core Tempcode/compiler/symbols and selected Core string helper bodies in isolated environment. Language direction/charset/config/locale/loader/hook/PCRE services are named fixtures; no full CMS bootstrap. No real mail_wrap/Comcode/CSS pipeline/cache/theme discovery/SMTP/queue/delivery/client layout/installation/FPM/browser/security or full email integration acceptance. Synthetic CSS replacement is a caller analogue only; #208.",
+        "core_commit": "10cda4851c6aa8e31e1afa6a056e8d997541b1e8",
+        "snapshot_mtime_epoch": 1796286075,
+        "syntax_checks": 8,
+        "package_payloads": 3,
+        "unchanged_from": "9fc2ce489d39bdcd74319724507e4e8cf327829d",
+        "changed_payloads": [],
+        "package_sha256": "7d2b5d4888e35c5cd79666197b82001e5f281ef4a0be70dcd9aaafaab4c04bf5",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "job_id": 144112312737,
+        "name": "audit (8.5)",
+        "conclusion": "success",
+        "php": "8.5.13",
+        "assertions": 3482,
+        "cases": 194,
+        "failures": [],
+        "actual_core_tempcode_compiler_and_evaluator": true,
+        "limits": "Actual Core Tempcode/compiler/symbols and selected Core string helper bodies in isolated environment. Language direction/charset/config/locale/loader/hook/PCRE services are named fixtures; no full CMS bootstrap. No real mail_wrap/Comcode/CSS pipeline/cache/theme discovery/SMTP/queue/delivery/client layout/installation/FPM/browser/security or full email integration acceptance. Synthetic CSS replacement is a caller analogue only; #208.",
+        "core_commit": "10cda4851c6aa8e31e1afa6a056e8d997541b1e8",
+        "snapshot_mtime_epoch": 1796286075,
+        "syntax_checks": 8,
+        "package_payloads": 3,
+        "unchanged_from": "9fc2ce489d39bdcd74319724507e4e8cf327829d",
+        "changed_payloads": [],
+        "package_sha256": "7d2b5d4888e35c5cd79666197b82001e5f281ef4a0be70dcd9aaafaab4c04bf5",
+        "published": false
+      }
+    ]
+  },
+  "totals": {
+    "php_assertions": 13928,
+    "fixture_cases": 776,
+    "php_syntax_checks": 32,
+    "production_payload_changes": 0,
+    "identical_three_payload_tars": 4
+  },
+  "full_unsigned_candidate": {
+    "addons": 88,
+    "payloads": 4471,
+    "selection_tests": 6,
+    "catalogue_sha256": "855d4d3dc1089c352713a0b502d4aea70cedf165a9a1c9c60003b5bcf03138cf",
+    "signed": false
+  },
+  "scope": {
+    "executed": "Actual Core Tempcode/compiler/symbols/symbols2 files with native compiler initialization, closures and DEV_MODE evaluation, parameter binding/rebinding, output cache repeat, native Tempcode object parameters and selected Core php_addslashes/cms_mb_strtolower bodies. All three escaping tables are initialized from actual Core statements.194 cases/runtime cover registry and192 title/content/CSS/language/mode combinations plus object parameters.",
+    "environment_services": [
+      "do_lang provides only synthetic dir ltr/rtl; languages EN, AR, PT_BR",
+      "UTF-8 charset fixed; only ASCII language/charset lowercasing, locale enter/exit is a no-op",
+      "config/loader/hook/PCRE services named fixtures, no CMS/bootstrap/database/network",
+      "mail_wrap caller parameter shape is inspected statically; CSS sentinel substitution is a synthetic analogue"
+    ],
+    "limits": "Unchanged registry/HTML/plain templates. Actual Core Tempcode/compiler/symbol functions and selected Core string helpers execute with named language/charset/config/locale/loader/PCRE services; no full CMS bootstrap. Synthetic trusted content and CSS/caller substitution only. No actual mail_wrap/Comcode/CSS pipeline/cache/theme discovery/SMTP/queue/delivery/install/FPM/browser/mail-client/security/full email integration acceptance. Remaining CSS/font/branding documentation and client/accessibility verification Core #208; retained.",
+    "not_accepted": [
+      "real mail_wrap/Comcode/CSS generation/attachment/multipart pipeline",
+      "theme override discovery/queue/SMTP/delivery/mail-client rendering",
+      "full CMS/site/bootstrap/install/uninstall/FPM/browser",
+      "privacy/security/accessibility/malformed Unicode/all locales"
+    ]
+  },
+  "bootstrap_corrections": [
+    {
+      "run_id": 47065053739,
+      "core_commit": "4ed3a63f64ae979a5dd2908f73ad2babf1a014b2",
+      "hub_commit": "a8638fdf285189a1043bed8e1ea0da74b24fce2b",
+      "reason": "Fixture declared do_lang_tempcode already defined by native Core tempcode.php. Removed duplicate; no production defect."
+    },
+    {
+      "run_id": 47065385278,
+      "core_commit": "fa79d58278beaeb3effb5a27c39ac67051d5a492",
+      "hub_commit": "3b30b0004279f965ad5fe267591275c8591eef4b",
+      "reason": "193/194 cases passed; object parameter case encountered absent PHP_REP_TO_TWICE in isolated bootstrap. Load all three tables from actual Core initializer statements; no production defect or production code change."
+    }
+  ],
+  "deferred_findings": [
+    "Description suggests no styling, but CSS parameter and inline12px styles remain and Core mail pipeline injects CSS",
+    "Branding/footer omission, font/accessibility and real mail-client integration",
+    "Recipient language/direction/charset and upstream trusted HTML/CSS/theme/queue/multipart lifecycle"
+  ],
+  "selection": {
+    "addons": 88,
+    "payload_files": 4471,
+    "pending_production_php_paths": 63,
+    "pending_addon_selection_additions": 63,
+    "earlier_pending_non_php": "audio template and viewer JavaScript corrections",
+    "next_untested_addon": "static_export",
+    "already_reviewed_skip": "sortable_tables"
+  },
+  "preservation": {
+    "published": false,
+    "signed": false,
+    "alpha26_assets_unchanged": true,
+    "vps_site_user_data_untouched": true,
+    "actual_mail_sent_or_queued": false
+  },
+  "payloads": [
+    {
+      "path": "sources_custom/hooks/systems/addon_registry/simplified_emails.php",
+      "bytes": 3020,
+      "sha256": "bc0644fa9badeb2a6c184e870653decda5314693006d3075496bcc1a005dbb93"
+    },
+    {
+      "path": "themes/default/templates_custom/MAIL.tpl",
+      "bytes": 309,
+      "sha256": "85123cdb539d6b2404c4271cab3c69806cce15fc395c3aa4790a04a335cb37eb"
+    },
+    {
+      "path": "themes/default/text_custom/MAIL.txt",
+      "bytes": 10,
+      "sha256": "a471b36f73bfe0fbd61308b90d1a64e3fe8ffcbed58dd670d441d2ead4dfa091"
+    }
+  ],
+  "payload_bytes": 3339
+}

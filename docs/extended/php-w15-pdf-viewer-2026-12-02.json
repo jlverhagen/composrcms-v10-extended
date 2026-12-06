@@ -1,0 +1,150 @@
+{
+  "addon": "pdf_viewer",
+  "date": "2026-12-02",
+  "issue": 191,
+  "functional_followup": 190,
+  "source_checkpoint": "9701ec650adfdb2aeb5dd6c58587d62d00ed8147",
+  "verified_source_commit": "dba8e33e0d4670e2c3e1940dc3ac3de89138007e",
+  "status": "bounded_php_pass_with_viewer_eval_workaround_and_description_correction",
+  "source_files_changed": 2,
+  "changed_production_files": [
+    "sources_custom/hooks/systems/addon_registry/pdf_viewer.php",
+    "data_custom/pdf_viewer/web/viewer.js"
+  ],
+  "php_runtime_logic_changed": false,
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "assertions": 4352,
+  "cases": 1984,
+  "syntax_checks": 16,
+  "syntax_scope": "One addon registry PHP payload, probe, actual Core media renderer and PDF hook per runtime.",
+  "javascript_syntax_checks": 16,
+  "node_checks_per_execution": 18,
+  "node_execution_count": 4,
+  "node_baseline_checks_per_execution": 7,
+  "node_baseline": "Prior actual AppOptions module returns true from get and getAll(API); current returns false. No malicious PDF or browser execution.",
+  "node_limits": "Extracted actual AppOptions module and glyph method with named module/canvas/cache adapters and harmless drawing commands. Deliberate custom JavaScript can override settings; library API and worker are unchanged. No browser/worker/PDF parser/render/security acceptance.",
+  "passing_diagnostics": [],
+  "passing_native_and_package_stderr": "empty, asserted by runner",
+  "ci_infrastructure_warnings": "GitHub action Node runtime/action dependencies emit deprecation warnings; these are separate from empty PHP probe/package stderr.",
+  "package_payload_files": 403,
+  "four_packages_identical": true,
+  "package_sha256": "90f68befc4518ade0870f5b7ab763145206324fc81f83df663b87b2237694e57",
+  "audited_tar_matches_full_candidate_identity": true,
+  "probes": [
+    "docs/extended/probes/pdf-viewer-isolated.php",
+    "docs/extended/probes/pdf-viewer-options.cjs",
+    "hub:hub/tests/run_pdf_viewer_audit.py"
+  ],
+  "limits": "Actual registry/Core PDF renderer, media parent and parameter helper with explicit language/config/privilege/URL/Comcode/template/image adapters. Static template checks only. No CMS bootstrap, real Tempcode compilation, HTTP, SQL, attachment/gallery/Comcode parser routing, installation, FPM, browser, PDF rendering, CORS or authorization/security acceptance.",
+  "security_followup": {
+    "issue": 190,
+    "advisory": "https://github.com/mozilla/pdf.js/security/advisories/GHSA-wgrm-67xf-hhpq",
+    "vendor_version": "2.2.228",
+    "vendor_build": "d7afb74a",
+    "change": "Viewer isEvalSupported default false per official CVE-2024-4367 workaround; not full dependency modernization or security certification.",
+    "source_maps": "Existing vendored source maps retained; the one-value viewer edit is not regenerated into maps. Coherent upstream replacement remains #190."
+  },
+  "ci": {
+    "run_id": 46921147436,
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/46921147436",
+    "hub_pr": 70,
+    "hub_tested_head": "ec323f0b3b8569191ff1f430cdf0c1ec68ac022a",
+    "hub_merge": "0624824eccbf8acfe0308ea8142730c0fb0e3201",
+    "runtimes": [
+      {
+        "php": "8.2.36",
+        "checks": 1088,
+        "cases": 496,
+        "diagnostics": [],
+        "limits": "Actual registry/Core PDF renderer, media parent and parameter helper with explicit language/config/privilege/URL/Comcode/template/image adapters. Static template checks only. No CMS bootstrap, real Tempcode compilation, HTTP, SQL, attachment/gallery/Comcode parser routing, installation, FPM, browser, PDF rendering, CORS or authorization/security acceptance.",
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/pdf_viewer.php",
+          "data_custom/pdf_viewer/web/viewer.js"
+        ],
+        "core_commit": "dba8e33e0d4670e2c3e1940dc3ac3de89138007e",
+        "snapshot_mtime_epoch": 1796227096,
+        "syntax_checks": 4,
+        "package_payloads": 403,
+        "package_sha256": "90f68befc4518ade0870f5b7ab763145206324fc81f83df663b87b2237694e57",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "job_id": 143602640956
+      },
+      {
+        "php": "8.3.37",
+        "checks": 1088,
+        "cases": 496,
+        "diagnostics": [],
+        "limits": "Actual registry/Core PDF renderer, media parent and parameter helper with explicit language/config/privilege/URL/Comcode/template/image adapters. Static template checks only. No CMS bootstrap, real Tempcode compilation, HTTP, SQL, attachment/gallery/Comcode parser routing, installation, FPM, browser, PDF rendering, CORS or authorization/security acceptance.",
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/pdf_viewer.php",
+          "data_custom/pdf_viewer/web/viewer.js"
+        ],
+        "core_commit": "dba8e33e0d4670e2c3e1940dc3ac3de89138007e",
+        "snapshot_mtime_epoch": 1796227096,
+        "syntax_checks": 4,
+        "package_payloads": 403,
+        "package_sha256": "90f68befc4518ade0870f5b7ab763145206324fc81f83df663b87b2237694e57",
+        "published": false,
+        "job_id": 143602641004
+      },
+      {
+        "php": "8.4.28",
+        "checks": 1088,
+        "cases": 496,
+        "diagnostics": [],
+        "limits": "Actual registry/Core PDF renderer, media parent and parameter helper with explicit language/config/privilege/URL/Comcode/template/image adapters. Static template checks only. No CMS bootstrap, real Tempcode compilation, HTTP, SQL, attachment/gallery/Comcode parser routing, installation, FPM, browser, PDF rendering, CORS or authorization/security acceptance.",
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/pdf_viewer.php",
+          "data_custom/pdf_viewer/web/viewer.js"
+        ],
+        "core_commit": "dba8e33e0d4670e2c3e1940dc3ac3de89138007e",
+        "snapshot_mtime_epoch": 1796227096,
+        "syntax_checks": 4,
+        "package_payloads": 403,
+        "package_sha256": "90f68befc4518ade0870f5b7ab763145206324fc81f83df663b87b2237694e57",
+        "published": false,
+        "job_id": 143602640185
+      },
+      {
+        "php": "8.5.13",
+        "checks": 1088,
+        "cases": 496,
+        "diagnostics": [],
+        "limits": "Actual registry/Core PDF renderer, media parent and parameter helper with explicit language/config/privilege/URL/Comcode/template/image adapters. Static template checks only. No CMS bootstrap, real Tempcode compilation, HTTP, SQL, attachment/gallery/Comcode parser routing, installation, FPM, browser, PDF rendering, CORS or authorization/security acceptance.",
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/pdf_viewer.php",
+          "data_custom/pdf_viewer/web/viewer.js"
+        ],
+        "core_commit": "dba8e33e0d4670e2c3e1940dc3ac3de89138007e",
+        "snapshot_mtime_epoch": 1796227096,
+        "syntax_checks": 4,
+        "package_payloads": 403,
+        "package_sha256": "90f68befc4518ade0870f5b7ab763145206324fc81f83df663b87b2237694e57",
+        "published": false,
+        "job_id": 143602640858
+      }
+    ]
+  },
+  "full_unsigned_candidate": {
+    "addons": 79,
+    "payloads": 4333,
+    "selection_tests": 6,
+    "catalogue_sha256": "c4ca34818b787a66d5028262b63d99c81435bb9f5f39fc2e9b930029d90b4731",
+    "signed": false
+  },
+  "pending_consolidated": {
+    "production_php_paths": 48,
+    "selection_additions": 54,
+    "other_fixes": "Prior MediaElement audio template plus viewer.js eval option.",
+    "baseline": "1a09e5ca0f64849aa8e7569650df05cf9ac25e88"
+  },
+  "published": false,
+  "live_site_or_vps_changes": false,
+  "next_untested_registry_addon": "performance_compile"
+}

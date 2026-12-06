@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-05",
+  "timezone": "America/Chicago",
+  "issue": 251,
+  "source_id": "extended-hub",
+  "addons": 102,
+  "reviewed_payloads": 4749,
+  "addon_release": "addons-2026.12.1-alpha.90",
+  "reviewed_core_commit": "1e9f9d3097ec788f4be514f8ac17d24449a1ea98",
+  "implementation_hub_commit": "a1bc61efa122be569aa3698d239114c8f8d48d01",
+  "implementation_merge": "c1831d5e6f5c8bbd7a3815c6707855294bd0abaa",
+  "automatic_publication_commit": "bfea7c60a1186bfe00b4c202dba2d020ffdb1ec1",
+  "hub_final_documentation_merge": "e0234c5695ba610c5fc4935b90cbe0d04b81685c",
+  "manifest_sha256": "8e863141c5c8861175d4fce3bebf0c7e9d69392b29311b2ec34694b705ba239f",
+  "signature_sha256": "50c0aa85d2c42a525934f882e0c01ab34f725497eab8f94ec709178060061213",
+  "issued_at": 1796514741,
+  "expires_at": 1797119541,
+  "expires_utc": "2026-12-12T23:52:21+00:00",
+  "existing_ed25519_key_id": "techie75-addon-catalogue-2026",
+  "source_identity_and_key_pin_unchanged": true,
+  "public_manifest": "https://raw.githubusercontent.com/jlverhagen/composrcms-v10-extended-hub/main/hub/manifests/addons.json",
+  "public_signature": "https://raw.githubusercontent.com/jlverhagen/composrcms-v10-extended-hub/main/hub/manifests/addons.sig.json",
+  "public_atomic_snapshot": "https://composr.duckdns.org/extended-mirror/addons/reviewed/canonical-snapshot.json",
+  "public_github_pair_matches_independently_verified_snapshot": true,
+  "publication_changed_only": [
+    "hub/manifests/addons.json",
+    "hub/manifests/addons.sig.json"
+  ],
+  "workflows": {
+    "real_signature_verifier_pr_pass": 47584525536,
+    "full_php_matrix_pr_pass": 47584525340,
+    "canonical_main_verification_and_publication_pass": 47584912189
+  },
+  "tests": {
+    "canonical_real_ed25519_test_methods": 7,
+    "existing_pilot_test_methods": 7,
+    "native_operator_canonical_tests": "7 passed after isolated dependency install",
+    "native_php_catalogue_verification": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "expected_addons_per_native_runtime": 102
+  },
+  "automation": {
+    "vps_signer_interval_minutes": 30,
+    "github_snapshot_verification_schedule": "17,47 * * * * UTC",
+    "validity_days": 7,
+    "renew_within_days": 3,
+    "vps_service": "composr-addon-pilot-renewal.service",
+    "first_canonical_publication_local": "2026-12-05 17:52:21 America/Chicago",
+    "service_result": "success",
+    "service_exit": 0,
+    "repeat_run": "both pilots and canonical snapshot unchanged; service exit0",
+    "vps_deploy_key_remains_read_only": true,
+    "private_signing_key_stays_on_vps": true,
+    "github_publisher_access": "existing short-lived workflow token; no persistent write key on VPS",
+    "github_audit_ref": "advanced atomically with main when initially identical",
+    "verification_gates": [
+      "existing Ed25519 identity/signature",
+      "schema/source/freshness",
+      "valid previous signature even when expired",
+      "issued_at rollback and same-time substitution rejection",
+      "exact current reviewed membership and exclusions",
+      "matching published release tag and Core pin"
+    ]
+  },
+  "vps_configuration_backup": "/root/composr-catalogue-refresh-20261205/pilot-sync.before-canonical.json",
+  "vps_evidence": [
+    "/root/composr-catalogue-refresh-20261205/canonical-native-php.log",
+    "/root/composr-catalogue-refresh-20261205/canonical-public.json",
+    "/root/composr-catalogue-refresh-20261205/canonical-public.sig.json",
+    "/root/composr-catalogue-refresh-20261205/canonical-dependency-install.log"
+  ],
+  "initial_observations": [
+    "Existing VPS deploy key rejects push as read-only; access retained unchanged and GitHub workflow used for writes.",
+    "New cryptography dependency initially absent from the isolated operator virtual environment; installed there and seven native tests then passed. No CMS dependency/PHP configuration change."
+  ],
+  "cms_source_config_changed": false,
+  "addon_installations": 0,
+  "addon_uninstalls": 0,
+  "existing_user_data_preserved": true,
+  "alpha26_assets_unchanged": true,
+  "reviewed_selection_additions_pending": 0,
+  "pending_consolidated_core_production_php_paths": 80,
+  "next_uncovered_addons": [
+    "community_billboard",
+    "composer"
+  ],
+  "next_addon_tracking_issue": 250,
+  "limits": [
+    "Canonical metadata/signature and publication verification only; no new addon installation, provider/PDF rendering, full CMS/FPM/browser workflow or consolidated Core upgrade acceptance.",
+    "Existing addon runtime matrix retains its isolated fixture/native component limits.",
+    "Two uncovered registry hooks250 and deferred mobileSDK129 remain; W15 is not complete."
+  ]
+}

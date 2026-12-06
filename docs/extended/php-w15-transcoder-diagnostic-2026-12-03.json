@@ -1,0 +1,1672 @@
+{
+  "date": "2026-12-03",
+  "addon": "transcoder",
+  "issue": 219,
+  "status": "diagnostics_complete_pending_owner_decision",
+  "compatibility_accepted": false,
+  "recommendation": "Exclude from maintained Extended and Extended Hub publication pending a safe authenticated job-based replacement.",
+  "production_changed": false,
+  "package_built": false,
+  "reviewed_selection": {
+    "addons": 92,
+    "payload_files": 4509,
+    "changed": false
+  },
+  "pending_consolidated_release": {
+    "production_php_paths": 70,
+    "addon_selection_additions": 67,
+    "other": "Earlier audio-template and viewer JS fixes"
+  },
+  "verification": {
+    "core_commit": "3f744cd8a3d009eac4a8d55c62d8eb99fc3a552b",
+    "hub_commit": "337338a4c5207eb17636442fef7d7f2b13fee3ec",
+    "status": "diagnostic harness successful; addon compatibility not accepted",
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47174010547",
+    "hub_pr": 87,
+    "hub_merge_commit": "960f0027509298f52d1bd7f4d13a306ef7893bdc",
+    "assertions_total": 108,
+    "diagnostic_cases_total": 44,
+    "syntax_checks_total": 24,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 27,
+        "diagnostic_cases": 11,
+        "harness_failures": [],
+        "syntax_checks": 6,
+        "compatibility_accepted": false,
+        "maintenance_decision": "pending_owner_case_by_case",
+        "reviewed_selection_unchanged": true,
+        "core_commit": "3f744cd8a3d009eac4a8d55c62d8eb99fc3a552b",
+        "source_unchanged_from": "314a602e11c4ae75919c5697674cae764b19c8dd",
+        "package_built": false,
+        "published": false,
+        "limits": "Unchanged source in fixture namespace; callback bootstrap omitted and exit becomes fixture exception. Native PHP regex/strings/arrays only. All shell/network/config/directory/file read-write-move-delete/DB/HTTP are inert captured services; no encoder, network, native filesystem mutation, live CMS/FPM/browser, exploitability/security, media quality or full compatibility acceptance.",
+        "process_results": [
+          {
+            "mode": "registry",
+            "assertions": 14,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [],
+            "effects": []
+          },
+          {
+            "mode": "queue_passthrough",
+            "assertions": 2,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Already-supported input is deleted without output or callback."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "open_dir",
+                [
+                  "/fixture/transcoder/queue"
+                ]
+              ],
+              [
+                "unlink",
+                [
+                  "/fixture/transcoder/queue/clip.mp4"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "queue_failure",
+            "assertions": 2,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Failed input removed before attempted fail-directory rename."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "open_dir",
+                [
+                  "/fixture/transcoder/queue"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "unlink",
+                [
+                  "/fixture/transcoder/queue/clip.avi"
+                ]
+              ],
+              [
+                "rename",
+                [
+                  "/fixture/transcoder/queue/clip.avi",
+                  "/fixture/transcoder/fail/clip.avi",
+                  false
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "queue_success",
+            "assertions": 2,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Callback URL joins transcoder and done without a separator."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "open_dir",
+                [
+                  "/fixture/transcoder/queue"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "unlink",
+                [
+                  "/fixture/transcoder/queue/clip.avi"
+                ]
+              ],
+              [
+                "http_read",
+                [
+                  "http://fixture.invalid/data_custom/receive_transcoded_file.php?url=http%3A%2F%2Ffixture.invalid%2Ftranscoderdone%2Fclip.m4v"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "receive_normal",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Standalone receiver reaches captured fetch and write with no authentication adapter."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "http_read",
+                [
+                  "https://fixture.invalid/clip.avi"
+                ]
+              ],
+              [
+                "write",
+                [
+                  "/checkpoint/core/docs/extended/probes/queue/clip.avi",
+                  "fixture"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "receive_missing",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [],
+            "effects": [
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "receive_array",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "TypeError: substr(): Argument #1 ($string) must be of type string, array given"
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "callback_normal",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Callback reaches captured output/download/update despite no matching job/media row."
+            ],
+            "effects": [
+              [
+                "require",
+                [
+                  "database_action"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "config2"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "menus2"
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "SELECT url FROM fixture_videos WHERE url LIKE 'uploads/galleries/clip%'"
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "SELECT a_url AS url FROM fixture_attachments WHERE a_url LIKE 'uploads/attachments/clip%'"
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "SELECT cv_value AS url FROM fixture_catalogue_efv_short WHERE cv_value LIKE 'uploads/catalogues/clip%'"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "files"
+                ]
+              ],
+              [
+                "fopen",
+                [
+                  "/fixture/cms/uploads/catalogues/clip.m4v",
+                  "wb"
+                ]
+              ],
+              [
+                "http_download",
+                [
+                  "https://fixture.invalid/done/clip.m4v",
+                  null,
+                  false,
+                  false,
+                  "Composr",
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "fixture_handle",
+                  null,
+                  null,
+                  6
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "UPDATE fixture_catalogue_efv_short SET cv_value='uploads/catalogues/clip.m4v' WHERE cv_value LIKE 'uploads/catalogues/clip%'"
+                ]
+              ],
+              [
+                "http_download",
+                [
+                  "https://fixture.invalid/transcoder/move_to_sent.php?file=https%3A%2F%2Ffixture.invalid%2Fdone%2Fclip.m4v"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "callback_missing",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "ErrorException: Undefined array key \"url\""
+            ],
+            "effects": [
+              [
+                "require",
+                [
+                  "database_action"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "config2"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "menus2"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "move_normal",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Standalone move reaches captured rename without authentication adapter."
+            ],
+            "effects": [
+              [
+                "rename",
+                [
+                  "/fixture/transcoder/done/clip.m4v",
+                  "/fixture/transcoder/sent/clip.m4v",
+                  true
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "move_array",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "TypeError: trim(): Argument #1 ($string) must be of type string, array given"
+            ],
+            "effects": []
+          }
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 27,
+        "diagnostic_cases": 11,
+        "harness_failures": [],
+        "syntax_checks": 6,
+        "compatibility_accepted": false,
+        "maintenance_decision": "pending_owner_case_by_case",
+        "reviewed_selection_unchanged": true,
+        "core_commit": "3f744cd8a3d009eac4a8d55c62d8eb99fc3a552b",
+        "source_unchanged_from": "314a602e11c4ae75919c5697674cae764b19c8dd",
+        "package_built": false,
+        "published": false,
+        "limits": "Unchanged source in fixture namespace; callback bootstrap omitted and exit becomes fixture exception. Native PHP regex/strings/arrays only. All shell/network/config/directory/file read-write-move-delete/DB/HTTP are inert captured services; no encoder, network, native filesystem mutation, live CMS/FPM/browser, exploitability/security, media quality or full compatibility acceptance.",
+        "process_results": [
+          {
+            "mode": "registry",
+            "assertions": 14,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [],
+            "effects": []
+          },
+          {
+            "mode": "queue_passthrough",
+            "assertions": 2,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Already-supported input is deleted without output or callback."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "open_dir",
+                [
+                  "/fixture/transcoder/queue"
+                ]
+              ],
+              [
+                "unlink",
+                [
+                  "/fixture/transcoder/queue/clip.mp4"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "queue_failure",
+            "assertions": 2,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Failed input removed before attempted fail-directory rename."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "open_dir",
+                [
+                  "/fixture/transcoder/queue"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "unlink",
+                [
+                  "/fixture/transcoder/queue/clip.avi"
+                ]
+              ],
+              [
+                "rename",
+                [
+                  "/fixture/transcoder/queue/clip.avi",
+                  "/fixture/transcoder/fail/clip.avi",
+                  false
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "queue_success",
+            "assertions": 2,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Callback URL joins transcoder and done without a separator."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "open_dir",
+                [
+                  "/fixture/transcoder/queue"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "unlink",
+                [
+                  "/fixture/transcoder/queue/clip.avi"
+                ]
+              ],
+              [
+                "http_read",
+                [
+                  "http://fixture.invalid/data_custom/receive_transcoded_file.php?url=http%3A%2F%2Ffixture.invalid%2Ftranscoderdone%2Fclip.m4v"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "receive_normal",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Standalone receiver reaches captured fetch and write with no authentication adapter."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "http_read",
+                [
+                  "https://fixture.invalid/clip.avi"
+                ]
+              ],
+              [
+                "write",
+                [
+                  "/checkpoint/core/docs/extended/probes/queue/clip.avi",
+                  "fixture"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "receive_missing",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [],
+            "effects": [
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "receive_array",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "TypeError: substr(): Argument #1 ($string) must be of type string, array given"
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "callback_normal",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Callback reaches captured output/download/update despite no matching job/media row."
+            ],
+            "effects": [
+              [
+                "require",
+                [
+                  "database_action"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "config2"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "menus2"
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "SELECT url FROM fixture_videos WHERE url LIKE 'uploads/galleries/clip%'"
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "SELECT a_url AS url FROM fixture_attachments WHERE a_url LIKE 'uploads/attachments/clip%'"
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "SELECT cv_value AS url FROM fixture_catalogue_efv_short WHERE cv_value LIKE 'uploads/catalogues/clip%'"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "files"
+                ]
+              ],
+              [
+                "fopen",
+                [
+                  "/fixture/cms/uploads/catalogues/clip.m4v",
+                  "wb"
+                ]
+              ],
+              [
+                "http_download",
+                [
+                  "https://fixture.invalid/done/clip.m4v",
+                  null,
+                  false,
+                  false,
+                  "Composr",
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "fixture_handle",
+                  null,
+                  null,
+                  6
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "UPDATE fixture_catalogue_efv_short SET cv_value='uploads/catalogues/clip.m4v' WHERE cv_value LIKE 'uploads/catalogues/clip%'"
+                ]
+              ],
+              [
+                "http_download",
+                [
+                  "https://fixture.invalid/transcoder/move_to_sent.php?file=https%3A%2F%2Ffixture.invalid%2Fdone%2Fclip.m4v"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "callback_missing",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "ErrorException: Undefined array key \"url\""
+            ],
+            "effects": [
+              [
+                "require",
+                [
+                  "database_action"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "config2"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "menus2"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "move_normal",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Standalone move reaches captured rename without authentication adapter."
+            ],
+            "effects": [
+              [
+                "rename",
+                [
+                  "/fixture/transcoder/done/clip.m4v",
+                  "/fixture/transcoder/sent/clip.m4v",
+                  true
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "move_array",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "TypeError: trim(): Argument #1 ($string) must be of type string, array given"
+            ],
+            "effects": []
+          }
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 27,
+        "diagnostic_cases": 11,
+        "harness_failures": [],
+        "syntax_checks": 6,
+        "compatibility_accepted": false,
+        "maintenance_decision": "pending_owner_case_by_case",
+        "reviewed_selection_unchanged": true,
+        "core_commit": "3f744cd8a3d009eac4a8d55c62d8eb99fc3a552b",
+        "source_unchanged_from": "314a602e11c4ae75919c5697674cae764b19c8dd",
+        "package_built": false,
+        "published": false,
+        "limits": "Unchanged source in fixture namespace; callback bootstrap omitted and exit becomes fixture exception. Native PHP regex/strings/arrays only. All shell/network/config/directory/file read-write-move-delete/DB/HTTP are inert captured services; no encoder, network, native filesystem mutation, live CMS/FPM/browser, exploitability/security, media quality or full compatibility acceptance.",
+        "process_results": [
+          {
+            "mode": "registry",
+            "assertions": 14,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [],
+            "effects": []
+          },
+          {
+            "mode": "queue_passthrough",
+            "assertions": 2,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Already-supported input is deleted without output or callback."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "open_dir",
+                [
+                  "/fixture/transcoder/queue"
+                ]
+              ],
+              [
+                "unlink",
+                [
+                  "/fixture/transcoder/queue/clip.mp4"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "queue_failure",
+            "assertions": 2,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Failed input removed before attempted fail-directory rename."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "open_dir",
+                [
+                  "/fixture/transcoder/queue"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "unlink",
+                [
+                  "/fixture/transcoder/queue/clip.avi"
+                ]
+              ],
+              [
+                "rename",
+                [
+                  "/fixture/transcoder/queue/clip.avi",
+                  "/fixture/transcoder/fail/clip.avi",
+                  false
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "queue_success",
+            "assertions": 2,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Callback URL joins transcoder and done without a separator."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "open_dir",
+                [
+                  "/fixture/transcoder/queue"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "unlink",
+                [
+                  "/fixture/transcoder/queue/clip.avi"
+                ]
+              ],
+              [
+                "http_read",
+                [
+                  "http://fixture.invalid/data_custom/receive_transcoded_file.php?url=http%3A%2F%2Ffixture.invalid%2Ftranscoderdone%2Fclip.m4v"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "receive_normal",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Standalone receiver reaches captured fetch and write with no authentication adapter."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "http_read",
+                [
+                  "https://fixture.invalid/clip.avi"
+                ]
+              ],
+              [
+                "write",
+                [
+                  "/checkpoint/core/docs/extended/probes/queue/clip.avi",
+                  "fixture"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "receive_missing",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [],
+            "effects": [
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "receive_array",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "TypeError: substr(): Argument #1 ($string) must be of type string, array given"
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "callback_normal",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Callback reaches captured output/download/update despite no matching job/media row."
+            ],
+            "effects": [
+              [
+                "require",
+                [
+                  "database_action"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "config2"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "menus2"
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "SELECT url FROM fixture_videos WHERE url LIKE 'uploads/galleries/clip%'"
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "SELECT a_url AS url FROM fixture_attachments WHERE a_url LIKE 'uploads/attachments/clip%'"
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "SELECT cv_value AS url FROM fixture_catalogue_efv_short WHERE cv_value LIKE 'uploads/catalogues/clip%'"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "files"
+                ]
+              ],
+              [
+                "fopen",
+                [
+                  "/fixture/cms/uploads/catalogues/clip.m4v",
+                  "wb"
+                ]
+              ],
+              [
+                "http_download",
+                [
+                  "https://fixture.invalid/done/clip.m4v",
+                  null,
+                  false,
+                  false,
+                  "Composr",
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "fixture_handle",
+                  null,
+                  null,
+                  6
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "UPDATE fixture_catalogue_efv_short SET cv_value='uploads/catalogues/clip.m4v' WHERE cv_value LIKE 'uploads/catalogues/clip%'"
+                ]
+              ],
+              [
+                "http_download",
+                [
+                  "https://fixture.invalid/transcoder/move_to_sent.php?file=https%3A%2F%2Ffixture.invalid%2Fdone%2Fclip.m4v"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "callback_missing",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "ErrorException: Undefined array key \"url\""
+            ],
+            "effects": [
+              [
+                "require",
+                [
+                  "database_action"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "config2"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "menus2"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "move_normal",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Standalone move reaches captured rename without authentication adapter."
+            ],
+            "effects": [
+              [
+                "rename",
+                [
+                  "/fixture/transcoder/done/clip.m4v",
+                  "/fixture/transcoder/sent/clip.m4v",
+                  true
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "move_array",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "TypeError: trim(): Argument #1 ($string) must be of type string, array given"
+            ],
+            "effects": []
+          }
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 27,
+        "diagnostic_cases": 11,
+        "harness_failures": [],
+        "syntax_checks": 6,
+        "compatibility_accepted": false,
+        "maintenance_decision": "pending_owner_case_by_case",
+        "reviewed_selection_unchanged": true,
+        "core_commit": "3f744cd8a3d009eac4a8d55c62d8eb99fc3a552b",
+        "source_unchanged_from": "314a602e11c4ae75919c5697674cae764b19c8dd",
+        "package_built": false,
+        "published": false,
+        "limits": "Unchanged source in fixture namespace; callback bootstrap omitted and exit becomes fixture exception. Native PHP regex/strings/arrays only. All shell/network/config/directory/file read-write-move-delete/DB/HTTP are inert captured services; no encoder, network, native filesystem mutation, live CMS/FPM/browser, exploitability/security, media quality or full compatibility acceptance.",
+        "process_results": [
+          {
+            "mode": "registry",
+            "assertions": 14,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [],
+            "effects": []
+          },
+          {
+            "mode": "queue_passthrough",
+            "assertions": 2,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Already-supported input is deleted without output or callback."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "open_dir",
+                [
+                  "/fixture/transcoder/queue"
+                ]
+              ],
+              [
+                "unlink",
+                [
+                  "/fixture/transcoder/queue/clip.mp4"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "queue_failure",
+            "assertions": 2,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Failed input removed before attempted fail-directory rename."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "open_dir",
+                [
+                  "/fixture/transcoder/queue"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "unlink",
+                [
+                  "/fixture/transcoder/queue/clip.avi"
+                ]
+              ],
+              [
+                "rename",
+                [
+                  "/fixture/transcoder/queue/clip.avi",
+                  "/fixture/transcoder/fail/clip.avi",
+                  false
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "queue_success",
+            "assertions": 2,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Callback URL joins transcoder and done without a separator."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "open_dir",
+                [
+                  "/fixture/transcoder/queue"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "shell",
+                [
+                  "captured only; no process executed"
+                ]
+              ],
+              [
+                "unlink",
+                [
+                  "/fixture/transcoder/queue/clip.avi"
+                ]
+              ],
+              [
+                "http_read",
+                [
+                  "http://fixture.invalid/data_custom/receive_transcoded_file.php?url=http%3A%2F%2Ffixture.invalid%2Ftranscoderdone%2Fclip.m4v"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "receive_normal",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Standalone receiver reaches captured fetch and write with no authentication adapter."
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ],
+              [
+                "ini",
+                [
+                  "allow_url_fopen",
+                  "1"
+                ]
+              ],
+              [
+                "http_read",
+                [
+                  "https://fixture.invalid/clip.avi"
+                ]
+              ],
+              [
+                "write",
+                [
+                  "/checkpoint/core/docs/extended/probes/queue/clip.avi",
+                  "fixture"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "receive_missing",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [],
+            "effects": [
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "receive_array",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "TypeError: substr(): Argument #1 ($string) must be of type string, array given"
+            ],
+            "effects": [
+              [
+                "ini",
+                [
+                  "display_errors",
+                  "1"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "callback_normal",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Callback reaches captured output/download/update despite no matching job/media row."
+            ],
+            "effects": [
+              [
+                "require",
+                [
+                  "database_action"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "config2"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "menus2"
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "SELECT url FROM fixture_videos WHERE url LIKE 'uploads/galleries/clip%'"
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "SELECT a_url AS url FROM fixture_attachments WHERE a_url LIKE 'uploads/attachments/clip%'"
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "SELECT cv_value AS url FROM fixture_catalogue_efv_short WHERE cv_value LIKE 'uploads/catalogues/clip%'"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "files"
+                ]
+              ],
+              [
+                "fopen",
+                [
+                  "/fixture/cms/uploads/catalogues/clip.m4v",
+                  "wb"
+                ]
+              ],
+              [
+                "http_download",
+                [
+                  "https://fixture.invalid/done/clip.m4v",
+                  null,
+                  false,
+                  false,
+                  "Composr",
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "fixture_handle",
+                  null,
+                  null,
+                  6
+                ]
+              ],
+              [
+                "sql",
+                [
+                  "UPDATE fixture_catalogue_efv_short SET cv_value='uploads/catalogues/clip.m4v' WHERE cv_value LIKE 'uploads/catalogues/clip%'"
+                ]
+              ],
+              [
+                "http_download",
+                [
+                  "https://fixture.invalid/transcoder/move_to_sent.php?file=https%3A%2F%2Ffixture.invalid%2Fdone%2Fclip.m4v"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "callback_missing",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "ErrorException: Undefined array key \"url\""
+            ],
+            "effects": [
+              [
+                "require",
+                [
+                  "database_action"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "config2"
+                ]
+              ],
+              [
+                "require",
+                [
+                  "menus2"
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "move_normal",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "Standalone move reaches captured rename without authentication adapter."
+            ],
+            "effects": [
+              [
+                "rename",
+                [
+                  "/fixture/transcoder/done/clip.m4v",
+                  "/fixture/transcoder/sent/clip.m4v",
+                  true
+                ]
+              ]
+            ]
+          },
+          {
+            "mode": "move_array",
+            "assertions": 1,
+            "diagnostic_cases": 1,
+            "harness_failures": [],
+            "observed_unsupported_behaviors": [
+              "TypeError: trim(): Argument #1 ($string) must be of type string, array given"
+            ],
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  "limits": "Unchanged source in fixture namespace with callback bootstrap omitted and exit converted to fixture exception. Native PHP regex/strings/arrays; all shell/network/filesystem/config/DB/HTTP effects captured. No encoder/network/real queue/user data/CMS/FPM/browser/media-quality/security/exploitability/full compatibility acceptance.",
+  "owner_decision": "Pending case-by-case keep/exclude; no publication or exclusion-policy changes yet.",
+  "live_operations": "None; no VPS/user-data/deletion/release/signing/alpha.26 changes.",
+  "payload_sha256": {
+    "sources_custom/hooks/systems/addon_registry/transcoder.php": "e20ccd03c11e721693867562b9bcf314e9ab83f0bb461eceee061da5ef47bf4c",
+    "data_custom/receive_transcoded_file.php": "594d69083769f057ac5a44557ccb4412b0f246e0678ed802a9630721314875d7",
+    "transcoder/go.bat": "ff772a707d5b3217ccbf8cf1a923262befb32a27a1fe4e6947710c2c820ca7b9",
+    "transcoder/go.sh": "dd21c2d9666777928c2f1b36780994efe4d79a0865ea139f59f8a9edf89f1d10",
+    "transcoder/move_to_sent.php": "eb6ee508d085db50b65204871dbb4c2494f6e0cd9fd7a2e277a0da1b3619d467",
+    "transcoder/queue.php": "e46a6aacf46ab785c9e9a3df57dbd9a18eaa2d5ac1ff310cc4a358b2a6fc00d6",
+    "transcoder/receive_script.php": "cdfad8d7126c1a850aff75a43904a765955d646ab54cce8a4ea9c1c2a6d03cc2",
+    "transcoder/done/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transcoder/fail/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transcoder/queue/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transcoder/sent/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transcoder/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reviewed_candidate": {
+    "addons": 92,
+    "payloads": 4509,
+    "selection_tests": 6,
+    "catalogue_sha256": "867c3177c7ca7c053c868cc74135f51dd2e2ae796e8b1fec192109d8dc987418",
+    "signed": false
+  },
+  "findings": [
+    "Already-supported input is deleted without output or callback.",
+    "Failed input removed before attempted fail-directory rename.",
+    "Callback URL joins transcoder and done without a separator.",
+    "Standalone receiver reaches captured fetch and write with no authentication adapter.",
+    "TypeError: substr(): Argument #1 ($string) must be of type string, array given",
+    "Callback reaches captured output/download/update despite no matching job/media row.",
+    "ErrorException: Undefined array key \"url\"",
+    "Standalone move reaches captured rename without authentication adapter.",
+    "TypeError: trim(): Argument #1 ($string) must be of type string, array given"
+  ]
+}

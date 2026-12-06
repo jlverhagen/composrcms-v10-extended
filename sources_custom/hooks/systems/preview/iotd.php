@@ -52,7 +52,10 @@ class Hook_preview_iotd
 
         if ($url == '') {
             if (!is_null(post_param_integer('id', null))) {
-                $rows = $GLOBALS['SITE_DB']->query_select('iotds', array('url', 'thumb_url'), array('id' => post_param_integer('id')), '', 1);
+                $rows = $GLOBALS['SITE_DB']->query_select('iotd', array('url', 'thumb_url'), array('id' => post_param_integer('id')), '', 1);
+                if (!array_key_exists(0, $rows)) {
+                    warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+                }
                 $urls = $rows[0];
 
                 $url = $urls['url'];

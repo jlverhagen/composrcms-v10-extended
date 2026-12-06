@@ -23,6 +23,10 @@ class Hook_cron_newsletter_no_members
      */
     public function run()
     {
+        if ((get_forum_type() != 'cns') || (!addon_installed('newsletter'))) {
+            return;
+        }
+
         $query = 'SELECT m_email_address FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members WHERE ' . db_string_equal_to('m_validated_email_confirm_code', '');
         if (addon_installed('unvalidated')) {
             $query .= ' AND m_validated=1';

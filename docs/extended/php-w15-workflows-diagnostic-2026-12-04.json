@@ -1,0 +1,853 @@
+{
+  "date": "2026-12-04",
+  "addon": "workflows",
+  "audit_issue": 244,
+  "followup_issue": 243,
+  "status": "diagnostic_only_owner_decision_pending",
+  "compatibility_accepted": false,
+  "recommendation": "Exclude legacy workflows from maintained Extended/Hub publication pending supported repair or replacement. Owner decision required; not assumed.",
+  "changed_production_payloads": [],
+  "source_unchanged_from": "3f41d3445b33ee4ad2fcffd5035cf76b38621ab1",
+  "verification": {
+    "core_commit": "f49fff1da252037f5e3b0b07b0c161b60c319255",
+    "hub_commit": "5c75aa3556c026b2d489f1c11a3df4a87f551376",
+    "hub_merge_commit": "45d81a2ee373902965b4199e02433636c6fa0887",
+    "hub_pr": 105,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47399766524",
+    "trigger": "automatic PR; full matrix; initial attempt for corrected source",
+    "conclusion": "success_for_diagnostics_not_compatibility",
+    "php_assertions_total": 336,
+    "fixture_cases_total": 108,
+    "source_probe_syntax_checks_total": 56,
+    "transformed_source_syntax_checks_total": 12,
+    "diagnostic_observations_total": 24,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 84,
+        "cases": 27,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "string content id coerced to zero",
+            "diagnostic": "W15Workflows\\FixtureStop: WARN _MISSING_RESOURCE",
+            "native_warnings": []
+          },
+          {
+            "case": "missing content validation property",
+            "diagnostic": "W15Workflows\\FixtureStop: WARN _MISSING_RESOURCE",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Attempt to read property \"content_validated_field\" on string"
+              }
+            ]
+          },
+          {
+            "case": "approval deletion uses collection instead of row",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"status_code\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"workflow_content_id\""
+              }
+            ]
+          },
+          {
+            "case": "approval deletion filters wrong status column",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "approval deletion calls undefined helper",
+            "diagnostic": "Error: Call to undefined function W15Workflows\\get_approval_points_for_workflow()",
+            "native_warnings": []
+          },
+          {
+            "case": "missing status approval bypasses permission lookup",
+            "diagnostic": "semantic defect reproduced"
+          }
+        ],
+        "override_results": [
+          {
+            "override": "sources_custom/galleries2.php",
+            "installed": false,
+            "result": "transformed",
+            "changed": false
+          },
+          {
+            "override": "sources_custom/galleries2.php",
+            "installed": true,
+            "result": "transformed",
+            "changed": true
+          },
+          {
+            "override": "cms/pages/modules_custom/cms_galleries.php",
+            "installed": false,
+            "result": "transformed",
+            "changed": false
+          },
+          {
+            "override": "cms/pages/modules_custom/cms_galleries.php",
+            "installed": true,
+            "result": "transformed",
+            "changed": true
+          },
+          {
+            "override": "site/pages/modules_custom/galleries.php",
+            "installed": false,
+            "result": "transformed",
+            "changed": false
+          },
+          {
+            "override": "site/pages/modules_custom/galleries.php",
+            "installed": true,
+            "result": "transformed",
+            "changed": true
+          }
+        ],
+        "captured_missing_status_effects": {
+          "database": [
+            [
+              "insert",
+              [
+                "workflow_content_status",
+                {
+                  "status_code": 1,
+                  "approved_by": 2,
+                  "workflow_content_id": "20",
+                  "workflow_approval_point_id": 10
+                }
+              ]
+            ],
+            [
+              "update",
+              [
+                "workflow_content",
+                {
+                  "notes": "Fixture notes\n\nFIXTURE DATE Fixture member\n---------------------------\nWORKFLOW_APPROVED: Translated 201"
+                },
+                {
+                  "id": "20"
+                },
+                "",
+                1
+              ]
+            ],
+            [
+              "update",
+              [
+                "galleries",
+                {
+                  "validated": 1
+                },
+                {
+                  "name": "gallery-A"
+                },
+                "",
+                1
+              ]
+            ]
+          ],
+          "other": [
+            [
+              "group_query",
+              []
+            ],
+            [
+              "notification",
+              [
+                "workflow_step",
+                "1",
+                "APPROVAL_EMAIL_SUBJECT",
+                "APPROVAL_EMAIL_BODY",
+                []
+              ]
+            ]
+          ]
+        },
+        "compatibility_accepted": false,
+        "limits": "Actual unmodified addon helpers/forms/registry/admin and unvalidated declarations, real Core CRUD/notification parents and override API/exact replacement helper against actual Core gallery sources. Native PHP strings/arrays only. All DB/schema/approval/validation/deletion/language/notification/member/form/redirect services captured; no SQL or real users/content/approvals/definition changes. Successful transformed source syntax checked separately, never gallery-executed. No real CMS/bootstrap/override-loader/Tempcode/install/FPM/browser/authorization/security/exploitability/visual/lifecycle acceptance. Diagnostic defects require #243 review; no production fixes, selection addition or assumed exclusion.",
+        "transformed_syntax": [
+          {
+            "path": "cms_pages_modules_cms_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-ou9cm_57/cms_pages_modules_cms_galleries.php\n"
+          },
+          {
+            "path": "site_pages_modules_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-ou9cm_57/site_pages_modules_galleries.php\n"
+          },
+          {
+            "path": "sources_galleries2.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-ou9cm_57/sources_galleries2.php\n"
+          }
+        ],
+        "core_commit": "f49fff1da252037f5e3b0b07b0c161b60c319255",
+        "snapshot_mtime_epoch": 1796409455,
+        "syntax_checks": 14,
+        "package_payloads": 18,
+        "changed_payloads": [],
+        "package_sha256": "1e7712803d1f5372b5ced8b5781f7de86a22c67181b787e14937d6baf30a2912",
+        "published": false,
+        "maintenance_decision": "owner_decision_pending",
+        "diagnostic_only": true,
+        "reviewed_selection_unchanged": true,
+        "source_unchanged_from": "3f41d3445b33ee4ad2fcffd5035cf76b38621ab1",
+        "source_sha256": {
+          "themes/default/images_custom/icons/24x24/menu/workflows.png": "2eeb65ccf75bd47704951c26b56854ddb1e3cf360ca3b78ab517e76bf6addcd8",
+          "themes/default/images_custom/icons/48x48/menu/workflows.png": "ba8a255af4731ac443fcf9bb00c6117c6ef625a69f1976010669aac458a000bc",
+          "sources_custom/hooks/systems/addon_registry/workflows.php": "84066f49fd407620fe12f7fb9e0deb11c321b8fbda53c66be8decac1dca8d38a",
+          "sources_custom/hooks/systems/notifications/workflow_step.php": "a0d8ef2972c7a2ccd7bd75cadc3ef2004ec0dd8a75e24e096aeacb68eae0050e",
+          "lang_custom/EN/workflows.ini": "cde09b4f3988aea2dd1da3c64cf5fb10c0cc84e9f414d93f4e202d3ca3da7a62",
+          "cms/pages/modules_custom/cms_galleries.php": "dbd11760e5b19c67582145eb95d41fbbab25c985d10071b0d24087b775fdc8e0",
+          "adminzone/pages/modules_custom/admin_workflow.php": "931f50efc6130ab156d00f442010272a394df440e6539afe5cc760ec903f54d5",
+          "sources_custom/workflows.php": "98706fd9d0ca32dbdac9e13e8a7cbae713d3018dc62272820317b83f8829fd60",
+          "sources_custom/workflows2.php": "50c632bb1fe7d9ef96678f1a365357092c5c7c5c80b9f9335403e7c6d04e853a",
+          "sources_custom/galleries2.php": "cbc9ecf9b50dbf9b61f875e7e9dd577c8119751cb9e00b0a5a629bef01cc9f64",
+          "sources_custom/form_templates.php": "357092547d954078b076de0e0a4c1b9bef2aec63572ec88cbbb913a99b8c440a",
+          "sources_custom/hooks/systems/page_groupings/workflows.php": "22977c3b6826b651d5b981e2f8fa4ffc3ab30ff2a78984867a82a81c7158ea93",
+          "sources_custom/hooks/modules/admin_unvalidated/images.php": "1c96ce9188eec3a89aaaca9628badabe306d0bfa42fd0839431c28c18db7c126",
+          "sources_custom/hooks/modules/admin_unvalidated/videos.php": "18c0eb3671f596d93d861b92908d48c27ede4780907e1cac0f077b12509dac93",
+          "themes/default/templates_custom/FORM_SCREEN_INPUT_VARIOUS_TICKS.tpl": "f3e619ee7e93a862d89855fcd15044df535ed559c972c74712a0852ce2db71a0",
+          "site/pages/modules_custom/galleries.php": "7e4a9f152a505c52c064ac3dbc378b1526b038faca7f7722d0bb36b952914583",
+          "adminzone/pages/modules_custom/admin_unvalidated.php": "3a1636342d0b2487d9249a31ba1aa80bdb9fb40aa95f78cbfaed8241715daffc",
+          "themes/default/templates_custom/WORKFLOW_BOX.tpl": "66f510509ad4c9c5c6ddeed3141463abc030a9caffb5c3c20970db613856224f"
+        }
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 84,
+        "cases": 27,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "string content id coerced to zero",
+            "diagnostic": "W15Workflows\\FixtureStop: WARN _MISSING_RESOURCE",
+            "native_warnings": []
+          },
+          {
+            "case": "missing content validation property",
+            "diagnostic": "W15Workflows\\FixtureStop: WARN _MISSING_RESOURCE",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Attempt to read property \"content_validated_field\" on string"
+              }
+            ]
+          },
+          {
+            "case": "approval deletion uses collection instead of row",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"status_code\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"workflow_content_id\""
+              }
+            ]
+          },
+          {
+            "case": "approval deletion filters wrong status column",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "approval deletion calls undefined helper",
+            "diagnostic": "Error: Call to undefined function W15Workflows\\get_approval_points_for_workflow()",
+            "native_warnings": []
+          },
+          {
+            "case": "missing status approval bypasses permission lookup",
+            "diagnostic": "semantic defect reproduced"
+          }
+        ],
+        "override_results": [
+          {
+            "override": "sources_custom/galleries2.php",
+            "installed": false,
+            "result": "transformed",
+            "changed": false
+          },
+          {
+            "override": "sources_custom/galleries2.php",
+            "installed": true,
+            "result": "transformed",
+            "changed": true
+          },
+          {
+            "override": "cms/pages/modules_custom/cms_galleries.php",
+            "installed": false,
+            "result": "transformed",
+            "changed": false
+          },
+          {
+            "override": "cms/pages/modules_custom/cms_galleries.php",
+            "installed": true,
+            "result": "transformed",
+            "changed": true
+          },
+          {
+            "override": "site/pages/modules_custom/galleries.php",
+            "installed": false,
+            "result": "transformed",
+            "changed": false
+          },
+          {
+            "override": "site/pages/modules_custom/galleries.php",
+            "installed": true,
+            "result": "transformed",
+            "changed": true
+          }
+        ],
+        "captured_missing_status_effects": {
+          "database": [
+            [
+              "insert",
+              [
+                "workflow_content_status",
+                {
+                  "status_code": 1,
+                  "approved_by": 2,
+                  "workflow_content_id": "20",
+                  "workflow_approval_point_id": 10
+                }
+              ]
+            ],
+            [
+              "update",
+              [
+                "workflow_content",
+                {
+                  "notes": "Fixture notes\n\nFIXTURE DATE Fixture member\n---------------------------\nWORKFLOW_APPROVED: Translated 201"
+                },
+                {
+                  "id": "20"
+                },
+                "",
+                1
+              ]
+            ],
+            [
+              "update",
+              [
+                "galleries",
+                {
+                  "validated": 1
+                },
+                {
+                  "name": "gallery-A"
+                },
+                "",
+                1
+              ]
+            ]
+          ],
+          "other": [
+            [
+              "group_query",
+              []
+            ],
+            [
+              "notification",
+              [
+                "workflow_step",
+                "1",
+                "APPROVAL_EMAIL_SUBJECT",
+                "APPROVAL_EMAIL_BODY",
+                []
+              ]
+            ]
+          ]
+        },
+        "compatibility_accepted": false,
+        "limits": "Actual unmodified addon helpers/forms/registry/admin and unvalidated declarations, real Core CRUD/notification parents and override API/exact replacement helper against actual Core gallery sources. Native PHP strings/arrays only. All DB/schema/approval/validation/deletion/language/notification/member/form/redirect services captured; no SQL or real users/content/approvals/definition changes. Successful transformed source syntax checked separately, never gallery-executed. No real CMS/bootstrap/override-loader/Tempcode/install/FPM/browser/authorization/security/exploitability/visual/lifecycle acceptance. Diagnostic defects require #243 review; no production fixes, selection addition or assumed exclusion.",
+        "transformed_syntax": [
+          {
+            "path": "cms_pages_modules_cms_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-wvxyqx2e/cms_pages_modules_cms_galleries.php\n"
+          },
+          {
+            "path": "site_pages_modules_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-wvxyqx2e/site_pages_modules_galleries.php\n"
+          },
+          {
+            "path": "sources_galleries2.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-wvxyqx2e/sources_galleries2.php\n"
+          }
+        ],
+        "core_commit": "f49fff1da252037f5e3b0b07b0c161b60c319255",
+        "snapshot_mtime_epoch": 1796409455,
+        "syntax_checks": 14,
+        "package_payloads": 18,
+        "changed_payloads": [],
+        "package_sha256": "1e7712803d1f5372b5ced8b5781f7de86a22c67181b787e14937d6baf30a2912",
+        "published": false,
+        "maintenance_decision": "owner_decision_pending",
+        "diagnostic_only": true,
+        "reviewed_selection_unchanged": true,
+        "source_unchanged_from": "3f41d3445b33ee4ad2fcffd5035cf76b38621ab1",
+        "source_sha256": {
+          "themes/default/images_custom/icons/24x24/menu/workflows.png": "2eeb65ccf75bd47704951c26b56854ddb1e3cf360ca3b78ab517e76bf6addcd8",
+          "themes/default/images_custom/icons/48x48/menu/workflows.png": "ba8a255af4731ac443fcf9bb00c6117c6ef625a69f1976010669aac458a000bc",
+          "sources_custom/hooks/systems/addon_registry/workflows.php": "84066f49fd407620fe12f7fb9e0deb11c321b8fbda53c66be8decac1dca8d38a",
+          "sources_custom/hooks/systems/notifications/workflow_step.php": "a0d8ef2972c7a2ccd7bd75cadc3ef2004ec0dd8a75e24e096aeacb68eae0050e",
+          "lang_custom/EN/workflows.ini": "cde09b4f3988aea2dd1da3c64cf5fb10c0cc84e9f414d93f4e202d3ca3da7a62",
+          "cms/pages/modules_custom/cms_galleries.php": "dbd11760e5b19c67582145eb95d41fbbab25c985d10071b0d24087b775fdc8e0",
+          "adminzone/pages/modules_custom/admin_workflow.php": "931f50efc6130ab156d00f442010272a394df440e6539afe5cc760ec903f54d5",
+          "sources_custom/workflows.php": "98706fd9d0ca32dbdac9e13e8a7cbae713d3018dc62272820317b83f8829fd60",
+          "sources_custom/workflows2.php": "50c632bb1fe7d9ef96678f1a365357092c5c7c5c80b9f9335403e7c6d04e853a",
+          "sources_custom/galleries2.php": "cbc9ecf9b50dbf9b61f875e7e9dd577c8119751cb9e00b0a5a629bef01cc9f64",
+          "sources_custom/form_templates.php": "357092547d954078b076de0e0a4c1b9bef2aec63572ec88cbbb913a99b8c440a",
+          "sources_custom/hooks/systems/page_groupings/workflows.php": "22977c3b6826b651d5b981e2f8fa4ffc3ab30ff2a78984867a82a81c7158ea93",
+          "sources_custom/hooks/modules/admin_unvalidated/images.php": "1c96ce9188eec3a89aaaca9628badabe306d0bfa42fd0839431c28c18db7c126",
+          "sources_custom/hooks/modules/admin_unvalidated/videos.php": "18c0eb3671f596d93d861b92908d48c27ede4780907e1cac0f077b12509dac93",
+          "themes/default/templates_custom/FORM_SCREEN_INPUT_VARIOUS_TICKS.tpl": "f3e619ee7e93a862d89855fcd15044df535ed559c972c74712a0852ce2db71a0",
+          "site/pages/modules_custom/galleries.php": "7e4a9f152a505c52c064ac3dbc378b1526b038faca7f7722d0bb36b952914583",
+          "adminzone/pages/modules_custom/admin_unvalidated.php": "3a1636342d0b2487d9249a31ba1aa80bdb9fb40aa95f78cbfaed8241715daffc",
+          "themes/default/templates_custom/WORKFLOW_BOX.tpl": "66f510509ad4c9c5c6ddeed3141463abc030a9caffb5c3c20970db613856224f"
+        }
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 84,
+        "cases": 27,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "string content id coerced to zero",
+            "diagnostic": "W15Workflows\\FixtureStop: WARN _MISSING_RESOURCE",
+            "native_warnings": []
+          },
+          {
+            "case": "missing content validation property",
+            "diagnostic": "W15Workflows\\FixtureStop: WARN _MISSING_RESOURCE",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Attempt to read property \"content_validated_field\" on string"
+              }
+            ]
+          },
+          {
+            "case": "approval deletion uses collection instead of row",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"status_code\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"workflow_content_id\""
+              }
+            ]
+          },
+          {
+            "case": "approval deletion filters wrong status column",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "approval deletion calls undefined helper",
+            "diagnostic": "Error: Call to undefined function W15Workflows\\get_approval_points_for_workflow()",
+            "native_warnings": []
+          },
+          {
+            "case": "missing status approval bypasses permission lookup",
+            "diagnostic": "semantic defect reproduced"
+          }
+        ],
+        "override_results": [
+          {
+            "override": "sources_custom/galleries2.php",
+            "installed": false,
+            "result": "transformed",
+            "changed": false
+          },
+          {
+            "override": "sources_custom/galleries2.php",
+            "installed": true,
+            "result": "transformed",
+            "changed": true
+          },
+          {
+            "override": "cms/pages/modules_custom/cms_galleries.php",
+            "installed": false,
+            "result": "transformed",
+            "changed": false
+          },
+          {
+            "override": "cms/pages/modules_custom/cms_galleries.php",
+            "installed": true,
+            "result": "transformed",
+            "changed": true
+          },
+          {
+            "override": "site/pages/modules_custom/galleries.php",
+            "installed": false,
+            "result": "transformed",
+            "changed": false
+          },
+          {
+            "override": "site/pages/modules_custom/galleries.php",
+            "installed": true,
+            "result": "transformed",
+            "changed": true
+          }
+        ],
+        "captured_missing_status_effects": {
+          "database": [
+            [
+              "insert",
+              [
+                "workflow_content_status",
+                {
+                  "status_code": 1,
+                  "approved_by": 2,
+                  "workflow_content_id": "20",
+                  "workflow_approval_point_id": 10
+                }
+              ]
+            ],
+            [
+              "update",
+              [
+                "workflow_content",
+                {
+                  "notes": "Fixture notes\n\nFIXTURE DATE Fixture member\n---------------------------\nWORKFLOW_APPROVED: Translated 201"
+                },
+                {
+                  "id": "20"
+                },
+                "",
+                1
+              ]
+            ],
+            [
+              "update",
+              [
+                "galleries",
+                {
+                  "validated": 1
+                },
+                {
+                  "name": "gallery-A"
+                },
+                "",
+                1
+              ]
+            ]
+          ],
+          "other": [
+            [
+              "group_query",
+              []
+            ],
+            [
+              "notification",
+              [
+                "workflow_step",
+                "1",
+                "APPROVAL_EMAIL_SUBJECT",
+                "APPROVAL_EMAIL_BODY",
+                []
+              ]
+            ]
+          ]
+        },
+        "compatibility_accepted": false,
+        "limits": "Actual unmodified addon helpers/forms/registry/admin and unvalidated declarations, real Core CRUD/notification parents and override API/exact replacement helper against actual Core gallery sources. Native PHP strings/arrays only. All DB/schema/approval/validation/deletion/language/notification/member/form/redirect services captured; no SQL or real users/content/approvals/definition changes. Successful transformed source syntax checked separately, never gallery-executed. No real CMS/bootstrap/override-loader/Tempcode/install/FPM/browser/authorization/security/exploitability/visual/lifecycle acceptance. Diagnostic defects require #243 review; no production fixes, selection addition or assumed exclusion.",
+        "transformed_syntax": [
+          {
+            "path": "cms_pages_modules_cms_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-q3ixc06u/cms_pages_modules_cms_galleries.php\n"
+          },
+          {
+            "path": "site_pages_modules_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-q3ixc06u/site_pages_modules_galleries.php\n"
+          },
+          {
+            "path": "sources_galleries2.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-q3ixc06u/sources_galleries2.php\n"
+          }
+        ],
+        "core_commit": "f49fff1da252037f5e3b0b07b0c161b60c319255",
+        "snapshot_mtime_epoch": 1796409455,
+        "syntax_checks": 14,
+        "package_payloads": 18,
+        "changed_payloads": [],
+        "package_sha256": "1e7712803d1f5372b5ced8b5781f7de86a22c67181b787e14937d6baf30a2912",
+        "published": false,
+        "maintenance_decision": "owner_decision_pending",
+        "diagnostic_only": true,
+        "reviewed_selection_unchanged": true,
+        "source_unchanged_from": "3f41d3445b33ee4ad2fcffd5035cf76b38621ab1",
+        "source_sha256": {
+          "themes/default/images_custom/icons/24x24/menu/workflows.png": "2eeb65ccf75bd47704951c26b56854ddb1e3cf360ca3b78ab517e76bf6addcd8",
+          "themes/default/images_custom/icons/48x48/menu/workflows.png": "ba8a255af4731ac443fcf9bb00c6117c6ef625a69f1976010669aac458a000bc",
+          "sources_custom/hooks/systems/addon_registry/workflows.php": "84066f49fd407620fe12f7fb9e0deb11c321b8fbda53c66be8decac1dca8d38a",
+          "sources_custom/hooks/systems/notifications/workflow_step.php": "a0d8ef2972c7a2ccd7bd75cadc3ef2004ec0dd8a75e24e096aeacb68eae0050e",
+          "lang_custom/EN/workflows.ini": "cde09b4f3988aea2dd1da3c64cf5fb10c0cc84e9f414d93f4e202d3ca3da7a62",
+          "cms/pages/modules_custom/cms_galleries.php": "dbd11760e5b19c67582145eb95d41fbbab25c985d10071b0d24087b775fdc8e0",
+          "adminzone/pages/modules_custom/admin_workflow.php": "931f50efc6130ab156d00f442010272a394df440e6539afe5cc760ec903f54d5",
+          "sources_custom/workflows.php": "98706fd9d0ca32dbdac9e13e8a7cbae713d3018dc62272820317b83f8829fd60",
+          "sources_custom/workflows2.php": "50c632bb1fe7d9ef96678f1a365357092c5c7c5c80b9f9335403e7c6d04e853a",
+          "sources_custom/galleries2.php": "cbc9ecf9b50dbf9b61f875e7e9dd577c8119751cb9e00b0a5a629bef01cc9f64",
+          "sources_custom/form_templates.php": "357092547d954078b076de0e0a4c1b9bef2aec63572ec88cbbb913a99b8c440a",
+          "sources_custom/hooks/systems/page_groupings/workflows.php": "22977c3b6826b651d5b981e2f8fa4ffc3ab30ff2a78984867a82a81c7158ea93",
+          "sources_custom/hooks/modules/admin_unvalidated/images.php": "1c96ce9188eec3a89aaaca9628badabe306d0bfa42fd0839431c28c18db7c126",
+          "sources_custom/hooks/modules/admin_unvalidated/videos.php": "18c0eb3671f596d93d861b92908d48c27ede4780907e1cac0f077b12509dac93",
+          "themes/default/templates_custom/FORM_SCREEN_INPUT_VARIOUS_TICKS.tpl": "f3e619ee7e93a862d89855fcd15044df535ed559c972c74712a0852ce2db71a0",
+          "site/pages/modules_custom/galleries.php": "7e4a9f152a505c52c064ac3dbc378b1526b038faca7f7722d0bb36b952914583",
+          "adminzone/pages/modules_custom/admin_unvalidated.php": "3a1636342d0b2487d9249a31ba1aa80bdb9fb40aa95f78cbfaed8241715daffc",
+          "themes/default/templates_custom/WORKFLOW_BOX.tpl": "66f510509ad4c9c5c6ddeed3141463abc030a9caffb5c3c20970db613856224f"
+        }
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 84,
+        "cases": 27,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "string content id coerced to zero",
+            "diagnostic": "W15Workflows\\FixtureStop: WARN _MISSING_RESOURCE",
+            "native_warnings": []
+          },
+          {
+            "case": "missing content validation property",
+            "diagnostic": "W15Workflows\\FixtureStop: WARN _MISSING_RESOURCE",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Attempt to read property \"content_validated_field\" on string"
+              }
+            ]
+          },
+          {
+            "case": "approval deletion uses collection instead of row",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"status_code\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"workflow_content_id\""
+              }
+            ]
+          },
+          {
+            "case": "approval deletion filters wrong status column",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "approval deletion calls undefined helper",
+            "diagnostic": "Error: Call to undefined function W15Workflows\\get_approval_points_for_workflow()",
+            "native_warnings": []
+          },
+          {
+            "case": "missing status approval bypasses permission lookup",
+            "diagnostic": "semantic defect reproduced"
+          }
+        ],
+        "override_results": [
+          {
+            "override": "sources_custom/galleries2.php",
+            "installed": false,
+            "result": "transformed",
+            "changed": false
+          },
+          {
+            "override": "sources_custom/galleries2.php",
+            "installed": true,
+            "result": "transformed",
+            "changed": true
+          },
+          {
+            "override": "cms/pages/modules_custom/cms_galleries.php",
+            "installed": false,
+            "result": "transformed",
+            "changed": false
+          },
+          {
+            "override": "cms/pages/modules_custom/cms_galleries.php",
+            "installed": true,
+            "result": "transformed",
+            "changed": true
+          },
+          {
+            "override": "site/pages/modules_custom/galleries.php",
+            "installed": false,
+            "result": "transformed",
+            "changed": false
+          },
+          {
+            "override": "site/pages/modules_custom/galleries.php",
+            "installed": true,
+            "result": "transformed",
+            "changed": true
+          }
+        ],
+        "captured_missing_status_effects": {
+          "database": [
+            [
+              "insert",
+              [
+                "workflow_content_status",
+                {
+                  "status_code": 1,
+                  "approved_by": 2,
+                  "workflow_content_id": "20",
+                  "workflow_approval_point_id": 10
+                }
+              ]
+            ],
+            [
+              "update",
+              [
+                "workflow_content",
+                {
+                  "notes": "Fixture notes\n\nFIXTURE DATE Fixture member\n---------------------------\nWORKFLOW_APPROVED: Translated 201"
+                },
+                {
+                  "id": "20"
+                },
+                "",
+                1
+              ]
+            ],
+            [
+              "update",
+              [
+                "galleries",
+                {
+                  "validated": 1
+                },
+                {
+                  "name": "gallery-A"
+                },
+                "",
+                1
+              ]
+            ]
+          ],
+          "other": [
+            [
+              "group_query",
+              []
+            ],
+            [
+              "notification",
+              [
+                "workflow_step",
+                "1",
+                "APPROVAL_EMAIL_SUBJECT",
+                "APPROVAL_EMAIL_BODY",
+                []
+              ]
+            ]
+          ]
+        },
+        "compatibility_accepted": false,
+        "limits": "Actual unmodified addon helpers/forms/registry/admin and unvalidated declarations, real Core CRUD/notification parents and override API/exact replacement helper against actual Core gallery sources. Native PHP strings/arrays only. All DB/schema/approval/validation/deletion/language/notification/member/form/redirect services captured; no SQL or real users/content/approvals/definition changes. Successful transformed source syntax checked separately, never gallery-executed. No real CMS/bootstrap/override-loader/Tempcode/install/FPM/browser/authorization/security/exploitability/visual/lifecycle acceptance. Diagnostic defects require #243 review; no production fixes, selection addition or assumed exclusion.",
+        "transformed_syntax": [
+          {
+            "path": "cms_pages_modules_cms_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-416vjglu/cms_pages_modules_cms_galleries.php\n"
+          },
+          {
+            "path": "site_pages_modules_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-416vjglu/site_pages_modules_galleries.php\n"
+          },
+          {
+            "path": "sources_galleries2.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-416vjglu/sources_galleries2.php\n"
+          }
+        ],
+        "core_commit": "f49fff1da252037f5e3b0b07b0c161b60c319255",
+        "snapshot_mtime_epoch": 1796409455,
+        "syntax_checks": 14,
+        "package_payloads": 18,
+        "changed_payloads": [],
+        "package_sha256": "1e7712803d1f5372b5ced8b5781f7de86a22c67181b787e14937d6baf30a2912",
+        "published": false,
+        "maintenance_decision": "owner_decision_pending",
+        "diagnostic_only": true,
+        "reviewed_selection_unchanged": true,
+        "source_unchanged_from": "3f41d3445b33ee4ad2fcffd5035cf76b38621ab1",
+        "source_sha256": {
+          "themes/default/images_custom/icons/24x24/menu/workflows.png": "2eeb65ccf75bd47704951c26b56854ddb1e3cf360ca3b78ab517e76bf6addcd8",
+          "themes/default/images_custom/icons/48x48/menu/workflows.png": "ba8a255af4731ac443fcf9bb00c6117c6ef625a69f1976010669aac458a000bc",
+          "sources_custom/hooks/systems/addon_registry/workflows.php": "84066f49fd407620fe12f7fb9e0deb11c321b8fbda53c66be8decac1dca8d38a",
+          "sources_custom/hooks/systems/notifications/workflow_step.php": "a0d8ef2972c7a2ccd7bd75cadc3ef2004ec0dd8a75e24e096aeacb68eae0050e",
+          "lang_custom/EN/workflows.ini": "cde09b4f3988aea2dd1da3c64cf5fb10c0cc84e9f414d93f4e202d3ca3da7a62",
+          "cms/pages/modules_custom/cms_galleries.php": "dbd11760e5b19c67582145eb95d41fbbab25c985d10071b0d24087b775fdc8e0",
+          "adminzone/pages/modules_custom/admin_workflow.php": "931f50efc6130ab156d00f442010272a394df440e6539afe5cc760ec903f54d5",
+          "sources_custom/workflows.php": "98706fd9d0ca32dbdac9e13e8a7cbae713d3018dc62272820317b83f8829fd60",
+          "sources_custom/workflows2.php": "50c632bb1fe7d9ef96678f1a365357092c5c7c5c80b9f9335403e7c6d04e853a",
+          "sources_custom/galleries2.php": "cbc9ecf9b50dbf9b61f875e7e9dd577c8119751cb9e00b0a5a629bef01cc9f64",
+          "sources_custom/form_templates.php": "357092547d954078b076de0e0a4c1b9bef2aec63572ec88cbbb913a99b8c440a",
+          "sources_custom/hooks/systems/page_groupings/workflows.php": "22977c3b6826b651d5b981e2f8fa4ffc3ab30ff2a78984867a82a81c7158ea93",
+          "sources_custom/hooks/modules/admin_unvalidated/images.php": "1c96ce9188eec3a89aaaca9628badabe306d0bfa42fd0839431c28c18db7c126",
+          "sources_custom/hooks/modules/admin_unvalidated/videos.php": "18c0eb3671f596d93d861b92908d48c27ede4780907e1cac0f077b12509dac93",
+          "themes/default/templates_custom/FORM_SCREEN_INPUT_VARIOUS_TICKS.tpl": "f3e619ee7e93a862d89855fcd15044df535ed559c972c74712a0852ce2db71a0",
+          "site/pages/modules_custom/galleries.php": "7e4a9f152a505c52c064ac3dbc378b1526b038faca7f7722d0bb36b952914583",
+          "adminzone/pages/modules_custom/admin_unvalidated.php": "3a1636342d0b2487d9249a31ba1aa80bdb9fb40aa95f78cbfaed8241715daffc",
+          "themes/default/templates_custom/WORKFLOW_BOX.tpl": "66f510509ad4c9c5c6ddeed3141463abc030a9caffb5c3c20970db613856224f"
+        }
+      }
+    ],
+    "full_candidate": {
+      "addons": 100,
+      "payloads": 4728,
+      "selection_tests": 6,
+      "catalogue_sha256": "523b10bd8c756d770d672e269f8bed4b7ef4e36acaf4f3dbf08cb4d44f0820c6",
+      "signed": false
+    },
+    "diagnostic_package_payloads": 18,
+    "diagnostic_package_sha256": "1e7712803d1f5372b5ced8b5781f7de86a22c67181b787e14937d6baf30a2912",
+    "superseded_run": {
+      "run_id": 47399384448,
+      "accepted": false,
+      "reason": "Fixture incorrectly expected current(array_keys(...)) to raise a notice. Native PHP accepted the temporary array. Corrected to assert the hidden workflow selector; no production change. Added existing-status permission control."
+    }
+  },
+  "findings": {
+    "approval": "Named forum service returns no permitted members; missing-status branch inserts status_code1 without per-point permission lookup, captures gallery validated1. Existing-status control denies point-status edits and does query permission groups. Captured control flow only, not live exploitability/authorization acceptance.",
+    "deletion": "Collection read as row yields undefined-key warnings; status deletion uses workflow_content_id with approval-point ID; affected workflow selection uses name-vs-ID and calls undefined get_approval_points_for_workflow.",
+    "content": "String gallery identifier cast to0 during attachment; missing content error path reads content_validated_field property on string.",
+    "overrides": "All three actual current Core transformations apply and their generated PHP passes syntax checks on all four runtimes. No claim of override-loader/install/gallery operation correctness."
+  },
+  "limits": "Actual unmodified addon helpers/forms/registry/admin and unvalidated declarations, real Core CRUD/notification parents and override API/exact replacement helper against actual Core gallery sources. Native PHP strings/arrays only. All DB/schema/approval/validation/deletion/language/notification/member/form/redirect services captured; no SQL or real users/content/approvals/definition changes. Successful transformed source syntax checked separately, never gallery-executed. No real CMS/bootstrap/override-loader/Tempcode/install/FPM/browser/authorization/security/exploitability/visual/lifecycle acceptance. Diagnostic defects require #243 review; no production fixes, selection addition or assumed exclusion.",
+  "publication": {
+    "reviewed_addons": 100,
+    "reviewed_payloads": 4728,
+    "production_php_paths_pending": 75,
+    "selection_additions_pending": 75,
+    "workflows_added": false,
+    "workflows_excluded": false,
+    "diagnostic_tar_published": false,
+    "signed": false,
+    "alpha26_assets_unchanged": true
+  },
+  "pointer": "workflows pending owner decision; next world_regions",
+  "operations": "No VPS/real workflow definitions/approval statuses/content/gallery/member/configuration/schema/data deletion/deployment/release/signing or alpha.26 changes. Prior owner exclusions enforced. RSA fixtures pass this run but earlier intermittent failures #188 remain unexplained; no crypto fix."
+}

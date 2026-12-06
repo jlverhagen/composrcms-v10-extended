@@ -77,6 +77,9 @@ function external_db_user_from_session()
     $cookie = $_COOKIE[$coookie_session_name];
 
     $db = external_db();
+    if ($db === null) {
+        return null;
+    }
 
     // Look for existing session. The particular system we are integrating has a ASP.net cookie session, and the ASP.net session contains the database session ID (yes, over-complex)
     safe_ini_set('allow_url_open', '1');
@@ -174,7 +177,7 @@ function external_db_user_add($record)
         $dob_field = get_value('external_db_login__dob_field', null, true);
         if (!empty($dob_field)) {
             if ($record[$dob_field] != '') {
-                list($dob_year, $dob_month, $dob_day) = explode('-', $record[$dob_field]);
+                list($dob_year, $dob_month, $dob_day) = array_pad(explode('-', $record[$dob_field]), 3, null);
             }
         }
     }

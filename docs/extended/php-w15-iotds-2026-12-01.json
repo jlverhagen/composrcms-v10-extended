@@ -1,0 +1,77 @@
+{
+  "addon": "iotds",
+  "date": "2026-12-01",
+  "issue": 168,
+  "functional_followup": 167,
+  "source_checkpoint": "09ca83039ea98f2ef37f6c02e2b7ed5b9ec1f165",
+  "status": "bounded_php_pass_with_choose_and_preview_fixes",
+  "source_files_changed": 2,
+  "changed_production_files": [
+    "sources_custom/iotds2.php",
+    "sources_custom/hooks/systems/preview/iotd.php"
+  ],
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated_assertions": 628,
+  "isolated_cases": 148,
+  "actual_core_parent_checks": 16,
+  "baseline_expected_failures": 8,
+  "syntax_checks": 92,
+  "package_payload_files": 31,
+  "four_packages_identical": true,
+  "package_sha256": "fbc18b03d17e982511bec3d9a7c273c40eff6586323ef1df63f0901beead4780",
+  "passing_stderr": "empty",
+  "passing_diagnostics": [],
+  "probes": [
+    "probes/iotds-isolated.php",
+    "probes/iotds-class-load.php"
+  ],
+  "retained_stage": "/var/tmp/w15-iotds-1201",
+  "retained_results": "/var/tmp/w15-iotds-results-1201",
+  "runner_log": "/var/tmp/w15-iotds-run-1201.log",
+  "limits": "Actual helpers/main block/preview/trackback/setup block/module schema/install/uninstall use named in-memory DB/forum/language/thumbnail/translation/URL/Tempcode/points/notification/upload/sitemap adapters. Actual Core CRUD/notification parents load separately for declaration/metadata only. All effects captured. No native CMS/SQL/template compilation/image processing/uploads/deletion/real points/messages/installed/FPM/browser or authorization/security acceptance. Remaining RSS/search/Commandr/import/sitemap/page workflows not runtime accepted. Upload/feedback/visibility follow-up #167 remains separate; no exclusion.",
+  "publication": "Reviewed66 queued; Hub PR57 merged; no release published.",
+  "next": "jestr",
+  "full_candidate": {
+    "selection_tests": 6,
+    "addons": 66,
+    "tars": 66,
+    "payload_files": 3603,
+    "catalogue_sha256": "6373b946a514e531122b06daccb934ec42f8766b167f085af468f895f4930cd3",
+    "core_commit": "6a26747a38c063f289d33d66d00b776cd96a669c",
+    "output": "/var/tmp/w15-iotds-results-1201/reviewed66",
+    "core_checkout": "/var/tmp/w15-iotds-1201",
+    "hub_pr": 57,
+    "hub_merge": "756eb88b48ec577b171363e5f09c3ea4f938ac5e",
+    "signed": false
+  },
+  "storage_cleanup": {
+    "cause": "Repeated audit checkout/archive staging exhausted root filesystem bytes and inodes during new clone; PHP pass and pushed source unaffected.",
+    "failed_checkout_removed": "/var/tmp/w15-iotds-results-1201/core-final",
+    "removed_unsigned_candidates": [
+      "/var/tmp/w15-health-check-results-1201/reviewed63",
+      "/var/tmp/w15-idolisr-results-1201/reviewed64",
+      "/var/tmp/w15-installprofile-generator-results-1201/reviewed65",
+      "/var/tmp/w15-google-search-results-1201/reviewed61",
+      "/var/tmp/w15-group-points-results-1201/reviewed62",
+      "/var/tmp/w15-giftr-results-1130/reviewed60"
+    ],
+    "pruned_clean_checkout_worktrees": [
+      "/var/tmp/w15-giftr-results-1130/core-final",
+      "/var/tmp/w15-google-search-results-1201/core-final",
+      "/var/tmp/w15-group-points-results-1201/core-final",
+      "/var/tmp/w15-idolisr-results-1201/core-final",
+      "/var/tmp/w15-installprofile-generator-results-1201/core-final",
+      "/var/tmp/w15-external-db-login-results-1130/core-final"
+    ],
+    "preserved": "Git directories/objects and alternating object dependencies, baseline logs/probes/test stages and all pushed source. Only verified-clean old candidate working-tree contents removed; these old dirs now intentionally report tracked deletions if inspected. No live site/source/settings/signed artifacts removed. Historical candidate output paths in previous evidence are no longer retained.",
+    "free_bytes_after_cleanup_before_build": 3305738240,
+    "free_inodes_after_cleanup_before_build": 6457848,
+    "log": "/var/tmp/w15-iotds-results-1201/storage-cleanup.json",
+    "future_strategy": "Reuse verified scratch checkout /var/tmp/w15-iotds-1201 after matching/stashing pushed files; avoid accumulating more full checkouts and candidate archives."
+  }
+}

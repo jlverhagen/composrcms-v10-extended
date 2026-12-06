@@ -1,0 +1,111 @@
+{
+  "addon": "member_comments",
+  "date": "2026-12-01",
+  "issue": 175,
+  "functional_followup": 174,
+  "translation_followup": 170,
+  "source_checkpoint": "1fa8eb27f3b7b4cc2759016a1becd504ab20903f",
+  "verified_source_commit": "2bcb9e9ffc473fc43ab05b4ac7bdcf64a778e761",
+  "status": "bounded_php_pass_unchanged_source",
+  "source_files_changed": 0,
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated_assertions": 5304,
+  "isolated_cases": 460,
+  "syntax_checks": 12,
+  "package_payload_files": 4,
+  "four_packages_identical": true,
+  "package_sha256": "715fc017f70c062ca960b2ba78be69c24164a6220e1365d1b23ee5931c2378ee",
+  "passing_native_and_package_stderr": "empty",
+  "passing_diagnostics": [],
+  "probes": [
+    "probes/member-comments-isolated.php"
+  ],
+  "limits": "Actual registry/profile-tab hook with fixture DB/forum/language/notification/Tempcode/preprocessing services; all writes captured in memory. Static template contract only; no native CMS/SQL/real forum or subscriptions/main_comments processing/posting/notification delivery/Tempcode compilation/install/FPM/browser/authorization/security acceptance. Null/renamed names show current category construction only, not valid profile-route acceptance.",
+  "ci": {
+    "run_id": 46801280374,
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/46801280374",
+    "conclusion": "success",
+    "hub_head": "1abdc45bf9af17313138b392297ef47da33a4cbd",
+    "summaries": [
+      {
+        "php": "8.2.36",
+        "checks": 1326,
+        "cases": 115,
+        "diagnostics": [],
+        "limits": "Actual registry/profile-tab hook with fixture DB/forum/language/notification/Tempcode/preprocessing services; all writes captured in memory. Static template contract only; no native CMS/SQL/real forum or subscriptions/main_comments processing/posting/notification delivery/Tempcode compilation/install/FPM/browser/authorization/security acceptance. Null/renamed names show current category construction only, not valid profile-route acceptance.",
+        "core_commit": "2bcb9e9ffc473fc43ab05b4ac7bdcf64a778e761",
+        "snapshot_mtime_epoch": 1796181289,
+        "syntax_checks": 3,
+        "package_payloads": 4,
+        "package_sha256": "715fc017f70c062ca960b2ba78be69c24164a6220e1365d1b23ee5931c2378ee",
+        "published": false,
+        "job_id": 143188039093
+      },
+      {
+        "php": "8.3.37",
+        "checks": 1326,
+        "cases": 115,
+        "diagnostics": [],
+        "limits": "Actual registry/profile-tab hook with fixture DB/forum/language/notification/Tempcode/preprocessing services; all writes captured in memory. Static template contract only; no native CMS/SQL/real forum or subscriptions/main_comments processing/posting/notification delivery/Tempcode compilation/install/FPM/browser/authorization/security acceptance. Null/renamed names show current category construction only, not valid profile-route acceptance.",
+        "core_commit": "2bcb9e9ffc473fc43ab05b4ac7bdcf64a778e761",
+        "snapshot_mtime_epoch": 1796181289,
+        "syntax_checks": 3,
+        "package_payloads": 4,
+        "package_sha256": "715fc017f70c062ca960b2ba78be69c24164a6220e1365d1b23ee5931c2378ee",
+        "published": false,
+        "job_id": 143188038939
+      },
+      {
+        "php": "8.4.28",
+        "checks": 1326,
+        "cases": 115,
+        "diagnostics": [],
+        "limits": "Actual registry/profile-tab hook with fixture DB/forum/language/notification/Tempcode/preprocessing services; all writes captured in memory. Static template contract only; no native CMS/SQL/real forum or subscriptions/main_comments processing/posting/notification delivery/Tempcode compilation/install/FPM/browser/authorization/security acceptance. Null/renamed names show current category construction only, not valid profile-route acceptance.",
+        "core_commit": "2bcb9e9ffc473fc43ab05b4ac7bdcf64a778e761",
+        "snapshot_mtime_epoch": 1796181289,
+        "syntax_checks": 3,
+        "package_payloads": 4,
+        "package_sha256": "715fc017f70c062ca960b2ba78be69c24164a6220e1365d1b23ee5931c2378ee",
+        "published": false,
+        "job_id": 143188038922
+      },
+      {
+        "php": "8.5.13",
+        "checks": 1326,
+        "cases": 115,
+        "diagnostics": [],
+        "limits": "Actual registry/profile-tab hook with fixture DB/forum/language/notification/Tempcode/preprocessing services; all writes captured in memory. Static template contract only; no native CMS/SQL/real forum or subscriptions/main_comments processing/posting/notification delivery/Tempcode compilation/install/FPM/browser/authorization/security acceptance. Null/renamed names show current category construction only, not valid profile-route acceptance.",
+        "core_commit": "2bcb9e9ffc473fc43ab05b4ac7bdcf64a778e761",
+        "snapshot_mtime_epoch": 1796181289,
+        "syntax_checks": 3,
+        "package_payloads": 4,
+        "package_sha256": "715fc017f70c062ca960b2ba78be69c24164a6220e1365d1b23ee5931c2378ee",
+        "published": false,
+        "job_id": 143188038670
+      }
+    ],
+    "regression": "Existing MediaElement fixture/package checks also pass in all four jobs.",
+    "artifact_retention": "Five days; target TAR/logs/summary and full-candidate metadata retained. Other full-candidate TARs verified then discarded in disposable CI."
+  },
+  "snapshot_mtime_epoch": 1796181289,
+  "reproducibility": "Only disposable CI checkout timestamps are normalized, as recorded for MediaElement; normal publisher policy remains deferred in Hub#61. Future final release bytes need their normal exact-byte verification.",
+  "publication": "Reviewed entry71 queued; Hub PR62 merged, main/audit synchronized; no release/signing/live-site changes.",
+  "followup_scope": "#174 reviews subscription preferences, username/rename identity, lazy forum creation/inherited policy and concurrent deduplication. #170 receives the ES source-file ownership/export observation. Neither is a PHP exclusion. No production behavior changed.",
+  "next": "member_filedumps",
+  "full_candidate": {
+    "addons": 71,
+    "payloads": 3881,
+    "selection_tests": 6,
+    "catalogue_sha256": "f4e52865d78e16ca2021eedcf4088efbf63c1735b19e2af1c8902dacc0dc656e",
+    "signed": false,
+    "core_commit": "2bcb9e9ffc473fc43ab05b4ac7bdcf64a778e761",
+    "hub_pr": 62,
+    "hub_merge": "16c8d4e69e829c5cadd0d280a58c4fccb6229519",
+    "ci_run": 46801280374
+  }
+}

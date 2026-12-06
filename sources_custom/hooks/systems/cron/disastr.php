@@ -86,7 +86,7 @@ class Hook_cron_disastr
                     }
                 }
 
-                $to_infect = array_rand($friends_healthy);
+                $to_infect = empty($friends_healthy) ? -1 : array_rand($friends_healthy);
 
                 if (isset($friends_healthy[$to_infect]) && ($friends_healthy[$to_infect] != 0)) {
                     $members_disease_rows = $GLOBALS['SITE_DB']->query_select('members_diseases', array('*'), array('member_id' => $friends_healthy[$to_infect], 'disease_id' => $disease['id']));
@@ -113,6 +113,7 @@ class Hook_cron_disastr
                             $GLOBALS['SITE_DB']->query_update('members_diseases', array('member_id' => $friends_healthy[$to_infect], 'disease_id' => $disease['id'], 'sick' => 1, 'cure' => 0, 'immunisation' => 0), array('member_id' => $friends_healthy[$to_infect], 'disease_id' => $disease['id']), '', 1);
                         }
 
+                        require_code('notifications');
                         $message = do_notification_lang('DISEASES_MAIL_MESSAGE', $disease['name'], $disease['name'], array($cure_url, get_site_name()), get_lang($friends_healthy[$to_infect]));
                         dispatch_notification('got_disease', null, do_lang('DISEASES_MAIL_SUBJECT', get_site_name(), $disease['name'], null, get_lang($friends_healthy[$to_infect])), $message, array($friends_healthy[$to_infect]), A_FROM_SYSTEM_PRIVILEGED);
 

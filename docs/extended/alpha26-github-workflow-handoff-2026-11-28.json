@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-28",
+  "task": "Synchronize verified audit source and GitHub workflows for alpha.26 and reviewed addon catalogue builds",
+  "repos": {
+    "core": {
+      "release_commit": "1a09e5ca0f64849aa8e7569650df05cf9ac25e88",
+      "workflow_main_commit": "44d65dbfd76c896c5bdfd172d38151abd78ba480",
+      "merged_prs": [
+        99,
+        100
+      ]
+    },
+    "hub": {
+      "main_and_audit_commit": "59d0ffc5228d3f4bf093205e9656a527476ece47",
+      "merged_prs": [
+        10,
+        11
+      ]
+    }
+  },
+  "merge_resolution": "Isolated worktrees confirmed reconciliation trees exactly equal verified audit trees. Histories were merged with both parents; no runtime source was dropped and no force push used.",
+  "local_work": {
+    "core_head_preserved": "1db6d2028ddcd54ff68b63c4e46be122d85ed132",
+    "hub_original_head_preserved": "4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb",
+    "both_original_worktrees_clean": true,
+    "local_top_posters_file_blob": "3abd7f3ed442fa2346a0a4d438fadb87d584fe95",
+    "same_blob_present_on_release": true,
+    "note": "The local-only commit is redundant in content with the pushed release fix; its original checkout/checkpoint is retained. There is no unpublished verified source change in those worktrees."
+  },
+  "catalogue_build": {
+    "selection_file": "hub/manifests/reviewed-addons.json",
+    "selected_addons": [
+      "better_mail",
+      "cloudinary",
+      "composr_homesite",
+      "content_read_tracking",
+      "facebook_support",
+      "free_article_import",
+      "gallery_syndication",
+      "geshi",
+      "getid3",
+      "image_slider",
+      "image_syndication",
+      "less",
+      "locations_catalogues",
+      "multi_domain_login",
+      "openid",
+      "related_members",
+      "sortable_tables",
+      "tag_cloud",
+      "testing_platform",
+      "theme_debug",
+      "top_posters",
+      "trickstr",
+      "twitter_support",
+      "user_simple_csv_sync",
+      "webdav"
+    ],
+    "selection_default": "Blank addon_ids builds all 25; optional subsets must be reviewed.",
+    "reviewed_core_ancestor_required": "6ce929b9ccaec798a7eab645cfbc68d5280bf1b1",
+    "metadata": "Licence, author, version and dependencies read from exported addon.inf; generated download URLs reference matching Hub release assets.",
+    "outputs": [
+      "25 addon TARs",
+      "catalogue-source.json",
+      "catalogue.json (unsigned candidate)",
+      "build-info.json",
+      "SHA256SUMS"
+    ],
+    "generated_archives_committed_to_git": false,
+    "known_limits": "Retained per-addon PHP scope, legacy provider/security/tooling notes; no new exclusion."
+  },
+  "validation": {
+    "all_selected_addons_built": 25,
+    "payload_files_match_core": 1591,
+    "catalogue_ids_and_archive_hashes_match": true,
+    "regression_tests_passed": 24,
+    "core_and_hub_workflow_yaml_shell_syntax": "pass",
+    "evidence": "https://github.com/jlverhagen/composrcms-v10-extended-hub/blob/59d0ffc5228d3f4bf093205e9656a527476ece47/hub/publisher/reviewed-addons-validation-2026-11-28.json",
+    "runtime_compatibility": "Existing PHP8.2–8.5 addon reports retained; these changes test build/catalogue behavior."
+  },
+  "workflow_inputs": {
+    "core": {
+      "workflow": "Publish ComposrCMS Extended",
+      "workflow_file": ".github/workflows/publish-extended.yml",
+      "branch": "main",
+      "core_commit": "1a09e5ca0f64849aa8e7569650df05cf9ac25e88",
+      "version": "2026.11.1-alpha.26",
+      "publish": false
+    },
+    "addons": {
+      "workflow": "Composr addon packages",
+      "workflow_file": ".github/workflows/addon-packages.yml",
+      "branch": "main",
+      "core_commit": "1a09e5ca0f64849aa8e7569650df05cf9ac25e88",
+      "tag": "addons-2026.11.1-alpha.26",
+      "addon_ids": "",
+      "source_id": "extended-hub",
+      "draft_release": true
+    }
+  },
+  "pending": {
+    "github_actions": "Browser session observed signed out; new workflow dispatch capability is not exposed by the connected GitHub tool. Workflow runs have not been started.",
+    "catalogue": "After build, verify actual release-asset bytes and use the established offline Ed25519 signing/publication/approval process. Unsigned candidate is not a live trusted catalogue.",
+    "installation": "No alpha.26 site upgrade performed; alpha.25 remains installed."
+  },
+  "preservation": {
+    "original_checkouts_and_fixtures": true,
+    "live_site_code_configuration_php_and_database": "Unchanged, apart from ordinary authenticated read-only verification requests.",
+    "private_workspace": "/var/tmp/alpha26-repo-sync-1128",
+    "secrets": "No signing key or authentication credential read into output, committed or copied to GitHub."
+  }
+}

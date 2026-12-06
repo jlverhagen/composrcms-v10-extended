@@ -1,0 +1,461 @@
+{
+  "addon": "meta_toolkit",
+  "date": "2026-12-02",
+  "issue": 181,
+  "functional_followup": 180,
+  "source_checkpoint": "0cd821b8fa661725956dda2791564ed8591c708f",
+  "verified_source_commit": "a63e4061aed82756f220fb07008f04803ddc92aa",
+  "status": "bounded_php_pass_with_schema_scanner_export_upgrade_installer_fixes",
+  "source_files_changed": 5,
+  "changed_production_files": [
+    "sources_custom/database_relations.php",
+    "sources_custom/string_scan.php",
+    "adminzone/pages/minimodules_custom/sql_dump.php",
+    "adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php",
+    "sources_custom/install_headless.php"
+  ],
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "helper_assertions": 388,
+  "helper_cases": 80,
+  "component_invocations": 28,
+  "component_php_checks_including_setup": 288,
+  "syntax_checks": 68,
+  "syntax_scope": "14 addon PHP files, CLI probe, actual Core database_relations and shared MySQL driver:17 per runtime.",
+  "shell_syntax_checks": 4,
+  "shell_line_counter_fixture_runs": 4,
+  "baseline_helper_failed_cases": 32,
+  "baseline_upgrade_failed_processes": 4,
+  "baseline_diagnostics": "Per runtime: undefined f_members metadata key, two absent-directory opendir diagnostics and missing upgrade-file filemtime diagnostic; five additional helper contract/policy assertion failures. SQL shell execution is disabled even in baseline. No real mysqldump executed.",
+  "passing_diagnostics": [],
+  "passing_native_and_package_stderr": "empty, asserted by runner",
+  "package_payload_files": 15,
+  "four_packages_identical": true,
+  "package_sha256": "39fb8a36001baffb7879f883b7afb4887f83f96602c802f12fe273a54ee889a6",
+  "audited_tar_matches_full_candidate_identity": true,
+  "probes": [
+    "docs/extended/probes/meta-toolkit-isolated.php",
+    "hub:hub/tests/run_meta_toolkit_audit.py"
+  ],
+  "limits": "Actual addon helpers/minimodules and actual Core metadata/MySQL SQL generator with named DB/config/language/routing/Tempcode/HTTP/TAR/ZIP/export services. Native owned fixture file reads and config rename/restoration only. SQL never executed; shell export disabled. Cleanup calls captured; no real site bootstrap, database, backup/restore, installation, notification, auth/CSRF, override loader, FPM, browser or security acceptance.",
+  "ci": {
+    "run_id": 46836813496,
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/46836813496",
+    "hub_pr": 65,
+    "hub_merge": "830fed335b20b1248c7ef1628d5531c4f8438b49",
+    "runtimes": [
+      {
+        "php": "8.2.36",
+        "checks": 97,
+        "cases": 20,
+        "failures": [],
+        "limits": "Actual addon helpers/minimodules and actual Core metadata/MySQL SQL generator with named DB/config/language/routing/Tempcode/HTTP/TAR/ZIP/export services. Native owned fixture file reads and config rename/restoration only. SQL never executed; shell export disabled. Cleanup calls captured; no real site bootstrap, database, backup/restore, installation, notification, auth/CSRF, override loader, FPM, browser or security acceptance.",
+        "baseline_failures": [
+          {
+            "case": "schema relation present",
+            "error": "RuntimeException: actual Core driver argument contract"
+          },
+          {
+            "case": "schema relation missing",
+            "error": "ErrorException: Undefined array key \"f_members\""
+          },
+          {
+            "case": "language native recursion from unrelated cwd",
+            "error": "RuntimeException: absolute native directory recursion"
+          },
+          {
+            "case": "language classification 10",
+            "error": "ErrorException: opendir(/tmp/meta-toolkit-owned-sp93vso5/adminzone): Failed to open directory: No such file or directory"
+          },
+          {
+            "case": "language classification 11",
+            "error": "ErrorException: opendir(/tmp/meta-toolkit-owned-sp93vso5/adminzone): Failed to open directory: No such file or directory"
+          },
+          {
+            "case": "headless captured HTTP 2000",
+            "error": "RuntimeException: legacy error email off"
+          },
+          {
+            "case": "headless captured HTTP 2001",
+            "error": "RuntimeException: legacy error email off"
+          },
+          {
+            "case": "SQL exporter no shell path",
+            "error": "RuntimeException: no credential-bearing shell shortcut"
+          }
+        ],
+        "baseline_upgrade_diagnostic": "Fatal error: Uncaught ErrorException: filemtime(): stat failed for /tmp/meta-toolkit-owned-hrkrcgv9/missing.php in /tmp/meta-toolkit-baseline-g9oy19uj/adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php:238\nStack trace:\n#0 [internal function]: {closure}(2, 'filemtime(): st...', '/tmp/meta-toolk...', 238)\n#1 /tmp/meta-toolkit-baseline-g9oy19uj/adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php(238): filemtime('/tmp/meta-toolk...')\n#2 /checkpoint/core/docs/extended/probes/meta-toolkit-isolated.php(112): require('/tmp/meta-toolk...')\n#3 {main}\n  thrown in /tmp/meta-toolkit-baseline-g9oy19uj/adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php on line 238\n",
+        "component_modes": [
+          {
+            "mode": "sql",
+            "checks": 9,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "tar",
+            "checks": 10,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "schema",
+            "checks": 11,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "schemas",
+            "checks": 12,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "tables",
+            "checks": 11,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "strings",
+            "checks": 8,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "upgrade",
+            "checks": 11,
+            "result": "pass",
+            "effects": "fixture services only"
+          }
+        ],
+        "core_commit": "a63e4061aed82756f220fb07008f04803ddc92aa",
+        "snapshot_mtime_epoch": 1796198169,
+        "syntax_checks": 17,
+        "shell_syntax_checks": 1,
+        "shell_fixture_lines": 2,
+        "package_payloads": 15,
+        "package_sha256": "39fb8a36001baffb7879f883b7afb4887f83f96602c802f12fe273a54ee889a6",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "job_id": 143307177800
+      },
+      {
+        "php": "8.3.37",
+        "checks": 97,
+        "cases": 20,
+        "failures": [],
+        "limits": "Actual addon helpers/minimodules and actual Core metadata/MySQL SQL generator with named DB/config/language/routing/Tempcode/HTTP/TAR/ZIP/export services. Native owned fixture file reads and config rename/restoration only. SQL never executed; shell export disabled. Cleanup calls captured; no real site bootstrap, database, backup/restore, installation, notification, auth/CSRF, override loader, FPM, browser or security acceptance.",
+        "baseline_failures": [
+          {
+            "case": "schema relation present",
+            "error": "RuntimeException: actual Core driver argument contract"
+          },
+          {
+            "case": "schema relation missing",
+            "error": "ErrorException: Undefined array key \"f_members\""
+          },
+          {
+            "case": "language native recursion from unrelated cwd",
+            "error": "RuntimeException: absolute native directory recursion"
+          },
+          {
+            "case": "language classification 10",
+            "error": "ErrorException: opendir(/tmp/meta-toolkit-owned-326rmuzc/adminzone): Failed to open directory: No such file or directory"
+          },
+          {
+            "case": "language classification 11",
+            "error": "ErrorException: opendir(/tmp/meta-toolkit-owned-326rmuzc/adminzone): Failed to open directory: No such file or directory"
+          },
+          {
+            "case": "headless captured HTTP 2000",
+            "error": "RuntimeException: legacy error email off"
+          },
+          {
+            "case": "headless captured HTTP 2001",
+            "error": "RuntimeException: legacy error email off"
+          },
+          {
+            "case": "SQL exporter no shell path",
+            "error": "RuntimeException: no credential-bearing shell shortcut"
+          }
+        ],
+        "baseline_upgrade_diagnostic": "Fatal error: Uncaught ErrorException: filemtime(): stat failed for /tmp/meta-toolkit-owned-gapkgqh6/missing.php in /tmp/meta-toolkit-baseline-pqgznnqn/adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php:238\nStack trace:\n#0 [internal function]: {closure}(2, 'filemtime(): st...', '/tmp/meta-toolk...', 238)\n#1 /tmp/meta-toolkit-baseline-pqgznnqn/adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php(238): filemtime('/tmp/meta-toolk...')\n#2 /checkpoint/core/docs/extended/probes/meta-toolkit-isolated.php(112): require('/tmp/meta-toolk...')\n#3 {main}\n  thrown in /tmp/meta-toolkit-baseline-pqgznnqn/adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php on line 238\n",
+        "component_modes": [
+          {
+            "mode": "sql",
+            "checks": 9,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "tar",
+            "checks": 10,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "schema",
+            "checks": 11,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "schemas",
+            "checks": 12,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "tables",
+            "checks": 11,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "strings",
+            "checks": 8,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "upgrade",
+            "checks": 11,
+            "result": "pass",
+            "effects": "fixture services only"
+          }
+        ],
+        "core_commit": "a63e4061aed82756f220fb07008f04803ddc92aa",
+        "snapshot_mtime_epoch": 1796198169,
+        "syntax_checks": 17,
+        "shell_syntax_checks": 1,
+        "shell_fixture_lines": 2,
+        "package_payloads": 15,
+        "package_sha256": "39fb8a36001baffb7879f883b7afb4887f83f96602c802f12fe273a54ee889a6",
+        "published": false,
+        "job_id": 143307177283
+      },
+      {
+        "php": "8.4.28",
+        "checks": 97,
+        "cases": 20,
+        "failures": [],
+        "limits": "Actual addon helpers/minimodules and actual Core metadata/MySQL SQL generator with named DB/config/language/routing/Tempcode/HTTP/TAR/ZIP/export services. Native owned fixture file reads and config rename/restoration only. SQL never executed; shell export disabled. Cleanup calls captured; no real site bootstrap, database, backup/restore, installation, notification, auth/CSRF, override loader, FPM, browser or security acceptance.",
+        "baseline_failures": [
+          {
+            "case": "schema relation present",
+            "error": "RuntimeException: actual Core driver argument contract"
+          },
+          {
+            "case": "schema relation missing",
+            "error": "ErrorException: Undefined array key \"f_members\""
+          },
+          {
+            "case": "language native recursion from unrelated cwd",
+            "error": "RuntimeException: absolute native directory recursion"
+          },
+          {
+            "case": "language classification 10",
+            "error": "ErrorException: opendir(/tmp/meta-toolkit-owned-nl9287hx/adminzone): Failed to open directory: No such file or directory"
+          },
+          {
+            "case": "language classification 11",
+            "error": "ErrorException: opendir(/tmp/meta-toolkit-owned-nl9287hx/adminzone): Failed to open directory: No such file or directory"
+          },
+          {
+            "case": "headless captured HTTP 2000",
+            "error": "RuntimeException: legacy error email off"
+          },
+          {
+            "case": "headless captured HTTP 2001",
+            "error": "RuntimeException: legacy error email off"
+          },
+          {
+            "case": "SQL exporter no shell path",
+            "error": "RuntimeException: no credential-bearing shell shortcut"
+          }
+        ],
+        "baseline_upgrade_diagnostic": "Fatal error: Uncaught ErrorException: filemtime(): stat failed for /tmp/meta-toolkit-owned-63h91mqt/missing.php in /tmp/meta-toolkit-baseline-84h3li0s/adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php:238\nStack trace:\n#0 [internal function]: {closure:/checkpoint/core/docs/extended/probes/meta-toolkit-isolated.php:7}(2, 'filemtime(): st...', '/tmp/meta-toolk...', 238)\n#1 /tmp/meta-toolkit-baseline-84h3li0s/adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php(238): filemtime('/tmp/meta-toolk...')\n#2 /checkpoint/core/docs/extended/probes/meta-toolkit-isolated.php(112): require('/tmp/meta-toolk...')\n#3 {main}\n  thrown in /tmp/meta-toolkit-baseline-84h3li0s/adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php on line 238\n",
+        "component_modes": [
+          {
+            "mode": "sql",
+            "checks": 9,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "tar",
+            "checks": 10,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "schema",
+            "checks": 11,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "schemas",
+            "checks": 12,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "tables",
+            "checks": 11,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "strings",
+            "checks": 8,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "upgrade",
+            "checks": 11,
+            "result": "pass",
+            "effects": "fixture services only"
+          }
+        ],
+        "core_commit": "a63e4061aed82756f220fb07008f04803ddc92aa",
+        "snapshot_mtime_epoch": 1796198169,
+        "syntax_checks": 17,
+        "shell_syntax_checks": 1,
+        "shell_fixture_lines": 2,
+        "package_payloads": 15,
+        "package_sha256": "39fb8a36001baffb7879f883b7afb4887f83f96602c802f12fe273a54ee889a6",
+        "published": false,
+        "job_id": 143307177743
+      },
+      {
+        "php": "8.5.13",
+        "checks": 97,
+        "cases": 20,
+        "failures": [],
+        "limits": "Actual addon helpers/minimodules and actual Core metadata/MySQL SQL generator with named DB/config/language/routing/Tempcode/HTTP/TAR/ZIP/export services. Native owned fixture file reads and config rename/restoration only. SQL never executed; shell export disabled. Cleanup calls captured; no real site bootstrap, database, backup/restore, installation, notification, auth/CSRF, override loader, FPM, browser or security acceptance.",
+        "baseline_failures": [
+          {
+            "case": "schema relation present",
+            "error": "RuntimeException: actual Core driver argument contract"
+          },
+          {
+            "case": "schema relation missing",
+            "error": "ErrorException: Undefined array key \"f_members\""
+          },
+          {
+            "case": "language native recursion from unrelated cwd",
+            "error": "RuntimeException: absolute native directory recursion"
+          },
+          {
+            "case": "language classification 10",
+            "error": "ErrorException: opendir(/tmp/meta-toolkit-owned-jbjvx0sd/adminzone): Failed to open directory: No such file or directory"
+          },
+          {
+            "case": "language classification 11",
+            "error": "ErrorException: opendir(/tmp/meta-toolkit-owned-jbjvx0sd/adminzone): Failed to open directory: No such file or directory"
+          },
+          {
+            "case": "headless captured HTTP 2000",
+            "error": "RuntimeException: legacy error email off"
+          },
+          {
+            "case": "headless captured HTTP 2001",
+            "error": "RuntimeException: legacy error email off"
+          },
+          {
+            "case": "SQL exporter no shell path",
+            "error": "RuntimeException: no credential-bearing shell shortcut"
+          }
+        ],
+        "baseline_upgrade_diagnostic": "Fatal error: Uncaught ErrorException: filemtime(): stat failed for /tmp/meta-toolkit-owned-b9lamaj7/missing.php in /tmp/meta-toolkit-baseline-wsd759lg/adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php:238\nStack trace:\n#0 [internal function]: {closure:/checkpoint/core/docs/extended/probes/meta-toolkit-isolated.php:7}(2, 'filemtime(): st...', '/tmp/meta-toolk...', 238)\n#1 /tmp/meta-toolkit-baseline-wsd759lg/adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php(238): filemtime('/tmp/meta-toolk...')\n#2 /checkpoint/core/docs/extended/probes/meta-toolkit-isolated.php(112): require('/tmp/meta-toolk...')\n#3 {main}\n  thrown in /tmp/meta-toolkit-baseline-wsd759lg/adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php on line 238\n",
+        "component_modes": [
+          {
+            "mode": "sql",
+            "checks": 9,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "tar",
+            "checks": 10,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "schema",
+            "checks": 11,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "schemas",
+            "checks": 12,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "tables",
+            "checks": 11,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "strings",
+            "checks": 8,
+            "result": "pass",
+            "effects": "fixture services only"
+          },
+          {
+            "mode": "upgrade",
+            "checks": 11,
+            "result": "pass",
+            "effects": "fixture services only"
+          }
+        ],
+        "core_commit": "a63e4061aed82756f220fb07008f04803ddc92aa",
+        "snapshot_mtime_epoch": 1796198169,
+        "syntax_checks": 17,
+        "shell_syntax_checks": 1,
+        "shell_fixture_lines": 2,
+        "package_payloads": 15,
+        "package_sha256": "39fb8a36001baffb7879f883b7afb4887f83f96602c802f12fe273a54ee889a6",
+        "published": false,
+        "job_id": 143307177950
+      }
+    ]
+  },
+  "snapshot_mtime_epoch": 1796198169,
+  "reproducibility": "Disposable checkout payload mtimes normalized to pinned source commit time; all four TARs identical. Production timestamp policy remains Hub #61.",
+  "fix_scope": [
+    "Correct db_create_table argument order to match actual Core driver and omit unresolved relations when target-table metadata is absent.",
+    "Scan native zone directories from the absolute site base and tolerate absent optional zones.",
+    "Use the existing Core SQL exporter instead of unreliable unescaped credential-bearing shell shortcut.",
+    "Skip missing/non-file addon payloads in ad hoc upgrade generation.",
+    "Disable legacy send_error_emails_ocproducts default for headless installer."
+  ],
+  "fixture_effects": "All SQL/export/TAR/ZIP/cleanup/HTTP/config/routing/Tempcode services captured. Native reads/writes/rename/restoration restricted to per-process owned temporary fixture paths. Source-counter script executes only on one owned two-line text fixture. No actual cleanup/delete-alien command or installation executed.",
+  "harness_corrections": [
+    "First run passed helpers and six component modes, then failed because isolated upgrade page lacked a get_mime_type adapter. Added the adapter; no production change needed for that fixture failure."
+  ],
+  "publication": {
+    "reviewed_entry": 74,
+    "hub_main_and_audit": "830fed335b20b1248c7ef1628d5531c4f8438b49",
+    "published": false,
+    "note": "Queued for next consolidated candidate. Alpha.26 and signed25 unchanged; no live site or VPS work."
+  },
+  "next": "multi_domain_login",
+  "full_candidate": {
+    "addons": 74,
+    "payloads": 3906,
+    "selection_tests": 6,
+    "catalogue_sha256": "eb84c85f118f8105b207307c0102a11ee945073347fd776aa1f4ae4dfa50329c",
+    "signed": false
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-04",
+  "addon": "weather",
+  "audit_issue": 240,
+  "replacement_issue": 239,
+  "status": "owner_excluded_pending_supported_replacement",
+  "compatibility_accepted": false,
+  "owner_approval": "User explicitly approved excluding Weather from Extended and Extended Hub pending supported replacement.",
+  "changed_addon_payloads": [],
+  "verification": {
+    "core_commit": "d419a66b116b68d4bdb3d3e94c29e1411e695c00",
+    "hub_commit": "463868657a18a573d4c2f60bc94c10c9c4245bbb",
+    "hub_merge_commit": "3d7cb26f849f9f0e8267f2ac0bd5d8514d2e3796",
+    "hub_pr": 103,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47395877348",
+    "trigger": "automatic PR; full matrix; initial attempt",
+    "conclusion": "success_for_publication_guards_and_diagnostics",
+    "policy_package_selection_methods_per_runtime": 43,
+    "method_invocations_total": 172,
+    "excluded_registered_payloads": 5,
+    "core_export_fixture_processes_total": 12,
+    "diagnostic_assertions_total": 448,
+    "diagnostic_fixture_cases_total": 144,
+    "diagnostic_observations_total": 68,
+    "php_syntax_checks_total": 16,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 112,
+        "cases": 36,
+        "harness_failures": [],
+        "observed_defect_cases": 17,
+        "publication_rejected": true,
+        "package_built": false,
+        "core_export_fixture_processes": 3,
+        "syntax_checks": 4,
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/weather.php": "9a27f588dc099f6d36d40d85fe6b719f7d7b42835b90b32fe6a3b229091b0dd1",
+          "sources_custom/hooks/systems/notifications/error_occurred_weather.php": "04a7f2be081943992384758701ed4620c8972f8a78f58c407342e03eeda3c292",
+          "themes/default/templates_custom/BLOCK_SIDE_WEATHER.tpl": "a6cf8d39be4076e4e582348de8c940f0aba5d8dd54640177288ff67b7e3a945e",
+          "sources_custom/blocks/side_weather.php": "def37430cdb3340cb5a424a6dbd9dfa9a92ac1033583bee0330e9315825e333a",
+          "lang_custom/EN/weather.ini": "5671d8dc9b1b80149f4e5cbf450aa52bd413b19328735eeff4da393c2a937479"
+        }
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 112,
+        "cases": 36,
+        "harness_failures": [],
+        "observed_defect_cases": 17,
+        "publication_rejected": true,
+        "package_built": false,
+        "core_export_fixture_processes": 3,
+        "syntax_checks": 4,
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/weather.php": "9a27f588dc099f6d36d40d85fe6b719f7d7b42835b90b32fe6a3b229091b0dd1",
+          "sources_custom/hooks/systems/notifications/error_occurred_weather.php": "04a7f2be081943992384758701ed4620c8972f8a78f58c407342e03eeda3c292",
+          "themes/default/templates_custom/BLOCK_SIDE_WEATHER.tpl": "a6cf8d39be4076e4e582348de8c940f0aba5d8dd54640177288ff67b7e3a945e",
+          "sources_custom/blocks/side_weather.php": "def37430cdb3340cb5a424a6dbd9dfa9a92ac1033583bee0330e9315825e333a",
+          "lang_custom/EN/weather.ini": "5671d8dc9b1b80149f4e5cbf450aa52bd413b19328735eeff4da393c2a937479"
+        }
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 112,
+        "cases": 36,
+        "harness_failures": [],
+        "observed_defect_cases": 17,
+        "publication_rejected": true,
+        "package_built": false,
+        "core_export_fixture_processes": 3,
+        "syntax_checks": 4,
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/weather.php": "9a27f588dc099f6d36d40d85fe6b719f7d7b42835b90b32fe6a3b229091b0dd1",
+          "sources_custom/hooks/systems/notifications/error_occurred_weather.php": "04a7f2be081943992384758701ed4620c8972f8a78f58c407342e03eeda3c292",
+          "themes/default/templates_custom/BLOCK_SIDE_WEATHER.tpl": "a6cf8d39be4076e4e582348de8c940f0aba5d8dd54640177288ff67b7e3a945e",
+          "sources_custom/blocks/side_weather.php": "def37430cdb3340cb5a424a6dbd9dfa9a92ac1033583bee0330e9315825e333a",
+          "lang_custom/EN/weather.ini": "5671d8dc9b1b80149f4e5cbf450aa52bd413b19328735eeff4da393c2a937479"
+        }
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 112,
+        "cases": 36,
+        "harness_failures": [],
+        "observed_defect_cases": 17,
+        "publication_rejected": true,
+        "package_built": false,
+        "core_export_fixture_processes": 3,
+        "syntax_checks": 4,
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/weather.php": "9a27f588dc099f6d36d40d85fe6b719f7d7b42835b90b32fe6a3b229091b0dd1",
+          "sources_custom/hooks/systems/notifications/error_occurred_weather.php": "04a7f2be081943992384758701ed4620c8972f8a78f58c407342e03eeda3c292",
+          "themes/default/templates_custom/BLOCK_SIDE_WEATHER.tpl": "a6cf8d39be4076e4e582348de8c940f0aba5d8dd54640177288ff67b7e3a945e",
+          "sources_custom/blocks/side_weather.php": "def37430cdb3340cb5a424a6dbd9dfa9a92ac1033583bee0330e9315825e333a",
+          "lang_custom/EN/weather.ini": "5671d8dc9b1b80149f4e5cbf450aa52bd413b19328735eeff4da393c2a937479"
+        }
+      }
+    ],
+    "full_candidate": {
+      "addons": 99,
+      "payloads": 4726,
+      "selection_tests": 6,
+      "catalogue_sha256": "83dde814ec068be2aaf874b154e14d914bdd96cc893bc4a2eebeb508753dbcbf",
+      "signed": false
+    }
+  },
+  "scope": {
+    "excluded_payloads": [
+      "sources_custom/hooks/systems/addon_registry/weather.php",
+      "sources_custom/hooks/systems/notifications/error_occurred_weather.php",
+      "themes/default/templates_custom/BLOCK_SIDE_WEATHER.tpl",
+      "sources_custom/blocks/side_weather.php",
+      "lang_custom/EN/weather.ini"
+    ],
+    "shared_spanish_translation_allowed": "lang_custom/ES/weather.ini remains owned by the reviewed language pack; historical source and translation data retained.",
+    "guards": [
+      "Core explicit/automatic addon export",
+      "Hub explicit/mixed/automatic addon publication",
+      "reviewed selection",
+      "installer inventory",
+      "release staging",
+      "release packages",
+      "package verification"
+    ]
+  },
+  "limits": "Actual unmodified block/registry/notification plus exact Core notification parent declarations. Native PHP JSON/regex/date/strings only; named inert HTTP/DB/schema/cache/member/notification/language/loader/template services. All install/uninstall/cache writes/notifications captured. No real provider/credentials/SQL/schema/data/CMS/bootstrap/Tempcode compilation/install/FPM/browser/security/visual/lifecycle acceptance. Retired Yahoo YQL provider requires replacement #239; owner excluded pending supported replacement; no production fixes or selection addition.",
+  "diagnostic_reference": "php-w15-weather-diagnostic-2026-12-04.json records prior native diagnostic observations and retirement research; successful publication guards are not compatibility acceptance.",
+  "publication": {
+    "reviewed_addons": 99,
+    "reviewed_payloads": 4726,
+    "production_php_paths_pending": 75,
+    "selection_additions_pending": 74,
+    "signed": false,
+    "weather_archive_built": false,
+    "alpha26_assets_unchanged": true
+  },
+  "next_untested_addon": "wordpress_style_page_children",
+  "operations": "No VPS, installed addon uninstall, actual cached_weather_codes/configuration/schema/data/notification/deletion/deployment/release/signing or alpha.26 changes. All owner exclusions enforced. RSA fixtures pass this run but prior intermittent failures #188 remain unexplained; no crypto fix."
+}

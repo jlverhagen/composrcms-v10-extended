@@ -1,0 +1,1334 @@
+{
+  "date": "2026-12-04",
+  "addon": "weather",
+  "audit_issue": 240,
+  "replacement_issue": 239,
+  "status": "diagnostic_only_owner_decision_pending",
+  "compatibility_accepted": false,
+  "changed_production_payloads": [],
+  "source_unchanged_from": "6dfdc0ee3ca99713646e5efba2c31fdd10149d64",
+  "recommendation": "Exclude legacy weather from maintained Extended and Extended Hub publication pending supported provider replacement; owner approval required and not assumed.",
+  "verification": {
+    "core_commit": "ef02f472a2f5a68d611470880d9af38cd1ea8f64",
+    "hub_commit": "5d94ccef4c14586c1c17e46bf982f38994f0c5f1",
+    "hub_merge_commit": "beec9923fc9410a3b24e8800aa46b9fc83029300",
+    "hub_pr": 102,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47370110773",
+    "trigger": "automatic PR; full matrix; initial attempt",
+    "conclusion": "success_for_diagnostics_not_compatibility",
+    "php_assertions_total": 448,
+    "php_fixture_cases_total": 144,
+    "php_syntax_checks_total": 16,
+    "diagnostic_observations_total": 68,
+    "native_diagnostic_case_observations_total": 60,
+    "semantic_observations_total": 8,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 112,
+        "cases": 36,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "invalid geocoding reply 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "invalid geocoding reply 1",
+            "diagnostic": "TypeError: preg_match(): Argument #2 ($subject) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "non-string forecast reply",
+            "diagnostic": "TypeError: json_decode(): Argument #1 ($json) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "incomplete channel location",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"city\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"region\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"country\""
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel wind",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"wind\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"wind\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"wind\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel atmosphere",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel astronomy",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"astronomy\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"astronomy\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel item",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"item\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on value of type null"
+              },
+              {
+                "severity": 2,
+                "message": "foreach() argument must be of type array|object, null given"
+              }
+            ]
+          },
+          {
+            "case": "invalid description 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "invalid description 1",
+            "diagnostic": "TypeError: preg_match(): Argument #2 ($subject) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid forecast collection 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "foreach() argument must be of type array|object, null given"
+              }
+            ]
+          },
+          {
+            "case": "invalid forecast collection 1",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "foreach() argument must be of type array|object, string given"
+              }
+            ]
+          },
+          {
+            "case": "invalid forecast collection 2",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"date\""
+              },
+              {
+                "severity": 8192,
+                "message": "strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"day\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"low\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"high\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"text\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"code\""
+              }
+            ]
+          },
+          {
+            "case": "array parameter param",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Array to string conversion"
+              }
+            ]
+          },
+          {
+            "case": "array parameter unit",
+            "diagnostic": "TypeError: urlencode(): Argument #1 ($string) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid date retained as false",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "negative max_days returns all",
+            "diagnostic": "semantic defect reproduced"
+          }
+        ],
+        "compatibility_accepted": false,
+        "limits": "Actual unmodified block/registry/notification plus exact Core notification parent declarations. Native PHP JSON/regex/date/strings only; named inert HTTP/DB/schema/cache/member/notification/language/loader/template services. All install/uninstall/cache writes/notifications captured. No real provider/credentials/SQL/schema/data/CMS/bootstrap/Tempcode compilation/install/FPM/browser/security/visual/lifecycle acceptance. Retired Yahoo YQL provider requires replacement #239; keep/exclude owner decision pending, no production fixes or selection addition.",
+        "core_commit": "ef02f472a2f5a68d611470880d9af38cd1ea8f64",
+        "snapshot_mtime_epoch": 1796399685,
+        "syntax_checks": 4,
+        "package_payloads": 5,
+        "changed_payloads": [],
+        "package_sha256": "b6fdcf861c83ee6c356991a213b2629f6aa412b12d5d86dcfb5733ad6c1d7fed",
+        "published": false,
+        "maintenance_decision": "owner_decision_pending",
+        "diagnostic_only": true,
+        "reviewed_selection_unchanged": true,
+        "source_unchanged_from": "6dfdc0ee3ca99713646e5efba2c31fdd10149d64",
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/weather.php": "9a27f588dc099f6d36d40d85fe6b719f7d7b42835b90b32fe6a3b229091b0dd1",
+          "sources_custom/hooks/systems/notifications/error_occurred_weather.php": "04a7f2be081943992384758701ed4620c8972f8a78f58c407342e03eeda3c292",
+          "themes/default/templates_custom/BLOCK_SIDE_WEATHER.tpl": "a6cf8d39be4076e4e582348de8c940f0aba5d8dd54640177288ff67b7e3a945e",
+          "sources_custom/blocks/side_weather.php": "def37430cdb3340cb5a424a6dbd9dfa9a92ac1033583bee0330e9315825e333a",
+          "lang_custom/EN/weather.ini": "5671d8dc9b1b80149f4e5cbf450aa52bd413b19328735eeff4da393c2a937479"
+        }
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 112,
+        "cases": 36,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "invalid geocoding reply 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "invalid geocoding reply 1",
+            "diagnostic": "TypeError: preg_match(): Argument #2 ($subject) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "non-string forecast reply",
+            "diagnostic": "TypeError: json_decode(): Argument #1 ($json) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "incomplete channel location",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"city\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"region\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"country\""
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel wind",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"wind\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"wind\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"wind\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel atmosphere",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel astronomy",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"astronomy\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"astronomy\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel item",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"item\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "foreach() argument must be of type array|object, null given"
+              }
+            ]
+          },
+          {
+            "case": "invalid description 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "invalid description 1",
+            "diagnostic": "TypeError: preg_match(): Argument #2 ($subject) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid forecast collection 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "foreach() argument must be of type array|object, null given"
+              }
+            ]
+          },
+          {
+            "case": "invalid forecast collection 1",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "foreach() argument must be of type array|object, string given"
+              }
+            ]
+          },
+          {
+            "case": "invalid forecast collection 2",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"date\""
+              },
+              {
+                "severity": 8192,
+                "message": "strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"day\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"low\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"high\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"text\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"code\""
+              }
+            ]
+          },
+          {
+            "case": "array parameter param",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Array to string conversion"
+              }
+            ]
+          },
+          {
+            "case": "array parameter unit",
+            "diagnostic": "TypeError: urlencode(): Argument #1 ($string) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid date retained as false",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "negative max_days returns all",
+            "diagnostic": "semantic defect reproduced"
+          }
+        ],
+        "compatibility_accepted": false,
+        "limits": "Actual unmodified block/registry/notification plus exact Core notification parent declarations. Native PHP JSON/regex/date/strings only; named inert HTTP/DB/schema/cache/member/notification/language/loader/template services. All install/uninstall/cache writes/notifications captured. No real provider/credentials/SQL/schema/data/CMS/bootstrap/Tempcode compilation/install/FPM/browser/security/visual/lifecycle acceptance. Retired Yahoo YQL provider requires replacement #239; keep/exclude owner decision pending, no production fixes or selection addition.",
+        "core_commit": "ef02f472a2f5a68d611470880d9af38cd1ea8f64",
+        "snapshot_mtime_epoch": 1796399685,
+        "syntax_checks": 4,
+        "package_payloads": 5,
+        "changed_payloads": [],
+        "package_sha256": "b6fdcf861c83ee6c356991a213b2629f6aa412b12d5d86dcfb5733ad6c1d7fed",
+        "published": false,
+        "maintenance_decision": "owner_decision_pending",
+        "diagnostic_only": true,
+        "reviewed_selection_unchanged": true,
+        "source_unchanged_from": "6dfdc0ee3ca99713646e5efba2c31fdd10149d64",
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/weather.php": "9a27f588dc099f6d36d40d85fe6b719f7d7b42835b90b32fe6a3b229091b0dd1",
+          "sources_custom/hooks/systems/notifications/error_occurred_weather.php": "04a7f2be081943992384758701ed4620c8972f8a78f58c407342e03eeda3c292",
+          "themes/default/templates_custom/BLOCK_SIDE_WEATHER.tpl": "a6cf8d39be4076e4e582348de8c940f0aba5d8dd54640177288ff67b7e3a945e",
+          "sources_custom/blocks/side_weather.php": "def37430cdb3340cb5a424a6dbd9dfa9a92ac1033583bee0330e9315825e333a",
+          "lang_custom/EN/weather.ini": "5671d8dc9b1b80149f4e5cbf450aa52bd413b19328735eeff4da393c2a937479"
+        }
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 112,
+        "cases": 36,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "invalid geocoding reply 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "invalid geocoding reply 1",
+            "diagnostic": "TypeError: preg_match(): Argument #2 ($subject) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "non-string forecast reply",
+            "diagnostic": "TypeError: json_decode(): Argument #1 ($json) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "incomplete channel location",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"city\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"region\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"country\""
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel wind",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"wind\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"wind\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"wind\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel atmosphere",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel astronomy",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"astronomy\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"astronomy\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel item",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"item\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "foreach() argument must be of type array|object, null given"
+              }
+            ]
+          },
+          {
+            "case": "invalid description 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "invalid description 1",
+            "diagnostic": "TypeError: preg_match(): Argument #2 ($subject) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid forecast collection 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "foreach() argument must be of type array|object, null given"
+              }
+            ]
+          },
+          {
+            "case": "invalid forecast collection 1",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "foreach() argument must be of type array|object, string given"
+              }
+            ]
+          },
+          {
+            "case": "invalid forecast collection 2",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"date\""
+              },
+              {
+                "severity": 8192,
+                "message": "strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"day\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"low\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"high\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"text\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"code\""
+              }
+            ]
+          },
+          {
+            "case": "array parameter param",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Array to string conversion"
+              }
+            ]
+          },
+          {
+            "case": "array parameter unit",
+            "diagnostic": "TypeError: urlencode(): Argument #1 ($string) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid date retained as false",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "negative max_days returns all",
+            "diagnostic": "semantic defect reproduced"
+          }
+        ],
+        "compatibility_accepted": false,
+        "limits": "Actual unmodified block/registry/notification plus exact Core notification parent declarations. Native PHP JSON/regex/date/strings only; named inert HTTP/DB/schema/cache/member/notification/language/loader/template services. All install/uninstall/cache writes/notifications captured. No real provider/credentials/SQL/schema/data/CMS/bootstrap/Tempcode compilation/install/FPM/browser/security/visual/lifecycle acceptance. Retired Yahoo YQL provider requires replacement #239; keep/exclude owner decision pending, no production fixes or selection addition.",
+        "core_commit": "ef02f472a2f5a68d611470880d9af38cd1ea8f64",
+        "snapshot_mtime_epoch": 1796399685,
+        "syntax_checks": 4,
+        "package_payloads": 5,
+        "changed_payloads": [],
+        "package_sha256": "b6fdcf861c83ee6c356991a213b2629f6aa412b12d5d86dcfb5733ad6c1d7fed",
+        "published": false,
+        "maintenance_decision": "owner_decision_pending",
+        "diagnostic_only": true,
+        "reviewed_selection_unchanged": true,
+        "source_unchanged_from": "6dfdc0ee3ca99713646e5efba2c31fdd10149d64",
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/weather.php": "9a27f588dc099f6d36d40d85fe6b719f7d7b42835b90b32fe6a3b229091b0dd1",
+          "sources_custom/hooks/systems/notifications/error_occurred_weather.php": "04a7f2be081943992384758701ed4620c8972f8a78f58c407342e03eeda3c292",
+          "themes/default/templates_custom/BLOCK_SIDE_WEATHER.tpl": "a6cf8d39be4076e4e582348de8c940f0aba5d8dd54640177288ff67b7e3a945e",
+          "sources_custom/blocks/side_weather.php": "def37430cdb3340cb5a424a6dbd9dfa9a92ac1033583bee0330e9315825e333a",
+          "lang_custom/EN/weather.ini": "5671d8dc9b1b80149f4e5cbf450aa52bd413b19328735eeff4da393c2a937479"
+        }
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 112,
+        "cases": 36,
+        "harness_failures": [],
+        "observed_unsupported_behaviors": [
+          {
+            "case": "invalid geocoding reply 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "invalid geocoding reply 1",
+            "diagnostic": "TypeError: preg_match(): Argument #2 ($subject) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "non-string forecast reply",
+            "diagnostic": "TypeError: json_decode(): Argument #1 ($json) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "incomplete channel location",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"city\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"region\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"country\""
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel wind",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"wind\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"wind\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"wind\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel atmosphere",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"atmosphere\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel astronomy",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"astronomy\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"astronomy\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              }
+            ]
+          },
+          {
+            "case": "incomplete channel item",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"item\""
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "Trying to access array offset on null"
+              },
+              {
+                "severity": 2,
+                "message": "foreach() argument must be of type array|object, null given"
+              }
+            ]
+          },
+          {
+            "case": "invalid description 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              },
+              {
+                "severity": 8192,
+                "message": "preg_match(): Passing null to parameter #2 ($subject) of type string is deprecated"
+              }
+            ]
+          },
+          {
+            "case": "invalid description 1",
+            "diagnostic": "TypeError: preg_match(): Argument #2 ($subject) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid forecast collection 0",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "foreach() argument must be of type array|object, null given"
+              }
+            ]
+          },
+          {
+            "case": "invalid forecast collection 1",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "foreach() argument must be of type array|object, string given"
+              }
+            ]
+          },
+          {
+            "case": "invalid forecast collection 2",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Undefined array key \"date\""
+              },
+              {
+                "severity": 8192,
+                "message": "strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated"
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"day\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"low\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"high\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"text\""
+              },
+              {
+                "severity": 2,
+                "message": "Undefined array key \"code\""
+              }
+            ]
+          },
+          {
+            "case": "array parameter param",
+            "diagnostic": "native PHP warning/deprecation",
+            "native_warnings": [
+              {
+                "severity": 2,
+                "message": "Array to string conversion"
+              }
+            ]
+          },
+          {
+            "case": "array parameter unit",
+            "diagnostic": "TypeError: urlencode(): Argument #1 ($string) must be of type string, array given",
+            "native_warnings": []
+          },
+          {
+            "case": "invalid date retained as false",
+            "diagnostic": "semantic defect reproduced"
+          },
+          {
+            "case": "negative max_days returns all",
+            "diagnostic": "semantic defect reproduced"
+          }
+        ],
+        "compatibility_accepted": false,
+        "limits": "Actual unmodified block/registry/notification plus exact Core notification parent declarations. Native PHP JSON/regex/date/strings only; named inert HTTP/DB/schema/cache/member/notification/language/loader/template services. All install/uninstall/cache writes/notifications captured. No real provider/credentials/SQL/schema/data/CMS/bootstrap/Tempcode compilation/install/FPM/browser/security/visual/lifecycle acceptance. Retired Yahoo YQL provider requires replacement #239; keep/exclude owner decision pending, no production fixes or selection addition.",
+        "core_commit": "ef02f472a2f5a68d611470880d9af38cd1ea8f64",
+        "snapshot_mtime_epoch": 1796399685,
+        "syntax_checks": 4,
+        "package_payloads": 5,
+        "changed_payloads": [],
+        "package_sha256": "b6fdcf861c83ee6c356991a213b2629f6aa412b12d5d86dcfb5733ad6c1d7fed",
+        "published": false,
+        "maintenance_decision": "owner_decision_pending",
+        "diagnostic_only": true,
+        "reviewed_selection_unchanged": true,
+        "source_unchanged_from": "6dfdc0ee3ca99713646e5efba2c31fdd10149d64",
+        "source_sha256": {
+          "sources_custom/hooks/systems/addon_registry/weather.php": "9a27f588dc099f6d36d40d85fe6b719f7d7b42835b90b32fe6a3b229091b0dd1",
+          "sources_custom/hooks/systems/notifications/error_occurred_weather.php": "04a7f2be081943992384758701ed4620c8972f8a78f58c407342e03eeda3c292",
+          "themes/default/templates_custom/BLOCK_SIDE_WEATHER.tpl": "a6cf8d39be4076e4e582348de8c940f0aba5d8dd54640177288ff67b7e3a945e",
+          "sources_custom/blocks/side_weather.php": "def37430cdb3340cb5a424a6dbd9dfa9a92ac1033583bee0330e9315825e333a",
+          "lang_custom/EN/weather.ini": "5671d8dc9b1b80149f4e5cbf450aa52bd413b19328735eeff4da393c2a937479"
+        }
+      }
+    ],
+    "full_candidate": {
+      "addons": 99,
+      "payloads": 4726,
+      "selection_tests": 6,
+      "catalogue_sha256": "ba92953de62ff9b3b1df0daa3023a12ae57df88b8120ed2b06860963f4bcf8c0",
+      "signed": false
+    },
+    "diagnostic_package_payloads": 5,
+    "diagnostic_package_sha256": "b6fdcf861c83ee6c356991a213b2629f6aa412b12d5d86dcfb5733ad6c1d7fed"
+  },
+  "provider_evidence": {
+    "source_endpoints": "http://query.yahooapis.com/v1/public/yql geo.places and weather.forecast",
+    "primary_maintainer_retirement_record": "https://issues.apache.org/jira/browse/CAMEL-13039",
+    "primary_record_summary": "Apache Camel maintainers removed the YQL component because YQL retired; resolved January 2019.",
+    "official_yahoo_pages_attempted": [
+      "https://developer.yahoo.com/weather/",
+      "https://developer.yahoo.com/yql/"
+    ],
+    "official_pages_accessible": false,
+    "live_provider_request": false
+  },
+  "limits": "Actual unmodified block/registry/notification plus exact Core notification parent declarations. Native PHP JSON/regex/date/strings only; named inert HTTP/DB/schema/cache/member/notification/language/loader/template services. All install/uninstall/cache writes/notifications captured. No real provider/credentials/SQL/schema/data/CMS/bootstrap/Tempcode compilation/install/FPM/browser/security/visual/lifecycle acceptance. Retired Yahoo YQL provider requires replacement #239; keep/exclude owner decision pending, no production fixes or selection addition.",
+  "publication": {
+    "reviewed_addons": 99,
+    "reviewed_payloads": 4726,
+    "production_php_paths_pending": 75,
+    "selection_additions_pending": 74,
+    "signed": false,
+    "weather_added_to_reviewed_selection": false,
+    "weather_excluded": false,
+    "diagnostic_tar_published": false,
+    "alpha26_assets_unchanged": true
+  },
+  "pointer": "weather pending owner decision; webdav already reviewed, next untested wordpress_style_page_children",
+  "operations": "No VPS, real weather cache/configuration/schema/notification/user-data/deletion/deployment/release/signing or alpha.26 changes. Existing owner exclusions remain enforced. RSA fixtures pass this run; earlier intermittent failures #188 remain unexplained, no crypto fix."
+}

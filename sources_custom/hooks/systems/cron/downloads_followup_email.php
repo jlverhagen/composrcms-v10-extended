@@ -84,7 +84,7 @@ class Hook_cron_downloads_followup_email
         } else {
             $mail_template = 'DOWNLOADS_FOLLOWUP_EMAIL_CUSTOM';
         }
-        if (find_template_place('DOWNLOADS_FOLLOWUP_EMAIL_CUSTOM', null, $theme, '.tpl', 'templates') === null) {
+        if (find_template_place('DOWNLOADS_FOLLOWUP_EMAIL_DOWNLOAD_LIST_CUSTOM', null, $theme, '.tpl', 'templates') === null) {
             $download_list_template = 'DOWNLOADS_FOLLOWUP_EMAIL_DOWNLOAD_LIST';
         } else {
             $download_list_template = 'DOWNLOADS_FOLLOWUP_EMAIL_DOWNLOAD_LIST_CUSTOM';
@@ -123,6 +123,9 @@ class Hook_cron_downloads_followup_email
             foreach ($downloads as $download) {
                 // Do a query to get download names and generate links
                 $the_download = $GLOBALS['SITE_DB']->query_select('download_downloads', array('*'), array('id' => $download['id']), '', 1);
+                if (!isset($the_download[0])) {
+                    continue;
+                }
                 $root = get_param_integer('root', db_get_first_id(), true);
                 $map = array('page' => 'downloads', 'type' => 'entry', 'id' => $download['id'], 'root' => ($root == db_get_first_id()) ? null : $root);
                 $the_download_url = static_evaluate_tempcode(build_url($map, $zone));
@@ -138,12 +141,17 @@ class Hook_cron_downloads_followup_email
                 $download_list->attach(do_template($download_list_template, array('DOWNLOAD_NAME' => $name, 'DOWNLOAD_FILENAME' => $the_download[0]['original_filename'], 'DOWNLOAD_URL' => $the_download_url)));
                 $count++;
             }
+            if ($count == 0) {
+                continue;
+            }
+
             $s = ''; // Can be used to pluralise the word download in the subject line in the language .ini file if we have more than one download (better than using download(s))
             if ($count > 1) {
                 $s = 's';
             }
             $subject_line = do_lang('SUBJECT_DOWNLOADS_FOLLOWUP_EMAIL', get_site_name(), $member_name, $s, $lang, false);
             // Pass download count, download list, and member ID to template.
+            require_code('notifications');
             $message = static_evaluate_tempcode(do_notification_template($mail_template, array('MEMBER_ID' => strval($member_id), 'DOWNLOAD_LIST' => $download_list, 'DOWNLOAD_COUNT' => strval($count))));
 
             if ($debug) {
@@ -154,7 +162,6 @@ class Hook_cron_downloads_followup_email
             }
 
             // Send actual notification
-            require_code('notifications');
             dispatch_notification('downloads_followup_email', '', $subject_line, $message, array($member_id), A_FROM_SYSTEM_PRIVILEGED);
         }
 

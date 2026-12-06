@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-04",
+  "addon": "wordpress_style_page_children",
+  "audit_issue": 242,
+  "followup_issue": 241,
+  "status": "bounded_native_tempcode_pass_production_unchanged",
+  "changed_production_payloads": [],
+  "source_unchanged_from": "8d1e94877184bf99780e6b319566f3c7f6d4b614",
+  "verification": {
+    "core_commit": "70e51369fa46c6a8d024e5f457a9b9d14caefaab",
+    "hub_commit": "bc227afbaa25f9826d1153d69e78e7723588865c",
+    "hub_merge_commit": "eabde7b1dd85f3eb22914b622416bce709805d8d",
+    "hub_pr": 104,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47397797491",
+    "conclusion": "success",
+    "trigger": "automatic PR; full matrix; initial attempt for corrected source pin",
+    "php_assertions_total": 704,
+    "fixture_cases_total": 64,
+    "php_syntax_checks_total": 8,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 176,
+        "cases": 16,
+        "failures": [],
+        "captured_page_requests": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "limits": "Actual unchanged registry/template with native Core Tempcode/compiler/symbols and exact Core string/escaping helpers. Language/config/charset/loader/PCRE and URL decode/build services named; LOAD_PAGE uses synthetic page cache and named inert request_page/execution-context adapters; no real page loader. Long plain text exercises native truncator; long HTML/xhtml truncation, real page loader/Comcode/cache/permissions/CMS/bootstrap/install/FPM/browser/security/visual acceptance not established. Existing regex/image/STRIP_TAGS argument/global guard policies preserved #241.",
+        "core_commit": "70e51369fa46c6a8d024e5f457a9b9d14caefaab",
+        "snapshot_mtime_epoch": 1796408793,
+        "syntax_checks": 2,
+        "package_payloads": 2,
+        "changed_payloads": [],
+        "package_sha256": "498e844401f2a4a318fad1dc78360e9d0c3db8d7d33c9c5451bf000d5d38551e",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 176,
+        "cases": 16,
+        "failures": [],
+        "captured_page_requests": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "limits": "Actual unchanged registry/template with native Core Tempcode/compiler/symbols and exact Core string/escaping helpers. Language/config/charset/loader/PCRE and URL decode/build services named; LOAD_PAGE uses synthetic page cache and named inert request_page/execution-context adapters; no real page loader. Long plain text exercises native truncator; long HTML/xhtml truncation, real page loader/Comcode/cache/permissions/CMS/bootstrap/install/FPM/browser/security/visual acceptance not established. Existing regex/image/STRIP_TAGS argument/global guard policies preserved #241.",
+        "core_commit": "70e51369fa46c6a8d024e5f457a9b9d14caefaab",
+        "snapshot_mtime_epoch": 1796408793,
+        "syntax_checks": 2,
+        "package_payloads": 2,
+        "changed_payloads": [],
+        "package_sha256": "498e844401f2a4a318fad1dc78360e9d0c3db8d7d33c9c5451bf000d5d38551e",
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 176,
+        "cases": 16,
+        "failures": [],
+        "captured_page_requests": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "limits": "Actual unchanged registry/template with native Core Tempcode/compiler/symbols and exact Core string/escaping helpers. Language/config/charset/loader/PCRE and URL decode/build services named; LOAD_PAGE uses synthetic page cache and named inert request_page/execution-context adapters; no real page loader. Long plain text exercises native truncator; long HTML/xhtml truncation, real page loader/Comcode/cache/permissions/CMS/bootstrap/install/FPM/browser/security/visual acceptance not established. Existing regex/image/STRIP_TAGS argument/global guard policies preserved #241.",
+        "core_commit": "70e51369fa46c6a8d024e5f457a9b9d14caefaab",
+        "snapshot_mtime_epoch": 1796408793,
+        "syntax_checks": 2,
+        "package_payloads": 2,
+        "changed_payloads": [],
+        "package_sha256": "498e844401f2a4a318fad1dc78360e9d0c3db8d7d33c9c5451bf000d5d38551e",
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 176,
+        "cases": 16,
+        "failures": [],
+        "captured_page_requests": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "limits": "Actual unchanged registry/template with native Core Tempcode/compiler/symbols and exact Core string/escaping helpers. Language/config/charset/loader/PCRE and URL decode/build services named; LOAD_PAGE uses synthetic page cache and named inert request_page/execution-context adapters; no real page loader. Long plain text exercises native truncator; long HTML/xhtml truncation, real page loader/Comcode/cache/permissions/CMS/bootstrap/install/FPM/browser/security/visual acceptance not established. Existing regex/image/STRIP_TAGS argument/global guard policies preserved #241.",
+        "core_commit": "70e51369fa46c6a8d024e5f457a9b9d14caefaab",
+        "snapshot_mtime_epoch": 1796408793,
+        "syntax_checks": 2,
+        "package_payloads": 2,
+        "changed_payloads": [],
+        "package_sha256": "498e844401f2a4a318fad1dc78360e9d0c3db8d7d33c9c5451bf000d5d38551e",
+        "published": false
+      }
+    ],
+    "full_candidate": {
+      "addons": 100,
+      "payloads": 4728,
+      "selection_tests": 6,
+      "catalogue_sha256": "44e8e320425e2b2574849534f468b9eb7c7ec67733c536dffb28f8c4c7918d7e",
+      "signed": false
+    },
+    "package_payloads": 2,
+    "package_sha256": "498e844401f2a4a318fad1dc78360e9d0c3db8d7d33c9c5451bf000d5d38551e",
+    "superseded_runs": [
+      {
+        "run_id": 47396944795,
+        "accepted": false,
+        "reason": "Fixture omitted urls2/page-context loader adapters used during unbound native template preprocessing."
+      },
+      {
+        "run_id": 47397365746,
+        "accepted": false,
+        "reason": "Fixture passed array literal to native by-reference Tempcode::bind; changed to mutable parameter variable."
+      }
+    ]
+  },
+  "limits": "Actual unchanged registry/template with native Core Tempcode/compiler/symbols and exact Core string/escaping helpers. Language/config/charset/loader/PCRE and URL decode/build services named; LOAD_PAGE uses synthetic page cache and named inert request_page/execution-context adapters; no real page loader. Long plain text exercises native truncator; long HTML/xhtml truncation, real page loader/Comcode/cache/permissions/CMS/bootstrap/install/FPM/browser/security/visual acceptance not established. Existing regex/image/STRIP_TAGS argument/global guard policies preserved #241.",
+  "loader_detail": "Named request_page adapter captured16empty page/zone requests per runtime during unbound compilation; bound actual child body lookups use prepopulated synthetic cache. No real page loading/execution/context/permission acceptance.",
+  "publication": {
+    "reviewed_addons": 100,
+    "reviewed_payloads": 4728,
+    "production_php_paths_pending": 75,
+    "selection_additions_pending": 75,
+    "signed": false,
+    "alpha26_assets_unchanged": true
+  },
+  "next_untested_addon": "workflows",
+  "operations": "Weather and all prior owner exclusions remain enforced. No VPS/user-data/configuration/deletion/deployment/release/signing or alpha.26 changes. Existing RSA fixtures pass this run but prior intermittent failures #188 remain unexplained; no crypto fix."
+}

@@ -7,7 +7,7 @@
 function extended_preview_local_addon_handoff($archive_path, $source_id, $addon_id, $sha256)
 {
     require_once __DIR__ . '/extended_addon_download.php';
-    $package = extended_verify_local_addon_package($archive_path, $sha256, $addon_id, 52428800, true);
+    $package = extended_verify_local_addon_package($archive_path, $sha256, $addon_id, 209715200, true);
 
     require_code('tar');
     $tar = tar_open($archive_path, 'rb');

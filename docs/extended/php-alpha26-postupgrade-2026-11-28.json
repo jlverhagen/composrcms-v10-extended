@@ -1,0 +1,388 @@
+{
+  "date": "2026-11-28",
+  "scope": "Installed alpha.26 bounded post-upgrade PHP8.2–8.5 compatibility and Addons-screen correction",
+  "release": {
+    "version": "2026.11.1-alpha.26",
+    "core_commit": "1a09e5ca0f64849aa8e7569650df05cf9ac25e88",
+    "upgrader_sha256": "353b118416d248ded63ee6ec44cbaa3a2525349a77cad7aa888f6b2f7dd88aa4",
+    "user_confirmed_installed_closed_caches_cleared": true
+  },
+  "installed_identity": {
+    "matched": 4710,
+    "different_existing": [
+      "data_custom/errorlog.php",
+      "readme.txt",
+      "sources/diff/.htaccess",
+      "sources/diff/Diff/.htaccess",
+      "sources/diff/Diff/Engine/.htaccess",
+      "sources/diff/Diff/Renderer/.htaccess",
+      "sources/hooks/form_handlers/.htaccess",
+      "sources/hooks/form_handlers/join/.htaccess",
+      "sources/hooks/form_handlers/profile_edit/.htaccess"
+    ],
+    "absent": 1550,
+    "classification": "All present packaged runtime code matched before patch, including phpinfo. Eight non-runtime differences are newline-only (readme plus seven .htaccess files), errorlog.php is runtime-generated. Absent files reflect this site's uninstalled bundled addons.",
+    "protected_files_verified": 7
+  },
+  "optional_payload_refresh": {
+    "affected": [
+      "better_mail",
+      "gallery_syndication",
+      "image_syndication",
+      "facebook_support",
+      "webdav",
+      "composr_homesite"
+    ],
+    "all_absent_on_site": true,
+    "refresh_needed": false,
+    "unchanged_archive_validation": "php-w15-packaged-batch-2026-11-28.json; alpha26-publication-verification-2026-11-28.json"
+  },
+  "initial_runtime_results": {
+    "phpinfo": [
+      {
+        "runtime": "82",
+        "phpinfo": {
+          "error": false,
+          "images": 2,
+          "malformedImageSources": 0,
+          "php": "8.2.36",
+          "tables": 90
+        }
+      },
+      {
+        "runtime": "83",
+        "phpinfo": {
+          "error": false,
+          "images": 2,
+          "malformedImageSources": 0,
+          "php": "8.3.37",
+          "tables": 92
+        }
+      },
+      {
+        "runtime": "84",
+        "phpinfo": {
+          "error": false,
+          "images": 2,
+          "malformedImageSources": 0,
+          "php": "8.4.28",
+          "tables": 90
+        }
+      },
+      {
+        "runtime": "85",
+        "phpinfo": {
+          "error": false,
+          "images": 2,
+          "malformedImageSources": 0,
+          "php": "8.5.13",
+          "tables": 89
+        }
+      }
+    ],
+    "pages": [
+      {
+        "page": "front",
+        "runtime": "82",
+        "error": false
+      },
+      {
+        "page": "dashboard",
+        "runtime": "82",
+        "error": false,
+        "alpha26": true
+      },
+      {
+        "page": "repository",
+        "runtime": "82",
+        "error": false
+      },
+      {
+        "page": "addons",
+        "runtime": "82",
+        "error": false
+      },
+      {
+        "page": "front",
+        "runtime": "83",
+        "error": false
+      },
+      {
+        "page": "dashboard",
+        "runtime": "83",
+        "error": false,
+        "alpha26": true
+      },
+      {
+        "page": "repository",
+        "runtime": "83",
+        "error": false
+      },
+      {
+        "page": "addons",
+        "runtime": "83",
+        "error": false
+      },
+      {
+        "page": "front",
+        "runtime": "84",
+        "error": false
+      },
+      {
+        "page": "dashboard",
+        "runtime": "84",
+        "error": false,
+        "alpha26": true
+      },
+      {
+        "page": "repository",
+        "runtime": "84",
+        "error": false
+      },
+      {
+        "page": "addons",
+        "runtime": "84",
+        "error": false
+      },
+      {
+        "page": "front",
+        "runtime": "85",
+        "error": false
+      },
+      {
+        "page": "dashboard",
+        "runtime": "85",
+        "error": false,
+        "alpha26": true
+      },
+      {
+        "page": "repository",
+        "runtime": "85",
+        "error": false
+      },
+      {
+        "page": "addons",
+        "runtime": "85",
+        "error": false
+      }
+    ]
+  },
+  "phpinfo_regression": {
+    "installed_hook_matches_release": true,
+    "checks_per_runtime": 8,
+    "versions": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "strict_E_ALL": true,
+    "negative_controls": "Original malformed image/link/title attribute fixtures fail; installed corrected hook passes XML and preserves text wrapping.",
+    "stderr": "empty all four",
+    "phpinfo_bodies_published": false
+  },
+  "finding": {
+    "issue": 101,
+    "file": "adminzone/pages/modules/admin_addons.php",
+    "line": 513,
+    "runtime": "8.5.13 fpm-fcgi",
+    "message": "Using null as an array offset is deprecated, use an empty string instead",
+    "repetitions": 61,
+    "cause": "Available-addon loop rendered literal orange, but initialized and cached null grouping colour.",
+    "fix": "Initialize available entries to orange and retrieve only cached template, ignoring legacy cached colour.",
+    "site_patch_applied": true,
+    "original_blob": "37036fdb64020504e47e7b7227cdc360037bf535",
+    "fixed_blob": "ac30088ac5e6562a1a5e14cbbe781cfe85ea766f",
+    "fixed_sha256": "c0b4778f9ec21bd7775d357eb5091a937ccb545b99eec499e9337d1bf4d4353c",
+    "security_issue_apparent": false,
+    "published_alpha26_assets_modified": false,
+    "next_release": "Queue for next consolidated candidate; no alpha.27 published"
+  },
+  "correction_retest": {
+    "results": [
+      {
+        "runtime": "82",
+        "pass": "cold",
+        "rows": 116,
+        "error": false
+      },
+      {
+        "runtime": "82",
+        "pass": "repeat",
+        "rows": 116,
+        "error": false
+      },
+      {
+        "runtime": "83",
+        "pass": "cold",
+        "rows": 116,
+        "error": false
+      },
+      {
+        "runtime": "83",
+        "pass": "repeat",
+        "rows": 116,
+        "error": false
+      },
+      {
+        "runtime": "84",
+        "pass": "cold",
+        "rows": 116,
+        "error": false
+      },
+      {
+        "runtime": "84",
+        "pass": "repeat",
+        "rows": 116,
+        "error": false
+      },
+      {
+        "runtime": "85",
+        "pass": "cold",
+        "rows": 116,
+        "error": false
+      },
+      {
+        "runtime": "85",
+        "pass": "repeat",
+        "rows": 116,
+        "error": false
+      }
+    ],
+    "method": "Targeted _decache('_addon_available_tpl') followed by normal cold/repeat Addons page render on each FPM runtime; 116 table rows each time. Cache-hit metadata was not independently established.",
+    "lint": "pass PHP8.2–8.5",
+    "logs": {
+      "/home/composr/public_html/data_custom/errorlog.php": {
+        "new_bytes": 0,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 0
+      },
+      "/home/composr/logs/php_log": {
+        "new_bytes": 0,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 0
+      },
+      "/home/composr/logs/error_log": {
+        "new_bytes": 917,
+        "php_diagnostics": 0,
+        "apache_codes": [
+          "AH02454",
+          "AH01079",
+          "AH02454",
+          "AH01079"
+        ],
+        "fpm_notice_lines": 0
+      },
+      "/var/opt/remi/php82/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      },
+      "/var/opt/remi/php83/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      },
+      "/var/opt/remi/php84/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      },
+      "/var/opt/remi/php85/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      }
+    },
+    "baselines_intact": true,
+    "application_new_bytes": 0,
+    "site_php_new_bytes": 0,
+    "apache_note": "Four AH02454/AH01079 backend socket entries in switch windows; later requests succeeded. Separate from PHP diagnostics.",
+    "fpm_note": "Restart lifecycle notices only, zero PHP diagnostics"
+  },
+  "initial_diagnostics": {
+    "logs": {
+      "/home/composr/public_html/data_custom/errorlog.php": {
+        "new_bytes": 12139,
+        "php_diagnostics": 61,
+        "apache_codes": [],
+        "fpm_notice_lines": 0
+      },
+      "/home/composr/logs/php_log": {
+        "new_bytes": 0,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 0
+      },
+      "/home/composr/logs/error_log": {
+        "new_bytes": 2267,
+        "php_diagnostics": 0,
+        "apache_codes": [
+          "AH02454",
+          "AH01079",
+          "AH02454",
+          "AH01079",
+          "AH02454",
+          "AH01079",
+          "AH02454",
+          "AH01079",
+          "AH02454",
+          "AH01079"
+        ],
+        "fpm_notice_lines": 0
+      },
+      "/var/opt/remi/php82/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      },
+      "/var/opt/remi/php83/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      },
+      "/var/opt/remi/php84/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      },
+      "/var/opt/remi/php85/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      }
+    },
+    "application_classification": "61 identical PHP8.5 Addons null-key deprecations; addressed by #101."
+  },
+  "restoration": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "closed": true,
+    "restore_timers_inactive": true,
+    "protected_hashes_pass": 7,
+    "original_checkouts_clean_unchanged": true,
+    "fixtures": "Retained under /var/tmp/alpha26-postupgrade-1128; no new content or users created.",
+    "live_site_delta": "One verified admin_addons.php correction; targeted cache clears; normal PHP runtime switching/restoration."
+  },
+  "harness_notes": [
+    "Initial state query used nonexistent get_extended_version and produced Internal error; corrected and excluded using fresh runtime baseline.",
+    "Root Git read required per-command safe.directory for existing differently owned checkouts; no global config or checkout modifications.",
+    "Diagnostic summary extraction initially had Python syntax error; one premature read logged file-not-found. Both excluded from the subsequent intact correction baseline."
+  ],
+  "catalogue": "Existing two approved four-addon pilot sources rendered; new signed 25-entry Hub source was not added to live trust/source configuration.",
+  "limits": [
+    "Bounded installed startup, Admin Zone, Addons/repository and diagnostic-hook checks, not every CMS workflow or provider integration.",
+    "Original alpha.26 Addons page on PHP8.5 had a real deprecation; final clean result uses the documented small live patch.",
+    "Known W15/security/provider/tooling followups remain; no new exclusions."
+  ]
+}

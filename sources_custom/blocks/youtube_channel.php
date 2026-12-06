@@ -69,19 +69,19 @@ class Block_youtube_channel
             $channel_tempstyle = '_' . $channel_tempstyle;
         }
         $channel_templatestyle = 'BLOCK_YOUTUBE_CHANNEL_STYLE' . $channel_tempstyle;
-        $channel_startvideo = array_key_exists('start_video', $map) ? $map['start_video'] : '1';
-        $channel_maxvideos = array_key_exists('max_videos', $map) ? $map['max_videos'] : '25';
-        $channel_showplayer = array_key_exists('show_player', $map) ? $map['show_player'] : '1';
+        $channel_startvideo = array_key_exists('start_video', $map) ? intval($map['start_video']) : 1;
+        $channel_maxvideos = array_key_exists('max_videos', $map) ? intval($map['max_videos']) : 25;
+        $channel_showplayer = array_key_exists('show_player', $map) ? intval($map['show_player']) : 1;
         $channel_embedallowed = array_key_exists('embed_allowed', $map) ? $map['embed_allowed'] : '1';
         $channel_playeralign = strtolower(array_key_exists('player_align', $map) ? $map['player_align'] : 'center');
         $channel_playerwidth = array_key_exists('player_width', $map) ? $map['player_width'] : '480';
         $channel_playerheight = array_key_exists('player_height', $map) ? $map['player_height'] : '270';
         $channel_style = array_key_exists('style', $map) ? $map['style'] : '1';
-        $channel_nothumbplayer = array_key_exists('nothumbplayer', $map) ? $map['nothumbplayer'] : '0';
+        $channel_nothumbplayer = array_key_exists('nothumbplayer', $map) ? intval($map['nothumbplayer']) : 0;
         $channel_formorelead = array_key_exists('formorelead', $map) ? $map['formorelead'] : '';
         $channel_formoretext = array_key_exists('formoretext', $map) ? $map['formoretext'] : '';
         $channel_formoreurl = array_key_exists('formoreurl', $map) ? $map['formoreurl'] : '';
-        $channel_thumbnail = array_key_exists('thumbnail', $map) ? $map['thumbnail'] : '0';
+        $channel_thumbnail = array_key_exists('thumbnail', $map) ? intval($map['thumbnail']) : 0;
         $channel_descriptiontype = strtolower(array_key_exists('description_type', $map) ? $map['description_type'] : 'long');
         if ($channel_name_param == '') {
             $playlist_id = array_key_exists('playlist_id', $map) ? trim($map['playlist_id']) : '';
@@ -89,6 +89,7 @@ class Block_youtube_channel
             $playlist_id = '';
         }
         $channel_url = 'https://www.youtube.com/';
+        $channel_name = '';
 
         // Set blank variable that can be set to an error message.
         $channel_error = '';
@@ -144,7 +145,7 @@ class Block_youtube_channel
                 $channel = json_decode(@file_get_contents("https://www.googleapis.com/youtube/v3/channels?part=contentDetails&forUsername=$channel_name&fields=items(contentDetails(relatedPlaylists(uploads)))&key=$youtube_api_key"));
 
                 // Check if we got a user upload playlist and assign it to a variable. If not, set an error.
-                if (isset($channel->items[0]->contentDetails->relatedPlaylists->uploads)) {
+                if (isset($channel->items) && is_array($channel->items) && isset($channel->items[0]->contentDetails->relatedPlaylists->uploads)) {
                     $playlist_id = $channel->items[0]->contentDetails->relatedPlaylists->uploads;
                 } else {
                     $channel_error .= 'Error: Unable to get uploads playlist for <b>' . $channel_name_param . '</b>. Verify you have the correct user name and API key.<br />';
@@ -157,12 +158,12 @@ class Block_youtube_channel
                 $channel = json_decode(@file_get_contents("https://www.googleapis.com/youtube/v3/channels?part=snippet,contentDetails&id=$channel_id&fields=items(contentDetails(relatedPlaylists(uploads)))&key=$youtube_api_key"));
 
                 // Get channel title (channel name)
-                if (isset($channel->items[0]->items->snippet->title)) {
+                if (isset($channel->items) && is_array($channel->items) && isset($channel->items[0]->items->snippet->title)) {
                     $channel_name = $channel->items[0]->items->snippet->title;
                 }
 
                 // Check if we got a user upload playlist and assign it to a variable. If not, set an error.
-                if (isset($channel->items[0]->contentDetails->relatedPlaylists->uploads)) {
+                if (isset($channel->items) && is_array($channel->items) && isset($channel->items[0]->contentDetails->relatedPlaylists->uploads)) {
                     $playlist_id = $channel->items[0]->contentDetails->relatedPlaylists->uploads;
                 } else {
                     $channel_error .= 'Error: Unable to get uploads playlist for <b>' . $channel_name_param . '</b>. Verify you have the correct channel ID and API key.<br />';
@@ -175,7 +176,7 @@ class Block_youtube_channel
                 $channel = json_decode(@file_get_contents("https://www.googleapis.com/youtube/v3/channels?part=contentDetails&forUsername=$channel_name&fields=items(contentDetails(relatedPlaylists(uploads)))&key=$youtube_api_key"));
 
                 // Check if we got a user upload playlist and assign it to a variable. If not, set an error.
-                if (isset($channel->items[0]->contentDetails->relatedPlaylists->uploads)) {
+                if (isset($channel->items) && is_array($channel->items) && isset($channel->items[0]->contentDetails->relatedPlaylists->uploads)) {
                     $playlist_id = $channel->items[0]->contentDetails->relatedPlaylists->uploads;
                 } else {
                     $channel_error .= 'Error: Unable to get uploads playlist for <b>' . $channel_name . '</b>. Verify you have the correct user name and API key. If you entered a YouTube Channel ID, be sure the ID is prefixed with <b>id=</b>.<br />';
@@ -191,6 +192,9 @@ class Block_youtube_channel
 
         // Get playlist video list from YouTube API v3
         $playlist_items = json_decode(@file_get_contents("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet%2Cstatus&maxResults=$channel_maxvideos&playlistId=$playlist_id&fields=items(snippet(title%2CchannelId%2CchannelTitle%2Cdescription%2Cthumbnails%2CpublishedAt%2CresourceId(videoId))%2Cstatus(privacyStatus))%2CpageInfo(totalResults)&key=$youtube_api_key"));
+        if (isset($playlist_items->items) && !is_array($playlist_items->items)) {
+            unset($playlist_items->items);
+        }
         if (isset($playlist_items->pageInfo->totalResults)) {
             $total_playlist_items = $playlist_items->pageInfo->totalResults;
         } else {
@@ -212,28 +216,32 @@ class Block_youtube_channel
         $i = 1;
 
         // If we get playlist data, parse out the meta information for each video and pass it to the style template. Else, send an error to template.
-        if (isset($playlist_items->items) && $channel_startvideo <= $total_playlist_items) {
+        if (isset($playlist_items->items) && is_array($playlist_items->items) && $channel_startvideo <= $total_playlist_items) {
             foreach ($playlist_items->items as $entry) {
                 // Basic meta information for the video from 'playlistItems' YouTube API v3 call
                 //get private/public status of video
-                $is_public = $entry->status->privacyStatus;
+                $is_public = isset($entry->status->privacyStatus) ? $entry->status->privacyStatus : '';
+                if (!isset($entry->snippet->resourceId->videoId) || !is_string($entry->snippet->resourceId->videoId) || $entry->snippet->resourceId->videoId === '') {
+                    $i++;
+                    continue;
+                }
 
                 // We will omit non-public videos and all videos before the start_video block parameter setting.
                 if (($is_public == 'public') && ($i >= $channel_startvideo) && ($i <= $channel_maxvideos)) {
                     //get video title
-                    $title = (isset($entry->snippet->title) ? $entry->snippet->title : '');
+                    $title = (isset($entry->snippet->title) && is_string($entry->snippet->title) ? $entry->snippet->title : '');
 
                     //get video description
-                    $description_long = (isset($entry->snippet->description) ? $entry->snippet->description : '');
+                    $description_long = (isset($entry->snippet->description) && is_string($entry->snippet->description) ? $entry->snippet->description : '');
 
                     //get video upload date/time
-                    $uploaded = $entry->snippet->publishedAt;
+                    $uploaded = isset($entry->snippet->publishedAt) && is_string($entry->snippet->publishedAt) ? $entry->snippet->publishedAt : '';
 
                     //get video id
                     $video_id = $entry->snippet->resourceId->videoId;
 
                     //get video thumbnails
-                    $thumbnails = $entry->snippet->thumbnails;
+                    $thumbnails = isset($entry->snippet->thumbnails) ? $entry->snippet->thumbnails : null;
 
                     //generate video url
                     $video_url = 'https://www.youtube.com/watch?v=' . $video_id;
@@ -251,34 +259,35 @@ class Block_youtube_channel
                     $video_metadata = json_decode(@file_get_contents("https://www.googleapis.com/youtube/v3/videos?part=contentDetails%2Cstatistics%2Cstatus&id=$video_id&fields=items(contentDetails(duration)%2Cstatistics(viewCount%2CfavoriteCount%2ClikeCount%2CdislikeCount)%2Cstatus(embeddable))&key=$youtube_api_key"));
 
                     // Check if we got a result. If not, set error and move on.
-                    if (!isset($video_metadata->items[0]->contentDetails->duration)) {
+                    if (!isset($video_metadata->items) || !is_array($video_metadata->items) || !isset($video_metadata->items[0]->contentDetails->duration) || !is_string($video_metadata->items[0]->contentDetails->duration)) {
                         $channel_error .= 'Error: Failed to get data for video #' . strval($i) . '<br />';
+                        $i++;
                         continue;
                     }
                     //get video view count
                     $views = 0;
-                    if (isset($video_metadata->items[0]->statistics->viewCount)) {
+                    if (isset($video_metadata->items[0]->statistics->viewCount) && is_numeric($video_metadata->items[0]->statistics->viewCount)) {
                         $views = $video_metadata->items[0]->statistics->viewCount;
                     }
 
                     //used to find out if video can be embedded
-                    $embeddable = $video_metadata->items[0]->status->embeddable;
+                    $embeddable = isset($video_metadata->items[0]->status->embeddable) ? (bool)$video_metadata->items[0]->status->embeddable : false;
 
                     //get video favorite count
                     $favoritecount = 0;
-                    if (isset($video_metadata->items[0]->statistics->favoriteCount)) {
+                    if (isset($video_metadata->items[0]->statistics->favoriteCount) && is_numeric($video_metadata->items[0]->statistics->favoriteCount)) {
                         $favoritecount = $video_metadata->items[0]->statistics->favoriteCount;
                     }
 
                     //get video likes count
                     $likes = 0;
-                    if (isset($video_metadata->items[0]->statistics->likeCount)) {
+                    if (isset($video_metadata->items[0]->statistics->likeCount) && is_numeric($video_metadata->items[0]->statistics->likeCount)) {
                         $likes = $video_metadata->items[0]->statistics->likeCount;
                     }
 
                     //get video dislikes count
                     $dislikes = 0;
-                    if (isset($video_metadata->items[0]->statistics->dislikeCount)) {
+                    if (isset($video_metadata->items[0]->statistics->dislikeCount) && is_numeric($video_metadata->items[0]->statistics->dislikeCount)) {
                         $dislikes = $video_metadata->items[0]->statistics->dislikeCount;
                     }
 
@@ -318,8 +327,19 @@ class Block_youtube_channel
 
                     //get video duration from YouTube API
                     $video_duration = $video_metadata->items[0]->contentDetails->duration;
+                    try {
+                        $duration_interval = new DateInterval($video_duration);
+                    } catch (Exception $e) {
+                        $channel_error .= 'Error: Invalid duration for video #' . strval($i) . '<br />';
+                        $i++;
+                        continue;
+                    }
                     $parts = array();
                     preg_match_all('/(\d+)/', $video_duration, $parts);
+                    if (count($parts[0]) === 0) {
+                        $i++;
+                        continue;
+                    }
 
                     // YouTube duration may not include all parts, i.e. may send hours, minutes, and seconds, may send minutes and seconds, or possibly only send seconds.
                     // We will 0 out the duration parts that aren't sent
@@ -389,7 +409,7 @@ class Block_youtube_channel
                     // Generate hh:mm:ss as-is if hours are less than 24, else add hours manually if greater than 23
                     if ($hours < 24) {
                         $numeric = new DateTime('@0');
-                        $numeric->add(new DateInterval($video_duration));
+                        $numeric->add($duration_interval);
                         //generate numeric time format hh:mm:ss
                         $duration_numeric = $numeric->format('H:i:s');
                     } else {
@@ -415,34 +435,20 @@ class Block_youtube_channel
                     //  6 => default image, standard res 640x480 - "sddefault"
                     //  7 => middle of vid, max res - 1280x720 - "maxresdefault"
                     //set base URL for thumbnails to use for thumbnails that are no longer returned by API call
-                    $base_thumb_url = dirname($thumbnails->default->url) . '/';
-                    // Predefine thumbimg array first, then set elements and ignore errors for thumbnails that don't exist
-                    $thumbimg = array(array('url' => '', 'width' => '120', 'height' => '90'),
-                                      array('url' => '', 'width' => '120', 'height' => '90'),
-                                      array('url' => '', 'width' => '120', 'height' => '90'),
-                                      array('url' => '', 'width' => '120', 'height' => '90'),
-                                      array('url' => '', 'width' => '120', 'height' => '90'),
-                                      array('url' => '', 'width' => '120', 'height' => '90'),
-                                      array('url' => '', 'width' => '120', 'height' => '90'),
-                                      array('url' => '', 'width' => '120', 'height' => '90'));
-                    $thumbimg[0] = @array('url' => $thumbnails->default->url, 'width' => $thumbnails->default->width, 'height' => $thumbnails->default->height);
-                    $thumbimg[1] = @array('url' => $thumbnails->medium->url, 'width' => $thumbnails->medium->width, 'height' => $thumbnails->medium->height);
-                    $thumbimg[2] = @array('url' => $thumbnails->high->url, 'width' => $thumbnails->high->width, 'height' => $thumbnails->high->height);
-                    $thumbimg[3] = @array('url' => $base_thumb_url . $thumbalt[3] . '.jpg', 'width' => $thumbnails->default->width, 'height' => $thumbnails->default->height);
-                    $thumbimg[4] = @array('url' => $base_thumb_url . $thumbalt[4] . '.jpg', 'width' => $thumbnails->default->width, 'height' => $thumbnails->default->height);
-                    $thumbimg[5] = @array('url' => $base_thumb_url . $thumbalt[5] . '.jpg', 'width' => $thumbnails->default->width, 'height' => $thumbnails->default->height);
-                    $thumbimg[6] = @array('url' => $thumbnails->standard->url, 'width' => $thumbnails->standard->width, 'height' => $thumbnails->standard->height);
-                    $thumbimg[7] = @array('url' => $thumbnails->maxres->url, 'width' => $thumbnails->maxres->width, 'height' => $thumbnails->maxres->height);
+                    $base_thumb_url = isset($thumbnails->default->url) && is_string($thumbnails->default->url) && $thumbnails->default->url !== ''
+                        ? dirname($thumbnails->default->url) . '/'
+                        : 'https://i.ytimg.com/vi/' . rawurlencode($video_id) . '/';
+                    $thumbimg = array();
+                    foreach ($thumb as $t => $size) {
+                        $candidate = isset($thumbnails->$size) ? $thumbnails->$size : null;
+                        $thumbimg[$t] = array(
+                            'url' => isset($candidate->url) && is_string($candidate->url) && $candidate->url !== '' ? $candidate->url : $base_thumb_url . $thumbalt[$t] . '.jpg',
+                            'width' => isset($candidate->width) && is_numeric($candidate->width) ? intval($candidate->width) : 120,
+                            'height' => isset($candidate->height) && is_numeric($candidate->height) ? intval($candidate->height) : 90,
+                        );
+                    }
                     $thumb_img = $thumbimg[$channel_thumbnail];
                     $thumb_alt = $thumbalt[$channel_thumbnail];
-                    $t = 0;
-                    // Loop through and add a url to thumbimg for which thumbnails weren't available
-                    foreach ($thumbimg as $thumburl) {
-                        if (is_null($thumburl['url'])) {
-                            $thumbimg[$t]['url'] = $base_thumb_url . $thumbalt[$t] . '.jpg';
-                        }
-                        $t++;
-                    }
 
                     // If show player parameter is greater than 0, pass SHOWPLAYER set to 1 to template.
                     if ($temp_showplayer > 0 && $i <= $temp_showplayer) {

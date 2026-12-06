@@ -1,0 +1,48 @@
+{
+  "addon": "group_points",
+  "date": "2026-12-01",
+  "issue": 160,
+  "functional_followup": 159,
+  "source_checkpoint": "5a6ba08cd8d19ffe51663e12aad2ad8fa0dff308",
+  "status": "bounded_php_pass_with_deleted_group_guard",
+  "source_files_changed": 1,
+  "changed_production_files": [
+    "sources_custom/miniblocks/group_points.php"
+  ],
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated_assertions": 668,
+  "isolated_cases": 160,
+  "baseline_expected_failures": 4,
+  "syntax_checks": 32,
+  "package_payload_files": 7,
+  "four_packages_identical": true,
+  "package_sha256": "4135fa702624d5159ed38c4213b6958ca9f26f2aed87af454b71531a19522883",
+  "passing_stderr": "empty",
+  "passing_diagnostics": [],
+  "probes": [
+    "probes/group-points-isolated.php"
+  ],
+  "retained_stage": "/var/tmp/w15-group-points-1201",
+  "retained_results": "/var/tmp/w15-group-points-results-1201",
+  "runner_log": "/var/tmp/w15-group-points-run-1201.log",
+  "limits": "Exact addon source bodies execute in a fixture namespace. Clock/date, SQL, forum, stock total, points awards, configuration/watermarks, language, URL and Tempcode services are named adapters; all effects captured. No actual override-loader/native CMS/DB/Tempcode/installed/FPM/browser, real settings/points/watermarks/cron scheduling, authorization/concurrency or full security acceptance. Shared support-credit accounting preserved; one-off bonus/configuration review #159 separate, no exclusion. Native site access remains unavailable to the current terminal account.",
+  "publication": "Reviewed62 queued; Hub PR53 merged; no release published.",
+  "next": "health_check",
+  "full_candidate": {
+    "selection_tests": 6,
+    "addons": 62,
+    "tars": 62,
+    "payload_files": 3490,
+    "catalogue_sha256": "a99bb5e0084cf0a01e3cd79aecd2b32f8c07c5608d7459a72f0f45cdf586d078",
+    "core_commit": "c78c5bc8d858a31bf597bd05d1f589cbef804bb2",
+    "output": "/var/tmp/w15-group-points-results-1201/reviewed62",
+    "hub_pr": 53,
+    "hub_merge": "05b66c1a5c686dcff375932593e211a3dc9bd7be",
+    "signed": false
+  }
+}

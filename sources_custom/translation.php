@@ -79,13 +79,17 @@ function translate_text($text, $context = 0, $from = null, $to = null)
         if ($result === null) {
             return null;
         }
-        if (!isset($result['data']['translations'][0]['translatedText'])) {
+        if (!isset($result['data']['translations'][0]['translatedText']) || !is_string($result['data']['translations'][0]['translatedText'])) {
             return null;
         }
 
         $text_result = $result['data']['translations'][0]['translatedText'];
 
         $GLOBALS['SITE_DB']->query_insert('translation_cache', $cache_map + array('t_text_result' => $text_result));
+    }
+
+    if (!is_string($text_result)) {
+        return null;
     }
 
     if (trim($text) == trim($text_result)) {
@@ -129,17 +133,21 @@ function _get_google_lang_code($in)
     // Now check the language actually exists...
 
     require_code('files2');
-    $result = unserialize(cache_and_carry('_google_translate_api_request', array($url, null)));
+    $cached = cache_and_carry('_google_translate_api_request', array($url, null));
+    if (!is_string($cached)) {
+        return null;
+    }
+    $result = @unserialize($cached, array('allowed_classes' => false));
 
     if ($result === null) {
         return null;
     }
-    if (!isset($result['data']['languages'])) {
+    if (!isset($result['data']['languages']) || !is_array($result['data']['languages'])) {
         return null;
     }
 
     foreach ($result['data']['languages'] as $lang) {
-        if ($lang['language'] == $ret) {
+        if (is_array($lang) && isset($lang['language']) && is_string($lang['language']) && $lang['language'] == $ret) {
             return $ret;
         }
     }
@@ -163,12 +171,18 @@ function _google_translate_api_request($url, $request = null)
         $_request = null;
     } else {
         $_request = json_encode($request);
+        if ($_request === false) {
+            return null;
+        }
     }
 
     $_result = http_download_file($url, null, false, false, 'Composr', ($_request === null) ? null : array($_request), null, null, null, null, null, null, null, 0.5, ($request !== null), null, null, ($request === null) ? 'GET' : 'POST', 'application/json');
 
-    $result = @json_decode($_result, true);
-    if ($result === false) {
+    if (!is_string($_result)) {
+        return null;
+    }
+    $result = json_decode($_result, true);
+    if (!is_array($result)) {
         return null;
     }
     return $result;

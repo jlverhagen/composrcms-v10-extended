@@ -98,20 +98,38 @@ function extended_browser_escape($s)
     return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+/** Select one configured source; an unknown explicit source never exposes another source's addons. */
+function extended_browser_select_source($result, $requested = null)
+{
+    $ids = array_column($result['sources'], 'id');
+    if ($requested === null) {
+        $requested = in_array('extended-github-pilot', $ids, true) ? 'extended-github-pilot' : ($ids[0] ?? null);
+    }
+    $result['selected_source'] = in_array($requested, $ids, true) ? $requested : null;
+    $result['addons'] = array_filter($result['addons'], function ($addon) use ($result) {
+        return $addon['source_id'] === $result['selected_source'];
+    });
+    return $result;
+}
+
 function extended_browser_render_html($result, $local_install = false)
 {
+    if (!array_key_exists('selected_source', $result)) $result = extended_browser_select_source($result);
     $html = '<div class="extended-addon-browser">';
     if ($local_install) {
         $html .= '<p><strong>Signed addon catalogue</strong> - review a verified archive before installing.</p>';
     } else {
         $html .= '<p><strong>Read-only signed addon catalogue</strong> - downloads and installation are disabled.</p>';
     }
-    $html .= '<h2>Repository status</h2><ul>';
+    $selected = $result['selected_source'] ?? null;
+    $html .= '<h2>Repository status</h2>';
+
     foreach ($result['sources'] as $source) {
-        $html .= '<li>' . extended_browser_escape($source['id']) . ': ' . extended_browser_escape($source['status']) .
-            ' (' . intval($source['count']) . ' addons)</li>';
+        if ($source['id'] !== $selected) continue;
+        $html .= '<p>' . extended_browser_escape($source['id']) . ': ' . extended_browser_escape($source['status']) .
+            ' (' . intval($source['count']) . ' addons)</p>';
     }
-    $html .= '</ul><h2>Available addons</h2>';
+    $html .= '<h2>Available addons</h2>';
     if (count($result['addons']) === 0) return $html . '<p>No verified addons are available.</p></div>';
     $html .= '<table class="wide_table"><thead><tr><th scope="col">Addon</th><th scope="col">Source</th><th scope="col">Version</th><th scope="col">License</th><th scope="col">Minimum CMS</th><th scope="col">Minimum PHP</th></tr></thead><tbody>';
     foreach ($result['addons'] as $addon) {

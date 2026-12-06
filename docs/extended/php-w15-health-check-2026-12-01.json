@@ -1,0 +1,55 @@
+{
+  "addon": "health_check",
+  "date": "2026-12-01",
+  "issue": 162,
+  "modernization_followup": 161,
+  "source_checkpoint": "4a3fe6f6472ea98dac910701ce8a1cc67656256f",
+  "status": "bounded_php_pass_with_admin_and_ram_fixes",
+  "source_files_changed": 2,
+  "changed_production_files": [
+    "adminzone/pages/modules_custom/admin_health_check.php",
+    "sources_custom/hooks/systems/health_checks/performance_server.php"
+  ],
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated_assertions": 1372,
+  "isolated_cases": 380,
+  "baseline_expected_failures": 8,
+  "syntax_checks": 248,
+  "category_count": 22,
+  "section_count": 80,
+  "configuration_metadata_hooks": 31,
+  "package_payload_files": 72,
+  "four_packages_identical": true,
+  "package_sha256": "e158bdef7772c88c2a43c47ac42416e117a85ce89864be58e49443694629d54c",
+  "passing_stderr": "empty",
+  "passing_diagnostics": [],
+  "probes": [
+    "probes/health-check-isolated.php"
+  ],
+  "retained_stage": "/var/tmp/w15-health-check-1201",
+  "retained_results": "/var/tmp/w15-health-check-results-1201",
+  "runner_log": "/var/tmp/w15-health-check-run-1201.log",
+  "fixture_correction": "Discovery threshold initially assumed more than80 sections; actual80. Corrected fixture, not addon.",
+  "limits": "Exact addon source executes in a fixture namespace. All22 category declarations,80 section discovery and empty-selection routes in install/test/live contexts covered, plus31 config metadata hooks. Selected engine/result filtering/admin GET+empty POST/cron/helper/cache/RAM/PHP/PCRE bodies use named CMS/clock/shell/HTTP/notification/UI adapters. Not every operational check body. No actual network/shell scans, mail, automatic repair/accounts, native CMS/SQL/Tempcode/installed/FPM/browser or full security acceptance. Extended catalogue/updater and legacy service/check modernization deferred per owner in #161; addon retained.",
+  "publication": "Reviewed63 queued; Hub PR54 merged; no release published.",
+  "next": "idolisr",
+  "full_candidate": {
+    "selection_tests": 6,
+    "addons": 63,
+    "tars": 63,
+    "payload_files": 3562,
+    "catalogue_sha256": "fc7c25d9300742935fff62976413d18388ceb2ea37cc3529e584a2e13a486680",
+    "core_commit": "c66b9ce2aaf23edb125b9597aa1afc1e83e61433",
+    "output": "/var/tmp/w15-health-check-results-1201/reviewed63",
+    "core_checkout": "/var/tmp/w15-health-check-results-1201/core-verified",
+    "hub_pr": 54,
+    "hub_merge": "69ba4bdf4f9a61e7071ba561fc07b2ae06752948",
+    "signed": false,
+    "staging_issue": "Initial shared clone hit alternate-object nesting limit; fresh shallow network checkout passed."
+  }
+}

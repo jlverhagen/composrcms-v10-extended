@@ -1,0 +1,78 @@
+{
+  "addon": "comcode_flip_tag",
+  "issue": 127,
+  "date": "2026-11-30",
+  "status": "bounded_hook_and_native_template_php_pass_no_source_change",
+  "source_commit": "af5f099376e84545e263907b5401c93733f9a16e",
+  "source_files_changed": 0,
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated": {
+    "assertions_per_runtime": 35,
+    "assertions_total": 140,
+    "hook_reads_per_runtime": 3,
+    "diagnostics": [],
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stderr_empty": true,
+    "scope": "Registry metadata/five payloads/dependencies/flags/exact template bytes/bundled jquery and jquery_ui; get_file_base and version are named adapters"
+  },
+  "native": {
+    "actual_cms_tempcode": true,
+    "template_cases_per_runtime": 12,
+    "template_cases_total": 48,
+    "assertions_per_runtime": 76,
+    "assertions_total": 304,
+    "site_closed": "1",
+    "diagnostics": [],
+    "stderr_empty": true,
+    "scope": "Four front values including empty/nested bold/UTF-8, three colour/speed combinations, numeric generated ID and matching references, colour prefix handling, content binding",
+    "fixture_correction": "Initial exact <strong> assertion omitted CMS comcode_bold class. Corrected fixture only; initial failure not an addon diagnostic."
+  },
+  "syntax_checks": 16,
+  "packages": {
+    "payloads": 5,
+    "php_payloads": 2,
+    "archives": 4,
+    "source_bytes_match": true,
+    "same_checkout_hashes_equal": true,
+    "tar_sha256": "08c4365ff6e6b6b45efce4c43afa3a0cda417266cadb189f5e7162726e8723f0",
+    "hash_scope": "Same checkout/filesystem metadata only"
+  },
+  "security": "No new apparent security finding established; not a full security certification.",
+  "limitations": "Direct-source hook/registry CLI and actual installed CMS Tempcode with synthetic parameters only. No addon installation, hook discovery through Comcode parser, FPM/routing, actual browser animation/JavaScript/jQuery compatibility or full authorization/security acceptance. Strict native diagnostics start after CMS bootstrap. Registry states third-party open code posted without a license; existing provenance caveat retained.",
+  "vps": {
+    "initial_worktree": "/var/tmp/w15-flip-tag-1130",
+    "final_worktree": "/var/tmp/w15-flip-tag-final-1130",
+    "results": "/var/tmp/w15-flip-tag-results-1130",
+    "retained": true
+  },
+  "next_addon": "comcode_html_whitelist",
+  "release": {
+    "published_alpha26_unchanged": true,
+    "pending_production_php_files": 12,
+    "pending_selection_additions": 21
+  },
+  "combined_hub_validation": {
+    "hub_candidate": "d34a28a211e6cc97ea1fd338b94d624c973d8226",
+    "hub_merge": "75318dd4614ba7f341a4c0514020ad810b7e2cd1",
+    "pull_request": 33,
+    "core_source": "af5f099376e84545e263907b5401c93733f9a16e",
+    "selection_tests": 6,
+    "tars": 46,
+    "matching_source_payloads": 1906,
+    "catalogue_entries": 46,
+    "catalogue_sha256": "9f8ea99a1381597cb6c6e568689fff5c0f12694717a190761eb13cf72ebb9521",
+    "output": "/var/tmp/w15-flip-tag-results-1130/reviewed46",
+    "unsigned": true,
+    "published": false
+  }
+}

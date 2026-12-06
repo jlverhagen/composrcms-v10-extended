@@ -156,7 +156,8 @@ class BehatTransliterator
             }
         }
 
-        return true;
+        // A trailing lead byte must not reach the UTF-8 conversion regex.
+        return $mState === 0;
     }
 
     /**

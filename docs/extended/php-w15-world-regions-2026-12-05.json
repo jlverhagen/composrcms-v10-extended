@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-05",
+  "addon": "world_regions",
+  "audit_issue": 246,
+  "followup_issue": 245,
+  "status": "bounded_native_core_symbols_regions_pass_with_null_guards",
+  "changed_production_payloads": [
+    "sources_custom/hooks/systems/symbols/STATE_CODE_TO_NAME.php",
+    "sources_custom/hooks/systems/symbols/STATE_NAME_TO_CODE.php"
+  ],
+  "verification": {
+    "core_commit": "cfe19e4a9cbb43119e38785759c32bb6bc33726f",
+    "hub_commit": "40d7d0ebb58af4f891112a4509620ba693eca688",
+    "hub_merge_commit": "0defb3e3399c56efc90bac56c1e7e24dedc414c0",
+    "hub_pr": 107,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47531899421",
+    "trigger": "automatic PR; full matrix; initial attempt for corrected source",
+    "conclusion": "success",
+    "php_assertions_total": 9392,
+    "fixture_cases_total": 332,
+    "php_syntax_checks_total": 32,
+    "baseline_failed_cases_total": 24,
+    "baseline_native_url_null_deprecation_cases_total": 16,
+    "baseline_symbol_contract_failures_total": 8,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 2348,
+        "cases": 83,
+        "failures": [],
+        "source_us_entries": 51,
+        "source_uk_regions": 12,
+        "source_country_entries": 253,
+        "limits": "Actual registry/US/UK tables/lookup helpers/location override/address installer/state hooks and native Core Tempcode/compiler/symbol dispatcher/escaping/country-list initializer/helpers. Named request/country/member/state CPF/form grouping/field creation/config/language/loader/PCRE services. All field creation captured; no real profiles/schema/DB/GeoIP/region-targeting access/CMS/bootstrap/override-loader/install/FPM/browser/security/visual/geographic/ISO accuracy or migration acceptance. Existing US missing-state null behavior, UK integration gap, arbitrary state/request overrides, Alaska whitespace and field/data policies preserved #245.",
+        "baseline_failures": [
+          {
+            "case": "unknown direct code",
+            "error": "RuntimeException: unknown symbol contract is empty string"
+          },
+          {
+            "case": "unknown escaped code",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "unknown compiled code",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "unknown direct name",
+            "error": "RuntimeException: unknown symbol contract is empty string"
+          },
+          {
+            "case": "unknown escaped name",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "unknown compiled name",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          }
+        ],
+        "core_commit": "cfe19e4a9cbb43119e38785759c32bb6bc33726f",
+        "snapshot_mtime_epoch": 1796481643,
+        "syntax_checks": 8,
+        "package_payloads": 9,
+        "changed_payloads": [
+          "sources_custom/hooks/systems/symbols/STATE_CODE_TO_NAME.php",
+          "sources_custom/hooks/systems/symbols/STATE_NAME_TO_CODE.php"
+        ],
+        "package_sha256": "51cd8761c25d51eb6f697ed2bb2da36a00f07bcb98bcbffe54a0a35ce3e82b37",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 2348,
+        "cases": 83,
+        "failures": [],
+        "source_us_entries": 51,
+        "source_uk_regions": 12,
+        "source_country_entries": 253,
+        "limits": "Actual registry/US/UK tables/lookup helpers/location override/address installer/state hooks and native Core Tempcode/compiler/symbol dispatcher/escaping/country-list initializer/helpers. Named request/country/member/state CPF/form grouping/field creation/config/language/loader/PCRE services. All field creation captured; no real profiles/schema/DB/GeoIP/region-targeting access/CMS/bootstrap/override-loader/install/FPM/browser/security/visual/geographic/ISO accuracy or migration acceptance. Existing US missing-state null behavior, UK integration gap, arbitrary state/request overrides, Alaska whitespace and field/data policies preserved #245.",
+        "baseline_failures": [
+          {
+            "case": "unknown direct code",
+            "error": "RuntimeException: unknown symbol contract is empty string"
+          },
+          {
+            "case": "unknown escaped code",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "unknown compiled code",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "unknown direct name",
+            "error": "RuntimeException: unknown symbol contract is empty string"
+          },
+          {
+            "case": "unknown escaped name",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "unknown compiled name",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          }
+        ],
+        "core_commit": "cfe19e4a9cbb43119e38785759c32bb6bc33726f",
+        "snapshot_mtime_epoch": 1796481643,
+        "syntax_checks": 8,
+        "package_payloads": 9,
+        "changed_payloads": [
+          "sources_custom/hooks/systems/symbols/STATE_CODE_TO_NAME.php",
+          "sources_custom/hooks/systems/symbols/STATE_NAME_TO_CODE.php"
+        ],
+        "package_sha256": "51cd8761c25d51eb6f697ed2bb2da36a00f07bcb98bcbffe54a0a35ce3e82b37",
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 2348,
+        "cases": 83,
+        "failures": [],
+        "source_us_entries": 51,
+        "source_uk_regions": 12,
+        "source_country_entries": 253,
+        "limits": "Actual registry/US/UK tables/lookup helpers/location override/address installer/state hooks and native Core Tempcode/compiler/symbol dispatcher/escaping/country-list initializer/helpers. Named request/country/member/state CPF/form grouping/field creation/config/language/loader/PCRE services. All field creation captured; no real profiles/schema/DB/GeoIP/region-targeting access/CMS/bootstrap/override-loader/install/FPM/browser/security/visual/geographic/ISO accuracy or migration acceptance. Existing US missing-state null behavior, UK integration gap, arbitrary state/request overrides, Alaska whitespace and field/data policies preserved #245.",
+        "baseline_failures": [
+          {
+            "case": "unknown direct code",
+            "error": "RuntimeException: unknown symbol contract is empty string"
+          },
+          {
+            "case": "unknown escaped code",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "unknown compiled code",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "unknown direct name",
+            "error": "RuntimeException: unknown symbol contract is empty string"
+          },
+          {
+            "case": "unknown escaped name",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "unknown compiled name",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          }
+        ],
+        "core_commit": "cfe19e4a9cbb43119e38785759c32bb6bc33726f",
+        "snapshot_mtime_epoch": 1796481643,
+        "syntax_checks": 8,
+        "package_payloads": 9,
+        "changed_payloads": [
+          "sources_custom/hooks/systems/symbols/STATE_CODE_TO_NAME.php",
+          "sources_custom/hooks/systems/symbols/STATE_NAME_TO_CODE.php"
+        ],
+        "package_sha256": "51cd8761c25d51eb6f697ed2bb2da36a00f07bcb98bcbffe54a0a35ce3e82b37",
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 2348,
+        "cases": 83,
+        "failures": [],
+        "source_us_entries": 51,
+        "source_uk_regions": 12,
+        "source_country_entries": 253,
+        "limits": "Actual registry/US/UK tables/lookup helpers/location override/address installer/state hooks and native Core Tempcode/compiler/symbol dispatcher/escaping/country-list initializer/helpers. Named request/country/member/state CPF/form grouping/field creation/config/language/loader/PCRE services. All field creation captured; no real profiles/schema/DB/GeoIP/region-targeting access/CMS/bootstrap/override-loader/install/FPM/browser/security/visual/geographic/ISO accuracy or migration acceptance. Existing US missing-state null behavior, UK integration gap, arbitrary state/request overrides, Alaska whitespace and field/data policies preserved #245.",
+        "baseline_failures": [
+          {
+            "case": "unknown direct code",
+            "error": "RuntimeException: unknown symbol contract is empty string"
+          },
+          {
+            "case": "unknown escaped code",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "unknown compiled code",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "unknown direct name",
+            "error": "RuntimeException: unknown symbol contract is empty string"
+          },
+          {
+            "case": "unknown escaped name",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "unknown compiled name",
+            "error": "ErrorException: rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated"
+          }
+        ],
+        "core_commit": "cfe19e4a9cbb43119e38785759c32bb6bc33726f",
+        "snapshot_mtime_epoch": 1796481643,
+        "syntax_checks": 8,
+        "package_payloads": 9,
+        "changed_payloads": [
+          "sources_custom/hooks/systems/symbols/STATE_CODE_TO_NAME.php",
+          "sources_custom/hooks/systems/symbols/STATE_NAME_TO_CODE.php"
+        ],
+        "package_sha256": "51cd8761c25d51eb6f697ed2bb2da36a00f07bcb98bcbffe54a0a35ce3e82b37",
+        "published": false
+      }
+    ],
+    "full_candidate": {
+      "addons": 101,
+      "payloads": 4737,
+      "selection_tests": 6,
+      "catalogue_sha256": "370e3e98a1bb897285fa176ea573ae019f65e0359ce50948fa25f595232d5da1",
+      "signed": false
+    },
+    "package_payloads": 9,
+    "package_sha256": "51cd8761c25d51eb6f697ed2bb2da36a00f07bcb98bcbffe54a0a35ce3e82b37",
+    "superseded_run": {
+      "run_id": 47531671333,
+      "accepted": false,
+      "reason": "Fixture assumed country options were unique across continents, although Core places CY in two lists, and omitted the captured cns language loader. Compare source multiplicities and add named loader; no additional production/data changes."
+    }
+  },
+  "scope": {
+    "actual_source_us_entries": 51,
+    "actual_source_uk_regions": 12,
+    "core_unique_country_entries": 253,
+    "core_continent_country_placements": 254,
+    "dataset_accuracy_verified": false,
+    "real_cpf_field_creation": false,
+    "real_profile_changes": false
+  },
+  "limits": "Actual registry/US/UK tables/lookup helpers/location override/address installer/state hooks and native Core Tempcode/compiler/symbol dispatcher/escaping/country-list initializer/helpers. Named request/country/member/state CPF/form grouping/field creation/config/language/loader/PCRE services. All field creation captured; no real profiles/schema/DB/GeoIP/region-targeting access/CMS/bootstrap/override-loader/install/FPM/browser/security/visual/geographic/ISO accuracy or migration acceptance. Existing US missing-state null behavior, UK integration gap, arbitrary state/request overrides, Alaska whitespace and field/data policies preserved #245.",
+  "preserved_behavior": "Low-level unknown state lookups retain nullable API; only symbol outputs normalize null. US missing-state/guest returns null, arbitrary state/keep_region overrides, stored Alaska trailing space, UK integration gap and Core repeated CY placements remain unchanged #245. Core country map/data not geographic certification.",
+  "publication": {
+    "reviewed_addons": 101,
+    "reviewed_payloads": 4737,
+    "production_php_paths_pending": 77,
+    "selection_additions_pending": 76,
+    "signed": false,
+    "alpha26_assets_unchanged": true
+  },
+  "next_untested_addon": "youtube_channel_integration_block",
+  "operations": "No VPS/profiles/fields/schema/DB/user-data/configuration/deletion/deployment/release/signing/alpha.26 changes. All owner exclusions including Workflows enforced. Existing RSA fixtures pass this run; earlier intermittent failures #188 remain unexplained, no crypto fix."
+}

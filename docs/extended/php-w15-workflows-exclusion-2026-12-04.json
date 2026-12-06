@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-04",
+  "addon": "workflows",
+  "audit_issue": 244,
+  "repair_replacement_issue": 243,
+  "status": "owner_excluded_pending_repair_or_replacement",
+  "compatibility_accepted": false,
+  "owner_approval": "User explicitly approved excluding Workflows from Extended and Extended Hub pending repair or replacement.",
+  "changed_addon_payloads": [],
+  "verification": {
+    "core_commit": "65793136b68759efc897646cac82a97a2a38cd6f",
+    "hub_commit": "00ebb6465f696c02d98cba28701de1c9f92ace08",
+    "hub_merge_commit": "2e7daf14e62b9be6d578688e14d75f0989b77f17",
+    "hub_pr": 106,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47438590221",
+    "trigger": "automatic PR; full matrix; initial attempt",
+    "conclusion": "success_for_publication_guards_and_diagnostics",
+    "policy_package_selection_methods_per_runtime": 47,
+    "method_invocations_total": 188,
+    "excluded_registered_payloads": 18,
+    "core_export_fixture_processes_total": 12,
+    "diagnostic_assertions_total": 336,
+    "diagnostic_fixture_cases_total": 108,
+    "diagnostic_observations_total": 24,
+    "source_probe_syntax_checks_total": 56,
+    "transformed_source_syntax_checks_total": 12,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 84,
+        "cases": 27,
+        "harness_failures": [],
+        "observed_defect_cases": 6,
+        "publication_rejected": true,
+        "package_built": false,
+        "core_export_fixture_processes": 3,
+        "syntax_checks": 14,
+        "transformed_syntax": [
+          {
+            "path": "cms_pages_modules_cms_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-teqd59xh/cms_pages_modules_cms_galleries.php\n"
+          },
+          {
+            "path": "site_pages_modules_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-teqd59xh/site_pages_modules_galleries.php\n"
+          },
+          {
+            "path": "sources_galleries2.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-teqd59xh/sources_galleries2.php\n"
+          }
+        ],
+        "source_sha256": {
+          "themes/default/images_custom/icons/24x24/menu/workflows.png": "2eeb65ccf75bd47704951c26b56854ddb1e3cf360ca3b78ab517e76bf6addcd8",
+          "themes/default/images_custom/icons/48x48/menu/workflows.png": "ba8a255af4731ac443fcf9bb00c6117c6ef625a69f1976010669aac458a000bc",
+          "sources_custom/hooks/systems/addon_registry/workflows.php": "84066f49fd407620fe12f7fb9e0deb11c321b8fbda53c66be8decac1dca8d38a",
+          "sources_custom/hooks/systems/notifications/workflow_step.php": "a0d8ef2972c7a2ccd7bd75cadc3ef2004ec0dd8a75e24e096aeacb68eae0050e",
+          "lang_custom/EN/workflows.ini": "cde09b4f3988aea2dd1da3c64cf5fb10c0cc84e9f414d93f4e202d3ca3da7a62",
+          "cms/pages/modules_custom/cms_galleries.php": "dbd11760e5b19c67582145eb95d41fbbab25c985d10071b0d24087b775fdc8e0",
+          "adminzone/pages/modules_custom/admin_workflow.php": "931f50efc6130ab156d00f442010272a394df440e6539afe5cc760ec903f54d5",
+          "sources_custom/workflows.php": "98706fd9d0ca32dbdac9e13e8a7cbae713d3018dc62272820317b83f8829fd60",
+          "sources_custom/workflows2.php": "50c632bb1fe7d9ef96678f1a365357092c5c7c5c80b9f9335403e7c6d04e853a",
+          "sources_custom/galleries2.php": "cbc9ecf9b50dbf9b61f875e7e9dd577c8119751cb9e00b0a5a629bef01cc9f64",
+          "sources_custom/form_templates.php": "357092547d954078b076de0e0a4c1b9bef2aec63572ec88cbbb913a99b8c440a",
+          "sources_custom/hooks/systems/page_groupings/workflows.php": "22977c3b6826b651d5b981e2f8fa4ffc3ab30ff2a78984867a82a81c7158ea93",
+          "sources_custom/hooks/modules/admin_unvalidated/images.php": "1c96ce9188eec3a89aaaca9628badabe306d0bfa42fd0839431c28c18db7c126",
+          "sources_custom/hooks/modules/admin_unvalidated/videos.php": "18c0eb3671f596d93d861b92908d48c27ede4780907e1cac0f077b12509dac93",
+          "themes/default/templates_custom/FORM_SCREEN_INPUT_VARIOUS_TICKS.tpl": "f3e619ee7e93a862d89855fcd15044df535ed559c972c74712a0852ce2db71a0",
+          "site/pages/modules_custom/galleries.php": "7e4a9f152a505c52c064ac3dbc378b1526b038faca7f7722d0bb36b952914583",
+          "adminzone/pages/modules_custom/admin_unvalidated.php": "3a1636342d0b2487d9249a31ba1aa80bdb9fb40aa95f78cbfaed8241715daffc",
+          "themes/default/templates_custom/WORKFLOW_BOX.tpl": "66f510509ad4c9c5c6ddeed3141463abc030a9caffb5c3c20970db613856224f"
+        }
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 84,
+        "cases": 27,
+        "harness_failures": [],
+        "observed_defect_cases": 6,
+        "publication_rejected": true,
+        "package_built": false,
+        "core_export_fixture_processes": 3,
+        "syntax_checks": 14,
+        "transformed_syntax": [
+          {
+            "path": "cms_pages_modules_cms_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-7powh7eb/cms_pages_modules_cms_galleries.php\n"
+          },
+          {
+            "path": "site_pages_modules_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-7powh7eb/site_pages_modules_galleries.php\n"
+          },
+          {
+            "path": "sources_galleries2.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-7powh7eb/sources_galleries2.php\n"
+          }
+        ],
+        "source_sha256": {
+          "themes/default/images_custom/icons/24x24/menu/workflows.png": "2eeb65ccf75bd47704951c26b56854ddb1e3cf360ca3b78ab517e76bf6addcd8",
+          "themes/default/images_custom/icons/48x48/menu/workflows.png": "ba8a255af4731ac443fcf9bb00c6117c6ef625a69f1976010669aac458a000bc",
+          "sources_custom/hooks/systems/addon_registry/workflows.php": "84066f49fd407620fe12f7fb9e0deb11c321b8fbda53c66be8decac1dca8d38a",
+          "sources_custom/hooks/systems/notifications/workflow_step.php": "a0d8ef2972c7a2ccd7bd75cadc3ef2004ec0dd8a75e24e096aeacb68eae0050e",
+          "lang_custom/EN/workflows.ini": "cde09b4f3988aea2dd1da3c64cf5fb10c0cc84e9f414d93f4e202d3ca3da7a62",
+          "cms/pages/modules_custom/cms_galleries.php": "dbd11760e5b19c67582145eb95d41fbbab25c985d10071b0d24087b775fdc8e0",
+          "adminzone/pages/modules_custom/admin_workflow.php": "931f50efc6130ab156d00f442010272a394df440e6539afe5cc760ec903f54d5",
+          "sources_custom/workflows.php": "98706fd9d0ca32dbdac9e13e8a7cbae713d3018dc62272820317b83f8829fd60",
+          "sources_custom/workflows2.php": "50c632bb1fe7d9ef96678f1a365357092c5c7c5c80b9f9335403e7c6d04e853a",
+          "sources_custom/galleries2.php": "cbc9ecf9b50dbf9b61f875e7e9dd577c8119751cb9e00b0a5a629bef01cc9f64",
+          "sources_custom/form_templates.php": "357092547d954078b076de0e0a4c1b9bef2aec63572ec88cbbb913a99b8c440a",
+          "sources_custom/hooks/systems/page_groupings/workflows.php": "22977c3b6826b651d5b981e2f8fa4ffc3ab30ff2a78984867a82a81c7158ea93",
+          "sources_custom/hooks/modules/admin_unvalidated/images.php": "1c96ce9188eec3a89aaaca9628badabe306d0bfa42fd0839431c28c18db7c126",
+          "sources_custom/hooks/modules/admin_unvalidated/videos.php": "18c0eb3671f596d93d861b92908d48c27ede4780907e1cac0f077b12509dac93",
+          "themes/default/templates_custom/FORM_SCREEN_INPUT_VARIOUS_TICKS.tpl": "f3e619ee7e93a862d89855fcd15044df535ed559c972c74712a0852ce2db71a0",
+          "site/pages/modules_custom/galleries.php": "7e4a9f152a505c52c064ac3dbc378b1526b038faca7f7722d0bb36b952914583",
+          "adminzone/pages/modules_custom/admin_unvalidated.php": "3a1636342d0b2487d9249a31ba1aa80bdb9fb40aa95f78cbfaed8241715daffc",
+          "themes/default/templates_custom/WORKFLOW_BOX.tpl": "66f510509ad4c9c5c6ddeed3141463abc030a9caffb5c3c20970db613856224f"
+        }
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 84,
+        "cases": 27,
+        "harness_failures": [],
+        "observed_defect_cases": 6,
+        "publication_rejected": true,
+        "package_built": false,
+        "core_export_fixture_processes": 3,
+        "syntax_checks": 14,
+        "transformed_syntax": [
+          {
+            "path": "cms_pages_modules_cms_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-3dvlr3n6/cms_pages_modules_cms_galleries.php\n"
+          },
+          {
+            "path": "site_pages_modules_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-3dvlr3n6/site_pages_modules_galleries.php\n"
+          },
+          {
+            "path": "sources_galleries2.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-3dvlr3n6/sources_galleries2.php\n"
+          }
+        ],
+        "source_sha256": {
+          "themes/default/images_custom/icons/24x24/menu/workflows.png": "2eeb65ccf75bd47704951c26b56854ddb1e3cf360ca3b78ab517e76bf6addcd8",
+          "themes/default/images_custom/icons/48x48/menu/workflows.png": "ba8a255af4731ac443fcf9bb00c6117c6ef625a69f1976010669aac458a000bc",
+          "sources_custom/hooks/systems/addon_registry/workflows.php": "84066f49fd407620fe12f7fb9e0deb11c321b8fbda53c66be8decac1dca8d38a",
+          "sources_custom/hooks/systems/notifications/workflow_step.php": "a0d8ef2972c7a2ccd7bd75cadc3ef2004ec0dd8a75e24e096aeacb68eae0050e",
+          "lang_custom/EN/workflows.ini": "cde09b4f3988aea2dd1da3c64cf5fb10c0cc84e9f414d93f4e202d3ca3da7a62",
+          "cms/pages/modules_custom/cms_galleries.php": "dbd11760e5b19c67582145eb95d41fbbab25c985d10071b0d24087b775fdc8e0",
+          "adminzone/pages/modules_custom/admin_workflow.php": "931f50efc6130ab156d00f442010272a394df440e6539afe5cc760ec903f54d5",
+          "sources_custom/workflows.php": "98706fd9d0ca32dbdac9e13e8a7cbae713d3018dc62272820317b83f8829fd60",
+          "sources_custom/workflows2.php": "50c632bb1fe7d9ef96678f1a365357092c5c7c5c80b9f9335403e7c6d04e853a",
+          "sources_custom/galleries2.php": "cbc9ecf9b50dbf9b61f875e7e9dd577c8119751cb9e00b0a5a629bef01cc9f64",
+          "sources_custom/form_templates.php": "357092547d954078b076de0e0a4c1b9bef2aec63572ec88cbbb913a99b8c440a",
+          "sources_custom/hooks/systems/page_groupings/workflows.php": "22977c3b6826b651d5b981e2f8fa4ffc3ab30ff2a78984867a82a81c7158ea93",
+          "sources_custom/hooks/modules/admin_unvalidated/images.php": "1c96ce9188eec3a89aaaca9628badabe306d0bfa42fd0839431c28c18db7c126",
+          "sources_custom/hooks/modules/admin_unvalidated/videos.php": "18c0eb3671f596d93d861b92908d48c27ede4780907e1cac0f077b12509dac93",
+          "themes/default/templates_custom/FORM_SCREEN_INPUT_VARIOUS_TICKS.tpl": "f3e619ee7e93a862d89855fcd15044df535ed559c972c74712a0852ce2db71a0",
+          "site/pages/modules_custom/galleries.php": "7e4a9f152a505c52c064ac3dbc378b1526b038faca7f7722d0bb36b952914583",
+          "adminzone/pages/modules_custom/admin_unvalidated.php": "3a1636342d0b2487d9249a31ba1aa80bdb9fb40aa95f78cbfaed8241715daffc",
+          "themes/default/templates_custom/WORKFLOW_BOX.tpl": "66f510509ad4c9c5c6ddeed3141463abc030a9caffb5c3c20970db613856224f"
+        }
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 84,
+        "cases": 27,
+        "harness_failures": [],
+        "observed_defect_cases": 6,
+        "publication_rejected": true,
+        "package_built": false,
+        "core_export_fixture_processes": 3,
+        "syntax_checks": 14,
+        "transformed_syntax": [
+          {
+            "path": "cms_pages_modules_cms_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-orudng86/cms_pages_modules_cms_galleries.php\n"
+          },
+          {
+            "path": "site_pages_modules_galleries.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-orudng86/site_pages_modules_galleries.php\n"
+          },
+          {
+            "path": "sources_galleries2.php",
+            "syntax_ok": true,
+            "diagnostic": "No syntax errors detected in /tmp/workflows-transforms-orudng86/sources_galleries2.php\n"
+          }
+        ],
+        "source_sha256": {
+          "themes/default/images_custom/icons/24x24/menu/workflows.png": "2eeb65ccf75bd47704951c26b56854ddb1e3cf360ca3b78ab517e76bf6addcd8",
+          "themes/default/images_custom/icons/48x48/menu/workflows.png": "ba8a255af4731ac443fcf9bb00c6117c6ef625a69f1976010669aac458a000bc",
+          "sources_custom/hooks/systems/addon_registry/workflows.php": "84066f49fd407620fe12f7fb9e0deb11c321b8fbda53c66be8decac1dca8d38a",
+          "sources_custom/hooks/systems/notifications/workflow_step.php": "a0d8ef2972c7a2ccd7bd75cadc3ef2004ec0dd8a75e24e096aeacb68eae0050e",
+          "lang_custom/EN/workflows.ini": "cde09b4f3988aea2dd1da3c64cf5fb10c0cc84e9f414d93f4e202d3ca3da7a62",
+          "cms/pages/modules_custom/cms_galleries.php": "dbd11760e5b19c67582145eb95d41fbbab25c985d10071b0d24087b775fdc8e0",
+          "adminzone/pages/modules_custom/admin_workflow.php": "931f50efc6130ab156d00f442010272a394df440e6539afe5cc760ec903f54d5",
+          "sources_custom/workflows.php": "98706fd9d0ca32dbdac9e13e8a7cbae713d3018dc62272820317b83f8829fd60",
+          "sources_custom/workflows2.php": "50c632bb1fe7d9ef96678f1a365357092c5c7c5c80b9f9335403e7c6d04e853a",
+          "sources_custom/galleries2.php": "cbc9ecf9b50dbf9b61f875e7e9dd577c8119751cb9e00b0a5a629bef01cc9f64",
+          "sources_custom/form_templates.php": "357092547d954078b076de0e0a4c1b9bef2aec63572ec88cbbb913a99b8c440a",
+          "sources_custom/hooks/systems/page_groupings/workflows.php": "22977c3b6826b651d5b981e2f8fa4ffc3ab30ff2a78984867a82a81c7158ea93",
+          "sources_custom/hooks/modules/admin_unvalidated/images.php": "1c96ce9188eec3a89aaaca9628badabe306d0bfa42fd0839431c28c18db7c126",
+          "sources_custom/hooks/modules/admin_unvalidated/videos.php": "18c0eb3671f596d93d861b92908d48c27ede4780907e1cac0f077b12509dac93",
+          "themes/default/templates_custom/FORM_SCREEN_INPUT_VARIOUS_TICKS.tpl": "f3e619ee7e93a862d89855fcd15044df535ed559c972c74712a0852ce2db71a0",
+          "site/pages/modules_custom/galleries.php": "7e4a9f152a505c52c064ac3dbc378b1526b038faca7f7722d0bb36b952914583",
+          "adminzone/pages/modules_custom/admin_unvalidated.php": "3a1636342d0b2487d9249a31ba1aa80bdb9fb40aa95f78cbfaed8241715daffc",
+          "themes/default/templates_custom/WORKFLOW_BOX.tpl": "66f510509ad4c9c5c6ddeed3141463abc030a9caffb5c3c20970db613856224f"
+        }
+      }
+    ],
+    "full_candidate": {
+      "addons": 100,
+      "payloads": 4728,
+      "selection_tests": 6,
+      "catalogue_sha256": "43ca077d1a2fa6c96fb1d9f785800ee91a335b1fd20151202f4e60da82136589",
+      "signed": false
+    }
+  },
+  "scope": {
+    "excluded_payloads": [
+      "themes/default/images_custom/icons/24x24/menu/workflows.png",
+      "themes/default/images_custom/icons/48x48/menu/workflows.png",
+      "sources_custom/hooks/systems/addon_registry/workflows.php",
+      "sources_custom/hooks/systems/notifications/workflow_step.php",
+      "lang_custom/EN/workflows.ini",
+      "cms/pages/modules_custom/cms_galleries.php",
+      "adminzone/pages/modules_custom/admin_workflow.php",
+      "sources_custom/workflows.php",
+      "sources_custom/workflows2.php",
+      "sources_custom/galleries2.php",
+      "sources_custom/form_templates.php",
+      "sources_custom/hooks/systems/page_groupings/workflows.php",
+      "sources_custom/hooks/modules/admin_unvalidated/images.php",
+      "sources_custom/hooks/modules/admin_unvalidated/videos.php",
+      "themes/default/templates_custom/FORM_SCREEN_INPUT_VARIOUS_TICKS.tpl",
+      "site/pages/modules_custom/galleries.php",
+      "adminzone/pages/modules_custom/admin_unvalidated.php",
+      "themes/default/templates_custom/WORKFLOW_BOX.tpl"
+    ],
+    "reviewed_selected_payload_overlaps": [],
+    "preserved_core_fallbacks": [
+      "sources/form_templates.php",
+      "sources/galleries2.php",
+      "cms/pages/modules/cms_galleries.php",
+      "site/pages/modules/galleries.php",
+      "adminzone/pages/modules/admin_unvalidated.php",
+      "sources/hooks/modules/admin_unvalidated/images.php",
+      "sources/hooks/modules/admin_unvalidated/videos.php",
+      "themes/default/templates/FORM_SCREEN_INPUT_VARIOUS_TICKS.tpl"
+    ],
+    "shared_spanish_translation_allowed": "lang_custom/ES/workflows.ini remains owned by reviewed language pack; historical source/translations retained.",
+    "guards": [
+      "Core explicit/automatic addon export",
+      "Hub explicit/mixed/automatic addon publication",
+      "reviewed selection",
+      "installer inventory",
+      "release staging",
+      "release packages",
+      "package verification"
+    ]
+  },
+  "limits": "Actual unmodified addon helpers/forms/registry/admin and unvalidated declarations, real Core CRUD/notification parents and override API/exact replacement helper against actual Core gallery sources. Native PHP strings/arrays only. All DB/schema/approval/validation/deletion/language/notification/member/form/redirect services captured; no SQL or real users/content/approvals/definition changes. Successful transformed source syntax checked separately, never gallery-executed. No real CMS/bootstrap/override-loader/Tempcode/install/FPM/browser/authorization/security/exploitability/visual/lifecycle acceptance. Diagnostic defects require #243 review; owner excluded pending repair/replacement; no production fixes or selection addition.",
+  "diagnostic_reference": "php-w15-workflows-diagnostic-2026-12-04.json retains prior diagnostic observations and harness correction; publication rejection is not compatibility acceptance.",
+  "publication": {
+    "reviewed_addons": 100,
+    "reviewed_payloads": 4728,
+    "production_php_paths_pending": 75,
+    "selection_additions_pending": 75,
+    "signed": false,
+    "workflows_archive_built": false,
+    "alpha26_assets_unchanged": true
+  },
+  "next_untested_addon": "world_regions",
+  "operations": "No VPS/installed addon uninstall/real workflow definitions, approvals/status/content/gallery/member/configuration/schema/user-data deletion/deployment/release/signing/alpha.26 changes. All owner exclusions enforced. RSA fixtures pass this run but earlier intermittent failures #188 remain unexplained; no crypto fix."
+}

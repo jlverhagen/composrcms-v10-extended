@@ -26,6 +26,9 @@ class Hook_cron_stealr
         if (!addon_installed('stealr')) {
             return;
         }
+        if ((get_forum_type() != 'cns') || (!isset($GLOBALS['FORUM_DB'])) || (!addon_installed('points'))) {
+            return;
+        }
 
         require_code('points');
         require_lang('stealr');
@@ -43,6 +46,9 @@ class Hook_cron_stealr
 
         $_victim_count = get_option('stealr_number', true);
         $victim_count = empty($_victim_count) ? 1 : intval($_victim_count);
+        if ($victim_count <= 0) {
+            return;
+        }
 
         $_points_to_steal = get_option('stealr_points', true);
         $points_to_steal = empty($_points_to_steal) ? 10 : intval($_points_to_steal);
@@ -112,6 +118,9 @@ class Hook_cron_stealr
                 }
                 $sql .= ' ORDER BY ' . db_function('RAND');
                 $random_members = $GLOBALS['FORUM_DB']->query($sql, $victim_count, null, true);
+                if (!is_array($random_members)) {
+                    break;
+                }
 
                 $victim_count = (count($random_members) > $victim_count) ? $victim_count : count($random_members);
 
@@ -131,9 +140,14 @@ class Hook_cron_stealr
                 $group = empty($group) ? 'Member' : $group;
                 $groups = $GLOBALS['FORUM_DRIVER']->get_usergroup_list();
                 $group_id = null;
-                foreach ($groups as $id => $_group) {
-                    if ($group == $_group) {
-                        $group_id = $id;
+                if ((is_numeric($group)) && (isset($groups[intval($group)]))) {
+                    $group_id = intval($group);
+                }
+                if ($group_id === null) {
+                    foreach ($groups as $id => $_group) {
+                        if ($group == $_group) {
+                            $group_id = $id;
+                        }
                     }
                 }
                 if ($group_id === null) {
@@ -144,6 +158,9 @@ class Hook_cron_stealr
                 $members = cns_get_group_members_raw($group_id);
 
                 $victim_count = (count($members) > $victim_count) ? $victim_count : count($members);
+                if ($victim_count <= 0) {
+                    break;
+                }
 
                 $members_to_steal_ids = array_rand($members, $victim_count);
                 if ($victim_count == 1) {

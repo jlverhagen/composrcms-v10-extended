@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-30",
+  "addon": "calendar_from_6am",
+  "issue": 121,
+  "status": "bounded_native_cms_tempcode_php_pass_no_source_change",
+  "source_base": "1d72eb9b493bd3e2cf23999ee6be48381d53f2b6",
+  "test_commit": "e7b7ef9a5da10ab328ebc70f9723afccf9bdfab6",
+  "production_source_changes": 0,
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "cli",
+    "strict": "E_ALL after installed CMS bootstrap/shared dates language load; reportable diagnostics throw",
+    "assertions_per_runtime": 46,
+    "assertions_total": 184,
+    "template_cases_per_runtime": 27,
+    "template_cases_total": 108,
+    "final_output": "valid pass JSON for all four",
+    "stderr": "empty all four",
+    "diagnostics": [],
+    "production_php_linted_per_runtime": 1,
+    "test_php_linted_per_runtime": 1,
+    "total_syntax_checks": 8,
+    "test": "docs/extended/probes/calendar-from-6am-native.php",
+    "test_sha256": "cf302fa3505fcef1dc7acb3b7d124f3d7635751855835e0cf2eda213bd2fdba1",
+    "method": "Real installed CMS bootstrap, template_to_tempcode/bind/evaluate, symbols and escaping; four audited override templates compiled directly from checkout. Synthetic cell/hour/date-link data; no CMS Tempcode adapters or addon template installation.",
+    "coverage": [
+      "Registry/dependency/permissions and all five payloads",
+      "Day/week row boundaries at0,1,5,6,12,23,24,25",
+      "Overnight image/event marker and rowspan2/24 retained",
+      "Continuation state and day/week wrapper resets",
+      "Empty day, populated day/week and seven escaped date URLs"
+    ],
+    "site_closed": "1 in all four native CLI passes",
+    "templates_installed": false
+  },
+  "package": {
+    "archives": 4,
+    "payload_files_per_archive": 5,
+    "all_source_bytes_match": true,
+    "identical_bytes_all_four": true,
+    "tar_sha256": "a7195e3809ee32b8506caac40af63c949d1b5252532b9ba386e925a3d184ee9a"
+  },
+  "startup_limitations": [
+    {
+      "attempt": "ordinary terminal account",
+      "result": "chdir/require permission denied before addon test; sudo noninteractive required a password",
+      "addon_failure": false
+    },
+    {
+      "attempt": "existing Webmin command shell as site owner",
+      "result": "Initial harness requested absent Calendar language file. Corrected harness loads shared dates language actually used by templates; four final native passes clean.",
+      "addon_failure": false
+    },
+    {
+      "attempt": "fresh direct Webmin tab",
+      "result": "Webmin referer warning; tab abandoned. Normal internal navigation/existing authenticated command shell used; no security setting changed.",
+      "addon_failure": false
+    }
+  ],
+  "preservation": {
+    "initial_checkout": "/var/tmp/w15-calendar-six-1130",
+    "final_checkout": "/var/tmp/w15-calendar-six-final-1130",
+    "results": "/var/tmp/w15-calendar-six-results-1130",
+    "fixtures_retained": true,
+    "previous_checkouts_reset": false,
+    "addon_installed": false,
+    "event_rows_created": 0,
+    "source_templates_replaced": 0,
+    "security_settings_changed": false,
+    "published_release_changed": false
+  },
+  "security": "No new apparent security issue demonstrated by template fixtures; not a full authorization/security audit.",
+  "limits": [
+    "Real CMS Tempcode execution on CLI only, with synthetic data; no installed Calendar addon/event database workflow or FPM/browser rendering claim.",
+    "The Calendar dependency is absent on site; bootstrap/shared-date template fixtures do not establish full addon installation or page routing.",
+    "Strict diagnostics apply after CMS bootstrap, not blanket site bootstrap acceptance.",
+    "Week start/mobile behavior uses current site environment; not every mobile/theme/week-start permutation.",
+    "Site closed flag rechecked; installed release bytes/FPM version not freshly established by these CLI runs."
+  ],
+  "next_untested_registry_addon": "challengr",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "e7b7ef9a5da10ab328ebc70f9723afccf9bdfab6",
+    "hub_tested_commit": "71b1745fe0dfcbefd7b0ac9e2384702eddf27034",
+    "hub_main_and_audit": "d1a94a80aae1fc0a4507a1459ec44abc326ddf4c",
+    "pull_request": 28,
+    "reviewed_addons": 41,
+    "matching_source_payloads": 1851,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "7d1377ea9590150bfbf3ec9e4c0a8825f722b1bfe2de4e0b8700460cc0f7c35a",
+    "stage": "/var/tmp/w15-calendar-six-results-1130/reviewed41",
+    "published": false
+  }
+}

@@ -31,7 +31,8 @@ class Hook_page_groupings_referrals
 
         $path = get_custom_file_base() . '/text_custom/referrals.txt';
         if (is_file($path)) {
-            $ini_file = parse_ini_file($path, true);
+            require_code('referrals');
+            $ini_file = get_referral_schemes();
 
             foreach ($ini_file as $ini_file_section_name => $ini_file_section) {
                 if ($ini_file_section_name != 'global') {

@@ -1,0 +1,738 @@
+{
+  "addon": "purrrr",
+  "date": "2026-12-02",
+  "issue": 197,
+  "functional_followup": 196,
+  "source_checkpoint": "09140dc5cfa77a07f600b0f490d3db1549f711f7",
+  "verified_source_commit": "5c005bb87ccb44983f9cce176cc2591a5333db28",
+  "status": "bounded_php_installer_core_helper_native_headers_decode_package_pass",
+  "source_files_changed": 0,
+  "production_source_unchanged": true,
+  "payload_inventory": {
+    "php_registry": 1,
+    "empty_indexes": 2,
+    "jpeg_originals": 40,
+    "jpeg_thumbnails": 40,
+    "total": 83,
+    "total_bytes": 1830885
+  },
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "assertions": 24648,
+  "cases": 76,
+  "syntax_checks": 12,
+  "syntax_scope": "Registry, probe and actual Core sources_custom/iotds2.php: three per runtime.",
+  "native_image_headers": 320,
+  "pillow_version": "11.1.0",
+  "jpeg_decodes_per_job": 80,
+  "total_jpeg_decodes": 320,
+  "decoding_hashes_equal_across_four_jobs": true,
+  "reference_images": [
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-basement-cat-has-pink-sheets.jpg",
+      "width": 500,
+      "height": 374,
+      "sha256": "ec7bbcb26c8206b76ad85a1d0205cd04e7934585c63b9bfe15844e1b151083c8",
+      "rgb_sha256": "ada1e9689ea5f3abf7d79e150daaa1dfcbf7e7ae4a3125ebad9531044781d159"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-ai-calld-jenny-craig.jpg",
+      "width": 500,
+      "height": 375,
+      "sha256": "397d49928d360467c3a963f62b0c848501bda34c2c4d06dd3736532e2d4e479d",
+      "rgb_sha256": "927d04a50b70c693e5b107dc3984333d1d9f1ce664dd75d28eff970c549150ba"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-asks-you-for-a-favor.jpg",
+      "width": 498,
+      "height": 448,
+      "sha256": "0f1c60f7e4d62b9e376524d24efa47bc3524d04349385beb3429da1332b5f481",
+      "rgb_sha256": "139a720801f1290a1900c354a80d12676b2546da4bdb9a7c17d30b93ffce2ca0"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-asks-you-to-pay-fine.jpg",
+      "width": 360,
+      "height": 270,
+      "sha256": "2449ba7a55c6e68c3d2d3aac3b9220cc93c690a8d02e1616cdffbff2def80755",
+      "rgb_sha256": "740b345cfb563482e0eab32ffbdad58dba38b61096c0e9651fa37359461ca023"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-can-poop-rainbows.jpg",
+      "width": 500,
+      "height": 374,
+      "sha256": "610c1d74821b6f84f3891019b5d1d41f055bf2d912eba9778c720df487782ec7",
+      "rgb_sha256": "350e6787da9a4df545fe81974d729fc262a9c58372f852fb0aeda1d1160b6bbe"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-comes-to-save-day.jpg",
+      "width": 500,
+      "height": 363,
+      "sha256": "d00940adfd9bcfe6c945ccf8e8b4bb1d3a8fa58ad5e3ec53300166fea709c259",
+      "rgb_sha256": "0b5aba7c437beda5ad8fb0dc1f7fb0fe6c87da92aab6f570df0156ab0acfe1d3"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-decides-what-to-do.jpg",
+      "width": 500,
+      "height": 375,
+      "sha256": "d65e546b8df206ae66746bb213b6adf07096084cb86a6e485107338c6c5d9522",
+      "rgb_sha256": "5af4d8b45a9dc64671304f93a997d4b80c7cd598c02022016a5d8d40f21663ff"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-does-math.jpg",
+      "width": 500,
+      "height": 374,
+      "sha256": "287b80860be30f00d65232662214182fbf892f9a566a896e54d9a375c4b4909f",
+      "rgb_sha256": "e27ff48ea0a3f2833ef1ce8a597088fa6367e9c3af3ff41c8bc98f9b8342aa9d"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-does-not-see-your-point.jpg",
+      "width": 500,
+      "height": 374,
+      "sha256": "47ea5f63dd0615ebd9fc28f9de4ef37427b9bb8ecbcc9487ca34eeb32fcd389a",
+      "rgb_sha256": "b753d9d13c91c297561554ee53a736aa7f1df573d1fe0094d33918e2e742ea93"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-eyes-steak.jpg",
+      "width": 500,
+      "height": 374,
+      "sha256": "777f7d8c4e070cc59ca4b24d475f037466b886185c78d3736f637855b9ab085d",
+      "rgb_sha256": "aba499458b512e2474d37b032402e4c6606fa897c6a34d2e630faf8751047f0c"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-has-a-beatle.jpg",
+      "width": 450,
+      "height": 563,
+      "sha256": "74943f01fc1ff19b5f667cafe1a39dba4070cdd89eb67e618a2229d710bb8214",
+      "rgb_sha256": "de1f3633c1e098b0ab6798acb96299bd55f2b5569e227c98ad2548f03eb80a2d"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-has-a-close-encounter.jpg",
+      "width": 382,
+      "height": 512,
+      "sha256": "1278b7c2be7d7771f77ad57f6774b24a4c297551dac79e5695370475fef03cef",
+      "rgb_sha256": "90872d199455504439450a29cda546bc7526afc8c1d7b8b1c69ba38e61c9b48f"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-has-had-fun.jpg",
+      "width": 500,
+      "height": 375,
+      "sha256": "6076e4d54890b2c71055f0ba22e55e8590e0820ee701752350a0ef96cea1f79b",
+      "rgb_sha256": "0e79f012f6c4067700a057502e5218e87a491d8e738c91ddacc4bd8a471ed13e"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-has-trophy-wife.jpg",
+      "width": 500,
+      "height": 366,
+      "sha256": "ed821a0c0801c4e606ca887d6d3b552261c18a7ec186411232aa03acc0e99f9e",
+      "rgb_sha256": "52495eff9eabb5e1d2f8dbd226909e97b9c281dd0b54e5dc968a03b6a80f48f6"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-hates-your-tablecloth.jpg",
+      "width": 500,
+      "height": 374,
+      "sha256": "3ed5cea7cedcc6a83b0c28d93d9560b94214e76a9955b1fc33d11aa14ca89f98",
+      "rgb_sha256": "38c4cc7cf36bcc95b51e000d7df7e37b3d0bf404584c029395a88401d32087c3"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-is-a-doctor.jpg",
+      "width": 305,
+      "height": 450,
+      "sha256": "512bc9a0feb6ddcaf106807c88b9fa0efab6b87417ce43b790b3d9dff440e057",
+      "rgb_sha256": "1a9be4260b1322f63d14600162002094a1f8d41df9ac8e3fbf5f1a8148c79b6d"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-is-a-hoarder.jpg",
+      "width": 500,
+      "height": 374,
+      "sha256": "d91a52918875152a69c080a38f528d3ed94fc2d6b55b2df4d82c9a2f71816e1b",
+      "rgb_sha256": "095217c2500a9e939d115bfbaf0fc375ee8c1e0b472821455c33e20740b4fa3f"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-is-a-people-lady.jpg",
+      "width": 342,
+      "height": 512,
+      "sha256": "4fd299bfbfb06833090f38c25c8de23dee75541801f900f9acc5a5795db9a713",
+      "rgb_sha256": "56cea30940969984ed0ff947d62cc94bbd20031233900d4796c155e5d615ca21"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-is-on-steroids.jpg",
+      "width": 492,
+      "height": 472,
+      "sha256": "f23996ba50887435278ee085f79fadbc4c128d276eb5c2015c2291ac446d86d3",
+      "rgb_sha256": "685394f1918acf78d755e8177e3df837a6c9bd489d74e668613837721b315f8e"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-is-stuck-in-drawer.jpg",
+      "width": 500,
+      "height": 375,
+      "sha256": "c7d44e4e36421d2774ebdffdf73a2293195e393f3b2ab7580888130da323a3c8",
+      "rgb_sha256": "a1bbde4ffeb5bb68594d4e8b8ff78bc55802118cd3b07eedb486ecc935c6d4c0"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-is-very-comfortable.jpg",
+      "width": 500,
+      "height": 374,
+      "sha256": "bfdabba822899b17dca0392bd62a00b5861ca0825c4b6cf3ba4504a8909b81f7",
+      "rgb_sha256": "6bad94e06c7ab3e6158ff113c4c920359a672a873898e7902e57d8092e60559e"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-kermit-was-about.jpg",
+      "width": 500,
+      "height": 360,
+      "sha256": "bf5eee6decc12790bb50ee02015c6f1523decc92f7ae5edf33bacf32655e2b0c",
+      "rgb_sha256": "0748ccb56ab90ba4b3b6972b9c7b77a622716752c11d17a158e54025414e1989"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-looks-like-a-vase.jpg",
+      "width": 382,
+      "height": 512,
+      "sha256": "ddf7a4677660703c47ed887c2645ba6aa2db1d12a47676e1682f494dc3601abb",
+      "rgb_sha256": "6f397507b19e7e37c54939f0a2716e15fd305068c53724aad5286bf67a70ad91"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-looks-like-boots.jpg",
+      "width": 500,
+      "height": 374,
+      "sha256": "e90af27006455ddd992be241f6b8388cf554686efedbc1a532884a6e9cf7ed3c",
+      "rgb_sha256": "e7e279a65d7781b6b1a9de660426d1b615225d0780ee273db851ebb858d957cf"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-ok-captain-obvious.jpg",
+      "width": 500,
+      "height": 374,
+      "sha256": "e40ad14e8cf3c610922ff238b108e019e119fb103af0a6d9380849b46eb30487",
+      "rgb_sha256": "d6768e9a1ccd6e13f132299274f6f51fe4c8a1733a8a8398f01f30e81a7847e0"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-pounces-on-deer.jpg",
+      "width": 500,
+      "height": 374,
+      "sha256": "c86ec4125f0144a01eaf7f5f3a25393f4aae50417bbd4027db1f9aa555b68cfc",
+      "rgb_sha256": "de9cc03456c9d19886d4cc4e8d4d46f6209da3b8f01c505812c296913b6ceba9"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-sits-in-box.jpg",
+      "width": 500,
+      "height": 374,
+      "sha256": "f4dc808daa59b8ecec350d279130cc063a9a35e5953c28d54337e102ea485db1",
+      "rgb_sha256": "77016838929d865fccc97e62a090e696676f06dc959c8979624e038261f9d4bd"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-sits-on-your-laptop.jpg",
+      "width": 382,
+      "height": 512,
+      "sha256": "11577fb0f5ef5e6ebe0977b8d5cb33a09416639793aef8eb05420feb7e5d6e43",
+      "rgb_sha256": "7218555303882d242da27b06ea5ff6e11c59b344c807c28751fbc6de67861081"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-special-delivery.jpg",
+      "width": 500,
+      "height": 374,
+      "sha256": "db9411338799622aeda128b453918e2ab705a9a5220429a98613aab42d83ea93",
+      "rgb_sha256": "b6b9885724a719d171b8d396f57529a02a56d4f821c1ce9b160e2c0d982f5b3a"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cat-winks-at-you.jpg",
+      "width": 500,
+      "height": 334,
+      "sha256": "41bfcdcf6e436905f88a7390bb2e0785a84af993b075e73ac6e3fd58498d1ab1",
+      "rgb_sha256": "d2bf1dbe1c022d5f128b4c0a49416e0aba9db42cd4a1a62351e884edc67983fb"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cats-are-in-a-musical.jpg",
+      "width": 330,
+      "height": 480,
+      "sha256": "8e6a741f271e6cfaec5edcdc2fce1f07510f05df06fb060cdd5d0fd8f410f91d",
+      "rgb_sha256": "442c121938634053145d1cee43e7aa14cbf780f80ac94986889786d18b4974b2"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-cats-have-war.jpg",
+      "width": 500,
+      "height": 375,
+      "sha256": "2efc1ca8b7bb0ae32c0a75eab656d4898734fdd51a875dfcf6695df04e886129",
+      "rgb_sha256": "628497914323ce1c62c99b03c551d51cdb1180302273693f7a0718ada848a6b4"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-fish-and-cat-judge-your-outfit.jpg",
+      "width": 500,
+      "height": 388,
+      "sha256": "62bebcf7a2ec699c32bb661e162a724e934cb022f4ccbf8bf55c6f30bc67a5d5",
+      "rgb_sha256": "4bec347ec0baf1b865aac21fa3e87c26fa7aa119a25dd3c3682befa8336dacb9"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-kitten-drops-a-nickel-under-couch.jpg",
+      "width": 500,
+      "height": 375,
+      "sha256": "e407cfa34e034d18fc42bfc857eb668f62f86c108e374341952e4bd31d2feb56",
+      "rgb_sha256": "4a5ee8a5e6705b6ed9b08f217a663c283995bbbe8bde9a7c3de27f6e4b2fa7d9"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-kitten-ends-meeting2.jpg",
+      "width": 500,
+      "height": 363,
+      "sha256": "479d99c89e0f627baee5e23285a057b3746a4a9743cc4be7e0fa1267815638e2",
+      "rgb_sha256": "490704e0401e79fb6e1c6bb663d694a5bfc70c6e357c4c252145f85b7f1e3069"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-kitten-fixes-puppy.jpg",
+      "width": 500,
+      "height": 375,
+      "sha256": "f1856b0efaa873832047aac718ac93694b3c077a496bee8224ef4677725ec975",
+      "rgb_sha256": "d0e17c2098224af02c18ca55a39dfd56353c6c1d14d7ceb277b3af835f6637a1"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-kitten-tries-to-stay-neutral.jpg",
+      "width": 500,
+      "height": 332,
+      "sha256": "6a13644913ad9cb2fec53aef49788dbb6fbf44611669df7d824127685c40d01d",
+      "rgb_sha256": "ff202ef791f79696c353ea4f589686bb50c2656cae001af1ea8952e082f8a347"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-kittens-dispose-of-boyfriend.jpg",
+      "width": 500,
+      "height": 286,
+      "sha256": "7d3bcd00200c9773b3b3c7b2a05e7de54a53654e8c7c887af6b5294e7c148b50",
+      "rgb_sha256": "fd7494013d6425a6c3bd9892088c3084429c00f74560efe0736c5ab3b6ffa1f6"
+    },
+    {
+      "path": "data_custom/images/lolcats/funny-pictures-kittens-yell-at-eachother.jpg",
+      "width": 500,
+      "height": 375,
+      "sha256": "a444030b46891fa425db3a28f93df5c7f029c40ebd9cdad216e19e21f869fbea",
+      "rgb_sha256": "4cce02f6e8c9904a4a913a3518c34f754d6ffffb0d3c484f765af2b190750092"
+    },
+    {
+      "path": "data_custom/images/lolcats/ridiculous_poses_moddles.jpg",
+      "width": 500,
+      "height": 564,
+      "sha256": "5e4f42ea9be1b5d2ac8914a0bf0cc3677ac8a7c2eaed8463140795f18b717658",
+      "rgb_sha256": "559af870b112d50a0712373d65b87bcceb91130e1fc066f2cb210406cbc36f74"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-basement-cat-has-pink-sheets.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "379fd1b2cf2fc64f87bce20d299f793a32fd4c710c2fb6be93228f5ddfd5b64a",
+      "rgb_sha256": "15d9c8f5d68c44767d3c994c3a8ea57f68708d2cdfbaeeeeb8d6b22a33491152"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-ai-calld-jenny-craig.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "9c3078ff46d9c40fea71c9523cdc8135bcf62471c0c5e4e514666c4bfa550119",
+      "rgb_sha256": "7e833f1cd122028bd82136497767a2c6e8b9d18d5d41d794f20fe9a1761206f2"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-asks-you-for-a-favor.jpg",
+      "width": 200,
+      "height": 180,
+      "sha256": "0ae496ad97b9f0226e3d588d4535ce2ce33582578ec1da733e9996eb4370643a",
+      "rgb_sha256": "cb65192c9b433d345a953301c6fbd20909e340334a598d00679a91b987aa4217"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-asks-you-to-pay-fine.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "38762794c5adc079868f4c3413918b6c88f3c24e6ca15cb58c43bb1a835cb035",
+      "rgb_sha256": "47298c872863549ba7175885a33a26d8f66dbdc98d2402cfba0ef399e29ab792"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-can-poop-rainbows.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "0956a3d1c8f60aa6e54c39c560bb9d4b790d2b4a0ac14dadad84acf603b8b917",
+      "rgb_sha256": "c012b6bb7ba572ae310cf9ad6a38298b60a8c7f0b2ad91d7eb5ddda43b1b049f"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-comes-to-save-day.jpg",
+      "width": 200,
+      "height": 145,
+      "sha256": "8e1e386daab84f78ed95560a18f4bbe6e3ca75dbb9598838e818e480060184a9",
+      "rgb_sha256": "69ef808c5c2aa60a25ba9d1126c5a9e5a73ecf6b275e7b266556c7ff9d83ae1d"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-decides-what-to-do.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "7114c2efc448b37ce12d54de0a74c60a34ddb75fe222251891fdb4bf7ca389d1",
+      "rgb_sha256": "99ee4b2ed148be7b40418661dea05e719bbcea2e42565f47827c4aca123c6a39"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-does-math.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "d68312b2b85c908eb5910ccddbd1cf9e08619a1b4da6c4aba816f41151760082",
+      "rgb_sha256": "9e827d5c373a2118ae9e7171b54f7de28e109f1429cdd414e09f5d462821dc79"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-does-not-see-your-point.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "1ec69e662513e63a6820825a7324a1ba3202fad077ca56fb2422b8735ab8d833",
+      "rgb_sha256": "4e7b690c6caee4aca2e78a95589711dd772f17874ffc93cbcf9f09bb89644954"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-eyes-steak.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "da8ba3060e8e121351dae94eda4d6af010640db7710c83f99c5c4f26502ae474",
+      "rgb_sha256": "565adca9112390c1035084ea5567a1d400640ce5107b75bc97782230d837aaad"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-has-a-beatle.jpg",
+      "width": 200,
+      "height": 250,
+      "sha256": "3ab274023a6b9f91223a0655d55a0881469a1cc932572d48902b4c72df5e94ed",
+      "rgb_sha256": "b56e27effe82c25643b5467f5691835437f765d7e6ae642da7bae458d630af71"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-has-a-close-encounter.jpg",
+      "width": 200,
+      "height": 268,
+      "sha256": "34ecf6c34008f78f3c860c25abbc7c86874ef17cf612032a186879afd0b50892",
+      "rgb_sha256": "ac7ef5ae585ab523ca76f9746d061839053617491ddcb48c6ca0a9d3719ba560"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-has-had-fun.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "4c54dec28541c60d3753d310b059c10efea0886fa5c98603db1ce3ed4fd335c7",
+      "rgb_sha256": "6d292865ea6332d3214877e70f3bc2f861f63b8a64561b344deebfa4967883a2"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-has-trophy-wife.jpg",
+      "width": 200,
+      "height": 146,
+      "sha256": "35af333f7211430f982a71034e138c99b4d56fab1dc9f11f87e862a0d2b0870e",
+      "rgb_sha256": "751b673ff66cbb685dbb364e3872cff697ece9f8e1b3f83dcf451667f70d1cbd"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-hates-your-tablecloth.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "1583965eb9e580e59d4fac8bd3e0ef2182fe99e914c09dfad401ef1b2c002462",
+      "rgb_sha256": "3ca6539335662ace1cc8fb0aa89472fc99f53dd3cd86b1bdf05fbc944f5849b6"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-is-a-doctor.jpg",
+      "width": 200,
+      "height": 295,
+      "sha256": "f4b4cc3449acb2bd1fdfab94e56634ccc949a86dcfad3c29057016865e5b6865",
+      "rgb_sha256": "a17d2e20e6958ba8e494fcd366f81c46690a199b15b4478c7ef401b1b7d3ea8d"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-is-a-hoarder.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "9fc1a2aae622e8da046865f04dd05ddba21fbbe70bab4532b8a96bb7032f6d4c",
+      "rgb_sha256": "89d964380b0415d167582c5da3339afc70d09f76bd03a233f9a0d79dcedebd0a"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-is-a-people-lady.jpg",
+      "width": 200,
+      "height": 299,
+      "sha256": "d4d2f6150dbb74d4b5329a63090c490ca5f294d7a9a772f689b07fdc6674f9af",
+      "rgb_sha256": "2b98e2419907ad7e31c8aa9eb46a6eea6a92454fa40e4815ce66104a1082d64f"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-is-on-steroids.jpg",
+      "width": 200,
+      "height": 192,
+      "sha256": "6a4019340c403c201ee3a8c7daaceab7bdcbd5ba7835dd4b279cc27ea7d7ea36",
+      "rgb_sha256": "bfa4b7384f0e2a5216a89e49ae9856fabfa536926a7a74d5294a816fceb2482a"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-is-stuck-in-drawer.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "f1591f66a3a7e08bb25d69576c22b6584b98fc289de3ef104abeb1a4dd880d18",
+      "rgb_sha256": "c255bf448ffedfc914ef7dc33acae4bd9c2aa8b35e54407710609f085dfd120c"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-is-very-comfortable.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "1fba30c6ea3ebd139268692d4971b274a89d6a827df2f9de583e3064c5dcb42f",
+      "rgb_sha256": "398d7675b8d0e20ad959ef7abe99013d88a648bad7b5d7b4f0b63f9c96e71b71"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-kermit-was-about.jpg",
+      "width": 200,
+      "height": 144,
+      "sha256": "1c36e00023315d3618032729c8f68a180f32897836cc7beb47af1d3f3947dda5",
+      "rgb_sha256": "3b58c7b704799f1b5919f8334899d8667a7e758424b4094e1a7947cb6f4c89b2"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-looks-like-a-vase.jpg",
+      "width": 200,
+      "height": 268,
+      "sha256": "d3222a487212a2108d64fcb290b2841a4c77b5101bf1821c65c38469501b46dd",
+      "rgb_sha256": "7a4f0ebc76a5077169b7f02fec709ddff851a6873d534d6fe63dfe3017fe6ec5"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-looks-like-boots.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "8b77d5a4840e70c6fce32c6c6670f6c7ea66141fb1d7d86541a4209c432ec33c",
+      "rgb_sha256": "ced8cb670267fbf6912361fc408e257d514576a2f7186f236956e49b6c07ce0a"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-ok-captain-obvious.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "add98196f5f311f16a02129f6eb49c06f89dbbd18fffc8c5f22603ad7de8b480",
+      "rgb_sha256": "916ce8e147e2b75bdd37c2f930cd570bf5c546d5c0c238fd1cd3606a386a93ad"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-pounces-on-deer.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "cb4bf7c29fb990f2d37e17dfd4f8070805ab4272a57a071c3bbc8cd063143dc8",
+      "rgb_sha256": "298666d1371dfec56a1344d5ff7b4d4d5a8c55098aad4406dc82e9719ab56a92"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-sits-in-box.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "0b293a408da8092df1f6337a639685377d7e2f7b3f5bf74bea27f05d5f5d3e58",
+      "rgb_sha256": "ab9a4b0c07413098815f77779489bd58227da99ac2380b9b330a102453c65c8b"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-sits-on-your-laptop.jpg",
+      "width": 200,
+      "height": 268,
+      "sha256": "c3a24bc09209187769f0cde4fd1473c9b9c1288ee62f00e1af0d25113c56f4e2",
+      "rgb_sha256": "429c65c3a718bb0708da64d0b74d727f8305cb1f4391ddaf80c79bb714394196"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-special-delivery.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "d5f2131c33dbff0942f2706fed6d974dc06e48ebece5028c006bc56e407cf30a",
+      "rgb_sha256": "78ec51acb19c20b4202e3cb0d00d71cb920419706d15770eb31b7b2a67445211"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cat-winks-at-you.jpg",
+      "width": 200,
+      "height": 134,
+      "sha256": "590c63ec08f4ad859a3093786d5bed056d9844f19ef39c5594baf86a1beb5959",
+      "rgb_sha256": "fe2c0129d2f658f48fc4f3a914ae01fcc85f10ca322e2ce2f3a851757d6d8370"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cats-are-in-a-musical.jpg",
+      "width": 200,
+      "height": 291,
+      "sha256": "a58fba4c198a07a952f00dc9c4f200dac477b9d57de54b37ed3842b93ecc0ef6",
+      "rgb_sha256": "a3a709c6b05702195ffc5886654d0d2dadefb94bff844ffde522f86c228726d8"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-cats-have-war.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "f544d0d105bc62c8ab985f56951dde8a3336d5d39bb6abbd3225681643068936",
+      "rgb_sha256": "d8968c29330b5f8eb3acaecacb21c6d914857a3d97f0d3a60488a8d0a54ae600"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-fish-and-cat-judge-your-outfit.jpg",
+      "width": 200,
+      "height": 155,
+      "sha256": "ab16a505a910f4ea59a4e437d315b032e59110b9dd3418e41c340e443c7a92f5",
+      "rgb_sha256": "704c21f016425052733d527a72606140f640c329444e5fa90e121f8c031ccaa6"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-kitten-drops-a-nickel-under-couch.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "f734aebaba19382ae27f80d8289576055acea55fe41aa44b975597381e9f2491",
+      "rgb_sha256": "bb2600da7a508c4d424b78c5d3fddc3b1f82bada418cd799c900192350ad448d"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-kitten-ends-meeting2.jpg",
+      "width": 200,
+      "height": 145,
+      "sha256": "b21ba91d7d620b3da1e3be54047ee2f6387b09cb6fe4b0cb6ba7af4f8949408a",
+      "rgb_sha256": "0b9c8a759b04cd0fdeb2b9f26e89df77254abaf9d644bff881868b6d777d3586"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-kitten-fixes-puppy.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "dd41f2b82160305bd8d90bb274dfdfbb741926a55c0e15563a4501d99ec1583f",
+      "rgb_sha256": "f4417241eefbd535ea09f16c17527fdd44edc9041318dd4ba0ca751ea96d0276"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-kitten-tries-to-stay-neutral.jpg",
+      "width": 200,
+      "height": 133,
+      "sha256": "11bf459feb57a5d683a0f8b1cf500daa1d6b8ba3b9f27eab22c1b286bd2769df",
+      "rgb_sha256": "11f063716e1dc5539d335c4f31ce871e2d969b5e3c6dd65196dfa4c90f292c39"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-kittens-dispose-of-boyfriend.jpg",
+      "width": 200,
+      "height": 114,
+      "sha256": "88608150250ab441b7625ae51217142939270ae7068ab6f437108ddcda5265a6",
+      "rgb_sha256": "47839d210f6da49ec437770749da743accb62e8731fb6f85a4cab0173bd0e650"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/funny-pictures-kittens-yell-at-eachother.jpg",
+      "width": 200,
+      "height": 150,
+      "sha256": "5b44b86d7ca564d772aa64433f0f2890216d8232c242d6c382a07131c1c3da53",
+      "rgb_sha256": "a0e57455dcfe0813985e4b951cac09fd9ef24cb6f5a1c0cf762fd9a9ffd3ad79"
+    },
+    {
+      "path": "data_custom/images/lolcats/thumbs/ridiculous_poses_moddles.jpg",
+      "width": 200,
+      "height": 226,
+      "sha256": "75c90ed0a6c479c81cf17228a98e2d93a97c71e23e2173e674f7ebbe1fcfef34",
+      "rgb_sha256": "1145c72c1f0ca4ff31519dad6ea4cfd36f909bdc22bd77022fc7d6826aff028e"
+    }
+  ],
+  "installer_scope": {
+    "cases_per_runtime": 19,
+    "dependency_absent": "No seed writes for missing iotds module.",
+    "upgrade": "Non-null upgrade versions skip all seeding.",
+    "fresh": "40 captured rows and matching log/sitemap effects.",
+    "commandr": "All eight commandr/installer/mass-import combinations exercised.",
+    "wrapper": "Actual add_iotds default and explicit argument order/flags verified through actual Core add_iotd.",
+    "preserved_current_flags": 3,
+    "repeated_fresh_rows_with_inert_double_submit": 80,
+    "uninstall": "Empty method causes no captured DB/effect change; actual generic file uninstall not run.",
+    "limits": "Double-submit is a named inert service. Native Core prevention in global4.php was inspected separately but not runtime accepted; real deduplication/cross-request reinstall behavior remains #196."
+  },
+  "passing_diagnostics": [],
+  "passing_native_and_package_stderr": "empty, asserted by runner",
+  "package_payload_files": 83,
+  "four_packages_identical": true,
+  "package_sha256": "2aade7712cc7d8dab6ed44b32e98228805093822b5860aefa336bc40f2ed9790",
+  "audited_tar_matches_full_candidate_identity": true,
+  "probes": [
+    "docs/extended/probes/purrrr-isolated.php",
+    "hub:hub/tests/run_purrrr_audit.py"
+  ],
+  "limits": "Actual unchanged addon registry/install/wrapper and actual Core add_iotd with captured DB/translation/double-submit/log/sitemap/Commandr/forum/dependency services. Native PHP file/image-header/hash/time checks only. No real SQL/language storage/deduplication/resource FS/sitemap/CMS addon install/uninstall/file deletion/loader/FPM/browser/display/security or image-rights acceptance. Seed lifecycle/current flags/provenance remain #196.",
+  "decoding_limits": "Pillow JPEG decoding and RGB hashes only; no thumbnail visual/semantic correctness, browser/CMS rendering or photo reuse-rights/security acceptance.",
+  "ci": {
+    "run_id": 46998653900,
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/46998653900",
+    "event": "pull_request",
+    "hub_pr": 74,
+    "hub_tested_head": "1091f5c6caf45c4b029de63a370474cce0c19c2e",
+    "hub_merge": "e35105eae5e514260cb1d1bc5bfabd16a2109594",
+    "runtimes": [
+      {
+        "php": "8.2.36",
+        "checks": 6162,
+        "cases": 19,
+        "native_image_headers": 80,
+        "seed_rows_per_install": 40,
+        "seed_current_flags": 3,
+        "repeat_fresh_seed_rows": 80,
+        "uninstall": "no captured DB/effect change",
+        "diagnostics": [],
+        "limits": "Actual unchanged addon registry/install/wrapper and actual Core add_iotd with captured DB/translation/double-submit/log/sitemap/Commandr/forum/dependency services. Native PHP file/image-header/hash/time checks only. No real SQL/language storage/deduplication/resource FS/sitemap/CMS addon install/uninstall/file deletion/loader/FPM/browser/display/security or image-rights acceptance. Seed lifecycle/current flags/provenance remain #196.",
+        "production_source_unchanged": true,
+        "pillow_version": "11.1.0",
+        "decoded_jpegs": 80,
+        "decoding_limits": "Pillow JPEG decoding and RGB hashes only; no thumbnail visual/semantic correctness, browser/CMS rendering or photo reuse-rights/security acceptance.",
+        "core_commit": "5c005bb87ccb44983f9cce176cc2591a5333db28",
+        "snapshot_mtime_epoch": 1796255566,
+        "syntax_checks": 3,
+        "package_payloads": 83,
+        "package_sha256": "2aade7712cc7d8dab6ed44b32e98228805093822b5860aefa336bc40f2ed9790",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "job_id": 143884894034
+      },
+      {
+        "php": "8.3.37",
+        "checks": 6162,
+        "cases": 19,
+        "native_image_headers": 80,
+        "seed_rows_per_install": 40,
+        "seed_current_flags": 3,
+        "repeat_fresh_seed_rows": 80,
+        "uninstall": "no captured DB/effect change",
+        "diagnostics": [],
+        "limits": "Actual unchanged addon registry/install/wrapper and actual Core add_iotd with captured DB/translation/double-submit/log/sitemap/Commandr/forum/dependency services. Native PHP file/image-header/hash/time checks only. No real SQL/language storage/deduplication/resource FS/sitemap/CMS addon install/uninstall/file deletion/loader/FPM/browser/display/security or image-rights acceptance. Seed lifecycle/current flags/provenance remain #196.",
+        "production_source_unchanged": true,
+        "pillow_version": "11.1.0",
+        "decoded_jpegs": 80,
+        "decoding_limits": "Pillow JPEG decoding and RGB hashes only; no thumbnail visual/semantic correctness, browser/CMS rendering or photo reuse-rights/security acceptance.",
+        "core_commit": "5c005bb87ccb44983f9cce176cc2591a5333db28",
+        "snapshot_mtime_epoch": 1796255566,
+        "syntax_checks": 3,
+        "package_payloads": 83,
+        "package_sha256": "2aade7712cc7d8dab6ed44b32e98228805093822b5860aefa336bc40f2ed9790",
+        "published": false,
+        "job_id": 143884894533
+      },
+      {
+        "php": "8.4.28",
+        "checks": 6162,
+        "cases": 19,
+        "native_image_headers": 80,
+        "seed_rows_per_install": 40,
+        "seed_current_flags": 3,
+        "repeat_fresh_seed_rows": 80,
+        "uninstall": "no captured DB/effect change",
+        "diagnostics": [],
+        "limits": "Actual unchanged addon registry/install/wrapper and actual Core add_iotd with captured DB/translation/double-submit/log/sitemap/Commandr/forum/dependency services. Native PHP file/image-header/hash/time checks only. No real SQL/language storage/deduplication/resource FS/sitemap/CMS addon install/uninstall/file deletion/loader/FPM/browser/display/security or image-rights acceptance. Seed lifecycle/current flags/provenance remain #196.",
+        "production_source_unchanged": true,
+        "pillow_version": "11.1.0",
+        "decoded_jpegs": 80,
+        "decoding_limits": "Pillow JPEG decoding and RGB hashes only; no thumbnail visual/semantic correctness, browser/CMS rendering or photo reuse-rights/security acceptance.",
+        "core_commit": "5c005bb87ccb44983f9cce176cc2591a5333db28",
+        "snapshot_mtime_epoch": 1796255566,
+        "syntax_checks": 3,
+        "package_payloads": 83,
+        "package_sha256": "2aade7712cc7d8dab6ed44b32e98228805093822b5860aefa336bc40f2ed9790",
+        "published": false,
+        "job_id": 143884894256
+      },
+      {
+        "php": "8.5.13",
+        "checks": 6162,
+        "cases": 19,
+        "native_image_headers": 80,
+        "seed_rows_per_install": 40,
+        "seed_current_flags": 3,
+        "repeat_fresh_seed_rows": 80,
+        "uninstall": "no captured DB/effect change",
+        "diagnostics": [],
+        "limits": "Actual unchanged addon registry/install/wrapper and actual Core add_iotd with captured DB/translation/double-submit/log/sitemap/Commandr/forum/dependency services. Native PHP file/image-header/hash/time checks only. No real SQL/language storage/deduplication/resource FS/sitemap/CMS addon install/uninstall/file deletion/loader/FPM/browser/display/security or image-rights acceptance. Seed lifecycle/current flags/provenance remain #196.",
+        "production_source_unchanged": true,
+        "pillow_version": "11.1.0",
+        "decoded_jpegs": 80,
+        "decoding_limits": "Pillow JPEG decoding and RGB hashes only; no thumbnail visual/semantic correctness, browser/CMS rendering or photo reuse-rights/security acceptance.",
+        "core_commit": "5c005bb87ccb44983f9cce176cc2591a5333db28",
+        "snapshot_mtime_epoch": 1796255566,
+        "syntax_checks": 3,
+        "package_payloads": 83,
+        "package_sha256": "2aade7712cc7d8dab6ed44b32e98228805093822b5860aefa336bc40f2ed9790",
+        "published": false,
+        "job_id": 143884894585
+      }
+    ]
+  },
+  "full_unsigned_candidate": {
+    "addons": 82,
+    "payloads": 4435,
+    "selection_tests": 6,
+    "catalogue_sha256": "898f1dfc9986eafde20bd8ba6311a6b35e96dbb721d95cfb4aa987c1170717fd",
+    "signed": false
+  },
+  "pending_consolidated": {
+    "production_php_paths": 50,
+    "selection_additions": 57,
+    "other_fixes": "Prior MediaElement audio-template and PDF viewer JS option."
+  },
+  "next_untested_registry_addon": "referrals",
+  "published": false,
+  "live_site_or_vps_changes": false
+}

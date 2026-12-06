@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-03",
+  "addon": "tester",
+  "audit_issue": 216,
+  "followup_issue": 215,
+  "status": "bounded_php_pass_with_report_guard_fix",
+  "source_fix": "Negate inverted array_key_exists guard in report pre_run: missing row exits before row0 access; existing report proceeds.",
+  "changed_production_payloads": [
+    "site/pages/modules_custom/tester.php"
+  ],
+  "payload_files": 18,
+  "source_php_sha256": {
+    "sources_custom/hooks/systems/addon_registry/tester.php": "86f436678c88f0bf760fa0f181934b41bc1bb687146cabc28caae20b86e4104f",
+    "site/pages/modules_custom/tester.php": "0b3e498ba8c425b50766ac27608d793cdac7409963c8a615ee1f3a1b2b28cc85",
+    "sources_custom/hooks/systems/content_meta_aware/tester.php": "443aad99bee9e95d8eb0006e7a93d3a5dc3351e16a452d6449cee10488efe00e",
+    "sources_custom/hooks/systems/config/bug_report_text.php": "a7d0aff51fa11b40c7320819cc48f99eba43cc69bcd8a86ec6e7f66e95700067",
+    "sources_custom/hooks/systems/config/tester_forum_name.php": "8dd580a35331c6bfb7a297682557713a288cbf42b97eef49c647294f41e7f701",
+    "sources_custom/hooks/systems/page_groupings/tester.php": "a84762b276355af7d7d5ef088419ba45dffb82bf70075c6347daaeffab827bdc"
+  },
+  "verification": {
+    "core_commit": "4d06a0f4ba4b23c5b5256585b96853248bf1046e",
+    "hub_commit": "5f49c3770a5e486d51af674094bb0582f7ccd392",
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47142756125",
+    "conclusion": "success",
+    "assertions_total": 588,
+    "cases_total": 212,
+    "syntax_checks_total": 28,
+    "baseline_failed_cases_total": 8,
+    "baseline_native_php_diagnostics_total": 4,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 147,
+        "cases": 53,
+        "failures": [],
+        "limits": "Actual18-payload addon sources, native regex/array/string/INI; DB/schema/permissions/forum/form/Tempcode/feedback/UI effects captured. Install/uninstall are inert call records only. No real SQL/CMS/install/upgrade/uninstall/FPM/browser/feedback/access/security or full functional acceptance. Existing stats/inheritance/unscoped statuses and edit-child contracts preserved and logged #215.",
+        "core_commit": "4d06a0f4ba4b23c5b5256585b96853248bf1046e",
+        "snapshot_mtime_epoch": 1796312807,
+        "syntax_checks": 7,
+        "package_payloads": 18,
+        "baseline_failures": [
+          {
+            "case": "report guard 0",
+            "error": "FixtureStop: missing"
+          },
+          {
+            "case": "report guard 1",
+            "error": "ErrorException: Undefined array key 0"
+          }
+        ],
+        "changed_payloads": [
+          "site/pages/modules_custom/tester.php"
+        ],
+        "package_sha256": "d25f419abfc4d2ec3c2997ee6faa444b1bc52267cf165a954e5fbe3bee1a60c5",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 147,
+        "cases": 53,
+        "failures": [],
+        "limits": "Actual18-payload addon sources, native regex/array/string/INI; DB/schema/permissions/forum/form/Tempcode/feedback/UI effects captured. Install/uninstall are inert call records only. No real SQL/CMS/install/upgrade/uninstall/FPM/browser/feedback/access/security or full functional acceptance. Existing stats/inheritance/unscoped statuses and edit-child contracts preserved and logged #215.",
+        "core_commit": "4d06a0f4ba4b23c5b5256585b96853248bf1046e",
+        "snapshot_mtime_epoch": 1796312807,
+        "syntax_checks": 7,
+        "package_payloads": 18,
+        "baseline_failures": [
+          {
+            "case": "report guard 0",
+            "error": "FixtureStop: missing"
+          },
+          {
+            "case": "report guard 1",
+            "error": "ErrorException: Undefined array key 0"
+          }
+        ],
+        "changed_payloads": [
+          "site/pages/modules_custom/tester.php"
+        ],
+        "package_sha256": "d25f419abfc4d2ec3c2997ee6faa444b1bc52267cf165a954e5fbe3bee1a60c5",
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 147,
+        "cases": 53,
+        "failures": [],
+        "limits": "Actual18-payload addon sources, native regex/array/string/INI; DB/schema/permissions/forum/form/Tempcode/feedback/UI effects captured. Install/uninstall are inert call records only. No real SQL/CMS/install/upgrade/uninstall/FPM/browser/feedback/access/security or full functional acceptance. Existing stats/inheritance/unscoped statuses and edit-child contracts preserved and logged #215.",
+        "core_commit": "4d06a0f4ba4b23c5b5256585b96853248bf1046e",
+        "snapshot_mtime_epoch": 1796312807,
+        "syntax_checks": 7,
+        "package_payloads": 18,
+        "baseline_failures": [
+          {
+            "case": "report guard 0",
+            "error": "FixtureStop: missing"
+          },
+          {
+            "case": "report guard 1",
+            "error": "ErrorException: Undefined array key 0"
+          }
+        ],
+        "changed_payloads": [
+          "site/pages/modules_custom/tester.php"
+        ],
+        "package_sha256": "d25f419abfc4d2ec3c2997ee6faa444b1bc52267cf165a954e5fbe3bee1a60c5",
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 147,
+        "cases": 53,
+        "failures": [],
+        "limits": "Actual18-payload addon sources, native regex/array/string/INI; DB/schema/permissions/forum/form/Tempcode/feedback/UI effects captured. Install/uninstall are inert call records only. No real SQL/CMS/install/upgrade/uninstall/FPM/browser/feedback/access/security or full functional acceptance. Existing stats/inheritance/unscoped statuses and edit-child contracts preserved and logged #215.",
+        "core_commit": "4d06a0f4ba4b23c5b5256585b96853248bf1046e",
+        "snapshot_mtime_epoch": 1796312807,
+        "syntax_checks": 7,
+        "package_payloads": 18,
+        "baseline_failures": [
+          {
+            "case": "report guard 0",
+            "error": "FixtureStop: missing"
+          },
+          {
+            "case": "report guard 1",
+            "error": "ErrorException: Undefined array key 0"
+          }
+        ],
+        "changed_payloads": [
+          "site/pages/modules_custom/tester.php"
+        ],
+        "package_sha256": "d25f419abfc4d2ec3c2997ee6faa444b1bc52267cf165a954e5fbe3bee1a60c5",
+        "published": false
+      }
+    ],
+    "hub_merge_commit": "6748228d53b3a7d4c7d17ec3f53ad363f42fb2b6",
+    "hub_pr": 85
+  },
+  "scope": "Actual registry/module/config/content/navigation PHP sources in isolated process. Native regex/string/array/INI executes. Schema/DB/forum/permissions/forms/Tempcode/feedback/UI/redirect and privilege services are captured adapters. Install/uninstall call recording cannot affect data.",
+  "limits": "No real SQL/CMS/install/upgrade/uninstall/Tempcode compilation/FPM/browser/feedback/assignment authorization/security or full statistics/inheritance/lifecycle correctness acceptance.",
+  "preserved_defects": [
+    "Last tester statistics overwrite global totals.",
+    "Inherited test rows retain lowercase keys while template expects uppercase T_TEST.",
+    "Unconstrained numeric statuses and unscoped edited/deleted child IDs require review #215."
+  ],
+  "live_operations": "None; no VPS/user-data/deletion/release/signing/alpha.26 changes.",
+  "pending_consolidated_release": {
+    "production_php_paths": 69,
+    "addon_selection_additions": 66,
+    "other": "Earlier audio-template and viewer JS corrections"
+  },
+  "next_untested_registry_addon": "thumbnail_editor",
+  "reviewed_candidate": {
+    "addons": 91,
+    "payload_files": 4500,
+    "selection_tests": 6,
+    "catalogue_sha256": "87565dd7a825c8883d5652a466ffc1828b0e48404396ca89e9d54e99be967c7b",
+    "signed": false,
+    "target_tar_sha256": "d25f419abfc4d2ec3c2997ee6faa444b1bc52267cf165a954e5fbe3bee1a60c5",
+    "target_matches_candidate": true,
+    "four_runtime_tar_hashes_identical": true
+  }
+}

@@ -121,7 +121,7 @@ To configure Stealr go to Admin Zone > Setup > Configuration > Point store optio
         return array(
             'requires' => array(
                 'Cron',
-                'Conversr',
+                'cns_forum',
                 'points',
                 'pointstore',
             ),

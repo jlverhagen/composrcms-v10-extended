@@ -1,0 +1,61 @@
+{
+  "addon": "composr_release_build",
+  "date": "2026-11-30",
+  "issue": 130,
+  "status": "excluded_superseded_by_extended_release_pipeline",
+  "decision": "User authorized excluding existing addon if unnecessary/replaced. Legacy installed-tree/compo.sr publisher is not needed for Extended.",
+  "php_compatibility_pass": false,
+  "rationale": [
+    "Current workflow builds/verifies exact reviewed Core release commits using Hub tooling and immutable GitHub tags.",
+    "Legacy addon builds from CMS tree, writes upstream version/manifests and targets compo.sr/tracker/obsolete distribution workflows.",
+    "No replacement PHP build engine needed; optional read-only Extended release dashboard specified in issue130."
+  ],
+  "policy": {
+    "hub_candidate": "a74e64d939325e76a6706f142606c621aaa1355a",
+    "hub_merge": "a2adcb28de1d71776fef310e124c360506e615d9",
+    "hub_pr": 35,
+    "blocked_addon_id": true,
+    "rejected_installer_php_paths": [
+      "sources_custom/hooks/systems/addon_registry/composr_release_build.php",
+      "sources_custom/make_release.php",
+      "sources_custom/hooks/systems/page_groupings/make_release.php",
+      "adminzone/pages/minimodules_custom/make_release.php",
+      "adminzone/pages/minimodules_custom/push_bugfix.php",
+      "adminzone/pages/minimodules_custom/plug_guid.php",
+      "data_custom/build_rewrite_rules.php",
+      "data_custom/build_db_meta_file.php"
+    ],
+    "historical_source_retained": true,
+    "existing_installations_not_modified": true,
+    "shared_installer_assets_retained": true,
+    "reviewed_selection_count": 47
+  },
+  "validation": {
+    "selection_tests": 6,
+    "package_fixture_tests_per_php_runtime": 6,
+    "php_runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "package_tests_total": 24,
+    "addon_export_rejections": 4,
+    "regressions": [
+      "Legacy registry in installer inventory rejected",
+      "Rehashed injected legacy publisher TAR member rejected",
+      "Legacy addon cannot be inserted into reviewed selection"
+    ],
+    "initial_failure": "New selection test detected omitted hardcoded BLOCKED ID; corrected before final passing validation.",
+    "results": "/var/tmp/w15-retire-release-results-final-1130",
+    "limitations": "Fixture installer consistency/exclusion verification, not full installed CMS/runtime compatibility or actual release publication."
+  },
+  "workflow": {
+    "main_merge": "c77dee87d335faab98794159e6e177d885c7996b",
+    "pull_request": 131,
+    "hub_pin": "a2adcb28de1d71776fef310e124c360506e615d9",
+    "release_dispatched": false
+  },
+  "alpha26_unchanged": true,
+  "next_untested_addon": "composr_tutorials"
+}

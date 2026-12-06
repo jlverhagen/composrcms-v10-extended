@@ -201,7 +201,9 @@ function jestr_string_changes_filter($in)
         if (count($bits) == 2) {
             $from = trim($bits[0]);
             $to = trim($bits[1]);
-            $remap[$from] = $to;
+            if ($from !== '') {
+                $remap[$from] = $to;
+            }
         }
     }
 
@@ -211,7 +213,8 @@ function jestr_string_changes_filter($in)
             if (substr($in, $i, strlen($from)) == $from) {
                 $in = substr($in, 0, $i) . $to . substr($in, $i + strlen($from));
                 $len = strlen($in);
-                $i += strlen($from) - 1;
+                $i += strlen($to) - 1;
+                break;
             }
         }
     }

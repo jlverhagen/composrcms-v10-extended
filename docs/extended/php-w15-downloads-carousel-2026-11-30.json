@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "addon": "downloads_carousel",
+  "issue": 146,
+  "security_followup": 145,
+  "status": "bounded_isolated_and_actual_core_helper_php_pass_no_source_change",
+  "source_commit": "7ca7a5962dfc49d3beddf7529c1b65712c2b169b",
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated_checks": 3504,
+  "miniblock_cases": 384,
+  "actual_core_helper_cases": 52,
+  "syntax_checks": 12,
+  "payload_files": 3,
+  "package_sha256": "8e99b4210ae574e68f06be4a9099e2dc203099f3039dc412bdac3522574c834c",
+  "production_files_changed": [],
+  "probes": [
+    "probes/downloads-carousel-isolated.php"
+  ],
+  "results_directory": "/var/tmp/w15-downloads-carousel-results-1130",
+  "source_directory": "/var/tmp/w15-downloads-carousel-1130",
+  "limits": "Direct-source CLI miniblock/registry fixtures use named in-memory CMS/database/selectcode/URL/language/UI/image services. Selected actual Core render_download_box and do_image_thumb bodies are extracted/renamed and executed with synthetic download/rating/licence rows and fixture templates. No actual Tempcode compiler or Core initialization, installed addon/CMS/FPM/browser/JavaScript/animation, SQL/category-permission enforcement, remote image access, thumbnail generation or filesystem/database/user writes. Native CMS route remains unavailable to the current terminal account; not retried or claimed passed here. Existing galleries-off/no-image empty display retained. Visibility/validation follow-up #145 is source-only, no live exposure established; no exclusion.",
+  "publication": "Reviewed entry55 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
+  "combined_validation": {
+    "tars": 55,
+    "catalogue_entries": 55,
+    "source_matching_payloads": 3411,
+    "catalogue_sha256": "755a0c451e008a399f3ca56c8a60307404b66cf9e7e76f2acd88523b208fdace",
+    "selection_tests": 6,
+    "hub_pr": 45,
+    "hub_merge": "d34b52b496f94f65f2493d3cff627c9af581c005",
+    "unsigned": true,
+    "output": "/var/tmp/w15-downloads-carousel-results-1130/reviewed55",
+    "core_commit": "662e8bc2dbbc5b40c3d26559690e6fc086f7ea67"
+  }
+}

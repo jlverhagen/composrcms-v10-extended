@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-29",
+  "addon": "banner_click_points",
+  "issue": 112,
+  "status": "bounded_isolated_php_pass_no_source_change",
+  "source_base": "2e8bf721948e6a81de0d13585db9e8c081ac8fab",
+  "tested_commit": "4b6695dd564636fcce58127e77ebdd2d0c186b90",
+  "production_files_changed": 0,
+  "hashes": {
+    "sources_custom/hooks/systems/addon_registry/banner_click_points.php": "3886954805d4c013c6260c149f85216c0f4286b251e4e302414352a69ece71c3",
+    "sources_custom/hooks/systems/upon_query/banner_click_points.php": "9395a1bf7ece8ce87a2575fb2fdc3f32eb94ac26f1f1a8cd71dc4e1c1fba5c04",
+    "docs/extended/probes/banner-click-points-isolated.php": "f59aba740ef8e6d0ee8dbe3fcb39b3edf53b3f8f0200ae0139e526cdb2c0508b"
+  },
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "cli",
+    "checks_per_runtime": 47,
+    "total_checks": 188,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stderr": "empty",
+    "strict": "E_ALL; reportable diagnostics throw",
+    "method": "Directly require the unchanged registry and upon-query hook; named in-memory database/member/forum/point-transfer adapters. No CMS bootstrap or network/database access.",
+    "coverage": [
+      "Registry payloads, dependency/version/permissions/author/category/license metadata",
+      "SELECT and unrelated write-query exits without context changes",
+      "Mass-import skip; guest initialization and no reward",
+      "Member count values 0/string0/1/string1/2 with captured query/transfer calls",
+      "Optional forum initializer absent; destination default and Unicode forwarding"
+    ],
+    "php_production_files_linted_per_runtime": 2,
+    "test_files_linted_per_runtime": 1,
+    "total_syntax_passes": 12,
+    "test": "docs/extended/probes/banner-click-points-isolated.php"
+  },
+  "package": {
+    "archives": 4,
+    "payloads_per_archive": 2,
+    "matching_payloads_all_archives": 8,
+    "tar_sha256": "fe81e066aea289f943bfae7b7f48137115de407d0b45a6cb58867effee627cbb",
+    "same_archive_bytes_all_four": true,
+    "all_source_bytes_match": true
+  },
+  "observations": {
+    "php_diagnostics_in_final_tested_paths": 0,
+    "behavior": "Existing zero-count-only reward decision retained. The source hook runs after database execution; general once-per-banner reward correctness, insertion timing and query matching redesign are not evaluated as PHP defects.",
+    "security": "No new apparent security finding demonstrated in bounded fixture paths; not a full security assessment."
+  },
+  "preservation": {
+    "checkout": "/var/tmp/w15-banner-click-isolated-1129",
+    "results": "/var/tmp/w15-banner-click-results-1129",
+    "prior_checkouts_not_reset": true,
+    "retained_fixtures": true,
+    "installed": false,
+    "final_run_changed_site_data": false,
+    "real_banner_requests": 0,
+    "real_point_transfers": 0,
+    "release_changed": false
+  },
+  "limits": [
+    "No CMS bootstrap, real database writes, full banner display/click lifecycle or actual guest/member-session policy validation.",
+    "No live installation or FPM acceptance; points was absent at the latest site preflight.",
+    "No external advertising/provider requests. This does not certify reward-policy correctness or commercial provider compliance."
+  ],
+  "next_untested_registry_addon": "bantr",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "4b6695dd564636fcce58127e77ebdd2d0c186b90",
+    "hub_tested_commit": "23dfeb3a947db051dfeb05f66ecf50717f744b19",
+    "hub_main_and_audit": "87c14c775d252a1270d74c69b50ecbda7039fec3",
+    "pull_request": 21,
+    "reviewed_addons": 34,
+    "matching_source_payloads": 1671,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "1a7c6a2a51a2cc6a32379c5a6361011fa294d23b59c561d91853b5eb11ea403f1",
+    "stage": "/var/tmp/w15-banner-click-results-1129/reviewed34",
+    "published": false
+  }
+}

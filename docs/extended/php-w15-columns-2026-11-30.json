@@ -1,0 +1,71 @@
+{
+  "addon": "columns",
+  "issue": 126,
+  "date": "2026-11-30",
+  "scope": "PHP 8.2–8.5 compatibility",
+  "source_commit": "d7bb78e2462e75ec4cec08bd6c6c272a07e95288",
+  "source_files_changed": 0,
+  "status": "bounded_isolated_startup_php_pass_no_source_change",
+  "test": {
+    "path": "docs/extended/probes/columns-isolated.php",
+    "sha256": "b425e04d4c4ed7815e16abb008dd6b5c2c3ad5db9c9c1a03f561bd5f1900af9c",
+    "assertions_per_runtime": 17,
+    "assertions_total": 68,
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stderr_empty": true,
+    "diagnostics": [],
+    "checks": [
+      "Registry metadata and four source payloads",
+      "No addon dependencies or chmod changes",
+      "Startup returns null and registers columns CSS, jquery then columns JavaScript",
+      "Bundled jQuery file exists"
+    ],
+    "syntax_checks": 12
+  },
+  "packages": {
+    "payloads": 4,
+    "php_payloads": 2,
+    "archives": 4,
+    "source_bytes_match": true,
+    "same_checkout_archive_hashes_equal": true,
+    "tar_sha256": "5095c8dfbb4066a37c1575ce35187bbe61f7e5545b181d7de6a891b2b48d362e",
+    "hash_scope": "Same source checkout and filesystem metadata; no cross-checkout reproducibility claim"
+  },
+  "vps": {
+    "worktree": "/var/tmp/w15-columns-1130",
+    "results": "/var/tmp/w15-columns-results-1130",
+    "retained": true
+  },
+  "limitations": "Direct-source registry/startup CLI checks with named require_css/require_javascript adapters; no CMS bootstrap, real asset queue resolution/cache, installation, FPM or browser JavaScript/CSS/column-layout acceptance. No new apparent security finding established; not a security certification.",
+  "next_addon": "comcode_flip_tag",
+  "release": {
+    "published_alpha26_unchanged": true,
+    "pending_production_php_files": 12,
+    "pending_selection_additions": 20
+  },
+  "combined_hub_validation": {
+    "hub_candidate": "604b6d4861830107d47093646ecc7a42d995b723",
+    "hub_merge": "011c700c8a6d505dbe57642374af8c08ad2b63af",
+    "pull_request": 32,
+    "core_source": "d7bb78e2462e75ec4cec08bd6c6c272a07e95288",
+    "selection_tests": 6,
+    "tars": 45,
+    "matching_source_payloads": 1901,
+    "catalogue_entries": 45,
+    "catalogue_sha256": "d558c3d5e9c87bdc9220c6e099f8a8daee882e2fe233a0a4b13959598c53f159",
+    "output": "/var/tmp/w15-columns-results-1130/reviewed45",
+    "unsigned": true,
+    "published": false
+  }
+}

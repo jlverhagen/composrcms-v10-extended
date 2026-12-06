@@ -85,7 +85,10 @@ class PHP_Crossword_Grid
 
 
 		if (!count($words))
-			return PC_WORDS_FULLY_CROSSED;
+			{
+			$result = PC_WORDS_FULLY_CROSSED;
+			return $result;
+		}
 
 		$n = array_rand($words);
 		$n = $words[$n];
@@ -209,8 +212,7 @@ class PHP_Crossword_Grid
 	{
 		$n = $axis == PC_AXIS_H ? $this->cols : $this->rows;
 
-		if (!is_null($word))
-		$length = strlen($word);
+		$length = is_null($word) ? 0 : strlen($word);
 
 		if ($n == $length) return 0;
 
@@ -314,7 +316,7 @@ class PHP_Crossword_Grid
 	 */
 	function getHTML($params = array())
 	{
-		extract((array)$params);
+		extract(array_merge(array('colors'=>0, 'fillflag'=>0, 'cellflag'=>''), (array)$params));
 
 		$html = "<table border=0 class='crossTable' align='center'>";
 
@@ -324,6 +326,7 @@ class PHP_Crossword_Grid
 
 			for ($x = -1; $x < $this->cols; $x++)
 			{
+				$color = 'transparent';
 				if ($x > -1 && $y > -1)
 				{
 					switch ($this->cells[$x][$y]->getCanCrossAxis())

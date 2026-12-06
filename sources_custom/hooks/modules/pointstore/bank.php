@@ -95,6 +95,10 @@ class Hook_pointstore_bank
         $title = get_screen_title('BANKING');
 
         // Check points
+        if ($amount <= 0) {
+            return warn_screen($title, do_lang_tempcode('_CANT_AFFORD_BANK'));
+        }
+
         $points_left = available_points(get_member());
 
         if (!has_privilege(get_member(), 'give_points_self')) {

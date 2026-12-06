@@ -117,7 +117,7 @@ Allows people to specify who referred them when they join your site or other con
     public function get_dependencies()
     {
         return array(
-            'requires' => array('cns'),
+            'requires' => array('cns_forum'),
             'recommends' => array(),
             'conflicts_with' => array()
         );
@@ -201,9 +201,13 @@ Allows people to specify who referred them when they join your site or other con
                 foreach ($rows as $row) {
                     $member_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_members', 'id', array('m_email_address' => $row['i_email_address']));
                     if (!is_null($member_id)) {
-                        $ini_file = parse_ini_file(get_custom_file_base() . '/text_custom/referrals.txt', true);
+                        require_code('referrals');
+                        $ini_file = get_referral_schemes();
 
                         foreach (array_keys($ini_file) as $scheme_name) {
+                            if ($scheme_name === 'global') {
+                                continue;
+                            }
                             $GLOBALS['SITE_DB']->query_insert('referees_qualified_for', array(
                                 'q_referee' => $member_id,
                                 'q_referrer' => $row['i_inviter'],

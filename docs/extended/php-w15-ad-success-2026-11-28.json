@@ -1,0 +1,238 @@
+{
+  "date": "2026-11-28",
+  "addon": "ad_success",
+  "issue": 103,
+  "source_commit": "2fb0842cd26e23eda918e4ef230ded89fd451cc9",
+  "site_candidate": "2026.11.1-alpha.26 plus #101",
+  "scope": "PHP8.2–8.5 compatibility of administrator campaign summary utility.",
+  "installation": {
+    "runtime": "8.2.36 fpm-fcgi",
+    "method": "Normal reviewed Admin Zone TAR install",
+    "payload_files": 3,
+    "source_bytes_match": true,
+    "archive_sha256": "bbd42ef649b27728fd17236efde39557c9c63a1a43cc7722d6f30efa3a7f11fb",
+    "collisions": []
+  },
+  "runtime_results": [
+    {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "status": "pass",
+      "checks": [
+        "addon installed",
+        "empty summaries",
+        "success and no-conversion summaries",
+        "join summaries",
+        "failure summaries",
+        "default summary mode",
+        "tracking preserves summaries",
+        "tracking details rendered",
+        "tracking page text escaped",
+        "administrator navigation hook"
+      ],
+      "temporary_fixture_rows": 6,
+      "temporary_table_removed": true
+    },
+    {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "status": "pass",
+      "checks": [
+        "addon installed",
+        "empty summaries",
+        "success and no-conversion summaries",
+        "join summaries",
+        "failure summaries",
+        "default summary mode",
+        "tracking preserves summaries",
+        "tracking details rendered",
+        "tracking page text escaped",
+        "administrator navigation hook"
+      ],
+      "temporary_fixture_rows": 6,
+      "temporary_table_removed": true
+    },
+    {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "status": "pass",
+      "checks": [
+        "addon installed",
+        "empty summaries",
+        "success and no-conversion summaries",
+        "join summaries",
+        "failure summaries",
+        "default summary mode",
+        "tracking preserves summaries",
+        "tracking details rendered",
+        "tracking page text escaped",
+        "administrator navigation hook"
+      ],
+      "temporary_fixture_rows": 6,
+      "temporary_table_removed": true
+    },
+    {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "status": "pass",
+      "checks": [
+        "addon installed",
+        "empty summaries",
+        "success and no-conversion summaries",
+        "join summaries",
+        "failure summaries",
+        "default summary mode",
+        "tracking preserves summaries",
+        "tracking details rendered",
+        "tracking page text escaped",
+        "administrator navigation hook"
+      ],
+      "temporary_fixture_rows": 6,
+      "temporary_table_removed": true
+    }
+  ],
+  "native_page": [
+    {
+      "php": "8.2.36",
+      "summary": true,
+      "visiblePhpError": false
+    },
+    {
+      "php": "8.3.37",
+      "summary": true,
+      "visiblePhpError": false
+    },
+    {
+      "php": "8.4.28",
+      "summary": true,
+      "visiblePhpError": false
+    },
+    {
+      "php": "8.5.13",
+      "summary": true,
+      "visiblePhpError": false
+    }
+  ],
+  "lint": [
+    {
+      "php_version_series": "82",
+      "lint_files": 3,
+      "status": "pass"
+    },
+    {
+      "php_version_series": "83",
+      "lint_files": 3,
+      "status": "pass"
+    },
+    {
+      "php_version_series": "84",
+      "lint_files": 3,
+      "status": "pass"
+    },
+    {
+      "php_version_series": "85",
+      "lint_files": 3,
+      "status": "pass"
+    }
+  ],
+  "fixture": {
+    "method": "CREATE TEMPORARY TABLE shadows stats only on the probe's current database connection; six synthetic rows. DROP TEMPORARY TABLE in finally before request completes.",
+    "coverage": "Empty summary, duplicate campaign member, successful join/purchase, non-converting visit, malformed empty campaign, summary/track modes and escaped detail text.",
+    "actual_analytics_rows_modified": false,
+    "actual_logging_setting_modified": false,
+    "probe_sha256": "dee4637453274f3023cb8701e5af312802c323dd78e585efe7faff021771a5d7"
+  },
+  "diagnostics": {
+    "final_normal_context_logs": {
+      "/home/composr/public_html/data_custom/errorlog.php": {
+        "new_bytes": 0,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 0
+      },
+      "/home/composr/logs/php_log": {
+        "new_bytes": 0,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 0
+      },
+      "/home/composr/logs/error_log": {
+        "new_bytes": 448,
+        "php_diagnostics": 0,
+        "apache_codes": [
+          "AH02454",
+          "AH01079"
+        ],
+        "fpm_notice_lines": 0
+      },
+      "/var/opt/remi/php82/log/php-fpm/error.log": {
+        "new_bytes": 852,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 15
+      },
+      "/var/opt/remi/php83/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      },
+      "/var/opt/remi/php84/log/php-fpm/error.log": {
+        "new_bytes": 568,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 10
+      },
+      "/var/opt/remi/php85/log/php-fpm/error.log": {
+        "new_bytes": 284,
+        "php_diagnostics": 0,
+        "apache_codes": [],
+        "fpm_notice_lines": 5
+      }
+    },
+    "all_final_baselines_intact": true,
+    "application_new_bytes": 0,
+    "site_php_new_bytes": 0,
+    "php_diagnostics_in_final_window": 0,
+    "apache_note": "One AH02454/AH01079 backend connection pair during switching; later requests succeed.",
+    "fpm_note": "Restart lifecycle notices only."
+  },
+  "initial_harness_error": {
+    "runtime": "8.4.28 fpm-fcgi",
+    "message": "Cannot modify header information - headers already sent",
+    "surface": "Commandr XML wrapper after assertions completed",
+    "location": "sources/commandr.php:145; failure handler CMSException",
+    "cause": "Including the minimodule invokes Tempcode::evaluate_echo, which calls flush. In FastCGI PHP8.4+, headers can flush even without a body, before Commandr sets XML/CSP response headers.",
+    "official_reference": "https://www.php.net/manual/en/function.flush.php#refsect1-function.flush-changelog",
+    "correction": "Run the unchanged actual minimodule and temporary database fixture from normal Admin Zone page context; rerun all four versions with a fresh intact log baseline. Original failed attempt retained privately.",
+    "production_fix_required": false
+  },
+  "security": {
+    "apparent_new_issue": false
+  },
+  "restoration": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "site_closed": true,
+    "timer_inactive": true,
+    "protected_hashes_pass": 7,
+    "source_unchanged": true,
+    "addon_retained": true,
+    "fixtures": "Temporary SQL rows auto-removed after each invocation; probe definitions/admin wrapper retained for later passes.",
+    "private_evidence": [
+      "/var/tmp/w15-ad-success-1128",
+      "/home/composr/w15-ad-success-1128"
+    ]
+  },
+  "publication": {
+    "ready_for_next_consolidated_selection": true,
+    "source_fix": "none",
+    "published_alpha26_unchanged": true
+  },
+  "limits": [
+    "Installation performed once on PHP8.2; actual installed script and navigation helper exercised all four FPM runtimes.",
+    "No advertising delivery, analytics attribution correctness/performance or every database mode claim.",
+    "No live analytics dataset modification, external provider or full W15 acceptance."
+  ],
+  "next_untested_registry_addon": "addon_publish"
+}

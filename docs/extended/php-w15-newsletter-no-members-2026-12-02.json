@@ -1,0 +1,201 @@
+{
+  "addon": "newsletter_no_members",
+  "date": "2026-12-02",
+  "issue": 183,
+  "functional_followup": 182,
+  "source_checkpoint": "0d7f1fbb560b56295ddf021d5b0c7bcf40a62a30",
+  "verified_source_commit": "a86923afb7aae7c5942c51564eec2b01bf5aa88b",
+  "status": "bounded_php_pass_with_dependency_metadata_and_cron_guards",
+  "source_files_changed": 2,
+  "changed_production_files": [
+    "sources_custom/hooks/systems/addon_registry/newsletter_no_members.php",
+    "sources_custom/hooks/systems/cron/newsletter_no_members.php"
+  ],
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "assertions": 1148,
+  "cases": 116,
+  "sqlite_fixture_cases": 96,
+  "syntax_checks": 20,
+  "syntax_scope": "Two addon PHP files, probe, actual Core database dispatcher and shared MySQL driver:five per runtime.",
+  "baseline_failed_cases": 16,
+  "baseline_php_diagnostics": "Eight external-forum missing FORUM_DB warnings; eight additional dependency/guard assertions across four runtimes.",
+  "passing_diagnostics": [],
+  "passing_native_and_package_stderr": "empty, asserted by runner",
+  "package_payload_files": 2,
+  "four_packages_identical": true,
+  "package_sha256": "c9e47ab3d95e0eb76afa93efb3fb7fdf2f4a1c74b08c0da6cf322285040584af",
+  "audited_tar_matches_full_candidate_identity": true,
+  "probes": [
+    "docs/extended/probes/newsletter-no-members-isolated.php",
+    "hub:hub/tests/run_newsletter_no_members_audit.py"
+  ],
+  "limits": "Actual addon registry/cron and actual Core comparison dispatcher/MySQL comparison method, with SQLite-compatible quoting and named DB/forum/addon/parameter fixtures. DB calls captured; no CMS bootstrap/real database/member/subscription/cron/mail/install/FPM/browser/security acceptance. Captured SQL is separately evaluated against owned Python SQLite fixtures, not MySQL.",
+  "ci": {
+    "run_id": 46841439270,
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/46841439270",
+    "hub_pr": 66,
+    "hub_merge": "59a157a15722779f24a39682447697e5d61cbbb4",
+    "runtimes": [
+      {
+        "php": "8.2.36",
+        "checks": 287,
+        "cases": 29,
+        "failures": [],
+        "limits": "Actual addon registry/cron and actual Core comparison dispatcher/MySQL comparison method, with SQLite-compatible quoting and named DB/forum/addon/parameter fixtures. DB calls captured; no CMS bootstrap/real database/member/subscription/cron/mail/install/FPM/browser/security acceptance. Captured SQL is separately evaluated against owned Python SQLite fixtures, not MySQL.",
+        "sqlite_fixture_cases": 24,
+        "baseline_failures": [
+          {
+            "case": "registry",
+            "error": "RuntimeException: current dependency names"
+          },
+          {
+            "case": "external forum none",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "external forum phpbb3",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "missing newsletter",
+            "error": "RuntimeException: missing newsletter no queries"
+          }
+        ],
+        "core_commit": "a86923afb7aae7c5942c51564eec2b01bf5aa88b",
+        "snapshot_mtime_epoch": 1796200035,
+        "syntax_checks": 5,
+        "package_payloads": 2,
+        "package_sha256": "c9e47ab3d95e0eb76afa93efb3fb7fdf2f4a1c74b08c0da6cf322285040584af",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "job_id": 143322787403
+      },
+      {
+        "php": "8.3.37",
+        "checks": 287,
+        "cases": 29,
+        "failures": [],
+        "limits": "Actual addon registry/cron and actual Core comparison dispatcher/MySQL comparison method, with SQLite-compatible quoting and named DB/forum/addon/parameter fixtures. DB calls captured; no CMS bootstrap/real database/member/subscription/cron/mail/install/FPM/browser/security acceptance. Captured SQL is separately evaluated against owned Python SQLite fixtures, not MySQL.",
+        "sqlite_fixture_cases": 24,
+        "baseline_failures": [
+          {
+            "case": "registry",
+            "error": "RuntimeException: current dependency names"
+          },
+          {
+            "case": "external forum none",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "external forum phpbb3",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "missing newsletter",
+            "error": "RuntimeException: missing newsletter no queries"
+          }
+        ],
+        "core_commit": "a86923afb7aae7c5942c51564eec2b01bf5aa88b",
+        "snapshot_mtime_epoch": 1796200035,
+        "syntax_checks": 5,
+        "package_payloads": 2,
+        "package_sha256": "c9e47ab3d95e0eb76afa93efb3fb7fdf2f4a1c74b08c0da6cf322285040584af",
+        "published": false,
+        "job_id": 143322786895
+      },
+      {
+        "php": "8.4.28",
+        "checks": 287,
+        "cases": 29,
+        "failures": [],
+        "limits": "Actual addon registry/cron and actual Core comparison dispatcher/MySQL comparison method, with SQLite-compatible quoting and named DB/forum/addon/parameter fixtures. DB calls captured; no CMS bootstrap/real database/member/subscription/cron/mail/install/FPM/browser/security acceptance. Captured SQL is separately evaluated against owned Python SQLite fixtures, not MySQL.",
+        "sqlite_fixture_cases": 24,
+        "baseline_failures": [
+          {
+            "case": "registry",
+            "error": "RuntimeException: current dependency names"
+          },
+          {
+            "case": "external forum none",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "external forum phpbb3",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "missing newsletter",
+            "error": "RuntimeException: missing newsletter no queries"
+          }
+        ],
+        "core_commit": "a86923afb7aae7c5942c51564eec2b01bf5aa88b",
+        "snapshot_mtime_epoch": 1796200035,
+        "syntax_checks": 5,
+        "package_payloads": 2,
+        "package_sha256": "c9e47ab3d95e0eb76afa93efb3fb7fdf2f4a1c74b08c0da6cf322285040584af",
+        "published": false,
+        "job_id": 143322787294
+      },
+      {
+        "php": "8.5.13",
+        "checks": 287,
+        "cases": 29,
+        "failures": [],
+        "limits": "Actual addon registry/cron and actual Core comparison dispatcher/MySQL comparison method, with SQLite-compatible quoting and named DB/forum/addon/parameter fixtures. DB calls captured; no CMS bootstrap/real database/member/subscription/cron/mail/install/FPM/browser/security acceptance. Captured SQL is separately evaluated against owned Python SQLite fixtures, not MySQL.",
+        "sqlite_fixture_cases": 24,
+        "baseline_failures": [
+          {
+            "case": "registry",
+            "error": "RuntimeException: current dependency names"
+          },
+          {
+            "case": "external forum none",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "external forum phpbb3",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "missing newsletter",
+            "error": "RuntimeException: missing newsletter no queries"
+          }
+        ],
+        "core_commit": "a86923afb7aae7c5942c51564eec2b01bf5aa88b",
+        "snapshot_mtime_epoch": 1796200035,
+        "syntax_checks": 5,
+        "package_payloads": 2,
+        "package_sha256": "c9e47ab3d95e0eb76afa93efb3fb7fdf2f4a1c74b08c0da6cf322285040584af",
+        "published": false,
+        "job_id": 143322787257
+      }
+    ]
+  },
+  "snapshot_mtime_epoch": 1796200035,
+  "reproducibility": "Disposable checkout payload mtimes normalized to source commit time. Four matching TARs; production timestamp policy remains Hub #61.",
+  "fix_scope": [
+    "Correct requires entries from cns/newsletters to Conversr/newsletter.",
+    "Skip cron before any database query when forum type is not cns or newsletter addon is absent."
+  ],
+  "sql_fixture_scope": "Python SQLite in-memory tables exercise actual captured SELECT/DELETE text for recent/old/unvalidated/pending-email members, validation/backlog modes, duplicate/empty/quoted/non-ASCII emails, distinct database prefixes, all newsletter memberships and preservation of subscriber identity/unrelated addresses. Core comparison dispatcher/MySQL comparison method use an explicitly SQLite-compatible quoting adapter. No MySQL execution or real subscriber data.",
+  "publication": {
+    "reviewed_entry": 75,
+    "hub_main_and_audit": "59a157a15722779f24a39682447697e5d61cbbb4",
+    "published": false,
+    "note": "Queued for next consolidated candidate; alpha.26 and signed25 unchanged. No live cron/member/subscription/mail or VPS changes."
+  },
+  "queue_reconciliation": "multi_domain_login already reviewed and selected; endpoint blob c62d1aea032cd05c78873b0af05c53225834c8cc equals previously tested fix c4a2400e239ccf28c7ca9d289c349d34c59bda3d. Closed completed PHP issue #88 using its November28 completion evidence; #89 remains open, addon retained. Prior Meta Toolkit next pointer incorrectly named this already-reviewed addon.",
+  "next": "nusearch",
+  "full_candidate": {
+    "addons": 75,
+    "payloads": 3908,
+    "selection_tests": 6,
+    "catalogue_sha256": "ea3935012ab191e94e10e1de97a71c70b804d197ee5bc55c502876d6134f2d11",
+    "signed": false
+  }
+}

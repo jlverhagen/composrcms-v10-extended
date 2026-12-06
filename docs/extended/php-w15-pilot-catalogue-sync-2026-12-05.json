@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-05",
+  "timezone": "America/Chicago",
+  "tracking_issue": 249,
+  "core_implementation_commit": "1e9f9d3097ec788f4be514f8ac17d24449a1ea98",
+  "hub_implementation_merge": "edaef036d825833324cf130da152f8e70d59ce2c",
+  "hub_documentation_merge": "4c68e8292167cee63218e9d8fd84d08788104a92",
+  "addon_release": "addons-2026.12.1-alpha.90",
+  "addons": 102,
+  "payload_files": 4749,
+  "all_published_package_digests_match": true,
+  "all_published_payloads_match_source": true,
+  "published_core_pin": "1e9f9d3097ec788f4be514f8ac17d24449a1ea98",
+  "pilots": {
+    "extended-github-pilot": {
+      "status": "verified",
+      "addons": 102,
+      "default": true
+    },
+    "extended-mirror-pilot": {
+      "status": "verified",
+      "addons": 102
+    }
+  },
+  "same_addon_ids_in_both_pilots": true,
+  "approved_excluded_ids_present": [],
+  "retired_expired_registrations": [
+    "test-fixture",
+    "fixture-two",
+    "handoff-smoke"
+  ],
+  "configuration_backup": "/root/composr-catalogue-refresh-20261205/before-browser-deploy",
+  "fixture_files_trust_records_and_cms_user_data_retained": true,
+  "native_php": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "native_browser_tests": {
+    "per_runtime": 7,
+    "total": 28,
+    "syntax_checks": 8
+  },
+  "native_signed_catalogue_checks": {
+    "runtimes": 4,
+    "verified_catalogues_per_runtime": 2,
+    "expected_addons_each": 102
+  },
+  "actions": {
+    "initial_browser_full_matrix": 47572507681,
+    "expanded_publisher_full_matrix": 47573282275,
+    "matrix_passed_but_publication_failed_checkout_ownership": 47573566720,
+    "corrected_full_matrix_and_immutable_publication_passed": 47573947544,
+    "final_public_directory_fix_full_matrix_passed": 47574611947,
+    "final_publisher_tests_per_runtime": 7
+  },
+  "live_web": {
+    "site": "https://composr.duckdns.org",
+    "site_closed": true,
+    "configured_fpm_family": "PHP 8.2, observed Apache socket mapped to /etc/opt/remi/php82/php-fpm.d pool",
+    "repository_dropdown_default_and_switching": "pass",
+    "table_and_review_selector_scoped_together": "pass",
+    "github_pdf_viewer_review_file_checkboxes": 403,
+    "mirror_youtube_channel_review_file_checkboxes": 12,
+    "both_reviews_cancelled_without_installation": true,
+    "addon_installations": 0,
+    "addon_uninstalls": 0
+  },
+  "automation": {
+    "publication_trigger": "reviewed-addons.json changes on Hub main, after successful complete PHP matrix",
+    "new_release_assets_immutable": true,
+    "service": "composr-addon-pilot-renewal.service",
+    "timer": "composr-addon-pilot-renewal.timer",
+    "interval_minutes": 30,
+    "timeout_minutes": 30,
+    "first_updated_service_run_local": "2026-12-05 16:04:34 America/Chicago",
+    "first_updated_service_result": "success",
+    "exit_status": 0,
+    "idempotence": "both current reviewed catalogues unchanged",
+    "renewal_window_days": 3,
+    "validity_days": 7,
+    "existing_source_identities_and_private_keys_and_public_key_pins_retained": true
+  },
+  "guarded_site_files_verified": 7,
+  "corrected_failures": [
+    "Initial obsolete-registration preflight assumed missing manifests, found retained fixture, aborted before live writes; actual expiry confirmed before retiring config rows.",
+    "Initial shell php alias affected printed version/lint commands; corrected exact-binary syntax/version run retained, native Python test subprocesses used each runtime PATH.",
+    "Publication container root UID caused Git dubious ownership in run47573566720; corrected runner UID/GID in PR110, no trust exception or uploaded assets from failed job.",
+    "First pilot signer stopped before approval on HTTPS403 because restrictive UMask0077 made public directories0700; PR111 explicitly sets0755, rejects linked paths, adds mask/reuse/symlink regression."
+  ],
+  "vps_evidence_root": "/root/composr-catalogue-refresh-20261205",
+  "vps_evidence_files": [
+    "browser-tests-exact.log",
+    "package-verification.json",
+    "signed-catalogue-php.log",
+    "pilot-sync.log",
+    "pilot-sync-corrected.log",
+    "renewal-service.before",
+    "renewal-timer.before"
+  ],
+  "installed_core_version_unchanged": "2026.11.1-alpha.26",
+  "alpha26_release_assets_unchanged": true,
+  "pending_consolidated_source_production_php_paths": 80,
+  "production_path_count_method": "git diff --name-only alpha26 Core1a09e5ca0f64849aa8e7569650df05cf9ac25e88..HEAD -- *.php, excluding _tests/ and docs/",
+  "pending_reviewed_addon_selection_additions_for_publication": 0,
+  "published_reviewed_selection_additions_since_alpha26": 77,
+  "inventory_reconciliation": "php-w15-inventory-reconciliation-2026-12-05.json",
+  "next_uncovered_addons": [
+    "community_billboard",
+    "composer"
+  ],
+  "uncovered_tracking_issue": 250,
+  "separate_canonical_feed": {
+    "source_id": "extended-hub",
+    "entries": 25,
+    "not_changed_by_this_pilot_only_task": true,
+    "renewal_issue": 251
+  },
+  "limits": [
+    "Live coverage is catalogue browsing and verified download/file-review/cancellation only; no addon installation, uninstall, database migration, provider/API, PDF rendering or broad CMS acceptance.",
+    "PHP matrix addon runtime results retain the previously recorded isolated fixture/native component limits; no live CMS/FPM/browser/provider acceptance inferred from them.",
+    "Current102-addon release is an addon publication, not a consolidated Core upgrade or final W15 completion.",
+    "Mobile SDK remains explicitly deferred129, two uncovered registry hooks remain250, and separate canonical signed feed renewal remains251."
+  ]
+}

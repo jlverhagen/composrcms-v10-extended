@@ -1,6 +1,6 @@
 <?php
 /** Local-only package preflight. Does not stage or install. */
-function extended_verify_local_addon_package($path, $expected_sha256, $expected_id, $max_bytes = 52428800, $include_inventory = false)
+function extended_verify_local_addon_package($path, $expected_sha256, $expected_id, $max_bytes = 209715200, $include_inventory = false)
 {
     if (!is_file($path) || is_link($path) || !is_readable($path)) throw new RuntimeException('Package must be a regular local file');
     $size = filesize($path);
@@ -115,7 +115,7 @@ function extended_fetch_verified_addon($addon, $temporary_directory)
         throw new RuntimeException('Incomplete addon entry');
     }
     require_once __DIR__ . '/extended_http_transport.php';
-    $path = extended_transport_fetch($addon['download_url'], $temporary_directory, 52428800, true);
+    $path = extended_transport_fetch($addon['download_url'], $temporary_directory, 209715200, true);
     try {
         $result = extended_verify_local_addon_package($path, $addon['sha256'], $addon['id']);
         return array('path' => $path, 'verification' => $result);

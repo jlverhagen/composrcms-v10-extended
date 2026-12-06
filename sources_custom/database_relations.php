@@ -257,12 +257,16 @@ function get_innodb_table_sql($tables, $all_tables)
             if (isset($relations[$table_name . '.' . $field])) {
                 $mapped_table = preg_replace('#\..*$#', '', $relations[$table_name . '.' . $field]);
                 if (!isset($tables[$mapped_table])) {
+                    if (!isset($all_tables[$mapped_table])) {
+                        unset($relations[$table_name . '.' . $field]);
+                        continue; // A related table may be absent, e.g. when using an external forum.
+                    }
                     $tables[$mapped_table] = $all_tables[$mapped_table];
                 }
             }
         }
 
-        $queries = $db_static->db_create_table($table_prefix . $table_name, $fields, $table_name, $conn->connection_write, null);
+        $queries = $db_static->db_create_table($table_prefix . $table_name, $fields, $conn->connection_write, $table_name, false);
         foreach ($queries as $sql) {
             $sql = str_replace('MyISAM', 'InnoDB', $sql);
             $out .= $sql . ";\n";

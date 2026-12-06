@@ -1,0 +1,404 @@
+{
+  "date": "2026-12-04",
+  "addon": "user_mappr",
+  "audit_issue": 232,
+  "followup_issue": 231,
+  "status": "bounded_php_native_template_endpoint_pass_with_block_guards",
+  "changed_production_payloads": [
+    "sources_custom/blocks/main_google_map_users.php"
+  ],
+  "verification": {
+    "core_commit": "9b126186fc6278ad9c4edd61267de4c5141d3092",
+    "hub_commit": "aa8b7bd266f85e33f175ed5f3dc709d2e11c8f6e",
+    "hub_merge_commit": "e31ee53aefd303d674ba6024a9ef6c58d58dd57c",
+    "hub_pr": 97,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47309161523",
+    "trigger": "automatic PR; full matrix",
+    "conclusion": "success",
+    "php_assertions_total": 864,
+    "php_fixture_cases_total": 200,
+    "shared_data_mappr_assertions_total": 464,
+    "shared_data_mappr_block_cases_total": 60,
+    "node_assertions_total": 180,
+    "parsed_inline_scripts_total": 144,
+    "marker_cases_total": 52,
+    "sqlite_statement_cases_total": 8,
+    "php_syntax_checks_total": 36,
+    "javascript_syntax_checks_total": 4,
+    "baseline_failed_cases_total": 44,
+    "baseline_native_php_diagnostics_total": 28,
+    "baseline_semantic_fixture_failures_total": 16,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 96,
+        "cases": 32,
+        "failures": [],
+        "limits": "Actual block/registry/CPF/config, Core float formatter/CDATA/CPF installer, extracted setter and exact tooltip post-bootstrap tail with named DB/forum/request/header/template/member-box services. All updates/field creation captured; no bootstrap/real DB/member/profile/CMS/install/FPM/browser/provider/geolocation/access/consent/CSRF/security acceptance. Existing write/zero-coordinate/manual marker serialization/shared ownership policies remain #231.",
+        "sqlite_statement_cases": 2,
+        "native_tempcode": {
+          "php": "8.2.36",
+          "assertions": 120,
+          "cases": 18,
+          "failures": [],
+          "limits": "Actual Core Tempcode/compiler/symbols/filter and actual map/shared form templates with named member/config/base URL/language/loader services. No real CMS/bootstrap/theme/Comcode/CSS/browser/provider/maps/geolocation/billing/access/privacy/security or visual acceptance."
+        },
+        "shared_data_mappr_recheck": {
+          "php": "8.2.36",
+          "checks": 116,
+          "block_cases": 15,
+          "payload_files": 10,
+          "diagnostics": []
+        },
+        "core_commit": "9b126186fc6278ad9c4edd61267de4c5141d3092",
+        "syntax_checks": 9,
+        "package_payloads": 10,
+        "changed_payloads": [
+          "sources_custom/blocks/main_google_map_users.php"
+        ],
+        "baseline_failures": [
+          {
+            "case": "missing CPF after repair 0",
+            "error": "RuntimeException: invalid generated SQL"
+          },
+          {
+            "case": "missing CPF after repair 1",
+            "error": "RuntimeException: invalid generated SQL"
+          },
+          {
+            "case": "non-array result 0",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          },
+          {
+            "case": "non-array result 1",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, bool given"
+          },
+          {
+            "case": "invalid member row 0",
+            "error": "ErrorException: Trying to access array offset on value of type null"
+          },
+          {
+            "case": "invalid member row 1",
+            "error": "ErrorException: Undefined array key \"m_username\""
+          },
+          {
+            "case": "invalid member row 2",
+            "error": "ErrorException: addslashes(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "invalid member row 3",
+            "error": "ErrorException: Undefined array key \"m_primary_group\""
+          },
+          {
+            "case": "invalid member row 4",
+            "error": "RuntimeException: invalid/orphan row ignored"
+          },
+          {
+            "case": "mixed sparse result keys",
+            "error": "ErrorException: Trying to access array offset on value of type null"
+          },
+          {
+            "case": "group filter []",
+            "error": "RuntimeException: invalid generated SQL"
+          }
+        ],
+        "package_sha256": "2eb3cf1a43bd08cd3833b4e471978fff02d9e320afe625649294c13ca5a675ac",
+        "published": false,
+        "full_candidate_identity_matches": true,
+        "node_result": {
+          "assertions": 45,
+          "parsed_inline_scripts": 36,
+          "marker_cases": 13,
+          "rendered_templates": 18,
+          "limits": "Native PHP-generated marker data evaluated; actual rendered inline scripts parsed only. No Google objects/provider/network/DOM/geolocation/AJAX/auth/browser/permissions/security acceptance."
+        }
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 96,
+        "cases": 32,
+        "failures": [],
+        "limits": "Actual block/registry/CPF/config, Core float formatter/CDATA/CPF installer, extracted setter and exact tooltip post-bootstrap tail with named DB/forum/request/header/template/member-box services. All updates/field creation captured; no bootstrap/real DB/member/profile/CMS/install/FPM/browser/provider/geolocation/access/consent/CSRF/security acceptance. Existing write/zero-coordinate/manual marker serialization/shared ownership policies remain #231.",
+        "sqlite_statement_cases": 2,
+        "native_tempcode": {
+          "php": "8.3.37",
+          "assertions": 120,
+          "cases": 18,
+          "failures": [],
+          "limits": "Actual Core Tempcode/compiler/symbols/filter and actual map/shared form templates with named member/config/base URL/language/loader services. No real CMS/bootstrap/theme/Comcode/CSS/browser/provider/maps/geolocation/billing/access/privacy/security or visual acceptance."
+        },
+        "shared_data_mappr_recheck": {
+          "php": "8.3.37",
+          "checks": 116,
+          "block_cases": 15,
+          "payload_files": 10,
+          "diagnostics": []
+        },
+        "core_commit": "9b126186fc6278ad9c4edd61267de4c5141d3092",
+        "syntax_checks": 9,
+        "package_payloads": 10,
+        "changed_payloads": [
+          "sources_custom/blocks/main_google_map_users.php"
+        ],
+        "baseline_failures": [
+          {
+            "case": "missing CPF after repair 0",
+            "error": "RuntimeException: invalid generated SQL"
+          },
+          {
+            "case": "missing CPF after repair 1",
+            "error": "RuntimeException: invalid generated SQL"
+          },
+          {
+            "case": "non-array result 0",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          },
+          {
+            "case": "non-array result 1",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, false given"
+          },
+          {
+            "case": "invalid member row 0",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "invalid member row 1",
+            "error": "ErrorException: Undefined array key \"m_username\""
+          },
+          {
+            "case": "invalid member row 2",
+            "error": "ErrorException: addslashes(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "invalid member row 3",
+            "error": "ErrorException: Undefined array key \"m_primary_group\""
+          },
+          {
+            "case": "invalid member row 4",
+            "error": "RuntimeException: invalid/orphan row ignored"
+          },
+          {
+            "case": "mixed sparse result keys",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "group filter []",
+            "error": "RuntimeException: invalid generated SQL"
+          }
+        ],
+        "package_sha256": "2eb3cf1a43bd08cd3833b4e471978fff02d9e320afe625649294c13ca5a675ac",
+        "published": false,
+        "node_result": {
+          "assertions": 45,
+          "parsed_inline_scripts": 36,
+          "marker_cases": 13,
+          "rendered_templates": 18,
+          "limits": "Native PHP-generated marker data evaluated; actual rendered inline scripts parsed only. No Google objects/provider/network/DOM/geolocation/AJAX/auth/browser/permissions/security acceptance."
+        }
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 96,
+        "cases": 32,
+        "failures": [],
+        "limits": "Actual block/registry/CPF/config, Core float formatter/CDATA/CPF installer, extracted setter and exact tooltip post-bootstrap tail with named DB/forum/request/header/template/member-box services. All updates/field creation captured; no bootstrap/real DB/member/profile/CMS/install/FPM/browser/provider/geolocation/access/consent/CSRF/security acceptance. Existing write/zero-coordinate/manual marker serialization/shared ownership policies remain #231.",
+        "sqlite_statement_cases": 2,
+        "native_tempcode": {
+          "php": "8.4.28",
+          "assertions": 120,
+          "cases": 18,
+          "failures": [],
+          "limits": "Actual Core Tempcode/compiler/symbols/filter and actual map/shared form templates with named member/config/base URL/language/loader services. No real CMS/bootstrap/theme/Comcode/CSS/browser/provider/maps/geolocation/billing/access/privacy/security or visual acceptance."
+        },
+        "shared_data_mappr_recheck": {
+          "php": "8.4.28",
+          "checks": 116,
+          "block_cases": 15,
+          "payload_files": 10,
+          "diagnostics": []
+        },
+        "core_commit": "9b126186fc6278ad9c4edd61267de4c5141d3092",
+        "syntax_checks": 9,
+        "package_payloads": 10,
+        "changed_payloads": [
+          "sources_custom/blocks/main_google_map_users.php"
+        ],
+        "baseline_failures": [
+          {
+            "case": "missing CPF after repair 0",
+            "error": "RuntimeException: invalid generated SQL"
+          },
+          {
+            "case": "missing CPF after repair 1",
+            "error": "RuntimeException: invalid generated SQL"
+          },
+          {
+            "case": "non-array result 0",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          },
+          {
+            "case": "non-array result 1",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, false given"
+          },
+          {
+            "case": "invalid member row 0",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "invalid member row 1",
+            "error": "ErrorException: Undefined array key \"m_username\""
+          },
+          {
+            "case": "invalid member row 2",
+            "error": "ErrorException: addslashes(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "invalid member row 3",
+            "error": "ErrorException: Undefined array key \"m_primary_group\""
+          },
+          {
+            "case": "invalid member row 4",
+            "error": "RuntimeException: invalid/orphan row ignored"
+          },
+          {
+            "case": "mixed sparse result keys",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "group filter []",
+            "error": "RuntimeException: invalid generated SQL"
+          }
+        ],
+        "package_sha256": "2eb3cf1a43bd08cd3833b4e471978fff02d9e320afe625649294c13ca5a675ac",
+        "published": false,
+        "node_result": {
+          "assertions": 45,
+          "parsed_inline_scripts": 36,
+          "marker_cases": 13,
+          "rendered_templates": 18,
+          "limits": "Native PHP-generated marker data evaluated; actual rendered inline scripts parsed only. No Google objects/provider/network/DOM/geolocation/AJAX/auth/browser/permissions/security acceptance."
+        }
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 96,
+        "cases": 32,
+        "failures": [],
+        "limits": "Actual block/registry/CPF/config, Core float formatter/CDATA/CPF installer, extracted setter and exact tooltip post-bootstrap tail with named DB/forum/request/header/template/member-box services. All updates/field creation captured; no bootstrap/real DB/member/profile/CMS/install/FPM/browser/provider/geolocation/access/consent/CSRF/security acceptance. Existing write/zero-coordinate/manual marker serialization/shared ownership policies remain #231.",
+        "sqlite_statement_cases": 2,
+        "native_tempcode": {
+          "php": "8.5.13",
+          "assertions": 120,
+          "cases": 18,
+          "failures": [],
+          "limits": "Actual Core Tempcode/compiler/symbols/filter and actual map/shared form templates with named member/config/base URL/language/loader services. No real CMS/bootstrap/theme/Comcode/CSS/browser/provider/maps/geolocation/billing/access/privacy/security or visual acceptance."
+        },
+        "shared_data_mappr_recheck": {
+          "php": "8.5.13",
+          "checks": 116,
+          "block_cases": 15,
+          "payload_files": 10,
+          "diagnostics": []
+        },
+        "core_commit": "9b126186fc6278ad9c4edd61267de4c5141d3092",
+        "syntax_checks": 9,
+        "package_payloads": 10,
+        "changed_payloads": [
+          "sources_custom/blocks/main_google_map_users.php"
+        ],
+        "baseline_failures": [
+          {
+            "case": "missing CPF after repair 0",
+            "error": "RuntimeException: invalid generated SQL"
+          },
+          {
+            "case": "missing CPF after repair 1",
+            "error": "RuntimeException: invalid generated SQL"
+          },
+          {
+            "case": "non-array result 0",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          },
+          {
+            "case": "non-array result 1",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, false given"
+          },
+          {
+            "case": "invalid member row 0",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "invalid member row 1",
+            "error": "ErrorException: Undefined array key \"m_username\""
+          },
+          {
+            "case": "invalid member row 2",
+            "error": "ErrorException: addslashes(): Passing null to parameter #1 ($string) of type string is deprecated"
+          },
+          {
+            "case": "invalid member row 3",
+            "error": "ErrorException: Undefined array key \"m_primary_group\""
+          },
+          {
+            "case": "invalid member row 4",
+            "error": "RuntimeException: invalid/orphan row ignored"
+          },
+          {
+            "case": "mixed sparse result keys",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "group filter []",
+            "error": "RuntimeException: invalid generated SQL"
+          }
+        ],
+        "package_sha256": "2eb3cf1a43bd08cd3833b4e471978fff02d9e320afe625649294c13ca5a675ac",
+        "published": false,
+        "node_result": {
+          "assertions": 45,
+          "parsed_inline_scripts": 36,
+          "marker_cases": 13,
+          "rendered_templates": 18,
+          "limits": "Native PHP-generated marker data evaluated; actual rendered inline scripts parsed only. No Google objects/provider/network/DOM/geolocation/AJAX/auth/browser/permissions/security acceptance."
+        }
+      }
+    ]
+  },
+  "payload_files": 10,
+  "shared_payloads_unchanged": [
+    "sources_custom/hooks/systems/fields/float.php",
+    "sources_custom/hooks/systems/config/google_map_key.php",
+    "themes/default/templates_custom/FORM_SCREEN_INPUT_MAP_POSITION.tpl"
+  ],
+  "target_tar_sha256": "2eb3cf1a43bd08cd3833b4e471978fff02d9e320afe625649294c13ca5a675ac",
+  "four_runtime_tar_hashes_identical": true,
+  "target_matches_candidate": true,
+  "reviewed_candidate": {
+    "addons": 97,
+    "payloads": 4722,
+    "selection_tests": 6,
+    "catalogue_sha256": "9795086814494e9be9d97b7c73156681eecce67fe78abe5a660d1969f87c31d6",
+    "signed": false
+  },
+  "fixes": [
+    "Stop before member SQL when coordinate CPFs remain missing after one repair attempt.",
+    "Use AND 1=0 when a nonempty group filter resolves to no groups.",
+    "Normalize non-array query results to empty, drop malformed/orphaned/incomplete joined member rows and reindex before count/marker serialization."
+  ],
+  "scope": "Actual block/registry/CPF/config, Core float formatter/CDATA/CPF installer, extracted setter and exact tooltip post-bootstrap tail with named DB/forum/request/header/template/member-box/field-creation services. Native Core Tempcode/compiler/symbols/filter renders map/shared form; Node evaluates actual marker arrays and parses rendered inline scripts without executing Google/DOM/geolocation/AJAX. Separate shared data_mappr float/source recheck and simple SQLite statements. No real users/locations/field writes/DB/MySQL/CMS/bootstrap/install/FPM/browser/provider/key/billing/geolocation/access/consent/CSRF/security/visual acceptance.",
+  "preserved_known_behaviors": [
+    "Coordinate/profile publication and geolocation/zero-coordinate consent policy",
+    "Setter GET update/local validation/guest/CSRF policy and tooltip access/identity encoding",
+    "Manual JavaScript marker serialization and existing external map/cluster provider scripts/global callbacks",
+    "Shared config ownership remains data_mappr; shared production files unchanged"
+  ],
+  "separate_rsa_note": "Full run47309161523 passes including existing password_censor checks; earlier intermittent RSA failures remain unexplained #188. No crypto fix or universal roundtrip acceptance.",
+  "pending_consolidated_release": {
+    "production_php_paths": 74,
+    "addon_selection_additions": 72,
+    "other": "Earlier audio-template and viewer JS fixes"
+  },
+  "next_untested_registry_addon": "user_sync",
+  "live_operations": "No VPS/user-data/member/coordinate/profile/group/permission/deletion/release/signing/alpha.26 changes.",
+  "source_sha256": "cd09e298f823baa7b1f96c801552a1ac35ee146c28978bd674fe279029558b6e"
+}

@@ -1,0 +1,71 @@
+{
+  "addon": "content_oop_api",
+  "issue": 136,
+  "date": "2026-11-30",
+  "status": "bounded_isolated_library_and_native_database_wrapper_php_pass_no_source_change",
+  "source_commit": "b79520368716ec9f91a7d65ee2b39fc9cd6d414b",
+  "source_files_changed": 0,
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated": {
+    "checks_per_runtime": 55,
+    "total_checks": 220,
+    "diagnostics": [],
+    "stderr_empty": true,
+    "scope": "Absent-addon guards; catalogue options/projection/filter argument/count/query cache; base/catalogue/database object reads/cache and setters; numeric/empty/null/translated setters and missing-resource guards.",
+    "real_database_writes": 0
+  },
+  "native": {
+    "checks_per_runtime": 5,
+    "total_checks": 20,
+    "temporary_table_workflows": 4,
+    "actual_cms_database_helpers": true,
+    "catalogues_installed": true,
+    "site_closed": "1",
+    "diagnostics": [],
+    "stderr_empty": true,
+    "scope": "Actual SELECT/cache/different-ID and UPDATE helpers against connection-local temporary tables; no user/catalogue rows changed; finally DROP TEMPORARY TABLE."
+  },
+  "syntax_checks": 16,
+  "packages": {
+    "payloads": 2,
+    "php_payloads": 2,
+    "archives": 4,
+    "source_bytes_match": true,
+    "same_checkout_hashes_equal": true,
+    "tar_sha256": "8e2a481257de67e02a99b0b0fa7457619703f520d750a521099dd54f9e9ed4a6",
+    "hash_scope": "Same checkout/filesystem metadata only"
+  },
+  "limitations": "Direct-source CLI catalogue query/filter/count/field/language helpers are named in-memory adapters; SQL text is not executed in these cases. Actual installed CMS database wrapper read/cache/update tested with connection-local temporary tables only. No addon installation, FPM, real catalogue schema/field translations/filter SQL, full application consumer, inherited developer subclasses, cache invalidation/coherency or access-policy/security certification. Native strict diagnostics start after CMS bootstrap. This is a server-side developer library, not an HTTP API.",
+  "security": "No new apparent security finding established. No external endpoint/permissions guarantees inferred from this library test.",
+  "vps": {
+    "worktree": "/var/tmp/w15-content-oop-1130",
+    "results": "/var/tmp/w15-content-oop-results-1130",
+    "retained": true
+  },
+  "release": {
+    "reviewed_selection_next": 49,
+    "pending_production_php_files": 15,
+    "pending_selection_additions": 24,
+    "alpha26_unchanged": true
+  },
+  "next_addon": "crosswordr",
+  "combined_hub_validation": {
+    "hub_candidate": "680731688b617047c26d9927d3baf86a556529cc",
+    "hub_merge": "833d19be6d64fa2f80484d83083652a769eea8be",
+    "pull_request": 39,
+    "source_commit": "b79520368716ec9f91a7d65ee2b39fc9cd6d414b",
+    "selection_tests": 6,
+    "tars": 49,
+    "matching_source_payloads": 3368,
+    "catalogue_entries": 49,
+    "catalogue_sha256": "91f72d1326b4901b1a2c49df9db9df23b1b38a629cdabd9b3cf947fa22b373dd",
+    "output": "/var/tmp/w15-content-oop-results-1130/reviewed49",
+    "unsigned": true,
+    "published": false
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "date": "2026-11-28",
+  "addon": "alternate_emoticons",
+  "issue": 105,
+  "core_commit": "3816a87a91fbae6fd7cc07599fd3abdd3f740861",
+  "results": [
+    {
+      "php": "8.2.36",
+      "cache_mode": "cache",
+      "status": "pass",
+      "images_decoded": 26,
+      "payload_files": 27,
+      "install_queries": 2,
+      "upgrade_uninstall_extra_queries": 0,
+      "native_libpng_warnings": 20
+    },
+    {
+      "php": "8.2.36",
+      "cache_mode": "no-cache",
+      "status": "pass",
+      "images_decoded": 26,
+      "payload_files": 27,
+      "install_queries": 2,
+      "upgrade_uninstall_extra_queries": 0,
+      "native_libpng_warnings": 20
+    },
+    {
+      "php_series": "82",
+      "lint": "pass",
+      "package_payloads": 27,
+      "tar_sha256": "39721f45ed23dd54cb776c2cea7f5f8e9480d34e1e0fe6b6d2b28875021ec1f1"
+    },
+    {
+      "php": "8.3.37",
+      "cache_mode": "cache",
+      "status": "pass",
+      "images_decoded": 26,
+      "payload_files": 27,
+      "install_queries": 2,
+      "upgrade_uninstall_extra_queries": 0,
+      "native_libpng_warnings": 20
+    },
+    {
+      "php": "8.3.37",
+      "cache_mode": "no-cache",
+      "status": "pass",
+      "images_decoded": 26,
+      "payload_files": 27,
+      "install_queries": 2,
+      "upgrade_uninstall_extra_queries": 0,
+      "native_libpng_warnings": 20
+    },
+    {
+      "php_series": "83",
+      "lint": "pass",
+      "package_payloads": 27,
+      "tar_sha256": "39721f45ed23dd54cb776c2cea7f5f8e9480d34e1e0fe6b6d2b28875021ec1f1"
+    },
+    {
+      "php": "8.4.28",
+      "cache_mode": "cache",
+      "status": "pass",
+      "images_decoded": 26,
+      "payload_files": 27,
+      "install_queries": 2,
+      "upgrade_uninstall_extra_queries": 0,
+      "native_libpng_warnings": 20
+    },
+    {
+      "php": "8.4.28",
+      "cache_mode": "no-cache",
+      "status": "pass",
+      "images_decoded": 26,
+      "payload_files": 27,
+      "install_queries": 2,
+      "upgrade_uninstall_extra_queries": 0,
+      "native_libpng_warnings": 20
+    },
+    {
+      "php_series": "84",
+      "lint": "pass",
+      "package_payloads": 27,
+      "tar_sha256": "39721f45ed23dd54cb776c2cea7f5f8e9480d34e1e0fe6b6d2b28875021ec1f1"
+    },
+    {
+      "php": "8.5.13",
+      "cache_mode": "cache",
+      "status": "pass",
+      "images_decoded": 26,
+      "payload_files": 27,
+      "install_queries": 2,
+      "upgrade_uninstall_extra_queries": 0,
+      "native_libpng_warnings": 20
+    },
+    {
+      "php": "8.5.13",
+      "cache_mode": "no-cache",
+      "status": "pass",
+      "images_decoded": 26,
+      "payload_files": 27,
+      "install_queries": 2,
+      "upgrade_uninstall_extra_queries": 0,
+      "native_libpng_warnings": 20
+    },
+    {
+      "php_series": "85",
+      "lint": "pass",
+      "package_payloads": 27,
+      "tar_sha256": "39721f45ed23dd54cb776c2cea7f5f8e9480d34e1e0fe6b6d2b28875021ec1f1"
+    }
+  ],
+  "probe_sha256": "02721e55359f91502b44f4dc055cc4534178d22ecbf787bd8af2f1460964dfa8",
+  "source_changes": 0,
+  "limits": "Actual registry/install methods and native image decoding executed with isolated DB/cache/version adapters. No live CMS installation/theme replacement or browser rendering claim. All 26 images decoded per runtime; reportable PHP E_ALL clear. Native libpng interlace warnings are retained separately with per-runtime counts; no asset/source rewrite made.",
+  "fixtures_retained": true,
+  "next_registry_addon": "amazon_affiliate_sales",
+  "harness_diagnostic": "One Commandr read attempted before the summary existed and emitted a missing-file warning. Harness only; no addon PHP warning.",
+  "native_warning": "libpng warning: Interlace handling should be turned on when using png_read_image (20 per 26-asset decode on every runtime; images decode successfully)."
+}

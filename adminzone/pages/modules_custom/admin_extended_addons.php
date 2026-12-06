@@ -57,7 +57,20 @@ class Module_admin_extended_addons
             try {
                 $config = extended_browser_config_from_file(EXTENDED_BROWSER_CONFIG_PATH);
                 $result = extended_browser_load($config);
-                $html = extended_browser_render_html($result, $local_install);
+                $result = extended_browser_select_source($result, get_param_string('repository', null));
+                $browse_url = build_url(array('page' => '_SELF', 'type' => 'browse'), '_SELF');
+                $html = '<form method="get" action="' . escape_html($browse_url->evaluate()) . '">' .
+                    '<input type="hidden" name="page" value="' . escape_html(get_page_name()) . '" />' .
+                    '<input type="hidden" name="type" value="browse" />' .
+                    '<label for="extended_repository">Repository</label> ' .
+                    '<select id="extended_repository" name="repository">';
+                foreach ($result['sources'] as $source) {
+                    $selected = $source['id'] === $result['selected_source'] ? ' selected="selected"' : '';
+                    $html .= '<option value="' . escape_html($source['id']) . '"' . $selected . '>' .
+                        escape_html($source['id'] . ': ' . $source['status'] . ' (' . $source['count'] . ' addons)') . '</option>';
+                }
+                $html .= '</select> <button type="submit">Show repository</button></form>' .
+                    extended_browser_render_html($result, $local_install);
                 if ($local_install && $result['addons'] !== array()) {
                     $url = build_url(array('page' => '_SELF', 'type' => 'review_local_addon'), '_SELF');
                     $download_enabled = defined('EXTENDED_REMOTE_ADDON_DOWNLOADS') && EXTENDED_REMOTE_ADDON_DOWNLOADS === true;

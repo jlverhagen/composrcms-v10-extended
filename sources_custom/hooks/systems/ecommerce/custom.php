@@ -24,7 +24,7 @@ function handle_custom_purchase($purchase_id, $details, $type_code)
 {
     $id = intval(substr($type_code, strlen('CUSTOM_')));
 
-    $rows = $GLOBALS['SITE_DB']->query_select('pstore_customs', array('id', 'c_title', 'c_cost'), array('id' => $id));
+    $rows = $GLOBALS['SITE_DB']->query_select('pstore_customs', array('id', 'c_title', 'c_cost', 'c_mail_subject', 'c_mail_body'), array('id' => $id));
     if (!array_key_exists(0, $rows)) {
         warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
     }
@@ -46,7 +46,7 @@ function handle_custom_purchase($purchase_id, $details, $type_code)
     $row = $rows[0];
     $subject_line = get_translated_text($row['c_mail_subject']);
     if ($subject_line != '') {
-        $message_raw = get_translated_text($row['cp_mail_body']);
+        $message_raw = get_translated_text($row['c_mail_body']);
         $email = $GLOBALS['FORUM_DRIVER']->get_member_email_address($purchase_id);
         $to_name = $GLOBALS['FORUM_DRIVER']->get_username($purchase_id, true);
         mail_wrap($subject_line, $message_raw, array($email), $to_name, '', '', 3, null, false, null, true);

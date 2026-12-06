@@ -1,0 +1,47 @@
+{
+  "addon": "idolisr",
+  "date": "2026-12-01",
+  "issue": 163,
+  "source_checkpoint": "068ba3083289188b071841f92d652f286576b25b",
+  "status": "bounded_php_pass_with_missing_category_guard",
+  "source_files_changed": 1,
+  "changed_production_files": [
+    "sources_custom/miniblocks/main_stars.php"
+  ],
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "isolated_assertions": 1320,
+  "isolated_cases": 152,
+  "baseline_expected_failures": 4,
+  "syntax_checks": 20,
+  "package_payload_files": 7,
+  "four_packages_identical": true,
+  "package_sha256": "2c0f15d36ef7dbd186dea4a1843521fb5d66fa6f8f4899d04e170e6ee2272638",
+  "passing_stderr": "empty",
+  "passing_diagnostics": [],
+  "probes": [
+    "probes/idolisr-isolated.php"
+  ],
+  "retained_stage": "/var/tmp/w15-idolisr-1201",
+  "retained_results": "/var/tmp/w15-idolisr-results-1201",
+  "runner_log": "/var/tmp/w15-idolisr-run-1201.log",
+  "limits": "Exact registry/member-hook/miniblock sources use named in-memory SQL/forum/member/rank/signature/translation/URL/Tempcode adapters. SQL captured, not executed. Category/default/development/deleted-member/recent-transfer filters, anonymity flags and profile counts covered; static template markers only. No actual CMS/DB/template compiler/browser anonymity/points form or transfer/install/FPM/permissions/full security acceptance. Hardcoded role labels and Conversr-specific helpers retained; cross-forum portability/query authorization not established. No live points or user data changed.",
+  "publication": "Reviewed64 queued; Hub PR55 merged; no release published.",
+  "next": "installprofile_generator",
+  "full_candidate": {
+    "selection_tests": 6,
+    "addons": 64,
+    "tars": 64,
+    "payload_files": 3569,
+    "catalogue_sha256": "b22142113bb51f95ecdd08528a589b48c2c71af48ebe57686cd35473b49a6cae",
+    "core_commit": "102ebe3d7c179f403276c8de8efb1521f67ca313",
+    "output": "/var/tmp/w15-idolisr-results-1201/reviewed64",
+    "hub_pr": 55,
+    "hub_merge": "91d4b6ab59cc72179ffd25cc19324b4773f09df3",
+    "signed": false
+  }
+}

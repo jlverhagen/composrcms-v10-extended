@@ -179,6 +179,7 @@ function activities_ajax_update_list_handler()
 {
     $max = post_param_integer('max', 10);
     $last_id = post_param_string('last_id', '-1');
+    $last_id = ($last_id === '') ? -1 : intval($last_id);
     $mode = post_param_string('mode', 'all');
 
     require_lang('activities');
@@ -208,7 +209,7 @@ function activities_ajax_update_list_handler()
     $can_remove_others = (has_zone_access($viewer_id, 'adminzone'));
 
     if ($proceed_selection === true) {
-        $activities = $GLOBALS['SITE_DB']->query('SELECT * FROM ' . get_table_prefix() . 'activities WHERE ((' . $where_clause . ') AND id>' . (($last_id == '') ? '-1' : $last_id) . ') ORDER BY a_time DESC', intval($max));
+        $activities = $GLOBALS['SITE_DB']->query('SELECT * FROM ' . get_table_prefix() . 'activities WHERE ((' . $where_clause . ') AND id>' . strval($last_id) . ') ORDER BY a_time DESC', intval($max));
 
         if (count($activities) > 0) {
             $list_items = '';

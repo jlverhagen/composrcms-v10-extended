@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "addon": "remote_content_grabber",
+  "date": "2026-12-02",
+  "date_timezone": "America/Chicago",
+  "audit_issue": 201,
+  "followup_issue": 200,
+  "status": "bounded_php_pass_nullable_content_guard",
+  "reviewed_core_commit": "883e9780a754ce301d2b4c717d37311e8cb7fb19",
+  "reviewed_hub_commit": "a880d67e6204cc9b7d365cbe20373cfd646dff4d",
+  "hub_merge_commit": "362de358fb125ce76d95d9c607119c4f1c9b972a",
+  "hub_pr": 76,
+  "baseline_core_commit": "0e1d37e68c173df5be429806e2ecb2ce6cc18416",
+  "workflow": {
+    "run_id": 47022712360,
+    "event": "pull_request",
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47022712360",
+    "jobs": [
+      {
+        "job_id": 143968129350,
+        "name": "audit (8.3)",
+        "conclusion": "success",
+        "php": "8.3.37",
+        "assertions": 462,
+        "cases": 48,
+        "failures": [],
+        "limits": "Actual addon source, captured HTTP/DB/permission/sync services, native owned disposable files only. No real network/SQL/CMS/FPM/browser/provider/security, safe dry-run or migration acceptance. Known current empty-zero and global replacement behavior preserved; see #200.",
+        "core_commit": "883e9780a754ce301d2b4c717d37311e8cb7fb19",
+        "snapshot_mtime_epoch": 1796266094,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "baseline_failures": [
+          {
+            "case": "no matching content null",
+            "error": "ErrorException: preg_match_all(): Passing null to parameter #2 ($subject) of type string is deprecated"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/remote_content_grabber.php"
+        ],
+        "package_sha256": "f6b1b1eac9c6d375c23d1bc4822949ac5680ff07a916c2a324f8dba2706248a9",
+        "published": false
+      },
+      {
+        "job_id": 143968129712,
+        "name": "audit (8.4)",
+        "conclusion": "success",
+        "php": "8.4.28",
+        "assertions": 462,
+        "cases": 48,
+        "failures": [],
+        "limits": "Actual addon source, captured HTTP/DB/permission/sync services, native owned disposable files only. No real network/SQL/CMS/FPM/browser/provider/security, safe dry-run or migration acceptance. Known current empty-zero and global replacement behavior preserved; see #200.",
+        "core_commit": "883e9780a754ce301d2b4c717d37311e8cb7fb19",
+        "snapshot_mtime_epoch": 1796266094,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "baseline_failures": [
+          {
+            "case": "no matching content null",
+            "error": "ErrorException: preg_match_all(): Passing null to parameter #2 ($subject) of type string is deprecated"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/remote_content_grabber.php"
+        ],
+        "package_sha256": "f6b1b1eac9c6d375c23d1bc4822949ac5680ff07a916c2a324f8dba2706248a9",
+        "published": false
+      },
+      {
+        "job_id": 143968129776,
+        "name": "audit (8.5)",
+        "conclusion": "success",
+        "php": "8.5.13",
+        "assertions": 462,
+        "cases": 48,
+        "failures": [],
+        "limits": "Actual addon source, captured HTTP/DB/permission/sync services, native owned disposable files only. No real network/SQL/CMS/FPM/browser/provider/security, safe dry-run or migration acceptance. Known current empty-zero and global replacement behavior preserved; see #200.",
+        "core_commit": "883e9780a754ce301d2b4c717d37311e8cb7fb19",
+        "snapshot_mtime_epoch": 1796266094,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "baseline_failures": [
+          {
+            "case": "no matching content null",
+            "error": "ErrorException: preg_match_all(): Passing null to parameter #2 ($subject) of type string is deprecated"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/remote_content_grabber.php"
+        ],
+        "package_sha256": "f6b1b1eac9c6d375c23d1bc4822949ac5680ff07a916c2a324f8dba2706248a9",
+        "published": false
+      },
+      {
+        "job_id": 143968130029,
+        "name": "audit (8.2)",
+        "conclusion": "success",
+        "php": "8.2.36",
+        "assertions": 462,
+        "cases": 48,
+        "failures": [],
+        "limits": "Actual addon source, captured HTTP/DB/permission/sync services, native owned disposable files only. No real network/SQL/CMS/FPM/browser/provider/security, safe dry-run or migration acceptance. Known current empty-zero and global replacement behavior preserved; see #200.",
+        "core_commit": "883e9780a754ce301d2b4c717d37311e8cb7fb19",
+        "snapshot_mtime_epoch": 1796266094,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "baseline_failures": [
+          {
+            "case": "no matching content null",
+            "error": "ErrorException: preg_match_all(): Passing null to parameter #2 ($subject) of type string is deprecated"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/remote_content_grabber.php"
+        ],
+        "package_sha256": "f6b1b1eac9c6d375c23d1bc4822949ac5680ff07a916c2a324f8dba2706248a9",
+        "published": false,
+        "full_candidate_identity_matches": true
+      }
+    ]
+  },
+  "totals": {
+    "assertions": 1848,
+    "fixture_cases": 192,
+    "syntax_checks": 12,
+    "baseline_failed_cases": 4,
+    "baseline_php_diagnostics": 4,
+    "identical_two_payload_tars": 4
+  },
+  "full_unsigned_candidate": {
+    "addons": 84,
+    "payloads": 4454,
+    "selection_tests": 6,
+    "catalogue_sha256": "9177edc8d1b344b7d3afa72ca785e0e45e99c6545d15b355c97b7aaa05546082",
+    "signed": false
+  },
+  "production_changes": [
+    {
+      "path": "sources_custom/remote_content_grabber.php",
+      "change": "Treat a null content field as empty text before preg_match_all, retaining legacy empty-string behavior for generic nullable content columns."
+    }
+  ],
+  "scope": {
+    "executed": "Actual registry, RemoteContentGrabber constructor/process_row/run and Photobucket sample wrapper. Native PHP regex/callback/array/string/time-limit and owned temporary file creation/read/reuse; image context variants, duplicate URL mapping, modifiers, HEAD metadata/failure, missing filenames, failed/empty/zero data, test mode DB gate, subdirectories, pagination/where/range and sample CLI arguments.",
+    "captured_services": [
+      "http_download_file (no network; configured responses and HEAD filename global)",
+      "database select (range-aware in-memory adapter) and update (captured only)",
+      "permission eligibility, fix_permissions and sync_file",
+      "custom base URL/path, proxy URL and first database ID"
+    ],
+    "limits": "Actual addon source with captured HTTP/database/permission/sync services and native owned disposable file operations. Nullable content normalized. No actual network/SQL/CMS/install/FPM/browser/provider/security, safe dry-run or migration acceptance. testing_mode still writes files; filename/download/rewrite lifecycle review Core #200; retained as developer utility.",
+    "not_accepted": [
+      "actual downloads/HTTP headers/redirect/host restrictions",
+      "SQL execution/real CMS/database/installation/loader",
+      "CMS/FPM/browser or Photobucket/provider operation",
+      "migration safety/content correctness/rollback/concurrency",
+      "security/authorization/filename containment/safe dry-run"
+    ]
+  },
+  "deferred_findings": [
+    "testing_mode still downloads/writes files and only gates database updates",
+    "HEAD/custom filenames, path containment, extension and download trust/budgets",
+    "checked/atomic writes, collisions/stale file reuse, rerun/rollback",
+    "empty() rejects single-byte 0 content; global URL replacement/query/HTML entity encoding and Photobucket proxy/provider handling"
+  ],
+  "selection": {
+    "addons": 84,
+    "payload_files": 4454,
+    "pending_production_php_paths": 58,
+    "pending_addon_selection_additions": 59,
+    "earlier_pending_non_php": "audio template and viewer JavaScript corrections",
+    "next_untested_addon": "reported_content"
+  },
+  "preservation": {
+    "published": false,
+    "signed": false,
+    "alpha26_assets_unchanged": true,
+    "vps_site_user_data_untouched": true,
+    "existing_files_deleted": false
+  },
+  "payloads": [
+    {
+      "path": "sources_custom/hooks/systems/addon_registry/remote_content_grabber.php",
+      "bytes": 2918,
+      "sha256": "ee96b99eb9a9c1d3732cce72964d74775e8b3a0ad4c9d7455ac4c9156aa369f3"
+    },
+    {
+      "path": "sources_custom/remote_content_grabber.php",
+      "bytes": 8778,
+      "sha256": "2c21e3674952b8c395ddbbad13e363e7166a28de2e54f0d07b6e2f5ec8f18104"
+    }
+  ],
+  "payload_bytes": 11696
+}

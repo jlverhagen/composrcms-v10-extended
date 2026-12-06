@@ -1,0 +1,777 @@
+{
+  "date": "2026-11-28",
+  "addon": "addon_publish",
+  "issue": 104,
+  "source_base": "bb57cdd042f23fa1a9c0a9fab747d576fcbe53ef",
+  "scope": "Bounded isolated execution of actual addon code on PHP 8.2–8.5; strict reportable E_ALL; native filesystem, loopback HTTP and six-file addon TAR builds. Database, permission, CMS bootstrap and export adapters where noted.",
+  "baseline_failures": [
+    {
+      "path": "data_custom/change_addon_bundling.php",
+      "failure": "After rename, file_get_contents reads the missing old path on all four runtimes.",
+      "fix": "Read the destination path."
+    },
+    {
+      "path": "adminzone/pages/minimodules_custom/publish_addons_as_downloads.php",
+      "failure": "Upload-only addon/theme paths try to reopen an absent export archive on all four runtimes.",
+      "fix": "Read metadata from the final uploaded archive in both publishers."
+    },
+    {
+      "path": "sources_custom/addon_publish.php",
+      "failure": "Category creation requests an unused undeclared homesite dependency; reproduced with unavailable-dependency adapter on all four runtimes.",
+      "fix": "Remove unused require_code; category writer is already provided by downloads2."
+    }
+  ],
+  "results": {
+    "cli": [
+      {
+        "php": "8.2.36",
+        "mode": "helpers",
+        "status": "pass",
+        "checks": [
+          "description sections",
+          "existing root category",
+          "new category",
+          "category writer used",
+          "category cache",
+          "inherited version description",
+          "non-admin privilege mapping",
+          "archive and registry discovery",
+          "category enumeration",
+          "navigation hooks"
+        ]
+      },
+      {
+        "php": "8.2.36",
+        "mode": "addon",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php": "8.2.36",
+        "mode": "addon-upload-only",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php": "8.2.36",
+        "mode": "theme",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php": "8.2.36",
+        "mode": "theme-upload-only",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php_series": "82",
+        "mode": "unbundle",
+        "status": "pass",
+        "paths_verified": 10,
+        "repeat": "pass"
+      },
+      {
+        "php": "8.3.37",
+        "mode": "helpers",
+        "status": "pass",
+        "checks": [
+          "description sections",
+          "existing root category",
+          "new category",
+          "category writer used",
+          "category cache",
+          "inherited version description",
+          "non-admin privilege mapping",
+          "archive and registry discovery",
+          "category enumeration",
+          "navigation hooks"
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "mode": "addon",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "mode": "addon-upload-only",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "mode": "theme",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "mode": "theme-upload-only",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php_series": "83",
+        "mode": "unbundle",
+        "status": "pass",
+        "paths_verified": 10,
+        "repeat": "pass"
+      },
+      {
+        "php": "8.4.28",
+        "mode": "helpers",
+        "status": "pass",
+        "checks": [
+          "description sections",
+          "existing root category",
+          "new category",
+          "category writer used",
+          "category cache",
+          "inherited version description",
+          "non-admin privilege mapping",
+          "archive and registry discovery",
+          "category enumeration",
+          "navigation hooks"
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "mode": "addon",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "mode": "addon-upload-only",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "mode": "theme",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "mode": "theme-upload-only",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php_series": "84",
+        "mode": "unbundle",
+        "status": "pass",
+        "paths_verified": 10,
+        "repeat": "pass"
+      },
+      {
+        "php": "8.5.13",
+        "mode": "helpers",
+        "status": "pass",
+        "checks": [
+          "description sections",
+          "existing root category",
+          "new category",
+          "category writer used",
+          "category cache",
+          "inherited version description",
+          "non-admin privilege mapping",
+          "archive and registry discovery",
+          "category enumeration",
+          "navigation hooks"
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "mode": "addon",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "mode": "addon-upload-only",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "mode": "theme",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "mode": "theme-upload-only",
+        "status": "pass",
+        "checks": [
+          "publisher entry setup",
+          "permission target isolated",
+          "sync target isolated",
+          "new download registered",
+          "upload exists",
+          "owner fallback",
+          "permission target isolated",
+          "sync target isolated",
+          "existing download not duplicated"
+        ]
+      },
+      {
+        "php_series": "85",
+        "mode": "unbundle",
+        "status": "pass",
+        "paths_verified": 10,
+        "repeat": "pass"
+      }
+    ],
+    "native_http": [
+      {
+        "php_series": "82",
+        "native_http_cases": 5,
+        "paths_verified": 10,
+        "status": "pass"
+      },
+      {
+        "php_series": "83",
+        "native_http_cases": 5,
+        "paths_verified": 10,
+        "status": "pass"
+      },
+      {
+        "php_series": "84",
+        "native_http_cases": 5,
+        "paths_verified": 10,
+        "status": "pass"
+      },
+      {
+        "php_series": "85",
+        "native_http_cases": 5,
+        "paths_verified": 10,
+        "status": "pass"
+      }
+    ],
+    "packages": [
+      {
+        "php_series": "82",
+        "payloads": 6,
+        "lint_files": 6,
+        "sha256": "2a849d4766b381bfa7321c4724bc0c90d71744e76ac4ccf4764573bef4ed04e8"
+      },
+      {
+        "php_series": "83",
+        "payloads": 6,
+        "lint_files": 6,
+        "sha256": "2a849d4766b381bfa7321c4724bc0c90d71744e76ac4ccf4764573bef4ed04e8"
+      },
+      {
+        "php_series": "84",
+        "payloads": 6,
+        "lint_files": 6,
+        "sha256": "2a849d4766b381bfa7321c4724bc0c90d71744e76ac4ccf4764573bef4ed04e8"
+      },
+      {
+        "php_series": "85",
+        "payloads": 6,
+        "lint_files": 6,
+        "sha256": "2a849d4766b381bfa7321c4724bc0c90d71744e76ac4ccf4764573bef4ed04e8"
+      }
+    ],
+    "build_paths": [
+      {
+        "php": "8.2.36",
+        "mode": "build-none",
+        "status": "pass",
+        "checks": [
+          "no match does not export",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.2.36",
+        "mode": "build-cold",
+        "status": "pass",
+        "checks": [
+          "only selected maintained addon read",
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "single selected export",
+          "TAR output created",
+          "new description guidance",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.2.36",
+        "mode": "build-repeat",
+        "status": "pass",
+        "checks": [
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "only selected maintained addon read",
+          "single selected export",
+          "TAR output created",
+          "repeat output reused",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.2.36",
+        "mode": "build-changed",
+        "status": "pass",
+        "checks": [
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "only selected maintained addon read",
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "single selected export",
+          "TAR output created",
+          "changed description guidance",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.2.36",
+        "mode": "build-theme",
+        "status": "pass",
+        "checks": [
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "single selected export",
+          "TAR output created",
+          "bounded theme payload",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "mode": "build-none",
+        "status": "pass",
+        "checks": [
+          "no match does not export",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "mode": "build-cold",
+        "status": "pass",
+        "checks": [
+          "only selected maintained addon read",
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "single selected export",
+          "TAR output created",
+          "new description guidance",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "mode": "build-repeat",
+        "status": "pass",
+        "checks": [
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "only selected maintained addon read",
+          "single selected export",
+          "TAR output created",
+          "repeat output reused",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "mode": "build-changed",
+        "status": "pass",
+        "checks": [
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "only selected maintained addon read",
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "single selected export",
+          "TAR output created",
+          "changed description guidance",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "mode": "build-theme",
+        "status": "pass",
+        "checks": [
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "single selected export",
+          "TAR output created",
+          "bounded theme payload",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "mode": "build-none",
+        "status": "pass",
+        "checks": [
+          "no match does not export",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "mode": "build-cold",
+        "status": "pass",
+        "checks": [
+          "only selected maintained addon read",
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "single selected export",
+          "TAR output created",
+          "new description guidance",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "mode": "build-repeat",
+        "status": "pass",
+        "checks": [
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "only selected maintained addon read",
+          "single selected export",
+          "TAR output created",
+          "repeat output reused",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "mode": "build-changed",
+        "status": "pass",
+        "checks": [
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "only selected maintained addon read",
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "single selected export",
+          "TAR output created",
+          "changed description guidance",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "mode": "build-theme",
+        "status": "pass",
+        "checks": [
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "single selected export",
+          "TAR output created",
+          "bounded theme payload",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "mode": "build-none",
+        "status": "pass",
+        "checks": [
+          "no match does not export",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "mode": "build-cold",
+        "status": "pass",
+        "checks": [
+          "only selected maintained addon read",
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "single selected export",
+          "TAR output created",
+          "new description guidance",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "mode": "build-repeat",
+        "status": "pass",
+        "checks": [
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "only selected maintained addon read",
+          "single selected export",
+          "TAR output created",
+          "repeat output reused",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "mode": "build-changed",
+        "status": "pass",
+        "checks": [
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "only selected maintained addon read",
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "single selected export",
+          "TAR output created",
+          "changed description guidance",
+          "build completion"
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "mode": "build-theme",
+        "status": "pass",
+        "checks": [
+          "editfrom omitted from explicit export",
+          "editfrom omitted from explicit export",
+          "single selected export",
+          "TAR output created",
+          "bounded theme payload",
+          "build completion"
+        ]
+      }
+    ],
+    "live_logs": {
+      "/home/composr/public_html/data_custom/errorlog.php": {
+        "new_bytes": 0,
+        "php_diagnostics": 0
+      },
+      "/home/composr/logs/php_log": {
+        "new_bytes": 0,
+        "php_diagnostics": 0
+      },
+      "/home/composr/logs/error_log": {
+        "new_bytes": 0,
+        "php_diagnostics": 0
+      },
+      "/var/opt/remi/php82/log/php-fpm/error.log": {
+        "new_bytes": 0,
+        "php_diagnostics": 0
+      },
+      "/var/opt/remi/php83/log/php-fpm/error.log": {
+        "new_bytes": 0,
+        "php_diagnostics": 0
+      },
+      "/var/opt/remi/php84/log/php-fpm/error.log": {
+        "new_bytes": 0,
+        "php_diagnostics": 0
+      },
+      "/var/opt/remi/php85/log/php-fpm/error.log": {
+        "new_bytes": 0,
+        "php_diagnostics": 0
+      }
+    },
+    "original_checkouts": {
+      "core": {
+        "head": "1db6d2028ddcd54ff68b63c4e46be122d85ed132",
+        "clean": true
+      },
+      "hub": {
+        "head": "4bdb858d639ebe6f25ed8c2609e3ae85c6ce4ddb",
+        "clean": true
+      }
+    },
+    "protected_hashes": 7,
+    "fixed_files": {
+      "sources_custom/addon_publish.php": {
+        "git_blob": "ef1845b9a2477555be4658fe4557e8b1e1a0bda5",
+        "sha256": "a80ccdff7d0dbe097a15d571167732931c5fb9a9f814106a79f085ffbc70beea"
+      },
+      "adminzone/pages/minimodules_custom/publish_addons_as_downloads.php": {
+        "git_blob": "1b35865bd81fe48a6043037a39f0066433441cf3",
+        "sha256": "b4804dd8955f02ae249ea364d76886ed8e0212d0f018d857640d46daaeb37673"
+      },
+      "data_custom/change_addon_bundling.php": {
+        "git_blob": "50da6f8943c8d3f59d600f87f81ebb6651a6b7f8",
+        "sha256": "1cce29d0a1e5b02665c12e37d3695e7e4fdc9763fe7fc611fa68e143a5a136df"
+      }
+    },
+    "fixtures_retained": true,
+    "http_services_stopped": true,
+    "probe_sha256": {
+      "publish-probe.php": "ad3e75f26fa32f9fb465c27ab9b8296a90087fba0ad0ae6905d2de1c543c022f",
+      "build-probe.php": "34663f591913786de8599c6862e294e3a3f7af25dd46cd46709a9dea759a2a00",
+      "bundling-bootstrap.php": "0a2a957676390ff865cb58585e674ab6ecd989bd492510f4172884be5a7d240a"
+    }
+  },
+  "limits": [
+    "No unrestricted live CMS mass publishing, full-site source migration, actual master-password algorithm, real download DB registration or whole-theme/Comcode exporter acceptance.",
+    "Synthetic fixture password only; native HTTP denial validates fixture boundary, not a security certification of CMS authentication.",
+    "Initial theme-build probe needed a missing filter_naughty adapter; corrected harness passed without a production build_addons.php change."
+  ],
+  "site": {
+    "version": "2026.11.1-alpha.26",
+    "php": "8.2.36",
+    "closed": true,
+    "addon_installed": false,
+    "downloads_installed": false,
+    "galleries_installed": false,
+    "production_modified": false
+  },
+  "security": "No additional apparent security vulnerability encountered in these bounded paths.",
+  "publication": "Three verified PHP fixes pushed to audit branch; queue corrected addon in next consolidated Hub build. Published alpha.26 assets remain immutable.",
+  "next_registry_addon": "alternate_emoticons"
+}

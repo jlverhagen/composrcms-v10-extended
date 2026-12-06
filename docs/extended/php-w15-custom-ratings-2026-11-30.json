@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "addon": "custom_ratings",
+  "issue": 139,
+  "functional_followup": 140,
+  "status": "bounded_php_pass_with_shared_core_cache_key_fix",
+  "source_commit": "28d42713a02cb7bc47dec6ca313f685097f309f8",
+  "fix_commit": "5497a5db5b867923ef9fc8eab7d935c0ed216216",
+  "baseline_commit": "f7b0eb9675793b48ae692d1bd264eae51dc30a72",
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "baseline": {
+    "php82_84": "115 checks each passed",
+    "php85": "ErrorException: Using null as an array offset is deprecated, use an empty string instead; get_rating_simple_array cache assignment"
+  },
+  "isolated_checks": 460,
+  "isolated_cases": 72,
+  "native_checks": 172,
+  "native_cases": 72,
+  "syntax_checks": 20,
+  "payload_files": 2,
+  "package_sha256": "c93866e3ec47fa730ae7140b7af50b80a594f0baf5c3665b4f21448afc2a62ac",
+  "production_files_changed": [
+    "sources/feedback.php"
+  ],
+  "addon_source_changed": false,
+  "site_closed": true,
+  "probes": [
+    "probes/custom-ratings-isolated.php",
+    "probes/custom-ratings-native.php"
+  ],
+  "results_directory": "/var/tmp/w15-custom-ratings-results-1130",
+  "limits": "Demo configuration/source consumer checks only. Isolated stock feedback initializer renamed to coexist with addon; CMS/database/template helpers are named adapters. Native consumer function extracted/renamed from corrected Core, rating SELECT and already-rated calls replaced by named fixtures; actual CMS Tempcode and other helpers run after bootstrap with request-local configuration. No addon installation/actual override-loader/FPM/browser/rating submission/review posting/real rating SQL/points/authorization acceptance. Native strict diagnostics start after bootstrap. Existing loader-order configuration reset tracked in #140; addon retained, not excluded. No new apparent security issue established.",
+  "workflow_hub_pin_rechecked": "8a40a1a328fc66c8a5f816e497b56b704921f61d",
+  "publication": "Reviewed entry51 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published; alpha.26 unchanged.",
+  "combined_validation": {
+    "tars": 51,
+    "catalogue_entries": 51,
+    "source_matching_payloads": 3381,
+    "catalogue_sha256": "7f1b2f214de066b572eda2678e502d18b6ff74b22182bbca9d9d5023d8849f08",
+    "selection_tests": 6,
+    "hub_pr": 41,
+    "hub_merge": "7634c8c81fee9f51abff36d4609b98a1975d0b1f",
+    "unsigned": true,
+    "output": "/var/tmp/w15-custom-ratings-results-1130/reviewed51"
+  }
+}

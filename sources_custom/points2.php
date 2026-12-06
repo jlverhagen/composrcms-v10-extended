@@ -20,8 +20,9 @@ if (!function_exists('system_gift_transfer')) {
      * @param  SHORT_TEXT $reason The reason for the transfer
      * @param  integer $amount The size of the transfer
      * @param  MEMBER $member_id The member the transfer is to
+     * @param  boolean $include_in_log Whether to record the gifts in history
      */
-    function system_gift_transfer($reason, $amount, $member_id)
+    function system_gift_transfer($reason, $amount, $member_id, $include_in_log = true)
     {
         require_lang('points');
         require_code('points');
@@ -33,15 +34,17 @@ if (!function_exists('system_gift_transfer')) {
             return;
         }
 
-        $map = array(
-            'date_and_time' => time(),
-            'amount' => $amount,
-            'gift_from' => $GLOBALS['FORUM_DRIVER']->get_guest_id(),
-            'gift_to' => $member_id,
-            'anonymous' => 1,
-        );
-        $map += insert_lang_comcode('reason', $reason, 4);
-        $GLOBALS['SITE_DB']->query_insert('gifts', $map);
+        if ($include_in_log) {
+            $map = array(
+                'date_and_time' => time(),
+                'amount' => $amount,
+                'gift_from' => $GLOBALS['FORUM_DRIVER']->get_guest_id(),
+                'gift_to' => $member_id,
+                'anonymous' => 1,
+            );
+            $map += insert_lang_comcode('reason', $reason, 4);
+            $GLOBALS['SITE_DB']->query_insert('gifts', $map);
+        }
         $_before = point_info($member_id);
         $before = array_key_exists('points_gained_given', $_before) ? $_before['points_gained_given'] : 0;
         $new = strval($before + $amount);
@@ -60,15 +63,17 @@ if (!function_exists('system_gift_transfer')) {
 
         if (isset($mentor_id) && !is_null($mentor_id) && (intval($mentor_id) != 0)) {
             //give points to mentor too
-            $map = array(
-                'date_and_time' => time(),
-                'amount' => $amount,
-                'gift_from' => $GLOBALS['FORUM_DRIVER']->get_guest_id(),
-                'gift_to' => $mentor_id,
-                'anonymous' => 1,
-            );
-            $map += insert_lang_comcode('reason', $reason, 4);
-            $GLOBALS['SITE_DB']->query_insert('gifts', $map);
+            if ($include_in_log) {
+                $map = array(
+                    'date_and_time' => time(),
+                    'amount' => $amount,
+                    'gift_from' => $GLOBALS['FORUM_DRIVER']->get_guest_id(),
+                    'gift_to' => $mentor_id,
+                    'anonymous' => 1,
+                );
+                $map += insert_lang_comcode('reason', $reason, 4);
+                $GLOBALS['SITE_DB']->query_insert('gifts', $map);
+            }
             $_before = point_info($mentor_id);
             $before = array_key_exists('points_gained_given', $_before) ? $_before['points_gained_given'] : 0;
             $new = strval($before + $amount);

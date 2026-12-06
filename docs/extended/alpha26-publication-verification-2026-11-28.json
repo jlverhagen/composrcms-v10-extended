@@ -1,0 +1,39 @@
+{
+  "core_release": "2026.11.1-alpha.26",
+  "addon_release": "addons-2026.11.1-alpha.26",
+  "core_commit": "1a09e5ca0f64849aa8e7569650df05cf9ac25e88",
+  "hub_commit": "59d0ffc5228d3f4bf093205e9656a527476ece47",
+  "downloaded_assets": 35,
+  "all_asset_digests_and_sha256sums_match": true,
+  "source_payloads_compared": 1591,
+  "catalogue_entries": 25,
+  "catalogue_sha256": "3c6e40d563e2cd685e6d7b92aabba583edf612ab23a9ba6e8635efa4608a2bbe",
+  "signature_sha256": "9cd592a6c3b9243e245a3f7e82e9d68d0d0da77ca721a3402a5003e57da5355a",
+  "key_id": "techie75-addon-catalogue-2026",
+  "existing_public_key_matches_approved_pilot": true,
+  "php_catalogue_checks": [
+    "PASS 8.2.36 catalogue_entries=25",
+    "PASS 8.3.37 catalogue_entries=25",
+    "PASS 8.4.28 catalogue_entries=25",
+    "PASS 8.5.13 catalogue_entries=25"
+  ],
+  "core_public_package_verifier": "pass",
+  "issued_at": 1795922412,
+  "expires_at": 1796527212,
+  "private_key_published": false,
+  "site_source_configuration_changed": false,
+  "status": "published; alpha.26 site upgrade pending",
+  "core_workflow_run": 46220502344,
+  "addon_workflow_run": 46219854438,
+  "hub_publication_commit": "b9afb5e777c4352acf72c42a30733d74af202ad0",
+  "canonical_public_downloads_match": true,
+  "canonical_url": "https://raw.githubusercontent.com/jlverhagen/composrcms-v10-extended-hub/main/hub/manifests/addons.json",
+  "site_version": "2026.11.1-alpha.25",
+  "next_step": "User performs normal closed-site alpha.26 upgrade and cache clear, then bounded PHP 8.2–8.5 post-upgrade regression checks.",
+  "limits": [
+    "No alpha.26 post-upgrade acceptance claimed",
+    "Live source/trust/approval/high-water configuration unchanged",
+    "Canonical signed catalogue renewal is not integrated with existing pilot timer; renew before expiry",
+    "Existing W15/security/provider followups remain; no new addon exclusions"
+  ]
+}

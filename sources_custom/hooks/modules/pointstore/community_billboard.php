@@ -164,6 +164,10 @@ class Hook_pointstore_community_billboard
         $member_id = get_member();
         $message = post_param_string('message');
         $days = post_param_integer('days');
+        if ($days < 1) {
+            return warn_screen($title, do_lang_tempcode('COMMUNITY_BILLBOARD_POSITIVE_DAYS'));
+        }
+
         $points_left = available_points($member_id);
 
         // First we need to know the price of the number of days we ordered. After that, compare that price with our users current number of points.

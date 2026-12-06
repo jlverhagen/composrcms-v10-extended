@@ -43,6 +43,10 @@ class Hook_symbol_COMMUNITY_BILLBOARD
             $_community_billboard = persistent_cache_get('COMMUNITY_BILLBOARD');
             if ($_community_billboard === null) {
                 $community_billboard = $GLOBALS['SITE_DB']->query('SELECT * FROM ' . get_table_prefix() . 'community_billboard WHERE active_now=1 AND activation_time+days*60*60*24>' . strval(time()), null, null, true/*in case table missing*/);
+                if ($community_billboard === null) {
+                    // A suppressed database failure has no result set. Do not cache the failure.
+                    return get_option('system_community_billboard');
+                }
                 if (count($community_billboard) == 0) {
                     persistent_cache_set('COMMUNITY_BILLBOARD', false);
                 } else {

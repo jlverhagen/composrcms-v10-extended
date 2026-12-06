@@ -74,7 +74,7 @@ class Hook_media_rendering_video_cnn extends Media_renderer_with_fallback
     {
         $matches = array();
         if (preg_match('#^https?://(edition\.|www\.)?cnn\.com/.*/video/(.*)\.html#', $src_url, $matches) != 0) {
-            return 'http://i.cdn.turner.com/cnn/video/' . $matches[3] . '.214x122.jpg';
+            return 'http://i.cdn.turner.com/cnn/video/' . $matches[2] . '.214x122.jpg';
         }
         return null;
     }

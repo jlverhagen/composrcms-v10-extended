@@ -1,0 +1,135 @@
+{
+  "addon": "mediaelement",
+  "date": "2026-12-01",
+  "issue": 172,
+  "functional_followup": 173,
+  "packaging_followup": "jlverhagen/composrcms-v10-extended-hub#61",
+  "source_checkpoint": "5c65b536e4a87e62f75ee153fed78781f8d2f771",
+  "verified_source_commit": "0f115e0429b5ae3b82392aaff51ab5628065b2f0",
+  "status": "bounded_php_pass_with_audio_jquery_dependency_fix",
+  "source_files_changed": 1,
+  "changed_production_files": [
+    "themes/default/templates_custom/MEDIA_AUDIO_WEBSAFE.tpl"
+  ],
+  "changed_production_php_files": [],
+  "php_versions": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "assertions": 656,
+  "cases": 188,
+  "syntax_checks": 20,
+  "javascript_syntax_checks": 4,
+  "baseline_expected_failures": 4,
+  "package_payload_files": 15,
+  "four_packages_identical": true,
+  "package_sha256": "bf6cc7d2aee7d3ca7009d3b714ce382c5f1e66827b1a449c3af5498e653a91f8",
+  "passing_native_and_package_stderr": "empty",
+  "passing_diagnostics": [],
+  "limits": "Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Native image header inspection, static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance.",
+  "probes": [
+    "probes/mediaelement-isolated.php"
+  ],
+  "runner": "Hub hub/tests/run_mediaelement_audit.py",
+  "ci": {
+    "run_id": 46799337806,
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/46799337806",
+    "hub_head": "2756ecfb854cffdeb1cffbe09040619290dafe2e",
+    "conclusion": "success",
+    "summaries": [
+      {
+        "php": "8.2.36",
+        "core_commit": "0f115e0429b5ae3b82392aaff51ab5628065b2f0",
+        "snapshot_mtime_epoch": 1796179904,
+        "assertions": 164,
+        "cases": 47,
+        "syntax_checks": 5,
+        "baseline_expected_failure": "missing audio jQuery dependency",
+        "package_payloads": 15,
+        "package_sha256": "bf6cc7d2aee7d3ca7009d3b714ce382c5f1e66827b1a449c3af5498e653a91f8",
+        "limits": "Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Native image header inspection, static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance.",
+        "published": false,
+        "full_candidate": {
+          "addons": 70,
+          "payloads": 3877,
+          "selection_tests": 6,
+          "catalogue_sha256": "c2ab944bcc8f82a93463f3c69f47df5b3edda7740c69904fa6e8d316f66fe17a",
+          "signed": false
+        },
+        "job_id": 143181434038
+      },
+      {
+        "php": "8.3.37",
+        "core_commit": "0f115e0429b5ae3b82392aaff51ab5628065b2f0",
+        "snapshot_mtime_epoch": 1796179904,
+        "assertions": 164,
+        "cases": 47,
+        "syntax_checks": 5,
+        "baseline_expected_failure": "missing audio jQuery dependency",
+        "package_payloads": 15,
+        "package_sha256": "bf6cc7d2aee7d3ca7009d3b714ce382c5f1e66827b1a449c3af5498e653a91f8",
+        "limits": "Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Native image header inspection, static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance.",
+        "published": false,
+        "job_id": 143181434398
+      },
+      {
+        "php": "8.4.28",
+        "core_commit": "0f115e0429b5ae3b82392aaff51ab5628065b2f0",
+        "snapshot_mtime_epoch": 1796179904,
+        "assertions": 164,
+        "cases": 47,
+        "syntax_checks": 5,
+        "baseline_expected_failure": "missing audio jQuery dependency",
+        "package_payloads": 15,
+        "package_sha256": "bf6cc7d2aee7d3ca7009d3b714ce382c5f1e66827b1a449c3af5498e653a91f8",
+        "limits": "Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Native image header inspection, static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance.",
+        "published": false,
+        "job_id": 143181434376
+      },
+      {
+        "php": "8.5.13",
+        "core_commit": "0f115e0429b5ae3b82392aaff51ab5628065b2f0",
+        "snapshot_mtime_epoch": 1796179904,
+        "assertions": 164,
+        "cases": 47,
+        "syntax_checks": 5,
+        "baseline_expected_failure": "missing audio jQuery dependency",
+        "package_payloads": 15,
+        "package_sha256": "bf6cc7d2aee7d3ca7009d3b714ce382c5f1e66827b1a449c3af5498e653a91f8",
+        "limits": "Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Native image header inspection, static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance.",
+        "published": false,
+        "job_id": 143181434136
+      }
+    ],
+    "artifact_ids": {
+      "8.2": 15565566502,
+      "8.3": 15566420095,
+      "8.4": 15565438001,
+      "8.5": 15565322450
+    },
+    "artifact_retention": "Five days. Metadata/logs and audited TAR retained; other full-candidate TARs verified then discarded inside disposable CI. Full candidate hashes stay in catalogue.json; long-lived summary is this committed evidence."
+  },
+  "snapshot_mtime_epoch": 1796179904,
+  "reproducibility": "Fresh CI checkout mtimes caused header-only TAR differences. Two artifacts inspected: all15 source payloads and addon.inf identical, only source header mtimes differ. Runner normalizes its disposable checkout to source commit time. No normal publisher timestamp policy change; Hub#61 tracks that follow-up. Reverify future final release bytes normally.",
+  "harness_corrections": [
+    "Initial CI image lacked Git; dependency added before rerun.",
+    "Container PHP sent expected baseline fatal diagnostics to stdout; probe calls now explicitly select display_errors=stderr.",
+    "Previous successful PHP run46798928957 had differing TAR header mtimes; final run normalizes only CI checkouts and exports identical packages."
+  ],
+  "environment": "Prior VPS Browser connector unavailable; bounded checks completed through GitHub CI containers using existing PHP component Dockerfile, with no network in test containers, no site config/secrets, and no VPS/live-site access.",
+  "publication": "Reviewed entry70 queued; Hub PR60 merged. No release/signing/live-site changes.",
+  "next": "member_comments",
+  "full_candidate": {
+    "addons": 70,
+    "payloads": 3877,
+    "selection_tests": 6,
+    "catalogue_sha256": "c2ab944bcc8f82a93463f3c69f47df5b3edda7740c69904fa6e8d316f66fe17a",
+    "signed": false,
+    "core_commit": "0f115e0429b5ae3b82392aaff51ab5628065b2f0",
+    "hub_pr": 60,
+    "hub_merge": "4104e95bb64d6e76befffbf16314709899b61e47",
+    "ci_run": 46799337806
+  }
+}

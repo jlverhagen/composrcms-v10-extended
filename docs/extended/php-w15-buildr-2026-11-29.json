@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-29",
+  "addon": "buildr",
+  "issue": 118,
+  "status": "bounded_isolated_helpers_and_native_gd_php_pass_no_source_change",
+  "source_base": "688010abff714b5d1abba5a7a80821ccff8f8a3f",
+  "test_commit": "d3a2b22e58745046e3992c4fda7a1c53159af81f",
+  "production_source_changes": 0,
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "cli",
+    "strict": "E_ALL; reportable diagnostics throw",
+    "assertions_per_runtime": 177,
+    "assertions_total": 708,
+    "assertion_count_note": "Includes113 registered payload existence assertions per runtime.",
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stderr": "empty all four",
+    "diagnostics": [],
+    "production_php_linted_per_runtime": 13,
+    "test_php_linted_per_runtime": 1,
+    "total_syntax_checks": 56,
+    "test": "docs/extended/probes/buildr-isolated.php",
+    "test_sha256": "1d02ee6f82486496c4d2c6419d9cd7a40c1091dc98d22837a9260675da09c3ed",
+    "method": "Direct source loading of API/action/screens/scripts/module/hooks; named in-memory database/forum/language/Tempcode adapters. Native GD image allocation, drawing, PNG output and PNG decoding, not GD mocks.",
+    "coverage": [
+      "Registry/dependency/default price metadata and all113 payload existence checks",
+      "Location, absent member/room, same/different-room, held items, inventory updates, health arithmetic",
+      "Captured item/room/realm definition writes and question defaults; no real writes",
+      "Module info/entry point and12 pre-run title paths",
+      "Navigation/theme/member/topic hooks, topic cache and missing-table/denied-access branches",
+      "Adapted public/private message rows and deleted-sender fallback",
+      "Five native map cases: empty, single, negative-coordinate grid, unvisited, HEAD"
+    ],
+    "map_cases_per_runtime": 5,
+    "png_bodies_per_runtime": 4,
+    "head_empty_body": true,
+    "png_widths": {
+      "empty": 160,
+      "single": 160,
+      "negative-grid": 250,
+      "unvisited": 160
+    },
+    "map_hashes_match_across_runtimes": true
+  },
+  "package": {
+    "archives": 4,
+    "payload_files_per_archive": 113,
+    "all_source_bytes_match": true,
+    "identical_bytes_all_four": true,
+    "tar_sha256": "7b3c7fbb8a87ba9e014661d66a282395917e166809074a1d2c246a98c1e7b600"
+  },
+  "preservation": {
+    "checkout": "/var/tmp/w15-buildr-isolated-1129",
+    "results": "/var/tmp/w15-buildr-results-1129",
+    "fixtures_retained": true,
+    "previous_checkouts_reset": false,
+    "live_site_changed": false,
+    "installed": false,
+    "published_release_changed": false
+  },
+  "security": "No new apparent security issue demonstrated by bounded exercised paths; synthetic permission adapters are not a real authorization/security assessment.",
+  "limits": [
+    "Bounded CLI/helper/native GD checks only; no installed CMS/database/FPM/actual Tempcode rendering or HTTP header acceptance.",
+    "Declared points/pointstore/chat dependencies not installed for this pass; real points transfers and persistent world data not exercised.",
+    "No complete gameplay, travel/password/portal, item purchase/economy/concurrency, CRUD forms, install/uninstall acceptance or general bug-checking claim.",
+    "Only selected helper/action/screen paths execute; other packaged PHP paths receive syntax coverage. Native GD output tests use synthetic room/history/member rows."
+  ],
+  "next_untested_registry_addon": "calculatr",
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "d3a2b22e58745046e3992c4fda7a1c53159af81f",
+    "hub_tested_commit": "af28c4b4d96344ea3a2dae835a4eb713b187e3de",
+    "hub_main_and_audit": "7104f21fe212c6c1ce4fdd82a920359f43fd1e12",
+    "pull_request": 26,
+    "reviewed_addons": 39,
+    "matching_source_payloads": 1844,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "18841fb6f61ae504c82db54efc2547d49e9c4fa51319d4375bb1bf3ec070e5dd",
+    "stage": "/var/tmp/w15-buildr-results-1129/reviewed39",
+    "published": false
+  }
+}

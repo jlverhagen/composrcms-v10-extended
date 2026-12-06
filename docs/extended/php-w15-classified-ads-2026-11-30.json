@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-30",
+  "addon": "classified_ads",
+  "issue": 125,
+  "status": "bounded_demo_php_pass_with_advert_id_fix",
+  "source_base": "41f6cfec0fb6b6f9817bb403da8d52a3db05a61a",
+  "baseline_test_commit": "248c4ade9bbd9d12130e88b4d13e3348df7798e8",
+  "fixed_commit": "7593b66b1ecb0609d9a6712ebccd124ea931dbe7",
+  "final_test_commit": "d1de24c83b80e73858f76291a3a293fd4dd8cc98",
+  "production_source_files_changed": 1,
+  "demo_status": "User identifies addon as incomplete demo; audit limited to PHP8.2–8.5 compatibility and apparent security issues.",
+  "fix": {
+    "path": "site/pages/modules_custom/classifieds.php",
+    "change": "Use id rather than e_id when deduplicating catalogue e.* rows.",
+    "baseline_diagnostic": "Undefined array key \"e_id\"",
+    "reproduced_per_runtime": 1,
+    "method": "Actual unmodified core remove_duplicate_rows function loaded from audited sources/global3.php as a small temporary PHP helper; synthetic joined rows use returned id column.",
+    "source_sha256": "2fed8e3102341e1e96c40db7e2656f0545ffe506635320bd3c881054f9070873"
+  },
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "cli",
+    "strict": "E_ALL; reportable diagnostics throw; native handler after CMS bootstrap",
+    "baseline_assertions_per_runtime": 70,
+    "baseline_is_clean_php_pass": false,
+    "isolated_assertions_per_runtime": 70,
+    "isolated_assertions_total": 280,
+    "isolated_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_assertions_per_runtime": 5,
+    "native_assertions_total": 20,
+    "templates_compiled_per_runtime": 3,
+    "empty_template_renders_per_runtime": 2,
+    "native_output": "valid JSON all four",
+    "stderr": "empty corrected isolated/native runs",
+    "diagnostics": [],
+    "production_php_linted_per_runtime": 11,
+    "test_php_linted_per_runtime": 2,
+    "total_syntax_checks": 52,
+    "isolated_test": "docs/extended/probes/classified-ads-isolated.php",
+    "isolated_test_sha256": "94c928d2de14dc92f4d59b79cc5d19fe2a4c6899c0aaee4f195bbf4197415f3b",
+    "native_test": "docs/extended/probes/classified-ads-tempcode-native.php",
+    "native_test_sha256": "366e8a7f11a1219d3174de9fb279c3f3821e0b7c6e1ca0ce955b556d80afc0d5",
+    "coverage": [
+      "Registry/config/schema/five initial price records with in-memory effects",
+      "Free-period and renewal arithmetic; missing entry/no-write, paid/free product metadata and catalogue/product-code checks",
+      "Actual core dedup helper with matching id field, guest/personal-access guard calls and member navigation",
+      "Cron dependency/throttle/expiry/reminder recipient and timestamp capture",
+      "Price miniblock free/paid filtering and admin add/edit/delete/lost-row branches",
+      "Real installed CMS Tempcode compilation of all three templates; only empty price/advert screens evaluated"
+    ],
+    "method": "Direct-source demo code with named database/forum/permission/language/template/ecommerce adapters. Actual core dedup helper executed unchanged. Native template smoke uses request-local language fixtures; no payments or providers."
+  },
+  "test_limitations_encountered": [
+    {
+      "kind": "incomplete initial price-row fixture",
+      "diagnostic": "Undefined array key \"c_catalogue_name\" in admin price renderer",
+      "resolution": "Added c_catalogue_name/c_days to test rows as defined by actual schema; no production change for this fixture error.",
+      "addon_failure": false
+    }
+  ],
+  "package": {
+    "archives": 4,
+    "payload_files_per_archive": 17,
+    "all_source_bytes_match": true,
+    "identical_bytes_all_four": true,
+    "tar_sha256": "c5eb1286440bc71a1deb07ba0fa95ccb488c4eaf1cac4036d438f932c684bef0"
+  },
+  "security": "Guest/personal-access and invalid catalogue/product calls tested with permission adapters; no new apparent security issue demonstrated by bounded paths. Actual CMS authorization/provider verification not audited; no security certification.",
+  "preservation": {
+    "initial_checkout": "/var/tmp/w15-classified-ads-baseline-1130",
+    "baseline_checkout": "/var/tmp/w15-classified-ads-baseline-final-1130",
+    "fixed_checkout": "/var/tmp/w15-classified-ads-fixed-1130",
+    "final_checkout": "/var/tmp/w15-classified-ads-final-1130",
+    "results": "/var/tmp/w15-classified-ads-results-1130",
+    "fixtures_retained": true,
+    "temporary_core_helper_cleaned": true,
+    "previous_checkouts_reset": false,
+    "installed": false,
+    "actual_payments_transactions_notifications_or_live_rows_created": 0,
+    "security_settings_changed": false,
+    "published_release_changed": false
+  },
+  "limits": [
+    "Incomplete demo; no feature completion, general bug hunt, production readiness or full classifieds workflow claim.",
+    "No installed Conversr/catalogues/ecommerce/FPM/browser/real database/provider/payment/callback authentication or concurrency acceptance.",
+    "Permission guard stubs test call paths, not actual CMS access enforcement. Real notification inheritance/delivery unverified.",
+    "Native templates compile, but only empty price/advert screens render. Populated price/transaction/currency/admin form runtime paths and stock include/JS behavior are not established.",
+    "Core dedup helper is actual audited code; other CMS helpers use named adapters. Initial fixture error is not classified as an addon PHP failure."
+  ],
+  "next_untested_registry_addon": "columns",
+  "already_reviewed_skipped": [
+    "cloudinary"
+  ],
+  "combined_hub_validation": {
+    "status": "pass",
+    "core_tested_commit": "d1de24c83b80e73858f76291a3a293fd4dd8cc98",
+    "hub_tested_commit": "699aa6a6100859072c897cefc1afb64750b62d2d",
+    "hub_main_and_audit": "2a655417a06d2eeeefa83568e25ca40799ac8792",
+    "pull_request": 31,
+    "reviewed_addons": 44,
+    "matching_source_payloads": 1897,
+    "selection_tests": 6,
+    "catalogue_schema_and_hash_validation": "pass",
+    "unsigned_catalogue_sha256": "6badb4f03680225ae14fd3dba3eacb2cfcd6d01fb3dac8f519bc00da8746adac",
+    "stage": "/var/tmp/w15-classified-ads-results-1130/reviewed44",
+    "published": false
+  }
+}

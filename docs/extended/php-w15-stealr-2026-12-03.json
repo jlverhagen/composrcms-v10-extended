@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "addon": "stealr",
+  "date": "2026-12-03",
+  "date_timezone": "America/Chicago",
+  "audit_issue": 213,
+  "followup_issue": 212,
+  "status": "bounded_php_pass_context_selection_group_guards",
+  "reviewed_core_commit": "d350c30eb0c09e178069ae1d2213f6a15caae5b4",
+  "reviewed_hub_commit": "b4e6fdb3fc6bba1c492dd203c1e3f33ef1832598",
+  "hub_merge_commit": "f80010e51481a7d3129d82ed08c5d8a78a75727a",
+  "hub_pr": 82,
+  "baseline_core_commit": "14398a2a542141b602d345652f9feb3ec629c556",
+  "workflow": {
+    "run_id": 47081072494,
+    "event": "pull_request",
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47081072494",
+    "jobs": [
+      {
+        "job_id": 144164849806,
+        "name": "audit (8.5)",
+        "conclusion": "success",
+        "php": "8.5.13",
+        "assertions": 885,
+        "cases": 133,
+        "failures": [],
+        "limits": "Actual registry/config/cron and token-extracted Core cns_get_group_members_raw in fixture namespace. Clock/config/DB/forum/points/group rows/language/topic/notification services captured; implicit/probation/LDAP branches disabled. No real balances/SQL/cron/groups/messages/native CMS/FPM/browser/security/authorization/points economy or transfer lifecycle acceptance. Existing watermark/zero fallback/timestamp collision/recipientless charge/negative amount policy preserved; #212.",
+        "core_commit": "d350c30eb0c09e178069ae1d2213f6a15caae5b4",
+        "snapshot_mtime_epoch": 1796291744,
+        "syntax_checks": 8,
+        "package_payloads": 7,
+        "baseline_failures": [
+          {
+            "case": "registry/config/language",
+            "error": "RuntimeException: current dependencies"
+          },
+          {
+            "case": "context guard points_missing",
+            "error": "RuntimeException: unsupported no side effects"
+          },
+          {
+            "case": "context guard external",
+            "error": "RuntimeException: unsupported no side effects"
+          },
+          {
+            "case": "context guard no_db",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "context guard null_db",
+            "error": "Error: Call to a member function get_table_prefix() on null"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",null]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",\"0\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",\"3\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",\"100\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",null]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",\"0\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",\"3\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",\"100\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "group selector [\"Member\",true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) must not be empty"
+          },
+          {
+            "case": "group selector [\"4\",false]",
+            "error": "RuntimeException: ID priority over numeric legacy name"
+          },
+          {
+            "case": "group selector [\"4\",true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) must not be empty"
+          },
+          {
+            "case": "group selector [4,false]",
+            "error": "RuntimeException: ID priority over numeric legacy name"
+          },
+          {
+            "case": "group selector [4,true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) must not be empty"
+          },
+          {
+            "case": "group selector [\"Staff\",true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) must not be empty"
+          },
+          {
+            "case": "empty group native array_rand guard",
+            "error": "ValueError: array_rand(): Argument #1 ($array) must not be empty"
+          },
+          {
+            "case": "random query null guard",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/stealr.php",
+          "sources_custom/hooks/systems/cron/stealr.php"
+        ],
+        "package_sha256": "3cdaa3817920f96a507979b46ed25d1954bad4c496fa3541c7dbc97c0329d3c8",
+        "published": false
+      },
+      {
+        "job_id": 144164850255,
+        "name": "audit (8.4)",
+        "conclusion": "success",
+        "php": "8.4.28",
+        "assertions": 885,
+        "cases": 133,
+        "failures": [],
+        "limits": "Actual registry/config/cron and token-extracted Core cns_get_group_members_raw in fixture namespace. Clock/config/DB/forum/points/group rows/language/topic/notification services captured; implicit/probation/LDAP branches disabled. No real balances/SQL/cron/groups/messages/native CMS/FPM/browser/security/authorization/points economy or transfer lifecycle acceptance. Existing watermark/zero fallback/timestamp collision/recipientless charge/negative amount policy preserved; #212.",
+        "core_commit": "d350c30eb0c09e178069ae1d2213f6a15caae5b4",
+        "snapshot_mtime_epoch": 1796291744,
+        "syntax_checks": 8,
+        "package_payloads": 7,
+        "baseline_failures": [
+          {
+            "case": "registry/config/language",
+            "error": "RuntimeException: current dependencies"
+          },
+          {
+            "case": "context guard points_missing",
+            "error": "RuntimeException: unsupported no side effects"
+          },
+          {
+            "case": "context guard external",
+            "error": "RuntimeException: unsupported no side effects"
+          },
+          {
+            "case": "context guard no_db",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "context guard null_db",
+            "error": "Error: Call to a member function get_table_prefix() on null"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",null]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",\"0\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",\"3\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",\"100\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",null]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",\"0\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",\"3\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",\"100\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "group selector [\"Member\",true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) must not be empty"
+          },
+          {
+            "case": "group selector [\"4\",false]",
+            "error": "RuntimeException: ID priority over numeric legacy name"
+          },
+          {
+            "case": "group selector [\"4\",true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) must not be empty"
+          },
+          {
+            "case": "group selector [4,false]",
+            "error": "RuntimeException: ID priority over numeric legacy name"
+          },
+          {
+            "case": "group selector [4,true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) must not be empty"
+          },
+          {
+            "case": "group selector [\"Staff\",true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) must not be empty"
+          },
+          {
+            "case": "empty group native array_rand guard",
+            "error": "ValueError: array_rand(): Argument #1 ($array) must not be empty"
+          },
+          {
+            "case": "random query null guard",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/stealr.php",
+          "sources_custom/hooks/systems/cron/stealr.php"
+        ],
+        "package_sha256": "3cdaa3817920f96a507979b46ed25d1954bad4c496fa3541c7dbc97c0329d3c8",
+        "published": false
+      },
+      {
+        "job_id": 144164850273,
+        "name": "audit (8.3)",
+        "conclusion": "success",
+        "php": "8.3.37",
+        "assertions": 885,
+        "cases": 133,
+        "failures": [],
+        "limits": "Actual registry/config/cron and token-extracted Core cns_get_group_members_raw in fixture namespace. Clock/config/DB/forum/points/group rows/language/topic/notification services captured; implicit/probation/LDAP branches disabled. No real balances/SQL/cron/groups/messages/native CMS/FPM/browser/security/authorization/points economy or transfer lifecycle acceptance. Existing watermark/zero fallback/timestamp collision/recipientless charge/negative amount policy preserved; #212.",
+        "core_commit": "d350c30eb0c09e178069ae1d2213f6a15caae5b4",
+        "snapshot_mtime_epoch": 1796291744,
+        "syntax_checks": 8,
+        "package_payloads": 7,
+        "baseline_failures": [
+          {
+            "case": "registry/config/language",
+            "error": "RuntimeException: current dependencies"
+          },
+          {
+            "case": "context guard points_missing",
+            "error": "RuntimeException: unsupported no side effects"
+          },
+          {
+            "case": "context guard external",
+            "error": "RuntimeException: unsupported no side effects"
+          },
+          {
+            "case": "context guard no_db",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "context guard null_db",
+            "error": "Error: Call to a member function get_table_prefix() on null"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",null]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",\"0\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",\"3\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",\"100\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",null]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",\"0\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",\"3\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",\"100\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "group selector [\"Member\",true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) cannot be empty"
+          },
+          {
+            "case": "group selector [\"4\",false]",
+            "error": "RuntimeException: ID priority over numeric legacy name"
+          },
+          {
+            "case": "group selector [\"4\",true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) cannot be empty"
+          },
+          {
+            "case": "group selector [4,false]",
+            "error": "RuntimeException: ID priority over numeric legacy name"
+          },
+          {
+            "case": "group selector [4,true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) cannot be empty"
+          },
+          {
+            "case": "group selector [\"Staff\",true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) cannot be empty"
+          },
+          {
+            "case": "empty group native array_rand guard",
+            "error": "ValueError: array_rand(): Argument #1 ($array) cannot be empty"
+          },
+          {
+            "case": "random query null guard",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/stealr.php",
+          "sources_custom/hooks/systems/cron/stealr.php"
+        ],
+        "package_sha256": "3cdaa3817920f96a507979b46ed25d1954bad4c496fa3541c7dbc97c0329d3c8",
+        "published": false
+      },
+      {
+        "job_id": 144164850620,
+        "name": "audit (8.2)",
+        "conclusion": "success",
+        "php": "8.2.36",
+        "assertions": 885,
+        "cases": 133,
+        "failures": [],
+        "limits": "Actual registry/config/cron and token-extracted Core cns_get_group_members_raw in fixture namespace. Clock/config/DB/forum/points/group rows/language/topic/notification services captured; implicit/probation/LDAP branches disabled. No real balances/SQL/cron/groups/messages/native CMS/FPM/browser/security/authorization/points economy or transfer lifecycle acceptance. Existing watermark/zero fallback/timestamp collision/recipientless charge/negative amount policy preserved; #212.",
+        "core_commit": "d350c30eb0c09e178069ae1d2213f6a15caae5b4",
+        "snapshot_mtime_epoch": 1796291744,
+        "syntax_checks": 8,
+        "package_payloads": 7,
+        "baseline_failures": [
+          {
+            "case": "registry/config/language",
+            "error": "RuntimeException: current dependencies"
+          },
+          {
+            "case": "context guard points_missing",
+            "error": "RuntimeException: unsupported no side effects"
+          },
+          {
+            "case": "context guard external",
+            "error": "RuntimeException: unsupported no side effects"
+          },
+          {
+            "case": "context guard no_db",
+            "error": "ErrorException: Undefined global variable $FORUM_DB"
+          },
+          {
+            "case": "context guard null_db",
+            "error": "Error: Call to a member function get_table_prefix() on null"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",null]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",\"0\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",\"3\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"-1\",\"100\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",null]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",\"0\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",\"3\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "strategy [\"Members that are in a certain usergroup\",\"junk\",\"100\"]",
+            "error": "ValueError: array_rand(): Argument #2 ($num) must be between 1 and the number of elements in argument #1 ($array)"
+          },
+          {
+            "case": "group selector [\"Member\",true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) cannot be empty"
+          },
+          {
+            "case": "group selector [\"4\",false]",
+            "error": "RuntimeException: ID priority over numeric legacy name"
+          },
+          {
+            "case": "group selector [\"4\",true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) cannot be empty"
+          },
+          {
+            "case": "group selector [4,false]",
+            "error": "RuntimeException: ID priority over numeric legacy name"
+          },
+          {
+            "case": "group selector [4,true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) cannot be empty"
+          },
+          {
+            "case": "group selector [\"Staff\",true]",
+            "error": "ValueError: array_rand(): Argument #1 ($array) cannot be empty"
+          },
+          {
+            "case": "empty group native array_rand guard",
+            "error": "ValueError: array_rand(): Argument #1 ($array) cannot be empty"
+          },
+          {
+            "case": "random query null guard",
+            "error": "TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given"
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/addon_registry/stealr.php",
+          "sources_custom/hooks/systems/cron/stealr.php"
+        ],
+        "package_sha256": "3cdaa3817920f96a507979b46ed25d1954bad4c496fa3541c7dbc97c0329d3c8",
+        "published": false,
+        "full_candidate_identity_matches": true
+      }
+    ]
+  },
+  "totals": {
+    "php_assertions": 3540,
+    "fixture_cases": 532,
+    "php_syntax_checks": 32,
+    "baseline_failed_cases": 84,
+    "baseline_php_errors_or_warnings": 64,
+    "baseline_dependency_context_group_assertions": 20,
+    "identical_seven_payload_tars": 4
+  },
+  "full_unsigned_candidate": {
+    "addons": 90,
+    "payloads": 4482,
+    "selection_tests": 6,
+    "catalogue_sha256": "29b4e689e637c8c1dc45293e25056ab7064f251e7903ef51fd9284f7bc3120a4",
+    "signed": false
+  },
+  "production_changes": [
+    {
+      "path": "sources_custom/hooks/systems/addon_registry/stealr.php",
+      "change": "Declare actual cns_forum dependency; retain Cron/points/pointstore requirements."
+    },
+    {
+      "path": "sources_custom/hooks/systems/cron/stealr.php",
+      "change": "Return for non-Conversr/missing forum DB/missing points addon before work. Return for nonpositive victim count, handle null random-query results and empty group selections. Accept configured group IDs with priority and legacy names; no existing settings migration."
+    }
+  ],
+  "scope": {
+    "executed": "Actual seven addon payload contracts/config/cron/transfer helpers and extracted Core cns_get_group_members_raw in fixture namespace.133 cases/runtime cover metadata/INI, unsupported contexts, weekly boundary,96 strategy/count/amount cases, group selector/empty group, null query, recipient and direct transfer call shapes, existing inactive timestamp collision.",
+    "captured_services": [
+      "clock/config/value watermark and addon/forum context",
+      "SQL selection/available points/forum rows/profile names",
+      "charge_member/system_gift_transfer/topic/post creation/notifications (calls captured, balances never modified)",
+      "native Core conventional group primary/secondary assembly with fixture rows; implicit discovery empty, LDAP null and probation cache false",
+      "language/formatting service is synthetic; native INI parsing checks keys"
+    ],
+    "limits": "Actual registry/config/cron and extracted Core cns_get_group_members_raw in fixture namespace. Clock/config/SQL/forum/points/language/topic/notification services are captured; conventional primary/secondary membership executes with fixture rows, implicit/probation/LDAP disabled. Context/selection/query guards and ID/legacy group support corrected. No real balances/SQL/cron/groups/messages/native CMS/install/FPM/browser/security/authorization/points economy/lifecycle acceptance. Existing watermark/zero fallback/timestamp collision/recipientless charges/raw negative amount policy preserved; Core #212; retained.",
+    "not_accepted": [
+      "actual SQL/account balances/points charging/gifts/logging/transaction integrity",
+      "native implicit/probation/LDAP/group visibility/filtering integrations",
+      "cron scheduling/concurrency/watermark robustness/recipient eligibility",
+      "real private topics/notifications/authorization/permissions/privacy/security",
+      "native CMS/install/FPM/browser/economy or full lifecycle correctness"
+    ]
+  },
+  "deferred_findings": [
+    "Watermark before successful work and no lock/transaction",
+    "Inactive timestamp-key collisions drop members; top-posters pools versus all rich/inactive accounts",
+    "Victim can be charged with no recipient; negative amounts/balances/raw direct transfers and zero-option defaults",
+    "Opt-in/limits/protected groups/eligibility/names races/private-topic permissions/idempotency"
+  ],
+  "selection": {
+    "addons": 90,
+    "payload_files": 4482,
+    "pending_production_php_paths": 68,
+    "pending_addon_selection_additions": 65,
+    "earlier_pending_non_php": "audio template and viewer JavaScript corrections",
+    "next_untested_addon": "stress_test"
+  },
+  "preservation": {
+    "published": false,
+    "signed": false,
+    "alpha26_assets_unchanged": true,
+    "vps_site_user_data_untouched": true,
+    "real_points_balances_topics_notifications_or_members_changed": false
+  },
+  "payloads": [
+    {
+      "path": "sources_custom/hooks/systems/addon_registry/stealr.php",
+      "bytes": 3997,
+      "sha256": "4ca94a63d2128a7a10c07bb6817c0158120b43079458f2ea22206ac5115f9de3"
+    },
+    {
+      "path": "lang_custom/EN/stealr.ini",
+      "bytes": 716,
+      "sha256": "8f835d96338fde70fbe7adfefde80de04dcca2a796a7b0101161ad60585d5852"
+    },
+    {
+      "path": "sources_custom/hooks/systems/cron/stealr.php",
+      "bytes": 9373,
+      "sha256": "8d37b86aa58b13049b0c52a6a2ea92de79278ef2d1731e6678e3d41927b4e116"
+    },
+    {
+      "path": "sources_custom/hooks/systems/config/stealr_group.php",
+      "bytes": 1135,
+      "sha256": "ee48d795c125dea54da9edd3d5391a2fdac0b35817bfc200fe83220a9caaf6e4"
+    },
+    {
+      "path": "sources_custom/hooks/systems/config/stealr_number.php",
+      "bytes": 1112,
+      "sha256": "e75d13b87704227a57726e63f48f5efb8f931b014a54b7fe389016e40f4f5b38"
+    },
+    {
+      "path": "sources_custom/hooks/systems/config/stealr_points.php",
+      "bytes": 1113,
+      "sha256": "f01efbd3fbf55e77f2faa6d496b642adec12acc8e8c4bf0928536677216791c0"
+    },
+    {
+      "path": "sources_custom/hooks/systems/config/stealr_type.php",
+      "bytes": 1248,
+      "sha256": "5da3ff60baee01bc1b59d31d20e494760a4aac15b8d009d8318c1315db3038d4"
+    }
+  ],
+  "payload_bytes": 18694
+}

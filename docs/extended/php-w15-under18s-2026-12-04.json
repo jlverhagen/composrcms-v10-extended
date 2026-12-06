@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-04",
+  "addon": "under18s",
+  "audit_issue": 228,
+  "followup_issue": 227,
+  "status": "bounded_php_pass_with_missing_member_DOB_guard",
+  "retained_as": "Developer example requiring explicit group customization; not age assurance.",
+  "changed_production_payloads": [
+    "sources_custom/hooks/systems/cns_implicit_usergroups/under18s.php"
+  ],
+  "verification": {
+    "core_commit": "6abbb8807d0a16485b866e539a4f5e253a3124dd",
+    "hub_commit": "907097ffdcb8fbaee0d424e8a434524a444a3d5a",
+    "hub_merge_commit": "47ad5d402c1479f181329b3507c95772042db95d",
+    "hub_pr": 95,
+    "run_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47283825612",
+    "trigger": "automatic PR; full matrix",
+    "conclusion": "success",
+    "assertions_total": 640,
+    "cases_total": 292,
+    "sqlite_predicate_cases_total": 180,
+    "syntax_checks_total": 12,
+    "baseline_failed_cases_total": 20,
+    "baseline_native_php_diagnostics_total": 20,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 160,
+        "cases": 73,
+        "failures": [],
+        "limits": "Actual registry/hook and extracted Core list_to_map/cns_get_members_groups/cns_get_group_members_raw/count bodies with named DB/forum/loader/hook/date services. Native PHP strings/comparisons/date; Python SQLite separately executes captured simple predicates, not production SQL. LDAP/probation/secondary rows disabled, current-member group cache reset. No real users/groups/permissions/CMS/bootstrap/install/FPM/browser/MySQL/age assurance/security or membership lifecycle acceptance. Inclusive eighteenth birthday, hardcoded standard probation group offset, server-date/invalid DOB/cache policy preserved; #227 follow-up.",
+        "sqlite_predicate_cases": 45,
+        "core_commit": "6abbb8807d0a16485b866e539a4f5e253a3124dd",
+        "snapshot_mtime_epoch": 1796366721,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "baseline_failures": [
+          {
+            "case": "missing DOB row 0",
+            "error": "ErrorException: Trying to access array offset on value of type null"
+          },
+          {
+            "case": "missing DOB row 1",
+            "error": "ErrorException: Trying to access array offset on value of type bool"
+          },
+          {
+            "case": "missing DOB row 2",
+            "error": "ErrorException: Undefined array key \"m_dob_year\""
+          },
+          {
+            "case": "missing DOB row 3",
+            "error": "ErrorException: Undefined array key \"m_dob_month\""
+          },
+          {
+            "case": "missing DOB row 4",
+            "error": "ErrorException: Undefined array key \"m_dob_day\""
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/cns_implicit_usergroups/under18s.php"
+        ],
+        "package_sha256": "322364e912b406698265a21e06b1f845f7f872bde53472f69a621ba1ac260d6b",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 160,
+        "cases": 73,
+        "failures": [],
+        "limits": "Actual registry/hook and extracted Core list_to_map/cns_get_members_groups/cns_get_group_members_raw/count bodies with named DB/forum/loader/hook/date services. Native PHP strings/comparisons/date; Python SQLite separately executes captured simple predicates, not production SQL. LDAP/probation/secondary rows disabled, current-member group cache reset. No real users/groups/permissions/CMS/bootstrap/install/FPM/browser/MySQL/age assurance/security or membership lifecycle acceptance. Inclusive eighteenth birthday, hardcoded standard probation group offset, server-date/invalid DOB/cache policy preserved; #227 follow-up.",
+        "sqlite_predicate_cases": 45,
+        "core_commit": "6abbb8807d0a16485b866e539a4f5e253a3124dd",
+        "snapshot_mtime_epoch": 1796366721,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "baseline_failures": [
+          {
+            "case": "missing DOB row 0",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "missing DOB row 1",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "missing DOB row 2",
+            "error": "ErrorException: Undefined array key \"m_dob_year\""
+          },
+          {
+            "case": "missing DOB row 3",
+            "error": "ErrorException: Undefined array key \"m_dob_month\""
+          },
+          {
+            "case": "missing DOB row 4",
+            "error": "ErrorException: Undefined array key \"m_dob_day\""
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/cns_implicit_usergroups/under18s.php"
+        ],
+        "package_sha256": "322364e912b406698265a21e06b1f845f7f872bde53472f69a621ba1ac260d6b",
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 160,
+        "cases": 73,
+        "failures": [],
+        "limits": "Actual registry/hook and extracted Core list_to_map/cns_get_members_groups/cns_get_group_members_raw/count bodies with named DB/forum/loader/hook/date services. Native PHP strings/comparisons/date; Python SQLite separately executes captured simple predicates, not production SQL. LDAP/probation/secondary rows disabled, current-member group cache reset. No real users/groups/permissions/CMS/bootstrap/install/FPM/browser/MySQL/age assurance/security or membership lifecycle acceptance. Inclusive eighteenth birthday, hardcoded standard probation group offset, server-date/invalid DOB/cache policy preserved; #227 follow-up.",
+        "sqlite_predicate_cases": 45,
+        "core_commit": "6abbb8807d0a16485b866e539a4f5e253a3124dd",
+        "snapshot_mtime_epoch": 1796366721,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "baseline_failures": [
+          {
+            "case": "missing DOB row 0",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "missing DOB row 1",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "missing DOB row 2",
+            "error": "ErrorException: Undefined array key \"m_dob_year\""
+          },
+          {
+            "case": "missing DOB row 3",
+            "error": "ErrorException: Undefined array key \"m_dob_month\""
+          },
+          {
+            "case": "missing DOB row 4",
+            "error": "ErrorException: Undefined array key \"m_dob_day\""
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/cns_implicit_usergroups/under18s.php"
+        ],
+        "package_sha256": "322364e912b406698265a21e06b1f845f7f872bde53472f69a621ba1ac260d6b",
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 160,
+        "cases": 73,
+        "failures": [],
+        "limits": "Actual registry/hook and extracted Core list_to_map/cns_get_members_groups/cns_get_group_members_raw/count bodies with named DB/forum/loader/hook/date services. Native PHP strings/comparisons/date; Python SQLite separately executes captured simple predicates, not production SQL. LDAP/probation/secondary rows disabled, current-member group cache reset. No real users/groups/permissions/CMS/bootstrap/install/FPM/browser/MySQL/age assurance/security or membership lifecycle acceptance. Inclusive eighteenth birthday, hardcoded standard probation group offset, server-date/invalid DOB/cache policy preserved; #227 follow-up.",
+        "sqlite_predicate_cases": 45,
+        "core_commit": "6abbb8807d0a16485b866e539a4f5e253a3124dd",
+        "snapshot_mtime_epoch": 1796366721,
+        "syntax_checks": 3,
+        "package_payloads": 2,
+        "baseline_failures": [
+          {
+            "case": "missing DOB row 0",
+            "error": "ErrorException: Trying to access array offset on null"
+          },
+          {
+            "case": "missing DOB row 1",
+            "error": "ErrorException: Trying to access array offset on false"
+          },
+          {
+            "case": "missing DOB row 2",
+            "error": "ErrorException: Undefined array key \"m_dob_year\""
+          },
+          {
+            "case": "missing DOB row 3",
+            "error": "ErrorException: Undefined array key \"m_dob_month\""
+          },
+          {
+            "case": "missing DOB row 4",
+            "error": "ErrorException: Undefined array key \"m_dob_day\""
+          }
+        ],
+        "changed_payloads": [
+          "sources_custom/hooks/systems/cns_implicit_usergroups/under18s.php"
+        ],
+        "package_sha256": "322364e912b406698265a21e06b1f845f7f872bde53472f69a621ba1ac260d6b",
+        "published": false
+      }
+    ]
+  },
+  "reviewed_candidate": {
+    "addons": 95,
+    "payloads": 4695,
+    "selection_tests": 6,
+    "catalogue_sha256": "f1341b0e085819dfb5c534f9e3ef6930d346bf9e0bccb4b26c7ea7160b36d7db",
+    "signed": false
+  },
+  "payload_files": 2,
+  "target_tar_sha256": "322364e912b406698265a21e06b1f845f7f872bde53472f69a621ba1ac260d6b",
+  "four_runtime_tar_hashes_identical": true,
+  "target_matches_candidate": true,
+  "fixes": [
+    "Return false for a missing/non-array current-member row or absent DOB keys before array reads."
+  ],
+  "preserved_policies": [
+    "Explicit null DOB values retain native historical comparisons; only absent fields are guarded.",
+    "Inclusive eighteenth birthday, hardcoded standard probation-group offset, server-date/invalid-DOB semantics and Core group cache/lifecycle unchanged."
+  ],
+  "scope": "Actual registry/hook and extracted Core list_to_map/cns_get_members_groups/cns_get_group_members_raw/count bodies with named DB/forum/loader/hook/date services. Native PHP strings/comparisons/date; Python SQLite separately executes captured simple predicates, not production SQL. LDAP/probation/secondary rows disabled, current-member group cache reset. No real users/groups/permissions/CMS/bootstrap/install/FPM/browser/MySQL/age assurance/security or membership lifecycle acceptance. Inclusive eighteenth birthday, hardcoded standard probation group offset, server-date/invalid DOB/cache policy preserved; #227 follow-up.",
+  "harness_corrections": [
+    "Initial run47283392439 expected six baseline warning cases, but the present-null DOB case has no warning. Corrected baseline to the five actual missing-row/field warnings. Final guard uses key presence, not isset, and adds two explicit-null preservation checks. Earlier intermediate runs are not final acceptance."
+  ],
+  "separate_rsa_note": "Full run47283825612 passes including existing password_censor fixtures. Prior intermittent RSA failures remain unexplained #188; no crypto fix or universal roundtrip acceptance.",
+  "pending_consolidated_release": {
+    "production_php_paths": 73,
+    "addon_selection_additions": 70,
+    "other": "Earlier audio-template and viewer JS corrections"
+  },
+  "next_untested_registry_addon": "unslider",
+  "live_operations": "No VPS/user-data/group/permission/deletion/release/signing/alpha.26 change.",
+  "source_sha256": "270a5bd1607efd9a981edf2f96121e9c7aa95dbf6e8b09e3d16223c61569992e"
+}

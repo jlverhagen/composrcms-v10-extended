@@ -1,0 +1,88 @@
+{
+  "addon": "composr_mobile_sdk",
+  "issue": 129,
+  "date": "2026-11-30",
+  "status": "blocked_deferred_not_compatibility_pass",
+  "source_commit": "69506425c02d41f9b9a5ea165daa9f4141877853",
+  "source_files_changed": 0,
+  "user_instruction": "Bounded PHP compatibility triage; log substantive/incomplete SDK failures for later repair and move on, without significant completion work.",
+  "runtimes": [
+    "8.2.36",
+    "8.3.37",
+    "8.4.28",
+    "8.5.13"
+  ],
+  "triage": {
+    "assertions_per_runtime": 63,
+    "assertions_total_including_expected_failures": 252,
+    "expected_errors_per_runtime": 3,
+    "reproduced_errors_total": 12,
+    "unexpected_diagnostics": [],
+    "final_probe_stderr_empty": true,
+    "probe_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "note": "Probe success means the blockers were reproduced as expected; it does not mean addon compatibility passed.",
+    "confirmed_errors": [
+      {
+        "case": "android_task",
+        "class": "Error",
+        "message": "Call to undefined method Hook_task_android_notification::android_dispatch()",
+        "file": "sources_custom/hooks/systems/tasks/android_notification.php"
+      },
+      {
+        "case": "ios_task",
+        "class": "Error",
+        "message": "Call to undefined method Hook_task_ios_notification::ios_dispatch()",
+        "file": "sources_custom/hooks/systems/tasks/ios_notification.php"
+      },
+      {
+        "case": "android_property_sort",
+        "class": "ArgumentCountError",
+        "message": "strlen() expects exactly 1 argument, 2 given",
+        "file": "sources_custom/composr_mobile_sdk/android/notifications.php"
+      }
+    ],
+    "working_bounded_checks": "Registry/43 payload presence, in-memory install/upgrade/uninstall, local APNS JSON payload and valid current invalid-expiry exception handling.",
+    "fixture_correction": "Initial expiry assertion came from older local source; current source already correctly rejects invalid expiry. Corrected test only and preserved existing fix; initial/final worktrees/logs retained."
+  },
+  "syntax": {
+    "php_payloads": 31,
+    "probe_files": 1,
+    "total_checks": 128,
+    "all_pass": true
+  },
+  "source_observations": [
+    "iOS sender has the same strlen comparator pattern, but sender execution was not attempted.",
+    "Sender methods are private; iOS sender is named apns_dispatch, so task receiver replacement alone is insufficient.",
+    "Legacy provider code remains; provider availability not tested."
+  ],
+  "limitations": "No installation/CMS/FPM/client app/API endpoint workflows or real tokens/certificates/provider requests/real database writes. Sender comparator reproduced through ReflectionMethod in offline fixture; intended dispatch APIs still require repair. No blanket security conclusion or provider modernization claim.",
+  "security": "No new apparent security finding established in this bounded pass; not a security audit.",
+  "publication": {
+    "hub_selection_unchanged": 47,
+    "hub_commit": "05a7a5d4659a3a9fa8e62a56037e1d12c6abaa59",
+    "not_added_to_reviewed_selection": true,
+    "source_exclusion": false,
+    "source_removed": false,
+    "alpha26_unchanged": true,
+    "pending_production_php_files": 12,
+    "pending_selection_additions": 22
+  },
+  "vps": {
+    "initial_worktree": "/var/tmp/w15-mobile-sdk-1130",
+    "final_worktree": "/var/tmp/w15-mobile-sdk-final-1130",
+    "results": "/var/tmp/w15-mobile-sdk-results-1130",
+    "retained": true
+  },
+  "next_addon": {
+    "id": "composr_release_build",
+    "status": "read_only_inventory_started_not_tested",
+    "registered_payloads": 22,
+    "missing_payloads": [],
+    "live_release_actions_executed": false
+  }
+}
