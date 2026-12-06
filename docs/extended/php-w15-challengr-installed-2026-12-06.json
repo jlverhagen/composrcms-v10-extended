@@ -1,0 +1,741 @@
+{
+  "date": "2026-12-06",
+  "timezone": "America/Chicago",
+  "addon": "challengr",
+  "issue": 122,
+  "status": "bounded_installed_native_quiz_forms_scoring_points_php82_85_pass",
+  "core_source": "1ff075185215e3913c44e32452cf2742127ae46d",
+  "installed_release": "2026.12.1-alpha.27",
+  "new_production_source_changes": 0,
+  "installation": {
+    "backup": "/root/composr-challengr-live-20261206/before-addon.tar.gz",
+    "backup_method": "Virtualmin mysql feature",
+    "backup_bytes": 1547056,
+    "backup_archive_readable": true,
+    "restore_tested": false,
+    "preexisting_challengr": false,
+    "preexisting_quizzes": false,
+    "points_already_installed": true,
+    "preexisting_challengr_override_paths": 0,
+    "method": "Bundled Quizzes native installer then signed GitHub-pilot Challengr review/stock install",
+    "quiz_dependency_payloads": {
+      "payloads": 41,
+      "exact": 8,
+      "crlf_only": 33,
+      "other": 0
+    },
+    "quiz_dependency_archive": "/home/composr/public_html/imports/addons/quizzes.tar",
+    "quiz_dependency_comparison": "All41 installed bytes match stock archive;8 exactly match reviewed source,33 differ only CRLF line endings, no other difference.",
+    "payloads": 5,
+    "installed_exact_matches": 5,
+    "hub_release": "addons-2026.12.1-alpha.101",
+    "published_tar_sha256": "6c88724b3ea3e445f6061312f96bfe9e74d98a04a570a75cf3c6d28eeb8809e4"
+  },
+  "probe": {
+    "native": "docs/extended/probes/challengr-installed.php",
+    "transport": "docs/extended/probes/challengr-installed-commandr.php",
+    "sha256": {
+      "challengr-installed.php": "5edc1c2c8c558937504eb1575c3f908829ae88ade3b16236e40e53d3f028d713",
+      "challengr-installed-commandr.php": "0c27f0680193f4943506374c3bc8c22ba1d3c3ee55fce977f75f4c57c0f046b7"
+    },
+    "syntax_passes": 8,
+    "prepare_checks_per_runtime": 16,
+    "verify_checks_per_runtime": 19,
+    "total_checks": 140,
+    "strict": "E_ALL after native dependency/module loading; reportable diagnostics throw, intentional @ respected; request/auth/theme and handler/reporting restored.",
+    "results": [
+      {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "phase": "prepare",
+        "checks": {
+          "dependencies_registered": true,
+          "native_override_loaded": true,
+          "site_closed": true,
+          "bantr_cron_paused": true,
+          "owned_actor": true,
+          "native_fixture_su": true,
+          "new_or_partial_owned_runtime_fixture": true,
+          "owned_unvalidated_test": true,
+          "native_question": true,
+          "native_answers": true,
+          "fixture_category_access": true,
+          "fixture_not_guest_accessible": true,
+          "other_member_fields_unchanged": true,
+          "native_box_winnings_and_cost": true,
+          "native_language_override": true,
+          "owned_fixture_funded": true
+        },
+        "quiz": 1,
+        "question": 1,
+        "entries": [],
+        "charge_ids": [],
+        "gift_ids": [],
+        "complete": false,
+        "form_url": "https://composr.duckdns.org/site/index.php?page=quiz&type=do&id=1&keep_su=w15_bankr_1205",
+        "scope": "Native installed override/quiz creation/templates/language/scoring/point-ledger readback; actual attempts performed separately through normal forms using owned SU fixture. No production source/points stubs. No ordinary credentials, repeat/replay/economy/concurrency/notification-delivery/security/uninstall/restore acceptance."
+      },
+      {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "phase": "verify",
+        "checks": {
+          "dependencies_registered": true,
+          "native_override_loaded": true,
+          "site_closed": true,
+          "bantr_cron_paused": true,
+          "owned_actor": true,
+          "native_fixture_su": true,
+          "prepared_unverified_runtime": true,
+          "two_owned_entries": true,
+          "stored_real_scores": true,
+          "native_remark_0": true,
+          "stored_answer_0": true,
+          "native_remark_1": true,
+          "stored_answer_1": true,
+          "two_three_point_charges": true,
+          "single_six_point_award": true,
+          "pair_balance_restored": true,
+          "native_charge_ledger": true,
+          "native_gift_ledger": true,
+          "other_member_fields_unchanged": true
+        },
+        "quiz": 1,
+        "question": 1,
+        "entries": [
+          1,
+          2
+        ],
+        "charge_ids": [
+          5,
+          6
+        ],
+        "gift_ids": [
+          18
+        ],
+        "complete": true,
+        "form_url": "https://composr.duckdns.org/site/index.php?page=quiz&type=do&id=1&keep_su=w15_bankr_1205",
+        "scope": "Native installed override/quiz creation/templates/language/scoring/point-ledger readback; actual attempts performed separately through normal forms using owned SU fixture. No production source/points stubs. No ordinary credentials, repeat/replay/economy/concurrency/notification-delivery/security/uninstall/restore acceptance."
+      },
+      {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "phase": "prepare",
+        "checks": {
+          "dependencies_registered": true,
+          "native_override_loaded": true,
+          "site_closed": true,
+          "bantr_cron_paused": true,
+          "owned_actor": true,
+          "native_fixture_su": true,
+          "new_or_partial_owned_runtime_fixture": true,
+          "owned_unvalidated_test": true,
+          "native_question": true,
+          "native_answers": true,
+          "fixture_category_access": true,
+          "fixture_not_guest_accessible": true,
+          "other_member_fields_unchanged": true,
+          "native_box_winnings_and_cost": true,
+          "native_language_override": true,
+          "owned_fixture_funded": true
+        },
+        "quiz": 2,
+        "question": 2,
+        "entries": [],
+        "charge_ids": [],
+        "gift_ids": [],
+        "complete": false,
+        "form_url": "https://composr.duckdns.org/site/index.php?page=quiz&type=do&id=2&keep_su=w15_bankr_1205",
+        "scope": "Native installed override/quiz creation/templates/language/scoring/point-ledger readback; actual attempts performed separately through normal forms using owned SU fixture. No production source/points stubs. No ordinary credentials, repeat/replay/economy/concurrency/notification-delivery/security/uninstall/restore acceptance."
+      },
+      {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "phase": "verify",
+        "checks": {
+          "dependencies_registered": true,
+          "native_override_loaded": true,
+          "site_closed": true,
+          "bantr_cron_paused": true,
+          "owned_actor": true,
+          "native_fixture_su": true,
+          "prepared_unverified_runtime": true,
+          "two_owned_entries": true,
+          "stored_real_scores": true,
+          "native_remark_0": true,
+          "stored_answer_0": true,
+          "native_remark_1": true,
+          "stored_answer_1": true,
+          "two_three_point_charges": true,
+          "single_six_point_award": true,
+          "pair_balance_restored": true,
+          "native_charge_ledger": true,
+          "native_gift_ledger": true,
+          "other_member_fields_unchanged": true
+        },
+        "quiz": 2,
+        "question": 2,
+        "entries": [
+          3,
+          4
+        ],
+        "charge_ids": [
+          7,
+          8
+        ],
+        "gift_ids": [
+          19
+        ],
+        "complete": true,
+        "form_url": "https://composr.duckdns.org/site/index.php?page=quiz&type=do&id=2&keep_su=w15_bankr_1205",
+        "scope": "Native installed override/quiz creation/templates/language/scoring/point-ledger readback; actual attempts performed separately through normal forms using owned SU fixture. No production source/points stubs. No ordinary credentials, repeat/replay/economy/concurrency/notification-delivery/security/uninstall/restore acceptance."
+      },
+      {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "phase": "prepare",
+        "checks": {
+          "dependencies_registered": true,
+          "native_override_loaded": true,
+          "site_closed": true,
+          "bantr_cron_paused": true,
+          "owned_actor": true,
+          "native_fixture_su": true,
+          "new_or_partial_owned_runtime_fixture": true,
+          "owned_unvalidated_test": true,
+          "native_question": true,
+          "native_answers": true,
+          "fixture_category_access": true,
+          "fixture_not_guest_accessible": true,
+          "other_member_fields_unchanged": true,
+          "native_box_winnings_and_cost": true,
+          "native_language_override": true,
+          "owned_fixture_funded": true
+        },
+        "quiz": 3,
+        "question": 3,
+        "entries": [],
+        "charge_ids": [],
+        "gift_ids": [],
+        "complete": false,
+        "form_url": "https://composr.duckdns.org/site/index.php?page=quiz&type=do&id=3&keep_su=w15_bankr_1205",
+        "scope": "Native installed override/quiz creation/templates/language/scoring/point-ledger readback; actual attempts performed separately through normal forms using owned SU fixture. No production source/points stubs. No ordinary credentials, repeat/replay/economy/concurrency/notification-delivery/security/uninstall/restore acceptance."
+      },
+      {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "phase": "verify",
+        "checks": {
+          "dependencies_registered": true,
+          "native_override_loaded": true,
+          "site_closed": true,
+          "bantr_cron_paused": true,
+          "owned_actor": true,
+          "native_fixture_su": true,
+          "prepared_unverified_runtime": true,
+          "two_owned_entries": true,
+          "stored_real_scores": true,
+          "native_remark_0": true,
+          "stored_answer_0": true,
+          "native_remark_1": true,
+          "stored_answer_1": true,
+          "two_three_point_charges": true,
+          "single_six_point_award": true,
+          "pair_balance_restored": true,
+          "native_charge_ledger": true,
+          "native_gift_ledger": true,
+          "other_member_fields_unchanged": true
+        },
+        "quiz": 3,
+        "question": 3,
+        "entries": [
+          5,
+          6
+        ],
+        "charge_ids": [
+          9,
+          10
+        ],
+        "gift_ids": [
+          20
+        ],
+        "complete": true,
+        "form_url": "https://composr.duckdns.org/site/index.php?page=quiz&type=do&id=3&keep_su=w15_bankr_1205",
+        "scope": "Native installed override/quiz creation/templates/language/scoring/point-ledger readback; actual attempts performed separately through normal forms using owned SU fixture. No production source/points stubs. No ordinary credentials, repeat/replay/economy/concurrency/notification-delivery/security/uninstall/restore acceptance."
+      },
+      {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "phase": "prepare",
+        "checks": {
+          "dependencies_registered": true,
+          "native_override_loaded": true,
+          "site_closed": true,
+          "bantr_cron_paused": true,
+          "owned_actor": true,
+          "native_fixture_su": true,
+          "new_or_partial_owned_runtime_fixture": true,
+          "owned_unvalidated_test": true,
+          "native_question": true,
+          "native_answers": true,
+          "fixture_category_access": true,
+          "fixture_not_guest_accessible": true,
+          "other_member_fields_unchanged": true,
+          "native_box_winnings_and_cost": true,
+          "native_language_override": true,
+          "owned_fixture_funded": true
+        },
+        "quiz": 4,
+        "question": 4,
+        "entries": [],
+        "charge_ids": [],
+        "gift_ids": [],
+        "complete": false,
+        "form_url": "https://composr.duckdns.org/site/index.php?page=quiz&type=do&id=4&keep_su=w15_bankr_1205",
+        "scope": "Native installed override/quiz creation/templates/language/scoring/point-ledger readback; actual attempts performed separately through normal forms using owned SU fixture. No production source/points stubs. No ordinary credentials, repeat/replay/economy/concurrency/notification-delivery/security/uninstall/restore acceptance."
+      },
+      {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "phase": "verify",
+        "checks": {
+          "dependencies_registered": true,
+          "native_override_loaded": true,
+          "site_closed": true,
+          "bantr_cron_paused": true,
+          "owned_actor": true,
+          "native_fixture_su": true,
+          "prepared_unverified_runtime": true,
+          "two_owned_entries": true,
+          "stored_real_scores": true,
+          "native_remark_0": true,
+          "stored_answer_0": true,
+          "native_remark_1": true,
+          "stored_answer_1": true,
+          "two_three_point_charges": true,
+          "single_six_point_award": true,
+          "pair_balance_restored": true,
+          "native_charge_ledger": true,
+          "native_gift_ledger": true,
+          "other_member_fields_unchanged": true
+        },
+        "quiz": 4,
+        "question": 4,
+        "entries": [
+          7,
+          8
+        ],
+        "charge_ids": [
+          11,
+          12
+        ],
+        "gift_ids": [
+          21
+        ],
+        "complete": true,
+        "form_url": "https://composr.duckdns.org/site/index.php?page=quiz&type=do&id=4&keep_su=w15_bankr_1205",
+        "scope": "Native installed override/quiz creation/templates/language/scoring/point-ledger readback; actual attempts performed separately through normal forms using owned SU fixture. No production source/points stubs. No ordinary credentials, repeat/replay/economy/concurrency/notification-delivery/security/uninstall/restore acceptance."
+      }
+    ],
+    "transport_note": "Test-only early-header XML metadata adapter avoids unresolved Commandr #261, not a production fix or production Commandr acceptance.",
+    "method": "Unchanged native override loader, add_quiz parser/MySQL, real installed render_quiz_box and language override, real score_quiz readback and persisted point fields/charge/gift ledgers. Actual scoring transactions are triggered via normal connected-browser form controls. No scoring/database/forum/points/notification/template stubs or manually transformed PHP."
+  },
+  "browser": {
+    "environment": "Connected Chrome; native SU7 from administrator on closed site, existing theme",
+    "attempts": 8,
+    "form_observations": 8,
+    "result_observations": 8,
+    "total_page_observations": 16,
+    "observations": [
+      {
+        "php": "8.2.36",
+        "quiz": 1,
+        "attempt": "pass",
+        "stage": "form",
+        "question_present": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.2.36",
+        "quiz": 1,
+        "attempt": "pass",
+        "stage": "result",
+        "score": 1,
+        "expected_message": "You have gained 3 points.",
+        "passed": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.2.36",
+        "quiz": 1,
+        "attempt": "fail",
+        "stage": "form",
+        "question_present": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.2.36",
+        "quiz": 1,
+        "attempt": "fail",
+        "stage": "result",
+        "score": 0,
+        "expected_message": "you have lost 3 points.",
+        "passed": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.3.37",
+        "quiz": 2,
+        "attempt": "pass",
+        "stage": "form",
+        "question_present": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.3.37",
+        "quiz": 2,
+        "attempt": "pass",
+        "stage": "result",
+        "score": 1,
+        "expected_message": "You have gained 3 points.",
+        "passed": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.3.37",
+        "quiz": 2,
+        "attempt": "fail",
+        "stage": "form",
+        "question_present": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.3.37",
+        "quiz": 2,
+        "attempt": "fail",
+        "stage": "result",
+        "score": 0,
+        "expected_message": "you have lost 3 points.",
+        "passed": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.4.28",
+        "quiz": 3,
+        "attempt": "pass",
+        "stage": "form",
+        "question_present": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.4.28",
+        "quiz": 3,
+        "attempt": "pass",
+        "stage": "result",
+        "score": 1,
+        "expected_message": "You have gained 3 points.",
+        "passed": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.4.28",
+        "quiz": 3,
+        "attempt": "fail",
+        "stage": "form",
+        "question_present": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.4.28",
+        "quiz": 3,
+        "attempt": "fail",
+        "stage": "result",
+        "score": 0,
+        "expected_message": "you have lost 3 points.",
+        "passed": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.5.13",
+        "quiz": 4,
+        "attempt": "pass",
+        "stage": "form",
+        "question_present": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.5.13",
+        "quiz": 4,
+        "attempt": "pass",
+        "stage": "result",
+        "score": 1,
+        "expected_message": "You have gained 3 points.",
+        "passed": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.5.13",
+        "quiz": 4,
+        "attempt": "fail",
+        "stage": "form",
+        "question_present": true,
+        "php_diagnostics": false
+      },
+      {
+        "php": "8.5.13",
+        "quiz": 4,
+        "attempt": "fail",
+        "stage": "result",
+        "score": 0,
+        "expected_message": "you have lost 3 points.",
+        "passed": true,
+        "php_diagnostics": false
+      }
+    ],
+    "navigation_and_timing_notes": [
+      {
+        "php": "8.4.28",
+        "quiz": 3,
+        "attempt": "fail",
+        "observation": "Initial immediate result read preceded completed navigation; later expected result DOM present, no resubmit."
+      }
+    ],
+    "duplicate_submissions": false,
+    "refreshing_paid_entry_or_actualiser": false,
+    "results": "One correct and one incorrect answer per runtime; pass1/1(100%) +3 net points, fail0/1(0%) -3 net points. Wait for result marker before counting completed submission.",
+    "scope": "Real normal radio/submit controls and application forms/routes, not ordinary credential login or comprehensive CSRF/replay/authorization acceptance."
+  },
+  "fixtures": {
+    "member_id": 7,
+    "username": "w15_bankr_1205",
+    "quiz_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "question_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "entry_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "quizzes_unvalidated": true,
+    "feedback": "One required multiple-choice question/two fixed answers per quiz; TEST, reward6, no timer,redo0, no newsletter, owned submitter7.",
+    "access": "Four category-specific member_category_access rows grant only actor7 access to its owned quizzes. Guests explicitly denied in native setup checks; no global/group/member-administration privileges granted.",
+    "retained": true,
+    "state": {
+      "runs": {
+        "8.2": {
+          "quiz": 1,
+          "complete": true,
+          "question": 1,
+          "other_points": "4227dd69625cb0508355751202bf7bf72ef7d31e57f5fd3198f49bb051b9bdb6",
+          "used": 100,
+          "gained": 1162,
+          "available": 1102,
+          "charge_count": 4,
+          "gift_count": 17,
+          "entries": [
+            1,
+            2
+          ],
+          "charge_ids": [
+            5,
+            6
+          ],
+          "gift_ids": [
+            18
+          ]
+        },
+        "8.3": {
+          "quiz": 2,
+          "complete": true,
+          "question": 2,
+          "other_points": "4227dd69625cb0508355751202bf7bf72ef7d31e57f5fd3198f49bb051b9bdb6",
+          "used": 106,
+          "gained": 1168,
+          "available": 1102,
+          "charge_count": 6,
+          "gift_count": 18,
+          "entries": [
+            3,
+            4
+          ],
+          "charge_ids": [
+            7,
+            8
+          ],
+          "gift_ids": [
+            19
+          ]
+        },
+        "8.4": {
+          "quiz": 3,
+          "complete": true,
+          "question": 3,
+          "other_points": "4227dd69625cb0508355751202bf7bf72ef7d31e57f5fd3198f49bb051b9bdb6",
+          "used": 112,
+          "gained": 1174,
+          "available": 1102,
+          "charge_count": 8,
+          "gift_count": 19,
+          "entries": [
+            5,
+            6
+          ],
+          "charge_ids": [
+            9,
+            10
+          ],
+          "gift_ids": [
+            20
+          ]
+        },
+        "8.5": {
+          "quiz": 4,
+          "complete": true,
+          "question": 4,
+          "other_points": "4227dd69625cb0508355751202bf7bf72ef7d31e57f5fd3198f49bb051b9bdb6",
+          "used": 118,
+          "gained": 1180,
+          "available": 1102,
+          "charge_count": 10,
+          "gift_count": 20,
+          "entries": [
+            7,
+            8
+          ],
+          "charge_ids": [
+            11,
+            12
+          ],
+          "gift_ids": [
+            21
+          ]
+        }
+      }
+    },
+    "points": {
+      "charges": 8,
+      "points_per_charge": 3,
+      "total_spent": 24,
+      "awards": 4,
+      "points_per_award": 6,
+      "total_awarded": 24,
+      "net_manual_points_change": 0,
+      "available_before_each_pair": 1102,
+      "available_after_each_pair": 1102,
+      "other_members_stored_assignment_spent_fields_unchanged": true
+    },
+    "notifications_and_activities": "Actual unchanged TEST staff-notification path and passed-test activity path execute through normal results controller. No notification interception or setting changes; transport/delivery/provider behavior not independently verified.",
+    "existing_user_data_and_prior_fixtures_retained": true
+  },
+  "setup": {
+    "initial_native_error": {
+      "php": "8.2.36",
+      "check": "fixture_category_access",
+      "cause": "Native low-level add_quiz does not set category permissions; owner fixture initially lacked access. Probe halted before any quiz entry/point charge.",
+      "resolution": "Retained partial quiz1/state; added only the owned member7 category row and allowed partial owned setup resume. Subsequent guest denial/access/ownership checks passed; no production change.",
+      "evidence": "/root/composr-challengr-live-20261206/preflight-category-access.json",
+      "counted_as_pass": false
+    },
+    "initial_browser_timing_note": "PHP8.4 fail submission's immediate result read preceded completed navigation. Expected final result then observed and counted once after marker wait. No resubmit/refresh, exactly2entries/2charges confirmed.",
+    "local_collection_note": "One local deployment assembly attempt lacked a prior-turn in-memory helper string and stopped before remote deployment; reused the prior root audit collector on the VPS. No site source/data effect from that local error."
+  },
+  "logs": {
+    "baseline": "/root/composr-challengr-live-20261206/log-baseline.json",
+    "results": "/root/composr-challengr-live-20261206/log-results.json",
+    "windows": {
+      "/home/composr/public_html/data_custom/errorlog.php": {
+        "complete": true,
+        "growth": 0,
+        "lines": 0,
+        "php_diagnostics": 0,
+        "apache_codes": []
+      },
+      "/home/composr/logs/php_log": {
+        "complete": true,
+        "growth": 0,
+        "lines": 0,
+        "php_diagnostics": 0,
+        "apache_codes": []
+      },
+      "/home/composr/logs/error_log": {
+        "complete": true,
+        "growth": 456,
+        "lines": 2,
+        "php_diagnostics": 0,
+        "apache_codes": [
+          "AH02454",
+          "AH01079"
+        ]
+      },
+      "/var/opt/remi/php82/log/php-fpm/error.log": {
+        "complete": true,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostics": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php83/log/php-fpm/error.log": {
+        "complete": true,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostics": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php84/log/php-fpm/error.log": {
+        "complete": true,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostics": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php85/log/php-fpm/error.log": {
+        "complete": true,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostics": 0,
+        "apache_codes": []
+      }
+    },
+    "note": "Seven complete inode/offset windows, zero logged PHP diagnostics; application/site PHP0growth, eachFPM570bytes/10lifecycle notices. Apache456bytes/two lines are one AH02454/AH01079 backend pair during runtime switching. Installation before baseline not certified; caught test-owned setup failure separately preserved."
+  },
+  "final": {
+    "php": "8.2.36",
+    "release": "2026.12.1-alpha.27",
+    "site_closed": true,
+    "addon_registered": true,
+    "quizzes": 4,
+    "entries": 8,
+    "bantr_random_cron_pause": "2147483647",
+    "restoration_timer": "inactive",
+    "guarded_files_match_alpha27": 7,
+    "pending_cache_fix_originals_match_alpha27": 3
+  },
+  "preservation": {
+    "private_probe_directory": "/home/composr/w15-challengr-live-20261206",
+    "root_private_directory": "/root/composr-challengr-live-20261206",
+    "probe_permissions": "0750 directory/0640 probes ownedcomposr;0600 state/metadata",
+    "no_release_or_hub_republish": true
+  },
+  "limits": [
+    "One required multiple-choice TEST question, reward6, normal pass/fail only; no installed COMPETITION/SURVEY/free-text/partial-credit/odd reward/no-points configurations or full timer/repeat/replay/concurrency/economy correctness.",
+    "Normal forms exercised via native SU from administrator; not ordinary login/full guest/cross-role/CSRF/security acceptance.",
+    "No independent notification/mail delivery or activity privacy review, no uninstall/migration/backup-restore acceptance.",
+    "Core #260/Bantr #113 require consolidated release/installed retest; #261 remains unfixed, test-only XML transport avoids its late-header path.",
+    "Overall W15/R05/R06/W16 full installed acceptance remains incomplete."
+  ],
+  "next_installed_addon": "charity_banners"
+}
