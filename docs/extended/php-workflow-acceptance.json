@@ -1131,17 +1131,21 @@
         "columns": {
           "issue": 126,
           "evidence": "php-w15-columns-2026-11-30.json",
-          "status": "bounded_isolated_startup_php_pass_no_source_change",
+          "status": "bounded_installed_native_startup_assets_browser_columns_php82_85_pass",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "queue unchanged reviewed entry45 in next consolidated Hub build",
-          "limits": "Direct-source registry/startup CLI checks with named require_css/require_javascript adapters; no CMS bootstrap, real asset queue resolution/cache, installation, FPM or browser JavaScript/CSS/column-layout acceptance. No new apparent security finding established; not a security certification."
+          "publication": "Published signed Hub alpha101 four-payload package installed through verified pilot/native stock installer; all4 payloads match reviewed source. No new fix or republish.",
+          "limits": "23native FPM checks/runtime on PHP8.2–8.5: native startup class/queues/order/idempotence,real JS/CSS cache enforcement,Comcode/private admin page. Eight complete browser observations show three/two visible columns,all24markers once each,jQuery-before-columns and linked CSS,first/last classes/geometry recorded. Matrix no navigation timeouts;one catalogue setup timeout completed before install. Private adminzone w15_columns_1206 retained,no public grants or real-user-content edits. No cold-cache/invalidation,every-site-page,ordinary guest/login,mobile/resize/RTL,multiple same-class wrappers,form/image/overflow/cross-browser/full-security/uninstall/restore acceptance. Marker preservation is not byte-exact text equivalence;continuation dashes retained. Production261unfixed,test-onlyXMLtransport. Seven complete log windows/zeroPHPdiagnostics;oneApachebackendpair/FPMnotices. PHP8.2restored/closed/Bantrpaused/timerinactive/guards7/cacheoriginals3verified.",
+          "installed_evidence": "php-w15-columns-installed-2026-12-06.json",
+          "installed_checks": 92,
+          "installed_page_observations": 8,
+          "installed_new_production_source_changes": 0
         },
         "comcode_flip_tag": {
           "issue": 127,
@@ -2212,7 +2216,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Classified Ads #125 bounded installed PHP scope complete; see php-w15-classified-ads-installed-2026-12-06.json. Continue installed workflow prerequisites with columns after reviewing current ledger (Cloudinary already reviewed). Preserve retained data/addons/fixtures and Bantr pause. Core260/Bantr113 await consolidated release/installed retest;261 remains unfixed;262/123open. All118hooks accounted for;Hub104/4772publication complete;overallW15/R05/R06/W16incomplete.",
+      "next_audit_step": "Continue installed prerequisites for comcode_flip_tag (#127); Columns #126 bounded installed native startup/asset/browser scope is complete in php-w15-columns-installed-2026-12-06.json. Preserve private Columns/earlier fixtures,real data/addons,Bantr pause. Core260/Bantr113 await consolidated release/installed retest;261unfixed;262/123open. All118hooks accounted for;Hub104/4772published;overallW15/R05/R06/W16incomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2247,7 +2251,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "columns"
+      "installed_acceptance_next_addon": "comcode_flip_tag"
     },
     {
       "id": "W16",
