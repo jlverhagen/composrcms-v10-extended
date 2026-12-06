@@ -1031,17 +1031,22 @@
           "issue": 119,
           "security_followup": 120,
           "evidence": "php-w15-calculatr-2026-11-29.json",
-          "status": "bounded_isolated_renderer_php_pass_with_required_parameter_guard",
+          "status": "bounded_installed_native_and_strict_renderer_php82_85_browser_pass",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 1,
-          "publication": "queue corrected reviewed entry40 in next consolidated Hub build",
-          "limits": "CLI with named CMS adapters only; no installed CMS/FPM or actual Comcode rendering acceptance. No JavaScript execution, equation arithmetic correctness, browser form validation/modal behavior or multiple-block DOM-ID behavior acceptance. Output-context concern #120 remains separate; no security review/live exposure conclusion. Missing/null configuration is a supplied fixture, not a live page failure reproduction."
+          "publication": "Signed Hub alpha101 two-payload package exactly matches reviewed source including existing required-parameter guard; no new fix or republish",
+          "limits": "93 final native/strict installed-file/Comcode checks per FPM runtime; native loader masks notices/deprecations, separately covered with unchanged installed file under E_ALL and real CMS functions. 24 administrator page content observations, eight initial navigation timeouts with subsequent expected DOM;12 real validation/product/power-rounding interactions. Three private fixture pages retained. #120 encoding concern open; no guest/cross-role/cache/multiple-block/POST/CSRF/concurrency/uninstall/restore or exhaustive-expression acceptance. Core #261 test transport adapter used. Logs clean of PHP diagnostics; two Apache backend pairs retained. Separate ad-hoc old-Python metrics failure and premature visible Commandr missing-file warning recorded, not addon defects.",
+          "installed_evidence": "php-w15-calculatr-installed-2026-12-06.json",
+          "installed_checks": 372,
+          "installed_page_observations": 24,
+          "installed_browser_interactions": 12,
+          "installed_new_production_source_changes": 0
         },
         "calendar_from_6am": {
           "issue": 121,
@@ -2223,7 +2228,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "calculatr"
+      "installed_acceptance_next_addon": "calendar_from_6am"
     },
     {
       "id": "W16",
