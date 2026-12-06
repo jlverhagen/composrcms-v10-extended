@@ -1091,17 +1091,23 @@
           "issue": 124,
           "security_followup": 123,
           "evidence": "php-w15-charity-banners-2026-11-30.json",
-          "status": "bounded_isolated_installer_block_native_gif_and_cms_tempcode_php_pass_with_non_php_asset_issue",
+          "status": "bounded_installed_native_block_banners_gd_php82_85_pass_with_known_asset_issue",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "queue unchanged reviewed entry43 in next consolidated Hub build",
-          "limits": "No installed banners/Conversr/FPM/database or actual show_banner rendering acceptance; banner selection/render services use named in-memory adapters. Native CMS template fixtures contain synthetic banner markup, not live ads or external assets. Native strict scope starts after bootstrap. Actual block cache hit/invalidation, full permissions, live image URL fetching and provider availability unverified; legacy links/TTL/selection behavior retained. Known GNU image case mismatch and output-context follow-up remain; this bounded PHP result is not a general bug/security certification."
+          "publication": "Signed Hub alpha10124-payload package exactly matches installed reviewed source; no new fix or republish",
+          "limits": "161native checks/31actual block cases per FPM runtime,68native packaged-GIFdecodes,16main/side Comcode first-load/refresh reads with48complete local120x60image observations and no navigation timeouts. Native17seed install/reinstall and show_banner/SQL/Tempcode, owned empty/one/three types/four banners/two admin pages retained; sixprior banner configurations preserved excluding ordinary traffic counters. Member point fields/charge-gift counts unchanged in helper runs, final post-browser stored field preservation confirmed. GNU lower-case seed image remains missing, separate follow-up262open; height context123open. Core261test transport adapter used. No cache-hit/invalidation/security/click/provider/redirect/managementPOST/CSRF/concurrency/uninstall/restore acceptance; zero matrix PHP diagnostics, one Apache backend pair.",
+          "installed_evidence": "php-w15-charity-banners-installed-2026-12-06.json",
+          "installed_checks": 644,
+          "installed_page_observations": 16,
+          "installed_gif_decodes": 68,
+          "installed_new_production_source_changes": 0,
+          "asset_followup": 262
         },
         "classified_ads": {
           "issue": 125,
@@ -2237,7 +2243,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "charity_banners"
+      "installed_acceptance_next_addon": "classified_ads"
     },
     {
       "id": "W16",
