@@ -1,3 +1,7 @@
+## New-chat handoff (2026-12-06)
+
+Read [the consolidated resumption handoff](php-w15-resume-2026-12-06.md) first. Next installed addon is **classified_ads (#125)**. Repository synchronization is verified; older next-step notes below are chronological history.
+
 ## Current update - Charity Banners installed native block/GD acceptance (2026-12-06, America/Chicago)
 
 Charity Banners #124 passes644 native checks (161/FPM PHP8.2.36/8.3.37/8.4.28/8.5.13),124 real block cases (31/runtime),68 native packaged-GIF decodes and16 actual private admin Comcode first-load/refresh observations. Eight probe/transport syntax checks pass. Real installed Block_main_buttons/do_block/cache=0, banner_select_sql/show_banner/MySQL/Tempcode/Comcode and GD execute without service stubs/source rewriting. Empty/one/three banner types, side/main, max missing/0/1/2/10, default title/height, escaped UTF-8 labels and trusted180px style covered. Native installer creates buttons120x60/17seeds; repeated install preserves seed configuration/count. All17packaged GIFs decode.

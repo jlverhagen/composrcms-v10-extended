@@ -1121,7 +1121,7 @@
           ],
           "installed": false,
           "source_files_changed": 1,
-          "publication": "queue corrected demo entry44 in next consolidated Hub build",
+          "publication": "Published corrected reviewed package in signed Hub addons-2026.12.1-alpha.101 (104 reviewed addons); installed acceptance remains pending.",
           "limits": "Incomplete demo; no feature completion, general bug hunt, production readiness or full classifieds workflow claim. No installed Conversr/catalogues/ecommerce/FPM/browser/real database/provider/payment/callback authentication or concurrency acceptance. Permission guard stubs test call paths, not actual CMS access enforcement. Real notification inheritance/delivery unverified. Native templates compile, but only empty price/advert screens render. Populated price/transaction/currency/admin form runtime paths and stock include/JS behavior are not established. Core dedup helper is actual audited code; other CMS helpers use named adapters. Initial fixture error is not classified as an addon PHP failure."
         },
         "columns": {
@@ -2208,7 +2208,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue installed workflows with calculatr. Preserve default Buildr world and owned realms/actors plus existing fixtures/data. Core #260 three patched paths/Bantr #113 still await consolidated release/retest; #261 remains unpatched. Registry118-hook inventory remains complete and Bantr cron stays paused.",
+      "next_audit_step": "Continue installed workflows with classified_ads (#125), an incomplete demo. Read php-w15-resume-2026-12-06.md and current issue36/comments. Preserve existing data, addons and owned fixtures. Core260/Bantr113 await consolidated release/installed retest;261 remains unpatched. Keep Bantr random cron paused. All118 registry hooks are accounted for; Hub104/4772 publication complete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
