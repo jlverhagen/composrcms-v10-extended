@@ -1,17 +1,15 @@
 {
   "date": "2026-12-05",
-  "core_inventory_commit": "dd51836f43ce761fd51a037e2067f5ab8a997538",
-  "hub_selection_commit": "8428d38b028f54eab075d2d06b87483c17dcdb7e",
+  "core_inventory_commit": "97dd2cdcc480c1c53df55d5f7104a89a61359fb7",
+  "hub_selection_commit": "ba84539cfb8f66027dbc1fb985fd7cb40d0777d3",
   "total_optional_registry_hooks": 118,
-  "reviewed_count": 103,
-  "reviewed_payloads": 4769,
+  "reviewed_count": 104,
+  "reviewed_payloads": 4772,
   "owner_exclusions_count": 13,
   "explicitly_deferred": {
     "composr_mobile_sdk": 129
   },
-  "uncovered_hooks": [
-    "composer"
-  ],
+  "uncovered_hooks": [],
   "uncovered_tracking_issue": 250,
   "dispositions": {
     "activity_feed": "reviewed",
@@ -39,7 +37,7 @@
     "comcode_flip_tag": "reviewed",
     "comcode_html_whitelist": "reviewed",
     "community_billboard": "reviewed_253",
-    "composer": "uncovered_250",
+    "composer": "reviewed_255",
     "composr_homesite": "reviewed",
     "composr_homesite_support_credits": "owner_excluded",
     "composr_mobile_sdk": "deferred_129",
@@ -136,7 +134,7 @@
   "missing_reviewed_hooks": [],
   "missing_excluded_hooks": [],
   "limits": [
-    "Registry membership reconciliation only; no new runtime compatibility or installed CMS/FPM/browser/provider acceptance",
+    "Registry membership complete with per-addon bounded evidence; no full installed CMS/FPM/browser/provider/dependency acceptance",
     "Alphabetical cursor end did not establish complete W15 coverage",
     "Existing alpha.26 assets and installed data preserved"
   ]

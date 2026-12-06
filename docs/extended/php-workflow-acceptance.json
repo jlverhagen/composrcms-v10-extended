@@ -2088,9 +2088,24 @@
           "production_php_fixes": 2,
           "publication": "published in immutable addons-2026.12.1-alpha.98; entry103; both pilots and canonical verified103",
           "limits": "Actual addon code and native Core Tempcode/compiler/symbols/helper bodies/parent declarations; owned PDO SQLite rows and captured CMS services. No installed CMS/bootstrap/MySQL/permissions/CSRF/FPM/browser/real points/notification/cache persistence/transaction acceptance; larger queue, expiry, pricing and transaction work252."
+        },
+        "composer": {
+          "issue": 255,
+          "followup_issue": 254,
+          "evidence": "php-w15-composer-2026-12-05.json",
+          "status": "bounded_native_synthetic_autoload_package_pass_production_unchanged",
+          "runtimes": [
+            "8.2.36",
+            "8.3.37",
+            "8.4.28",
+            "8.5.13"
+          ],
+          "production_php_fixes": 0,
+          "publication": "reviewed entry104; automatic publication47591806486 in progress",
+          "limits": "Actual unchanged three-file bridge; named base/version adapters and owned synthetic loader/root/cwd files with native require/errors/JSON/SPL. No Composer CLI/generated loader/dependency install or compatibility/full CMS bootstrap/FPM/browser/installer/uninstaller/package trust acceptance; site manifest ownership/lifecycle254."
         }
       },
-      "next_untested_registry_addon": "composer",
+      "next_untested_registry_addon": null,
       "maintenance_decisions_pending": {},
       "owner_exclusions": {
         "stress_test": {
@@ -2147,8 +2162,8 @@
           "compatibility_accepted": false
         }
       },
-      "registry_cursor_status": "118 optional hooks =103 reviewed +13 owner exclusions +1 deferred mobile SDK (#129) +1 uncovered composer (#250).",
-      "next_audit_step": "Audit composer (#250); retain mobile SDK deferral (#129), consolidate Core release and installed workflow acceptance queue. Community Billboard #253 complete within bounded component/package scope; lifecycle work #252 remains.",
+      "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
+      "next_audit_step": "Prepare consolidated Core release and remaining installed workflow acceptance queue; mobile SDK129 remains deferred. Composer255 bounded pass, lifecycle254 remains.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",

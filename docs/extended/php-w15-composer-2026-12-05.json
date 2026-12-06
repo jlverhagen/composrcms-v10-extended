@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-05",
+  "timezone": "America/Chicago",
+  "addon": "composer",
+  "audit_issue": 255,
+  "followup_issue": 254,
+  "status": "bounded_native_synthetic_autoload_package_pass_production_unchanged",
+  "changed_production_payloads": [],
+  "verification": {
+    "core_commit": "97dd2cdcc480c1c53df55d5f7104a89a61359fb7",
+    "hub_commit": "c2ded94fbb8438761f4b8a017947700fba701781",
+    "hub_pr": 117,
+    "pr_run": 47591593904,
+    "runtime_results": [
+      {
+        "php": "8.2.36",
+        "assertions": 110,
+        "cases": 23,
+        "failures": [],
+        "limits": "Actual unchanged registry/startup hook and bundled empty manifest. Named CMS base/version adapters; owned synthetic loader/root/cwd files and native PHP require, errors, JSON and SPL dispatch. No Composer CLI/generated loader/dependency installation or compatibility/full CMS bootstrap/FPM/browser/installer/uninstaller/permissions/package-trust acceptance; manifest ownership and autoload lifecycle254 remain.",
+        "core_commit": "97dd2cdcc480c1c53df55d5f7104a89a61359fb7",
+        "snapshot_mtime_epoch": 1796519315,
+        "syntax_checks": 3,
+        "package_payloads": 3,
+        "changed_payloads": [],
+        "package_sha256": "7311d7391f8789be05f74a5c68ca37645518a756b68d38d750505423e9ce6a4a",
+        "published": false,
+        "full_candidate_identity_matches": true
+      },
+      {
+        "php": "8.3.37",
+        "assertions": 110,
+        "cases": 23,
+        "failures": [],
+        "limits": "Actual unchanged registry/startup hook and bundled empty manifest. Named CMS base/version adapters; owned synthetic loader/root/cwd files and native PHP require, errors, JSON and SPL dispatch. No Composer CLI/generated loader/dependency installation or compatibility/full CMS bootstrap/FPM/browser/installer/uninstaller/permissions/package-trust acceptance; manifest ownership and autoload lifecycle254 remain.",
+        "core_commit": "97dd2cdcc480c1c53df55d5f7104a89a61359fb7",
+        "snapshot_mtime_epoch": 1796519315,
+        "syntax_checks": 3,
+        "package_payloads": 3,
+        "changed_payloads": [],
+        "package_sha256": "7311d7391f8789be05f74a5c68ca37645518a756b68d38d750505423e9ce6a4a",
+        "published": false
+      },
+      {
+        "php": "8.4.28",
+        "assertions": 110,
+        "cases": 23,
+        "failures": [],
+        "limits": "Actual unchanged registry/startup hook and bundled empty manifest. Named CMS base/version adapters; owned synthetic loader/root/cwd files and native PHP require, errors, JSON and SPL dispatch. No Composer CLI/generated loader/dependency installation or compatibility/full CMS bootstrap/FPM/browser/installer/uninstaller/permissions/package-trust acceptance; manifest ownership and autoload lifecycle254 remain.",
+        "core_commit": "97dd2cdcc480c1c53df55d5f7104a89a61359fb7",
+        "snapshot_mtime_epoch": 1796519315,
+        "syntax_checks": 3,
+        "package_payloads": 3,
+        "changed_payloads": [],
+        "package_sha256": "7311d7391f8789be05f74a5c68ca37645518a756b68d38d750505423e9ce6a4a",
+        "published": false
+      },
+      {
+        "php": "8.5.13",
+        "assertions": 110,
+        "cases": 23,
+        "failures": [],
+        "limits": "Actual unchanged registry/startup hook and bundled empty manifest. Named CMS base/version adapters; owned synthetic loader/root/cwd files and native PHP require, errors, JSON and SPL dispatch. No Composer CLI/generated loader/dependency installation or compatibility/full CMS bootstrap/FPM/browser/installer/uninstaller/permissions/package-trust acceptance; manifest ownership and autoload lifecycle254 remain.",
+        "core_commit": "97dd2cdcc480c1c53df55d5f7104a89a61359fb7",
+        "snapshot_mtime_epoch": 1796519315,
+        "syntax_checks": 3,
+        "package_payloads": 3,
+        "changed_payloads": [],
+        "package_sha256": "7311d7391f8789be05f74a5c68ca37645518a756b68d38d750505423e9ce6a4a",
+        "published": false
+      }
+    ],
+    "full_candidate": {
+      "addons": 104,
+      "payloads": 4772,
+      "selection_tests": 6,
+      "catalogue_sha256": "400d8856bef5288efe31b4b2ca718e44f81188d71da13344c343eb8be0cf6ab9",
+      "signed": false
+    },
+    "hub_merge_commit": "ba84539cfb8f66027dbc1fb985fd7cb40d0777d3",
+    "conclusion": "success",
+    "assertions_total": 440,
+    "cases_total": 92,
+    "syntax_checks_total": 12,
+    "package_payloads": 3,
+    "package_sha256": "7311d7391f8789be05f74a5c68ca37645518a756b68d38d750505423e9ce6a4a"
+  },
+  "scope": {
+    "payloads": [
+      "sources_custom/hooks/systems/addon_registry/composer.php",
+      "composer.json",
+      "sources_custom/hooks/systems/startup/composer.php"
+    ],
+    "fixture": "Owned synthetic loader/root/cwd files, named base/version adapters; native PHP require/errors/JSON/SPL dispatch",
+    "real_composer_cli_executed": false,
+    "real_dependencies_downloaded": false,
+    "live_addon_installed": false
+  },
+  "limits": "Not Composer CLI/generated loader/dependency compatibility or installation/full CMS bootstrap/FPM/browser/installer/uninstaller/permissions/package-trust acceptance. Site-owned manifest/lock/vendor lifecycle, root/custom-base/repeated-loader/error behavior remain254.",
+  "publication": {
+    "reviewed_addons_proposed": 104,
+    "reviewed_payloads_expected": 4772,
+    "production_php_paths_pending": 82,
+    "alpha26_assets_unchanged": true,
+    "reviewed_addons": 104,
+    "reviewed_payloads": 4772,
+    "selection_additions_pending": 1,
+    "main_run": 47591806486,
+    "main_conclusion": "in_progress"
+  },
+  "operations": "No VPS Composer execution, site manifest/lock/vendor writes, addon install/uninstall, real user-data deletion or installed Core upgrade.",
+  "inventory": {
+    "total_hooks": 118,
+    "reviewed": 104,
+    "owner_excluded": 13,
+    "deferred_mobile_sdk": 129,
+    "uncovered": [],
+    "scope": "Membership reconciliation, not full installed compatibility acceptance."
+  },
+  "next_audit_step": "Consolidated Core release preparation and remaining installed workflow acceptance; mobile SDK129 remains deferred. Overall W15 incomplete."
+}
