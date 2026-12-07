@@ -1,0 +1,1276 @@
+{
+  "addon": "data_mappr",
+  "issue": 142,
+  "security_followup": 141,
+  "date": "2026-12-07",
+  "core_base": "9fba1cbc076203116c435c83e3374216feb99eea",
+  "hub_main_observed": "f41a89d8034aa8287e956e93120a3857849f92be",
+  "hub_audit_observed": "336a2a2d3b789ac1eb538f22f299b1f47a52fd6f",
+  "status": "candidate_privacy_grouping_fix_pass_pending_consolidated_hub_publication_and_installed_retest",
+  "authorization_note": "Owner installed content_privacy during this batch and explicitly authorized installing requirements on this test installation; preserve user data/retained fixtures.",
+  "installation": {
+    "source": "Signed GitHub pilot native download/review/stock install; shared float payload deselected",
+    "payloads": 10,
+    "native_installer_payloads_written": 9,
+    "preexisting_shared_float_preserved": true,
+    "reviewed_shared_float_temporarily_tested": true,
+    "after_restore_reviewed_payload_matches": 9,
+    "after_restore_shared_original_matches_backup": true,
+    "backup_bytes": 1635246,
+    "backups": "Readable supported Virtualmin MySQL backup and preexisting affected-file archive retained privately"
+  },
+  "finding_and_fix": {
+    "reproduction": "Native helper denies guest privacy access to owned validated entry7; normal map query filters it, but adding owned forced draft8 returns entry7 under original SQL precedence.",
+    "original_result": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "native_addons": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "native_privacy_available": true,
+        "whitelist_preserved": true,
+        "prep_unique_privacy_valid": true,
+        "prep_unique_privacy_draft": true,
+        "unrelated_data_before": true,
+        "native_block_metadata": true,
+        "native_render_normal": true,
+        "native_valid_marker_normal": true,
+        "native_validation_coordinates_normal": true,
+        "legacy_external_script_emitted_not_requested_normal": true,
+        "native_render_none": true,
+        "native_select_none": true,
+        "legacy_external_script_emitted_not_requested_none": true,
+        "native_render_forced_draft": true,
+        "owned_forced_draft_bypasses_validation_141": true,
+        "legacy_external_script_emitted_not_requested_forced_draft": true,
+        "native_render_filter_valid": true,
+        "native_valid_marker_filter_valid": true,
+        "native_validation_coordinates_filter_valid": true,
+        "legacy_external_script_emitted_not_requested_filter_valid": true,
+        "native_render_limit_one": true,
+        "native_valid_marker_limit_one": true,
+        "native_validation_coordinates_limit_one": true,
+        "legacy_external_script_emitted_not_requested_limit_one": true,
+        "native_render_cluster": true,
+        "native_valid_marker_cluster": true,
+        "native_validation_coordinates_cluster": true,
+        "native_cluster_dimensions": true,
+        "legacy_external_script_emitted_not_requested_cluster": true,
+        "native_render_no_catalogue": true,
+        "legacy_external_script_emitted_not_requested_no_catalogue": true,
+        "native_render_missing_catalogue": true,
+        "native_missing_catalogue": true,
+        "reviewed_float_override_loaded": true,
+        "native_float_storage": true,
+        "native_float_display": true,
+        "native_empty_tempcode_display": true,
+        "native_latitude_input_deferred": true,
+        "native_paired_longitude_input": true,
+        "native_paired_hidden_fields": true,
+        "native_guest_su": true,
+        "owned_guest_catalogue_denied": true,
+        "owned_guest_privacy_denied": true,
+        "native_guest_privacy_filters_without_forced_entry": true,
+        "owned_private_marker_returned_with_forced_entry_141": true,
+        "unrelated_data_after": true,
+        "unrelated_privacy_rows_preserved": true,
+        "owned_entry_valid": true,
+        "owned_entry_draft": true,
+        "owned_entry_blank": true
+      },
+      "cases": {
+        "normal": {
+          "html_sha256": "df6d3021a0ff59ccdeb6162d55d544c6776880fcba86cb901551dfbacab40c06",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "none": {
+          "html_sha256": "d40bbe666d0661ccb9a2ae6e0b479ac447ce4822fd64f5272413857f0a5b891b",
+          "bytes": 2302,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "forced_draft": {
+          "html_sha256": "2e281180240c10878b823404e49abb76a651dbfb64311d08dc72cee4f93baeba",
+          "bytes": 3763,
+          "valid_marker": false,
+          "draft_marker": true,
+          "blank_marker": false
+        },
+        "filter_valid": {
+          "html_sha256": "70f63f9b0781beaac82d493c99846b7ee14d2da2374375bf3d99efc8602c1c26",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "limit_one": {
+          "html_sha256": "d1f6e78ac1e5afce2de09f29ff8d6b9ef01a2887c5c1804402c72a09774c1b28",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "cluster": {
+          "html_sha256": "06ed35cf92c7a6131d6b47f9de927c53d9c8e3a83f10699638af134d07d597cd",
+          "bytes": 4382,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "no_catalogue": {
+          "html_sha256": "c8be0490bc1dde96b8f4a4d1b2444147ad0926a21ac6bb9e8db7bdf1df3bde60",
+          "bytes": 2274,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "missing_catalogue": {
+          "html_sha256": "a66bff6e51b45f783bb62ac8ac4cd2a4702e54173b4c5ce17becd769f9487a89",
+          "bytes": 92,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        }
+      },
+      "fixtures": {
+        "catalogue": "w15_mappr_1207",
+        "category": 11,
+        "fields": {
+          "Title": 42,
+          "Latitude": 43,
+          "Longitude": 44
+        },
+        "entries": {
+          "valid": 7,
+          "draft": 8,
+          "blank": 9
+        }
+      },
+      "privacy_addon_installed": true,
+      "guest_baseline_private_marker": false,
+      "owned_privacy_bypass_with_forced_entry": true,
+      "owned_forced_draft_returned": true,
+      "external_requests_performed": 0,
+      "scope": "Native installed catalogue SQL/filter/field mapping/Tempcode, reviewed shared float override temporarily installed. Guest-source/forced-marker observations use owned synthetic fixtures only; no real private content or browser guest route. Native privacy helper denies owned valid entry; baseline block hides it but forced-marker block returns it (#141). Google/provider/map JavaScript never executed."
+    },
+    "fix": "Group the combined normal/forced selection with parentheses before appending the privacy predicate. Administrator forced marker catalogue/validation behavior remains unchanged.",
+    "source_files_changed": 1,
+    "final_guest_baseline_private_marker": false,
+    "final_guest_private_marker_with_forced_entry": false,
+    "policy_remaining": "Forced-entry catalogue/validation bypass policy still needs review. No real private data or ordinary guest HTTP route tested.",
+    "deployed_published_source_restored": true,
+    "issue_141_remains_open": "Requires consolidated Hub package refresh and installed retest; shared float ownership/restoration limitation retained."
+  },
+  "counts": {
+    "candidate_native_fpm_checks_per_runtime": 51,
+    "candidate_native_fpm_checks_total": 204,
+    "native_map_cases_per_runtime": 8,
+    "isolated_assertions_per_runtime": 119,
+    "isolated_assertions_total": 476,
+    "isolated_block_cases_total": 60,
+    "production_syntax_passes": 24,
+    "installed_probe_syntax_passes": 8,
+    "isolated_probe_syntax_passes": 4,
+    "live_map_browser_renders": 0
+  },
+  "scope": [
+    "Actual installed native catalogue SQL/select/filter/limit/field mapping/Tempcode paths, numeric dimensions/bounds/cluster template emission, missing/empty catalogue paths",
+    "Reviewed shared float hook temporarily loaded, native paired Latitude/Longitude input generation and display/storage branches",
+    "Native guest SU in request process, actual has_category_access/has_privacy_access, owned privacy seed rows and forced-marker comparison; no service adapters or renamed production functions",
+    "Six unrelated catalogue-table snapshots and unrelated privacy rows preserved, no grants or real content edits",
+    "No browser map script execution, geolocation, Google/cluster/API key/billing request or map interaction"
+  ],
+  "limitations": [
+    "Native guest-source checks after administrator bootstrap are not ordinary guest/login HTTP/full controller or full security certification.",
+    "Initial PHP8.2 no-privacy pass is before owner installed content_privacy; initial PHP8.3 probe stopped on the now-invalid absence expectation. Both retained/excluded. This was an owner dependency installation, not an established cache defect.",
+    "All final candidate runtimes use Content Privacy. Original installed bypass reproduced on PHP8.3; only the candidate is accepted across all four versions.",
+    "PHP8.2 retested at the end after dependency installation; original shared field and map block restored afterward. Existing shared field differs from reviewed payload, so do not claim all10 installed bytes match after restoration.",
+    "Generated raw map/input HTML stays private (may include template-expanded existing configuration). Reports publish counts/hashes only; no API keys read or disclosed.",
+    "Map scripts including legacy Google JSAPI/googlecode cluster URLs are emitted by native templates but never requested/executed; provider availability/JavaScript/CSP/network functionality untested.",
+    "No catalogue editor POST/map click/coordinate save, extra-source hooks, cache invalidation/coherency, multibyte/HTML security, uninstall or restore rehearsal acceptance.",
+    "Early XML/CSP adapter is test transport; production Commandr #261 remains unfixed.",
+    "Authentication expired before setup and caused two internal-error responses; user signed in. Seven log windows begin after restored login, before package/install/fixture setup; those authentication failures are outside this window."
+  ],
+  "fixtures": {
+    "catalogue": "w15_mappr_1207",
+    "category": 11,
+    "fields": {
+      "Title": 42,
+      "Latitude": 43,
+      "Longitude": 44
+    },
+    "entries": {
+      "valid": 7,
+      "draft": 8,
+      "blank": 9
+    },
+    "owner_member": 7,
+    "coordinates": "Synthetic 1.25/2.5 and3.5/4.75 only; blank pair for numeric filtering.",
+    "privacy_rows": "catalogue_entry7/8 guest/member/friend flags0, no invitations",
+    "retained": true
+  },
+  "publication_context": {
+    "canonical_repository_manifest": "Hub main f41a89d now references alpha103 URLs for data_mappr/content_oop_api; no new Hub publication performed in this batch.",
+    "hub_workflow_followup": 119,
+    "content_oop_fix_still_pending": true,
+    "inventory": "118hooks accounted;104addons/4772payload inventory not restarted."
+  },
+  "live_final": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "site_closed": "1",
+    "bantr_pause": "2147483647",
+    "content_privacy_retained": true
+  },
+  "reports": {
+    "run-php82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "native_addons": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "native_privacy_available": true,
+        "whitelist_preserved": true,
+        "unrelated_data_before": true,
+        "native_block_metadata": true,
+        "native_render_normal": true,
+        "native_valid_marker_normal": true,
+        "native_validation_coordinates_normal": true,
+        "legacy_external_script_emitted_not_requested_normal": true,
+        "native_render_none": true,
+        "native_select_none": true,
+        "legacy_external_script_emitted_not_requested_none": true,
+        "native_render_forced_draft": true,
+        "owned_forced_draft_bypasses_validation_141": true,
+        "legacy_external_script_emitted_not_requested_forced_draft": true,
+        "native_render_filter_valid": true,
+        "native_valid_marker_filter_valid": true,
+        "native_validation_coordinates_filter_valid": true,
+        "legacy_external_script_emitted_not_requested_filter_valid": true,
+        "native_render_limit_one": true,
+        "native_valid_marker_limit_one": true,
+        "native_validation_coordinates_limit_one": true,
+        "legacy_external_script_emitted_not_requested_limit_one": true,
+        "native_render_cluster": true,
+        "native_valid_marker_cluster": true,
+        "native_validation_coordinates_cluster": true,
+        "native_cluster_dimensions": true,
+        "legacy_external_script_emitted_not_requested_cluster": true,
+        "native_render_no_catalogue": true,
+        "legacy_external_script_emitted_not_requested_no_catalogue": true,
+        "native_render_missing_catalogue": true,
+        "native_missing_catalogue": true,
+        "reviewed_float_override_loaded": true,
+        "native_float_storage": true,
+        "native_float_display": true,
+        "native_empty_tempcode_display": true,
+        "native_latitude_input_deferred": true,
+        "native_paired_longitude_input": true,
+        "native_paired_hidden_fields": true,
+        "native_guest_su": true,
+        "owned_guest_catalogue_denied": true,
+        "owned_guest_privacy_denied": true,
+        "native_guest_privacy_filters_without_forced_entry": true,
+        "owned_private_marker_filtered_with_forced_entry_141": true,
+        "unrelated_data_after": true,
+        "unrelated_privacy_rows_preserved": true,
+        "owned_entry_valid": true,
+        "owned_entry_draft": true,
+        "owned_entry_blank": true
+      },
+      "cases": {
+        "normal": {
+          "html_sha256": "7a08f2101000762556d6cf687173a0f2632b001b25e25846149eef518fbeb2b4",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "none": {
+          "html_sha256": "7c1d9642f1bfec159a3186386870df8e5f15dd0828865832e5a1950edc5ea54c",
+          "bytes": 2302,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "forced_draft": {
+          "html_sha256": "54816bbad7a096f8fa0ba0fa5d55a028d459f93299138f0f87262c92a7316c6b",
+          "bytes": 3763,
+          "valid_marker": false,
+          "draft_marker": true,
+          "blank_marker": false
+        },
+        "filter_valid": {
+          "html_sha256": "e1d6dd2d095890e71e319384eeaf9c4969c71c4055210fc5f7e08b70931c33bf",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "limit_one": {
+          "html_sha256": "a9e0619eb42ebcdb1a16fe255b458ea496e3a5b34d2c0afff62a5dab578a5c45",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "cluster": {
+          "html_sha256": "a52251f291d507a3b1a471a57278fac791961ffd0a691df6e50f688b22baa550",
+          "bytes": 4382,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "no_catalogue": {
+          "html_sha256": "b69faee1f324dcd64047d3ce96c758994f936bf1734e0aefedfa0e6acd6704a9",
+          "bytes": 2274,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "missing_catalogue": {
+          "html_sha256": "a66bff6e51b45f783bb62ac8ac4cd2a4702e54173b4c5ce17becd769f9487a89",
+          "bytes": 92,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        }
+      },
+      "fixtures": {
+        "catalogue": "w15_mappr_1207",
+        "category": 11,
+        "fields": {
+          "Title": 42,
+          "Latitude": 43,
+          "Longitude": 44
+        },
+        "entries": {
+          "valid": 7,
+          "draft": 8,
+          "blank": 9
+        }
+      },
+      "privacy_addon_installed": true,
+      "guest_baseline_private_marker": false,
+      "owned_privacy_bypass_with_forced_entry": false,
+      "owned_forced_draft_returned": true,
+      "external_requests_performed": 0,
+      "scope": "Native installed catalogue SQL/filter/field mapping/Tempcode, reviewed shared float override temporarily installed. Guest-source/forced-marker observations use owned synthetic fixtures only; no real private content or browser guest route. Native privacy helper denies owned valid entry; baseline block hides it but forced-marker block returns it (#141). Google/provider/map JavaScript never executed."
+    },
+    "run-php83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "native_addons": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "native_privacy_available": true,
+        "whitelist_preserved": true,
+        "unrelated_data_before": true,
+        "native_block_metadata": true,
+        "native_render_normal": true,
+        "native_valid_marker_normal": true,
+        "native_validation_coordinates_normal": true,
+        "legacy_external_script_emitted_not_requested_normal": true,
+        "native_render_none": true,
+        "native_select_none": true,
+        "legacy_external_script_emitted_not_requested_none": true,
+        "native_render_forced_draft": true,
+        "owned_forced_draft_bypasses_validation_141": true,
+        "legacy_external_script_emitted_not_requested_forced_draft": true,
+        "native_render_filter_valid": true,
+        "native_valid_marker_filter_valid": true,
+        "native_validation_coordinates_filter_valid": true,
+        "legacy_external_script_emitted_not_requested_filter_valid": true,
+        "native_render_limit_one": true,
+        "native_valid_marker_limit_one": true,
+        "native_validation_coordinates_limit_one": true,
+        "legacy_external_script_emitted_not_requested_limit_one": true,
+        "native_render_cluster": true,
+        "native_valid_marker_cluster": true,
+        "native_validation_coordinates_cluster": true,
+        "native_cluster_dimensions": true,
+        "legacy_external_script_emitted_not_requested_cluster": true,
+        "native_render_no_catalogue": true,
+        "legacy_external_script_emitted_not_requested_no_catalogue": true,
+        "native_render_missing_catalogue": true,
+        "native_missing_catalogue": true,
+        "reviewed_float_override_loaded": true,
+        "native_float_storage": true,
+        "native_float_display": true,
+        "native_empty_tempcode_display": true,
+        "native_latitude_input_deferred": true,
+        "native_paired_longitude_input": true,
+        "native_paired_hidden_fields": true,
+        "native_guest_su": true,
+        "owned_guest_catalogue_denied": true,
+        "owned_guest_privacy_denied": true,
+        "native_guest_privacy_filters_without_forced_entry": true,
+        "owned_private_marker_filtered_with_forced_entry_141": true,
+        "unrelated_data_after": true,
+        "unrelated_privacy_rows_preserved": true,
+        "owned_entry_valid": true,
+        "owned_entry_draft": true,
+        "owned_entry_blank": true
+      },
+      "cases": {
+        "normal": {
+          "html_sha256": "340ace3f1d50fad36f9faf3cddec78dc3f39643765f181b7d9e4d784a56dd9dd",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "none": {
+          "html_sha256": "6dc399f730f632b1126cc536a9e6300595c492929492a7784b9fedcedab303dd",
+          "bytes": 2302,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "forced_draft": {
+          "html_sha256": "0670b9af4955e13836a0ab4447996b8c02ebee79c0fbab82839844160a4b09de",
+          "bytes": 3763,
+          "valid_marker": false,
+          "draft_marker": true,
+          "blank_marker": false
+        },
+        "filter_valid": {
+          "html_sha256": "3d12d14dd99c4f703ed7b07f37c3646d65936de53c2406b979f4acca1b37984c",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "limit_one": {
+          "html_sha256": "30a2a4d5c054118c047a3fd1e4d337d1c29865e66b7b8bf7a5e33485f592280e",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "cluster": {
+          "html_sha256": "35da82ed7b8005abc6acda030c6368c9775d441301199e39d1d72e9b9f99725b",
+          "bytes": 4382,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "no_catalogue": {
+          "html_sha256": "88bbbc850b163feef73759e8f67d88fd44f26aad0cc708f8a1d6906dc5259820",
+          "bytes": 2274,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "missing_catalogue": {
+          "html_sha256": "a66bff6e51b45f783bb62ac8ac4cd2a4702e54173b4c5ce17becd769f9487a89",
+          "bytes": 92,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        }
+      },
+      "fixtures": {
+        "catalogue": "w15_mappr_1207",
+        "category": 11,
+        "fields": {
+          "Title": 42,
+          "Latitude": 43,
+          "Longitude": 44
+        },
+        "entries": {
+          "valid": 7,
+          "draft": 8,
+          "blank": 9
+        }
+      },
+      "privacy_addon_installed": true,
+      "guest_baseline_private_marker": false,
+      "owned_privacy_bypass_with_forced_entry": false,
+      "owned_forced_draft_returned": true,
+      "external_requests_performed": 0,
+      "scope": "Native installed catalogue SQL/filter/field mapping/Tempcode, reviewed shared float override temporarily installed. Guest-source/forced-marker observations use owned synthetic fixtures only; no real private content or browser guest route. Native privacy helper denies owned valid entry; baseline block hides it but forced-marker block returns it (#141). Google/provider/map JavaScript never executed."
+    },
+    "run-php84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "native_addons": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "native_privacy_available": true,
+        "whitelist_preserved": true,
+        "unrelated_data_before": true,
+        "native_block_metadata": true,
+        "native_render_normal": true,
+        "native_valid_marker_normal": true,
+        "native_validation_coordinates_normal": true,
+        "legacy_external_script_emitted_not_requested_normal": true,
+        "native_render_none": true,
+        "native_select_none": true,
+        "legacy_external_script_emitted_not_requested_none": true,
+        "native_render_forced_draft": true,
+        "owned_forced_draft_bypasses_validation_141": true,
+        "legacy_external_script_emitted_not_requested_forced_draft": true,
+        "native_render_filter_valid": true,
+        "native_valid_marker_filter_valid": true,
+        "native_validation_coordinates_filter_valid": true,
+        "legacy_external_script_emitted_not_requested_filter_valid": true,
+        "native_render_limit_one": true,
+        "native_valid_marker_limit_one": true,
+        "native_validation_coordinates_limit_one": true,
+        "legacy_external_script_emitted_not_requested_limit_one": true,
+        "native_render_cluster": true,
+        "native_valid_marker_cluster": true,
+        "native_validation_coordinates_cluster": true,
+        "native_cluster_dimensions": true,
+        "legacy_external_script_emitted_not_requested_cluster": true,
+        "native_render_no_catalogue": true,
+        "legacy_external_script_emitted_not_requested_no_catalogue": true,
+        "native_render_missing_catalogue": true,
+        "native_missing_catalogue": true,
+        "reviewed_float_override_loaded": true,
+        "native_float_storage": true,
+        "native_float_display": true,
+        "native_empty_tempcode_display": true,
+        "native_latitude_input_deferred": true,
+        "native_paired_longitude_input": true,
+        "native_paired_hidden_fields": true,
+        "native_guest_su": true,
+        "owned_guest_catalogue_denied": true,
+        "owned_guest_privacy_denied": true,
+        "native_guest_privacy_filters_without_forced_entry": true,
+        "owned_private_marker_filtered_with_forced_entry_141": true,
+        "unrelated_data_after": true,
+        "unrelated_privacy_rows_preserved": true,
+        "owned_entry_valid": true,
+        "owned_entry_draft": true,
+        "owned_entry_blank": true
+      },
+      "cases": {
+        "normal": {
+          "html_sha256": "23c3ebd9840629685abd833db53de7da4fdc6eaebe4d9a1aadc38598ff5c46a0",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "none": {
+          "html_sha256": "17ba83cf320dd08673b7ec7c084279d8dddef50a87f08e4ace635c867d663281",
+          "bytes": 2302,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "forced_draft": {
+          "html_sha256": "6f6ffe61a62314f85a8cf0e85708a6ca6f25913bec55b2be2b3dbb289268cc87",
+          "bytes": 3763,
+          "valid_marker": false,
+          "draft_marker": true,
+          "blank_marker": false
+        },
+        "filter_valid": {
+          "html_sha256": "d1fbc6f762f299f1db653be627772fb230f7e48b6e7606a6204bfdbefe254003",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "limit_one": {
+          "html_sha256": "8d178d259c665203e4b47f9c24f56d224e268ded1b0f2a46386c755a39cc053e",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "cluster": {
+          "html_sha256": "904d395d9771552dc39451838b3028f415e113f4a01fbbd545f52b1e407d5fdc",
+          "bytes": 4382,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "no_catalogue": {
+          "html_sha256": "3a110d9fd5cf8b562049820486f6c6c521347e17ed2827cec5c800fa38c6801d",
+          "bytes": 2274,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "missing_catalogue": {
+          "html_sha256": "a66bff6e51b45f783bb62ac8ac4cd2a4702e54173b4c5ce17becd769f9487a89",
+          "bytes": 92,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        }
+      },
+      "fixtures": {
+        "catalogue": "w15_mappr_1207",
+        "category": 11,
+        "fields": {
+          "Title": 42,
+          "Latitude": 43,
+          "Longitude": 44
+        },
+        "entries": {
+          "valid": 7,
+          "draft": 8,
+          "blank": 9
+        }
+      },
+      "privacy_addon_installed": true,
+      "guest_baseline_private_marker": false,
+      "owned_privacy_bypass_with_forced_entry": false,
+      "owned_forced_draft_returned": true,
+      "external_requests_performed": 0,
+      "scope": "Native installed catalogue SQL/filter/field mapping/Tempcode, reviewed shared float override temporarily installed. Guest-source/forced-marker observations use owned synthetic fixtures only; no real private content or browser guest route. Native privacy helper denies owned valid entry; baseline block hides it but forced-marker block returns it (#141). Google/provider/map JavaScript never executed."
+    },
+    "run-php85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "native_addons": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "native_privacy_available": true,
+        "whitelist_preserved": true,
+        "unrelated_data_before": true,
+        "native_block_metadata": true,
+        "native_render_normal": true,
+        "native_valid_marker_normal": true,
+        "native_validation_coordinates_normal": true,
+        "legacy_external_script_emitted_not_requested_normal": true,
+        "native_render_none": true,
+        "native_select_none": true,
+        "legacy_external_script_emitted_not_requested_none": true,
+        "native_render_forced_draft": true,
+        "owned_forced_draft_bypasses_validation_141": true,
+        "legacy_external_script_emitted_not_requested_forced_draft": true,
+        "native_render_filter_valid": true,
+        "native_valid_marker_filter_valid": true,
+        "native_validation_coordinates_filter_valid": true,
+        "legacy_external_script_emitted_not_requested_filter_valid": true,
+        "native_render_limit_one": true,
+        "native_valid_marker_limit_one": true,
+        "native_validation_coordinates_limit_one": true,
+        "legacy_external_script_emitted_not_requested_limit_one": true,
+        "native_render_cluster": true,
+        "native_valid_marker_cluster": true,
+        "native_validation_coordinates_cluster": true,
+        "native_cluster_dimensions": true,
+        "legacy_external_script_emitted_not_requested_cluster": true,
+        "native_render_no_catalogue": true,
+        "legacy_external_script_emitted_not_requested_no_catalogue": true,
+        "native_render_missing_catalogue": true,
+        "native_missing_catalogue": true,
+        "reviewed_float_override_loaded": true,
+        "native_float_storage": true,
+        "native_float_display": true,
+        "native_empty_tempcode_display": true,
+        "native_latitude_input_deferred": true,
+        "native_paired_longitude_input": true,
+        "native_paired_hidden_fields": true,
+        "native_guest_su": true,
+        "owned_guest_catalogue_denied": true,
+        "owned_guest_privacy_denied": true,
+        "native_guest_privacy_filters_without_forced_entry": true,
+        "owned_private_marker_filtered_with_forced_entry_141": true,
+        "unrelated_data_after": true,
+        "unrelated_privacy_rows_preserved": true,
+        "owned_entry_valid": true,
+        "owned_entry_draft": true,
+        "owned_entry_blank": true
+      },
+      "cases": {
+        "normal": {
+          "html_sha256": "c0af2419c46e8d1dba640206571681905e01e394896d539106b0e8e1c82ab29a",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "none": {
+          "html_sha256": "ae7815ad060b3ea1be23bf2fa09774556ab658416127b67c6aad5b81cccbaadf",
+          "bytes": 2302,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "forced_draft": {
+          "html_sha256": "15b6d8b7865211b6c7b3f10e68f519debdee7e71fa22af33e0a468ed013c127f",
+          "bytes": 3763,
+          "valid_marker": false,
+          "draft_marker": true,
+          "blank_marker": false
+        },
+        "filter_valid": {
+          "html_sha256": "6c95e3eff685af637e56f25a1ea27ff37fbb3b9ed2f13b174a970702646b6cd6",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "limit_one": {
+          "html_sha256": "c7dd4f8d36007ed1ff8fd80435c37596e0914ad5c386e9fb54887a4ad34cd70c",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "cluster": {
+          "html_sha256": "b5ab1ce11721af514dfc6184b49ad1ca7f98edbf62550e133e8dbe7e4f581b80",
+          "bytes": 4382,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "no_catalogue": {
+          "html_sha256": "2048280a7d9d7d9435bc2d58d3e6d3d728dd8b658a42a6ce0c7567cb5c6c9909",
+          "bytes": 2274,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "missing_catalogue": {
+          "html_sha256": "a66bff6e51b45f783bb62ac8ac4cd2a4702e54173b4c5ce17becd769f9487a89",
+          "bytes": 92,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        }
+      },
+      "fixtures": {
+        "catalogue": "w15_mappr_1207",
+        "category": 11,
+        "fields": {
+          "Title": 42,
+          "Latitude": 43,
+          "Longitude": 44
+        },
+        "entries": {
+          "valid": 7,
+          "draft": 8,
+          "blank": 9
+        }
+      },
+      "privacy_addon_installed": true,
+      "guest_baseline_private_marker": false,
+      "owned_privacy_bypass_with_forced_entry": false,
+      "owned_forced_draft_returned": true,
+      "external_requests_performed": 0,
+      "scope": "Native installed catalogue SQL/filter/field mapping/Tempcode, reviewed shared float override temporarily installed. Guest-source/forced-marker observations use owned synthetic fixtures only; no real private content or browser guest route. Native privacy helper denies owned valid entry; baseline block hides it but forced-marker block returns it (#141). Google/provider/map JavaScript never executed."
+    },
+    "original-privacy-bypass-php83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "native_addons": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "native_privacy_available": true,
+        "whitelist_preserved": true,
+        "prep_unique_privacy_valid": true,
+        "prep_unique_privacy_draft": true,
+        "unrelated_data_before": true,
+        "native_block_metadata": true,
+        "native_render_normal": true,
+        "native_valid_marker_normal": true,
+        "native_validation_coordinates_normal": true,
+        "legacy_external_script_emitted_not_requested_normal": true,
+        "native_render_none": true,
+        "native_select_none": true,
+        "legacy_external_script_emitted_not_requested_none": true,
+        "native_render_forced_draft": true,
+        "owned_forced_draft_bypasses_validation_141": true,
+        "legacy_external_script_emitted_not_requested_forced_draft": true,
+        "native_render_filter_valid": true,
+        "native_valid_marker_filter_valid": true,
+        "native_validation_coordinates_filter_valid": true,
+        "legacy_external_script_emitted_not_requested_filter_valid": true,
+        "native_render_limit_one": true,
+        "native_valid_marker_limit_one": true,
+        "native_validation_coordinates_limit_one": true,
+        "legacy_external_script_emitted_not_requested_limit_one": true,
+        "native_render_cluster": true,
+        "native_valid_marker_cluster": true,
+        "native_validation_coordinates_cluster": true,
+        "native_cluster_dimensions": true,
+        "legacy_external_script_emitted_not_requested_cluster": true,
+        "native_render_no_catalogue": true,
+        "legacy_external_script_emitted_not_requested_no_catalogue": true,
+        "native_render_missing_catalogue": true,
+        "native_missing_catalogue": true,
+        "reviewed_float_override_loaded": true,
+        "native_float_storage": true,
+        "native_float_display": true,
+        "native_empty_tempcode_display": true,
+        "native_latitude_input_deferred": true,
+        "native_paired_longitude_input": true,
+        "native_paired_hidden_fields": true,
+        "native_guest_su": true,
+        "owned_guest_catalogue_denied": true,
+        "owned_guest_privacy_denied": true,
+        "native_guest_privacy_filters_without_forced_entry": true,
+        "owned_private_marker_returned_with_forced_entry_141": true,
+        "unrelated_data_after": true,
+        "unrelated_privacy_rows_preserved": true,
+        "owned_entry_valid": true,
+        "owned_entry_draft": true,
+        "owned_entry_blank": true
+      },
+      "cases": {
+        "normal": {
+          "html_sha256": "df6d3021a0ff59ccdeb6162d55d544c6776880fcba86cb901551dfbacab40c06",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "none": {
+          "html_sha256": "d40bbe666d0661ccb9a2ae6e0b479ac447ce4822fd64f5272413857f0a5b891b",
+          "bytes": 2302,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "forced_draft": {
+          "html_sha256": "2e281180240c10878b823404e49abb76a651dbfb64311d08dc72cee4f93baeba",
+          "bytes": 3763,
+          "valid_marker": false,
+          "draft_marker": true,
+          "blank_marker": false
+        },
+        "filter_valid": {
+          "html_sha256": "70f63f9b0781beaac82d493c99846b7ee14d2da2374375bf3d99efc8602c1c26",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "limit_one": {
+          "html_sha256": "d1f6e78ac1e5afce2de09f29ff8d6b9ef01a2887c5c1804402c72a09774c1b28",
+          "bytes": 3763,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "cluster": {
+          "html_sha256": "06ed35cf92c7a6131d6b47f9de927c53d9c8e3a83f10699638af134d07d597cd",
+          "bytes": 4382,
+          "valid_marker": true,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "no_catalogue": {
+          "html_sha256": "c8be0490bc1dde96b8f4a4d1b2444147ad0926a21ac6bb9e8db7bdf1df3bde60",
+          "bytes": 2274,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        },
+        "missing_catalogue": {
+          "html_sha256": "a66bff6e51b45f783bb62ac8ac4cd2a4702e54173b4c5ce17becd769f9487a89",
+          "bytes": 92,
+          "valid_marker": false,
+          "draft_marker": false,
+          "blank_marker": false
+        }
+      },
+      "fixtures": {
+        "catalogue": "w15_mappr_1207",
+        "category": 11,
+        "fields": {
+          "Title": 42,
+          "Latitude": 43,
+          "Longitude": 44
+        },
+        "entries": {
+          "valid": 7,
+          "draft": 8,
+          "blank": 9
+        }
+      },
+      "privacy_addon_installed": true,
+      "guest_baseline_private_marker": false,
+      "owned_privacy_bypass_with_forced_entry": true,
+      "owned_forced_draft_returned": true,
+      "external_requests_performed": 0,
+      "scope": "Native installed catalogue SQL/filter/field mapping/Tempcode, reviewed shared float override temporarily installed. Guest-source/forced-marker observations use owned synthetic fixtures only; no real private content or browser guest route. Native privacy helper denies owned valid entry; baseline block hides it but forced-marker block returns it (#141). Google/provider/map JavaScript never executed."
+    },
+    "initial-privacy-assumption-php83": {
+      "php": "8.3.37",
+      "error": "RuntimeException",
+      "message": "Data Mappr: privacy_addon_absent_limit",
+      "file": "/home/composr/w15-mappr-live-20261207/data-mappr-installed.php",
+      "line": 4
+    },
+    "audit-metrics": {
+      "start_epoch": 1796667338.4673827,
+      "end_epoch": 1796667982.260304,
+      "preexisting_payloads": {
+        "sources_custom/hooks/systems/fields/float.php": {
+          "sha256": "064b5a7c89daa3fdd3510fd2e97a44cf86905056cff16dd8843dcab73b7c0208",
+          "matches_reviewed": false
+        }
+      },
+      "logs": {
+        "/home/composr/public_html/data_custom/errorlog.php": {
+          "complete": true,
+          "start_offset": 5392,
+          "end_offset": 5392,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/php_log": {
+          "complete": true,
+          "start_offset": 0,
+          "end_offset": 0,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/error_log": {
+          "complete": true,
+          "start_offset": 10099,
+          "end_offset": 10099,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php82/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 12026,
+          "end_offset": 13192,
+          "growth": 1166,
+          "lines": 17,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php83/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 12817,
+          "end_offset": 13387,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php84/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 12596,
+          "end_offset": 13166,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php85/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 12026,
+          "end_offset": 12596,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        }
+      },
+      "backup_bytes": 1635246,
+      "payloads_after_restore": {
+        "sources_custom/hooks/systems/addon_registry/data_mappr.php": true,
+        "lang_custom/EN/google_map.ini": true,
+        "sources_custom/blocks/main_google_map.php": true,
+        "themes/default/templates_custom/BLOCK_MAIN_GOOGLE_MAP.tpl": true,
+        "sources_custom/hooks/systems/fields/float.php": false,
+        "sources_custom/hooks/systems/config/google_map_key.php": true,
+        "themes/default/templates_custom/FORM_SCREEN_INPUT_MAP_POSITION.tpl": true,
+        "themes/default/images_custom/star_highlight.png": true,
+        "sources_custom/catalogues2.php": true,
+        "sources_custom/hooks/systems/upon_query/google_maps.php": true
+      },
+      "shared_float_original_restored": true,
+      "map_original_restored": true,
+      "candidate_map_sha256": "befac78d6f0657a35d236e54d467c10e4af760f196fe07e6c0858628883bc56d",
+      "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+      "alpha27_paths": {
+        "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+        "sources_custom/extended_addon_catalogue.php": true,
+        "sources_custom/extended_catalogue_high_water.php": true,
+        "sources_custom/extended_manifest_verify.php": true,
+        "sources_custom/extended_registry_trust.php": true,
+        "sources_custom/extended_addon_browser.php": true,
+        "sources_custom/extended_registry_admin_review.php": true,
+        "sources/cns_posts_action.php": true,
+        "sources/cns_topics_action.php": true,
+        "sources/cns_topicview.php": true
+      },
+      "timer": "inactive",
+      "syntax": {
+        "82": [
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/addon_registry/data_mappr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/addon_registry/data_mappr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/blocks/main_google_map.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/blocks/main_google_map.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/fields/float.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/fields/float.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/config/google_map_key.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/config/google_map_key.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/catalogues2.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/catalogues2.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/upon_query/google_maps.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/upon_query/google_maps.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "data-mappr-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/data-mappr-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "data-mappr-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/data-mappr-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "data-mappr-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/data-mappr-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "83": [
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/addon_registry/data_mappr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/addon_registry/data_mappr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/blocks/main_google_map.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/blocks/main_google_map.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/fields/float.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/fields/float.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/config/google_map_key.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/config/google_map_key.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/catalogues2.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/catalogues2.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/upon_query/google_maps.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/upon_query/google_maps.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "data-mappr-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/data-mappr-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "data-mappr-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/data-mappr-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "data-mappr-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/data-mappr-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "84": [
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/addon_registry/data_mappr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/addon_registry/data_mappr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/blocks/main_google_map.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/blocks/main_google_map.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/fields/float.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/fields/float.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/config/google_map_key.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/config/google_map_key.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/catalogues2.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/catalogues2.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/upon_query/google_maps.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/upon_query/google_maps.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "data-mappr-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/data-mappr-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "data-mappr-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/data-mappr-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "data-mappr-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/data-mappr-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "85": [
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/addon_registry/data_mappr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/addon_registry/data_mappr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/blocks/main_google_map.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/blocks/main_google_map.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/fields/float.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/fields/float.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/config/google_map_key.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/config/google_map_key.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/catalogues2.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/catalogues2.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "candidate-root/sources_custom/hooks/systems/upon_query/google_maps.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/candidate-root/sources_custom/hooks/systems/upon_query/google_maps.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "data-mappr-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/data-mappr-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "data-mappr-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/data-mappr-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "data-mappr-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-mappr-live-20261207/data-mappr-isolated.php\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "isolated": {
+        "82": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.2.36\",\"checks\":119,\"block_cases\":15,\"payload_files\":10,\"diagnostics\":[]}\n",
+          "stderr": ""
+        },
+        "83": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.3.37\",\"checks\":119,\"block_cases\":15,\"payload_files\":10,\"diagnostics\":[]}\n",
+          "stderr": ""
+        },
+        "84": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.4.28\",\"checks\":119,\"block_cases\":15,\"payload_files\":10,\"diagnostics\":[]}\n",
+          "stderr": ""
+        },
+        "85": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.5.13\",\"checks\":119,\"block_cases\":15,\"payload_files\":10,\"diagnostics\":[]}\n",
+          "stderr": ""
+        }
+      },
+      "probe_sha256": {
+        "data-mappr-installed.php": "22b02d7f0d705d19189118e51d1e7abd2ccd4eb379e669737cf081631b66de2a",
+        "data-mappr-installed-commandr.php": "b561efa8f22a1415a8c7da8a1981bf26eb63971bd37798f5f86c164cf7f13bc6",
+        "data-mappr-isolated.php": "dc22c75fe076911511b91b26dc5b6762ccf9d7b95f422be61558486375b0e1c2"
+      }
+    }
+  },
+  "next": "directory_protect installed prerequisites after reading current issue and configuration/source risks",
+  "overall": "W15/R05/R06/W16 incomplete; DataMappr141/ContentOOP136 await consolidated Hub source publication/retest;Core260/Bantr113 await consolidated Core release/retest;261/262/123/133/138/140 open."
+}

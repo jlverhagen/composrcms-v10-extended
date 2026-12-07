@@ -1294,17 +1294,20 @@
           "issue": 142,
           "security_followup": 141,
           "evidence": "php-w15-data-mappr-2026-11-30.json",
-          "status": "bounded_isolated_and_native_template_php_pass_no_source_change",
+          "status": "installed_privacy141_candidate_pass_pending_consolidated_hub_refresh_retest",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
-          "source_files_changed": 0,
-          "publication": "Reviewed entry52 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published; alpha.26 unchanged.",
-          "limits": "Direct-source CLI registry/block/field/config/cache hooks use named in-memory CMS/catalogue/database/URL/language/Tempcode/float adapters. SQL fragments are captured, not executed; authorization is not established by these fixtures. Actual installed CMS compiler renders both templates with synthetic parameters and request-local map-key cache only; strict diagnostics start after bootstrap. No addon installation, FPM/browser/JavaScript/geolocation, live catalogue CRUD/field pairing, actual Google Maps/API/key/billing/cluster-provider availability or full security acceptance. Legacy external script URLs retained and not requested. Query grouping/privacy follow-up #141 remains source-only, no live exposure established; no exclusion."
+          "installed": true,
+          "source_files_changed": 1,
+          "publication": "Native signed install9payloads;sharedfloatpreserved/temporarilyreviewed. Groupingfix queued forconsolidatedHub;originalblock/floatrestored,141staysopen.",
+          "limits": "Owner installed ContentPrivacy midbatch;final51nativechecks/runtime204total confirm helperdenial and candidateforced-markerprivacyfilter. Originalbypass reproducedownedonly on8.3. Sixunrelatedcataloguetables/privacyhashespreserved. No realprivatedata or ordinaryguestHTTP/provider/API/billing/JSmap acceptance.476isolatedassertions separate;36syntaxpasses. Afterrestore9reviewedpayloadsmatch,sharedoriginalretained. EarlyXMLdoesnotfix261.",
+          "installed_evidence": "php-w15-data-mappr-installed-2026-12-07.json",
+          "installed_native_checks": 204,
+          "installed_browser_map_renders": 0
         },
         "directory_protect": {
           "issue": 143,
@@ -2239,7 +2242,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue data_mappr installed prerequisites142 after privacy/query141 review. CustomRatings139 installed loader reset140 confirmed allfourPHP;468conditional native runtimechecks/72templatecases plus3separateprepchecks and4staticbrowserpreviews pass;140remainsopen/notfunctionalacceptance. Bothpayloadsmatch,20syntaxpasses,sevencompletewindows/zeroPHPdiagnostics. PHP8.2restored/siteclosed/Bantrpaused/guards/cacheoriginals/whitelistpreserved. Hub103 automatically published oldpin from336a2a2knownlimitations update;prior norelease statements superseded,HUB119tracksworkflowgate. NoHubrepochangeinthisbatch.136awaitsHubrefresh/retest;260/Bantr113awaitCore release/retest;overallincomplete;inventory118complete/1044772unchanged.",
+      "next_audit_step": "Continue directory_protect installed prerequisites. DataMappr142/141 originalprivacybypassconfirmed withownedfixtures;smallSQLgroupingfix passes204nativeFPM checksPHP8.2–8.5,476isolatedseparate. Originalmap/sharedfloat restored;9of10reviewedpayloadsmatch/restsharedoriginal;51checks/runtimefinalContentPrivacyinstalledbyowner. Noexternalprovider/mapJS/browserrequests. SevencompletewindowszeroPHPdiagnostics/FPMnoticesonly;PHP8.2restored/siteclosed/Bantrpaused/guards/whitelistverified.141/136awaitconsolidatedHubrefresh/retest;Core260/Bantr113awaitCorerelease/retest. Hubmainf41a89dcanonicalnowrefs103,audit336a2a2;Hub119gatepending;inventory118complete/1044772notrestarted;overallincomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2274,7 +2277,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "data_mappr"
+      "installed_acceptance_next_addon": "directory_protect"
     },
     {
       "id": "W16",
