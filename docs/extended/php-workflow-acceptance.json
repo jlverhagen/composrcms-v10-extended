@@ -1215,18 +1215,22 @@
           "issue": 132,
           "security_followup": 133,
           "evidence": "php-w15-composr-tutorials-2026-11-30.json",
-          "status": "bounded_php_pass_catalogue_blocker_resolved_200mib",
+          "status": "bounded_installed_native_database_metadata_docs_browser_php82_85_pass",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "Queued reviewed entry48;200MiB policy/full catalogue verified (#134, Hub PR38). Alpha.26 clients require next Core upgrade.",
-          "limits": "Direct-source CLI metadata/cache/order/tag/schema/rating/carousel checks use named CMS/database/URL/image/Tempcode/sort adapters; internal documentation read from source with temporary cache only. Native CMS templates use synthetic rows, strict diagnostics after bootstrap. No addon/zone installation, FPM/browser animation, actual SQL schema/rating/permissions, CMS CRUD/search/snippet routing, generators, full documentation Comcode rendering or external provider/link/content-accuracy acceptance. Existing upstream docs/links and optional recommendations for retired addons retained; source boundary review #133 remains unverified.",
-          "hub_packaging_issue": 37
+          "publication": "Existing signed Hub alpha101 package downloaded/reviewed and installed natively. All1454 installed payloads match reviewed source. Real >old50MiB-class archive accepted;no limit/trust/timeout change,new source fix or republish.",
+          "limits": "304native FPM checks/runtime across PHP8.2–8.5,260metadata shape checks/runtime,215internal documents/45native seeded external rows,actual SQL/rating expressions,forced-refresh/warm-cache equality,eight native order paths/tags,real full/simple projections/normal-name snippet/populated carousel. Twelve normal browser observations:index,Basic Installation with2complete localimages each,private initialized6-item carousel/rating view fixture;40image observations incl arrows. Actual tut_install/privatefixture viewcounts4each,no tutorial rating rows/submissions. Stock docszone defaultstart retained,explicit page=tutorials tested. No CMSCRUD/notifications/search/generators/all215doc rendering,external destination/content accuracy,ordinaryguest/login,ratingPOST/fullsecurity/CSRF/concurrency/uninstall/restore claim. Path followup133open,normalnamesonly. Seven complete log windows derived from verified prior end offsets include actualdownload/install;zeroPHPdiagnostics,twoApachebackendpairs/FPMnotices. PHP8.2restored/closed/Bantrpaused/whitelistpreserved/timerinactive/guards7/cacheoriginals3verified. No preexisting payload paths or tutorialzone/tables before install;retain addon/zone/seeds/privatefixture. Production261unfixed,testXMLtransportonly.",
+          "hub_packaging_issue": 37,
+          "installed_evidence": "php-w15-tutorials-installed-2026-12-06.json",
+          "installed_checks": 1216,
+          "installed_page_observations": 12,
+          "installed_new_production_source_changes": 0
         },
         "content_oop_api": {
           "issue": 136,
@@ -2225,7 +2229,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue installed prerequisites for composr_tutorials (#132). Mobile SDK129 remains deferred;release_build130 excluded;homesite tools previously reviewed. HTML Whitelist128 bounded installed safe-configuration PHP scope complete in php-w15-whitelist-installed-2026-12-06.json. Preserve harmless live whitelist,all fixtures/real data/addons and Bantr pause. Core260/Bantr113 await consolidated release/installed retest;261unfixed;262/123open. All118hooks accounted for;Hub104/4772published;overallW15/R05/R06/W16incomplete.",
+      "next_audit_step": "Continue installed prerequisites for content_oop_api (#136). Tutorials132 bounded native database/metadata/docs/browser PHP scope complete in php-w15-tutorials-installed-2026-12-06.json;path review133 remains open. Preserve installed docszone/seeds/fixtures/restricted whitelist/real data/addons and Bantr pause. Core260/Bantr113 await consolidated release/installed retest;261unfixed;262/123open. All118hooks accounted for;Hub104/4772published;overallW15/R05/R06/W16incomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2260,7 +2264,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "composr_tutorials"
+      "installed_acceptance_next_addon": "content_oop_api"
     },
     {
       "id": "W16",
