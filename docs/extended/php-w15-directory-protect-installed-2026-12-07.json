@@ -1,0 +1,2312 @@
+{
+  "addon": "directory_protect",
+  "issue": 143,
+  "date": "2026-12-07",
+  "core_base": "b0d33702570778b3aece54fdc2cd3577ae18c98b",
+  "hub_observed": "f41a89d8034aa8287e956e93120a3857849f92be",
+  "status": "bounded_installed_real_http_page_access_streaming_pass_no_source_change",
+  "installation": {
+    "source": "Signed GitHub pilot native download/review/stock install",
+    "payloads": 2,
+    "all_match_reviewed_source": true,
+    "preexisting_payloads": 0,
+    "backup_bytes": 1793007,
+    "backup": "Readable supported Virtualmin MySQL backup retained privately"
+  },
+  "counts": {
+    "real_guest_http_requests_per_runtime": 15,
+    "real_guest_http_requests_total": 60,
+    "http_checks_per_runtime": 56,
+    "http_checks_total": 224,
+    "native_permission_integrity_checks_per_runtime": 19,
+    "native_permission_integrity_checks_total": 76,
+    "authenticated_browser_observations": 4,
+    "isolated_request_cases_total": 496,
+    "isolated_strict_assertions_total": 4116,
+    "production_syntax_passes": 8,
+    "php_probe_syntax_passes": 12,
+    "python_syntax_parse": true
+  },
+  "scope": [
+    "Actual installed endpoint/bootstrap/FPM/Apache/HTTPS, no transformed source, header/permission/output-buffer adapters or cookie export",
+    "Six quoted link associations: relative/root-relative/full URL, single/double quotes in owned Comcode page",
+    "Real Guest full text/binary GET, HEAD, bounded/open-ended ranges and malformed-range full-body fallback",
+    "HTTP200/full and206/range results with exact byte/sha256 checks, native Content-Range/Accept-Ranges/private caching headers",
+    "Owned folder-only Apache rewrite: public file delivered, private file401 with no fixture bytes; direct private/unlinked401 likewise",
+    "Native actual page-access helpers establish Guest public association allowed/adminzone association denied; authenticated administrator private body read exactly in browser",
+    "Root .htaccess was not edited; new per-directory rule and nine harmless files/owned pages retained"
+  ],
+  "limitations": [
+    "Content-Length is absent from observed public-edge responses across all runtimes. Initial runner incorrectly required it; those 11 initial expectation failures are retained/excluded. No attribution to PHP/proxy/Apache or Content-Length acceptance claim.",
+    "Streaming endpoint calls error_reporting(0); real GET logs cannot establish strict warning coverage. Fresh 4116 isolated assertions intercept suppression using named services/extracted body, separately labelled. No production diagnostic suppression change.",
+    "One Commandr report-inspection attempt hit Permission denied because the root-run initial report was0600/root-owned. Ownership corrected and runner executed as composr. Warning was visible in Commandr but did not appear in the seven watched log files; known event retained explicitly.",
+    "No full RFC range compliance: suffix, invalid/out-of-bounds/multiple ranges and conditional requests are not installed acceptance coverage.",
+    "No traversal/script guard live probes, symlinks, alternative script extensions, arbitrary files, page-edit trust model, permission revocation/cache policy, comprehensive authorization/security/concurrency/performance certification.",
+    "Guest authorization is actual unauthenticated HTTPS without cookie reuse. Authenticated browser reads use normal signed-in session; browser-cache/network freshness not separately instrumented.",
+    "No ordinary non-admin authenticated-user role matrix, browser range/media playback, uninstall or restore rehearsal.",
+    "Early XML/CSP adapter used only for independent native permission metadata; actual endpoint HTTP remains unmodified. #261 remains unfixed."
+  ],
+  "fixture_details": {
+    "directory": "w15_directory_protect_1207",
+    "public_page": "pages/comcode_custom/EN/w15_directory_public_1207.txt",
+    "private_page": "adminzone/pages/comcode_custom/EN/w15_directory_private_1207.txt",
+    "rewrite": "New fixture-folder .htaccess routes only that folder to installed script; root .htaccess unchanged.",
+    "files": "Six harmless text fixtures, 512-byte binary, harmless private text and unlinked text; no real user files.",
+    "retained": true,
+    "permissions": "No existing page/zone/member permission rows changed; default root-page Guest access and existing adminzone denial verified natively."
+  },
+  "browser_observations": [
+    {
+      "php_family": "82",
+      "exact_private_body": true
+    },
+    {
+      "php_family": "83",
+      "exact_private_body": true
+    },
+    {
+      "php_family": "84",
+      "exact_private_body": true
+    },
+    {
+      "php_family": "85",
+      "exact_private_body": true
+    }
+  ],
+  "live_final": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "site_closed": "1",
+    "bantr_pause": "2147483647"
+  },
+  "reports": {
+    "native-php82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "addon_registered": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "whitelist_preserved": true,
+        "native_guest_public_page_access": true,
+        "native_guest_private_page_denial": true,
+        "native_actor_private_page_access": true,
+        "owned_public_page_exact": true,
+        "owned_private_page_exact": true,
+        "owned_rewrite_exact": true,
+        "owned_file_public0.txt": true,
+        "owned_file_public1.txt": true,
+        "owned_file_public2.txt": true,
+        "owned_file_public3.txt": true,
+        "owned_file_public4.txt": true,
+        "owned_file_public5.txt": true,
+        "owned_file_clip.bin": true,
+        "owned_file_private.txt": true,
+        "owned_file_orphan.txt": true
+      },
+      "scope": "Native installed addon/page-access helpers and fixture integrity; actual Guest HTTPS GET/HEAD/ranges/rewrite checked independently. No actor credentials/cookies exported."
+    },
+    "native-php83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "addon_registered": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "whitelist_preserved": true,
+        "native_guest_public_page_access": true,
+        "native_guest_private_page_denial": true,
+        "native_actor_private_page_access": true,
+        "owned_public_page_exact": true,
+        "owned_private_page_exact": true,
+        "owned_rewrite_exact": true,
+        "owned_file_public0.txt": true,
+        "owned_file_public1.txt": true,
+        "owned_file_public2.txt": true,
+        "owned_file_public3.txt": true,
+        "owned_file_public4.txt": true,
+        "owned_file_public5.txt": true,
+        "owned_file_clip.bin": true,
+        "owned_file_private.txt": true,
+        "owned_file_orphan.txt": true
+      },
+      "scope": "Native installed addon/page-access helpers and fixture integrity; actual Guest HTTPS GET/HEAD/ranges/rewrite checked independently. No actor credentials/cookies exported."
+    },
+    "native-php84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "addon_registered": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "whitelist_preserved": true,
+        "native_guest_public_page_access": true,
+        "native_guest_private_page_denial": true,
+        "native_actor_private_page_access": true,
+        "owned_public_page_exact": true,
+        "owned_private_page_exact": true,
+        "owned_rewrite_exact": true,
+        "owned_file_public0.txt": true,
+        "owned_file_public1.txt": true,
+        "owned_file_public2.txt": true,
+        "owned_file_public3.txt": true,
+        "owned_file_public4.txt": true,
+        "owned_file_public5.txt": true,
+        "owned_file_clip.bin": true,
+        "owned_file_private.txt": true,
+        "owned_file_orphan.txt": true
+      },
+      "scope": "Native installed addon/page-access helpers and fixture integrity; actual Guest HTTPS GET/HEAD/ranges/rewrite checked independently. No actor credentials/cookies exported."
+    },
+    "native-php85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "addon_registered": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "whitelist_preserved": true,
+        "native_guest_public_page_access": true,
+        "native_guest_private_page_denial": true,
+        "native_actor_private_page_access": true,
+        "owned_public_page_exact": true,
+        "owned_private_page_exact": true,
+        "owned_rewrite_exact": true,
+        "owned_file_public0.txt": true,
+        "owned_file_public1.txt": true,
+        "owned_file_public2.txt": true,
+        "owned_file_public3.txt": true,
+        "owned_file_public4.txt": true,
+        "owned_file_public5.txt": true,
+        "owned_file_clip.bin": true,
+        "owned_file_private.txt": true,
+        "owned_file_orphan.txt": true
+      },
+      "scope": "Native installed addon/page-access helpers and fixture integrity; actual Guest HTTPS GET/HEAD/ranges/rewrite checked independently. No actor credentials/cookies exported."
+    },
+    "http-php82": {
+      "runtime_label": "php82",
+      "real_guest_https": true,
+      "requests": [
+        {
+          "case": "quoted_link_0",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ec59443821308a0485f41811cfb19373895a54ab79a6d4e32f9f0c8b19cbb14e",
+          "headers": {
+            "content-disposition": "inline; filename=\"public0.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_1",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "1ebf30cd5691757579742dc34072a0eb2e6731e5903c50f846a820c1a5981a45",
+          "headers": {
+            "content-disposition": "inline; filename=\"public1.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_2",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ca9fc374dd5cf2df1e2a4939cf6cb5327b6e401b80c293afd258ca5fbf1efa6a",
+          "headers": {
+            "content-disposition": "inline; filename=\"public2.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_3",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "f9889a916df2a61fd3a23b8f4dd4f5b9acc824ae611e2b14af52cbcd62a815b4",
+          "headers": {
+            "content-disposition": "inline; filename=\"public3.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_4",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "e20c92057bbd4dce5ea4f1e39268ef56b9589160abd007e1e51d4951a4b20902",
+          "headers": {
+            "content-disposition": "inline; filename=\"public4.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_5",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "5d152747776a248215e93ba1cb42d58a5fe51fe9672baf2c8cf6e39743e11a1a",
+          "headers": {
+            "content-disposition": "inline; filename=\"public5.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "binary_full",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 512,
+          "body_sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "binary_head",
+          "method": "HEAD",
+          "range": null,
+          "status": 200,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "binary_bounded",
+          "method": "GET",
+          "range": "bytes=3-8",
+          "status": 206,
+          "body_bytes": 6,
+          "body_sha256": "df3153762678d531e5a044492e169302be007fa367f33f9b38febcba6ffca465",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-range": "bytes 3-8/512",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_range": true
+          }
+        },
+        {
+          "case": "binary_open",
+          "method": "GET",
+          "range": "bytes=8-",
+          "status": 206,
+          "body_bytes": 504,
+          "body_sha256": "77be8ecad07352df80653a43c06648ab501f92e68374ba9a0ed4394e136a7371",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-range": "bytes 8-511/512",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_range": true
+          }
+        },
+        {
+          "case": "binary_malformed_fallback",
+          "method": "GET",
+          "range": "malformed",
+          "status": 200,
+          "body_bytes": 512,
+          "body_sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "rewrite_public",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ec59443821308a0485f41811cfb19373895a54ab79a6d4e32f9f0c8b19cbb14e",
+          "headers": {
+            "content-disposition": "inline; filename=\"public0.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "private_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4912,
+          "body_sha256": "595af03526ce45421adf86eb2c2b03a73e0116227e8c706ac6ab78e79d724246",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:56:42 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        },
+        {
+          "case": "rewrite_private_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4842,
+          "body_sha256": "7a020bafd697f062f636f878cd64280046be1460670a4a809cab93ab4c9e2ff3",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:56:42 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        },
+        {
+          "case": "unlinked_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4912,
+          "body_sha256": "b277a2001bd57124822225864765902324401f2facfdf2ce5598e3442db7478c",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:56:42 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        }
+      ],
+      "checks": 56,
+      "failed_checks": []
+    },
+    "http-php83": {
+      "runtime_label": "php83",
+      "real_guest_https": true,
+      "requests": [
+        {
+          "case": "quoted_link_0",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ec59443821308a0485f41811cfb19373895a54ab79a6d4e32f9f0c8b19cbb14e",
+          "headers": {
+            "content-disposition": "inline; filename=\"public0.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_1",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "1ebf30cd5691757579742dc34072a0eb2e6731e5903c50f846a820c1a5981a45",
+          "headers": {
+            "content-disposition": "inline; filename=\"public1.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_2",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ca9fc374dd5cf2df1e2a4939cf6cb5327b6e401b80c293afd258ca5fbf1efa6a",
+          "headers": {
+            "content-disposition": "inline; filename=\"public2.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_3",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "f9889a916df2a61fd3a23b8f4dd4f5b9acc824ae611e2b14af52cbcd62a815b4",
+          "headers": {
+            "content-disposition": "inline; filename=\"public3.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_4",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "e20c92057bbd4dce5ea4f1e39268ef56b9589160abd007e1e51d4951a4b20902",
+          "headers": {
+            "content-disposition": "inline; filename=\"public4.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_5",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "5d152747776a248215e93ba1cb42d58a5fe51fe9672baf2c8cf6e39743e11a1a",
+          "headers": {
+            "content-disposition": "inline; filename=\"public5.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "binary_full",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 512,
+          "body_sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "binary_head",
+          "method": "HEAD",
+          "range": null,
+          "status": 200,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "binary_bounded",
+          "method": "GET",
+          "range": "bytes=3-8",
+          "status": 206,
+          "body_bytes": 6,
+          "body_sha256": "df3153762678d531e5a044492e169302be007fa367f33f9b38febcba6ffca465",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-range": "bytes 3-8/512",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_range": true
+          }
+        },
+        {
+          "case": "binary_open",
+          "method": "GET",
+          "range": "bytes=8-",
+          "status": 206,
+          "body_bytes": 504,
+          "body_sha256": "77be8ecad07352df80653a43c06648ab501f92e68374ba9a0ed4394e136a7371",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-range": "bytes 8-511/512",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_range": true
+          }
+        },
+        {
+          "case": "binary_malformed_fallback",
+          "method": "GET",
+          "range": "malformed",
+          "status": 200,
+          "body_bytes": 512,
+          "body_sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "rewrite_public",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ec59443821308a0485f41811cfb19373895a54ab79a6d4e32f9f0c8b19cbb14e",
+          "headers": {
+            "content-disposition": "inline; filename=\"public0.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "private_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4912,
+          "body_sha256": "32855f9d3be180905b5a33a8875eb0a6cdec8788a15d78423243defcdb442665",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:58:02 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        },
+        {
+          "case": "rewrite_private_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4842,
+          "body_sha256": "a7b5f9c977af5db5c716797a091e022e14d47d6f9feeb3bcd3742f0d60518202",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:58:02 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        },
+        {
+          "case": "unlinked_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4912,
+          "body_sha256": "e814aa7bc16b53f9e7b5bc76f14de8e2bb2d46fe780714f9cd2cdbf01fa85676",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:58:02 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        }
+      ],
+      "checks": 56,
+      "failed_checks": []
+    },
+    "http-php84": {
+      "runtime_label": "php84",
+      "real_guest_https": true,
+      "requests": [
+        {
+          "case": "quoted_link_0",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ec59443821308a0485f41811cfb19373895a54ab79a6d4e32f9f0c8b19cbb14e",
+          "headers": {
+            "content-disposition": "inline; filename=\"public0.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_1",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "1ebf30cd5691757579742dc34072a0eb2e6731e5903c50f846a820c1a5981a45",
+          "headers": {
+            "content-disposition": "inline; filename=\"public1.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_2",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ca9fc374dd5cf2df1e2a4939cf6cb5327b6e401b80c293afd258ca5fbf1efa6a",
+          "headers": {
+            "content-disposition": "inline; filename=\"public2.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_3",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "f9889a916df2a61fd3a23b8f4dd4f5b9acc824ae611e2b14af52cbcd62a815b4",
+          "headers": {
+            "content-disposition": "inline; filename=\"public3.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_4",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "e20c92057bbd4dce5ea4f1e39268ef56b9589160abd007e1e51d4951a4b20902",
+          "headers": {
+            "content-disposition": "inline; filename=\"public4.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_5",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "5d152747776a248215e93ba1cb42d58a5fe51fe9672baf2c8cf6e39743e11a1a",
+          "headers": {
+            "content-disposition": "inline; filename=\"public5.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "binary_full",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 512,
+          "body_sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "binary_head",
+          "method": "HEAD",
+          "range": null,
+          "status": 200,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "binary_bounded",
+          "method": "GET",
+          "range": "bytes=3-8",
+          "status": 206,
+          "body_bytes": 6,
+          "body_sha256": "df3153762678d531e5a044492e169302be007fa367f33f9b38febcba6ffca465",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-range": "bytes 3-8/512",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_range": true
+          }
+        },
+        {
+          "case": "binary_open",
+          "method": "GET",
+          "range": "bytes=8-",
+          "status": 206,
+          "body_bytes": 504,
+          "body_sha256": "77be8ecad07352df80653a43c06648ab501f92e68374ba9a0ed4394e136a7371",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-range": "bytes 8-511/512",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_range": true
+          }
+        },
+        {
+          "case": "binary_malformed_fallback",
+          "method": "GET",
+          "range": "malformed",
+          "status": 200,
+          "body_bytes": 512,
+          "body_sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "rewrite_public",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ec59443821308a0485f41811cfb19373895a54ab79a6d4e32f9f0c8b19cbb14e",
+          "headers": {
+            "content-disposition": "inline; filename=\"public0.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "private_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4912,
+          "body_sha256": "3060ffc113abc4ccf3adab634d1c243e4b8294f897428122ff44f10101629b89",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:58:46 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        },
+        {
+          "case": "rewrite_private_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4842,
+          "body_sha256": "7cdfc20f274ef7339b7b124c975357d9cdc2728cff6ac375ea3aba78a1a9567d",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:58:46 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        },
+        {
+          "case": "unlinked_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4912,
+          "body_sha256": "51fa7fec307e8cbd89918a60369e5ce5bc1e2a14a3a64782f7cea11fe70cdd5c",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:58:46 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        }
+      ],
+      "checks": 56,
+      "failed_checks": []
+    },
+    "http-php85": {
+      "runtime_label": "php85",
+      "real_guest_https": true,
+      "requests": [
+        {
+          "case": "quoted_link_0",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ec59443821308a0485f41811cfb19373895a54ab79a6d4e32f9f0c8b19cbb14e",
+          "headers": {
+            "content-disposition": "inline; filename=\"public0.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_1",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "1ebf30cd5691757579742dc34072a0eb2e6731e5903c50f846a820c1a5981a45",
+          "headers": {
+            "content-disposition": "inline; filename=\"public1.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_2",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ca9fc374dd5cf2df1e2a4939cf6cb5327b6e401b80c293afd258ca5fbf1efa6a",
+          "headers": {
+            "content-disposition": "inline; filename=\"public2.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_3",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "f9889a916df2a61fd3a23b8f4dd4f5b9acc824ae611e2b14af52cbcd62a815b4",
+          "headers": {
+            "content-disposition": "inline; filename=\"public3.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_4",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "e20c92057bbd4dce5ea4f1e39268ef56b9589160abd007e1e51d4951a4b20902",
+          "headers": {
+            "content-disposition": "inline; filename=\"public4.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "quoted_link_5",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "5d152747776a248215e93ba1cb42d58a5fe51fe9672baf2c8cf6e39743e11a1a",
+          "headers": {
+            "content-disposition": "inline; filename=\"public5.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "binary_full",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 512,
+          "body_sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "binary_head",
+          "method": "HEAD",
+          "range": null,
+          "status": 200,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "binary_bounded",
+          "method": "GET",
+          "range": "bytes=3-8",
+          "status": 206,
+          "body_bytes": 6,
+          "body_sha256": "df3153762678d531e5a044492e169302be007fa367f33f9b38febcba6ffca465",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-range": "bytes 3-8/512",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_range": true
+          }
+        },
+        {
+          "case": "binary_open",
+          "method": "GET",
+          "range": "bytes=8-",
+          "status": 206,
+          "body_bytes": 504,
+          "body_sha256": "77be8ecad07352df80653a43c06648ab501f92e68374ba9a0ed4394e136a7371",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-range": "bytes 8-511/512",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_range": true
+          }
+        },
+        {
+          "case": "binary_malformed_fallback",
+          "method": "GET",
+          "range": "malformed",
+          "status": 200,
+          "body_bytes": 512,
+          "body_sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "rewrite_public",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ec59443821308a0485f41811cfb19373895a54ab79a6d4e32f9f0c8b19cbb14e",
+          "headers": {
+            "content-disposition": "inline; filename=\"public0.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "private_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4912,
+          "body_sha256": "2c6b51e3af90bb628f030e08ba2360e4b1c69c50bc7f414de086390ceb4a1738",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:59:41 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        },
+        {
+          "case": "rewrite_private_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4842,
+          "body_sha256": "3efee75befa69163a45973650b3eb9ac435c7ecc6d047ae591c2c7b991efc7b8",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:59:41 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        },
+        {
+          "case": "unlinked_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4912,
+          "body_sha256": "280314213cafd92b81cf9cf1d3f5aa990b20cb929587d91a46e3847783127561",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:59:41 GMT",
+            "transfer-encoding": "chunked",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        }
+      ],
+      "checks": 56,
+      "failed_checks": []
+    },
+    "initial-content-length-expectation-php82": {
+      "runtime_label": "php82",
+      "real_guest_https": true,
+      "requests": [
+        {
+          "case": "quoted_link_0",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ec59443821308a0485f41811cfb19373895a54ab79a6d4e32f9f0c8b19cbb14e",
+          "headers": {
+            "content-disposition": "inline; filename=\"public0.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_length": false
+          }
+        },
+        {
+          "case": "quoted_link_1",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "1ebf30cd5691757579742dc34072a0eb2e6731e5903c50f846a820c1a5981a45",
+          "headers": {
+            "content-disposition": "inline; filename=\"public1.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_length": false
+          }
+        },
+        {
+          "case": "quoted_link_2",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ca9fc374dd5cf2df1e2a4939cf6cb5327b6e401b80c293afd258ca5fbf1efa6a",
+          "headers": {
+            "content-disposition": "inline; filename=\"public2.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_length": false
+          }
+        },
+        {
+          "case": "quoted_link_3",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "f9889a916df2a61fd3a23b8f4dd4f5b9acc824ae611e2b14af52cbcd62a815b4",
+          "headers": {
+            "content-disposition": "inline; filename=\"public3.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_length": false
+          }
+        },
+        {
+          "case": "quoted_link_4",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "e20c92057bbd4dce5ea4f1e39268ef56b9589160abd007e1e51d4951a4b20902",
+          "headers": {
+            "content-disposition": "inline; filename=\"public4.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_length": false
+          }
+        },
+        {
+          "case": "quoted_link_5",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "5d152747776a248215e93ba1cb42d58a5fe51fe9672baf2c8cf6e39743e11a1a",
+          "headers": {
+            "content-disposition": "inline; filename=\"public5.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_length": false
+          }
+        },
+        {
+          "case": "binary_full",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 512,
+          "body_sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_length": false
+          }
+        },
+        {
+          "case": "binary_head",
+          "method": "HEAD",
+          "range": null,
+          "status": 200,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true
+          }
+        },
+        {
+          "case": "binary_bounded",
+          "method": "GET",
+          "range": "bytes=3-8",
+          "status": 206,
+          "body_bytes": 6,
+          "body_sha256": "df3153762678d531e5a044492e169302be007fa367f33f9b38febcba6ffca465",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-range": "bytes 3-8/512",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_length": false,
+            "content_range": true
+          }
+        },
+        {
+          "case": "binary_open",
+          "method": "GET",
+          "range": "bytes=8-",
+          "status": 206,
+          "body_bytes": 504,
+          "body_sha256": "77be8ecad07352df80653a43c06648ab501f92e68374ba9a0ed4394e136a7371",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-range": "bytes 8-511/512",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_length": false,
+            "content_range": true
+          }
+        },
+        {
+          "case": "binary_malformed_fallback",
+          "method": "GET",
+          "range": "malformed",
+          "status": 200,
+          "body_bytes": 512,
+          "body_sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b",
+          "headers": {
+            "content-disposition": "inline; filename=\"clip.bin\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "application/octet-stream; authoritative=true;"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_length": false
+          }
+        },
+        {
+          "case": "rewrite_public",
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "body_bytes": 52,
+          "body_sha256": "ec59443821308a0485f41811cfb19373895a54ab79a6d4e32f9f0c8b19cbb14e",
+          "headers": {
+            "content-disposition": "inline; filename=\"public0.txt\"",
+            "accept-ranges": "bytes",
+            "pragma": "private",
+            "cache-control": "private",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "text/plain; authoritative=true;;charset=UTF-8"
+          },
+          "checks": {
+            "http_status": true,
+            "exact_body": true,
+            "native_accept_ranges": true,
+            "private_cache_control": true,
+            "content_length": false
+          }
+        },
+        {
+          "case": "private_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4912,
+          "body_sha256": "01eda987e3b56c8cf67c84bed0d84c91c4b1990a1a88b7c961d4ee0baee0400d",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        },
+        {
+          "case": "rewrite_private_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4842,
+          "body_sha256": "f01a59ea400f1525e08f612bd38bea28af13a9d6cd65f8f67323deb38c106f92",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        },
+        {
+          "case": "unlinked_denied",
+          "method": "GET",
+          "range": null,
+          "status": 401,
+          "body_bytes": 4912,
+          "body_sha256": "0427047ae2312219c2e733c87951b71cfeaadba53d66e7efdf8113a53673d500",
+          "headers": {
+            "cache-control": "no-cache, max-age=0",
+            "pragma": "no-cache",
+            "content-disposition": "inline",
+            "last-modified": "Mon, 07 Dec 2026 21:54:37 GMT",
+            "content-type": "text/html; charset=utf-8"
+          },
+          "checks": {
+            "no_fixture_bytes": true,
+            "denial_response": true
+          }
+        }
+      ],
+      "checks": 67,
+      "failed_checks": [
+        "quoted_link_0:content_length",
+        "quoted_link_1:content_length",
+        "quoted_link_2:content_length",
+        "quoted_link_3:content_length",
+        "quoted_link_4:content_length",
+        "quoted_link_5:content_length",
+        "binary_full:content_length",
+        "binary_bounded:content_length",
+        "binary_open:content_length",
+        "binary_malformed_fallback:content_length",
+        "rewrite_public:content_length"
+      ]
+    },
+    "fixtures": {
+      "payloads": {
+        "public0.txt": {
+          "bytes": 52,
+          "sha256": "ec59443821308a0485f41811cfb19373895a54ab79a6d4e32f9f0c8b19cbb14e"
+        },
+        "public1.txt": {
+          "bytes": 52,
+          "sha256": "1ebf30cd5691757579742dc34072a0eb2e6731e5903c50f846a820c1a5981a45"
+        },
+        "public2.txt": {
+          "bytes": 52,
+          "sha256": "ca9fc374dd5cf2df1e2a4939cf6cb5327b6e401b80c293afd258ca5fbf1efa6a"
+        },
+        "public3.txt": {
+          "bytes": 52,
+          "sha256": "f9889a916df2a61fd3a23b8f4dd4f5b9acc824ae611e2b14af52cbcd62a815b4"
+        },
+        "public4.txt": {
+          "bytes": 52,
+          "sha256": "e20c92057bbd4dce5ea4f1e39268ef56b9589160abd007e1e51d4951a4b20902"
+        },
+        "public5.txt": {
+          "bytes": 52,
+          "sha256": "5d152747776a248215e93ba1cb42d58a5fe51fe9672baf2c8cf6e39743e11a1a"
+        },
+        "clip.bin": {
+          "bytes": 512,
+          "sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b"
+        },
+        "private.txt": {
+          "bytes": 63,
+          "sha256": "30ceee711a0c09ce9bf3c2036836161d0e5ff25a8ebc02310201f7b8e5cb1518"
+        },
+        "orphan.txt": {
+          "bytes": 28,
+          "sha256": "b331bf92cacac149cd4f1508f75ec9fd5ea6789d00990b6a038cefb6f2f8b6f8"
+        }
+      },
+      "public_page_sha256": "3539c084aada5c4f5442e0051b1433851432453917270f02f293e7d3620cff7c",
+      "admin_page_sha256": "00d30c4f3074bd0e9d4940f81f0c55951416bb2e4b723ce4ad4728f0759431e6",
+      "rewrite_sha256": "808cfb86c90bb5baf04837a5c2b635f0600981213f856eb8b26adfe010201dfa"
+    },
+    "audit-metrics": {
+      "end_epoch": 1796680914.0724168,
+      "backup_bytes": 1793007,
+      "preexisting_payloads": [],
+      "log_windows": {
+        "overall": {
+          "start_epoch": 1796680341.3958747,
+          "logs": {
+            "/home/composr/public_html/data_custom/errorlog.php": {
+              "complete": true,
+              "start_offset": 5392,
+              "end_offset": 5392,
+              "growth": 0,
+              "lines": 0,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            },
+            "/home/composr/logs/php_log": {
+              "complete": true,
+              "start_offset": 0,
+              "end_offset": 0,
+              "growth": 0,
+              "lines": 0,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            },
+            "/home/composr/logs/error_log": {
+              "complete": true,
+              "start_offset": 10099,
+              "end_offset": 10099,
+              "growth": 0,
+              "lines": 0,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            },
+            "/var/opt/remi/php82/log/php-fpm/error.log": {
+              "complete": true,
+              "start_offset": 13192,
+              "end_offset": 13762,
+              "growth": 570,
+              "lines": 10,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            },
+            "/var/opt/remi/php83/log/php-fpm/error.log": {
+              "complete": true,
+              "start_offset": 13387,
+              "end_offset": 13957,
+              "growth": 570,
+              "lines": 10,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            },
+            "/var/opt/remi/php84/log/php-fpm/error.log": {
+              "complete": true,
+              "start_offset": 13166,
+              "end_offset": 13736,
+              "growth": 570,
+              "lines": 10,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            },
+            "/var/opt/remi/php85/log/php-fpm/error.log": {
+              "complete": true,
+              "start_offset": 12596,
+              "end_offset": 13166,
+              "growth": 570,
+              "lines": 10,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            }
+          }
+        },
+        "corrected_matrix": {
+          "start_epoch": 1796680602.1118512,
+          "logs": {
+            "/home/composr/public_html/data_custom/errorlog.php": {
+              "complete": true,
+              "start_offset": 5392,
+              "end_offset": 5392,
+              "growth": 0,
+              "lines": 0,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            },
+            "/home/composr/logs/php_log": {
+              "complete": true,
+              "start_offset": 0,
+              "end_offset": 0,
+              "growth": 0,
+              "lines": 0,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            },
+            "/home/composr/logs/error_log": {
+              "complete": true,
+              "start_offset": 10099,
+              "end_offset": 10099,
+              "growth": 0,
+              "lines": 0,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            },
+            "/var/opt/remi/php82/log/php-fpm/error.log": {
+              "complete": true,
+              "start_offset": 13192,
+              "end_offset": 13762,
+              "growth": 570,
+              "lines": 10,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            },
+            "/var/opt/remi/php83/log/php-fpm/error.log": {
+              "complete": true,
+              "start_offset": 13387,
+              "end_offset": 13957,
+              "growth": 570,
+              "lines": 10,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            },
+            "/var/opt/remi/php84/log/php-fpm/error.log": {
+              "complete": true,
+              "start_offset": 13166,
+              "end_offset": 13736,
+              "growth": 570,
+              "lines": 10,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            },
+            "/var/opt/remi/php85/log/php-fpm/error.log": {
+              "complete": true,
+              "start_offset": 12596,
+              "end_offset": 13166,
+              "growth": 570,
+              "lines": 10,
+              "php_diagnostic_lines": 0,
+              "permission_denied_mentions": 0,
+              "apache_codes": []
+            }
+          }
+        }
+      },
+      "payloads": {
+        "data_custom/directory_protect.php": true,
+        "sources_custom/hooks/systems/addon_registry/directory_protect.php": true
+      },
+      "root_htaccess_unchanged_since_matrix_start": true,
+      "root_htaccess_sha256": "94cdc1cc4865fb6b11918f7dbe3bc8a6f4fba181079aaaff6abc6363997341d7",
+      "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+      "alpha27_paths": {
+        "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+        "sources_custom/extended_addon_catalogue.php": true,
+        "sources_custom/extended_catalogue_high_water.php": true,
+        "sources_custom/extended_manifest_verify.php": true,
+        "sources_custom/extended_registry_trust.php": true,
+        "sources_custom/extended_addon_browser.php": true,
+        "sources_custom/extended_registry_admin_review.php": true,
+        "sources/cns_posts_action.php": true,
+        "sources/cns_topics_action.php": true,
+        "sources/cns_topicview.php": true
+      },
+      "timer": "inactive",
+      "syntax": {
+        "82": [
+          {
+            "file": "data_custom/directory_protect.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/data_custom/directory_protect.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/hooks/systems/addon_registry/directory_protect.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/directory_protect.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "directory-protect-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-directory-protect-live-20261207/directory-protect-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "directory-protect-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-directory-protect-live-20261207/directory-protect-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "directory-protect-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-directory-protect-live-20261207/directory-protect-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "83": [
+          {
+            "file": "data_custom/directory_protect.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/data_custom/directory_protect.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/hooks/systems/addon_registry/directory_protect.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/directory_protect.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "directory-protect-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-directory-protect-live-20261207/directory-protect-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "directory-protect-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-directory-protect-live-20261207/directory-protect-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "directory-protect-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-directory-protect-live-20261207/directory-protect-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "84": [
+          {
+            "file": "data_custom/directory_protect.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/data_custom/directory_protect.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/hooks/systems/addon_registry/directory_protect.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/directory_protect.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "directory-protect-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-directory-protect-live-20261207/directory-protect-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "directory-protect-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-directory-protect-live-20261207/directory-protect-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "directory-protect-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-directory-protect-live-20261207/directory-protect-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "85": [
+          {
+            "file": "data_custom/directory_protect.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/data_custom/directory_protect.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/hooks/systems/addon_registry/directory_protect.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/directory_protect.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "directory-protect-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-directory-protect-live-20261207/directory-protect-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "directory-protect-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-directory-protect-live-20261207/directory-protect-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "directory-protect-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-directory-protect-live-20261207/directory-protect-isolated.php\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "isolated": {
+        "82": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.2.36\",\"checks\":1029,\"request_cases\":124,\"payload_files\":2,\"diagnostics\":[],\"limits\":\"CLI extracted request body; named CMS, permission and header adapters; actual temporary filesystem and stream bytes; legacy error_reporting suppression replaced to keep strict diagnostics. Bootstrap, HTTP/FPM/Apache rewrite and real access enforcement not tested.\"}\n",
+          "stderr": ""
+        },
+        "83": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.3.37\",\"checks\":1029,\"request_cases\":124,\"payload_files\":2,\"diagnostics\":[],\"limits\":\"CLI extracted request body; named CMS, permission and header adapters; actual temporary filesystem and stream bytes; legacy error_reporting suppression replaced to keep strict diagnostics. Bootstrap, HTTP/FPM/Apache rewrite and real access enforcement not tested.\"}\n",
+          "stderr": ""
+        },
+        "84": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.4.28\",\"checks\":1029,\"request_cases\":124,\"payload_files\":2,\"diagnostics\":[],\"limits\":\"CLI extracted request body; named CMS, permission and header adapters; actual temporary filesystem and stream bytes; legacy error_reporting suppression replaced to keep strict diagnostics. Bootstrap, HTTP/FPM/Apache rewrite and real access enforcement not tested.\"}\n",
+          "stderr": ""
+        },
+        "85": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.5.13\",\"checks\":1029,\"request_cases\":124,\"payload_files\":2,\"diagnostics\":[],\"limits\":\"CLI extracted request body; named CMS, permission and header adapters; actual temporary filesystem and stream bytes; legacy error_reporting suppression replaced to keep strict diagnostics. Bootstrap, HTTP/FPM/Apache rewrite and real access enforcement not tested.\"}\n",
+          "stderr": ""
+        }
+      },
+      "python_syntax": true,
+      "probe_sha256": {
+        "directory-protect-installed.php": "35764242df693f3ca8fb8f16864e5fbd24c550c475154e7732fe32cc7e2d4a24",
+        "directory-protect-installed-commandr.php": "7dd2231e5645e962047a888263bbb9a6b5a5b75318e377c0b299d45e677fe9c4",
+        "directory-protect-installed-http.py": "f409b726bebb45986708802881021451fc58408c12532f360c0652f9867e3825"
+      }
+    }
+  },
+  "next": "disastr installed prerequisites/current issue and PHP-only demo scope",
+  "overall": "W15/R05/R06/W16 incomplete. DataMappr141/ContentOOP136 await consolidatedHubrefresh/retest;Core260/Bantr113 awaitCore release/retest;261/262/123/133/138/140 remainopen;Hub119 publication gating remainsopen."
+}

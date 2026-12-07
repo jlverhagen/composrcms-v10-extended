@@ -1312,17 +1312,22 @@
         "directory_protect": {
           "issue": 143,
           "evidence": "php-w15-directory-protect-2026-11-30.json",
-          "status": "bounded_isolated_php_pass_no_source_change",
+          "status": "bounded_installed_real_http_page_access_streaming_pass_no_source_change",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "Reviewed entry53 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
-          "limits": "CLI direct-source request body and namespaced registry with named CMS/page-permission/MIME/header/output-buffer adapters; actual temporary files and binary streams. Legacy error_reporting(0) intercepted to retain strict diagnostics. No addon installation, actual user/page authorization, Apache rewrite, HTTP/FPM/header emission or complete security acceptance."
+          "publication": "Signed native install;bothpayloadsmatch;no new sourcefix/release/Hubrepublish.",
+          "limits": "Actual GuestHTTPS/Apachefolderrewrite/fullbinaryGET/HEAD/bounded-open-range/malformedfallback andprivate/unlinked401;normal signed-inbrowserprivatebody exact. 224HTTPchecks/76nativepermissions-integritychecks/4browserobservations. ContentLengthnotobserved;initialexpectationretained. error_reporting0streaming diagnosticlimit;4116isolatedassertions separate. One reportownershipwarningcorrected/retained;bothsevenlogwindowscomplete,noPHPdiagnosticlines inwatchedfiles. No fullrange/security/role/cachepolicy/uninstallcertification;261XMLmetadataadapteronly.",
+          "installed_evidence": "php-w15-directory-protect-installed-2026-12-07.json",
+          "installed_http_requests": 60,
+          "installed_http_checks": 224,
+          "installed_native_checks": 76,
+          "installed_browser_observations": 4
         },
         "disastr": {
           "issue": 144,
@@ -2242,7 +2247,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue directory_protect installed prerequisites. DataMappr142/141 originalprivacybypassconfirmed withownedfixtures;smallSQLgroupingfix passes204nativeFPM checksPHP8.2–8.5,476isolatedseparate. Originalmap/sharedfloat restored;9of10reviewedpayloadsmatch/restsharedoriginal;51checks/runtimefinalContentPrivacyinstalledbyowner. Noexternalprovider/mapJS/browserrequests. SevencompletewindowszeroPHPdiagnostics/FPMnoticesonly;PHP8.2restored/siteclosed/Bantrpaused/guards/whitelistverified.141/136awaitconsolidatedHubrefresh/retest;Core260/Bantr113awaitCorerelease/retest. Hubmainf41a89dcanonicalnowrefs103,audit336a2a2;Hub119gatepending;inventory118complete/1044772notrestarted;overallincomplete.",
+      "next_audit_step": "Continue disastr installed prerequisites/currentissue. DirectoryProtect143 boundedrealHTTPpass60Guestrequests/224checks,76nativepermissions-integritychecks/4adminbrowserreads;sourceunchanged/twopayloadsmatch. ContentLengthabsentlimitation,legacyGETsuppressionretained,knownreportownershipwarningcorrected/documented. Bothsevenlogwindowscomplete/noPHPdiagnosticlineswatched;PHP8.2restored/siteclosed/Bantrpaused/protectedpaths/whitelist/roothtaccessverified. Retainownfolder/files/pages/rewrite.141/136awaitconsolidatedHubrefresh;260/Bantr113awaitCorerelease;overallincomplete/inventory118complete1044772unchanged.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2277,7 +2282,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "directory_protect"
+      "installed_acceptance_next_addon": "disastr"
     },
     {
       "id": "W16",
