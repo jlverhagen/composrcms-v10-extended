@@ -1235,17 +1235,19 @@
         "content_oop_api": {
           "issue": 136,
           "evidence": "php-w15-content-oop-api-2026-11-30.json",
-          "status": "bounded_isolated_library_and_native_database_wrapper_php_pass_no_source_change",
+          "status": "installed_candidate_pass_pending_consolidated_hub_release_and_retest",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
-          "source_files_changed": 0,
-          "publication": "queue unchanged reviewed entry49 after full catalogue verification",
-          "limits": "Direct-source CLI catalogue query/filter/count/field/language helpers are named in-memory adapters; SQL text is not executed in these cases. Actual installed CMS database wrapper read/cache/update tested with connection-local temporary tables only. No addon installation, FPM, real catalogue schema/field translations/filter SQL, full application consumer, inherited developer subclasses, cache invalidation/coherency or access-policy/security certification. Native strict diagnostics start after CMS bootstrap. This is a server-side developer library, not an HTTP API."
+          "installed": true,
+          "source_files_changed": 1,
+          "publication": "alpha101 installed original restored; one-field-ID fix queued for consolidated Hub rebuild; #136 stays open",
+          "limits": "Original native setter failed undefined cf_id; corrected to native metadata id. Candidate 63 strict FPM checks/runtime across8.2–8.5. Two owned unvalidated entries; eight unrelated catalogue-table snapshots match. No consumer UI/security/cache-invalidation acceptance. Early XML adapter only;261unfixed. Published payload restored; requires refreshed Hub package/installed retest.",
+          "installed_evidence": "php-w15-content-oop-api-installed-2026-12-07.json",
+          "installed_native_checks": 252
         },
         "crosswordr": {
           "issue": 137,
@@ -2229,7 +2231,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue installed prerequisites for content_oop_api (#136). Tutorials132 bounded native database/metadata/docs/browser PHP scope complete in php-w15-tutorials-installed-2026-12-06.json;path review133 remains open. Preserve installed docszone/seeds/fixtures/restricted whitelist/real data/addons and Bantr pause. Core260/Bantr113 await consolidated release/installed retest;261unfixed;262/123open. All118hooks accounted for;Hub104/4772published;overallW15/R05/R06/W16incomplete.",
+      "next_audit_step": "Continue crosswordr installed prerequisites (#137; legacy client138 separate). Content OOP API136 found native setter cf_id/id contract mismatch; candidate252FPM checks across8.2–8.5 pass, corrected isolated220 separate. Source fix pushed, original alpha101 payload restored; queue consolidated Hub refresh/retest, keep136open. Preserve fixtures/addons/realdata/restrictedwhitelist/Bantrpause. Core260/Bantr113 await consolidated Core release/retest;261/262/123open. Inventory118complete,Hub104/4772unchanged;overallacceptanceincomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2264,7 +2266,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "content_oop_api"
+      "installed_acceptance_next_addon": "crosswordr"
     },
     {
       "id": "W16",

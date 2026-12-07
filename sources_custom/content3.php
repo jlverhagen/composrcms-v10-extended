@@ -208,7 +208,7 @@ abstract class CMS_API_catalogue_object extends CMS_API_object
 
         $id = $this->entity_id;
         $type = $__val['cf_type'];
-        $field_id = $__val['cf_id'];
+        $field_id = $__val['id'];
 
         $ob = get_fields_hook($type);
         list(, , $sup_table_name) = $ob->get_field_value_row_bits($__val);
