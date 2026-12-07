@@ -1386,17 +1386,19 @@
         "ebay_store": {
           "issue": 148,
           "evidence": "php-w15-ebay-store-2026-11-30.json",
-          "status": "bounded_isolated_php_pass_no_source_change",
+          "status": "bounded_installed_php_pass_provider_not_executed",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "Reviewed entry57 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
-          "limits": "Direct-source registry/block CLI fixtures use named language/configuration/Tempcode adapters; template/language checks are static source inspection. No actual template compiler/rendering/Core initialization, addon installation, native CMS/FPM/browser/JavaScript/Auction Nudge/eBay provider availability or live seller inventory, HTTP/provider/purchase requests or full security acceptance. The block only hands parameters to a third-party script template; no server-side provider response parser exists in this addon. Native site access remains unavailable under the current terminal account. No production source change, site/user data/settings change or apparent new security issue established."
+          "publication": "All four installed signed-pilot payloads match reviewed source. No source change/release/Hub publication.",
+          "limits": "Actual installed block/metadata/cache boundaries/Tempcode/do_block output on PHP8.2-8.5:292strictchecks/56renders. Eight browser observations cover live missing-seller block and inert captured-source preview; zero provider-script/widget nodes. No AuctionNudge/eBay/provider request/JavaScript/widget availability/seller inventory/purchase/fullsecurity acceptance. Request-local no_block_timeout adapter only, no persistentoption/cacheacceptance. Separate964isolatedassertions/264cases/20syntaxpasses. Attribute escaping fixed-origin boundary only; existing numeric/null/empty behavior retained.",
+          "installed_evidence": "php-w15-ebay-store-installed-2026-12-07.json",
+          "native_CMS_status": "292_strict_FPM_checks_56_renders_eight_provider_free_browser_pages"
         },
         "extended_media_rendering": {
           "issue": 149,
@@ -2254,7 +2256,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue ebay_store148 prerequisites/no-provider-request plan. DownloadsFollowup147 bounded installed native cron PHP pass:204strictFPMchecks/12duecases/4pausedcalls/fourstaticpreviews;1024separateisolatedassertions,24syntaxpasses. Native delivery-disable gate prevents dispatcher/SMTP/PT/push; request-local due/debug adapters and native watermark restoration explicit. Allsixpublishedpayloadsmatch; no sourcefix/release/Hubrepublish. PHP8.2restored/siteclosed/Bantr+Disastr+Followuppaused2147483647/debugabsent/points1102/all11diseasesdisabled. Threeownedlogrows/fixtures/addonretained;8tablehashesunchanged. SevencompletewindowszeroPHPdiagnosticlines,oneApachebackendpairretained;overallincomplete.",
+      "next_audit_step": "Continue extended_media_rendering149 prerequisites and existing CNN/retiredFlash150 scope; owner retains wholeaddon. eBayStore148 boundedinstalledPHPpass292strictFPMchecks/56renders/eightprovider-freebrowserobservations;964isolatedassertions/20syntaxpasses. Fourpublishedpayloadsmatch/no sourcefix/release/Hubrepublish. No provider/script/inventory/purchase acceptance; generatedHTML private/inert. PHP8.2restored/siteclosed/allthreecronspaused2147483647/timerinactive/points1102/11unrelatedtablehashesunchanged;fixtures/addon retained. SevencompletewindowszeroPHPdiagnosticlines,sevenApachebackendpairs(6refused/1missingsocket)retained/FPMlifecycle. Overallincomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2289,7 +2291,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "ebay_store"
+      "installed_acceptance_next_addon": "extended_media_rendering"
     },
     {
       "id": "W16",
