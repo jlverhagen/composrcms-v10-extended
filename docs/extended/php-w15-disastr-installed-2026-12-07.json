@@ -1,0 +1,977 @@
+{
+  "date": "2026-12-07",
+  "addon": "disastr",
+  "issue": 144,
+  "status": "bounded_installed_read_only_php_pass_active_cron_remains_unverified",
+  "source_base": "51e6744471003efe4c97155d1a19bc68b626fb49",
+  "production_source_changes": 0,
+  "installation": "Native signed GitHub pilot; 15 source-matching payloads. Database backup retained; all seven stock diseases disabled before owned fixture preparation. Random cron paused before installation and fresh-request persistence verified.",
+  "counts": {
+    "native_checks_per_runtime": 48,
+    "native_checks": 192,
+    "browser_pages": 8,
+    "browser_disease_image_observations": 44,
+    "syntax_passes": 36,
+    "isolated_assertions": 660,
+    "isolated_cases": 220
+  },
+  "browser": {
+    "82": {
+      "admin": {
+        "has_error": false,
+        "images": [
+          {
+            "complete": true,
+            "width": 20
+          },
+          {
+            "complete": true,
+            "width": 410
+          }
+        ],
+        "owned_title": true,
+        "title": "View disease \u2013 News Site"
+      },
+      "shop": {
+        "cured_offer": true,
+        "has_error": false,
+        "healthy_offer": true,
+        "images": [
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          }
+        ],
+        "immune_omitted": true,
+        "purchase_links": 10,
+        "sick_offer": true,
+        "title": "Diseases cures and immunisations \u2013 News Site"
+      }
+    },
+    "83": {
+      "admin": {
+        "has_error": false,
+        "images": [
+          {
+            "complete": true,
+            "width": 20
+          },
+          {
+            "complete": true,
+            "width": 410
+          }
+        ],
+        "owned_title": true,
+        "title": "View disease \u2013 News Site"
+      },
+      "shop": {
+        "cured_offer": true,
+        "has_error": false,
+        "healthy_offer": true,
+        "images": [
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          }
+        ],
+        "immune_omitted": true,
+        "purchase_links": 10,
+        "sick_offer": true,
+        "title": "Diseases cures and immunisations \u2013 News Site"
+      }
+    },
+    "84": {
+      "admin": {
+        "has_error": false,
+        "images": [
+          {
+            "complete": true,
+            "width": 20
+          },
+          {
+            "complete": true,
+            "width": 410
+          }
+        ],
+        "owned_title": true,
+        "title": "View disease \u2013 News Site"
+      },
+      "shop": {
+        "cured_offer": true,
+        "has_error": false,
+        "healthy_offer": true,
+        "images": [
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          }
+        ],
+        "immune_omitted": true,
+        "purchase_links": 10,
+        "sick_offer": true,
+        "title": "Diseases cures and immunisations \u2013 News Site"
+      }
+    },
+    "85": {
+      "admin": {
+        "has_error": false,
+        "images": [
+          {
+            "complete": true,
+            "width": 20
+          },
+          {
+            "complete": true,
+            "width": 410
+          }
+        ],
+        "owned_title": true,
+        "title": "View disease \u2013 News Site"
+      },
+      "shop": {
+        "cured_offer": true,
+        "has_error": false,
+        "healthy_offer": true,
+        "images": [
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          },
+          {
+            "complete": true,
+            "width": 410
+          }
+        ],
+        "immune_omitted": true,
+        "purchase_links": 10,
+        "sick_offer": true,
+        "title": "Diseases cures and immunisations \u2013 News Site"
+      }
+    }
+  },
+  "final": {
+    "php": "8.2.36",
+    "closed": "1",
+    "bantr": "2147483647",
+    "disastr": "2147483647",
+    "enabled": 0,
+    "diseases": 11,
+    "member_rows": 4,
+    "points": 1102,
+    "metrics": {
+      "start_epoch": 1796681371.8485594,
+      "end_epoch": 1796682223.559773,
+      "logs": {
+        "/home/composr/public_html/data_custom/errorlog.php": {
+          "complete": true,
+          "start_inode": 208225,
+          "end_inode": 208225,
+          "start_offset": 5392,
+          "end_offset": 5392,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/php_log": {
+          "complete": true,
+          "start_inode": 68163720,
+          "end_inode": 68163720,
+          "start_offset": 0,
+          "end_offset": 0,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/error_log": {
+          "complete": true,
+          "start_inode": 201655181,
+          "end_inode": 201655181,
+          "start_offset": 10099,
+          "end_offset": 10555,
+          "growth": 456,
+          "lines": 2,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": [
+            "AH01079",
+            "AH02454"
+          ]
+        },
+        "/var/opt/remi/php82/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 72298093,
+          "end_inode": 72298093,
+          "start_offset": 13762,
+          "end_offset": 14332,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php83/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 203334401,
+          "end_inode": 203334401,
+          "start_offset": 13957,
+          "end_offset": 14527,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php84/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 1557132,
+          "end_inode": 1557132,
+          "start_offset": 13736,
+          "end_offset": 14306,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php85/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 135048874,
+          "end_inode": 135048874,
+          "start_offset": 13166,
+          "end_offset": 13736,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        }
+      },
+      "payloads": {
+        "themes/default/images_custom/icons/24x24/menu/disastr_log.png": true,
+        "themes/default/images_custom/icons/48x48/menu/disastr_log.png": true,
+        "sources_custom/hooks/systems/addon_registry/disastr.php": true,
+        "sources_custom/hooks/systems/notifications/got_disease.php": true,
+        "adminzone/pages/modules_custom/admin_disastr.php": true,
+        "lang_custom/EN/disastr.ini": true,
+        "sources_custom/hooks/modules/pointstore/disastr.php": true,
+        "sources_custom/hooks/systems/cron/disastr.php": true,
+        "sources_custom/hooks/systems/page_groupings/disastr.php": true,
+        "themes/default/templates_custom/POINTSTORE_DISASTR.tpl": true,
+        "themes/default/templates_custom/POINTSTORE_DISASTR_DISEASES.tpl": true,
+        "uploads/disastr_addon/index.html": true,
+        "data_custom/images/disastr/hazard.jpg": true,
+        "data_custom/images/disastr/hazard.png": true,
+        "data_custom/images/disastr/index.html": true
+      },
+      "syntax": {
+        "82": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/notifications/got_disease.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/notifications/got_disease.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/adminzone/pages/modules_custom/admin_disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/adminzone/pages/modules_custom/admin_disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/modules/pointstore/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/modules/pointstore/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/cron/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/cron/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/page_groupings/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/page_groupings/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-disastr-live-20261207/disastr-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-disastr-live-20261207/disastr-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-disastr-live-20261207/disastr-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-disastr-live-20261207/disastr-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-disastr-live-20261207/disastr-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-disastr-live-20261207/disastr-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "83": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/notifications/got_disease.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/notifications/got_disease.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/adminzone/pages/modules_custom/admin_disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/adminzone/pages/modules_custom/admin_disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/modules/pointstore/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/modules/pointstore/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/cron/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/cron/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/page_groupings/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/page_groupings/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-disastr-live-20261207/disastr-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-disastr-live-20261207/disastr-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-disastr-live-20261207/disastr-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-disastr-live-20261207/disastr-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-disastr-live-20261207/disastr-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-disastr-live-20261207/disastr-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "84": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/notifications/got_disease.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/notifications/got_disease.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/adminzone/pages/modules_custom/admin_disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/adminzone/pages/modules_custom/admin_disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/modules/pointstore/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/modules/pointstore/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/cron/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/cron/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/page_groupings/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/page_groupings/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-disastr-live-20261207/disastr-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-disastr-live-20261207/disastr-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-disastr-live-20261207/disastr-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-disastr-live-20261207/disastr-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-disastr-live-20261207/disastr-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-disastr-live-20261207/disastr-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "85": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/notifications/got_disease.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/notifications/got_disease.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/adminzone/pages/modules_custom/admin_disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/adminzone/pages/modules_custom/admin_disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/modules/pointstore/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/modules/pointstore/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/cron/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/cron/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/page_groupings/disastr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/page_groupings/disastr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-disastr-live-20261207/disastr-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-disastr-live-20261207/disastr-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-disastr-live-20261207/disastr-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-disastr-live-20261207/disastr-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-disastr-live-20261207/disastr-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-disastr-live-20261207/disastr-isolated.php\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "isolated": {
+        "82": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.2.36\",\"mode\":\"fixed\",\"checks\":165,\"cases\":55,\"payload_files\":15,\"diagnostics\":[],\"effects\":\"named in-memory adapters only\"}\n",
+          "stderr": ""
+        },
+        "83": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.3.37\",\"mode\":\"fixed\",\"checks\":165,\"cases\":55,\"payload_files\":15,\"diagnostics\":[],\"effects\":\"named in-memory adapters only\"}\n",
+          "stderr": ""
+        },
+        "84": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.4.28\",\"mode\":\"fixed\",\"checks\":165,\"cases\":55,\"payload_files\":15,\"diagnostics\":[],\"effects\":\"named in-memory adapters only\"}\n",
+          "stderr": ""
+        },
+        "85": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.5.13\",\"mode\":\"fixed\",\"checks\":165,\"cases\":55,\"payload_files\":15,\"diagnostics\":[],\"effects\":\"named in-memory adapters only\"}\n",
+          "stderr": ""
+        }
+      },
+      "alpha27_paths": {
+        "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+        "sources_custom/extended_addon_catalogue.php": true,
+        "sources_custom/extended_catalogue_high_water.php": true,
+        "sources_custom/extended_manifest_verify.php": true,
+        "sources_custom/extended_registry_trust.php": true,
+        "sources_custom/extended_addon_browser.php": true,
+        "sources_custom/extended_registry_admin_review.php": true,
+        "sources/cns_posts_action.php": true,
+        "sources/cns_topics_action.php": true,
+        "sources/cns_topicview.php": true
+      },
+      "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+      "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+      "backup_bytes": 1637333,
+      "timer": "inactive",
+      "probe_sha256": {
+        "disastr-installed.php": "bbe8c39ac8310a797023cef1b322f3a0c3d7b2b579c0df4c25032a0df9111133",
+        "disastr-installed-commandr.php": "39178e0bf2a1eba4ab0bc916d876d94b019d452339f6678e755b29da5abb4f9b",
+        "disastr-isolated.php": "600e8bff5eb58edd3842cc04d3daec6f34b536ec207bc8cac0989d55e5c3c9ff"
+      }
+    },
+    "native": {
+      "82": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "disastr_paused": true,
+          "whitelist_preserved": true,
+          "all_diseases_disabled": true,
+          "points_ledgers_before": true,
+          "native_crud_parent": true,
+          "native_module_version": true,
+          "native_entry_points": true,
+          "native_admin_navigation": true,
+          "native_selection_sick": true,
+          "native_selection_healthy": true,
+          "native_selection_cured": true,
+          "native_selection_immune": true,
+          "native_view_sick": true,
+          "native_edit_fields_sick": true,
+          "native_enabled_form_sick": true,
+          "native_view_healthy": true,
+          "native_edit_fields_healthy": true,
+          "native_enabled_form_healthy": true,
+          "native_view_cured": true,
+          "native_edit_fields_cured": true,
+          "native_enabled_form_cured": true,
+          "native_view_immune": true,
+          "native_edit_fields_immune": true,
+          "native_enabled_form_immune": true,
+          "native_shop_front": true,
+          "native_owned_actor_su": true,
+          "native_sick_cure_offer": true,
+          "native_healthy_immunity_offer": true,
+          "native_cured_can_buy_immunity": true,
+          "native_immune_omitted": true,
+          "purchase_links_emitted_not_followed_263": true,
+          "native_notification_metadata": true,
+          "native_page_grouping": true,
+          "paused_cron_diseases_unchanged": true,
+          "paused_cron_members_unchanged": true,
+          "paused_cron_timestamp_unchanged": true,
+          "points_ledgers_after": true,
+          "only_four_owned_member_rows": true,
+          "seed_preserved_1": true,
+          "seed_preserved_2": true,
+          "seed_preserved_3": true,
+          "seed_preserved_4": true,
+          "seed_preserved_5": true,
+          "seed_preserved_6": true,
+          "seed_preserved_7": true
+        },
+        "fixtures": {
+          "diseases": {
+            "sick": 8,
+            "healthy": 9,
+            "cured": 10,
+            "immune": 11
+          },
+          "member": 7,
+          "member_rows": 4
+        },
+        "points": 1102,
+        "scope": "Installed native module/CRUD fields/views, Point Store read-only sick/healthy/cured/immune projections, metadata and cron paused no-effect gate. No active cron empty-friend/infection branch, notification delivery, purchase/action_done, points charge, upload or real-user mutation. Prior isolated active-cron tests remain separate."
+      },
+      "83": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "disastr_paused": true,
+          "whitelist_preserved": true,
+          "all_diseases_disabled": true,
+          "points_ledgers_before": true,
+          "native_crud_parent": true,
+          "native_module_version": true,
+          "native_entry_points": true,
+          "native_admin_navigation": true,
+          "native_selection_sick": true,
+          "native_selection_healthy": true,
+          "native_selection_cured": true,
+          "native_selection_immune": true,
+          "native_view_sick": true,
+          "native_edit_fields_sick": true,
+          "native_enabled_form_sick": true,
+          "native_view_healthy": true,
+          "native_edit_fields_healthy": true,
+          "native_enabled_form_healthy": true,
+          "native_view_cured": true,
+          "native_edit_fields_cured": true,
+          "native_enabled_form_cured": true,
+          "native_view_immune": true,
+          "native_edit_fields_immune": true,
+          "native_enabled_form_immune": true,
+          "native_shop_front": true,
+          "native_owned_actor_su": true,
+          "native_sick_cure_offer": true,
+          "native_healthy_immunity_offer": true,
+          "native_cured_can_buy_immunity": true,
+          "native_immune_omitted": true,
+          "purchase_links_emitted_not_followed_263": true,
+          "native_notification_metadata": true,
+          "native_page_grouping": true,
+          "paused_cron_diseases_unchanged": true,
+          "paused_cron_members_unchanged": true,
+          "paused_cron_timestamp_unchanged": true,
+          "points_ledgers_after": true,
+          "only_four_owned_member_rows": true,
+          "seed_preserved_1": true,
+          "seed_preserved_2": true,
+          "seed_preserved_3": true,
+          "seed_preserved_4": true,
+          "seed_preserved_5": true,
+          "seed_preserved_6": true,
+          "seed_preserved_7": true
+        },
+        "fixtures": {
+          "diseases": {
+            "sick": 8,
+            "healthy": 9,
+            "cured": 10,
+            "immune": 11
+          },
+          "member": 7,
+          "member_rows": 4
+        },
+        "points": 1102,
+        "scope": "Installed native module/CRUD fields/views, Point Store read-only sick/healthy/cured/immune projections, metadata and cron paused no-effect gate. No active cron empty-friend/infection branch, notification delivery, purchase/action_done, points charge, upload or real-user mutation. Prior isolated active-cron tests remain separate."
+      },
+      "84": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "disastr_paused": true,
+          "whitelist_preserved": true,
+          "all_diseases_disabled": true,
+          "points_ledgers_before": true,
+          "native_crud_parent": true,
+          "native_module_version": true,
+          "native_entry_points": true,
+          "native_admin_navigation": true,
+          "native_selection_sick": true,
+          "native_selection_healthy": true,
+          "native_selection_cured": true,
+          "native_selection_immune": true,
+          "native_view_sick": true,
+          "native_edit_fields_sick": true,
+          "native_enabled_form_sick": true,
+          "native_view_healthy": true,
+          "native_edit_fields_healthy": true,
+          "native_enabled_form_healthy": true,
+          "native_view_cured": true,
+          "native_edit_fields_cured": true,
+          "native_enabled_form_cured": true,
+          "native_view_immune": true,
+          "native_edit_fields_immune": true,
+          "native_enabled_form_immune": true,
+          "native_shop_front": true,
+          "native_owned_actor_su": true,
+          "native_sick_cure_offer": true,
+          "native_healthy_immunity_offer": true,
+          "native_cured_can_buy_immunity": true,
+          "native_immune_omitted": true,
+          "purchase_links_emitted_not_followed_263": true,
+          "native_notification_metadata": true,
+          "native_page_grouping": true,
+          "paused_cron_diseases_unchanged": true,
+          "paused_cron_members_unchanged": true,
+          "paused_cron_timestamp_unchanged": true,
+          "points_ledgers_after": true,
+          "only_four_owned_member_rows": true,
+          "seed_preserved_1": true,
+          "seed_preserved_2": true,
+          "seed_preserved_3": true,
+          "seed_preserved_4": true,
+          "seed_preserved_5": true,
+          "seed_preserved_6": true,
+          "seed_preserved_7": true
+        },
+        "fixtures": {
+          "diseases": {
+            "sick": 8,
+            "healthy": 9,
+            "cured": 10,
+            "immune": 11
+          },
+          "member": 7,
+          "member_rows": 4
+        },
+        "points": 1102,
+        "scope": "Installed native module/CRUD fields/views, Point Store read-only sick/healthy/cured/immune projections, metadata and cron paused no-effect gate. No active cron empty-friend/infection branch, notification delivery, purchase/action_done, points charge, upload or real-user mutation. Prior isolated active-cron tests remain separate."
+      },
+      "85": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "disastr_paused": true,
+          "whitelist_preserved": true,
+          "all_diseases_disabled": true,
+          "points_ledgers_before": true,
+          "native_crud_parent": true,
+          "native_module_version": true,
+          "native_entry_points": true,
+          "native_admin_navigation": true,
+          "native_selection_sick": true,
+          "native_selection_healthy": true,
+          "native_selection_cured": true,
+          "native_selection_immune": true,
+          "native_view_sick": true,
+          "native_edit_fields_sick": true,
+          "native_enabled_form_sick": true,
+          "native_view_healthy": true,
+          "native_edit_fields_healthy": true,
+          "native_enabled_form_healthy": true,
+          "native_view_cured": true,
+          "native_edit_fields_cured": true,
+          "native_enabled_form_cured": true,
+          "native_view_immune": true,
+          "native_edit_fields_immune": true,
+          "native_enabled_form_immune": true,
+          "native_shop_front": true,
+          "native_owned_actor_su": true,
+          "native_sick_cure_offer": true,
+          "native_healthy_immunity_offer": true,
+          "native_cured_can_buy_immunity": true,
+          "native_immune_omitted": true,
+          "purchase_links_emitted_not_followed_263": true,
+          "native_notification_metadata": true,
+          "native_page_grouping": true,
+          "paused_cron_diseases_unchanged": true,
+          "paused_cron_members_unchanged": true,
+          "paused_cron_timestamp_unchanged": true,
+          "points_ledgers_after": true,
+          "only_four_owned_member_rows": true,
+          "seed_preserved_1": true,
+          "seed_preserved_2": true,
+          "seed_preserved_3": true,
+          "seed_preserved_4": true,
+          "seed_preserved_5": true,
+          "seed_preserved_6": true,
+          "seed_preserved_7": true
+        },
+        "fixtures": {
+          "diseases": {
+            "sick": 8,
+            "healthy": 9,
+            "cured": 10,
+            "immune": 11
+          },
+          "member": 7,
+          "member_rows": 4
+        },
+        "points": 1102,
+        "scope": "Installed native module/CRUD fields/views, Point Store read-only sick/healthy/cured/immune projections, metadata and cron paused no-effect gate. No active cron empty-friend/infection branch, notification delivery, purchase/action_done, points charge, upload or real-user mutation. Prior isolated active-cron tests remain separate."
+      }
+    }
+  },
+  "limits": [
+    "Native active infection/empty-friend cron branch and notification delivery were not executed. Cron native checks cover only future-timestamp no-effect gate. Separate isolated fixtures use named in-memory adapters.",
+    "No purchase/action_done request, points charge, live disease release, notification dispatch, upload or real-user mutation. Stateful GET purchase links warrant source-only CSRF review #263; not an exploit confirmation.",
+    "Commandr early XML/CSP and cookie-padding test transport work around #261; production remains unfixed.",
+    "Strict diagnostics begin after CMS bootstrap in native probes. Browser observations and complete watched logs are additional bounded coverage, not full security/gameplay certification."
+  ],
+  "harness_corrections": [
+    "Initial private seed-metadata save produced a PermissionDenied warning because the directory was root-owned. Ownership corrected before final matrix; known warning retained although absent from watched logs.",
+    "Initial caught RuntimeExceptions expected an admin_disastr URL in Commandr navigation context and incorrectly expected cured-without-immunity to be omitted. Assertions corrected to actual translated Add/Edit labels and cured immunity offer; initial reports retained/excluded. No production behavior changed."
+  ],
+  "retained": {
+    "member": 7,
+    "diseases": {
+      "sick": 8,
+      "healthy": 9,
+      "cured": 10,
+      "immune": 11
+    },
+    "diseases_enabled": 0,
+    "member_disease_rows": 4,
+    "points": 1102,
+    "private": "/home/composr/w15-disastr-live-20261207",
+    "root_backup_logs": "/root/composr-disastr-live-20261207",
+    "original_last_disastr_time": null,
+    "resting_last_disastr_time": "2147483647",
+    "notes": "Keep addon and owned fixtures; all 11 diseases disabled, both random cron tasks paused. No real-user records changed."
+  },
+  "next": "downloads_carousel #146; inspect current #145 visibility/validation follow-up",
+  "overall": "W15/R05/R06/W16 incomplete; #144 stays open for native active-cron coverage; #263 source-only purchase CSRF review open; #141/#136 consolidated Hub refresh/retest; #260/#113 consolidated Core release/retest; #261 unfixed.",
+  "log_interpretation": "Complete seven-log interval from before installation/preparation through PHP restoration. No PHP diagnostic lines in watched files; one Apache AH02454/AH01079 connection-refused backend pair at Dec 7 16:22:19 server time, Commandr referrer; not silently counted as clean. FPM lifecycle notices retained. Known initial seed-report ownership warning occurred in Commandr and is retained separately despite no watched-log entry."
+}

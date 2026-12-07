@@ -1332,18 +1332,21 @@
         "disastr": {
           "issue": 144,
           "evidence": "php-w15-disastr-2026-11-30.json",
-          "status": "bounded_isolated_and_core_parent_load_php_pass_with_cron_fix",
+          "status": "bounded_installed_read_only_php_pass_active_cron_native_pending",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 1,
-          "publication": "Reviewed entry54 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
-          "limits": "Direct-source CLI cron/shop/install/upgrade/admin/navigation/notification checks use named in-memory database, points, notification, upload, language, URL and UI adapters. Actual Core CRUD/notification parent sources are loaded in a separate declaration/metadata probe without initialization. No live disease release, real points charges, messages, uploads or user rows changed. Native CMS class/Tempcode probe prepared but blocked before bootstrap by OS site-directory permissions; noninteractive service-account sudo requires a password and the existing Webmin Command Shell is unresponsive. No installed addon, actual CMS bootstrap/templates, SQL, cron scheduling, FPM/browser/HTTP/permissions or full gameplay/security acceptance.",
-          "native_CMS_status": "blocked_before_bootstrap_not_an_addon_failure"
+          "publication": "All 15 installed pilot payloads match reviewed source. Existing cron correction already published; no new source change or Hub publication in this batch.",
+          "limits": "Native CRUD/module/selection/view/edit fields, read-only sick/healthy/cured/immune Point Store projections, metadata and paused cron no-effect gate pass PHP8.2-8.5. Active cron empty-friend/infection and notification delivery are isolated-adapter coverage only; #144 stays open for native coverage. No purchase/action_done/charge/upload/disease release/real-user mutation. GET purchase link CSRF review #263 is source-only. Commandr #261 early-header test transport remains a workaround.",
+          "native_CMS_status": "192_strict_native_FPM_checks_and_eight_browser_pages_pass",
+          "installed_evidence": "php-w15-disastr-installed-2026-12-07.json",
+          "security_followup": 263,
+          "issue_remains_open": true
         },
         "downloads_carousel": {
           "issue": 146,
@@ -2247,7 +2250,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue disastr installed prerequisites/currentissue. DirectoryProtect143 boundedrealHTTPpass60Guestrequests/224checks,76nativepermissions-integritychecks/4adminbrowserreads;sourceunchanged/twopayloadsmatch. ContentLengthabsentlimitation,legacyGETsuppressionretained,knownreportownershipwarningcorrected/documented. Bothsevenlogwindowscomplete/noPHPdiagnosticlineswatched;PHP8.2restored/siteclosed/Bantrpaused/protectedpaths/whitelist/roothtaccessverified. Retainownfolder/files/pages/rewrite.141/136awaitconsolidatedHubrefresh;260/Bantr113awaitCorerelease;overallincomplete/inventory118complete1044772unchanged.",
+      "next_audit_step": "Continue downloads_carousel #146 installed prerequisites/current source and #145 visibility/validation follow-up. Disastr read-only installed pass:192 native checks/eight browser pages/660 isolated assertions,36 syntax passes. #144 remains open for native active-cron coverage; #263 purchase-link CSRF review open. PHP8.2 restored, site closed, Bantr and Disastr paused2147483647; all11 diseases disabled/four owned member7 rows/points1102 retained. Seven complete log windows,zero PHP diagnostic lines,one Apache backend refusal pair; known initial ownership warning and corrected harness assertions retained. All15 payloads/seven guards/three alpha27 cache originals/whitelist verified. No source fix/Hub republish/release; overall incomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2282,7 +2285,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "disastr"
+      "installed_acceptance_next_addon": "downloads_carousel"
     },
     {
       "id": "W16",
