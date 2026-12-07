@@ -1369,17 +1369,19 @@
         "downloads_followup_email": {
           "issue": 147,
           "evidence": "php-w15-downloads-followup-email-2026-11-30.json",
-          "status": "bounded_isolated_and_core_parent_load_php_pass_with_cron_fix",
+          "status": "bounded_installed_native_cron_php_pass_delivery_disabled",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 1,
-          "publication": "Reviewed entry56 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
-          "limits": "Direct-source CLI cron/registry/notification fixtures use named in-memory database, member, language, URL, template, preference and mail-delivery adapters. Template fallback failures are reproduced by a named missing-template adapter, not the actual CMS compiler. Separate declaration/metadata probe loads the actual Core Hook_Notification parent without initialization. Native CMS/Tempcode/FPM/site access remains unavailable under the current terminal account; no installed acceptance or actual SMTP/private-topic/push dispatch, database query/schedule execution, live preferences/lockdown/category filtering/authorization or full security claim. All outgoing notices and watermark writes captured; no messages sent or site/user data/settings changed. Existing aggregate blank-category dispatch and recipient SQL retained as non-PHP behavior."
+          "publication": "All six installed signed-pilot payloads match reviewed source including the published cron corrections. No new source change/Hub publication.",
+          "limits": "Actual installed cron SQL/missing rows/default templates/counts/watermark paths passPHP8.2-8.5 with native NOTIFICATIONS_ON=false delivery gate. Request-local due/debug cache values are adapters; persistent pause never made due,native currenttimewritefinallyrestoredfuture.204strictnativechecks/12duecases/4pausedcalls/fourstaticcapturedmessagepreviews. No SMTP/PT/push/dispatcher/preferences/categorypolicy/fullsecurity acceptance. Customtemplatecombinations separate1024isolatedassertions/204cases;24syntaxpasses. Allownedloggingrows/member7 only,unrelatednotification/content/PT/ledgerhashesunchanged. Existingaggregateblankcategorysemanticsretained.",
+          "installed_evidence": "php-w15-downloads-followup-installed-2026-12-07.json",
+          "native_CMS_status": "204_strict_native_FPM_checks_12_due_cron_cases_four_static_previews"
         },
         "ebay_store": {
           "issue": 148,
@@ -2252,7 +2254,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue downloads_followup_email147 prerequisites/no-delivery plan. DownloadsCarousel146 bounded installed PHP pass:120nativechecks/28rendercontexts/fourlivebrowserpages,3504separateisolatedassertions/20syntaxpasses. #145 owned Guest SU confirms draft/restricted metadata rendering despite nativecategorydenial; issue remainsopen/no anonymousHTTP-filebypass claim. Native miniblock destrictify suppresses notice/deprecated; strictisolatedcoverage separate. InitialCRLFextractorfailuresretained/correctedprivatecopy only. PHP8.2restored/siteclosed/Bantr+Disastrpaused/all11diseasesdisabled/points1102;fixtures/dependencies retained. Sevencompletewindows zeroPHPdiagnosticlines,Apache4unknownscript+4backendfailurepairs retained. No sourcefix/release/Hubrepublish;overallincomplete.",
+      "next_audit_step": "Continue ebay_store148 prerequisites/no-provider-request plan. DownloadsFollowup147 bounded installed native cron PHP pass:204strictFPMchecks/12duecases/4pausedcalls/fourstaticpreviews;1024separateisolatedassertions,24syntaxpasses. Native delivery-disable gate prevents dispatcher/SMTP/PT/push; request-local due/debug adapters and native watermark restoration explicit. Allsixpublishedpayloadsmatch; no sourcefix/release/Hubrepublish. PHP8.2restored/siteclosed/Bantr+Disastr+Followuppaused2147483647/debugabsent/points1102/all11diseasesdisabled. Threeownedlogrows/fixtures/addonretained;8tablehashesunchanged. SevencompletewindowszeroPHPdiagnosticlines,oneApachebackendpairretained;overallincomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2287,7 +2289,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "downloads_followup_email"
+      "installed_acceptance_next_addon": "ebay_store"
     },
     {
       "id": "W16",
