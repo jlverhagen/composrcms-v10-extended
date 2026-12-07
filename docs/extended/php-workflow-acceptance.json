@@ -1252,18 +1252,21 @@
         "crosswordr": {
           "issue": 137,
           "evidence": "php-w15-crosswordr-2026-11-30.json",
-          "status": "bounded_isolated_php_pass_with_three_source_fixes",
+          "status": "bounded_installed_native_php_pass_no_new_source_change",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 3,
-          "publication": "Queued reviewed entry50; Hub main/audit synchronized, full candidate verified. No release published; alpha.26 unchanged.",
-          "limits": "Direct-source CLI generator/grid/cell/registry and cached miniblock checks with named synthetic forum/meta/cache/CMS adapters. No addon installation, native CMS bootstrap/Tempcode/database/FPM, browser puzzle interaction, live username pool/cache/authorization or full puzzle-generation quality acceptance. Unused legacy client is not runtime-tested: missing XML/HTTP helpers and obsolete generator API tracked separately in #138. No new apparent security issue established; not a security certification.",
-          "legacy_client_followup": 138
+          "publication": "alpha101 signed native install; all11payloads match; no new release/Hub republish",
+          "limits": "Native pool54strings, one-word generator, boundary/empty/default paths, actual cold/warm cache/miniblock and compiledCSS across8.2–8.5. Four private pages/eight uncached renders show static grid/clue/staffnotice. No browser cache-stability or default15-word/fullquality/ordinarylogin/fullsecurity claim. No new production fix. Legacyclient138 unloaded/unfixed;261earlyXMLtestonly.",
+          "legacy_client_followup": 138,
+          "installed_evidence": "php-w15-crosswordr-installed-2026-12-07.json",
+          "installed_native_checks": 160,
+          "installed_browser_observations": 8
         },
         "custom_ratings": {
           "issue": 139,
@@ -2231,7 +2234,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue crosswordr installed prerequisites (#137; legacy client138 separate). Content OOP API136 found native setter cf_id/id contract mismatch; candidate252FPM checks across8.2–8.5 pass, corrected isolated220 separate. Source fix pushed, original alpha101 payload restored; queue consolidated Hub refresh/retest, keep136open. Preserve fixtures/addons/realdata/restrictedwhitelist/Bantrpause. Core260/Bantr113 await consolidated Core release/retest;261/262/123open. Inventory118complete,Hub104/4772unchanged;overallacceptanceincomplete.",
+      "next_audit_step": "Continue custom_ratings installed prerequisites (#139; loader-order140 separate). Crosswordr137 bounded installed pass160native/eightuncachedbrowser observations;11payloadsmatch,36syntaxpasses,sevencompletelogs/zeroPHPdiagnostics. PHP8.2restored/siteclosed/Bantrpaused/guards/cacheoriginals/whitelistpreserved. No new sourcefix/release. Retain allfixtures/addons/realdata. ContentOOP136 awaits consolidated Hub refresh/retest;Core260/Bantr113 await consolidated Core release/retest;261/262/123/133/138open. Inventory118complete/Hub1044772unchanged;overallacceptanceincomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2266,7 +2269,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "crosswordr"
+      "installed_acceptance_next_addon": "custom_ratings"
     },
     {
       "id": "W16",

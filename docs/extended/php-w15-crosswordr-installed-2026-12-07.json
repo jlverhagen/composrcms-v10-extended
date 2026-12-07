@@ -1,0 +1,694 @@
+{
+  "addon": "crosswordr",
+  "issue": 137,
+  "date": "2026-12-07",
+  "core_base": "eaf90dadf0d7b1cff0557e14d720ae4907b40e27",
+  "hub_base": "336a2a2d3b789ac1eb538f22f299b1f47a52fd6f",
+  "status": "bounded_installed_php_pass_no_new_production_fix",
+  "installation": {
+    "source": "Signed extended-github-pilot alpha101 native download/review/stock install",
+    "payloads": 11,
+    "all_match_reviewed_source": true,
+    "preexisting_payloads": 0,
+    "backup": "Private supported Virtualmin MySQL archive; tar listing readable",
+    "backup_bytes": 1648132
+  },
+  "counts": {
+    "strict_native_fpm_checks_per_runtime": 40,
+    "strict_native_fpm_checks_total": 160,
+    "browser_page_observations": 8,
+    "production_syntax_passes": 28,
+    "probe_syntax_passes": 8
+  },
+  "scope": [
+    "Actual installed generator loading and native forum/top-poster plus SEO keyword translation pool, 54 strings on each runtime",
+    "One-word generation from actual pool; four separately identified owned single-word size fixtures; empty pool/XML, edge/reference-sentinel/default argument paths",
+    "Native miniblock cold/warm cache reads/writes and byte-identical warm output; compiled CSS file exists and contains native selector",
+    "Four private adminzone Comcode pages, two normal uncached renders per runtime; visible grid/clues/staff notice and actual CSS colour",
+    "Keyword/catalogue row hashes preserved in each native probe; no member/content writes except new owned private pages and cache entries"
+  ],
+  "limitations": [
+    "One-word/minimal demo scope only; no default15-word generation or general puzzle quality/difficulty/large-grid/performance acceptance.",
+    "Browser pages explicitly set cache=0; both observations regenerate puzzles, which may differ. No browser cached-puzzle stability claim. Native direct miniblock independently verifies cold/warm equality.",
+    "No interactive answer form exists in this addon; no contest/reply/points/rating submission performed.",
+    "Legacy client #138 remains open and unloaded; its syntax pass does not establish missing XML/HTTP helper or obsolete generator API compatibility.",
+    "No ordinary login/guest/public-page authorization, full security/CSRF/concurrency, external request, multilingual-byte correctness, uninstall or restore rehearsal.",
+    "Native strict handler starts after CMS bootstrap. Early XML/CSP test adapter does not fix production Commandr #261.",
+    "Initial PHP8.2 probe used a weaker CSS-path assertion; it passed, then was superseded using a new owned cache identifier and real compiled-file/selector check. Initial report retained privately and excluded from final160 total.",
+    "One browser DOM-inspection call had a JavaScript syntax error before execution; corrected read-only inspection, no page mutation or navigation timeout.",
+    "Do not publish generated word/clue/answer strings; reports contain counts/hashes only. Staff notice string is escaped by native attach_message, no new apparent security finding established."
+  ],
+  "browser_observations": [
+    {
+      "php_family": "82",
+      "observation": "first_uncached_render",
+      "clue_rows": 2,
+      "css_colour": "rgb(238, 238, 238)",
+      "grids": 1,
+      "inputs": 0,
+      "letter_cells": 7,
+      "staff_notice": true,
+      "title": "W15 private Crosswordr PHP 8.2 – News Site",
+      "visible": true
+    },
+    {
+      "php_family": "82",
+      "observation": "second_uncached_render",
+      "clue_rows": 2,
+      "css_colour": "rgb(238, 238, 238)",
+      "grids": 1,
+      "inputs": 0,
+      "letter_cells": 7,
+      "staff_notice": true,
+      "title": "W15 private Crosswordr PHP 8.2 – News Site",
+      "visible": true
+    },
+    {
+      "php_family": "83",
+      "observation": "first_uncached_render",
+      "clue_rows": 2,
+      "css_colour": "rgb(238, 238, 238)",
+      "grids": 1,
+      "inputs": 0,
+      "letter_cells": 7,
+      "staff_notice": true,
+      "title": "W15 private Crosswordr PHP 8.3 – News Site",
+      "visible": true
+    },
+    {
+      "php_family": "83",
+      "observation": "second_uncached_render",
+      "clue_rows": 2,
+      "css_colour": "rgb(238, 238, 238)",
+      "grids": 1,
+      "inputs": 0,
+      "letter_cells": 12,
+      "staff_notice": true,
+      "title": "W15 private Crosswordr PHP 8.3 – News Site",
+      "visible": true
+    },
+    {
+      "php_family": "84",
+      "observation": "first_uncached_render",
+      "clue_rows": 2,
+      "css_colour": "rgb(238, 238, 238)",
+      "grids": 1,
+      "inputs": 0,
+      "letter_cells": 3,
+      "staff_notice": true,
+      "title": "W15 private Crosswordr PHP 8.4 – News Site",
+      "visible": true
+    },
+    {
+      "php_family": "84",
+      "observation": "second_uncached_render",
+      "clue_rows": 2,
+      "css_colour": "rgb(238, 238, 238)",
+      "grids": 1,
+      "inputs": 0,
+      "letter_cells": 9,
+      "staff_notice": true,
+      "title": "W15 private Crosswordr PHP 8.4 – News Site",
+      "visible": true
+    },
+    {
+      "php_family": "85",
+      "observation": "first_uncached_render",
+      "clue_rows": 2,
+      "css_colour": "rgb(238, 238, 238)",
+      "grids": 1,
+      "inputs": 0,
+      "letter_cells": 6,
+      "staff_notice": true,
+      "title": "W15 private Crosswordr PHP 8.5 – News Site",
+      "visible": true
+    },
+    {
+      "php_family": "85",
+      "observation": "second_uncached_render",
+      "clue_rows": 2,
+      "css_colour": "rgb(238, 238, 238)",
+      "grids": 1,
+      "inputs": 0,
+      "letter_cells": 6,
+      "staff_notice": true,
+      "title": "W15 private Crosswordr PHP 8.5 – News Site",
+      "visible": true
+    }
+  ],
+  "live_final": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "closed": "1",
+    "bantr_pause": "2147483647",
+    "addon_and_private_fixtures_retained": true
+  },
+  "reports": {
+    "run-php82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "addon_registered": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "whitelist_preserved": true,
+        "native_pool_populated": true,
+        "native_pool_all_strings": true,
+        "native_generation_result": true,
+        "native_generated_one_word": true,
+        "native_generated_grid": true,
+        "owned_single_word_3": true,
+        "owned_word_count_3": true,
+        "owned_grid_html_3": true,
+        "owned_single_word_5": true,
+        "owned_word_count_5": true,
+        "owned_grid_html_5": true,
+        "owned_single_word_9": true,
+        "owned_word_count_9": true,
+        "owned_grid_html_9": true,
+        "owned_single_word_15": true,
+        "owned_word_count_15": true,
+        "owned_grid_html_15": true,
+        "empty_pool_graceful": true,
+        "empty_xml": true,
+        "edge_word": true,
+        "empty_grid_reference_sentinel": true,
+        "default_random_position": true,
+        "default_grid_html": true,
+        "owned_native_cache_initially_absent": true,
+        "native_miniblock_cold_clues": true,
+        "native_miniblock_cold_grid": true,
+        "native_cache_written": true,
+        "native_cache_one_word": true,
+        "native_warm_output_equal": true,
+        "native_warm_cache_equal": true,
+        "native_css_queued": true,
+        "native_css_enforced": true,
+        "owned_page_new_or_exact": true,
+        "owned_page_exact": true,
+        "keyword_catalogue_rows_preserved": true,
+        "legacy_client_not_loaded": true
+      },
+      "native_pool_count": 54,
+      "native_generator_success": true,
+      "cache_identifier": "w15_crossword_1207_verified_php82_15_15_1",
+      "cache_value_sha256": "c12fe1b5b9513881e1c7737b643d8690324143c67671359d69a6d286bd26434c",
+      "miniblock_html_sha256": "f38816a2eb523c8687054b92b333a11d29af87e4794d91d986a34ed6babfd51b",
+      "page": "w15_crossword_1207_php82",
+      "page_sha256": "8009f1fbee2e0ae4d1ed8bc04754258f83976c8556689daa14534dbad52111d4",
+      "scope": "Native forum/keyword word pool, generator and boundary cases, actual cold/warm cache and installed miniblock; owned synthetic single-word cases identified separately. No source/CMS/cache adapters, member writes or legacy client invocation. Private browser page tested separately."
+    },
+    "run-php83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "addon_registered": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "whitelist_preserved": true,
+        "native_pool_populated": true,
+        "native_pool_all_strings": true,
+        "native_generation_result": true,
+        "native_generated_one_word": true,
+        "native_generated_grid": true,
+        "owned_single_word_3": true,
+        "owned_word_count_3": true,
+        "owned_grid_html_3": true,
+        "owned_single_word_5": true,
+        "owned_word_count_5": true,
+        "owned_grid_html_5": true,
+        "owned_single_word_9": true,
+        "owned_word_count_9": true,
+        "owned_grid_html_9": true,
+        "owned_single_word_15": true,
+        "owned_word_count_15": true,
+        "owned_grid_html_15": true,
+        "empty_pool_graceful": true,
+        "empty_xml": true,
+        "edge_word": true,
+        "empty_grid_reference_sentinel": true,
+        "default_random_position": true,
+        "default_grid_html": true,
+        "owned_native_cache_initially_absent": true,
+        "native_miniblock_cold_clues": true,
+        "native_miniblock_cold_grid": true,
+        "native_cache_written": true,
+        "native_cache_one_word": true,
+        "native_warm_output_equal": true,
+        "native_warm_cache_equal": true,
+        "native_css_queued": true,
+        "native_css_enforced": true,
+        "owned_page_new_or_exact": true,
+        "owned_page_exact": true,
+        "keyword_catalogue_rows_preserved": true,
+        "legacy_client_not_loaded": true
+      },
+      "native_pool_count": 54,
+      "native_generator_success": true,
+      "cache_identifier": "w15_crossword_1207_verified_php83_15_15_1",
+      "cache_value_sha256": "c12fe1b5b9513881e1c7737b643d8690324143c67671359d69a6d286bd26434c",
+      "miniblock_html_sha256": "f38816a2eb523c8687054b92b333a11d29af87e4794d91d986a34ed6babfd51b",
+      "page": "w15_crossword_1207_php83",
+      "page_sha256": "615351224e66c88065ee1131de663b28d015504ff27bed03fdb98442fb3610e0",
+      "scope": "Native forum/keyword word pool, generator and boundary cases, actual cold/warm cache and installed miniblock; owned synthetic single-word cases identified separately. No source/CMS/cache adapters, member writes or legacy client invocation. Private browser page tested separately."
+    },
+    "run-php84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "addon_registered": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "whitelist_preserved": true,
+        "native_pool_populated": true,
+        "native_pool_all_strings": true,
+        "native_generation_result": true,
+        "native_generated_one_word": true,
+        "native_generated_grid": true,
+        "owned_single_word_3": true,
+        "owned_word_count_3": true,
+        "owned_grid_html_3": true,
+        "owned_single_word_5": true,
+        "owned_word_count_5": true,
+        "owned_grid_html_5": true,
+        "owned_single_word_9": true,
+        "owned_word_count_9": true,
+        "owned_grid_html_9": true,
+        "owned_single_word_15": true,
+        "owned_word_count_15": true,
+        "owned_grid_html_15": true,
+        "empty_pool_graceful": true,
+        "empty_xml": true,
+        "edge_word": true,
+        "empty_grid_reference_sentinel": true,
+        "default_random_position": true,
+        "default_grid_html": true,
+        "owned_native_cache_initially_absent": true,
+        "native_miniblock_cold_clues": true,
+        "native_miniblock_cold_grid": true,
+        "native_cache_written": true,
+        "native_cache_one_word": true,
+        "native_warm_output_equal": true,
+        "native_warm_cache_equal": true,
+        "native_css_queued": true,
+        "native_css_enforced": true,
+        "owned_page_new_or_exact": true,
+        "owned_page_exact": true,
+        "keyword_catalogue_rows_preserved": true,
+        "legacy_client_not_loaded": true
+      },
+      "native_pool_count": 54,
+      "native_generator_success": true,
+      "cache_identifier": "w15_crossword_1207_verified_php84_15_15_1",
+      "cache_value_sha256": "c12fe1b5b9513881e1c7737b643d8690324143c67671359d69a6d286bd26434c",
+      "miniblock_html_sha256": "f38816a2eb523c8687054b92b333a11d29af87e4794d91d986a34ed6babfd51b",
+      "page": "w15_crossword_1207_php84",
+      "page_sha256": "dcbcddf80457e8fbaed712799cb0cd174c41cb335dfddbe7745c30b134f77eff",
+      "scope": "Native forum/keyword word pool, generator and boundary cases, actual cold/warm cache and installed miniblock; owned synthetic single-word cases identified separately. No source/CMS/cache adapters, member writes or legacy client invocation. Private browser page tested separately."
+    },
+    "run-php85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "addon_registered": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "whitelist_preserved": true,
+        "native_pool_populated": true,
+        "native_pool_all_strings": true,
+        "native_generation_result": true,
+        "native_generated_one_word": true,
+        "native_generated_grid": true,
+        "owned_single_word_3": true,
+        "owned_word_count_3": true,
+        "owned_grid_html_3": true,
+        "owned_single_word_5": true,
+        "owned_word_count_5": true,
+        "owned_grid_html_5": true,
+        "owned_single_word_9": true,
+        "owned_word_count_9": true,
+        "owned_grid_html_9": true,
+        "owned_single_word_15": true,
+        "owned_word_count_15": true,
+        "owned_grid_html_15": true,
+        "empty_pool_graceful": true,
+        "empty_xml": true,
+        "edge_word": true,
+        "empty_grid_reference_sentinel": true,
+        "default_random_position": true,
+        "default_grid_html": true,
+        "owned_native_cache_initially_absent": true,
+        "native_miniblock_cold_clues": true,
+        "native_miniblock_cold_grid": true,
+        "native_cache_written": true,
+        "native_cache_one_word": true,
+        "native_warm_output_equal": true,
+        "native_warm_cache_equal": true,
+        "native_css_queued": true,
+        "native_css_enforced": true,
+        "owned_page_new_or_exact": true,
+        "owned_page_exact": true,
+        "keyword_catalogue_rows_preserved": true,
+        "legacy_client_not_loaded": true
+      },
+      "native_pool_count": 54,
+      "native_generator_success": true,
+      "cache_identifier": "w15_crossword_1207_verified_php85_15_15_1",
+      "cache_value_sha256": "c12fe1b5b9513881e1c7737b643d8690324143c67671359d69a6d286bd26434c",
+      "miniblock_html_sha256": "f38816a2eb523c8687054b92b333a11d29af87e4794d91d986a34ed6babfd51b",
+      "page": "w15_crossword_1207_php85",
+      "page_sha256": "7a34a2c73d207e2d99426f8f574649e81afaac376efb83297f604a9ea04757af",
+      "scope": "Native forum/keyword word pool, generator and boundary cases, actual cold/warm cache and installed miniblock; owned synthetic single-word cases identified separately. No source/CMS/cache adapters, member writes or legacy client invocation. Private browser page tested separately."
+    },
+    "audit-metrics": {
+      "start_epoch": 1796656169.3963668,
+      "end_epoch": 1796656914.5679748,
+      "preexisting_payloads": [],
+      "logs": {
+        "/home/composr/public_html/data_custom/errorlog.php": {
+          "complete": true,
+          "start_offset": 5392,
+          "end_offset": 5392,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/php_log": {
+          "complete": true,
+          "start_offset": 0,
+          "end_offset": 0,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/error_log": {
+          "complete": true,
+          "start_offset": 9628,
+          "end_offset": 9628,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php82/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 10886,
+          "end_offset": 11456,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php83/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 11677,
+          "end_offset": 12247,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php84/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 11456,
+          "end_offset": 12026,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php85/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 10886,
+          "end_offset": 11456,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        }
+      },
+      "backup_bytes": 1648132,
+      "payloads": {
+        "sources_custom/hooks/systems/addon_registry/crosswordr.php": true,
+        "sources_custom/php-crossword/index.html": true,
+        "sources_custom/php-crossword/COPYING": true,
+        "sources_custom/php-crossword/php_crossword.class.php": true,
+        "sources_custom/php-crossword/php_crossword_cell.class.php": true,
+        "sources_custom/php-crossword/php_crossword_client.class.php": true,
+        "sources_custom/php-crossword/php_crossword_grid.class.php": true,
+        "sources_custom/php-crossword/php_crossword_word.class.php": true,
+        "sources_custom/miniblocks/main_crossword.php": true,
+        "themes/default/css_custom/crossword.css": true,
+        "sources_custom/php-crossword/.htaccess": true
+      },
+      "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+      "alpha27_paths": {
+        "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+        "sources_custom/extended_addon_catalogue.php": true,
+        "sources_custom/extended_catalogue_high_water.php": true,
+        "sources_custom/extended_manifest_verify.php": true,
+        "sources_custom/extended_registry_trust.php": true,
+        "sources_custom/extended_addon_browser.php": true,
+        "sources_custom/extended_registry_admin_review.php": true,
+        "sources/cns_posts_action.php": true,
+        "sources/cns_topics_action.php": true,
+        "sources/cns_topicview.php": true
+      },
+      "timer": "inactive",
+      "syntax": {
+        "82": [
+          {
+            "file": "sources_custom/hooks/systems/addon_registry/crosswordr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/crosswordr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_cell.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_cell.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_client.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_client.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_grid.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_grid.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_word.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_word.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/miniblocks/main_crossword.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/miniblocks/main_crossword.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "crosswordr-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-crossword-live-20261207/crosswordr-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "crosswordr-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-crossword-live-20261207/crosswordr-installed-commandr.php\n",
+            "stderr": ""
+          }
+        ],
+        "83": [
+          {
+            "file": "sources_custom/hooks/systems/addon_registry/crosswordr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/crosswordr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_cell.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_cell.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_client.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_client.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_grid.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_grid.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_word.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_word.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/miniblocks/main_crossword.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/miniblocks/main_crossword.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "crosswordr-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-crossword-live-20261207/crosswordr-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "crosswordr-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-crossword-live-20261207/crosswordr-installed-commandr.php\n",
+            "stderr": ""
+          }
+        ],
+        "84": [
+          {
+            "file": "sources_custom/hooks/systems/addon_registry/crosswordr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/crosswordr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_cell.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_cell.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_client.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_client.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_grid.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_grid.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_word.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_word.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/miniblocks/main_crossword.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/miniblocks/main_crossword.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "crosswordr-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-crossword-live-20261207/crosswordr-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "crosswordr-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-crossword-live-20261207/crosswordr-installed-commandr.php\n",
+            "stderr": ""
+          }
+        ],
+        "85": [
+          {
+            "file": "sources_custom/hooks/systems/addon_registry/crosswordr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/crosswordr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_cell.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_cell.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_client.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_client.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_grid.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_grid.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/php-crossword/php_crossword_word.class.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/php-crossword/php_crossword_word.class.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/miniblocks/main_crossword.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/miniblocks/main_crossword.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "crosswordr-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-crossword-live-20261207/crosswordr-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "crosswordr-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-crossword-live-20261207/crosswordr-installed-commandr.php\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "probe_sha256": {
+        "crosswordr-installed.php": "006fa5df3507d8e38152aa10924f7503b3ff12da6c7283e6f3f22cf8eeb913a1",
+        "crosswordr-installed-commandr.php": "7fae15fa145a52d30595283281576874d71a5ba11bc740d7e683d4ba956c3477"
+      }
+    }
+  },
+  "next": "custom_ratings #139 installed prerequisites; loader/configuration-order follow-up #140 remains separate",
+  "overall": "W15/R05/R06/W16 incomplete. Core260/Bantr113 need consolidated Core release/retest; Content OOP API136 fix needs consolidated Hub publication/retest;261/262/123/133 remain open. Inventory104/4772 and118 hooks unchanged."
+}
