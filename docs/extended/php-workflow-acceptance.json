@@ -1352,17 +1352,19 @@
           "issue": 146,
           "security_followup": 145,
           "evidence": "php-w15-downloads-carousel-2026-11-30.json",
-          "status": "bounded_isolated_and_actual_core_helper_php_pass_no_source_change",
+          "status": "bounded_installed_php_pass_with_metadata_visibility_finding",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "Reviewed entry55 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
-          "limits": "Direct-source CLI miniblock/registry fixtures use named in-memory CMS/database/selectcode/URL/language/UI/image services. Selected actual Core render_download_box and do_image_thumb bodies are extracted/renamed and executed with synthetic download/rating/licence rows and fixture templates. No actual Tempcode compiler or Core initialization, installed addon/CMS/FPM/browser/JavaScript/animation, SQL/category-permission enforcement, remote image access, thumbnail generation or filesystem/database/user writes. Native CMS route remains unavailable to the current terminal account; not retried or claimed passed here. Existing galleries-off/no-image empty display retained. Visibility/validation follow-up #145 is source-only, no live exposure established; no exclusion."
+          "publication": "All three installed signed-pilot payloads match reviewed source. No production source change or new Hub publication.",
+          "limits": "Native do_block/SQL/selectcode/Tempcode/download-box/thumbnail pass-through on PHP8.2-8.5;120checks/28render contexts,four live browser pages initialized/localimages/emptyconsole. CMS destrictify suppresses native notice/deprecation reporting; separate3504strictisolatedassertions use adapters/extractedhelperbodies/privateCRLFnormalization. #145 owned Guest SU reproduces draft/restricted metadata despite categorydenial; not anonymousHTTP/fileauthorization certification. No thumbnailgeneration/download/upload/editorPOST/notification/indexing/charge; no JSscroll/accessibility acceptance. #145 remainsopen.",
+          "installed_evidence": "php-w15-downloads-carousel-installed-2026-12-07.json",
+          "native_CMS_status": "120_native_checks_28_render_contexts_four_live_browser_pages"
         },
         "downloads_followup_email": {
           "issue": 147,
@@ -2250,7 +2252,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue downloads_carousel #146 installed prerequisites/current source and #145 visibility/validation follow-up. Disastr read-only installed pass:192 native checks/eight browser pages/660 isolated assertions,36 syntax passes. #144 remains open for native active-cron coverage; #263 purchase-link CSRF review open. PHP8.2 restored, site closed, Bantr and Disastr paused2147483647; all11 diseases disabled/four owned member7 rows/points1102 retained. Seven complete log windows,zero PHP diagnostic lines,one Apache backend refusal pair; known initial ownership warning and corrected harness assertions retained. All15 payloads/seven guards/three alpha27 cache originals/whitelist verified. No source fix/Hub republish/release; overall incomplete.",
+      "next_audit_step": "Continue downloads_followup_email147 prerequisites/no-delivery plan. DownloadsCarousel146 bounded installed PHP pass:120nativechecks/28rendercontexts/fourlivebrowserpages,3504separateisolatedassertions/20syntaxpasses. #145 owned Guest SU confirms draft/restricted metadata rendering despite nativecategorydenial; issue remainsopen/no anonymousHTTP-filebypass claim. Native miniblock destrictify suppresses notice/deprecated; strictisolatedcoverage separate. InitialCRLFextractorfailuresretained/correctedprivatecopy only. PHP8.2restored/siteclosed/Bantr+Disastrpaused/all11diseasesdisabled/points1102;fixtures/dependencies retained. Sevencompletewindows zeroPHPdiagnosticlines,Apache4unknownscript+4backendfailurepairs retained. No sourcefix/release/Hubrepublish;overallincomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2285,7 +2287,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "downloads_carousel"
+      "installed_acceptance_next_addon": "downloads_followup_email"
     },
     {
       "id": "W16",

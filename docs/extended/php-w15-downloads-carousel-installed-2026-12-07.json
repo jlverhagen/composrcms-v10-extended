@@ -1,0 +1,1086 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "addon": "downloads_carousel",
+  "issue": 146,
+  "security_followup": 145,
+  "status": "bounded_installed_php_pass_with_metadata_visibility_finding",
+  "source_base": "706576383017b4bf4a08a5581e7750237987ba39",
+  "production_source_changes": [],
+  "installation": "Downloads and Galleries absent initially; both installed together through native archived-addon UI after private MySQL backup. Carousel then installed from verified signed GitHub pilot; all three payloads source-match. All prerequisites/addon retained.",
+  "counts": {
+    "native_checks_per_runtime": 30,
+    "native_checks": 120,
+    "native_render_contexts_per_runtime": 7,
+    "native_render_contexts": 28,
+    "browser_pages": 4,
+    "browser_loaded_images": 16,
+    "isolated_assertions": 3504,
+    "isolated_miniblock_cases": 384,
+    "isolated_extracted_helper_cases": 52,
+    "syntax_passes": 20
+  },
+  "final": {
+    "php": "8.2.36",
+    "closed": "1",
+    "bantr": "2147483647",
+    "disastr": "2147483647",
+    "enabled_diseases": 0,
+    "points": 1102,
+    "metrics": {
+      "start_epoch": 1796683521.10997,
+      "end_epoch": 1796684085.2304778,
+      "logs": {
+        "/home/composr/public_html/data_custom/errorlog.php": {
+          "complete": true,
+          "start_inode": 208225,
+          "end_inode": 208225,
+          "start_offset": 5392,
+          "end_offset": 5392,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/php_log": {
+          "complete": true,
+          "start_inode": 68163720,
+          "end_inode": 68163720,
+          "start_offset": 0,
+          "end_offset": 0,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/error_log": {
+          "complete": true,
+          "start_inode": 201655181,
+          "end_inode": 201655181,
+          "start_offset": 10555,
+          "end_offset": 12766,
+          "growth": 2211,
+          "lines": 12,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": [
+            "AH01071",
+            "AH01079",
+            "AH02454"
+          ]
+        },
+        "/var/opt/remi/php82/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 72298093,
+          "end_inode": 72298093,
+          "start_offset": 14332,
+          "end_offset": 14902,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php83/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 203334401,
+          "end_inode": 203334401,
+          "start_offset": 14527,
+          "end_offset": 15097,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php84/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 1557132,
+          "end_inode": 1557132,
+          "start_offset": 14306,
+          "end_offset": 14876,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php85/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 135048874,
+          "end_inode": 135048874,
+          "start_offset": 13736,
+          "end_offset": 14306,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        }
+      },
+      "payloads": {
+        "sources_custom/hooks/systems/addon_registry/downloads_carousel.php": true,
+        "sources_custom/miniblocks/main_downloads_carousel.php": true,
+        "lang_custom/EN/downloads.ini": true
+      },
+      "syntax": {
+        "82": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_carousel.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_carousel.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/miniblocks/main_downloads_carousel.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/miniblocks/main_downloads_carousel.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-carousel-live-20261207/downloads-carousel-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-carousel-live-20261207/downloads-carousel-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-carousel-live-20261207/downloads-carousel-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-carousel-live-20261207/downloads-carousel-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-carousel-live-20261207/downloads-carousel-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-carousel-live-20261207/downloads-carousel-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "83": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_carousel.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_carousel.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/miniblocks/main_downloads_carousel.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/miniblocks/main_downloads_carousel.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-carousel-live-20261207/downloads-carousel-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-carousel-live-20261207/downloads-carousel-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-carousel-live-20261207/downloads-carousel-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-carousel-live-20261207/downloads-carousel-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-carousel-live-20261207/downloads-carousel-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-carousel-live-20261207/downloads-carousel-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "84": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_carousel.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_carousel.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/miniblocks/main_downloads_carousel.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/miniblocks/main_downloads_carousel.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-carousel-live-20261207/downloads-carousel-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-carousel-live-20261207/downloads-carousel-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-carousel-live-20261207/downloads-carousel-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-carousel-live-20261207/downloads-carousel-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-carousel-live-20261207/downloads-carousel-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-carousel-live-20261207/downloads-carousel-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "85": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_carousel.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_carousel.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/miniblocks/main_downloads_carousel.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/miniblocks/main_downloads_carousel.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-carousel-live-20261207/downloads-carousel-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-carousel-live-20261207/downloads-carousel-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-carousel-live-20261207/downloads-carousel-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-carousel-live-20261207/downloads-carousel-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-carousel-live-20261207/downloads-carousel-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-carousel-live-20261207/downloads-carousel-isolated.php\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "isolated": {
+        "82": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.2.36\",\"checks\":876,\"miniblock_cases\":96,\"actual_core_helper_cases\":13,\"payload_files\":3,\"diagnostics\":[],\"limits\":\"Direct-source CLI with named in-memory CMS/database/selectcode/URL/language/UI/image services. Selected actual Core render_download_box/do_image_thumb bodies extracted and renamed; no actual Tempcode compiler, installed CMS, SQL/permissions, FPM, browser carousel/JavaScript, remote images or thumbnail writes.\"}\n",
+          "stderr": ""
+        },
+        "83": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.3.37\",\"checks\":876,\"miniblock_cases\":96,\"actual_core_helper_cases\":13,\"payload_files\":3,\"diagnostics\":[],\"limits\":\"Direct-source CLI with named in-memory CMS/database/selectcode/URL/language/UI/image services. Selected actual Core render_download_box/do_image_thumb bodies extracted and renamed; no actual Tempcode compiler, installed CMS, SQL/permissions, FPM, browser carousel/JavaScript, remote images or thumbnail writes.\"}\n",
+          "stderr": ""
+        },
+        "84": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.4.28\",\"checks\":876,\"miniblock_cases\":96,\"actual_core_helper_cases\":13,\"payload_files\":3,\"diagnostics\":[],\"limits\":\"Direct-source CLI with named in-memory CMS/database/selectcode/URL/language/UI/image services. Selected actual Core render_download_box/do_image_thumb bodies extracted and renamed; no actual Tempcode compiler, installed CMS, SQL/permissions, FPM, browser carousel/JavaScript, remote images or thumbnail writes.\"}\n",
+          "stderr": ""
+        },
+        "85": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.5.13\",\"checks\":876,\"miniblock_cases\":96,\"actual_core_helper_cases\":13,\"payload_files\":3,\"diagnostics\":[],\"limits\":\"Direct-source CLI with named in-memory CMS/database/selectcode/URL/language/UI/image services. Selected actual Core render_download_box/do_image_thumb bodies extracted and renamed; no actual Tempcode compiler, installed CMS, SQL/permissions, FPM, browser carousel/JavaScript, remote images or thumbnail writes.\"}\n",
+          "stderr": ""
+        }
+      },
+      "helper_reviewed_equivalent": {
+        "sources/downloads.php": true,
+        "sources/images.php": true
+      },
+      "alpha27_paths": {
+        "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+        "sources_custom/extended_addon_catalogue.php": true,
+        "sources_custom/extended_catalogue_high_water.php": true,
+        "sources_custom/extended_manifest_verify.php": true,
+        "sources_custom/extended_registry_trust.php": true,
+        "sources_custom/extended_addon_browser.php": true,
+        "sources_custom/extended_registry_admin_review.php": true,
+        "sources/cns_posts_action.php": true,
+        "sources/cns_topics_action.php": true,
+        "sources/cns_topicview.php": true
+      },
+      "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+      "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+      "backup_bytes": 1846268,
+      "timer": "inactive",
+      "probe_sha256": {
+        "downloads-carousel-installed.php": "6ce8fc5e1043923c14a8f32034035337eedb2347ae0ef86e4c6d39f674758b05",
+        "downloads-carousel-installed-commandr.php": "426b866dd641ba634e9591b33afbd60bdf64d04e710970d47decf14d1b5b2581",
+        "downloads-carousel-isolated.php": "e2698e0779f031e05f99e19b089da93dcd778364e8966f005bceadbef78666a9"
+      }
+    },
+    "native": {
+      "82": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "random_crons_paused": true,
+          "unrelated_rows_before": true,
+          "owned_page_preserved": true,
+          "native_render_public": true,
+          "native_carousel_public": true,
+          "native_render_private": true,
+          "native_carousel_private": true,
+          "native_render_empty": true,
+          "native_empty_empty": true,
+          "native_render_missing_image": true,
+          "native_empty_missing_image": true,
+          "native_render_second_picture": true,
+          "native_carousel_second_picture": true,
+          "admin_public_and_draft_metadata": true,
+          "admin_restricted_metadata": true,
+          "native_second_picture_offset": true,
+          "native_guest_su": true,
+          "owned_guest_public_allowed": true,
+          "owned_guest_private_denied": true,
+          "native_guest_public_valid_metadata": true,
+          "owned_guest_draft_metadata_exposure_145": true,
+          "owned_guest_restricted_metadata_exposure_145": true,
+          "unrelated_rows_after": true,
+          "owned_download_unchanged_valid": true,
+          "owned_download_unchanged_draft": true,
+          "owned_download_unchanged_restricted": true,
+          "owned_download_unchanged_no_image": true,
+          "owned_download_unchanged_pic2": true
+        },
+        "cases": {
+          "public": {
+            "bytes": 7589,
+            "sha256": "d30dbf49fcd1b2b2f6ac898fbccc5240fae5e97ee8f3aed5af18231d6b31dc34",
+            "carousel": true,
+            "valid": true,
+            "draft": true,
+            "restricted": false,
+            "first_image": true,
+            "second_image": false
+          },
+          "private": {
+            "bytes": 4293,
+            "sha256": "41b5b42e15d3254d117bdcfedd1ae6a7a9ff0a127d57c0b0a95cec291b700249",
+            "carousel": true,
+            "valid": false,
+            "draft": false,
+            "restricted": true,
+            "first_image": true,
+            "second_image": false
+          },
+          "empty": {
+            "bytes": 254,
+            "sha256": "1bb14268117a449cf55b5c22a26241bf977bc44a76aea19fe4469a39ad392dbf",
+            "carousel": false,
+            "valid": false,
+            "draft": false,
+            "restricted": false,
+            "first_image": false,
+            "second_image": false
+          },
+          "missing_image": {
+            "bytes": 254,
+            "sha256": "1bb14268117a449cf55b5c22a26241bf977bc44a76aea19fe4469a39ad392dbf",
+            "carousel": false,
+            "valid": false,
+            "draft": false,
+            "restricted": false,
+            "first_image": false,
+            "second_image": false
+          },
+          "second_picture": {
+            "bytes": 4195,
+            "sha256": "bfa5a45fe3f9dab0e536424585f391e04691b66341362fca15b33d94e9f1302b",
+            "carousel": true,
+            "valid": false,
+            "draft": false,
+            "restricted": false,
+            "first_image": false,
+            "second_image": true
+          },
+          "guest_public": {
+            "draft": true,
+            "restricted": false,
+            "valid": true,
+            "sha256": "5329fbd5614fc41209bf3fedd81d60f927a42d0a158da976e5790afc7d7d4521"
+          },
+          "guest_private": {
+            "draft": false,
+            "restricted": true,
+            "valid": false,
+            "sha256": "9eb2fca273070d644193d63b02da3eca74eb0860802809b88e39ac3562360358"
+          }
+        },
+        "fixtures": {
+          "categories": {
+            "public": 2,
+            "private": 3,
+            "empty": 4,
+            "missing_image": 5,
+            "second_picture": 6
+          },
+          "downloads": {
+            "valid": 1,
+            "draft": 2,
+            "restricted": 3,
+            "no_image": 4,
+            "pic2": 5
+          },
+          "images": {
+            "valid_1": 1,
+            "draft_1": 2,
+            "restricted_1": 3,
+            "pic2_1": 4,
+            "pic2_2": 5
+          }
+        },
+        "scope": "Native do_block/miniblock/SQL/selectcode/Tempcode/thumbnail pass-through and download-box helpers. Guest context via native SU in authenticated Commandr request; owned metadata only. #145 reproduced but not a guest HTTP/file-authorization bypass claim. Existing full and thumbnail URLs equal; no thumbnail generation/provider requests. Fixture rows inserted directly, no editor workflow/notifications/tasks/downloads/points charge."
+      },
+      "83": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "random_crons_paused": true,
+          "unrelated_rows_before": true,
+          "owned_page_preserved": true,
+          "native_render_public": true,
+          "native_carousel_public": true,
+          "native_render_private": true,
+          "native_carousel_private": true,
+          "native_render_empty": true,
+          "native_empty_empty": true,
+          "native_render_missing_image": true,
+          "native_empty_missing_image": true,
+          "native_render_second_picture": true,
+          "native_carousel_second_picture": true,
+          "admin_public_and_draft_metadata": true,
+          "admin_restricted_metadata": true,
+          "native_second_picture_offset": true,
+          "native_guest_su": true,
+          "owned_guest_public_allowed": true,
+          "owned_guest_private_denied": true,
+          "native_guest_public_valid_metadata": true,
+          "owned_guest_draft_metadata_exposure_145": true,
+          "owned_guest_restricted_metadata_exposure_145": true,
+          "unrelated_rows_after": true,
+          "owned_download_unchanged_valid": true,
+          "owned_download_unchanged_draft": true,
+          "owned_download_unchanged_restricted": true,
+          "owned_download_unchanged_no_image": true,
+          "owned_download_unchanged_pic2": true
+        },
+        "cases": {
+          "public": {
+            "bytes": 7589,
+            "sha256": "2be204622aa0de1a3ba8b0cf58b5dbd54f09b42290213fa148b36dbf9190ac6b",
+            "carousel": true,
+            "valid": true,
+            "draft": true,
+            "restricted": false,
+            "first_image": true,
+            "second_image": false
+          },
+          "private": {
+            "bytes": 4288,
+            "sha256": "a1d09f7a06bb8b9c74b7426e3c3ae135f49a3a77513a95b621c357ef6115027e",
+            "carousel": true,
+            "valid": false,
+            "draft": false,
+            "restricted": true,
+            "first_image": true,
+            "second_image": false
+          },
+          "empty": {
+            "bytes": 254,
+            "sha256": "1bb14268117a449cf55b5c22a26241bf977bc44a76aea19fe4469a39ad392dbf",
+            "carousel": false,
+            "valid": false,
+            "draft": false,
+            "restricted": false,
+            "first_image": false,
+            "second_image": false
+          },
+          "missing_image": {
+            "bytes": 254,
+            "sha256": "1bb14268117a449cf55b5c22a26241bf977bc44a76aea19fe4469a39ad392dbf",
+            "carousel": false,
+            "valid": false,
+            "draft": false,
+            "restricted": false,
+            "first_image": false,
+            "second_image": false
+          },
+          "second_picture": {
+            "bytes": 4200,
+            "sha256": "425e88556960e5b4973f07af012411272c09081ee9f32ca6379eb976699f8111",
+            "carousel": true,
+            "valid": false,
+            "draft": false,
+            "restricted": false,
+            "first_image": false,
+            "second_image": true
+          },
+          "guest_public": {
+            "draft": true,
+            "restricted": false,
+            "valid": true,
+            "sha256": "5145bf29a9d514d50b8f1e4d52bb75d2fc2da1828aec545f5d6ecd742cdc24d1"
+          },
+          "guest_private": {
+            "draft": false,
+            "restricted": true,
+            "valid": false,
+            "sha256": "db3bda9e82314473aa92af8cc78e1b676e0bf7f6347b4d18962e17d25f2526c6"
+          }
+        },
+        "fixtures": {
+          "categories": {
+            "public": 2,
+            "private": 3,
+            "empty": 4,
+            "missing_image": 5,
+            "second_picture": 6
+          },
+          "downloads": {
+            "valid": 1,
+            "draft": 2,
+            "restricted": 3,
+            "no_image": 4,
+            "pic2": 5
+          },
+          "images": {
+            "valid_1": 1,
+            "draft_1": 2,
+            "restricted_1": 3,
+            "pic2_1": 4,
+            "pic2_2": 5
+          }
+        },
+        "scope": "Native do_block/miniblock/SQL/selectcode/Tempcode/thumbnail pass-through and download-box helpers. Guest context via native SU in authenticated Commandr request; owned metadata only. #145 reproduced but not a guest HTTP/file-authorization bypass claim. Existing full and thumbnail URLs equal; no thumbnail generation/provider requests. Fixture rows inserted directly, no editor workflow/notifications/tasks/downloads/points charge."
+      },
+      "84": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "random_crons_paused": true,
+          "unrelated_rows_before": true,
+          "owned_page_preserved": true,
+          "native_render_public": true,
+          "native_carousel_public": true,
+          "native_render_private": true,
+          "native_carousel_private": true,
+          "native_render_empty": true,
+          "native_empty_empty": true,
+          "native_render_missing_image": true,
+          "native_empty_missing_image": true,
+          "native_render_second_picture": true,
+          "native_carousel_second_picture": true,
+          "admin_public_and_draft_metadata": true,
+          "admin_restricted_metadata": true,
+          "native_second_picture_offset": true,
+          "native_guest_su": true,
+          "owned_guest_public_allowed": true,
+          "owned_guest_private_denied": true,
+          "native_guest_public_valid_metadata": true,
+          "owned_guest_draft_metadata_exposure_145": true,
+          "owned_guest_restricted_metadata_exposure_145": true,
+          "unrelated_rows_after": true,
+          "owned_download_unchanged_valid": true,
+          "owned_download_unchanged_draft": true,
+          "owned_download_unchanged_restricted": true,
+          "owned_download_unchanged_no_image": true,
+          "owned_download_unchanged_pic2": true
+        },
+        "cases": {
+          "public": {
+            "bytes": 7584,
+            "sha256": "ad0f542a4ed4ec859ad4440658c832b9154cd987c741463437c26c1ec209947a",
+            "carousel": true,
+            "valid": true,
+            "draft": true,
+            "restricted": false,
+            "first_image": true,
+            "second_image": false
+          },
+          "private": {
+            "bytes": 4288,
+            "sha256": "d355b46f6bbc820a32ed9bcfe6e517875440a4882ae766c94a50f389b03f456a",
+            "carousel": true,
+            "valid": false,
+            "draft": false,
+            "restricted": true,
+            "first_image": true,
+            "second_image": false
+          },
+          "empty": {
+            "bytes": 254,
+            "sha256": "1bb14268117a449cf55b5c22a26241bf977bc44a76aea19fe4469a39ad392dbf",
+            "carousel": false,
+            "valid": false,
+            "draft": false,
+            "restricted": false,
+            "first_image": false,
+            "second_image": false
+          },
+          "missing_image": {
+            "bytes": 254,
+            "sha256": "1bb14268117a449cf55b5c22a26241bf977bc44a76aea19fe4469a39ad392dbf",
+            "carousel": false,
+            "valid": false,
+            "draft": false,
+            "restricted": false,
+            "first_image": false,
+            "second_image": false
+          },
+          "second_picture": {
+            "bytes": 4200,
+            "sha256": "e0673c0d688a3deca6f991be30d9021da6f623a814a8cb98fba302bc2fffd798",
+            "carousel": true,
+            "valid": false,
+            "draft": false,
+            "restricted": false,
+            "first_image": false,
+            "second_image": true
+          },
+          "guest_public": {
+            "draft": true,
+            "restricted": false,
+            "valid": true,
+            "sha256": "e573e8dfb042156e63994ef8ea797882ce7bf62626410d9ac1fcb2d85d9a77bc"
+          },
+          "guest_private": {
+            "draft": false,
+            "restricted": true,
+            "valid": false,
+            "sha256": "109efe1e72dcd271248b204b2d822c0aa7bc6a7baa6030e96eb702b9509fd5cb"
+          }
+        },
+        "fixtures": {
+          "categories": {
+            "public": 2,
+            "private": 3,
+            "empty": 4,
+            "missing_image": 5,
+            "second_picture": 6
+          },
+          "downloads": {
+            "valid": 1,
+            "draft": 2,
+            "restricted": 3,
+            "no_image": 4,
+            "pic2": 5
+          },
+          "images": {
+            "valid_1": 1,
+            "draft_1": 2,
+            "restricted_1": 3,
+            "pic2_1": 4,
+            "pic2_2": 5
+          }
+        },
+        "scope": "Native do_block/miniblock/SQL/selectcode/Tempcode/thumbnail pass-through and download-box helpers. Guest context via native SU in authenticated Commandr request; owned metadata only. #145 reproduced but not a guest HTTP/file-authorization bypass claim. Existing full and thumbnail URLs equal; no thumbnail generation/provider requests. Fixture rows inserted directly, no editor workflow/notifications/tasks/downloads/points charge."
+      },
+      "85": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "random_crons_paused": true,
+          "unrelated_rows_before": true,
+          "owned_page_preserved": true,
+          "native_render_public": true,
+          "native_carousel_public": true,
+          "native_render_private": true,
+          "native_carousel_private": true,
+          "native_render_empty": true,
+          "native_empty_empty": true,
+          "native_render_missing_image": true,
+          "native_empty_missing_image": true,
+          "native_render_second_picture": true,
+          "native_carousel_second_picture": true,
+          "admin_public_and_draft_metadata": true,
+          "admin_restricted_metadata": true,
+          "native_second_picture_offset": true,
+          "native_guest_su": true,
+          "owned_guest_public_allowed": true,
+          "owned_guest_private_denied": true,
+          "native_guest_public_valid_metadata": true,
+          "owned_guest_draft_metadata_exposure_145": true,
+          "owned_guest_restricted_metadata_exposure_145": true,
+          "unrelated_rows_after": true,
+          "owned_download_unchanged_valid": true,
+          "owned_download_unchanged_draft": true,
+          "owned_download_unchanged_restricted": true,
+          "owned_download_unchanged_no_image": true,
+          "owned_download_unchanged_pic2": true
+        },
+        "cases": {
+          "public": {
+            "bytes": 7579,
+            "sha256": "7c01cca8ce28170f0bcb0f44896b0a9c731cc99941139965154756a247303c28",
+            "carousel": true,
+            "valid": true,
+            "draft": true,
+            "restricted": false,
+            "first_image": true,
+            "second_image": false
+          },
+          "private": {
+            "bytes": 4288,
+            "sha256": "9e50d22261a1dee0781299236d2ae54568668eebb836bf2eabe349eb09fec267",
+            "carousel": true,
+            "valid": false,
+            "draft": false,
+            "restricted": true,
+            "first_image": true,
+            "second_image": false
+          },
+          "empty": {
+            "bytes": 254,
+            "sha256": "1bb14268117a449cf55b5c22a26241bf977bc44a76aea19fe4469a39ad392dbf",
+            "carousel": false,
+            "valid": false,
+            "draft": false,
+            "restricted": false,
+            "first_image": false,
+            "second_image": false
+          },
+          "missing_image": {
+            "bytes": 254,
+            "sha256": "1bb14268117a449cf55b5c22a26241bf977bc44a76aea19fe4469a39ad392dbf",
+            "carousel": false,
+            "valid": false,
+            "draft": false,
+            "restricted": false,
+            "first_image": false,
+            "second_image": false
+          },
+          "second_picture": {
+            "bytes": 4190,
+            "sha256": "ff10bdc841f180c9e34f03848fb1a60c43163fee57986f8d941e97d09c2d21e4",
+            "carousel": true,
+            "valid": false,
+            "draft": false,
+            "restricted": false,
+            "first_image": false,
+            "second_image": true
+          },
+          "guest_public": {
+            "draft": true,
+            "restricted": false,
+            "valid": true,
+            "sha256": "74cc862b0dd9982e2e0c8803a88fcaaf8043a4888ce8cfbb8d7b122901fad55a"
+          },
+          "guest_private": {
+            "draft": false,
+            "restricted": true,
+            "valid": false,
+            "sha256": "adb2a4fc0f79ce6c022d0f38531f7389a07d341580b6528dcbc0ace93698cbe7"
+          }
+        },
+        "fixtures": {
+          "categories": {
+            "public": 2,
+            "private": 3,
+            "empty": 4,
+            "missing_image": 5,
+            "second_picture": 6
+          },
+          "downloads": {
+            "valid": 1,
+            "draft": 2,
+            "restricted": 3,
+            "no_image": 4,
+            "pic2": 5
+          },
+          "images": {
+            "valid_1": 1,
+            "draft_1": 2,
+            "restricted_1": 3,
+            "pic2_1": 4,
+            "pic2_2": 5
+          }
+        },
+        "scope": "Native do_block/miniblock/SQL/selectcode/Tempcode/thumbnail pass-through and download-box helpers. Guest context via native SU in authenticated Commandr request; owned metadata only. #145 reproduced but not a guest HTTP/file-authorization bypass claim. Existing full and thumbnail URLs equal; no thumbnail generation/provider requests. Fixture rows inserted directly, no editor workflow/notifications/tasks/downloads/points charge."
+      }
+    }
+  },
+  "browser": {
+    "82": {
+      "carousel": true,
+      "display": "block",
+      "images": [
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/data_custom/w15_carousel_1207/first.png"
+        },
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/data_custom/w15_carousel_1207/first.png"
+        },
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/themes/default/images/carousel/fade_left.png"
+        },
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/themes/default/images/carousel/fade_right.png"
+        }
+      ],
+      "mainChildren": 1,
+      "php_error": false,
+      "title": "W15 Downloads Carousel – News Site"
+    },
+    "83": {
+      "carousel": true,
+      "display": "block",
+      "images": [
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/data_custom/w15_carousel_1207/first.png"
+        },
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/data_custom/w15_carousel_1207/first.png"
+        },
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/themes/default/images/carousel/fade_left.png"
+        },
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/themes/default/images/carousel/fade_right.png"
+        }
+      ],
+      "mainChildren": 1,
+      "php_error": false,
+      "title": "W15 Downloads Carousel – News Site"
+    },
+    "84": {
+      "carousel": true,
+      "display": "block",
+      "images": [
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/data_custom/w15_carousel_1207/first.png"
+        },
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/data_custom/w15_carousel_1207/first.png"
+        },
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/themes/default/images/carousel/fade_left.png"
+        },
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/themes/default/images/carousel/fade_right.png"
+        }
+      ],
+      "mainChildren": 1,
+      "php_error": false,
+      "title": "W15 Downloads Carousel – News Site"
+    },
+    "85": {
+      "carousel": true,
+      "display": "block",
+      "images": [
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/data_custom/w15_carousel_1207/first.png"
+        },
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/data_custom/w15_carousel_1207/first.png"
+        },
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/themes/default/images/carousel/fade_left.png"
+        },
+        {
+          "loaded": true,
+          "src": "https://composr.duckdns.org/themes/default/images/carousel/fade_right.png"
+        }
+      ],
+      "mainChildren": 1,
+      "php_error": false,
+      "title": "W15 Downloads Carousel – News Site"
+    }
+  },
+  "initial_preparation_report": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "checks": {
+      "native_dependencies": true,
+      "site_closed": true,
+      "random_crons_paused": true,
+      "prep_unique_gallery_valid": true,
+      "prep_unique_gallery_draft": true,
+      "prep_unique_gallery_restricted": true,
+      "prep_unique_gallery_no_image": true,
+      "prep_unique_gallery_pic2": true,
+      "unrelated_rows_before": true,
+      "native_render_public": true,
+      "native_carousel_public": true,
+      "native_render_private": true,
+      "native_carousel_private": true,
+      "native_render_empty": true,
+      "native_empty_empty": true,
+      "native_render_missing_image": true,
+      "native_empty_missing_image": true,
+      "native_render_second_picture": true,
+      "native_carousel_second_picture": true,
+      "admin_public_and_draft_metadata": true,
+      "admin_restricted_metadata": true,
+      "native_second_picture_offset": true,
+      "native_guest_su": true,
+      "owned_guest_public_allowed": true,
+      "owned_guest_private_denied": true,
+      "native_guest_public_valid_metadata": true,
+      "owned_guest_draft_metadata_exposure_145": true,
+      "owned_guest_restricted_metadata_exposure_145": true,
+      "unrelated_rows_after": true,
+      "owned_download_unchanged_valid": true,
+      "owned_download_unchanged_draft": true,
+      "owned_download_unchanged_restricted": true,
+      "owned_download_unchanged_no_image": true,
+      "owned_download_unchanged_pic2": true
+    },
+    "cases": {
+      "public": {
+        "bytes": 7584,
+        "sha256": "62328252b25f4bfa68c09bbf76cda3b5f264121f5cddd4d4202f44e1b95d9790",
+        "carousel": true,
+        "valid": true,
+        "draft": true,
+        "restricted": false,
+        "first_image": true,
+        "second_image": false
+      },
+      "private": {
+        "bytes": 4293,
+        "sha256": "63d9083c72d0fa2ae4c46848d66cf3401520fa2a9269a0889d63e39cf4024757",
+        "carousel": true,
+        "valid": false,
+        "draft": false,
+        "restricted": true,
+        "first_image": true,
+        "second_image": false
+      },
+      "empty": {
+        "bytes": 254,
+        "sha256": "1bb14268117a449cf55b5c22a26241bf977bc44a76aea19fe4469a39ad392dbf",
+        "carousel": false,
+        "valid": false,
+        "draft": false,
+        "restricted": false,
+        "first_image": false,
+        "second_image": false
+      },
+      "missing_image": {
+        "bytes": 254,
+        "sha256": "1bb14268117a449cf55b5c22a26241bf977bc44a76aea19fe4469a39ad392dbf",
+        "carousel": false,
+        "valid": false,
+        "draft": false,
+        "restricted": false,
+        "first_image": false,
+        "second_image": false
+      },
+      "second_picture": {
+        "bytes": 4195,
+        "sha256": "b24ec4208c5ceb6e09436d8f33e69e4e0eceb27743cde04549580795fc3787ab",
+        "carousel": true,
+        "valid": false,
+        "draft": false,
+        "restricted": false,
+        "first_image": false,
+        "second_image": true
+      },
+      "guest_public": {
+        "draft": true,
+        "restricted": false,
+        "valid": true,
+        "sha256": "01d6f3053aa59c3747fe4436569106b69d7a7201c7cdd1e635952febed870be6"
+      },
+      "guest_private": {
+        "draft": false,
+        "restricted": true,
+        "valid": false,
+        "sha256": "2a5a1b6457a2b13ef21982a166e368bd1edd45c9e74534ec789fda7c771236fd"
+      }
+    },
+    "fixtures": {
+      "categories": {
+        "public": 2,
+        "private": 3,
+        "empty": 4,
+        "missing_image": 5,
+        "second_picture": 6
+      },
+      "downloads": {
+        "valid": 1,
+        "draft": 2,
+        "restricted": 3,
+        "no_image": 4,
+        "pic2": 5
+      },
+      "images": {
+        "valid_1": 1,
+        "draft_1": 2,
+        "restricted_1": 3,
+        "pic2_1": 4,
+        "pic2_2": 5
+      }
+    },
+    "scope": "Native do_block/miniblock/SQL/selectcode/Tempcode/thumbnail pass-through and download-box helpers. Guest context via native SU in authenticated Commandr request; owned metadata only. #145 reproduced but not a guest HTTP/file-authorization bypass claim. Existing full and thumbnail URLs equal; no thumbnail generation/provider requests. Fixture rows inserted directly, no editor workflow/notifications/tasks/downloads/points charge."
+  },
+  "security_observation": "#145 reproduced on all four runtimes with owned fixtures only. Native Guest SU is allowed public category2 and denied private category3; carousel still returns unvalidated download2 metadata and restricted download3 metadata. No anonymous HTTP or download-file authorization bypass asserted; no real private content used. Keep #145 open for validation/category visibility policy correction.",
+  "limits": [
+    "CMS _load_mini_code calls destrictify(), setting E_ALL without E_DEPRECATED/E_NOTICE while running miniblocks. Native exception handler respects error_reporting(), so do not claim strict native deprecation/notice coverage despite E_ALL at probe entry. Separate isolated fixtures are strict and use named adapters/extracted helper bodies.",
+    "Browser pages are normal live uncached-block Comcode pages in Admin Zone; initialization/local image loading/empty console observed. Horizontal scrolling, keyboard/touch/accessibility/responsive behavior not accepted: current two-image content fits the desktop width.",
+    "Images use equal existing local full/thumbnail URLs through ensure_thumbnail pass-through. No thumbnail generation, provider/network-image test, actual download, upload, editor POST, rating, notification, indexing task or charge.",
+    "Guest checks use native request-local SU in authenticated Commandr bootstrap, not unauthenticated HTTP or full role/access/privacy certification. Category-specific selects limit inspection to owned records.",
+    "#261 early XML/CSP/cookie-padding test transport remains a workaround; production Commandr unchanged."
+  ],
+  "harness_corrections": [
+    "Separate CLI extractor initially failed unique helper render_download_box on all four runtimes because installed helper source has CRLF. Failed stdout/stderr/metrics preserved privately with initial-crlf prefix. Normalize only the private copied helper source line endings; normalized installed downloads.php/images.php equal reviewed source. Corrected isolated fixtures pass; production source unchanged.",
+    "Initial browser-handle constant reassignment and missing semantic main selector corrected; one terminal screenshot timed out and a fresh read succeeded. No server action was repeated."
+  ],
+  "log_interpretation": "Seven complete windows from before prerequisites/addon installation through PHP restoration and corrected CLI collection. Zero PHP diagnostic lines in watched files. Apache retains four AH01071 Primary script unknown lines plus four AH02454/AH01079 backend connection failure pairs, including missing/refused FPM socket; unrelated external requests and transition errors retained rather than treated as clean. FPM lifecycle notices retained. CLI extractor failures are private stderr, not watched server-log lines.",
+  "retained": {
+    "categories": {
+      "public": 2,
+      "private": 3,
+      "empty": 4,
+      "missing_image": 5,
+      "second_picture": 6
+    },
+    "downloads": {
+      "valid": 1,
+      "draft": 2,
+      "restricted": 3,
+      "no_image": 4,
+      "pic2": 5
+    },
+    "images": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "galleries": [
+      "download_1",
+      "download_2",
+      "download_3",
+      "download_4",
+      "download_5"
+    ],
+    "member": 7,
+    "local_files": "data_custom/w15_carousel_1207/{file.txt,first.png,second.png,index.html}",
+    "adminzone_page": "w15_carousel_1207",
+    "private": "/home/composr/w15-carousel-live-20261207",
+    "root_backup_logs": "/root/composr-carousel-live-20261207",
+    "unrelated_rows": "Before/after exclusion-aware hashes for ten content/permission/ledger tables unchanged; member7 points1102 unchanged. Fixture download views/counts stay0."
+  },
+  "next": "downloads_followup_email #147 prerequisites and no-delivery plan",
+  "overall": "W15/R05/R06/W16 incomplete. #145 open; #144 active cron native coverage open; #263 CSRF review open. #141/#136 consolidated Hub refresh/retest, #260/#113 Core release/retest, #261 unfixed. No new release or Hub publication."
+}
