@@ -1470,17 +1470,19 @@
           "issue": 158,
           "functional_followup": 157,
           "evidence": "php-w15-google-search-2026-12-01.json",
-          "status": "bounded_php_pass_unchanged_source",
+          "status": "bounded_installed_provider_free_php_pass_unchanged_source",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "Reviewed entry61 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
-          "limits": "Direct-source registry/block/cache expressions use named configuration/language/Tempcode adapters; ID/result-page variations and both TTL modes covered. Template/page checks are static source inspection, not actual compilation/rendering. No native CMS/bootstrap/installed/FPM/browser/Google client/provider or full security acceptance; no HTTP requests/site writes. Client initialization/metadata follow-up #157 remains unverified; no exclusion. Native site access remains unavailable to the current terminal account."
+          "publication": "Eight published payloads installed, all source-matching. No source/Hub/release changes.",
+          "limits": "276 native FPM checks/68 renders across PHP8.2-8.5: actual templates/routes/missing IDs/script escaping/empty and query result states/block loader/cache identifiers and repeat output; four normal result pages, no provider scripts on observed first page.2220 isolated assertions/160 cases/24 syntax passes. Side scripts captured privately, never browser-executed; no provider/client/search-results acceptance. #157 metadata/client remains open. Two initial route-normalization harness assertions corrected/retained. Seven complete windows zero PHP diagnostics; four Apache FPM backend connection-error lines retained, FPM lifecycle NOTICE only. PHP8.2 restored/siteclosed/threecronspaused/timerinactive;all8files and protected paths/whitelist match.",
+          "installed_evidence": "php-w15-google-search-installed-2026-12-07.json",
+          "native_CMS_status": "276_checks_68_renders_four_results_pages"
         },
         "group_points": {
           "issue": 160,
@@ -2264,7 +2266,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue Google Search #158 with current client/metadata follow-up #157, provider-free native rendering first. Skip excluded git_status per #155; no inventory restart. Giftr #154 bounded installed compatibility pass complete; purchase-policy #153 remains source-only/open. Preserve retained fixtures and three future cron pauses. External DB Login #152 and #151 remain open, full-member hash drift unresolved and original helper restored; queued consolidated fixes and overall W15/R05/R06/W16 remain incomplete. No quick release.",
+      "next_audit_step": "Continue Group Points #160 and existing bonus/configuration follow-up #159. Inspect override-loader/requirements; preserve all real points, group memberships and retained member7 fixtures; begin with owned or no-effect paths. Google Search #158 bounded provider-free installed pass complete; #157 legacy provider initialization/metadata remains open. No Google calls or engine settings activated. PHP8.2 restored,siteclosed,threecronspaused. Prior pending consolidated fixes, External DB Login hash drift and overall W15/R05/R06/W16 incomplete. No quick release.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2299,7 +2301,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "google_search"
+      "installed_acceptance_next_addon": "group_points"
     },
     {
       "id": "W16",

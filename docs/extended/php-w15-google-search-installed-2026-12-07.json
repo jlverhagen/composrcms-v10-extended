@@ -1,0 +1,349 @@
+{
+  "start_epoch": 1796705136.733216,
+  "end_epoch": 1796705445.3462393,
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 6332,
+      "end_offset": 6332,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 16682,
+      "end_offset": 17614,
+      "growth": 932,
+      "lines": 4,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": [
+        "AH01079",
+        "AH02454"
+      ]
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 18322,
+      "end_offset": 18892,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 18717,
+      "end_offset": 19287,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 18296,
+      "end_offset": 18866,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 17726,
+      "end_offset": 18296,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    }
+  },
+  "payloads": {
+    "sources_custom/hooks/systems/addon_registry/google_search.php": true,
+    "lang_custom/EN/google_search.ini": true,
+    "sources_custom/blocks/side_google_search.php": true,
+    "sources_custom/blocks/main_google_results.php": true,
+    "themes/default/templates_custom/BLOCK_SIDE_GOOGLE_SEARCH.tpl": true,
+    "themes/default/templates_custom/BLOCK_MAIN_GOOGLE_SEARCH_RESULTS.tpl": true,
+    "themes/default/css_custom/google_search.css": true,
+    "pages/comcode_custom/EN/_google_search.txt": true
+  },
+  "syntax": {
+    "82": {
+      "count": 6,
+      "failures": 0
+    },
+    "83": {
+      "count": 6,
+      "failures": 0
+    },
+    "84": {
+      "count": 6,
+      "failures": 0
+    },
+    "85": {
+      "count": 6,
+      "failures": 0
+    }
+  },
+  "isolated": {
+    "82": {
+      "exit": 0,
+      "result": {
+        "php": "8.2.36",
+        "checks": 555,
+        "cases": 40,
+        "diagnostics": [],
+        "limits": "Direct-source registry/block/cache expressions use named configuration/language/Tempcode adapters. Template/page inspection is static; no native CMS/bootstrap/compiler/install/FPM/browser/Google client or provider/authorization acceptance; no HTTP requests or site writes."
+      },
+      "stderr": ""
+    },
+    "83": {
+      "exit": 0,
+      "result": {
+        "php": "8.3.37",
+        "checks": 555,
+        "cases": 40,
+        "diagnostics": [],
+        "limits": "Direct-source registry/block/cache expressions use named configuration/language/Tempcode adapters. Template/page inspection is static; no native CMS/bootstrap/compiler/install/FPM/browser/Google client or provider/authorization acceptance; no HTTP requests or site writes."
+      },
+      "stderr": ""
+    },
+    "84": {
+      "exit": 0,
+      "result": {
+        "php": "8.4.28",
+        "checks": 555,
+        "cases": 40,
+        "diagnostics": [],
+        "limits": "Direct-source registry/block/cache expressions use named configuration/language/Tempcode adapters. Template/page inspection is static; no native CMS/bootstrap/compiler/install/FPM/browser/Google client or provider/authorization acceptance; no HTTP requests or site writes."
+      },
+      "stderr": ""
+    },
+    "85": {
+      "exit": 0,
+      "result": {
+        "php": "8.5.13",
+        "checks": 555,
+        "cases": 40,
+        "diagnostics": [],
+        "limits": "Direct-source registry/block/cache expressions use named configuration/language/Tempcode adapters. Template/page inspection is static; no native CMS/bootstrap/compiler/install/FPM/browser/Google client or provider/authorization acceptance; no HTTP requests or site writes."
+      },
+      "stderr": ""
+    }
+  },
+  "alpha27_paths": {
+    "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+    "sources_custom/extended_addon_catalogue.php": true,
+    "sources_custom/extended_catalogue_high_water.php": true,
+    "sources_custom/extended_manifest_verify.php": true,
+    "sources_custom/extended_registry_trust.php": true,
+    "sources_custom/extended_addon_browser.php": true,
+    "sources_custom/extended_registry_admin_review.php": true,
+    "sources/cns_posts_action.php": true,
+    "sources/cns_topics_action.php": true,
+    "sources/cns_topicview.php": true
+  },
+  "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+  "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+  "backup_bytes": 1874431,
+  "timer": "inactive",
+  "probe_sha256": {
+    "google-search-installed.php": "7242d40112b7756bc7bf12ab7dae46892c87f5d53f5d11e0b4d6377c30827c1f",
+    "google-search-installed-commandr.php": "9985f4cade5bc423d5f00ec78734ec52876e8ae92ddad8d32826872ecd9b7046",
+    "google-search-isolated.php": "e9d9e4a82b3be5d40e33d20f0f869f0526dfe883dd01414fe1666c51faa7fc9d"
+  },
+  "native": {
+    "82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "count": 69,
+      "all_passed": true,
+      "renders": 17,
+      "sha256": "192cf76b9f3eb4ebcb7e937f0b7871fdcb1dcb4feeca72ac8300096b80cd51e3"
+    },
+    "83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "count": 69,
+      "all_passed": true,
+      "renders": 17,
+      "sha256": "e2cd88c6b451c0533fa350c3b0c2610db99723b4c0f31b6ec330ff8b903e8775"
+    },
+    "84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "count": 69,
+      "all_passed": true,
+      "renders": 17,
+      "sha256": "f0598581ef3408abfeda09526425d191528b711abee065def858f34ae9777ed8"
+    },
+    "85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "count": 69,
+      "all_passed": true,
+      "renders": 17,
+      "sha256": "820d4832747f0ad9621efb4accfb133a1b96116a847f0d2e46d245c9810ad810"
+    }
+  },
+  "check_names": [
+    "addon_installed",
+    "site_closed",
+    "paused_last_insult_time",
+    "paused_last_disastr_time",
+    "paused_last_downloads_followup_email_send",
+    "side_metadata_parameters",
+    "main_metadata_parameters",
+    "native_versions",
+    "missing_id_guard_0",
+    "missing_id_no_loader_0",
+    "missing_id_guard_1",
+    "missing_id_no_loader_1",
+    "missing_id_guard_2",
+    "missing_id_no_loader_2",
+    "missing_id_guard_3",
+    "missing_id_no_loader_3",
+    "side_container_0",
+    "side_results_route_0",
+    "side_provider_script_captured_not_run_0",
+    "side_results_page_0",
+    "side_script_context_bounded_0",
+    "side_container_1",
+    "side_results_route_1",
+    "side_provider_script_captured_not_run_1",
+    "side_results_page_1",
+    "side_script_context_bounded_1",
+    "side_container_2",
+    "side_results_route_2",
+    "side_provider_script_captured_not_run_2",
+    "side_results_page_2",
+    "side_script_context_bounded_2",
+    "side_container_3",
+    "side_results_route_3",
+    "side_provider_script_captured_not_run_3",
+    "side_results_page_3",
+    "side_script_context_bounded_3",
+    "side_container_4",
+    "side_results_route_4",
+    "side_provider_script_captured_not_run_4",
+    "side_results_page_4",
+    "side_script_context_bounded_4",
+    "side_container_5",
+    "side_results_route_5",
+    "side_provider_script_captured_not_run_5",
+    "side_results_page_5",
+    "side_script_context_bounded_5",
+    "side_container_6",
+    "side_results_route_6",
+    "side_provider_script_captured_not_run_6",
+    "side_results_page_6",
+    "side_script_context_bounded_6",
+    "script_closing_payload_escaped",
+    "native_current_cache_ttl",
+    "native_cache_identifier",
+    "native_cache_engine_separation",
+    "native_cache_page_separation",
+    "main_results_container_0",
+    "main_results_element_0",
+    "main_query_state_0",
+    "main_no_provider_script_0",
+    "main_results_container_1",
+    "main_results_element_1",
+    "main_query_state_1",
+    "main_no_provider_script_1",
+    "native_loader_nonempty_side_google_search",
+    "native_loader_repeat_stable_side_google_search",
+    "native_loader_nonempty_main_google_results",
+    "native_loader_repeat_stable_main_google_results",
+    "whitelist_preserved"
+  ],
+  "addon": "google_search",
+  "issue": 158,
+  "date": "2026-12-07",
+  "source_commit": "c7afc9ae76454e4a88e59678fdb3a9487a092748",
+  "totals": {
+    "native_checks": 276,
+    "native_renders": 68,
+    "isolated_assertions": 2220,
+    "isolated_cases": 160,
+    "syntax_checks": 24,
+    "payloads": 8
+  },
+  "preinstallation": {
+    "all_eight_payloads_absent": true,
+    "backup_readable_tar": true
+  },
+  "browser": {
+    "observations": 4,
+    "versions": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "url": "https://composr.duckdns.org/index.php?page=-google-search",
+    "title": "Google Search Results – News Site",
+    "empty_search_message_each": true,
+    "provider_script_elements_first_page": 0,
+    "side_scripts_executed": false,
+    "search_submitted": false
+  },
+  "final_state": {
+    "php": "8.2.36 FPM",
+    "site_closed": "1",
+    "bantr": "2147483647",
+    "disastr": "2147483647",
+    "downloads_followup": "2147483647",
+    "timer": "inactive",
+    "addon_retained": true
+  },
+  "limitations": [
+    "Side provider scripts rendered privately, not executed or placed on a browser page. No Google/CSE/jsapi calls or client/provider/search-results acceptance.",
+    "Native cache identifier separation and repeated block rendering/current TTL checked. Alternate TTL settings remain isolated-only; no live configuration changed; repeated rendering alone is not independent proof of a persisted cache hit.",
+    "No full security acceptance. Script-closing payload is only a native escaping regression, not a general browser injection test.",
+    "Metadata typo, documentation and legacy CSE/jsapi initialization remain in #157. No production source changes."
+  ],
+  "log_review": {
+    "php": "Seven complete windows: zero PHP diagnostic lines; CMS/PHP logs unchanged.",
+    "apache": "Four lines, two pairs AH02454/AH01079: FPM Unix socket connection refused/backend connection failed; Commandr and installer referers. Occurred in runtime-switch batch. Retained as operational limitation, not a clean Apache window.",
+    "fpm": "All four windows reviewed: terminating/exiting/running/ready/systemd-monitor NOTICE lifecycle messages only.",
+    "harness": "Two PHP8.2 route assertions failed before correction: initial expectation did not account for underscore-to-hyphen normalization; second missed normalization of the leading underscore. Both results and private HTML retained. Final check parses resultsUrl page query and compares native normalized page name."
+  },
+  "private_evidence": {
+    "root": "/root/composr-google-search-live-20261207",
+    "private": "/home/composr/w15-google-search-live-20261207"
+  }
+}
