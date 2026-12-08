@@ -1,0 +1,590 @@
+{
+  "start_epoch": 1796743896.2755692,
+  "end_epoch": 1796744315.623237,
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 6332,
+      "end_offset": 8415,
+      "growth": 2083,
+      "lines": 9,
+      "php_diagnostic_lines": 8,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 17917,
+      "end_offset": 18837,
+      "growth": 920,
+      "lines": 4,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": [
+        "AH01079",
+        "AH02454"
+      ]
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 19462,
+      "end_offset": 20032,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 19857,
+      "end_offset": 20997,
+      "growth": 1140,
+      "lines": 20,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 19436,
+      "end_offset": 20006,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 18866,
+      "end_offset": 19436,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    }
+  },
+  "payloads": {
+    "sources_custom/hooks/systems/addon_registry/health_check.php": true,
+    "lang_custom/EN/health_check.ini": true,
+    "sources_custom/hooks/systems/config_categories/index.html": true,
+    "sources_custom/hooks/systems/config_categories/.htaccess": true,
+    "sources_custom/hooks/systems/config_categories/health_check.php": true,
+    "sources_custom/hooks/systems/health_checks/.htaccess": true,
+    "sources_custom/hooks/systems/health_checks/index.html": true,
+    "sources_custom/hooks/systems/health_checks/install_environment.php": true,
+    "sources_custom/hooks/systems/health_checks/cron.php": true,
+    "sources_custom/hooks/systems/health_checks/domains.php": true,
+    "sources_custom/hooks/systems/health_checks/email.php": true,
+    "sources_custom/hooks/systems/health_checks/email_newsletter.php": true,
+    "sources_custom/hooks/systems/health_checks/integrity.php": true,
+    "sources_custom/hooks/systems/health_checks/marketing.php": true,
+    "sources_custom/hooks/systems/health_checks/marketing_seo.php": true,
+    "sources_custom/hooks/systems/health_checks/marketing_seo_robotstxt.php": true,
+    "sources_custom/hooks/systems/health_checks/mistakes_build.php": true,
+    "sources_custom/hooks/systems/health_checks/mistakes_deploy.php": true,
+    "sources_custom/hooks/systems/health_checks/mistakes_user_ux.php": true,
+    "sources_custom/hooks/systems/health_checks/network.php": true,
+    "sources_custom/hooks/systems/health_checks/performance.php": true,
+    "sources_custom/hooks/systems/health_checks/performance_bloat.php": true,
+    "sources_custom/hooks/systems/health_checks/performance_server.php": true,
+    "sources_custom/hooks/systems/health_checks/security.php": true,
+    "sources_custom/hooks/systems/health_checks/security_hackattack.php": true,
+    "sources_custom/hooks/systems/health_checks/security_ssl.php": true,
+    "sources_custom/hooks/systems/health_checks/stability.php": true,
+    "sources_custom/hooks/systems/health_checks/upkeep.php": true,
+    "sources_custom/hooks/systems/health_checks/upkeep_backups.php": true,
+    "themes/default/images_custom/icons/24x24/menu/adminzone/tools/health_check.png": true,
+    "themes/default/images_custom/icons/24x24/menu/adminzone/tools/index.html": true,
+    "themes/default/images_custom/icons/48x48/menu/adminzone/tools/health_check.png": true,
+    "themes/default/images_custom/icons/48x48/menu/adminzone/tools/index.html": true,
+    "sources_custom/health_check.php": true,
+    "sources_custom/hooks/systems/config/hc_admin_stale_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_compound_requests_per_second_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_compound_requests_window_size.php": true,
+    "sources_custom/hooks/systems/config/hc_cpu_pct_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_transfer_speed_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_cron_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_disk_space_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_error_log_day_flood_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_google_safe_browsing_api_key.php": true,
+    "sources_custom/hooks/systems/config/hc_io_pct_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_mail_address.php": true,
+    "sources_custom/hooks/systems/config/hc_mail_password.php": true,
+    "sources_custom/hooks/systems/config/hc_mail_server.php": true,
+    "sources_custom/hooks/systems/config/hc_mail_server_port.php": true,
+    "sources_custom/hooks/systems/config/hc_mail_server_type.php": true,
+    "sources_custom/hooks/systems/config/hc_mail_username.php": true,
+    "sources_custom/hooks/systems/config/hc_mail_wait_time.php": true,
+    "sources_custom/hooks/systems/config/hc_page_size_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_page_speed_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_process_hang_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_processes_to_monitor.php": true,
+    "sources_custom/hooks/systems/config/hc_ram_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_requests_per_second_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_requests_window_size.php": true,
+    "sources_custom/hooks/systems/config/hc_scan_page_links.php": true,
+    "sources_custom/hooks/systems/config/hc_transfer_latency_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_uptime_threshold.php": true,
+    "sources_custom/hooks/systems/config/hc_cron_notify_regardless.php": true,
+    "sources_custom/hooks/systems/config/hc_cron_regularity.php": true,
+    "sources_custom/hooks/systems/config/hc_cron_sections_to_run.php": true,
+    "sources_custom/hooks/systems/config/hc_is_test_site.php": true,
+    "sources_custom/hooks/systems/cron/_health_check.php": true,
+    "sources_custom/hooks/systems/notifications/health_check.php": true,
+    "themes/default/templates_custom/HEALTH_CHECK_RESULTS.tpl": true,
+    "themes/default/templates_custom/HEALTH_CHECK_SCREEN.tpl": true,
+    "data_custom/health_check.php": true,
+    "adminzone/pages/modules_custom/admin_health_check.php": true,
+    "sources_custom/hooks/systems/page_groupings/health_check.php": true
+  },
+  "syntax": {
+    "82": {
+      "count": 64,
+      "failures": 0
+    },
+    "83": {
+      "count": 64,
+      "failures": 0
+    },
+    "84": {
+      "count": 64,
+      "failures": 0
+    },
+    "85": {
+      "count": 64,
+      "failures": 0
+    }
+  },
+  "isolated": {
+    "82": {
+      "exit": 0,
+      "result": {
+        "php": "8.2.36",
+        "checks": 343,
+        "cases": 95,
+        "category_count": 22,
+        "section_count": 80,
+        "config_count": 31,
+        "diagnostics": [],
+        "limits": "Exact source in fixture namespace: all category declarations/section discovery and empty-selection routes, selected engine/admin/cron/helper/RAM/PHP/PCRE bodies. Not all check bodies. Named CMS/clock/shell/HTTP/notification/UI adapters; no live scans, shell commands, network, messages, repairs, accounts, native CMS/SQL/Tempcode/install/FPM/browser or full security acceptance."
+      },
+      "stderr": ""
+    },
+    "83": {
+      "exit": 0,
+      "result": {
+        "php": "8.3.37",
+        "checks": 343,
+        "cases": 95,
+        "category_count": 22,
+        "section_count": 80,
+        "config_count": 31,
+        "diagnostics": [],
+        "limits": "Exact source in fixture namespace: all category declarations/section discovery and empty-selection routes, selected engine/admin/cron/helper/RAM/PHP/PCRE bodies. Not all check bodies. Named CMS/clock/shell/HTTP/notification/UI adapters; no live scans, shell commands, network, messages, repairs, accounts, native CMS/SQL/Tempcode/install/FPM/browser or full security acceptance."
+      },
+      "stderr": ""
+    },
+    "84": {
+      "exit": 0,
+      "result": {
+        "php": "8.4.28",
+        "checks": 343,
+        "cases": 95,
+        "category_count": 22,
+        "section_count": 80,
+        "config_count": 31,
+        "diagnostics": [],
+        "limits": "Exact source in fixture namespace: all category declarations/section discovery and empty-selection routes, selected engine/admin/cron/helper/RAM/PHP/PCRE bodies. Not all check bodies. Named CMS/clock/shell/HTTP/notification/UI adapters; no live scans, shell commands, network, messages, repairs, accounts, native CMS/SQL/Tempcode/install/FPM/browser or full security acceptance."
+      },
+      "stderr": ""
+    },
+    "85": {
+      "exit": 0,
+      "result": {
+        "php": "8.5.13",
+        "checks": 343,
+        "cases": 95,
+        "category_count": 22,
+        "section_count": 80,
+        "config_count": 31,
+        "diagnostics": [],
+        "limits": "Exact source in fixture namespace: all category declarations/section discovery and empty-selection routes, selected engine/admin/cron/helper/RAM/PHP/PCRE bodies. Not all check bodies. Named CMS/clock/shell/HTTP/notification/UI adapters; no live scans, shell commands, network, messages, repairs, accounts, native CMS/SQL/Tempcode/install/FPM/browser or full security acceptance."
+      },
+      "stderr": ""
+    }
+  },
+  "alpha27_paths": {
+    "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+    "sources_custom/extended_addon_catalogue.php": true,
+    "sources_custom/extended_catalogue_high_water.php": true,
+    "sources_custom/extended_manifest_verify.php": true,
+    "sources_custom/extended_registry_trust.php": true,
+    "sources_custom/extended_addon_browser.php": true,
+    "sources_custom/extended_registry_admin_review.php": true,
+    "sources/cns_posts_action.php": true,
+    "sources/cns_topics_action.php": true,
+    "sources/cns_topicview.php": true
+  },
+  "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+  "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+  "backup_bytes": 1651714,
+  "timer": "inactive",
+  "probe_sha256": {
+    "health-check-installed.php": "300b252e57c1fe72486da92e6d5ae117cf53c7b77151866551b4a359647a6eb6",
+    "health-check-installed-commandr.php": "28530d03451783881d66229f2c5af6626945a63e22d28f99007d010445260c86",
+    "health-check-isolated.php": "3b63bf1af8c957da3b0deeba96fbb6463e33a948708a9e0a97abefe741ba96b0"
+  },
+  "native": {
+    "82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "count": 155,
+      "all_passed": true,
+      "selected_result_states": {
+        "Installation environment \\ Database Unicode settings": {
+          "PASS": 2
+        },
+        "Installation environment \\ PCRE settings": {
+          "PASS": 2
+        },
+        "Server performance \\ Disk space": {
+          "PASS": 1
+        },
+        "Server performance \\ RAM": {
+          "PASS": 1
+        }
+      },
+      "sha256": "8b2d1fa74d5cf93b466d79d6e55f3fa26e4ec2cf5352bdb8c5f1b417a7a89953"
+    },
+    "83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "count": 155,
+      "all_passed": true,
+      "selected_result_states": {
+        "Installation environment \\ Database Unicode settings": {
+          "PASS": 2
+        },
+        "Installation environment \\ PCRE settings": {
+          "PASS": 2
+        },
+        "Server performance \\ Disk space": {
+          "PASS": 1
+        },
+        "Server performance \\ RAM": {
+          "PASS": 1
+        }
+      },
+      "sha256": "d67997c9a4ca4780406735fdb5916d63270f2abcc51d52c404c5f51570b296fa"
+    },
+    "84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "count": 155,
+      "all_passed": true,
+      "selected_result_states": {
+        "Installation environment \\ Database Unicode settings": {
+          "PASS": 2
+        },
+        "Installation environment \\ PCRE settings": {
+          "PASS": 2
+        },
+        "Server performance \\ Disk space": {
+          "PASS": 1
+        },
+        "Server performance \\ RAM": {
+          "PASS": 1
+        }
+      },
+      "sha256": "caab656d0756a779d2b82fd29b89f7fae44baebf3fd387435968ad8eff754238"
+    },
+    "85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "count": 155,
+      "all_passed": true,
+      "selected_result_states": {
+        "Installation environment \\ Database Unicode settings": {
+          "PASS": 2
+        },
+        "Installation environment \\ PCRE settings": {
+          "PASS": 2
+        },
+        "Server performance \\ Disk space": {
+          "PASS": 1
+        },
+        "Server performance \\ RAM": {
+          "PASS": 1
+        }
+      },
+      "sha256": "54163a87da15f93db882c69fe58cb14ac450ca8d4ceace5969b598ec8a7d40a2"
+    }
+  },
+  "check_names": [
+    "addon_installed",
+    "site_closed",
+    "paused_last_insult_time",
+    "paused_last_disastr_time",
+    "paused_last_downloads_followup_email_send",
+    "automatic_selection_empty",
+    "automatic_unconditional_notifications_off",
+    "health_log_not_enabled",
+    "native_22_categories",
+    "native_80_sections",
+    "native_selection_80_options",
+    "native_parent_cron",
+    "native_empty_cron_0",
+    "native_empty_cron_1",
+    "native_empty_cron_2",
+    "native_parent_domains",
+    "native_empty_domains_0",
+    "native_empty_domains_1",
+    "native_empty_domains_2",
+    "native_parent_email_newsletter",
+    "native_empty_email_newsletter_0",
+    "native_empty_email_newsletter_1",
+    "native_empty_email_newsletter_2",
+    "native_parent_email",
+    "native_empty_email_0",
+    "native_empty_email_1",
+    "native_empty_email_2",
+    "native_parent_install_environment",
+    "native_empty_install_environment_0",
+    "native_empty_install_environment_1",
+    "native_empty_install_environment_2",
+    "native_parent_integrity",
+    "native_empty_integrity_0",
+    "native_empty_integrity_1",
+    "native_empty_integrity_2",
+    "native_parent_marketing",
+    "native_empty_marketing_0",
+    "native_empty_marketing_1",
+    "native_empty_marketing_2",
+    "native_parent_marketing_seo",
+    "native_empty_marketing_seo_0",
+    "native_empty_marketing_seo_1",
+    "native_empty_marketing_seo_2",
+    "native_parent_marketing_seo_robotstxt",
+    "native_empty_marketing_seo_robotstxt_0",
+    "native_empty_marketing_seo_robotstxt_1",
+    "native_empty_marketing_seo_robotstxt_2",
+    "native_parent_mistakes_build",
+    "native_empty_mistakes_build_0",
+    "native_empty_mistakes_build_1",
+    "native_empty_mistakes_build_2",
+    "native_parent_mistakes_deploy",
+    "native_empty_mistakes_deploy_0",
+    "native_empty_mistakes_deploy_1",
+    "native_empty_mistakes_deploy_2",
+    "native_parent_mistakes_user_ux",
+    "native_empty_mistakes_user_ux_0",
+    "native_empty_mistakes_user_ux_1",
+    "native_empty_mistakes_user_ux_2",
+    "native_parent_network",
+    "native_empty_network_0",
+    "native_empty_network_1",
+    "native_empty_network_2",
+    "native_parent_performance_bloat",
+    "native_empty_performance_bloat_0",
+    "native_empty_performance_bloat_1",
+    "native_empty_performance_bloat_2",
+    "native_parent_performance",
+    "native_empty_performance_0",
+    "native_empty_performance_1",
+    "native_empty_performance_2",
+    "native_parent_performance_server",
+    "native_empty_performance_server_0",
+    "native_empty_performance_server_1",
+    "native_empty_performance_server_2",
+    "native_parent_security_hackattack",
+    "native_empty_security_hackattack_0",
+    "native_empty_security_hackattack_1",
+    "native_empty_security_hackattack_2",
+    "native_parent_security",
+    "native_empty_security_0",
+    "native_empty_security_1",
+    "native_empty_security_2",
+    "native_parent_security_ssl",
+    "native_empty_security_ssl_0",
+    "native_empty_security_ssl_1",
+    "native_empty_security_ssl_2",
+    "native_parent_stability",
+    "native_empty_stability_0",
+    "native_empty_stability_1",
+    "native_empty_stability_2",
+    "native_parent_upkeep_backups",
+    "native_empty_upkeep_backups_0",
+    "native_empty_upkeep_backups_1",
+    "native_empty_upkeep_backups_2",
+    "native_parent_upkeep",
+    "native_empty_upkeep_0",
+    "native_empty_upkeep_1",
+    "native_empty_upkeep_2",
+    "native_engine_empty_no_failure",
+    "native_empty_results_template",
+    "native_four_selected_readonly_sections",
+    "native_selected_Installation environment \\ PCRE settings",
+    "native_selected_Installation environment \\ Database Unicode settings",
+    "native_selected_Server performance \\ Disk space",
+    "native_selected_Server performance \\ RAM",
+    "native_selected_results_template",
+    "native_admin_pre_run",
+    "native_admin_version",
+    "native_admin_entry",
+    "native_admin_selection_field",
+    "native_admin_80_choices",
+    "native_config_hc_admin_stale_threshold",
+    "native_config_hc_compound_requests_per_second_threshold",
+    "native_config_hc_compound_requests_window_size",
+    "native_config_hc_cpu_pct_threshold",
+    "native_config_hc_cron_notify_regardless",
+    "native_config_hc_cron_regularity",
+    "native_config_hc_cron_sections_to_run",
+    "native_config_hc_cron_threshold",
+    "native_config_hc_disk_space_threshold",
+    "native_config_hc_error_log_day_flood_threshold",
+    "native_config_hc_google_safe_browsing_api_key",
+    "native_config_hc_io_pct_threshold",
+    "native_config_hc_is_test_site",
+    "native_config_hc_mail_address",
+    "native_config_hc_mail_password",
+    "native_config_hc_mail_server",
+    "native_config_hc_mail_server_port",
+    "native_config_hc_mail_server_type",
+    "native_config_hc_mail_username",
+    "native_config_hc_mail_wait_time",
+    "native_config_hc_page_size_threshold",
+    "native_config_hc_page_speed_threshold",
+    "native_config_hc_processes_to_monitor",
+    "native_config_hc_process_hang_threshold",
+    "native_config_hc_ram_threshold",
+    "native_config_hc_requests_per_second_threshold",
+    "native_config_hc_requests_window_size",
+    "native_config_hc_scan_page_links",
+    "native_config_hc_transfer_latency_threshold",
+    "native_config_hc_transfer_speed_threshold",
+    "native_config_hc_uptime_threshold",
+    "native_31_config_hooks",
+    "native_notification_metadata",
+    "native_page_grouping",
+    "all_member_validation_primary_groups_preserved",
+    "preinstall_preserved_chargelog",
+    "preinstall_preserved_gifts",
+    "preinstall_preserved_group_points",
+    "preinstall_preserved_members_gifts",
+    "preinstall_preserved_f_groups",
+    "preinstall_preserved_f_group_members",
+    "automatic_selection_still_empty",
+    "whitelist_preserved"
+  ],
+  "addon": "health_check",
+  "issue": 162,
+  "date": "2026-12-08",
+  "source_commit": "2aae606781ebf3150d7541f63a770731d0066ccf",
+  "totals": {
+    "native_checks": 620,
+    "isolated_assertions": 1372,
+    "isolated_cases": 380,
+    "syntax_checks": 256,
+    "payloads": 72,
+    "categories": 22,
+    "sections": 80,
+    "configuration_hooks": 31
+  },
+  "preinstallation": {
+    "all_72_payloads_absent": true,
+    "backup_readable_tar": true,
+    "member_validation_primary_rows": 8,
+    "health_log_exists": false
+  },
+  "browser": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "successful_admin_gets": 4,
+    "successful_empty_posts": 4,
+    "options_each": 80,
+    "selected_each_before_post": 0,
+    "empty_result": "No issues were found.",
+    "php83_recovery": "New tab creation failed temporarily (tabs not editable). Native83 probe passed; UI check completed after85 by switching back83, fresh GET/empty POST and explicit83 runtime verification before final82 restoration.",
+    "guest_endpoint": {
+      "runtime": "8.2.36",
+      "url": "https://composr.duckdns.org/data_custom/health_check.php?sections_to_run=&keep_su=Guest",
+      "denied": true,
+      "message": "Guest does not have access to this page",
+      "stack_trace_shown": true,
+      "limits": "Single runtime denial via native Guest SU. Not four-runtime authorization or general server-detail disclosure acceptance; #161 retains report-detail review."
+    }
+  },
+  "final_state": {
+    "php": "8.2.36 FPM",
+    "site_closed": "1",
+    "bantr": "2147483647",
+    "disastr": "2147483647",
+    "downloads_followup": "2147483647",
+    "automatic_sections": "",
+    "notify_regardless": "0",
+    "last_health_check": "1796744101",
+    "last_health_check_note": "New addon elective watermark exists after normal installed-page activity; no explicit cron hook called by the native probe. Do not claim the new watermark stayed absent.",
+    "member_validation_primary_preserved": true,
+    "preserved": {
+      "chargelog": true,
+      "gifts": true,
+      "group_points": true,
+      "members_gifts": true,
+      "f_groups": true,
+      "f_group_members": true
+    },
+    "timer": "inactive",
+    "addon_retained": true
+  },
+  "log_review": {
+    "complete_windows": 7,
+    "php_diagnostic_lines": 8,
+    "application": "Nine lines/2083 bytes: six null-array-offset deprecations sources_custom/external_db.php:74, two header warnings sources/global2.php:671 after that output (one raw and one CMS warning record), and one expected Guest denial at health_check_script. Known #152 published-original issue; no clean PHP-log-window claim.",
+    "apache": "Four lines/920bytes, two AH02454/AH01079 FPM socket connection-refused/backend-failure pairs with Health Check referers during switching. Not a clean Apache window.",
+    "fpm": "Lifecycle NOTICE entries only, PHP83 20lines/1140bytes for recovery revisit, others10lines/570bytes.",
+    "health_probe_exceptions": 0
+  },
+  "limitations": [
+    "Actual categories/discovery/empty selections across INSTALL/TEST/LIVE contexts and only four operational section bodies (PCRE/Unicode/disk/RAM); remaining operational bodies not run.",
+    "Actual Linux free command used; null-shell regression remains isolated-only. PHP-support check intentionally excluded because it calls a remote PHP version source.",
+    "No automated repairs, staleness mutation, network/service scans, configured email/credentials, notification delivery or full security acceptance. #161 modernization/retired-service/report-detail concerns remain open.",
+    "Native cron execution/delivery decision not explicitly tested; empty automatic sections and notify-regardless0 retained. Background cron watermark presence observed, not proof of end-to-end cron acceptance.",
+    "Early XML/CSP Commandr adapter is test transport only; #261 remains unfixed."
+  ],
+  "private_evidence": {
+    "root": "/root/composr-health-check-live-20261208",
+    "private": "/home/composr/w15-health-check-live-20261208"
+  }
+}

@@ -1506,17 +1506,19 @@
           "issue": 162,
           "modernization_followup": 161,
           "evidence": "php-w15-health-check-2026-12-01.json",
-          "status": "bounded_php_pass_with_admin_and_ram_fixes",
+          "status": "bounded_installed_discovery_safe_read_php_pass",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 2,
-          "publication": "Reviewed entry63 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
-          "limits": "Exact addon source executes in a fixture namespace. All22 category declarations,80 section discovery and empty-selection routes in install/test/live contexts covered, plus31 config metadata hooks. Selected engine/result filtering/admin GET+empty POST/cron/helper/cache/RAM/PHP/PCRE bodies use named CMS/clock/shell/HTTP/notification/UI adapters. Not every operational check body. No actual network/shell scans, mail, automatic repair/accounts, native CMS/SQL/Tempcode/installed/FPM/browser or full security acceptance. Extended catalogue/updater and legacy service/check modernization deferred per owner in #161; addon retained."
+          "publication": "All72 published payloads installed/source-matching, including prior magic-quotes and RAM guards. No new production source/Hub/release change.",
+          "limits": "620 native FPM checks PHP8.2-8.5,22categories/80sections/31configmetadata, empty selections in3contexts, native engine/Tempcode/adminGET and actual4emptyPOST; actualPCRE/Unicode/disk/RAM sections PASS.1372isolatedassertions/380cases/256syntaxpasses. Other operational bodies/repairs/accounts/network/services/delivery not run;161 open. PHP82Gueststandaloneendpoint denied, expected trace visible. Final membervalidation/primarygroups and6ledger/group/fixture hashes preserved. Complete7windows retain6publishedexternal_db85deprecations+2headerwarnings (#152), expecteddenial,4ApacheFPMbackendlines;FPMlifecycleonly. PHP83UItabcreationinterruptionrecovered;PHP82restored/siteclosed/3cronspaused/automaticselectionempty/notify0. Newhealthwatermark1796744101observed;not claimedunchanged.",
+          "installed_evidence": "php-w15-health-check-installed-2026-12-08.json",
+          "native_CMS_status": "620_native_checks_four_GET_four_empty_POST_pages"
         },
         "idolisr": {
           "issue": 163,
@@ -2268,7 +2270,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue Health Check #162 and modernization follow-up #161. Inspect current source/requirements and begin with admin-only discovery/empty-selection/native safe read-only paths; do not invoke repair/account creation/mail/external service checks casually. Group Points #160 bounded no-award installed pass complete;159 one-off/configuration/first-day/concurrency remains open. Preserve owned empty group11/config rows11+2147483000 and all other fixtures, real points and memberships. PHP8.2restored/siteclosed/threecronspaused; prior queued consolidated fixes and overall W15/R05/R06/W16 incomplete. No quick release.",
+      "next_audit_step": "Continue Idolisr #163 with current source/requirements and owned fixture plan; preserve real points, memberships and all retained fixtures. Health Check #162 bounded discovery/safe-read/emptyPOST pass complete;161 modernization/retired services/dormant repairs/report details remain open. External DB Login152 still pending consolidated null-session-name guard publication/retest; known6deprecations+2headerwarnings recurred in Health Check window. Do not call it a clean log window. PHP82restored/siteclosed/threecronspaused;overall W15/R05/R06/W16 and prior consolidated fixes remain incomplete. No quick release.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2303,7 +2305,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "health_check"
+      "installed_acceptance_next_addon": "idolisr"
     },
     {
       "id": "W16",
