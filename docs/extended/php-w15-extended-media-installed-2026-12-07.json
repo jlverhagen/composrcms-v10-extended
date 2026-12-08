@@ -1,0 +1,636 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "addon": "extended_media_rendering",
+  "issue": 149,
+  "functional_followup": 150,
+  "status": "bounded_installed_native_php_pass_cnn_playback_unaccepted",
+  "source_base": "b3478224953ab909b3c4f9ad7fefb8a60be8f914",
+  "production_source_changes": [],
+  "installation": "Native signed GitHub pilot; four source-matching payloads, none previously present. Published thumbnail capture-index correction retained. No whole-addon exclusion or CNN implementation removal.",
+  "counts": {
+    "native_checks_per_runtime": 43,
+    "native_checks": 172,
+    "native_render_cases": 40,
+    "browser_inert_previews": 4,
+    "isolated_assertions": 444,
+    "isolated_cases": 160,
+    "syntax_passes": 20
+  },
+  "final": {
+    "phase": "media-final",
+    "php": "8.2.36",
+    "closed": "1",
+    "bantr": "2147483647",
+    "disastr": "2147483647",
+    "followup": "2147483647",
+    "points": 1102,
+    "state": {
+      "prior": {
+        "download_downloads": "a4522cad13f6be5e3d0142cbf78c0125e1c3620d7779be91f71b324c31e9200c",
+        "download_logging": "f1a031b244dc10bd42aafeabef3af6fe00c4dd0f5782dd4c926284f7d43fe983",
+        "notifications_enabled": "52453e327ccac2f52109f4b54ff989b406a15a08a0bb985240951aaa52bfa1b1",
+        "digestives_tin": "99c76432714f1a07aa199ea21ecccd6f58c62c1de6fddf030a2f19f3f29c0fa5",
+        "digestives_consumed": "8132e180b4b2e14f4d8fde5f5b92ca0d1d6f13fc8a27b5ae8043e8ffb5547969",
+        "f_posts": "11507d5c275d8eef66b2255ce1796846640624a72d8ed40196c90cbe7293734c",
+        "f_topics": "19c09fbb39a5f745329608853a2598e97003c63d366ab6e4a8a54cc7f9decab4",
+        "chargelog": "0f58e76ccbbd9e5495a1e634c1fc6a16f63abd00517b837b3dc2884c1e37390e",
+        "gifts": "da674e6ca4d3d4f6bcbab03c5cd3282ae7b6f08436ac9281b381cf90d8db7b80",
+        "group_category_access": "990a1b260755f2c86b355775df31a45fdf0e3b1512cfa29b30ae2948dc4ef77b",
+        "member_category_access": "74e17a63d4a4f4f16835a098ccca12d90267d3efaa65d19980407e29926b54f4",
+        "points": 1102,
+        "auto_thumb_paths": "7d02309f22e02432aeba2dd820114e9361d7496065f9bc4e7f54aac9036c729a"
+      }
+    },
+    "metrics": {
+      "start_epoch": 1796698502.3928418,
+      "end_epoch": 1796698824.6304245,
+      "logs": {
+        "/home/composr/public_html/data_custom/errorlog.php": {
+          "complete": true,
+          "start_inode": 208225,
+          "end_inode": 208225,
+          "start_offset": 5392,
+          "end_offset": 5392,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/php_log": {
+          "complete": true,
+          "start_inode": 68163720,
+          "end_inode": 68163720,
+          "start_offset": 0,
+          "end_offset": 0,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/error_log": {
+          "complete": true,
+          "start_inode": 201655181,
+          "end_inode": 201655181,
+          "start_offset": 16226,
+          "end_offset": 16226,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php82/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 72298093,
+          "end_inode": 72298093,
+          "start_offset": 16042,
+          "end_offset": 16612,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php83/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 203334401,
+          "end_inode": 203334401,
+          "start_offset": 16437,
+          "end_offset": 17007,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php84/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 1557132,
+          "end_inode": 1557132,
+          "start_offset": 16016,
+          "end_offset": 16586,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php85/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 135048874,
+          "end_inode": 135048874,
+          "start_offset": 15446,
+          "end_offset": 16016,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        }
+      },
+      "payloads": {
+        "sources_custom/hooks/systems/addon_registry/extended_media_rendering.php": true,
+        "sources_custom/hooks/systems/media_rendering/video_cnn.php": true,
+        "lang_custom/EN/video_cnn.ini": true,
+        "themes/default/templates_custom/MEDIA_VIDEO_CNN.tpl": true
+      },
+      "syntax": {
+        "82": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/extended_media_rendering.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/extended_media_rendering.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/media_rendering/video_cnn.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/media_rendering/video_cnn.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-media-live-20261207/extended-media-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-media-live-20261207/extended-media-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-media-live-20261207/extended-media-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-media-live-20261207/extended-media-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-media-live-20261207/extended-media-rendering-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-media-live-20261207/extended-media-rendering-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "83": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/extended_media_rendering.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/extended_media_rendering.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/media_rendering/video_cnn.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/media_rendering/video_cnn.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-media-live-20261207/extended-media-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-media-live-20261207/extended-media-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-media-live-20261207/extended-media-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-media-live-20261207/extended-media-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-media-live-20261207/extended-media-rendering-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-media-live-20261207/extended-media-rendering-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "84": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/extended_media_rendering.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/extended_media_rendering.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/media_rendering/video_cnn.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/media_rendering/video_cnn.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-media-live-20261207/extended-media-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-media-live-20261207/extended-media-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-media-live-20261207/extended-media-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-media-live-20261207/extended-media-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-media-live-20261207/extended-media-rendering-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-media-live-20261207/extended-media-rendering-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "85": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/extended_media_rendering.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/extended_media_rendering.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/media_rendering/video_cnn.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/media_rendering/video_cnn.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-media-live-20261207/extended-media-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-media-live-20261207/extended-media-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-media-live-20261207/extended-media-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-media-live-20261207/extended-media-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-media-live-20261207/extended-media-rendering-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-media-live-20261207/extended-media-rendering-isolated.php\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "isolated": {
+        "82": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.2.36\",\"mode\":\"fixed\",\"checks\":111,\"cases\":40,\"payload_files\":4,\"actual_core_media_parent_and_parameter_helpers\":true,\"diagnostics\":[],\"limits\":\"Actual Core media parent/fallback/parameter mapper with named member/configuration/URL/meta/image/Comcode/template adapters. Stringable Tempcode fixture mirrors Core string conversion. No actual compiler, native CMS/FPM/browser/Flash/CNN requests, image decoding/writes or provider/security acceptance.\"}\n",
+          "stderr": ""
+        },
+        "83": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.3.37\",\"mode\":\"fixed\",\"checks\":111,\"cases\":40,\"payload_files\":4,\"actual_core_media_parent_and_parameter_helpers\":true,\"diagnostics\":[],\"limits\":\"Actual Core media parent/fallback/parameter mapper with named member/configuration/URL/meta/image/Comcode/template adapters. Stringable Tempcode fixture mirrors Core string conversion. No actual compiler, native CMS/FPM/browser/Flash/CNN requests, image decoding/writes or provider/security acceptance.\"}\n",
+          "stderr": ""
+        },
+        "84": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.4.28\",\"mode\":\"fixed\",\"checks\":111,\"cases\":40,\"payload_files\":4,\"actual_core_media_parent_and_parameter_helpers\":true,\"diagnostics\":[],\"limits\":\"Actual Core media parent/fallback/parameter mapper with named member/configuration/URL/meta/image/Comcode/template adapters. Stringable Tempcode fixture mirrors Core string conversion. No actual compiler, native CMS/FPM/browser/Flash/CNN requests, image decoding/writes or provider/security acceptance.\"}\n",
+          "stderr": ""
+        },
+        "85": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.5.13\",\"mode\":\"fixed\",\"checks\":111,\"cases\":40,\"payload_files\":4,\"actual_core_media_parent_and_parameter_helpers\":true,\"diagnostics\":[],\"limits\":\"Actual Core media parent/fallback/parameter mapper with named member/configuration/URL/meta/image/Comcode/template adapters. Stringable Tempcode fixture mirrors Core string conversion. No actual compiler, native CMS/FPM/browser/Flash/CNN requests, image decoding/writes or provider/security acceptance.\"}\n",
+          "stderr": ""
+        }
+      },
+      "alpha27_paths": {
+        "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+        "sources_custom/extended_addon_catalogue.php": true,
+        "sources_custom/extended_catalogue_high_water.php": true,
+        "sources_custom/extended_manifest_verify.php": true,
+        "sources_custom/extended_registry_trust.php": true,
+        "sources_custom/extended_addon_browser.php": true,
+        "sources_custom/extended_registry_admin_review.php": true,
+        "sources/cns_posts_action.php": true,
+        "sources/cns_topics_action.php": true,
+        "sources/cns_topicview.php": true
+      },
+      "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+      "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+      "backup_bytes": 1750533,
+      "timer": "inactive",
+      "probe_sha256": {
+        "extended-media-installed.php": "cc55b96f22b237c66fc574782ef74142f059458f37d9da06c7435c768fdf47b1",
+        "extended-media-installed-commandr.php": "0e0e04cf964c24963e1add0f28820e5c28c5492d96e4e83a3291f9fa7a36976d",
+        "extended-media-rendering-isolated.php": "52e20d3039855c49fcd4c470c731d043c7a7e542accb4302c49c9e516178b824"
+      }
+    },
+    "native": {
+      "82": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_installed": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "unrelated_data_before": true,
+          "native_parent": true,
+          "native_label": true,
+          "native_type": true,
+          "native_mime_nonrecognition": true,
+          "native_match_0": true,
+          "native_thumbnail_0": true,
+          "native_match_1": true,
+          "native_thumbnail_1": true,
+          "native_match_2": true,
+          "native_thumbnail_2": true,
+          "native_nonmatch_0": true,
+          "native_no_thumbnail_0": true,
+          "native_nonmatch_1": true,
+          "native_no_thumbnail_1": true,
+          "native_nonmatch_2": true,
+          "native_no_thumbnail_2": true,
+          "native_nonmatch_3": true,
+          "native_no_thumbnail_3": true,
+          "native_description_0": true,
+          "native_flash_template_only_0": true,
+          "native_description_1": true,
+          "native_flash_template_only_1": true,
+          "native_description_2": true,
+          "native_flash_template_only_2": true,
+          "native_tempcode_url_normal": true,
+          "native_dispatch_normal": true,
+          "native_description_3": true,
+          "native_lowfi_image_template_only_3": true,
+          "native_description_4": true,
+          "native_lowfi_image_template_only_4": true,
+          "native_description_5": true,
+          "native_lowfi_image_template_only_5": true,
+          "native_tempcode_url_lowfi": true,
+          "native_dispatch_lowfi": true,
+          "media_mode_restored": true,
+          "owned_preview_page": true,
+          "unrelated_data_after": true
+        },
+        "recognition": [
+          {
+            "url": "https://edition.cnn.com/2026/video/w15-owned-fixture.html",
+            "remote_id": "w15-owned-fixture"
+          },
+          {
+            "url": "http://www.cnn.com/2026/video/w15-owned-fixture.html",
+            "remote_id": "w15-owned-fixture"
+          },
+          {
+            "url": "https://cnn.com/a/video/path/w15-fixture.html?test=1",
+            "remote_id": "path/w15-fixture"
+          }
+        ],
+        "render_cases": 10,
+        "scope": "Actual installed media parent/hook/URL recognition/thumbnail extraction/Tempcode/default helper/dispatcher and lowfi image fallback rendering. Explicit trusted MIME,width,height,thumb0 avoid metadata HTTP/image-size lookup/thumbnail generation; no provider requests or playback. Browser preview inert captured HTML only. Flash/HTTP player remains #150. Strict diagnostics after bootstrap; no function/template/DB/helper replacements."
+      },
+      "83": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_installed": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "unrelated_data_before": true,
+          "native_parent": true,
+          "native_label": true,
+          "native_type": true,
+          "native_mime_nonrecognition": true,
+          "native_match_0": true,
+          "native_thumbnail_0": true,
+          "native_match_1": true,
+          "native_thumbnail_1": true,
+          "native_match_2": true,
+          "native_thumbnail_2": true,
+          "native_nonmatch_0": true,
+          "native_no_thumbnail_0": true,
+          "native_nonmatch_1": true,
+          "native_no_thumbnail_1": true,
+          "native_nonmatch_2": true,
+          "native_no_thumbnail_2": true,
+          "native_nonmatch_3": true,
+          "native_no_thumbnail_3": true,
+          "native_description_0": true,
+          "native_flash_template_only_0": true,
+          "native_description_1": true,
+          "native_flash_template_only_1": true,
+          "native_description_2": true,
+          "native_flash_template_only_2": true,
+          "native_tempcode_url_normal": true,
+          "native_dispatch_normal": true,
+          "native_description_3": true,
+          "native_lowfi_image_template_only_3": true,
+          "native_description_4": true,
+          "native_lowfi_image_template_only_4": true,
+          "native_description_5": true,
+          "native_lowfi_image_template_only_5": true,
+          "native_tempcode_url_lowfi": true,
+          "native_dispatch_lowfi": true,
+          "media_mode_restored": true,
+          "owned_preview_page": true,
+          "unrelated_data_after": true
+        },
+        "recognition": [
+          {
+            "url": "https://edition.cnn.com/2026/video/w15-owned-fixture.html",
+            "remote_id": "w15-owned-fixture"
+          },
+          {
+            "url": "http://www.cnn.com/2026/video/w15-owned-fixture.html",
+            "remote_id": "w15-owned-fixture"
+          },
+          {
+            "url": "https://cnn.com/a/video/path/w15-fixture.html?test=1",
+            "remote_id": "path/w15-fixture"
+          }
+        ],
+        "render_cases": 10,
+        "scope": "Actual installed media parent/hook/URL recognition/thumbnail extraction/Tempcode/default helper/dispatcher and lowfi image fallback rendering. Explicit trusted MIME,width,height,thumb0 avoid metadata HTTP/image-size lookup/thumbnail generation; no provider requests or playback. Browser preview inert captured HTML only. Flash/HTTP player remains #150. Strict diagnostics after bootstrap; no function/template/DB/helper replacements."
+      },
+      "84": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_installed": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "unrelated_data_before": true,
+          "native_parent": true,
+          "native_label": true,
+          "native_type": true,
+          "native_mime_nonrecognition": true,
+          "native_match_0": true,
+          "native_thumbnail_0": true,
+          "native_match_1": true,
+          "native_thumbnail_1": true,
+          "native_match_2": true,
+          "native_thumbnail_2": true,
+          "native_nonmatch_0": true,
+          "native_no_thumbnail_0": true,
+          "native_nonmatch_1": true,
+          "native_no_thumbnail_1": true,
+          "native_nonmatch_2": true,
+          "native_no_thumbnail_2": true,
+          "native_nonmatch_3": true,
+          "native_no_thumbnail_3": true,
+          "native_description_0": true,
+          "native_flash_template_only_0": true,
+          "native_description_1": true,
+          "native_flash_template_only_1": true,
+          "native_description_2": true,
+          "native_flash_template_only_2": true,
+          "native_tempcode_url_normal": true,
+          "native_dispatch_normal": true,
+          "native_description_3": true,
+          "native_lowfi_image_template_only_3": true,
+          "native_description_4": true,
+          "native_lowfi_image_template_only_4": true,
+          "native_description_5": true,
+          "native_lowfi_image_template_only_5": true,
+          "native_tempcode_url_lowfi": true,
+          "native_dispatch_lowfi": true,
+          "media_mode_restored": true,
+          "owned_preview_page": true,
+          "unrelated_data_after": true
+        },
+        "recognition": [
+          {
+            "url": "https://edition.cnn.com/2026/video/w15-owned-fixture.html",
+            "remote_id": "w15-owned-fixture"
+          },
+          {
+            "url": "http://www.cnn.com/2026/video/w15-owned-fixture.html",
+            "remote_id": "w15-owned-fixture"
+          },
+          {
+            "url": "https://cnn.com/a/video/path/w15-fixture.html?test=1",
+            "remote_id": "path/w15-fixture"
+          }
+        ],
+        "render_cases": 10,
+        "scope": "Actual installed media parent/hook/URL recognition/thumbnail extraction/Tempcode/default helper/dispatcher and lowfi image fallback rendering. Explicit trusted MIME,width,height,thumb0 avoid metadata HTTP/image-size lookup/thumbnail generation; no provider requests or playback. Browser preview inert captured HTML only. Flash/HTTP player remains #150. Strict diagnostics after bootstrap; no function/template/DB/helper replacements."
+      },
+      "85": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_installed": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "unrelated_data_before": true,
+          "native_parent": true,
+          "native_label": true,
+          "native_type": true,
+          "native_mime_nonrecognition": true,
+          "native_match_0": true,
+          "native_thumbnail_0": true,
+          "native_match_1": true,
+          "native_thumbnail_1": true,
+          "native_match_2": true,
+          "native_thumbnail_2": true,
+          "native_nonmatch_0": true,
+          "native_no_thumbnail_0": true,
+          "native_nonmatch_1": true,
+          "native_no_thumbnail_1": true,
+          "native_nonmatch_2": true,
+          "native_no_thumbnail_2": true,
+          "native_nonmatch_3": true,
+          "native_no_thumbnail_3": true,
+          "native_description_0": true,
+          "native_flash_template_only_0": true,
+          "native_description_1": true,
+          "native_flash_template_only_1": true,
+          "native_description_2": true,
+          "native_flash_template_only_2": true,
+          "native_tempcode_url_normal": true,
+          "native_dispatch_normal": true,
+          "native_description_3": true,
+          "native_lowfi_image_template_only_3": true,
+          "native_description_4": true,
+          "native_lowfi_image_template_only_4": true,
+          "native_description_5": true,
+          "native_lowfi_image_template_only_5": true,
+          "native_tempcode_url_lowfi": true,
+          "native_dispatch_lowfi": true,
+          "media_mode_restored": true,
+          "owned_preview_page": true,
+          "unrelated_data_after": true
+        },
+        "recognition": [
+          {
+            "url": "https://edition.cnn.com/2026/video/w15-owned-fixture.html",
+            "remote_id": "w15-owned-fixture"
+          },
+          {
+            "url": "http://www.cnn.com/2026/video/w15-owned-fixture.html",
+            "remote_id": "w15-owned-fixture"
+          },
+          {
+            "url": "https://cnn.com/a/video/path/w15-fixture.html?test=1",
+            "remote_id": "path/w15-fixture"
+          }
+        ],
+        "render_cases": 10,
+        "scope": "Actual installed media parent/hook/URL recognition/thumbnail extraction/Tempcode/default helper/dispatcher and lowfi image fallback rendering. Explicit trusted MIME,width,height,thumb0 avoid metadata HTTP/image-size lookup/thumbnail generation; no provider requests or playback. Browser preview inert captured HTML only. Flash/HTTP player remains #150. Strict diagnostics after bootstrap; no function/template/DB/helper replacements."
+      }
+    }
+  },
+  "browser": {
+    "82": {
+      "active_objects": 0,
+      "flash_source": true,
+      "image_source": true,
+      "php_error": false,
+      "provider_images": 0,
+      "provider_scripts": 0,
+      "title": "W15 Media source preview PHP 8.2.36 – News Site"
+    },
+    "83": {
+      "active_objects": 0,
+      "flash_source": true,
+      "image_source": true,
+      "php_error": false,
+      "provider_images": 0,
+      "provider_scripts": 0,
+      "title": "W15 Media source preview PHP 8.3.37 – News Site"
+    },
+    "84": {
+      "active_objects": 0,
+      "flash_source": true,
+      "image_source": true,
+      "php_error": false,
+      "provider_images": 0,
+      "provider_scripts": 0,
+      "title": "W15 Media source preview PHP 8.4.28 – News Site"
+    },
+    "85": {
+      "active_objects": 0,
+      "flash_source": true,
+      "image_source": true,
+      "php_error": false,
+      "provider_images": 0,
+      "provider_scripts": 0,
+      "title": "W15 Media source preview PHP 8.5.13 – News Site"
+    }
+  },
+  "limits": [
+    "Explicit trusted MIME type,width,height,filename and thumb0 are controlled test inputs that avoid provider metadata HTTP, image-size lookup and thumbnail generation. Network/image-default branches are not accepted. Native renderer/hook/parent/Tempcode/helpers/dispatcher are actual installed code; no extraction or service replacements in native probes.",
+    "CNN/Turner/Flash/player playback/provider availability, image downloading/decoding/writing and full security acceptance remain untested. The legacy template still emits HTTP Flash URLs; #150 remains open. This PHP pass does not modernize or validate the player.",
+    "Four browser previews contain captured full and lowfi HTML as inert code text. Observed zero active object/embed/provider-image/provider-script elements; no browser playback claim or network-capture claim.",
+    "Strict diagnostics begin after CMS bootstrap. Native mode stack is restored; before/after hashes cover eleven existing content/notification/PT/ledger/permission tables, points and auto-thumb directory path listing.",
+    "Commandr261 early XML/CSP/cookie-padding test transport remains a workaround; production unchanged."
+  ],
+  "retained": {
+    "private": "/home/composr/w15-media-live-20261207",
+    "root_backup_logs": "/root/composr-media-live-20261207",
+    "preview_pages": [
+      "w15_media_preview_php82",
+      "w15_media_preview_php83",
+      "w15_media_preview_php84",
+      "w15_media_preview_php85"
+    ],
+    "notes": "Retain addon/pages/private output/backup and all previous fixtures. No existing content/settings/permissions or SQL fixture rows changed. No provider URLs requested."
+  },
+  "log_interpretation": "Seven complete windows from before installation/preparation through PHP restoration/CLI collection. Zero PHP diagnostic lines and zero Apache error growth; FPM lifecycle notices only. No PHP/probe failure.",
+  "next": "external_db_login #152 and identity/password follow-up #151; inspect current source/configuration and use only owned fixtures",
+  "overall": "W15/R05/R06/W16 incomplete. No new production source fix/release/Hub publication. CNN150 remains open;145/144/263/141/136/260/113/261 and Hub119 pending."
+}

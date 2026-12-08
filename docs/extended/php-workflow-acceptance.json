@@ -1404,18 +1404,20 @@
           "issue": 149,
           "functional_followup": 150,
           "evidence": "php-w15-extended-media-rendering-2026-11-30.json",
-          "status": "bounded_php_pass_with_thumbnail_fix_known_cnn_limitation",
+          "status": "bounded_installed_native_php_pass_cnn_playback_unaccepted",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 1,
-          "publication": "Reviewed entry58 queued; Hub main/audit synchronized, full unsigned candidate verified. CNN follow-up #150 does not block retained addon. No release published.",
-          "limits": "Actual Core Media_renderer_with_fallback and _create_media_template_parameters execute with named member/configuration/URL/meta/image/Comcode/template adapters; Stringable Tempcode fixture mirrors Core string conversion. Matching/nonmatching URLs, thumbnail paths, normal parameters and low-fi fallback are covered. No actual native CMS bootstrap, Tempcode compilation, FPM/browser/Flash/CNN playback/provider HTTP requests, image decoding/writes or full security acceptance. Full-player template uses retired Flash; repair/removal of the CNN portion stays tracked in #150. Owner explicitly retains the whole addon; the CNN limitation does not block maintained publication. Existing installations remain unchanged.",
-          "owner_decision": "Retain whole addon in maintained Extended publication. CNN repair/removal stays tracked in #150 and does not block addon publication."
+          "publication": "All four installed signed-pilot payloads match reviewed source including published thumbnail fix. No source change/release/Hub publication. Whole addon retained; CNN150 open.",
+          "limits": "Actual installed media hook/parent/thumbnail capture/Tempcode/parameter helpers/limited dispatcher/lowfi fallback:172strictFPMchecks/40renders across8.2-8.5. Explicit MIME,width,height,thumb0 avoid metadataHTTP/image-size lookup/thumbnail generation. Browser four inert code previews only; no CNN/Turner/Flash/player/provider/decoding/writes/fullsecurity acceptance. Separate444isolatedassertions/160cases/20syntaxpasses. Existing HTTPFlash template still requires150 repair/removal; no addon exclusion.",
+          "owner_decision": "Retain whole addon in maintained Extended publication. CNN repair/removal stays tracked in #150 and does not block addon publication.",
+          "installed_evidence": "php-w15-extended-media-installed-2026-12-07.json",
+          "native_CMS_status": "172_strict_FPM_checks_40_native_renders_four_inert_previews"
         },
         "external_db_login": {
           "issue": 152,
@@ -2256,7 +2258,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue extended_media_rendering149 prerequisites and existing CNN/retiredFlash150 scope; owner retains wholeaddon. eBayStore148 boundedinstalledPHPpass292strictFPMchecks/56renders/eightprovider-freebrowserobservations;964isolatedassertions/20syntaxpasses. Fourpublishedpayloadsmatch/no sourcefix/release/Hubrepublish. No provider/script/inventory/purchase acceptance; generatedHTML private/inert. PHP8.2restored/siteclosed/allthreecronspaused2147483647/timerinactive/points1102/11unrelatedtablehashesunchanged;fixtures/addon retained. SevencompletewindowszeroPHPdiagnosticlines,sevenApachebackendpairs(6refused/1missingsocket)retained/FPMlifecycle. Overallincomplete.",
+      "next_audit_step": "Continue external_db_login152 prerequisites/configuration review and existing identity-password151 follow-up; only owned fixtures. ExtendedMedia149 bounded installed native PHP pass:172strictchecks/40renders/fourinertpreviews,444isolatedassertions/20syntaxpasses. Fourpublishedpayloadsmatch/no sourcefix/release/Hubrepublish. CNN150 remainsopen,wholeaddonretained;no provider/Flash acceptance. PHP8.2restored/siteclosed/allthreecronspaused/timerinactive/points1102/11tablehashes+auto-thumb-paths unchanged. SevencompletewindowszeroPHPdiagnosticlines/noApachegrowth,FPMlifecycleonly. Overallincomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2291,7 +2293,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "extended_media_rendering"
+      "installed_acceptance_next_addon": "external_db_login"
     },
     {
       "id": "W16",
