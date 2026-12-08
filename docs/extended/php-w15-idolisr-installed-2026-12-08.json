@@ -1,0 +1,365 @@
+{
+  "start_epoch": 1796773250.9338017,
+  "end_epoch": 1796773562.0696683,
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 8415,
+      "end_offset": 8497,
+      "growth": 82,
+      "lines": 1,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 18837,
+      "end_offset": 18837,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 20032,
+      "end_offset": 20602,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 20997,
+      "end_offset": 21567,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 20006,
+      "end_offset": 20576,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 19436,
+      "end_offset": 20006,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    }
+  },
+  "payloads": {
+    "sources_custom/hooks/systems/addon_registry/idolisr.php": true,
+    "sources_custom/hooks/modules/members/idolisr.php": true,
+    "sources_custom/miniblocks/main_stars.php": true,
+    "sources_custom/miniblocks/side_recent_points.php": true,
+    "themes/default/templates_custom/POINTS_GIVE.tpl": true,
+    "themes/default/templates_custom/BLOCK_MAIN_STARS.tpl": true,
+    "themes/default/templates_custom/BLOCK_SIDE_RECENT_POINTS.tpl": true
+  },
+  "syntax": {
+    "82": {
+      "count": 7,
+      "failures": 0
+    },
+    "83": {
+      "count": 7,
+      "failures": 0
+    },
+    "84": {
+      "count": 7,
+      "failures": 0
+    },
+    "85": {
+      "count": 7,
+      "failures": 0
+    }
+  },
+  "isolated": {
+    "82": {
+      "exit": 0,
+      "result": {
+        "php": "8.2.36",
+        "checks": 330,
+        "cases": 38,
+        "diagnostics": [],
+        "limits": "Exact registry/member hook/miniblock source with named SQL/forum/member/translation/Tempcode/URL adapters; SQL captured, not executed. Template checks are static markers, not compiler/browser rendering or anonymity certification. No native CMS/SQL/FPM/install/points transfer/real user data or full security acceptance."
+      },
+      "stderr": ""
+    },
+    "83": {
+      "exit": 0,
+      "result": {
+        "php": "8.3.37",
+        "checks": 330,
+        "cases": 38,
+        "diagnostics": [],
+        "limits": "Exact registry/member hook/miniblock source with named SQL/forum/member/translation/Tempcode/URL adapters; SQL captured, not executed. Template checks are static markers, not compiler/browser rendering or anonymity certification. No native CMS/SQL/FPM/install/points transfer/real user data or full security acceptance."
+      },
+      "stderr": ""
+    },
+    "84": {
+      "exit": 0,
+      "result": {
+        "php": "8.4.28",
+        "checks": 330,
+        "cases": 38,
+        "diagnostics": [],
+        "limits": "Exact registry/member hook/miniblock source with named SQL/forum/member/translation/Tempcode/URL adapters; SQL captured, not executed. Template checks are static markers, not compiler/browser rendering or anonymity certification. No native CMS/SQL/FPM/install/points transfer/real user data or full security acceptance."
+      },
+      "stderr": ""
+    },
+    "85": {
+      "exit": 0,
+      "result": {
+        "php": "8.5.13",
+        "checks": 330,
+        "cases": 38,
+        "diagnostics": [],
+        "limits": "Exact registry/member hook/miniblock source with named SQL/forum/member/translation/Tempcode/URL adapters; SQL captured, not executed. Template checks are static markers, not compiler/browser rendering or anonymity certification. No native CMS/SQL/FPM/install/points transfer/real user data or full security acceptance."
+      },
+      "stderr": ""
+    }
+  },
+  "alpha27_paths": {
+    "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+    "sources_custom/extended_addon_catalogue.php": true,
+    "sources_custom/extended_catalogue_high_water.php": true,
+    "sources_custom/extended_manifest_verify.php": true,
+    "sources_custom/extended_registry_trust.php": true,
+    "sources_custom/extended_addon_browser.php": true,
+    "sources_custom/extended_registry_admin_review.php": true,
+    "sources/cns_posts_action.php": true,
+    "sources/cns_topics_action.php": true,
+    "sources/cns_topicview.php": true
+  },
+  "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+  "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+  "backup_bytes": 1773556,
+  "timer": "inactive",
+  "probe_sha256": {
+    "idolisr-installed.php": "6b6a128ca0049e99c0a6cd967638671dae4851f88875091644eb9124f2f61be0",
+    "idolisr-installed-commandr.php": "0f5e10420d1b8276dbd85e9e39cd54a5927f3a0e9991f9e44e86a98d5d890199",
+    "idolisr-isolated.php": "7b490acb0adf1ee1449e01cdd422d006106b4ba03c28159753183bd2af5779c4"
+  },
+  "native": {
+    "82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "count": 44,
+      "all_passed": true,
+      "sha256": "7def35cc742b104b3c03a3b362c1d3df7f157cbd99e74628a8456f4e65210212"
+    },
+    "83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "count": 42,
+      "all_passed": true,
+      "sha256": "d41a8492450a11b32d7bed1881cab48d7e962cbc08ae2c14fb38710272d3b272"
+    },
+    "84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "count": 42,
+      "all_passed": true,
+      "sha256": "92692498ebcc586059e2d38b89ea878ce3edd148bd1c7a7298adf45117c10085"
+    },
+    "85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "count": 42,
+      "all_passed": true,
+      "sha256": "b158dfeaea10fbdaf7b7b7904818f88a99da7c786a15415c39e31c3b9289ea10"
+    }
+  },
+  "check_names": [
+    "native_dependencies",
+    "site_closed",
+    "paused_last_insult_time",
+    "paused_last_disastr_time",
+    "paused_last_downloads_followup_email_send",
+    "owned_member_identity",
+    "prep_balanced_four_rows",
+    "all_balances_allowances_before",
+    "native_empty_category_0",
+    "native_empty_category_1",
+    "native_empty_category_2",
+    "native_empty_category_3",
+    "native_populated_rank",
+    "native_rank_sum",
+    "native_main_loader",
+    "native_recent_render_0",
+    "native_recent_positive_rows",
+    "native_recent_negative_filtered",
+    "native_recent_anonymous_label",
+    "native_recent_render_1",
+    "native_recent_render_2",
+    "native_recent_loader",
+    "native_profile_tracking_7",
+    "native_profile_topic_count_7",
+    "native_profile_tracking_1",
+    "native_profile_topic_count_1",
+    "native_points_form_reason_pre",
+    "native_points_form_reason",
+    "native_points_form_amount",
+    "native_points_form_anonymous",
+    "native_points_role_choices",
+    "balanced_owned_rows_retained",
+    "original_gift_rows_preserved",
+    "preserved_chargelog",
+    "preserved_group_points",
+    "preserved_members_gifts",
+    "preserved_f_groups",
+    "preserved_f_group_members",
+    "preserved_f_member_custom_fields",
+    "member_validation_primary_preserved",
+    "all_balances_allowances_after",
+    "whitelist_preserved",
+    "prep_owned_page_absent",
+    "owned_page_preserved"
+  ],
+  "gift_ids": [
+    22,
+    23,
+    24,
+    25
+  ],
+  "owned_balance": [
+    1226,
+    1102,
+    0
+  ],
+  "addon": "idolisr",
+  "issue": 163,
+  "date": "2026-12-08",
+  "source_commit": "2d16c7cc0b6178a0a35c5984b393b76a07db0139",
+  "totals": {
+    "native_checks": 170,
+    "repeated_native_checks": 168,
+    "one_time_preparation_checks": 2,
+    "isolated_assertions": 1320,
+    "isolated_cases": 152,
+    "syntax_checks": 28,
+    "payloads": 7
+  },
+  "preinstallation": {
+    "all_seven_payloads_absent": true,
+    "points_give_custom_template_absent": true,
+    "backup_readable_tar": true
+  },
+  "fixtures": {
+    "gifts_table_ids": [
+      22,
+      23,
+      24,
+      25
+    ],
+    "amounts": [
+      2,
+      -2,
+      3,
+      -3
+    ],
+    "gift_from": 7,
+    "gift_to": 7,
+    "net_amount": 0,
+    "reasons": [
+      "W15I: named",
+      "W15B: named balance",
+      "W15I: anon",
+      "W15B: anon balance"
+    ],
+    "synthetic_not_real_transfers": true,
+    "manual_cpf_mutations": 0,
+    "charges": 0,
+    "notifications": 0,
+    "page": "pages/comcode_custom/EN/w15_idolisr_1208.txt"
+  },
+  "browser": {
+    "observations": 4,
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "title": "W15 Idolisr acceptance – News Site",
+    "rank_points_each": 5,
+    "recent_positive_amounts_first_page": [
+      3,
+      2
+    ],
+    "limits": "Recent reason text was truncated and recipient-cell text blank in the observed main DOM. Native Anonymous marker exists in generated HTML; this is not full recipient-display/anonymity or real transfer acceptance.",
+    "url": "https://composr.duckdns.org/index.php?page=w15_idolisr_1208"
+  },
+  "final_state": {
+    "php": "8.2.36 FPM",
+    "site_closed": "1",
+    "bantr": "2147483647",
+    "disastr": "2147483647",
+    "downloads_followup": "2147483647",
+    "all_eight_member_balances_gift_usage_preserved": true,
+    "owned_total": 1226,
+    "owned_available": 1102,
+    "owned_gift_used": 0,
+    "restore_timer": "inactive",
+    "addon_fixtures_retained": true
+  },
+  "log_review": {
+    "complete_windows": 7,
+    "php_diagnostic_lines": 0,
+    "site_php_apache_growth": 0,
+    "cms": "82bytes/one line: Extended local addon handoff: Confirmation has expired. No PHP diagnostic; expected installer safeguard after root-access wait.",
+    "fpm": "All four ten-line/570-byte windows reviewed: lifecycle NOTICE only.",
+    "preparation": "Original root session closed before any backup ran, user restored root and UID0 verified. Initial expired review installed zero payloads. First native dependency check failed accordingly and initial JSON retained; immediate file hash check raised FileNotFoundError before renewed install, a root collection-harness failure. Renewed signed review installed all7 source-matching files; successful native reports retained separately."
+  },
+  "limitations": [
+    "No real give_points/point charge/manual CPF update/notifications; native populated SQL uses synthetic balanced self-ledger rows. This does not establish transfer workflow acceptance.",
+    "Missing/null/empty/special category and positive ranking, recent amount/negative filtering/anonymous flag rendering, native group/signature/URL/Tempcode/member counts and unsubmitted admin points template covered.",
+    "Development sample branch, deleted sender/recipient/positive missing-member branches remain isolated-only. No four-runtime permission/concurrency/cross-forum or full anonymity/security acceptance.",
+    "Early XML/CSP Commandr wrapper is a test workaround; production #261 remains unfixed."
+  ],
+  "private_evidence": {
+    "root": "/root/composr-idolisr-live-20261208",
+    "private": "/home/composr/w15-idolisr-live-20261208"
+  }
+}

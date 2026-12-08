@@ -1523,17 +1523,19 @@
         "idolisr": {
           "issue": 163,
           "evidence": "php-w15-idolisr-2026-12-01.json",
-          "status": "bounded_php_pass_with_missing_category_guard",
+          "status": "bounded_installed_synthetic_ledger_php_pass",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 1,
-          "publication": "Reviewed entry64 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
-          "limits": "Exact registry/member-hook/miniblock sources use named in-memory SQL/forum/member/rank/signature/translation/URL/Tempcode adapters. SQL captured, not executed. Category/default/development/deleted-member/recent-transfer filters, anonymity flags and profile counts covered; static template markers only. No actual CMS/DB/template compiler/browser anonymity/points form or transfer/install/FPM/permissions/full security acceptance. Hardcoded role labels and Conversr-specific helpers retained; cross-forum portability/query authorization not established. No live points or user data changed."
+          "publication": "All7 published payloads installed/source-matching including prior missing-category guard. No new production source/Hub/release change.",
+          "limits": "170nativeFPMchecks(42/runtime+2prep),4livefixturepages rank5,1320isolatedassertions/152cases/28syntaxpasses. Native SQL/miniblocks/loader/Tempcode/member counts/signature/rank and unsubmitted POINTS_GIVE template. Balanced synthetic self-ledger gifts22-25 amounts2,-2,3,-3 forowned7 net0; no give_points/manualCPF/charge/notification. All8member balances/giftusage andoriginalledger/CPF/groupfixtures preserved. RecentDOMrecipientcellsblank/reasonstruncated;no fullrecipient/anonymity/transfer/permissions/securityacceptance. Missing/deleted/developmentbranches isolated-only. Complete7logs zeroPHPdiagnostics/zeroPHP+Apachegrowth,CMSexpiredconfirmation82bytes,FPMlifecycleonly. Expiredreviewinitialnativefailure andfilehashharnessfailure retained;renewedinstallpassed. PHP82restored/siteclosed/threecronspaused/timerinactive,allguardsmatch.",
+          "installed_evidence": "php-w15-idolisr-installed-2026-12-08.json",
+          "native_CMS_status": "168_repeated_checks_plus_two_prep_four_fixture_pages"
         },
         "installprofile_generator": {
           "issue": 166,
@@ -2270,7 +2272,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue Idolisr #163 with current source/requirements and owned fixture plan; preserve real points, memberships and all retained fixtures. Health Check #162 bounded discovery/safe-read/emptyPOST pass complete;161 modernization/retired services/dormant repairs/report details remain open. External DB Login152 still pending consolidated null-session-name guard publication/retest; known6deprecations+2headerwarnings recurred in Health Check window. Do not call it a clean log window. PHP82restored/siteclosed/threecronspaused;overall W15/R05/R06/W16 and prior consolidated fixes remain incomplete. No quick release.",
+      "next_audit_step": "Continue Install Profile Generator #166, export-hardening #165 and owner-requested installer profile/screenshot scope #164. Review current source and guard against exporting live credentials/user data; use owned fixtures and private outputs first. Idolisr #163 bounded synthetic-ledger installed pass complete;retain gifts22-25 net0 and owned pagew15_idolisr_1208;all otherfixtures/realpoints/memberships preserved. PHP82restored/siteclosed/threecronspaused. Overall W15/R05/R06/W16 and prior consolidated fixes/retests remain incomplete. No quick release.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2305,7 +2307,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "idolisr"
+      "installed_acceptance_next_addon": "installprofile_generator"
     },
     {
       "id": "W16",
