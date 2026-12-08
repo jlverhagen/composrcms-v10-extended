@@ -1,0 +1,803 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "addon": "external_db_login",
+  "issue": 152,
+  "security_followup": 151,
+  "status": "candidate_inactive_provider_php_pass_publication_and_configured_acceptance_pending",
+  "source_base": "78b192c7de0ddf7ccb3f68981e2a43a1d2558118",
+  "production_source_changes": [
+    "sources_custom/external_db.php"
+  ],
+  "fix": "Return null when external_db_login__session_name is null or empty before reading COOKIE. PHP8.5 published baseline raises Using null as an array offset is deprecated. Preserve string '0' cookie names.",
+  "counts": {
+    "candidate_native_checks_per_runtime": 33,
+    "candidate_native_checks": 132,
+    "candidate_browser_login_observations": 4,
+    "isolated_assertions": 516,
+    "isolated_cases": 224,
+    "syntax_passes": 48
+  },
+  "final": {
+    "phase": "auth-final",
+    "php": "8.2.36",
+    "closed": "1",
+    "bantr": "2147483647",
+    "disastr": "2147483647",
+    "followup": "2147483647",
+    "points": 1102,
+    "original_full_member_hash_matches_on_restored_php82": false,
+    "revised_identity_fields_preserved": true,
+    "state": {
+      "prior": {
+        "f_members": "22cfca3c179f8c79ebc022701fd005a4bf51f3abaff54a69ff761cd082e84f6f",
+        "f_posts": "11507d5c275d8eef66b2255ce1796846640624a72d8ed40196c90cbe7293734c",
+        "f_topics": "19c09fbb39a5f745329608853a2598e97003c63d366ab6e4a8a54cc7f9decab4",
+        "failedlogins": "11ee638fae0eb0b7cdbbab257e272a02a4ad8c717539aab9e90729d1600b263b",
+        "notifications_enabled": "52453e327ccac2f52109f4b54ff989b406a15a08a0bb985240951aaa52bfa1b1",
+        "digestives_tin": "99c76432714f1a07aa199ea21ecccd6f58c62c1de6fddf030a2f19f3f29c0fa5",
+        "digestives_consumed": "8132e180b4b2e14f4d8fde5f5b92ca0d1d6f13fc8a27b5ae8043e8ffb5547969",
+        "chargelog": "0f58e76ccbbd9e5495a1e634c1fc6a16f63abd00517b837b3dc2884c1e37390e",
+        "gifts": "da674e6ca4d3d4f6bcbab03c5cd3282ae7b6f08436ac9281b381cf90d8db7b80",
+        "group_category_access": "990a1b260755f2c86b355775df31a45fdf0e3b1512cfa29b30ae2948dc4ef77b",
+        "member_category_access": "74e17a63d4a4f4f16835a098ccca12d90267d3efaa65d19980407e29926b54f4",
+        "download_logging": "f1a031b244dc10bd42aafeabef3af6fe00c4dd0f5782dd4c926284f7d43fe983",
+        "external_config": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+        "site_config_file": "d08a79d0ee6ec08fc4eb3d5dbbefb56863dd2b8521c84251d5a40a41915b827b",
+        "points": 1102
+      }
+    },
+    "published_php85_failure": {
+      "php": "8.5.13",
+      "error": "ErrorException",
+      "message": "Using null as an array offset is deprecated, use an empty string instead",
+      "file": "/home/composr/public_html/sources_custom/external_db.php",
+      "line": 74
+    },
+    "metrics": {
+      "start_epoch": 1796699863.3760731,
+      "end_epoch": 1796700945.7296438,
+      "logs": {
+        "/home/composr/public_html/data_custom/errorlog.php": {
+          "complete": true,
+          "start_inode": 208225,
+          "end_inode": 208225,
+          "start_offset": 5392,
+          "end_offset": 6332,
+          "growth": 940,
+          "lines": 5,
+          "php_diagnostic_lines": 5,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/php_log": {
+          "complete": true,
+          "start_inode": 68163720,
+          "end_inode": 68163720,
+          "start_offset": 0,
+          "end_offset": 0,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/error_log": {
+          "complete": true,
+          "start_inode": 201655181,
+          "end_inode": 201655181,
+          "start_offset": 16226,
+          "end_offset": 16226,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php82/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 72298093,
+          "end_inode": 72298093,
+          "start_offset": 16612,
+          "end_offset": 17752,
+          "growth": 1140,
+          "lines": 20,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php83/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 203334401,
+          "end_inode": 203334401,
+          "start_offset": 17007,
+          "end_offset": 18147,
+          "growth": 1140,
+          "lines": 20,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php84/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 1557132,
+          "end_inode": 1557132,
+          "start_offset": 16586,
+          "end_offset": 17726,
+          "growth": 1140,
+          "lines": 20,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php85/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 135048874,
+          "end_inode": 135048874,
+          "start_offset": 16016,
+          "end_offset": 17156,
+          "growth": 1140,
+          "lines": 20,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        }
+      },
+      "payloads": {
+        "sources_custom/hooks/systems/addon_registry/external_db_login.php": true,
+        "sources_custom/hooks/systems/login_providers/external_db.php": true,
+        "sources_custom/hooks/systems/login_providers_direct_auth/external_db.php": true,
+        "sources_custom/hooks/systems/upon_login/external_db.php": true,
+        "sources_custom/external_db.php": true,
+        "pages/modules_custom/join.php": true,
+        "pages/modules_custom/lost_password.php": true,
+        "pages/modules_custom/login.php": true
+      },
+      "syntax": {
+        "82": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/external_db_login.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/external_db_login.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/login_providers/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/login_providers/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/login_providers_direct_auth/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/login_providers_direct_auth/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/upon_login/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/upon_login/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/pages/modules_custom/join.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/pages/modules_custom/join.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/pages/modules_custom/lost_password.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/pages/modules_custom/lost_password.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/pages/modules_custom/login.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/pages/modules_custom/login.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/external-db-login-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/external-db-login-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/external-db-login-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/external-db-login-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/external-db-login-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/external-db-login-isolated.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/candidate-external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/candidate-external_db.php\n",
+            "stderr": ""
+          }
+        ],
+        "83": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/external_db_login.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/external_db_login.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/login_providers/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/login_providers/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/login_providers_direct_auth/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/login_providers_direct_auth/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/upon_login/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/upon_login/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/pages/modules_custom/join.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/pages/modules_custom/join.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/pages/modules_custom/lost_password.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/pages/modules_custom/lost_password.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/pages/modules_custom/login.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/pages/modules_custom/login.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/external-db-login-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/external-db-login-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/external-db-login-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/external-db-login-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/external-db-login-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/external-db-login-isolated.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/candidate-external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/candidate-external_db.php\n",
+            "stderr": ""
+          }
+        ],
+        "84": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/external_db_login.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/external_db_login.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/login_providers/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/login_providers/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/login_providers_direct_auth/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/login_providers_direct_auth/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/upon_login/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/upon_login/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/pages/modules_custom/join.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/pages/modules_custom/join.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/pages/modules_custom/lost_password.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/pages/modules_custom/lost_password.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/pages/modules_custom/login.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/pages/modules_custom/login.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/external-db-login-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/external-db-login-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/external-db-login-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/external-db-login-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/external-db-login-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/external-db-login-isolated.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/candidate-external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/candidate-external_db.php\n",
+            "stderr": ""
+          }
+        ],
+        "85": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/external_db_login.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/external_db_login.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/login_providers/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/login_providers/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/login_providers_direct_auth/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/login_providers_direct_auth/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/upon_login/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/upon_login/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/external_db.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/pages/modules_custom/join.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/pages/modules_custom/join.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/pages/modules_custom/lost_password.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/pages/modules_custom/lost_password.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/pages/modules_custom/login.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/pages/modules_custom/login.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/external-db-login-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/external-db-login-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/external-db-login-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/external-db-login-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/external-db-login-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/external-db-login-isolated.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-external-login-live-20261207/candidate-external_db.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-external-login-live-20261207/candidate-external_db.php\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "isolated": {
+        "82": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.2.36\",\"mode\":\"fixed\",\"checks\":129,\"cases\":56,\"payload_files\":8,\"diagnostics\":[],\"effects\":\"All SQL/hash/member/header/bridge operations use named fixtures; no real accounts, network or credentials.\"}\n",
+          "stderr": ""
+        },
+        "83": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.3.37\",\"mode\":\"fixed\",\"checks\":129,\"cases\":56,\"payload_files\":8,\"diagnostics\":[],\"effects\":\"All SQL/hash/member/header/bridge operations use named fixtures; no real accounts, network or credentials.\"}\n",
+          "stderr": ""
+        },
+        "84": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.4.28\",\"mode\":\"fixed\",\"checks\":129,\"cases\":56,\"payload_files\":8,\"diagnostics\":[],\"effects\":\"All SQL/hash/member/header/bridge operations use named fixtures; no real accounts, network or credentials.\"}\n",
+          "stderr": ""
+        },
+        "85": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.5.13\",\"mode\":\"fixed\",\"checks\":129,\"cases\":56,\"payload_files\":8,\"diagnostics\":[],\"effects\":\"All SQL/hash/member/header/bridge operations use named fixtures; no real accounts, network or credentials.\"}\n",
+          "stderr": ""
+        }
+      },
+      "alpha27_paths": {
+        "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+        "sources_custom/extended_addon_catalogue.php": true,
+        "sources_custom/extended_catalogue_high_water.php": true,
+        "sources_custom/extended_manifest_verify.php": true,
+        "sources_custom/extended_registry_trust.php": true,
+        "sources_custom/extended_addon_browser.php": true,
+        "sources_custom/extended_registry_admin_review.php": true,
+        "sources/cns_posts_action.php": true,
+        "sources/cns_topics_action.php": true,
+        "sources/cns_topicview.php": true
+      },
+      "candidate_helper_sha256": "ee881e41da43b349f5d94f8d3639bc66e01b7ec33bfa9534309182bd894aaabd",
+      "restored_helper_sha256": "2dcb985369286d68ffc5d5ed350eaea4a2634f8e6e9490993ec9ff8f3b3e0a2a",
+      "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+      "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+      "backup_bytes": 1860434,
+      "timer": "inactive",
+      "probe_sha256": {
+        "external-db-login-installed.php": "61c5721fabedd7e1c2123317f3f37893f2fa33c8ac99a29a858a959e944ed8f9",
+        "external-db-login-installed-commandr.php": "68cbc7acd747a6f395fd90c859b1ef97c89da46890a303a5bee7980c45aac712",
+        "external-db-login-isolated.php": "07327cc18cf3cdf9e8fa5538bf26188452ffb6197df8c3e8ae3ff9777c720492"
+      }
+    },
+    "native": {
+      "82": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "external_configuration_absent": true,
+          "identity_configuration_before": true,
+          "native_no_connection": true,
+          "native_no_remote_session": true,
+          "native_missing_session_name_ignores_synthetic_empty_cookie": true,
+          "native_provider_inactive_0": true,
+          "native_provider_inactive_1": true,
+          "native_provider_inactive_2": true,
+          "native_direct_inactive_cookie": true,
+          "native_direct_inactive_empty_password": true,
+          "native_direct_inactive_no_db": true,
+          "native_direct_inactive_nullable_username": true,
+          "native_upon_login_no_effect_reestablish": true,
+          "native_upon_login_no_effect_null_member": true,
+          "native_upon_login_no_effect_guest": true,
+          "native_upon_login_no_effect_no_db": true,
+          "native_module_parent_login": true,
+          "native_module_metadata_login": true,
+          "native_module_parent_join": true,
+          "native_module_metadata_join": true,
+          "native_module_parent_lost_password": true,
+          "native_module_metadata_lost_password": true,
+          "native_guest_su": true,
+          "native_parent_fallback_form_login": true,
+          "native_no_bridge_url_login": true,
+          "native_parent_fallback_form_lost_password": true,
+          "native_no_bridge_url_lost_password": true,
+          "identity_configuration_after": true
+        },
+        "cases": {
+          "login": {
+            "bytes": 3043,
+            "sha256": "6b8562b1b4476aef8e6b0506eea1810f4ea49114be7333056800142e1216a995"
+          },
+          "lost_password": {
+            "bytes": 6128,
+            "sha256": "7449b0bd987fdbf96f843b6581b97d35d1b8ff3ea5d2e68ae140ad3c1caf8f00"
+          }
+        },
+        "scope": "Installed inactive-provider no-connection/no-session/direct-auth/upon-login guards, actual stock module inheritance/metadata and login/password-recovery browse forms under native Guest SU inside Commandr. Request-local empty-key COOKIE adapter confirms absent session-name guard; not a configured cookie/null-connection or real browser-session test. No configured external authentication, remote SQL/ASP.NET/session trust, member import/sync/DOB/password branch or redirects accepted. Positive branches remain isolated-only;152/151 remain open. No credentials/settings/member changes or POST action."
+      },
+      "83": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "external_configuration_absent": true,
+          "identity_configuration_before": true,
+          "native_no_connection": true,
+          "native_no_remote_session": true,
+          "native_missing_session_name_ignores_synthetic_empty_cookie": true,
+          "native_provider_inactive_0": true,
+          "native_provider_inactive_1": true,
+          "native_provider_inactive_2": true,
+          "native_direct_inactive_cookie": true,
+          "native_direct_inactive_empty_password": true,
+          "native_direct_inactive_no_db": true,
+          "native_direct_inactive_nullable_username": true,
+          "native_upon_login_no_effect_reestablish": true,
+          "native_upon_login_no_effect_null_member": true,
+          "native_upon_login_no_effect_guest": true,
+          "native_upon_login_no_effect_no_db": true,
+          "native_module_parent_login": true,
+          "native_module_metadata_login": true,
+          "native_module_parent_join": true,
+          "native_module_metadata_join": true,
+          "native_module_parent_lost_password": true,
+          "native_module_metadata_lost_password": true,
+          "native_guest_su": true,
+          "native_parent_fallback_form_login": true,
+          "native_no_bridge_url_login": true,
+          "native_parent_fallback_form_lost_password": true,
+          "native_no_bridge_url_lost_password": true,
+          "identity_configuration_after": true
+        },
+        "cases": {
+          "login": {
+            "bytes": 3043,
+            "sha256": "6b8562b1b4476aef8e6b0506eea1810f4ea49114be7333056800142e1216a995"
+          },
+          "lost_password": {
+            "bytes": 6133,
+            "sha256": "46d86b03b7228e14fb5343ef2eb1ef5b81caffcbabf0f461129737f3c56d5a88"
+          }
+        },
+        "scope": "Installed inactive-provider no-connection/no-session/direct-auth/upon-login guards, actual stock module inheritance/metadata and login/password-recovery browse forms under native Guest SU inside Commandr. Request-local empty-key COOKIE adapter confirms absent session-name guard; not a configured cookie/null-connection or real browser-session test. No configured external authentication, remote SQL/ASP.NET/session trust, member import/sync/DOB/password branch or redirects accepted. Positive branches remain isolated-only;152/151 remain open. No credentials/settings/member changes or POST action."
+      },
+      "84": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "external_configuration_absent": true,
+          "identity_configuration_before": true,
+          "native_no_connection": true,
+          "native_no_remote_session": true,
+          "native_missing_session_name_ignores_synthetic_empty_cookie": true,
+          "native_provider_inactive_0": true,
+          "native_provider_inactive_1": true,
+          "native_provider_inactive_2": true,
+          "native_direct_inactive_cookie": true,
+          "native_direct_inactive_empty_password": true,
+          "native_direct_inactive_no_db": true,
+          "native_direct_inactive_nullable_username": true,
+          "native_upon_login_no_effect_reestablish": true,
+          "native_upon_login_no_effect_null_member": true,
+          "native_upon_login_no_effect_guest": true,
+          "native_upon_login_no_effect_no_db": true,
+          "native_module_parent_login": true,
+          "native_module_metadata_login": true,
+          "native_module_parent_join": true,
+          "native_module_metadata_join": true,
+          "native_module_parent_lost_password": true,
+          "native_module_metadata_lost_password": true,
+          "native_guest_su": true,
+          "native_parent_fallback_form_login": true,
+          "native_no_bridge_url_login": true,
+          "native_parent_fallback_form_lost_password": true,
+          "native_no_bridge_url_lost_password": true,
+          "identity_configuration_after": true
+        },
+        "cases": {
+          "login": {
+            "bytes": 3043,
+            "sha256": "6b8562b1b4476aef8e6b0506eea1810f4ea49114be7333056800142e1216a995"
+          },
+          "lost_password": {
+            "bytes": 6133,
+            "sha256": "7a0d23a4742b6cbbcd62b79a4cb9d8cc7b3e6225e4e605391198b91bbbd62ff0"
+          }
+        },
+        "scope": "Installed inactive-provider no-connection/no-session/direct-auth/upon-login guards, actual stock module inheritance/metadata and login/password-recovery browse forms under native Guest SU inside Commandr. Request-local empty-key COOKIE adapter confirms absent session-name guard; not a configured cookie/null-connection or real browser-session test. No configured external authentication, remote SQL/ASP.NET/session trust, member import/sync/DOB/password branch or redirects accepted. Positive branches remain isolated-only;152/151 remain open. No credentials/settings/member changes or POST action."
+      },
+      "85": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "external_configuration_absent": true,
+          "identity_configuration_before": true,
+          "native_no_connection": true,
+          "native_no_remote_session": true,
+          "native_missing_session_name_ignores_synthetic_empty_cookie": true,
+          "native_provider_inactive_0": true,
+          "native_provider_inactive_1": true,
+          "native_provider_inactive_2": true,
+          "native_direct_inactive_cookie": true,
+          "native_direct_inactive_empty_password": true,
+          "native_direct_inactive_no_db": true,
+          "native_direct_inactive_nullable_username": true,
+          "native_upon_login_no_effect_reestablish": true,
+          "native_upon_login_no_effect_null_member": true,
+          "native_upon_login_no_effect_guest": true,
+          "native_upon_login_no_effect_no_db": true,
+          "native_module_parent_login": true,
+          "native_module_metadata_login": true,
+          "native_module_parent_join": true,
+          "native_module_metadata_join": true,
+          "native_module_parent_lost_password": true,
+          "native_module_metadata_lost_password": true,
+          "native_guest_su": true,
+          "native_parent_fallback_form_login": true,
+          "native_no_bridge_url_login": true,
+          "native_parent_fallback_form_lost_password": true,
+          "native_no_bridge_url_lost_password": true,
+          "identity_configuration_after": true
+        },
+        "cases": {
+          "login": {
+            "bytes": 3043,
+            "sha256": "6b8562b1b4476aef8e6b0506eea1810f4ea49114be7333056800142e1216a995"
+          },
+          "lost_password": {
+            "bytes": 6129,
+            "sha256": "d61194225bbc070d18946d55e51217e77eb80661dee51943e70e85d1475f287d"
+          }
+        },
+        "scope": "Installed inactive-provider no-connection/no-session/direct-auth/upon-login guards, actual stock module inheritance/metadata and login/password-recovery browse forms under native Guest SU inside Commandr. Request-local empty-key COOKIE adapter confirms absent session-name guard; not a configured cookie/null-connection or real browser-session test. No configured external authentication, remote SQL/ASP.NET/session trust, member import/sync/DOB/password branch or redirects accepted. Positive branches remain isolated-only;152/151 remain open. No credentials/settings/member changes or POST action."
+      }
+    }
+  },
+  "candidate_browser": {
+    "82": {
+      "navigation_timeout": true,
+      "forms": 1,
+      "password_fields": 1,
+      "php_error": false,
+      "title": "Log in – News Site"
+    },
+    "83": {
+      "navigation_timeout": false,
+      "forms": 1,
+      "password_fields": 1,
+      "php_error": false,
+      "title": "Log in – News Site"
+    },
+    "84": {
+      "navigation_timeout": false,
+      "forms": 1,
+      "password_fields": 1,
+      "php_error": false,
+      "title": "Log in – News Site"
+    },
+    "85": {
+      "navigation_timeout": false,
+      "forms": 1,
+      "password_fields": 1,
+      "php_error": false,
+      "title": "Log in – News Site"
+    }
+  },
+  "published_browser_observations": {
+    "php83": {
+      "login": {
+        "navigation_timeout": true,
+        "forms": 1,
+        "password_fields": 1,
+        "php_error": false,
+        "title": "Log in – News Site"
+      },
+      "join": {
+        "navigation_timeout": true,
+        "forms": 2,
+        "password_fields": 1,
+        "php_error": false,
+        "title": "Join News Site – News Site"
+      },
+      "lost_password": {
+        "navigation_timeout": true,
+        "forms": 2,
+        "password_fields": 1,
+        "php_error": false,
+        "title": "Reset password – News Site"
+      }
+    },
+    "php84": {
+      "login": {
+        "navigation_timeout": true,
+        "forms": 1,
+        "password_fields": 1,
+        "php_error": false,
+        "title": "Log in – News Site"
+      },
+      "join": {
+        "navigation_timeout": true,
+        "forms": 2,
+        "password_fields": 1,
+        "php_error": false,
+        "title": "Join News Site – News Site"
+      },
+      "lost_password": {
+        "navigation_timeout": true,
+        "forms": 2,
+        "password_fields": 1,
+        "php_error": false,
+        "title": "Reset password – News Site"
+      }
+    }
+  },
+  "limitations": [
+    "Addon requires programmer customization; external configuration was absent and remains absent. No remote database/session bridge/credentials/authentication POST/account import/sync/password/DOB mutation/redirect or configured identity-policy acceptance. 151 and152 remain open.",
+    "Native checks cover inactive no-connection/no-session/direct-auth/upon-login guards, stock module inheritance/metadata and login/recovery browse forms under native Guest SU in Commandr. Request-local empty-key COOKIE adapter covers missing-name guard, not real browser cookie/null-connection protocol acceptance.",
+    "Native candidate helper was temporarily deployed for the final four-runtime matrix; published original restored afterward. All eight final live payloads match original reviewed/published source. Fix requires consolidated Hub publication and installed retest; no quick release performed.",
+    "Initial full f_members digest changed after GET observations; PHP8.3 probe stopped. Initial state/reports retained. Root cause and changed columns unestablished; full digest still differs after restoring PHP8.2. Revised baseline snapshots 14 ID/identity/password/salt/group/validation/DOB/ban fields; those remain unchanged through final matrix and restoration. Do not claim full historical member-row preservation from revised checks.",
+    "Browser navigation waits timed out during published login/join/recovery GET observations, but expected DOM forms/titles rendered without visible PHP diagnostics. Candidate login observations are DOM checks, including a PHP8.2 timeout; not seamless page-load/authentication acceptance. No form submission/terms acceptance/credential entry.",
+    "Strict native diagnostics after CMS bootstrap; early XML/CSP/cookie transport remains test-only workaround for261. Positive identity/sync/import branches and additional named-cookie/custom-configuration cases use isolated adapters only."
+  ],
+  "harness_corrections": [
+    "Initial full member-table preservation stop retained/excluded; identity-specific snapshot starts after that stop, not retrospective proof of unchanged initial rows.",
+    "Root cp alias prompted during restore; following collector paste was misinterpreted and opened a command-not-found ImageMagick install prompt. Declined with n; no package installed. Restored exact saved helper with Python shutil.copy2 and verified published hash; collector redeployed successfully.",
+    "First final report inspection could not read root-owned0600 retained initial-state copy. PermissionDenied warning appeared in Commandr; private audit ownership corrected and final read passed. This warning is retained explicitly although absent from watched logs."
+  ],
+  "retained": {
+    "private": "/home/composr/w15-external-login-live-20261207",
+    "root_backup_logs": "/root/composr-external-login-live-20261207",
+    "addon": "Installed and unconfigured; no existing custom login/join/lost_password pages existed before install. No external settings added.",
+    "notes": "No account fixture created or account-changing helper called. Owned member7 used only in no-effect hook arguments. Private pre-candidate reports, original helper, candidate, initial full-row state and current identity state retained."
+  },
+  "log_interpretation": "Seven complete windows from before addon install/preparation through final source restoration/report ownership correction. Five PHP8.5 null-array-offset deprecations in published external_db.php line74 retained in CMS error log; zero Apache growth, FPM lifecycle notices. Not a clean compatibility window. Caught native published PHP8.5 ErrorException and preservation stop plus console/report harness issues retained separately.",
+  "next": "giftr #154 with purchase eligibility/price follow-up #153; inspect current source/prerequisites and owned-fixture plan",
+  "overall": "W15/R05/R06/W16 incomplete. 152/151 open; new helper guard queued for consolidated Hub build/retest. 150/145/144/263/141/136/260/113/261 and Hub119 remain pending."
+}

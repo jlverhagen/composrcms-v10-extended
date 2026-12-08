@@ -1423,17 +1423,21 @@
           "issue": 152,
           "security_followup": 151,
           "evidence": "php-w15-external-db-login-2026-11-30.json",
-          "status": "bounded_php_pass_with_three_fixes",
+          "status": "candidate_inactive_provider_php_pass_publication_and_configured_acceptance_pending",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 2,
-          "publication": "Reviewed entry59 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
-          "limits": "Exact addon source executes with named in-memory database, forum, configuration, password, language, URL, HTTP, header and redirect adapters. Redirect exits become fixture exceptions. Actual stock Core module parents load separately for declaration/metadata checks only. No installed addon, native CMS bootstrap/SQL/authentication/session acceptance, real credentials/configuration, FPM/browser/provider or full security certification. All identity/password/network/header effects captured. Sample ASP.NET bridge requires programmer customization; source-only identity/password review #151 remains open. Native site access remains unavailable to the terminal account."
+          "publication": "Eight published payloads installed, exact originals restored after candidate matrix. New null/empty session-name guard in Core source queued for consolidated Hub build and installed retest. No release/Hub mutation.",
+          "limits": "Published PHP8.5 null-array-offset deprecation reproduced; candidate guard passes132strictnativechecks/516isolatedassertions/224cases/48syntaxpasses. External settings absent; no external auth/session/SQL/credentials/import/sync/password/DOB/redirect acceptance. 151/152 remainopen. Original full-member digest drift after GETs unresolved; revised14identityfields baseline preserved,not historicalfullrowproof. BrowserGET navigation timeouts/DOMforms observed;4candidateloginDOMchecks,no formPOST. Rootrestoreprompt/reportownershipharnessissues corrected/retained. Fivepublisheddeprecationloglines retained. PHP8.2+publishedhelper restored;all8payloadsmatch.",
+          "installed_evidence": "php-w15-external-db-login-installed-2026-12-07.json",
+          "native_CMS_status": "132_candidate_inactive_checks_configured_acceptance_pending",
+          "pending_consolidated_hub_refresh": true,
+          "issue_remains_open": true
         },
         "giftr": {
           "issue": 154,
@@ -2258,7 +2262,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue external_db_login152 prerequisites/configuration review and existing identity-password151 follow-up; only owned fixtures. ExtendedMedia149 bounded installed native PHP pass:172strictchecks/40renders/fourinertpreviews,444isolatedassertions/20syntaxpasses. Fourpublishedpayloadsmatch/no sourcefix/release/Hubrepublish. CNN150 remainsopen,wholeaddonretained;no provider/Flash acceptance. PHP8.2restored/siteclosed/allthreecronspaused/timerinactive/points1102/11tablehashes+auto-thumb-paths unchanged. SevencompletewindowszeroPHPdiagnosticlines/noApachegrowth,FPMlifecycleonly. Overallincomplete.",
+      "next_audit_step": "Continue giftr154/current153 purchase-policy follow-up and owned-fixture plan. ExternalDBLogin152 remainsopen: candidate null/empty session-name guard fixes nativePHP8.5 deprecation,132inactiveFPMchecks/516isolatedassertions/48syntaxpasses; needs consolidatedHubpublication/installedretest and configuredpositivebranches. No external settings/credentials/accounts activated or import/sync/POST performed. Fullmemberhashdrift unresolved; revisedidentityfieldspreserved; navigationtimeouts and terminal/reportcorrections retained. PHP8.2+publishedhelper restored/all8payloadsmatch/siteclosed/threecronspaused. Sevencompletewindows fivepublishedPHP8.5deprecations,zeroApachegrowth. No quickrelease;overallincomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2293,7 +2297,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "external_db_login"
+      "installed_acceptance_next_addon": "giftr"
     },
     {
       "id": "W16",
