@@ -1443,17 +1443,19 @@
           "issue": 154,
           "security_followup": 153,
           "evidence": "php-w15-giftr-2026-11-30.json",
-          "status": "bounded_php_pass_unchanged_source",
+          "status": "bounded_installed_php_pass_unchanged_source",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "Reviewed entry60 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
-          "limits": "Direct-source registry/shop/profile/admin/install/upgrade/notification/navigation execution uses named in-memory database, forum, points, notification, upload, language, URL and Tempcode adapters. Actual packaged/seed image existence checked; no image decoding. Actual Core CRUD/notification parents load separately for declaration/metadata only. No installed addon, native CMS/bootstrap/template compilation, SQL/points charges/messages/uploads/deletion, actual permissions/concurrency/FPM/browser or full security acceptance. Purchase eligibility/price review #153 is source-only; no live exploit established. Native site access remains unavailable to the current terminal account."
+          "publication": "All42 published payloads installed and source-matching. No production source changes, Hub mutation or release needed.",
+          "limits": "308 native FPM checks across PHP8.2-8.5: SQL/CRUD/view/forms, shop filtering/thumbnail generation, unsubmitted purchase form, named/anonymous/orphan received projections, owned-member/Guest profile hooks and notification metadata;840 isolated assertions/152 cases/36 syntax checks. No native purchase/action_done2, charges, delivery, uploads, concurrency or #153 eligibility/negative-price acceptance. Initial thumbnail assertion corrected; Apache two FPM backend connection errors retained, not a clean Apache window. All seven complete windows have zero PHP diagnostic lines. PHP8.2 restored; retained4 gift and3 receipt fixtures;points1102 unchanged;siteclosed/threecronspaused.",
+          "installed_evidence": "php-w15-giftr-installed-2026-12-07.json",
+          "native_CMS_status": "308_native_checks_four_shop_pages"
         },
         "git_status": {
           "issue": 155,
@@ -2262,7 +2264,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue giftr154/current153 purchase-policy follow-up and owned-fixture plan. ExternalDBLogin152 remainsopen: candidate null/empty session-name guard fixes nativePHP8.5 deprecation,132inactiveFPMchecks/516isolatedassertions/48syntaxpasses; needs consolidatedHubpublication/installedretest and configuredpositivebranches. No external settings/credentials/accounts activated or import/sync/POST performed. Fullmemberhashdrift unresolved; revisedidentityfieldspreserved; navigationtimeouts and terminal/reportcorrections retained. PHP8.2+publishedhelper restored/all8payloadsmatch/siteclosed/threecronspaused. Sevencompletewindows fivepublishedPHP8.5deprecations,zeroApachegrowth. No quickrelease;overallincomplete.",
+      "next_audit_step": "Continue Google Search #158 with current client/metadata follow-up #157, provider-free native rendering first. Skip excluded git_status per #155; no inventory restart. Giftr #154 bounded installed compatibility pass complete; purchase-policy #153 remains source-only/open. Preserve retained fixtures and three future cron pauses. External DB Login #152 and #151 remain open, full-member hash drift unresolved and original helper restored; queued consolidated fixes and overall W15/R05/R06/W16 remain incomplete. No quick release.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2297,7 +2299,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "giftr"
+      "installed_acceptance_next_addon": "google_search"
     },
     {
       "id": "W16",
