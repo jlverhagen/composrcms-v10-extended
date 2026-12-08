@@ -1488,17 +1488,19 @@
           "issue": 160,
           "functional_followup": 159,
           "evidence": "php-w15-group-points-2026-12-01.json",
-          "status": "bounded_php_pass_with_deleted_group_guard",
+          "status": "bounded_installed_no_award_php_pass",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 1,
-          "publication": "Reviewed entry62 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
-          "limits": "Exact addon source bodies execute in a fixture namespace. Clock/date, SQL, forum, stock total, points awards, configuration/watermarks, language, URL and Tempcode services are named adapters; all effects captured. No actual override-loader/native CMS/DB/Tempcode/installed/FPM/browser, real settings/points/watermarks/cron scheduling, authorization/concurrency or full security acceptance. Shared support-credit accounting preserved; one-off bonus/configuration review #159 separate, no exclusion. Native site access remains unavailable to the current terminal account."
+          "publication": "All7 published payloads installed and source-matching, including prior deleted-group guard/shared Points override. No new production source/Hub/release changes.",
+          "limits": "247 native FPM checks (61 repeated/runtime plus3 preparation),4 actual admin GET pages,668 isolated assertions/160 cases/40 syntax checks. Native override-loader/stock/cache/historical total, config SQL/miniblock escaped ownedgroup/orphan guard/direct strict+loader rendering/admin GET/symbol/navigation and actual non-first-day cron gate. No memberships or awards, native one-off eligibility/credit purchases/admin POST/first-day paging/concurrency/full security acceptance; #159 open. All8 member totals/available balances, original groups/memberships/point ledgers preserved;owned empty hidden closed nonprivileged group11 with bonus17/monthly0, orphan2147483000 bonus23/monthly0 retained. Seven complete windows zero PHP diagnostics,zeroCMS/PHP/Apachegrowth,FPMlifecycleNOTICEonly. PHP8.2restored,siteclosed,threecronspaused,last_group_points null,timerinactive.",
+          "installed_evidence": "php-w15-group-points-installed-2026-12-08.json",
+          "native_CMS_status": "244_repeated_checks_plus_three_prep_checks_four_admin_pages"
         },
         "health_check": {
           "issue": 162,
@@ -2266,7 +2268,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue Group Points #160 and existing bonus/configuration follow-up #159. Inspect override-loader/requirements; preserve all real points, group memberships and retained member7 fixtures; begin with owned or no-effect paths. Google Search #158 bounded provider-free installed pass complete; #157 legacy provider initialization/metadata remains open. No Google calls or engine settings activated. PHP8.2 restored,siteclosed,threecronspaused. Prior pending consolidated fixes, External DB Login hash drift and overall W15/R05/R06/W16 incomplete. No quick release.",
+      "next_audit_step": "Continue Health Check #162 and modernization follow-up #161. Inspect current source/requirements and begin with admin-only discovery/empty-selection/native safe read-only paths; do not invoke repair/account creation/mail/external service checks casually. Group Points #160 bounded no-award installed pass complete;159 one-off/configuration/first-day/concurrency remains open. Preserve owned empty group11/config rows11+2147483000 and all other fixtures, real points and memberships. PHP8.2restored/siteclosed/threecronspaused; prior queued consolidated fixes and overall W15/R05/R06/W16 incomplete. No quick release.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2301,7 +2303,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "group_points"
+      "installed_acceptance_next_addon": "health_check"
     },
     {
       "id": "W16",
