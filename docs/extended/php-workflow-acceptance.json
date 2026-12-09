@@ -1644,7 +1644,9 @@
           "source_files_changed": 1,
           "php_files_changed": 0,
           "publication": "Reviewed entry70 queued; Hub PR60 merged. No release/signing/live-site changes.",
-          "limits": "Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Native image header inspection, static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance."
+          "limits": "Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Native image header inspection, static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance.",
+          "installed_preparation": "php-w15-mediaelement-preparation-2026-12-09.json",
+          "installed_blocker": "2026-12-09: connected Chrome Browser tool unavailable; source/fixture preparation only. No installed tests or live changes this turn. Reconnect existing Chrome/root Webmin Terminal and follow php-w15-mediaelement-installed-plan-2026-12-09.md."
         },
         "member_comments": {
           "issue": 175,
