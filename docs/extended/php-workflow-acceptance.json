@@ -1542,17 +1542,20 @@
           "feature_issue": 164,
           "export_hardening_issue": 165,
           "evidence": "php-w15-installprofile-generator-2026-12-01.json",
-          "status": "bounded_php_pass_unchanged_source",
+          "status": "bounded_owned_data_fpm_pass_live_export_pending",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "Reviewed entry65 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
-          "limits": "Exact generator source in fixture namespace; final exit becomes fixture exception. Actual Core php_addslashes helper and replacement table, temporary fixture pages, compiled generated profile class and inert install_code round trips covered. CMS database/addon/hook-extraction/Comcode-parser/settings/headers/TAR services are named adapters. No actual streamed TAR engine, native CMS/Setup Wizard/hook-loader/Comcode/compiler integration/install/FPM/browser/full security acceptance or live configuration/credential/site-data inspection. Export hardening #165 remains open; owner-requested bundled profiles/descriptions/screenshots #164 is separate future work. No exclusion."
+          "publication": "Three published payloads installed/source-matching; no production source/Hub/release changes.166 remains open for hardened live-export/transport acceptance alongside165.",
+          "limits": "212CMS-dependent owned-data FPMchecks/16privateexports,16realTARs32membersindependentlyverified,1032isolatedassertions/24cases/40syntaxpasses. Installed generator source namespace+exit exception; data/config/hook discovery/page roots/header/TAR path/inert setters are fixture boundaries. ActualCoreescaping/hookextractor/Comcodeparser/TARwriter; generatedprofilescompile/run. No liveexport/HTTPdownload/SetupWizardapplication. FakeAPIkeyincludedin12populatedprivateexports confirms165controlleddata, no live-secret disclosure.166/165/164remainopen. Initialhookformat and24missing-Core-helper CLIharnessfailuresretained;correctedmatrixpasses. SevenwatchedwindowsnoCMS/PHP/Apachegrowth,FPMlifecycleonly. PHP82restored/siteclosed/3cronspaused/timerinactive;data/guards preserved.",
+          "installed_evidence": "php-w15-installprofile-generator-installed-2026-12-08.json",
+          "native_CMS_status": "212_CMS_dependent_owned_data_FPM_checks_not_live_export",
+          "issue_remains_open": true
         },
         "iotds": {
           "issue": 168,
@@ -2272,7 +2275,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue Install Profile Generator #166, export-hardening #165 and owner-requested installer profile/screenshot scope #164. Review current source and guard against exporting live credentials/user data; use owned fixtures and private outputs first. Idolisr #163 bounded synthetic-ledger installed pass complete;retain gifts22-25 net0 and owned pagew15_idolisr_1208;all otherfixtures/realpoints/memberships preserved. PHP82restored/siteclosed/threecronspaused. Overall W15/R05/R06/W16 and prior consolidated fixes/retests remain incomplete. No quick release.",
+      "next_audit_step": "Continue IOTDs #168 and visibility/upload/feedback follow-up #167 using owned fixtures. Install Profile Generator166 remains OPEN for hardened live-export/HTTP transport/Setup Wizard acceptance with165;164profileUXplanning unchanged. Bounded private synthetic exports pass on4runtimes;fakekey exportconfirmed165, no liveexport or credentials inspected/exported. PHP82restored/siteclosed/threecronspaused;retain all fixtures/privatearchives. Overall W15/R05/R06/W16 and prior consolidated fixes/retests incomplete. No quick release.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2307,7 +2310,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "installprofile_generator"
+      "installed_acceptance_next_addon": "iotds"
     },
     {
       "id": "W16",

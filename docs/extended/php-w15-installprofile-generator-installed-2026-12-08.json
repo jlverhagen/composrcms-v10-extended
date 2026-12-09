@@ -1,0 +1,649 @@
+{
+  "start_epoch": 1796775065.6517987,
+  "end_epoch": 1796775528.6925032,
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 8497,
+      "end_offset": 8497,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 18837,
+      "end_offset": 18837,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 20602,
+      "end_offset": 21172,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 21567,
+      "end_offset": 22137,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 20576,
+      "end_offset": 21146,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 20006,
+      "end_offset": 20576,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    }
+  },
+  "payloads": {
+    "sources_custom/hooks/systems/addon_registry/installprofile_generator.php": true,
+    "sources_custom/hooks/systems/page_groupings/installprofile_generator.php": true,
+    "adminzone/pages/minimodules_custom/installprofile_generator.php": true
+  },
+  "syntax": {
+    "82": {
+      "count": 10,
+      "failures": 0
+    },
+    "83": {
+      "count": 10,
+      "failures": 0
+    },
+    "84": {
+      "count": 10,
+      "failures": 0
+    },
+    "85": {
+      "count": 10,
+      "failures": 0
+    }
+  },
+  "isolated": {
+    "82": {
+      "cases": {
+        "empty": {
+          "exit": 0,
+          "checks": 39,
+          "scenario": "empty",
+          "stderr": ""
+        },
+        "missing-pages": {
+          "exit": 0,
+          "checks": 39,
+          "scenario": "missing-pages",
+          "stderr": ""
+        },
+        "populated": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "populated",
+          "stderr": ""
+        },
+        "core-fallback": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "core-fallback",
+          "stderr": ""
+        },
+        "custom-precedence": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "custom-precedence",
+          "stderr": ""
+        },
+        "eval-settings": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "eval-settings",
+          "stderr": ""
+        }
+      },
+      "checks": 258
+    },
+    "83": {
+      "cases": {
+        "empty": {
+          "exit": 0,
+          "checks": 39,
+          "scenario": "empty",
+          "stderr": ""
+        },
+        "missing-pages": {
+          "exit": 0,
+          "checks": 39,
+          "scenario": "missing-pages",
+          "stderr": ""
+        },
+        "populated": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "populated",
+          "stderr": ""
+        },
+        "core-fallback": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "core-fallback",
+          "stderr": ""
+        },
+        "custom-precedence": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "custom-precedence",
+          "stderr": ""
+        },
+        "eval-settings": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "eval-settings",
+          "stderr": ""
+        }
+      },
+      "checks": 258
+    },
+    "84": {
+      "cases": {
+        "empty": {
+          "exit": 0,
+          "checks": 39,
+          "scenario": "empty",
+          "stderr": ""
+        },
+        "missing-pages": {
+          "exit": 0,
+          "checks": 39,
+          "scenario": "missing-pages",
+          "stderr": ""
+        },
+        "populated": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "populated",
+          "stderr": ""
+        },
+        "core-fallback": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "core-fallback",
+          "stderr": ""
+        },
+        "custom-precedence": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "custom-precedence",
+          "stderr": ""
+        },
+        "eval-settings": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "eval-settings",
+          "stderr": ""
+        }
+      },
+      "checks": 258
+    },
+    "85": {
+      "cases": {
+        "empty": {
+          "exit": 0,
+          "checks": 39,
+          "scenario": "empty",
+          "stderr": ""
+        },
+        "missing-pages": {
+          "exit": 0,
+          "checks": 39,
+          "scenario": "missing-pages",
+          "stderr": ""
+        },
+        "populated": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "populated",
+          "stderr": ""
+        },
+        "core-fallback": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "core-fallback",
+          "stderr": ""
+        },
+        "custom-precedence": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "custom-precedence",
+          "stderr": ""
+        },
+        "eval-settings": {
+          "exit": 0,
+          "checks": 45,
+          "scenario": "eval-settings",
+          "stderr": ""
+        }
+      },
+      "checks": 258
+    }
+  },
+  "isolated_core_helper_sha256": "d3ae84fc0afa98369092cd15a0d25ec154efa719b05305958f057de4adb6fa66",
+  "archives": {
+    "82-empty": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "82-populated": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "82-core-fallback": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "82-custom-precedence": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "83-empty": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "83-populated": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "83-core-fallback": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "83-custom-precedence": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "84-empty": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "84-populated": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "84-core-fallback": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "84-custom-precedence": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "85-empty": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "85-populated": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "85-core-fallback": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    },
+    "85-custom-precedence": {
+      "members": 2,
+      "source_match": true,
+      "sha256_matches": true
+    }
+  },
+  "alpha27_paths": {
+    "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+    "sources_custom/extended_addon_catalogue.php": true,
+    "sources_custom/extended_catalogue_high_water.php": true,
+    "sources_custom/extended_manifest_verify.php": true,
+    "sources_custom/extended_registry_trust.php": true,
+    "sources_custom/extended_addon_browser.php": true,
+    "sources_custom/extended_registry_admin_review.php": true,
+    "sources/cns_posts_action.php": true,
+    "sources/cns_topics_action.php": true,
+    "sources/cns_topicview.php": true
+  },
+  "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+  "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+  "backup_bytes": 1694479,
+  "timer": "inactive",
+  "probe_sha256": {
+    "installprofile-generator-installed.php": "403b6f97a1a780fcd3e14fc75d70273a56ac4b779739c08e6f5b29a0dc333697",
+    "installprofile-generator-installed-commandr.php": "5f6055c259a522adf4b4be2c511dc7e9033f376b303f855959deca82c2283ebb",
+    "installprofile-generator-isolated.php": "e1f9bc1a1ae5320fe3aa2d675bc8ea72fd7040ae00ff9d1b6fd6906ca1223973"
+  },
+  "native": {
+    "82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "count": 53,
+      "all_passed": true,
+      "sha256": "67c5187e7b14a7b36c631843f9cfe2fd0f84e104dc515ee8da4fcb83d6714ef9",
+      "scenarios": {
+        "empty": {
+          "tar": "export-php82-empty.tar",
+          "tar_sha256": "97a91300fe3e5299f7cbda751a9ab7aa43cb23cdd5482b73500ef194eb8fdcd9",
+          "native_extractor": false,
+          "synthetic_secret_present": false
+        },
+        "populated": {
+          "tar": "export-php82-populated.tar",
+          "tar_sha256": "18e0fdcc95fe4a4f7c16a93774c7a5a3b4e4950e4b273403b8023c1c556c2be9",
+          "native_extractor": true,
+          "synthetic_secret_present": true
+        },
+        "core-fallback": {
+          "tar": "export-php82-core-fallback.tar",
+          "tar_sha256": "18e0fdcc95fe4a4f7c16a93774c7a5a3b4e4950e4b273403b8023c1c556c2be9",
+          "native_extractor": true,
+          "synthetic_secret_present": true
+        },
+        "custom-precedence": {
+          "tar": "export-php82-custom-precedence.tar",
+          "tar_sha256": "18e0fdcc95fe4a4f7c16a93774c7a5a3b4e4950e4b273403b8023c1c556c2be9",
+          "native_extractor": true,
+          "synthetic_secret_present": true
+        }
+      }
+    },
+    "83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "count": 53,
+      "all_passed": true,
+      "sha256": "e1917ef80c3e4d4dc0068a2252193a81beb76f0925e86615858b5c3c6e72e0dc",
+      "scenarios": {
+        "empty": {
+          "tar": "export-php83-empty.tar",
+          "tar_sha256": "712845171b60186c30e83960b2627a1d586caa25421d98b9671f2cdfad0333d1",
+          "native_extractor": false,
+          "synthetic_secret_present": false
+        },
+        "populated": {
+          "tar": "export-php83-populated.tar",
+          "tar_sha256": "2488f8ec7c38fd0266cd3605d783d8a6205fa98fe11559ab2372a7816b1dc956",
+          "native_extractor": true,
+          "synthetic_secret_present": true
+        },
+        "core-fallback": {
+          "tar": "export-php83-core-fallback.tar",
+          "tar_sha256": "2488f8ec7c38fd0266cd3605d783d8a6205fa98fe11559ab2372a7816b1dc956",
+          "native_extractor": true,
+          "synthetic_secret_present": true
+        },
+        "custom-precedence": {
+          "tar": "export-php83-custom-precedence.tar",
+          "tar_sha256": "2488f8ec7c38fd0266cd3605d783d8a6205fa98fe11559ab2372a7816b1dc956",
+          "native_extractor": true,
+          "synthetic_secret_present": true
+        }
+      }
+    },
+    "84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "count": 53,
+      "all_passed": true,
+      "sha256": "c16fe9e3bb4e8b311b4fbdf7ed9834ea191ca781327141203da33701aefffaf8",
+      "scenarios": {
+        "empty": {
+          "tar": "export-php84-empty.tar",
+          "tar_sha256": "d442fea3b1675dc3dd9340cfe9f460410de20ea5a3363d2069dafa395d1d69c3",
+          "native_extractor": false,
+          "synthetic_secret_present": false
+        },
+        "populated": {
+          "tar": "export-php84-populated.tar",
+          "tar_sha256": "542cf37012bb947f8b2a50a27074e601b7e10321ff4300d5912730bee9d76265",
+          "native_extractor": true,
+          "synthetic_secret_present": true
+        },
+        "core-fallback": {
+          "tar": "export-php84-core-fallback.tar",
+          "tar_sha256": "542cf37012bb947f8b2a50a27074e601b7e10321ff4300d5912730bee9d76265",
+          "native_extractor": true,
+          "synthetic_secret_present": true
+        },
+        "custom-precedence": {
+          "tar": "export-php84-custom-precedence.tar",
+          "tar_sha256": "542cf37012bb947f8b2a50a27074e601b7e10321ff4300d5912730bee9d76265",
+          "native_extractor": true,
+          "synthetic_secret_present": true
+        }
+      }
+    },
+    "85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "count": 53,
+      "all_passed": true,
+      "sha256": "7050c1c36eb6cf34e4385b7f12ad0b80e50b65501ebe2c68144161036ee9d567",
+      "scenarios": {
+        "empty": {
+          "tar": "export-php85-empty.tar",
+          "tar_sha256": "62fd499086fbdaa08551b54255274806c50afd245de8906d562c10703a85561a",
+          "native_extractor": false,
+          "synthetic_secret_present": false
+        },
+        "populated": {
+          "tar": "export-php85-populated.tar",
+          "tar_sha256": "6f048bcb64cac0fcb1431cf9d42d2e0f438f5230d83f79ffe5ade34c3c954df2",
+          "native_extractor": true,
+          "synthetic_secret_present": true
+        },
+        "core-fallback": {
+          "tar": "export-php85-core-fallback.tar",
+          "tar_sha256": "6f048bcb64cac0fcb1431cf9d42d2e0f438f5230d83f79ffe5ade34c3c954df2",
+          "native_extractor": true,
+          "synthetic_secret_present": true
+        },
+        "custom-precedence": {
+          "tar": "export-php85-custom-precedence.tar",
+          "tar_sha256": "6f048bcb64cac0fcb1431cf9d42d2e0f438f5230d83f79ffe5ade34c3c954df2",
+          "native_extractor": true,
+          "synthetic_secret_present": true
+        }
+      }
+    }
+  },
+  "check_names": [
+    "addon_installed",
+    "site_closed",
+    "paused_last_insult_time",
+    "paused_last_disastr_time",
+    "paused_last_downloads_followup_email_send",
+    "single_terminal_exit",
+    "two_export_members_empty",
+    "captured_download_headers_empty",
+    "native_tar_written_empty",
+    "generated_metadata_empty",
+    "generated_addon_list_empty",
+    "native_extracted_settings_roundtrip_empty",
+    "native_start_blocks_empty",
+    "native_panel_blocks_empty",
+    "native_comcode_parameters_empty",
+    "generated_install_inert_fixture_setters_empty",
+    "known_165_synthetic_secret_export_empty",
+    "two_export_members_populated",
+    "captured_download_headers_populated",
+    "native_tar_written_populated",
+    "generated_metadata_populated",
+    "generated_addon_list_populated",
+    "native_extracted_settings_roundtrip_populated",
+    "native_start_blocks_populated",
+    "native_panel_blocks_populated",
+    "native_comcode_parameters_populated",
+    "generated_install_inert_fixture_setters_populated",
+    "known_165_synthetic_secret_export_populated",
+    "two_export_members_core-fallback",
+    "captured_download_headers_core-fallback",
+    "native_tar_written_core-fallback",
+    "generated_metadata_core-fallback",
+    "generated_addon_list_core-fallback",
+    "native_extracted_settings_roundtrip_core-fallback",
+    "native_start_blocks_core-fallback",
+    "native_panel_blocks_core-fallback",
+    "native_comcode_parameters_core-fallback",
+    "generated_install_inert_fixture_setters_core-fallback",
+    "known_165_synthetic_secret_export_core-fallback",
+    "two_export_members_custom-precedence",
+    "captured_download_headers_custom-precedence",
+    "native_tar_written_custom-precedence",
+    "generated_metadata_custom-precedence",
+    "generated_addon_list_custom-precedence",
+    "native_extracted_settings_roundtrip_custom-precedence",
+    "native_start_blocks_custom-precedence",
+    "native_panel_blocks_custom-precedence",
+    "native_comcode_parameters_custom-precedence",
+    "generated_install_inert_fixture_setters_custom-precedence",
+    "known_165_synthetic_secret_export_custom-precedence",
+    "native_data_preserved",
+    "guest_adminzone_denied_native_permission",
+    "whitelist_preserved"
+  ],
+  "addon": "installprofile_generator",
+  "issue": 166,
+  "date": "2026-12-08",
+  "source_commit": "330d3d57dafe6e3906f5481d58a05b795d7c322f",
+  "status": "bounded_owned_data_fpm_pass_live_export_pending",
+  "issue_remains_open": true,
+  "totals": {
+    "cms_dependent_owned_data_fpm_checks": 212,
+    "owned_export_scenarios": 16,
+    "verified_tar_members": 32,
+    "isolated_assertions": 1032,
+    "isolated_cases": 24,
+    "syntax_checks": 40,
+    "payloads": 3
+  },
+  "execution_boundary": {
+    "installed_source": true,
+    "namespace_adapters": [
+      "page roots",
+      "config database query rows",
+      "configuration/default values",
+      "addon lists",
+      "hook discovery restricted to owned fixture",
+      "captured headers",
+      "TAR output path redirected to private file",
+      "inert generated settings setter"
+    ],
+    "terminal_exit_replaced_with_fixture_exception": true,
+    "native_dependencies": [
+      "CMS escaping helper",
+      "Core hook extractor on conventional fixture hook source",
+      "Comcode block-tag parser",
+      "TAR writer"
+    ],
+    "generated_profiles_compiled_and_exercised_with_inert_setters": true,
+    "live_export_route_opened": false,
+    "live_settings_provided_to_generator": false,
+    "live_secrets_exported": false,
+    "setup_wizard_profile_applied": false,
+    "http_download_acceptance": false
+  },
+  "preinstallation": {
+    "all_three_payloads_absent": true,
+    "backup_readable_tar": true
+  },
+  "findings": {
+    "issue165": "Synthetic option w15_synthetic_api_key=W15_SYNTHETIC_SECRET_ONLY is included in all 12 populated scenario exports across four runtimes. Controlled confirmation of unrestricted option export; no live-secret disclosure established. Hardening not implemented.",
+    "issue164": "Additional bundled profiles/descriptions/screenshots remain planning only."
+  },
+  "final_state": {
+    "php": "8.2.36 FPM",
+    "site_closed": "1",
+    "bantr": "2147483647",
+    "disastr": "2147483647",
+    "downloads_followup": "2147483647",
+    "timer": "inactive",
+    "addon_and_private_fixtures_retained": true,
+    "native_ledger_groups_customfields_member_validation_primary_snapshots_preserved": true
+  },
+  "log_review": {
+    "complete_windows": 7,
+    "cms_php_apache_growth": 0,
+    "php_diagnostic_lines": 0,
+    "fpm": "Four ten-line/570-byte windows reviewed: lifecycle NOTICE only.",
+    "harness": "Initial PHP8.2 private hook used inline method syntax; native extractor fell back to direct loading and could not resolve private fixture class. Conventional multiline fixture method resolved it; initial JSON retained. First standalone 24-case matrix lacked staged sources/global3.php, each failed with captured CLI stderr; all24 stderr files and initial metrics retained, helper copied from installed Core, corrected matrix passes. These failures are separate from the seven clean watched windows and do not count as passing runs."
+  },
+  "limitations": [
+    "Not unmodified live export/HTTP download acceptance. Generator source evaluated with data/transport fixture boundaries; not full native end-to-end acceptance.",
+    "No real config/hook settings export, production credentials, accounts, live profile installation or mutation. Existing discovery/allowlist/exclusion/metadata/duplicate-block hardening remains #165.",
+    "#166 remains open for hardened live-export/transport/Setup Wizard acceptance; #164/#165 remain open. Advance other addon testing without claiming acceptance complete.",
+    "Early XML/CSP Commandr wrapper remains test-only; #261 unresolved."
+  ],
+  "private_evidence": {
+    "root": "/root/composr-installprofile-generator-live-20261208",
+    "private": "/home/composr/w15-installprofile-generator-live-20261208",
+    "initial_cli_failures": "initial-isolated"
+  }
+}
