@@ -1653,17 +1653,22 @@
           "issue": 175,
           "functional_followup": 174,
           "evidence": "php-w15-member-comments-2026-12-01.json",
-          "status": "bounded_php_pass_unchanged_source",
+          "status": "installed_core_candidate_pass_pending_consolidated_core_release_and_retest",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 0,
-          "publication": "Reviewed entry71 queued; Hub PR62 merged, main/audit synchronized; no release/signing/live-site changes.",
-          "limits": "Actual registry/profile-tab hook with fixture DB/forum/language/notification/Tempcode/preprocessing services; all writes captured in memory. Static template contract only; no native CMS/SQL/real forum or subscriptions/main_comments processing/posting/notification delivery/Tempcode compilation/install/FPM/browser/authorization/security acceptance. Null/renamed names show current category construction only, not valid profile-route acceptance."
+          "publication": "Four signed-installed payloads match published source; one Core driver candidate queued for consolidated release264. Exact published driver restored. No Hub/release change.",
+          "limits": "60-key native preservation baseline,8members,67earlier fixturefiles,10protectedpaths,whitelist preserved. Existing412configrows unchanged; native comment_text default initialized and retained separately. Only owned forum9/subscription334created; no comment posting/delivery/grants/deletion. Live comments remain disabled. Native request-local enabled main_comments/Tempcode/form, deferred/ignored/interesting/repeat paths pass candidate matrix; four browser views cover live disabled tab only.174keeps lifecycle/negativeforumcache/optout/rename/delete/concurrency/authorization. All initial failures retained. Sevencomplete logs include29known152deprecations and5Apachebackendpairs; FPMlifecycleonly. PHP82restored,sourceoriginalrestored,siteclosed,threepauses,timerinactive.",
+          "installed_evidence": "php-w15-member-comments-installed-2026-12-09.json",
+          "core_fix_issue": 264,
+          "core_candidate_files_changed": 1,
+          "native_CMS_status": "Published32checks each on PHP8.2-8.4; PHP8.5 null-topic deprecation. Candidate43checks per runtime172total; separate5304isolatedassertions460cases,24finalsyntaxpasses;32restorationchecks.",
+          "installed_blocker": "Core264 candidate needs consolidated Core release and installed retest;175reopened. Existing alpha27 PHP85 enabled empty-comments path remains defective."
         },
         "member_filedumps": {
           "issue": 177,
@@ -2287,7 +2292,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue member_comments installed acceptance using current issue/source and owned fixtures. Mediaelement172 bounded installed/native/ownedHTML5playback pass recorded;173remainsopen. OverallW15/R05/R06/W16incomplete.",
+      "next_audit_step": "Continue member_filedumps installed acceptance. Member_comments175 remains open pending consolidated Core264 release/retest; lifecycle174 remains open. OverallW15/R05/R06/W16 incomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2322,7 +2327,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "member_comments"
+      "installed_acceptance_next_addon": "member_filedumps"
     },
     {
       "id": "W16",
