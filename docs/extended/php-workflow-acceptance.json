@@ -1561,17 +1561,20 @@
           "issue": 168,
           "functional_followup": 167,
           "evidence": "php-w15-iotds-2026-12-01.json",
-          "status": "bounded_php_pass_with_choose_and_preview_fixes",
+          "status": "bounded_native_rendering_pass_upload_preview_publish_pending",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 2,
-          "publication": "Reviewed entry66 queued; Hub main/audit synchronized, full unsigned candidate verified. No release published.",
-          "limits": "Actual helpers/main block/preview/trackback/setup block/module schema/install/uninstall use named in-memory DB/forum/language/thumbnail/translation/URL/Tempcode/points/notification/upload/sitemap adapters. Actual Core CRUD/notification parents load separately for declaration/metadata only. All effects captured. No native CMS/SQL/template compilation/image processing/uploads/deletion/real points/messages/installed/FPM/browser or authorization/security acceptance. Remaining RSS/search/Commandr/import/sitemap/page workflows not runtime accepted. Upload/feedback/visibility follow-up #167 remains separate; no exclusion."
+          "publication": "31published signed-installed payloads source-match; no new production source/Hub/release changes.",
+          "limits": "277native rendering checks/4ownedpage observations,628isolated assertions/148cases,16Coreparent checks/100syntaxpasses. RawSQLownedrows1-4/localPNG/explicitthumb, no actualupload/edit/delete/choose/points/delivery. Native no-uploadpreview blocked before fallback by requiredpost_param_image;167/168remainopen. Guestexplicitnumericdraftvisible, policyobservation167. Existingledger/group/membership/customfields/balancespreserved. Sevencompletelogwindows noPHPdiagnostics;4Apachebackend socketrefusal lines during switches retained, FPMlifecycleonly. PHP82restored/siteclosed/3cronspaused/timerinactive;guardsmatch.",
+          "installed_evidence": "php-w15-iotds-installed-2026-12-08.json",
+          "native_CMS_status": "277_native_FPM_checks_68_per_runtime_plus5prep",
+          "issue_remains_open": true
         },
         "jestr": {
           "issue": 169,
@@ -2275,7 +2278,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue IOTDs #168 and visibility/upload/feedback follow-up #167 using owned fixtures. Install Profile Generator166 remains OPEN for hardened live-export/HTTP transport/Setup Wizard acceptance with165;164profileUXplanning unchanged. Bounded private synthetic exports pass on4runtimes;fakekey exportconfirmed165, no liveexport or credentials inspected/exported. PHP82restored/siteclosed/threecronspaused;retain all fixtures/privatearchives. Overall W15/R05/R06/W16 and prior consolidated fixes/retests incomplete. No quick release.",
+      "next_audit_step": "Continue jestr installed acceptance with owned fixtures; IOTDs168 upload/preview/publishing native paths remain pending with167. Preserve all fixtures and pauses. Overall W15/R05/R06/W16 incomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2310,7 +2313,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "iotds"
+      "installed_acceptance_next_addon": "jestr"
     },
     {
       "id": "W16",
