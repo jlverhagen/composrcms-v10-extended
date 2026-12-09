@@ -1633,20 +1633,21 @@
           "issue": 172,
           "functional_followup": 173,
           "evidence": "php-w15-mediaelement-2026-12-01.json",
-          "status": "bounded_php_pass_with_audio_jquery_dependency_fix",
+          "status": "bounded_installed_native_php_and_owned_html5_playback_pass",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 1,
           "php_files_changed": 0,
-          "publication": "Reviewed entry70 queued; Hub PR60 merged. No release/signing/live-site changes.",
-          "limits": "Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Native image header inspection, static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance.",
+          "publication": "15 signed-installed published payloads match pinned source; no production source/Hub/release change.",
+          "limits": "Actual installed Core audio/video parent/hooks/dispatcher/normalization/custom Tempcode, default/null/zero dimensions/localPNG, framing/escaping/uniqueIDs/raw_video. Normal ownedpage initializes3players; sequential browser play/playing/ended events and0.25sMP3/0.5sVP8 durations onall4FPMversions. NoFlash/Silverlight execution;173keeps frontend/accessibility/mobile/fullscreen/autoplay/slideshow/statistics/fullsecurity scope. Initial obsoletefield preflight/rapid-player missing-event/selector failure retained; fresh82sequential replay passes. Sevencomplete logs include5known152null-offsetdeprecations and1Apachebackendpair, FPMlifecycleonly.25nativepreservationkeys/62retainedfixturefiles/10protectedpaths/whitelist/15payloads match;82restored/siteclosed/3pauses/timerinactive.",
           "installed_preparation": "php-w15-mediaelement-preparation-2026-12-09.json",
-          "installed_blocker": "2026-12-09: connected Chrome Browser tool unavailable; source/fixture preparation only. No installed tests or live changes this turn. Reconnect existing Chrome/root Webmin Terminal and follow php-w15-mediaelement-installed-plan-2026-12-09.md."
+          "installed_evidence": "php-w15-mediaelement-installed-2026-12-09.json",
+          "native_CMS_status": "493 native matrix checks/100render cases,7preflight and123restoration checks separately;656isolatedassertions/188cases;28PHPsyntaxpasses"
         },
         "member_comments": {
           "issue": 175,
@@ -2286,7 +2287,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue mediaelement installed acceptance using current issue/source and owned inert media fixtures. Translation follow-up170 remains open; overall W15/R05/R06/W16 incomplete.",
+      "next_audit_step": "Continue member_comments installed acceptance using current issue/source and owned fixtures. Mediaelement172 bounded installed/native/ownedHTML5playback pass recorded;173remainsopen. OverallW15/R05/R06/W16incomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2321,7 +2322,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "mediaelement"
+      "installed_acceptance_next_addon": "member_comments"
     },
     {
       "id": "W16",
