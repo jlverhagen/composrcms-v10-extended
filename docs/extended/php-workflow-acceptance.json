@@ -1579,17 +1579,19 @@
         "jestr": {
           "issue": 169,
           "evidence": "php-w15-jestr-2026-12-01.json",
-          "status": "bounded_php_pass_with_name_and_replacement_fixes",
+          "status": "bounded_installed_native_php_pass_with_request_local_options",
           "runtimes": [
             "8.2.36",
             "8.3.37",
             "8.4.28",
             "8.5.13"
           ],
-          "installed": false,
+          "installed": true,
           "source_files_changed": 2,
-          "publication": "Reviewed67 queued; Hub PR58 merged; no release published.",
-          "limits": "Actual addon source, extracted actual Core replacement helper, actual forum parent/modified driver declarations and transformed topic declaration. Named fixture options/selectcode/usergroups/member/avatar/escaping services. No native CMS initialization/real DB/installed/FPM/browser/Tempcode compilation/emoticon JavaScript or security acceptance."
+          "publication": "13signed-installed published payloads source-match; no newproduction source/Hub/release changes.",
+          "limits": "281native FPMchecks/4defaultdisabledpage observations,432isolated assertions180cases,56syntaxpasses. ActualCoreinstalleddriver/topicloader/nativeSQL/selectcode/nameprefix/avatar/leet/piglatin/replacementhelpers/Tempcode. Enabledoptions requestlocalCONFIG_OPTIONS_CACHE withSMART_CACHEdisabled/restoredfinally;no livejokes/identity/group changes. Enabledemoticon privatelycompilednativeTempcode because normalcachedCONFIG_OPTIONcompiledout;initialPHP82harness mismatch/proberetained. No actualenabledJSanimation/fulltopicworkflow/securityacceptance. All8balances/ledgers/groups/memberships/fullcustomfields/memberidentity/avatar/configbaselinespreserved. Sevencompletewindows noPHPdiagnostics;2Apachebackend socketrefusallines retained,FPMlifecycleonly. PHP82restored/siteclosed/3cronspaused/timerinactive;13payloads/guardsmatch.",
+          "installed_evidence": "php-w15-jestr-installed-2026-12-08.json",
+          "native_CMS_status": "281_native_FPM_checks_70_per_runtime_plus1prep"
         },
         "language_ES": {
           "issue": 171,
@@ -2278,7 +2280,7 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue jestr installed acceptance with owned fixtures; IOTDs168 upload/preview/publishing native paths remain pending with167. Preserve all fixtures and pauses. Overall W15/R05/R06/W16 incomplete.",
+      "next_audit_step": "Batch language_ES/language_TA installed translation checks #171/#170 with owned fixtures; preserve retained addons/data and pauses. Overall W15/R05/R06/W16 remains incomplete.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2313,7 +2315,7 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "jestr"
+      "installed_acceptance_next_addon": "language_ES"
     },
     {
       "id": "W16",

@@ -1,0 +1,347 @@
+{
+  "addon": "jestr",
+  "date": "2026-12-08",
+  "issue": 169,
+  "status": "bounded_installed_native_php_pass_with_request_local_options",
+  "source_checkpoint": "931c832450011d4a386b50ad151b641667ace195",
+  "production_source_changes": 0,
+  "native_checks": 281,
+  "isolated_assertions": 432,
+  "isolated_cases": 180,
+  "syntax_checks": 56,
+  "browser_observations": {
+    "count": 4,
+    "page": "w15_jestr_1208",
+    "result": "Normal default-disabled owned Comcode page showed heading and emoticon on each runtime. Apache socket refusal in same window retained; not clean transport certification."
+  },
+  "fixture": {
+    "page": "pages/comcode_custom/EN/w15_jestr_1208.txt",
+    "member": 7,
+    "method": "Existing owned member read only. No new topic/post/group/membership/username/avatar rows; no live enabled joke settings."
+  },
+  "boundaries": [
+    "Native installed driver and topic override loaded by actual Core loader. Real member SQL/selectcode/group gate/filter helpers and Tempcode. Topic declaration/helper coverage, not native posted-topic workflow acceptance.",
+    "Enabled configuration held only in CONFIG_OPTIONS_CACHE during request; SMART_CACHE disabled during this portion and both restored finally. USER_NAME_CACHE restored, no live set_option or changed usergroup/identity/avatar fields.",
+    "Default-disabled template rendered through normal do_template. Enabled template privately freshly compiled by actual native template_to_tempcode/bind, because CONFIG_OPTION is compiled out in normal cached templates. No live cache cleared while fixture options active.",
+    "Enabled emoticon JavaScript source and noscript fallback emitted privately; no animation/event/timer/full security certification."
+  ],
+  "initial_harness_failure": {
+    "php": "8.2.36",
+    "error": "RuntimeException: Jestr: native_emoticon_enabled_script",
+    "retained": "/home/composr/w15-jestr-live-20261208/initial-php82-emoticon.json",
+    "initial_probe": "/home/composr/w15-jestr-live-20261208/initial-installed-emoticon.php",
+    "cause": "Normal cached template had compiled default-disabled CONFIG_OPTION. Corrected enabled fixture uses private native compilation. Not production source fix; original result retained."
+  },
+  "preservation": "All8member total/available/giftusage snapshots, gifts/chargelog/group_points/members_gifts/iotd/groups/memberships/fullcustomfields and memberusername/avatar/validation/primarygroup unchanged; liveJestrconfigrowhash unchanged. Sixgateoptions remain empty. Protected tenalpha27paths/whitelist/sourcepayloads match.",
+  "log_review": "Seven complete windows reviewed. CMS/PHP logs zero growth/noPHPdiagnostics. Apache2lines446bytes AH02454/AH01079 socketrefusal during PHPswitch retained. FourFPM10lines570bytes each lifecycleNOTICEonly. Initial caught harness failure retained separately, not erased by clean PHP log.",
+  "retained_private": "/home/composr/w15-jestr-live-20261208",
+  "retained_root": "/root/composr-jestr-live-20261208",
+  "next": "language_ES and language_TA installed translation batch #171/#170",
+  "metrics": {
+    "start_epoch": 1796781045.7555747,
+    "end_epoch": 1796781446.1775708,
+    "logs": {
+      "/home/composr/public_html/data_custom/errorlog.php": {
+        "complete": true,
+        "start_inode": 208225,
+        "end_inode": 208225,
+        "start_offset": 8497,
+        "end_offset": 8497,
+        "growth": 0,
+        "lines": 0,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": []
+      },
+      "/home/composr/logs/php_log": {
+        "complete": true,
+        "start_inode": 68163720,
+        "end_inode": 68163720,
+        "start_offset": 0,
+        "end_offset": 0,
+        "growth": 0,
+        "lines": 0,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": []
+      },
+      "/home/composr/logs/error_log": {
+        "complete": true,
+        "start_inode": 201655181,
+        "end_inode": 201655181,
+        "start_offset": 19769,
+        "end_offset": 20215,
+        "growth": 446,
+        "lines": 2,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": [
+          "AH01079",
+          "AH02454"
+        ]
+      },
+      "/var/opt/remi/php82/log/php-fpm/error.log": {
+        "complete": true,
+        "start_inode": 72298093,
+        "end_inode": 72298093,
+        "start_offset": 21742,
+        "end_offset": 22312,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php83/log/php-fpm/error.log": {
+        "complete": true,
+        "start_inode": 203334401,
+        "end_inode": 203334401,
+        "start_offset": 22707,
+        "end_offset": 23277,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php84/log/php-fpm/error.log": {
+        "complete": true,
+        "start_inode": 1557132,
+        "end_inode": 1557132,
+        "start_offset": 21716,
+        "end_offset": 22286,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php85/log/php-fpm/error.log": {
+        "complete": true,
+        "start_inode": 135048874,
+        "end_inode": 135048874,
+        "start_offset": 21146,
+        "end_offset": 21716,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": []
+      }
+    },
+    "payloads": {
+      "sources_custom/hooks/systems/addon_registry/jestr.php": true,
+      "sources_custom/forum/cns.php": true,
+      "lang_custom/EN/jestr.ini": true,
+      "themes/default/templates_custom/EMOTICON_IMG_CODE_THEMED.tpl": true,
+      "forum/pages/modules_custom/topicview.php": true,
+      "sources_custom/hooks/systems/config/jestr_avatar_switch_shown_for.php": true,
+      "sources_custom/hooks/systems/config/jestr_emoticon_magnet_shown_for.php": true,
+      "sources_custom/hooks/systems/config/jestr_leet_shown_for.php": true,
+      "sources_custom/hooks/systems/config/jestr_name_changes.php": true,
+      "sources_custom/hooks/systems/config/jestr_name_changes_shown_for.php": true,
+      "sources_custom/hooks/systems/config/jestr_piglatin_shown_for.php": true,
+      "sources_custom/hooks/systems/config/jestr_string_changes.php": true,
+      "sources_custom/hooks/systems/config/jestr_string_changes_shown_for.php": true
+    },
+    "syntax": {
+      "82": {
+        "count": 14,
+        "failures": 0
+      },
+      "83": {
+        "count": 14,
+        "failures": 0
+      },
+      "84": {
+        "count": 14,
+        "failures": 0
+      },
+      "85": {
+        "count": 14,
+        "failures": 0
+      }
+    },
+    "isolated": {
+      "82": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.2.36\",\"checks\":99,\"cases\":36,\"failures\":[],\"limits\":\"Actual addon source, Core replacement helper and transformed driver declarations\\/methods; actual Core forum parent; fixture options\\/selectcode\\/usergroups\\/avatar services. No native CMS initialization\\/real DB\\/installed\\/FPM\\/browser\\/Tempcode compilation or JavaScript acceptance.\"}\n",
+        "stderr": ""
+      },
+      "83": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.3.37\",\"checks\":99,\"cases\":36,\"failures\":[],\"limits\":\"Actual addon source, Core replacement helper and transformed driver declarations\\/methods; actual Core forum parent; fixture options\\/selectcode\\/usergroups\\/avatar services. No native CMS initialization\\/real DB\\/installed\\/FPM\\/browser\\/Tempcode compilation or JavaScript acceptance.\"}\n",
+        "stderr": ""
+      },
+      "84": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.4.28\",\"checks\":99,\"cases\":36,\"failures\":[],\"limits\":\"Actual addon source, Core replacement helper and transformed driver declarations\\/methods; actual Core forum parent; fixture options\\/selectcode\\/usergroups\\/avatar services. No native CMS initialization\\/real DB\\/installed\\/FPM\\/browser\\/Tempcode compilation or JavaScript acceptance.\"}\n",
+        "stderr": ""
+      },
+      "85": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.5.13\",\"checks\":99,\"cases\":36,\"failures\":[],\"limits\":\"Actual addon source, Core replacement helper and transformed driver declarations\\/methods; actual Core forum parent; fixture options\\/selectcode\\/usergroups\\/avatar services. No native CMS initialization\\/real DB\\/installed\\/FPM\\/browser\\/Tempcode compilation or JavaScript acceptance.\"}\n",
+        "stderr": ""
+      }
+    },
+    "replacement": {
+      "82": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.2.36\",\"checks\":9,\"cases\":9,\"failures\":[]}\n",
+        "stderr": ""
+      },
+      "83": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.3.37\",\"checks\":9,\"cases\":9,\"failures\":[]}\n",
+        "stderr": ""
+      },
+      "84": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.4.28\",\"checks\":9,\"cases\":9,\"failures\":[]}\n",
+        "stderr": ""
+      },
+      "85": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.5.13\",\"checks\":9,\"cases\":9,\"failures\":[]}\n",
+        "stderr": ""
+      }
+    },
+    "alpha27_paths": {
+      "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+      "sources_custom/extended_addon_catalogue.php": true,
+      "sources_custom/extended_catalogue_high_water.php": true,
+      "sources_custom/extended_manifest_verify.php": true,
+      "sources_custom/extended_registry_trust.php": true,
+      "sources_custom/extended_addon_browser.php": true,
+      "sources_custom/extended_registry_admin_review.php": true,
+      "sources/cns_posts_action.php": true,
+      "sources/cns_topics_action.php": true,
+      "sources/cns_topicview.php": true
+    },
+    "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+    "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+    "backup_bytes": 1734196,
+    "timer": "inactive",
+    "probe_sha256": {
+      "jestr-installed.php": "accc77da0064a6eb5e0926f0c866c77f55cfd236ef2406fafc99730c5083f098",
+      "jestr-installed-commandr.php": "167097bed35daad5061b30942b73f74b5831c6f79ecfc2f9bef8e7f15d577e1a",
+      "jestr-isolated.php": "eb17a8ee0e260c1226199edb42c0d6ea19c87a78db23d9143736c4064d80e46a"
+    },
+    "native": {
+      "82": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "count": 71,
+        "all_passed": true,
+        "sha256": "5e5166b25edc738798e4e957e01e120303a01c257026f94864cbc20826a4b486",
+        "native_viewer_avatar_nonempty": true
+      },
+      "83": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "count": 70,
+        "all_passed": true,
+        "sha256": "c11b1d1dd1a9ad44de3779c7663e11dfeeed0f868be79306f11a6862a8f1bb43",
+        "native_viewer_avatar_nonempty": true
+      },
+      "84": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "count": 70,
+        "all_passed": true,
+        "sha256": "d47f4390805292d8201e2d772e5344835a84b5341abeb305dbbb51d8884d1b98",
+        "native_viewer_avatar_nonempty": true
+      },
+      "85": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "count": 70,
+        "all_passed": true,
+        "sha256": "2807f8f2dbef1ab340bdb5685fad3fe208983d01b822cfaf6988bbb434baf2ca",
+        "native_viewer_avatar_nonempty": true
+      }
+    },
+    "check_names": [
+      "native_dependencies",
+      "site_closed",
+      "paused_last_insult_time",
+      "paused_last_disastr_time",
+      "paused_last_downloads_followup_email_send",
+      "native_driver_override_loaded",
+      "native_topic_override_loaded",
+      "live_gate_disabled_jestr_avatar_switch_shown_for",
+      "live_gate_disabled_jestr_emoticon_magnet_shown_for",
+      "live_gate_disabled_jestr_leet_shown_for",
+      "live_gate_disabled_jestr_name_changes_shown_for",
+      "live_gate_disabled_jestr_piglatin_shown_for",
+      "live_gate_disabled_jestr_string_changes_shown_for",
+      "balances_before",
+      "owned_member_identity",
+      "native_viewer_groups",
+      "native_selectcode_match",
+      "native_selectcode_miss",
+      "native_disabled_name_0",
+      "native_disabled_name_1",
+      "native_disabled_name_2",
+      "native_disabled_name_3",
+      "native_disabled_name_4",
+      "native_disabled_name_5",
+      "native_disabled_name_6",
+      "native_boundary_name_0",
+      "native_boundary_name_1",
+      "native_boundary_name_2",
+      "native_boundary_name_3",
+      "native_prefix_name_0",
+      "native_prefix_name_1",
+      "native_prefix_name_2",
+      "native_prefix_name_3",
+      "native_driver_prefix_owned_member",
+      "native_driver_deleted_member",
+      "native_unmapped_prefix",
+      "native_name_group_miss",
+      "native_avatar_self_hidden",
+      "native_avatar_other_uses_viewer_without_names",
+      "native_avatar_group_miss",
+      "native_text_disabled",
+      "native_leet",
+      "native_entities_preserved",
+      "native_html_attributes_preserved",
+      "native_leet_group_miss",
+      "native_piglatin_enabled",
+      "native_piglatin_helper_apple",
+      "native_piglatin_helper_hello",
+      "native_piglatin_helper_bcdf",
+      "native_replacement_terminates_0",
+      "native_replacement_terminates_1",
+      "native_replacement_terminates_2",
+      "native_replacement_terminates_3",
+      "native_replacement_terminates_4",
+      "native_replacement_group_miss",
+      "native_emoticon_disabled",
+      "native_emoticon_enabled_script",
+      "native_emoticon_noscript_fallback",
+      "live_jestr_settings_preserved",
+      "preserved_gifts",
+      "preserved_chargelog",
+      "preserved_group_points",
+      "preserved_members_gifts",
+      "preserved_iotd",
+      "preserved_f_groups",
+      "preserved_f_group_members",
+      "preserved_f_member_custom_fields",
+      "member_identity_avatar_validation_primary_preserved",
+      "balances_after",
+      "prep_owned_page_absent",
+      "owned_page_preserved"
+    ],
+    "resting": {
+      "php": "8.2.36",
+      "closed": "1",
+      "pauses": [
+        "2147483647",
+        "2147483647",
+        "2147483647"
+      ]
+    }
+  }
+}
