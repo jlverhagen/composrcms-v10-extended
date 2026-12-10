@@ -8,8 +8,10 @@ return (function () {
     foreach(array('last_insult_time','last_disastr_time','last_downloads_followup_email_send')as$k)$ck(get_value($k)==='2147483647','paused_'.$k);
     require_code('newsletter');require_code('global4');require_code('extended_version');require_lang('newsletter');require_lang('cns');
     require_code('hooks/systems/tasks/import_newsletter_subscribers');
+    $default=json_decode(file_get_contents($dir.'/native-interest-levels-row.json'),true,512,JSON_THROW_ON_ERROR);
+    $ck($default===$db->query_select('config',array('*'),array('c_name'=>'interest_levels'))&&count($default)===1&&$default[0]['c_value']==='0','native_default_row_preserved_before');
     $GLOBALS['W15_NUSEARCH_HELPER_PHASE']='accept';
-    $before=require dirname($dir).'/w15-nusearch-helper-live-20261210/nusearch-helper-installed.php';
+    $before=require $dir.'/csv-preservation.php';
     $ck(!empty($before['checks'])&&!in_array(false,$before['checks'],true),'prior_76_keys_preserved_before');
     $storedStats=get_option('stats_when_closed');
     if($phase==='preflight')return array('php'=>PHP_VERSION,'sapi'=>PHP_SAPI,'phase'=>$phase,'checks'=>$checks,'version'=>extended_distribution_version(),'stats_when_closed'=>$storedStats,'scope'=>'Pre-upgrade readonly preparation only.');
@@ -53,7 +55,8 @@ return (function () {
     } finally {
         $GLOBALS['SITE_INFO']=$oldInfo;$GLOBALS['UPON_QUERY_HOOKS_CACHE']=$oldHooks;set_mass_import_mode($oldMass);$_FILES=$oldFiles;$GLOBALS['CONFIG_OPTIONS_CACHE']=$oldConfig;restore_error_handler();error_reporting($oldReport);
     }
-    $after=require dirname($dir).'/w15-nusearch-helper-live-20261210/nusearch-helper-installed.php';
+    $after=require $dir.'/csv-preservation.php';
     $ck(!empty($after['checks'])&&!in_array(false,$after['checks'],true),'prior_76_keys_preserved_after');
+    $ck($default===$db->query_select('config',array('*'),array('c_name'=>'interest_levels')),'native_default_row_preserved_after');
     return array('php'=>PHP_VERSION,'sapi'=>PHP_SAPI,'phase'=>$phase,'checks'=>$checks,'native_csv_cases'=>$cases,'isolated_installed_admin_fragment'=>$isolated,'sql_write_attempts'=>$guard->blocked,'stored_stats_when_closed'=>$storedStats,'scope'=>'Actual installed task empty/header imports and actual block-list function with request-local private custom-base fixtures and closed-site no-effect logging policy. Real SELECT/SHOW only; no subscription/member writes or mail. Admin reader fragment is isolated installed-source execution, not native upload/controller/preview/send acceptance. Original master files retained; task consumes only temporary copies.');
 })();

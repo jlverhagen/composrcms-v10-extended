@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
   "timezone": "America/Chicago",
-  "status": "published_verified_upgrade_retry_pending_csv_not_started",
+  "status": "published_verified_user_upgrade_completed_bounded_csv_pass",
   "source": {
     "core": "46ad6aa41e03fa4be034d8ead8a9528d814fb8f3",
     "core_release_merge": "ecee2cbc3a9cc64185a410eed856b2a1da453d4c",
@@ -140,10 +140,10 @@
     "release_files_checked": 5454,
     "remaining_unwritable_release_files": 0,
     "remaining_unwritable_existing_parent_directories": 0,
-    "scope": "Ownership correction only. User asked to retry extraction, clear caches and leave site closed; successful completion not yet confirmed."
+    "scope": "Ownership correction preserved bytes/modes. User retried extraction and confirmed completion/cache clear/siteclosed; nine targeted installed Core/Newsletter/archive paths match the published package."
   },
   "csv": {
-    "status": "private probes prepared; no acceptance matrix run",
+    "status": "bounded installed CSV retest passed; complete evidence in php-alpha28-newsletter-csv-installed-2026-12-10.json",
     "fixture_directory": "/home/composr/w15-alpha28-live-20261210/csv",
     "retained_import_masters": 4,
     "owned_block_cases": 7,
@@ -167,13 +167,18 @@
       "Mail delivery",
       "Full nusearch indexer or scheduler",
       "Configured external DB authentication"
-    ]
+    ],
+    "native_checks": 128,
+    "native_cases": 44,
+    "isolated_installed_admin_fragment_cases": 16
   },
   "limits": [
     "Published packages are not installed upgrade acceptance.",
     "Keep #266, #185, #184, #136, #141, #152 and Core #260/#264/#265 open until their remaining installed retests.",
-    "Current upgrade extraction failed partway; user retry and cache clear are required before CSV acceptance.",
     "Existing nusearch indexer remains held; do not restore or run it during this upgrade.",
-    "Preserve all retained user data, addons, fixtures, failed reports, complete raw log windows and fresh backups."
-  ]
+    "Preserve all retained user data, addons, fixtures, failed reports, complete raw log windows and fresh backups.",
+    "User completed upgrade/cache clear. Bounded native empty/header import and owned blocked-list checks pass; populated import and actual upload/controller/preview/send remain untested."
+  ],
+  "installed_csv_evidence": "docs/extended/php-alpha28-newsletter-csv-installed-2026-12-10.json",
+  "upgrade_log_limitation": "CMS runtime error log reset during upgrade; original upgrade window incomplete for that log. Pre-upgrade file backup retained. Separate CSV window has all seven logs complete. Follow-up #269."
 }
