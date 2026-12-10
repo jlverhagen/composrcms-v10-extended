@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-10",
+  "timezone": "America/Chicago",
+  "status": "published_verified_upgrade_retry_pending_csv_not_started",
+  "source": {
+    "core": "46ad6aa41e03fa4be034d8ead8a9528d814fb8f3",
+    "core_release_merge": "ecee2cbc3a9cc64185a410eed856b2a1da453d4c",
+    "core_workflow_main": "3480ba269d864bdf592e12a9e9f69343eee93c4a",
+    "hub_builder_pin": "8befb7b5299a598bb3afff264af04298292627c6",
+    "hub_main_and_audit": "a258e12461844ac7a7ebacd54e6336ce5e01ec83"
+  },
+  "pull_requests": {
+    "core": [
+      267,
+      268
+    ],
+    "hub": [
+      120
+    ]
+  },
+  "workflows": {
+    "core_publication": {
+      "run": 48623503543,
+      "conclusion": "success"
+    },
+    "hub_pr_matrix": {
+      "run": 48623120436,
+      "conclusion": "success"
+    },
+    "hub_publication": {
+      "run": 48623654875,
+      "conclusion": "success"
+    },
+    "canonical": {
+      "run": 48625338253,
+      "conclusion": "success"
+    }
+  },
+  "core_release": {
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/tag/2026.12.1-alpha.28",
+    "published_at": "2026-12-10T19:04:00Z",
+    "target": "46ad6aa41e03fa4be034d8ead8a9528d814fb8f3",
+    "assets": [
+      {
+        "name": "catalogue-enforcement-2026.12.1-alpha.28.sha256",
+        "bytes": 791,
+        "sha256": "cf3c2c8364dccd9551ebd82731a789b82d76ef1f3b80dde98f36789a685a9395",
+        "url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/download/2026.12.1-alpha.28/catalogue-enforcement-2026.12.1-alpha.28.sha256"
+      },
+      {
+        "name": "composr-2026.12.1-alpha.28.tar.gz",
+        "bytes": 17832756,
+        "sha256": "652ced5e318fd1d454052a87d2e286e615cc5686e3d5bc61ed4c29aa38d4de57",
+        "url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/download/2026.12.1-alpha.28/composr-2026.12.1-alpha.28.tar.gz"
+      },
+      {
+        "name": "composr_manualextraction_installer-2026.12.1-alpha.28.zip",
+        "bytes": 21296086,
+        "sha256": "79d2ef0fced5fd093715646cfdf71332df8fd8d5bfb5a8a5cceb9fe821291343",
+        "url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/download/2026.12.1-alpha.28/composr_manualextraction_installer-2026.12.1-alpha.28.zip"
+      },
+      {
+        "name": "composr_quick_installer-2026.12.1-alpha.28.zip",
+        "bytes": 17959553,
+        "sha256": "f817e1938761b5ccb8fa5068e077897637b9cba53e6979a046c120467a80c220",
+        "url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/download/2026.12.1-alpha.28/composr_quick_installer-2026.12.1-alpha.28.zip"
+      },
+      {
+        "name": "composr_upgrader-2026.12.1-alpha.28.cms",
+        "bytes": 56012800,
+        "sha256": "573aa5b79ddcb7a20300d09f11d043bacd9f7bb7b1578565c1aca8f48193d6fc",
+        "url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/download/2026.12.1-alpha.28/composr_upgrader-2026.12.1-alpha.28.cms"
+      },
+      {
+        "name": "SHA256SUMS",
+        "bytes": 557,
+        "sha256": "3bc5c7b0527a8532c36d1e34d86a021f6e451f77560d8b812a944e7e6893025e",
+        "url": "https://github.com/jlverhagen/composrcms-v10-extended/releases/download/2026.12.1-alpha.28/SHA256SUMS"
+      }
+    ]
+  },
+  "public_downloads": {
+    "vps_assets_verified": 6,
+    "all_bytes_equal_verified_offline_candidate": true
+  },
+  "addons": {
+    "tag": "addons-2026.12.1-alpha.105",
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/tag/addons-2026.12.1-alpha.105",
+    "pilot_signer": {
+      "result": "success",
+      "exit_status": 0,
+      "github_pilot_approved": "2026-12-10 13:08:31 America/Chicago",
+      "mirror_pilot_approved": "2026-12-10 13:08:38 America/Chicago",
+      "canonical_snapshot_published": "2026-12-10 13:09:07 America/Chicago"
+    },
+    "verification": {
+      "hub_main": "a258e12461844ac7a7ebacd54e6336ce5e01ec83",
+      "canonical_sha256": "eaa82c2595a19131fd196acfeaafe27c5943d9f0328f68ff31bd2b7768a430f7",
+      "canonical_snapshot_matches": true,
+      "addons": 104,
+      "affected_packages": {
+        "content_oop_api": {
+          "sha256": "57c8e9326a1f388ff6382a10a91927c1788967efb14d7a2f3de5503c13724a20",
+          "payloads": 2
+        },
+        "data_mappr": {
+          "sha256": "65e4600be3946afa8c2980851aad20d73497b0214b3bf62c3ad69aa43b01e4be",
+          "payloads": 10
+        },
+        "external_db_login": {
+          "sha256": "a1cf98c8fa7601469c8cc73ba7fc0f0feab819300d40569ffb033dd9522f1140",
+          "payloads": 8
+        },
+        "nusearch": {
+          "sha256": "5909698edb72cf4b375316145f254270043199a0fc3fe96883c42bb0ba59100e",
+          "payloads": 9
+        }
+      }
+    }
+  },
+  "before_upgrade": {
+    "readable_mysql_backup_bytes": 2673983,
+    "archive_members": 3,
+    "complete_log_baselines": 7,
+    "retained_fixture_files": 82,
+    "existing_release_files_backed_up": 5454,
+    "private_root": "/root/composr-alpha28-installed-20261210"
+  },
+  "extraction_blocker": {
+    "reported_file": "sources/cns_posts_action.php",
+    "cause": "Three retained Core files owned by root:root and mode0644, not writable by site user composr.",
+    "corrected_files": [
+      "sources/cns_posts_action.php",
+      "sources/cns_topics_action.php",
+      "sources/cns_topicview.php"
+    ],
+    "owner_after": "composr:composr",
+    "contents_and_modes_unchanged": true,
+    "write_access_checked_as": "composr",
+    "release_files_checked": 5454,
+    "remaining_unwritable_release_files": 0,
+    "remaining_unwritable_existing_parent_directories": 0,
+    "scope": "Ownership correction only. User asked to retry extraction, clear caches and leave site closed; successful completion not yet confirmed."
+  },
+  "csv": {
+    "status": "private probes prepared; no acceptance matrix run",
+    "fixture_directory": "/home/composr/w15-alpha28-live-20261210/csv",
+    "retained_import_masters": 4,
+    "owned_block_cases": 7,
+    "initial_preflight": {
+      "result": "stopped at probe logging-policy precondition",
+      "file": "initial-preflight-php82.json",
+      "production_bug": false,
+      "csv_cases_run": 0
+    },
+    "correction": "Use request-local CONFIG_OPTIONS_CACHE stats_when_closed=0 during empty/header-only native import tests; restore afterward. Physical option remains unchanged. Preflight records the real option instead of requiring0.",
+    "syntax": {
+      "initial_checks": 8,
+      "corrected_native_probe_checks": 4,
+      "failures": 0
+    },
+    "planned_native_cases_per_runtime": 11,
+    "planned_isolated_installed_admin_reader_cases_per_runtime": 4,
+    "excluded": [
+      "Populated subscriber import/removal",
+      "Actual upload/controller/preview/send",
+      "Mail delivery",
+      "Full nusearch indexer or scheduler",
+      "Configured external DB authentication"
+    ]
+  },
+  "limits": [
+    "Published packages are not installed upgrade acceptance.",
+    "Keep #266, #185, #184, #136, #141, #152 and Core #260/#264/#265 open until their remaining installed retests.",
+    "Current upgrade extraction failed partway; user retry and cache clear are required before CSV acceptance.",
+    "Existing nusearch indexer remains held; do not restore or run it during this upgrade.",
+    "Preserve all retained user data, addons, fixtures, failed reports, complete raw log windows and fresh backups."
+  ]
+}
