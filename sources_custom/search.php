@@ -72,7 +72,7 @@ And change create_table code
 
 function init__search()
 {
-    non_overridden__init__search();
+    // The override loader invokes the Core initializer after loading the parent source.
 
     define('APPEARANCE_CONTEXT_title', 1);
     define('APPEARANCE_CONTEXT_meta', 2);
