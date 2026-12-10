@@ -1,0 +1,461 @@
+{
+  "addon": "nusearch",
+  "date": "2026-12-09",
+  "base_commit": "58d35d2bf13dcf334838f68b4005b538e2014c87",
+  "issue": 185,
+  "functional_followup": 184,
+  "status": "cron_bridge_trigger_confirmed_catalogue_field_fix_isolated_pass_pending_installed_retest",
+  "trigger": {
+    "confirmed": true,
+    "source": "/etc/crontab",
+    "line": 18,
+    "schedule": "*/5 * * * *",
+    "user": "composr",
+    "command": "/opt/remi/php82/root/usr/bin/php -q /home/composr/public_html/data/cron_bridge.php 2>&1 | /usr/bin/logger -t composr-v10-test-cron",
+    "dispatch_time_central": "2026-12-09T18:35:02-06:00",
+    "index_file_time_utc": "2026-12-10T00:35:02.136478+00:00",
+    "evidence": "/var/log/cron records CROND(composr) CMD and CMDEND at18:35:02. Tagged journal records show cron_bridge_script -> Hook_cron_composr_fulltext_indexer::run -> Hook_search_catalogue_entries::index_for_search -> Composr_fulltext_engine indexing -> Undefined array key field_1 at sources_custom/search.php:614.",
+    "qualification": "This is a native scheduled PHP8.2 CLI failure, not an FPM/browser failure. The fixed CLI binary in the system crontab is independent of Virtualmin FPM version switches.",
+    "earlier_error": "Earlier investigation checked per-user crontabs and cron.d but missed the system /etc/crontab entry. Absence of an Apache request did not rule out local CLI cron. Operator correctly reported no manual run; the scheduled job accounts for execution.",
+    "private_logs": [
+      "/root/composr-nusearch-resume-20261209/cron-trigger-investigation.json",
+      "/root/composr-nusearch-resume-20261209/crond-index-window.jsonl",
+      "/root/composr-nusearch-resume-20261209/cron-indexer-output-window.jsonl"
+    ]
+  },
+  "failure": {
+    "message": "Undefined array key \"field_1\"",
+    "root_cause": "The caller reuses fields_to_index across catalogue entries/languages, while get_content_fields_from_catalogue_entry only adds generated field_N mappings. A later shorter entry or non-string value leaves stale mappings pointing at absent current-entry content.",
+    "production_fix": "Clear only helper-owned numeric field_N mappings and their corresponding values before rebuilding the current entry/language map. Preserve caller-owned metadata and nonnumeric field names.",
+    "candidate_sha256": "63ebb7dad57bd9029e7ae50998ea7f5eea7c259d0716c488bd811c638c534959",
+    "live_sha256_unchanged": "2b3bc3c7eca5fa94868e8c17b6a389517036d0f59c571843b9107ce4e6f794c2"
+  },
+  "validation": {
+    "isolated_assertions": 1084,
+    "isolated_cases": 320,
+    "exact_core_loader_assertions": 20,
+    "syntax_checks": 8,
+    "baseline_failed_cases": 20,
+    "baseline_exact_missing_field_warnings": 4,
+    "scope": "Actual complete addon engine/helper/tokeniser/hook source and actual Core parent/language/loader bodies, with named captured services, including catalogue-field maps. No CMS bootstrap, real SQL, live index writes or full scheduler execution. New shrinking-entry, non-string-field, language-change and reused-content cases preserve non-generated fields and index current values. Existing source suite rerun against candidate.",
+    "execution": "Completed under CMS account UID1003 through private subprocess, while the Webmin Terminal connection was closed. No root commands or live source modification were performed after connection loss.",
+    "private_artifacts": "/home/composr/w15-nusearch-cron-20261209",
+    "regression": {
+      "exit": 0,
+      "stderr": "",
+      "result": {
+        "execution_uid": 1003,
+        "candidate_sha256": "63ebb7dad57bd9029e7ae50998ea7f5eea7c259d0716c488bd811c638c534959",
+        "runtimes": {
+          "82": {
+            "baseline_failures": [
+              {
+                "case": "catalogue helper reset new_entry",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue helper reset non_string",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue helper reset new_language",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue helper reset reused_content",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue shorter entry actual indexing warning regression",
+                "error": "ErrorException: Undefined array key \"field_1\""
+              }
+            ],
+            "candidate_checks": 271,
+            "candidate_cases": 80,
+            "loader_checks": 5,
+            "syntax_checks": 2
+          },
+          "83": {
+            "baseline_failures": [
+              {
+                "case": "catalogue helper reset new_entry",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue helper reset non_string",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue helper reset new_language",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue helper reset reused_content",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue shorter entry actual indexing warning regression",
+                "error": "ErrorException: Undefined array key \"field_1\""
+              }
+            ],
+            "candidate_checks": 271,
+            "candidate_cases": 80,
+            "loader_checks": 5,
+            "syntax_checks": 2
+          },
+          "84": {
+            "baseline_failures": [
+              {
+                "case": "catalogue helper reset new_entry",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue helper reset non_string",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue helper reset new_language",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue helper reset reused_content",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue shorter entry actual indexing warning regression",
+                "error": "ErrorException: Undefined array key \"field_1\""
+              }
+            ],
+            "candidate_checks": 271,
+            "candidate_cases": 80,
+            "loader_checks": 5,
+            "syntax_checks": 2
+          },
+          "85": {
+            "baseline_failures": [
+              {
+                "case": "catalogue helper reset new_entry",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue helper reset non_string",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue helper reset new_language",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue helper reset reused_content",
+                "error": "RuntimeException: current fields only"
+              },
+              {
+                "case": "catalogue shorter entry actual indexing warning regression",
+                "error": "ErrorException: Undefined array key \"field_1\""
+              }
+            ],
+            "candidate_checks": 271,
+            "candidate_cases": 80,
+            "loader_checks": 5,
+            "syntax_checks": 2
+          }
+        }
+      }
+    },
+    "full_results": {
+      "cli_results": {
+        "82": {
+          "baseline": {
+            "exit": 1,
+            "result": {
+              "php": "8.2.36",
+              "checks": 258,
+              "cases": 80,
+              "failures": [
+                {
+                  "case": "catalogue helper reset new_entry",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue helper reset non_string",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue helper reset new_language",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue helper reset reused_content",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue shorter entry actual indexing warning regression",
+                  "error": "ErrorException: Undefined array key \"field_1\""
+                }
+              ],
+              "limits": "Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed."
+            },
+            "stderr": ""
+          },
+          "candidate": {
+            "exit": 0,
+            "result": {
+              "php": "8.2.36",
+              "checks": 271,
+              "cases": 80,
+              "failures": [],
+              "limits": "Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed."
+            },
+            "stderr": ""
+          },
+          "actual_loader": {
+            "exit": 0,
+            "result": {
+              "php": "8.2.36",
+              "checks": 5,
+              "actual_core_loader": true,
+              "cms_bootstrap": false
+            },
+            "stderr": ""
+          },
+          "syntax": [
+            {
+              "path": "/home/composr/w15-nusearch-cron-20261209/candidate-root/sources_custom/search.php",
+              "exit": 0,
+              "stdout": "No syntax errors detected in /home/composr/w15-nusearch-cron-20261209/candidate-root/sources_custom/search.php\n",
+              "stderr": ""
+            },
+            {
+              "path": "/home/composr/w15-nusearch-cron-20261209/nusearch-isolated.php",
+              "exit": 0,
+              "stdout": "No syntax errors detected in /home/composr/w15-nusearch-cron-20261209/nusearch-isolated.php\n",
+              "stderr": ""
+            }
+          ]
+        },
+        "83": {
+          "baseline": {
+            "exit": 1,
+            "result": {
+              "php": "8.3.37",
+              "checks": 258,
+              "cases": 80,
+              "failures": [
+                {
+                  "case": "catalogue helper reset new_entry",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue helper reset non_string",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue helper reset new_language",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue helper reset reused_content",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue shorter entry actual indexing warning regression",
+                  "error": "ErrorException: Undefined array key \"field_1\""
+                }
+              ],
+              "limits": "Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed."
+            },
+            "stderr": ""
+          },
+          "candidate": {
+            "exit": 0,
+            "result": {
+              "php": "8.3.37",
+              "checks": 271,
+              "cases": 80,
+              "failures": [],
+              "limits": "Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed."
+            },
+            "stderr": ""
+          },
+          "actual_loader": {
+            "exit": 0,
+            "result": {
+              "php": "8.3.37",
+              "checks": 5,
+              "actual_core_loader": true,
+              "cms_bootstrap": false
+            },
+            "stderr": ""
+          },
+          "syntax": [
+            {
+              "path": "/home/composr/w15-nusearch-cron-20261209/candidate-root/sources_custom/search.php",
+              "exit": 0,
+              "stdout": "No syntax errors detected in /home/composr/w15-nusearch-cron-20261209/candidate-root/sources_custom/search.php\n",
+              "stderr": ""
+            },
+            {
+              "path": "/home/composr/w15-nusearch-cron-20261209/nusearch-isolated.php",
+              "exit": 0,
+              "stdout": "No syntax errors detected in /home/composr/w15-nusearch-cron-20261209/nusearch-isolated.php\n",
+              "stderr": ""
+            }
+          ]
+        },
+        "84": {
+          "baseline": {
+            "exit": 1,
+            "result": {
+              "php": "8.4.28",
+              "checks": 258,
+              "cases": 80,
+              "failures": [
+                {
+                  "case": "catalogue helper reset new_entry",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue helper reset non_string",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue helper reset new_language",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue helper reset reused_content",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue shorter entry actual indexing warning regression",
+                  "error": "ErrorException: Undefined array key \"field_1\""
+                }
+              ],
+              "limits": "Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed."
+            },
+            "stderr": ""
+          },
+          "candidate": {
+            "exit": 0,
+            "result": {
+              "php": "8.4.28",
+              "checks": 271,
+              "cases": 80,
+              "failures": [],
+              "limits": "Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed."
+            },
+            "stderr": ""
+          },
+          "actual_loader": {
+            "exit": 0,
+            "result": {
+              "php": "8.4.28",
+              "checks": 5,
+              "actual_core_loader": true,
+              "cms_bootstrap": false
+            },
+            "stderr": ""
+          },
+          "syntax": [
+            {
+              "path": "/home/composr/w15-nusearch-cron-20261209/candidate-root/sources_custom/search.php",
+              "exit": 0,
+              "stdout": "No syntax errors detected in /home/composr/w15-nusearch-cron-20261209/candidate-root/sources_custom/search.php\n",
+              "stderr": ""
+            },
+            {
+              "path": "/home/composr/w15-nusearch-cron-20261209/nusearch-isolated.php",
+              "exit": 0,
+              "stdout": "No syntax errors detected in /home/composr/w15-nusearch-cron-20261209/nusearch-isolated.php\n",
+              "stderr": ""
+            }
+          ]
+        },
+        "85": {
+          "baseline": {
+            "exit": 1,
+            "result": {
+              "php": "8.5.13",
+              "checks": 258,
+              "cases": 80,
+              "failures": [
+                {
+                  "case": "catalogue helper reset new_entry",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue helper reset non_string",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue helper reset new_language",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue helper reset reused_content",
+                  "error": "RuntimeException: current fields only"
+                },
+                {
+                  "case": "catalogue shorter entry actual indexing warning regression",
+                  "error": "ErrorException: Undefined array key \"field_1\""
+                }
+              ],
+              "limits": "Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed."
+            },
+            "stderr": ""
+          },
+          "candidate": {
+            "exit": 0,
+            "result": {
+              "php": "8.5.13",
+              "checks": 271,
+              "cases": 80,
+              "failures": [],
+              "limits": "Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed."
+            },
+            "stderr": ""
+          },
+          "actual_loader": {
+            "exit": 0,
+            "result": {
+              "php": "8.5.13",
+              "checks": 5,
+              "actual_core_loader": true,
+              "cms_bootstrap": false
+            },
+            "stderr": ""
+          },
+          "syntax": [
+            {
+              "path": "/home/composr/w15-nusearch-cron-20261209/candidate-root/sources_custom/search.php",
+              "exit": 0,
+              "stdout": "No syntax errors detected in /home/composr/w15-nusearch-cron-20261209/candidate-root/sources_custom/search.php\n",
+              "stderr": ""
+            },
+            {
+              "path": "/home/composr/w15-nusearch-cron-20261209/nusearch-isolated.php",
+              "exit": 0,
+              "stdout": "No syntax errors detected in /home/composr/w15-nusearch-cron-20261209/nusearch-isolated.php\n",
+              "stderr": ""
+            }
+          ]
+        }
+      },
+      "hashes": {
+        "candidate-search.php": "63ebb7dad57bd9029e7ae50998ea7f5eea7c259d0716c488bd811c638c534959",
+        "nusearch-isolated.php": "15403fd1554f3600dca44c7ceb0e808bc2366eaef06a7d81a292dcb23b7d57ea",
+        "nusearch-cron-regression.py": "0db98f148eae2d259a05bc38236c99b09d4f380f8fab8c8b43be2fe68f7904ab"
+      }
+    }
+  },
+  "limits": [
+    "Correction is queued in Core source only and is not installed into the live search override or signed Hub package.",
+    "Indexer remains held outside discovery; the five-minute site scheduler itself was not changed.",
+    "Known CRC collision/search-result failure remains #184; no checksum, ranking, permissions, index lifecycle or benchmark acceptance.",
+    "Prior native loader76checks and read-only SQL84checks remain separately bounded evidence, not validation of this newly queued helper fix.",
+    "Installed PHP8.2–8.5 owned-data retest and consolidated signed-package publication remain pending under #185.",
+    "Capture the tagged CLI cron journal alongside the seven standard log windows for future scheduled-addon acceptance.",
+    "Terminal root access must be restored before root-only checkout synchronization or server changes. Source/probe work can be pushed independently."
+  ],
+  "next": "Publish the bounded source correction with evidence, synchronize the VPS checkout once root Terminal is restored, and retain cron/index state until controlled installed retesting."
+}

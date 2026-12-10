@@ -476,6 +476,14 @@ class Composr_fulltext_engine
             return;
         }
 
+        // These synthetic fields belong to this entry/language only. Callers may
+        // reuse the index map for an entry with fewer or non-string fields.
+        foreach (array_keys($fields_to_index) as $field_name) {
+            if (preg_match('/^field_\d+$/D', $field_name) != 0) {
+                unset($fields_to_index[$field_name], $content_fields[$field_name]);
+            }
+        }
+
         require_code('catalogues');
 
         $map = get_catalogue_entry_field_values($c_name, $id, null, null, false, 'PAGE', $lang);
