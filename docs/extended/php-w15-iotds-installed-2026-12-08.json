@@ -1,0 +1,391 @@
+{
+  "addon": "iotds",
+  "date": "2026-12-08",
+  "issue": 168,
+  "functional_followup": 167,
+  "status": "bounded_native_rendering_pass_upload_preview_publish_pending",
+  "source_checkpoint": "9ba70c0e5b736cf63bfc1c4b1dac2efc133060a1",
+  "production_source_changes": 0,
+  "native_checks": 277,
+  "isolated_assertions": 628,
+  "isolated_cases": 148,
+  "core_parent_checks": 16,
+  "syntax_checks": 100,
+  "browser_observations": {
+    "count": 4,
+    "page": "w15_iotds_1208",
+    "result": "Owned draft title/image/link block rendered on all four runtimes; PHP85 screenshot shows local blue16pxPNG."
+  },
+  "fixtures": {
+    "table": "iotd",
+    "ids": {
+      "current": 1,
+      "used": 2,
+      "draft": 3,
+      "deleted_submitter": 4
+    },
+    "submitter": 7,
+    "deleted_submitter": 2147483000,
+    "image": "uploads/iotds_addon/w15_iotds_1208.png",
+    "image_sha256": "94fa227e9a567ffad538500cf36e7e96281f8004ee9f6decb27d2cc27373bcc3",
+    "method": "Raw native SQL plus translated title/caption, table empty beforehand. Explicit same local image as thumbnail, feedback disabled. Retained, no real choose/publish/points/delivery."
+  },
+  "preservation": "All8member total/available/gift-usage snapshots, gifts/chargelog/group_points/members_gifts/groups/memberships/fullcustomfields and member validation/primary groups unchanged. Native rows unchanged across matrix. Protected alpha27 tenpaths andwhitelist match.",
+  "limits": [
+    "Native block/current/random/numeric/box/Tempcode/localGD fixture/PNG metadata, disabled andmissing trackbacks, class declarations/metadata only. No live upload/thumbnail pipeline, edit/delete/choose/publication/notifications/points or full authorization acceptance.",
+    "Native no-upload preview fallback not invoked: source post_param_image(...required=true...) warn_exit precedes fallback. Corrected table/missingguard remain isolated-covered, production workflow remains unaccepted under167/168.",
+    "GuestSU explicitly selected numeric draft renders; record as author-selected visibility policy observation under167, not established authorization bypass.",
+    "RSS/search/CommandrFS/import/sitemap and full native page workflow remain unaccepted. Early XML/CSP transport is261 testworkaround only."
+  ],
+  "log_review": "Seven complete windows. Zero CMS/PHP growth and PHP diagnostic lines; Apache4lines932bytes AH02454/AH01079 backend socket refusals during PHP switches, retained explicitly. FourFPM10lines570bytes each lifecycleNOTICEonly. Not globally clean logs.",
+  "retained_private": "/home/composr/w15-iotds-live-20261208",
+  "retained_root": "/root/composr-iotds-live-20261208",
+  "next": "jestr",
+  "metrics": {
+    "start_epoch": 1796779124.2816525,
+    "end_epoch": 1796779422.1949358,
+    "logs": {
+      "/home/composr/public_html/data_custom/errorlog.php": {
+        "complete": true,
+        "start_inode": 208225,
+        "end_inode": 208225,
+        "start_offset": 8497,
+        "end_offset": 8497,
+        "growth": 0,
+        "lines": 0,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": []
+      },
+      "/home/composr/logs/php_log": {
+        "complete": true,
+        "start_inode": 68163720,
+        "end_inode": 68163720,
+        "start_offset": 0,
+        "end_offset": 0,
+        "growth": 0,
+        "lines": 0,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": []
+      },
+      "/home/composr/logs/error_log": {
+        "complete": true,
+        "start_inode": 201655181,
+        "end_inode": 201655181,
+        "start_offset": 18837,
+        "end_offset": 19769,
+        "growth": 932,
+        "lines": 4,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": [
+          "AH01079",
+          "AH02454"
+        ]
+      },
+      "/var/opt/remi/php82/log/php-fpm/error.log": {
+        "complete": true,
+        "start_inode": 72298093,
+        "end_inode": 72298093,
+        "start_offset": 21172,
+        "end_offset": 21742,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php83/log/php-fpm/error.log": {
+        "complete": true,
+        "start_inode": 203334401,
+        "end_inode": 203334401,
+        "start_offset": 22137,
+        "end_offset": 22707,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php84/log/php-fpm/error.log": {
+        "complete": true,
+        "start_inode": 1557132,
+        "end_inode": 1557132,
+        "start_offset": 21146,
+        "end_offset": 21716,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php85/log/php-fpm/error.log": {
+        "complete": true,
+        "start_inode": 135048874,
+        "end_inode": 135048874,
+        "start_offset": 20576,
+        "end_offset": 21146,
+        "growth": 570,
+        "lines": 10,
+        "php_diagnostic_lines": 0,
+        "permission_denied_mentions": 0,
+        "apache_codes": []
+      }
+    },
+    "payloads": {
+      "themes/default/images_custom/icons/24x24/menu/rich_content/iotds.png": true,
+      "themes/default/images_custom/icons/48x48/menu/rich_content/iotds.png": true,
+      "sources_custom/iotds2.php": true,
+      "sources_custom/hooks/systems/notifications/iotd_chosen.php": true,
+      "sources_custom/hooks/systems/config/iotd_update_time.php": true,
+      "sources_custom/hooks/systems/config/points_ADD_IOTD.php": true,
+      "sources_custom/hooks/systems/config/points_CHOOSE_IOTD.php": true,
+      "sources_custom/hooks/systems/content_meta_aware/iotd.php": true,
+      "sources_custom/hooks/systems/commandr_fs/iotds.php": true,
+      "sources_custom/hooks/systems/addon_registry/iotds.php": true,
+      "sources_custom/hooks/modules/admin_setupwizard/iotds.php": true,
+      "sources_custom/hooks/modules/admin_import_types/iotds.php": true,
+      "sources_custom/blocks/main_iotd.php": true,
+      "sources_custom/hooks/blocks/main_staff_checklist/iotds.php": true,
+      "sources_custom/hooks/modules/search/iotds.php": true,
+      "sources_custom/hooks/systems/page_groupings/iotds.php": true,
+      "sources_custom/hooks/systems/rss/iotds.php": true,
+      "sources_custom/hooks/systems/trackback/iotds.php": true,
+      "sources_custom/iotds.php": true,
+      "sources_custom/hooks/systems/preview/iotd.php": true,
+      "sources_custom/hooks/systems/sitemap/iotd.php": true,
+      "themes/default/templates_custom/IOTD_BOX.tpl": true,
+      "themes/default/templates_custom/IOTD_ENTRY_SCREEN.tpl": true,
+      "themes/default/templates_custom/BLOCK_MAIN_IOTD.tpl": true,
+      "themes/default/templates_custom/IOTD_ADMIN_CHOOSE_SCREEN.tpl": true,
+      "themes/default/css_custom/iotds.css": true,
+      "cms/pages/modules_custom/cms_iotds.php": true,
+      "lang_custom/EN/iotds.ini": true,
+      "site/pages/modules_custom/iotds.php": true,
+      "uploads/iotds_addon/index.html": true,
+      "uploads/iotds_addon_thumbs/index.html": true
+    },
+    "syntax": {
+      "82": {
+        "count": 25,
+        "failures": 0
+      },
+      "83": {
+        "count": 25,
+        "failures": 0
+      },
+      "84": {
+        "count": 25,
+        "failures": 0
+      },
+      "85": {
+        "count": 25,
+        "failures": 0
+      }
+    },
+    "isolated": {
+      "82": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.2.36\",\"checks\":157,\"cases\":37,\"diagnostics\":[],\"limits\":\"Actual helpers\\/block\\/preview\\/trackback\\/module install sources with named DB\\/forum\\/language\\/translation\\/thumbnail\\/URL\\/template\\/notification\\/points\\/upload\\/sitemap adapters. All effects captured. No native CMS\\/SQL\\/template compilation\\/image processing\\/upload or deletion\\/points\\/messages\\/installed\\/FPM\\/browser\\/authorization\\/security acceptance. Remaining RSS\\/search\\/Commandr\\/import\\/sitemap\\/page workflows not runtime accepted.\"}\n",
+        "stderr": ""
+      },
+      "83": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.3.37\",\"checks\":157,\"cases\":37,\"diagnostics\":[],\"limits\":\"Actual helpers\\/block\\/preview\\/trackback\\/module install sources with named DB\\/forum\\/language\\/translation\\/thumbnail\\/URL\\/template\\/notification\\/points\\/upload\\/sitemap adapters. All effects captured. No native CMS\\/SQL\\/template compilation\\/image processing\\/upload or deletion\\/points\\/messages\\/installed\\/FPM\\/browser\\/authorization\\/security acceptance. Remaining RSS\\/search\\/Commandr\\/import\\/sitemap\\/page workflows not runtime accepted.\"}\n",
+        "stderr": ""
+      },
+      "84": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.4.28\",\"checks\":157,\"cases\":37,\"diagnostics\":[],\"limits\":\"Actual helpers\\/block\\/preview\\/trackback\\/module install sources with named DB\\/forum\\/language\\/translation\\/thumbnail\\/URL\\/template\\/notification\\/points\\/upload\\/sitemap adapters. All effects captured. No native CMS\\/SQL\\/template compilation\\/image processing\\/upload or deletion\\/points\\/messages\\/installed\\/FPM\\/browser\\/authorization\\/security acceptance. Remaining RSS\\/search\\/Commandr\\/import\\/sitemap\\/page workflows not runtime accepted.\"}\n",
+        "stderr": ""
+      },
+      "85": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.5.13\",\"checks\":157,\"cases\":37,\"diagnostics\":[],\"limits\":\"Actual helpers\\/block\\/preview\\/trackback\\/module install sources with named DB\\/forum\\/language\\/translation\\/thumbnail\\/URL\\/template\\/notification\\/points\\/upload\\/sitemap adapters. All effects captured. No native CMS\\/SQL\\/template compilation\\/image processing\\/upload or deletion\\/points\\/messages\\/installed\\/FPM\\/browser\\/authorization\\/security acceptance. Remaining RSS\\/search\\/Commandr\\/import\\/sitemap\\/page workflows not runtime accepted.\"}\n",
+        "stderr": ""
+      }
+    },
+    "class_load": {
+      "82": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.2.36\",\"checks\":4,\"diagnostics\":[],\"limits\":\"Actual parent declaration\\/metadata only, no initialization or installed CMS workflow.\"}\n",
+        "stderr": ""
+      },
+      "83": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.3.37\",\"checks\":4,\"diagnostics\":[],\"limits\":\"Actual parent declaration\\/metadata only, no initialization or installed CMS workflow.\"}\n",
+        "stderr": ""
+      },
+      "84": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.4.28\",\"checks\":4,\"diagnostics\":[],\"limits\":\"Actual parent declaration\\/metadata only, no initialization or installed CMS workflow.\"}\n",
+        "stderr": ""
+      },
+      "85": {
+        "exit": 0,
+        "stdout": "{\"php\":\"8.5.13\",\"checks\":4,\"diagnostics\":[],\"limits\":\"Actual parent declaration\\/metadata only, no initialization or installed CMS workflow.\"}\n",
+        "stderr": ""
+      }
+    },
+    "alpha27_paths": {
+      "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+      "sources_custom/extended_addon_catalogue.php": true,
+      "sources_custom/extended_catalogue_high_water.php": true,
+      "sources_custom/extended_manifest_verify.php": true,
+      "sources_custom/extended_registry_trust.php": true,
+      "sources_custom/extended_addon_browser.php": true,
+      "sources_custom/extended_registry_admin_review.php": true,
+      "sources/cns_posts_action.php": true,
+      "sources/cns_topics_action.php": true,
+      "sources/cns_topicview.php": true
+    },
+    "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+    "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+    "backup_bytes": 1719994,
+    "timer": "inactive",
+    "probe_sha256": {
+      "iotds-installed.php": "ea57b738629782e54661ff33ddb8242f56ab45c73e5ed47e115ef4096c3fbc74",
+      "iotds-installed-commandr.php": "1458b8b951dc5ad1cc8ec785efc37aa39a09caa61df96db8eb45b96c4a60f007",
+      "iotds-isolated.php": "6562d243c936225ac0709e980eecae9f41db63e852f728376643118b69b3012d"
+    },
+    "native": {
+      "82": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "count": 73,
+        "all_passed": true,
+        "sha256": "87920e969b2d2c58b48d02ba1aa46265c119752b673fe9a19836d67528e4a23e",
+        "ids": {
+          "current": 1,
+          "used": 2,
+          "draft": 3,
+          "deleted": 4
+        }
+      },
+      "83": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "count": 68,
+        "all_passed": true,
+        "sha256": "42ccb49ece9f58adf303479034690b0c2db94f9a928d9bb65f97b71d48b9d133",
+        "ids": {
+          "current": 1,
+          "used": 2,
+          "draft": 3,
+          "deleted": 4
+        }
+      },
+      "84": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "count": 68,
+        "all_passed": true,
+        "sha256": "64ab9bf0b92d53311f74984518b649d0758bb466526c8fb619d1ee1bee6b0649",
+        "ids": {
+          "current": 1,
+          "used": 2,
+          "draft": 3,
+          "deleted": 4
+        }
+      },
+      "85": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "count": 68,
+        "all_passed": true,
+        "sha256": "6ab8cab92d5566ac2434f0a57760bd08b3d434c51fa7f48d0b1ea8bc0c1fe788",
+        "ids": {
+          "current": 1,
+          "used": 2,
+          "draft": 3,
+          "deleted": 4
+        }
+      }
+    },
+    "check_names": [
+      "native_dependencies",
+      "site_closed",
+      "paused_last_insult_time",
+      "paused_last_disastr_time",
+      "paused_last_downloads_followup_email_send",
+      "prep_empty_iotd_table",
+      "owned_member_identity",
+      "prep_owned_image_absent",
+      "prep_owned_png",
+      "prep_no_partial_rows",
+      "balances_before",
+      "owned_png_preserved",
+      "native_png_dimensions",
+      "native_block_metadata",
+      "native_cache_metadata",
+      "native_crud_parent",
+      "native_notification_parent",
+      "native_module_metadata",
+      "native_notification_code",
+      "native_null_box",
+      "native_box_title_current_0",
+      "native_box_image_current_0",
+      "native_box_title_current_1",
+      "native_box_image_current_1",
+      "native_manage_links_current",
+      "native_numeric_title_current",
+      "native_numeric_image_current",
+      "native_trackback_disabled_current",
+      "native_box_title_used_0",
+      "native_box_image_used_0",
+      "native_box_title_used_1",
+      "native_box_image_used_1",
+      "native_manage_links_used",
+      "native_numeric_title_used",
+      "native_numeric_image_used",
+      "native_trackback_disabled_used",
+      "native_box_title_draft_0",
+      "native_box_image_draft_0",
+      "native_box_title_draft_1",
+      "native_box_image_draft_1",
+      "native_manage_links_draft",
+      "native_numeric_title_draft",
+      "native_numeric_image_draft",
+      "native_trackback_disabled_draft",
+      "native_box_title_deleted_0",
+      "native_box_image_deleted_0",
+      "native_box_title_deleted_1",
+      "native_box_image_deleted_1",
+      "native_manage_links_deleted",
+      "native_numeric_title_deleted",
+      "native_numeric_image_deleted",
+      "native_trackback_disabled_deleted",
+      "native_mode_title_current",
+      "native_mode_filters_current",
+      "native_mode_title_random",
+      "native_mode_filters_random",
+      "native_missing_numeric_no_fixture_image",
+      "native_missing_trackback",
+      "preview_not_applicable_commandr",
+      "native_guest_su",
+      "known_167_explicit_numeric_draft_visible_guest",
+      "prep_owned_page_absent",
+      "owned_page_preserved",
+      "owned_iotd_rows_preserved",
+      "preserved_gifts",
+      "preserved_chargelog",
+      "preserved_group_points",
+      "preserved_members_gifts",
+      "preserved_f_groups",
+      "preserved_f_group_members",
+      "preserved_f_member_custom_fields",
+      "member_validation_primary_preserved",
+      "balances_after"
+    ],
+    "resting": {
+      "php": "8.2.36",
+      "closed": "1",
+      "pauses": [
+        "2147483647",
+        "2147483647",
+        "2147483647"
+      ]
+    }
+  }
+}

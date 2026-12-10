@@ -1,0 +1,575 @@
+{
+  "date": "2026-12-06",
+  "timezone": "America/Chicago",
+  "addon": "banner_click_points",
+  "audit_issue": 112,
+  "followup_issue": 259,
+  "status": "installed_native_php82_85_component_and_readonly_controller_pass",
+  "core_source": "20238164d24c6665bd549e4969e9b61f6f74efa6",
+  "installed_release": "2026.12.1-alpha.27",
+  "installation": {
+    "database_backup": "/root/composr-banner-live-20261206/before-banners.tar.gz",
+    "backup_method": "Virtualmin mysql feature",
+    "backup_bytes": 1691173,
+    "restore_tested": false,
+    "banners_payloads": 53,
+    "banners_byte_identical": 8,
+    "banners_newline_only": 45,
+    "banners_other_differences": 0,
+    "banners_archive_sha256": "fc80c20938916eeb6e741386a428b9b8eb125e1cc70f880851d9f75e3daef0e0",
+    "addon_payloads": 2,
+    "addon_installed_exact_matches": 2,
+    "addon_published_sha256": "48ea9702ca8245e8f714f6bdd1b2d94bfefb0b3f4fc5c9ca8f863aeb48fbdf43",
+    "hub_release": "addons-2026.12.1-alpha.101",
+    "method": "Native authenticated bundled Addons install, then signed catalogue download/review/stock install",
+    "production_source_changes": 0
+  },
+  "probe": {
+    "path": "docs/extended/probes/banner-click-points-installed.php",
+    "sha256": "8d65be01cf2ee1037c4c7c1665a96b84fe32ae01b36324c51124d3beaa858de9",
+    "checks_per_runtime": 30,
+    "total_checks": 120,
+    "results": [
+      {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "banner": "w15_banner_82_1206",
+        "member": 7,
+        "checks": {
+          "site_closed": true,
+          "dependencies_registered": true,
+          "owned_member_identity": true,
+          "native_su_fixture_context": true,
+          "fixture_context_survives_hook_reinitialisation": true,
+          "unique_runtime_banner": true,
+          "inactive_owned_banner": true,
+          "normal_selection_filters_validation": true,
+          "native_image_banner_template": true,
+          "endpoint_first_entry_context": true,
+          "endpoint_first_hook_restored_fixture_auth": true,
+          "endpoint_first_native_click_logged": true,
+          "endpoint_first_logged_member": true,
+          "endpoint_first_unique_ip_campaign_accounting": true,
+          "endpoint_first_bounded_native_points": true,
+          "endpoint_repeat_entry_context": true,
+          "endpoint_repeat_hook_restored_fixture_auth": true,
+          "endpoint_repeat_native_click_logged": true,
+          "endpoint_repeat_logged_member": true,
+          "endpoint_repeat_unique_ip_campaign_accounting": true,
+          "endpoint_repeat_bounded_native_points": true,
+          "member_direct_entry_context": true,
+          "member_direct_hook_restored_fixture_auth": true,
+          "member_direct_native_click_logged": true,
+          "member_direct_logged_member": true,
+          "member_direct_unique_ip_campaign_accounting": true,
+          "member_direct_bounded_native_points": true,
+          "fixture_gift_accounting": true,
+          "other_members_stored_point_counters_unchanged": true,
+          "fixture_remains_unvalidated": true
+        },
+        "observations": {
+          "endpoint_first": {
+            "logged_member": 1,
+            "point_delta": 1,
+            "gift_rows": 1
+          },
+          "endpoint_repeat": {
+            "logged_member": 1,
+            "point_delta": 1,
+            "gift_rows": 1
+          },
+          "member_direct": {
+            "logged_member": 7,
+            "point_delta": 0,
+            "gift_rows": 0
+          }
+        },
+        "fixture_award": 2,
+        "limitations": "Native banners_script and real DB post-query hook under authenticated Commandr SU; no ordinary-login or HTTP endpoint authentication acceptance claim."
+      },
+      {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "banner": "w15_banner_83_1206",
+        "member": 7,
+        "checks": {
+          "site_closed": true,
+          "dependencies_registered": true,
+          "owned_member_identity": true,
+          "native_su_fixture_context": true,
+          "fixture_context_survives_hook_reinitialisation": true,
+          "unique_runtime_banner": true,
+          "inactive_owned_banner": true,
+          "normal_selection_filters_validation": true,
+          "native_image_banner_template": true,
+          "endpoint_first_entry_context": true,
+          "endpoint_first_hook_restored_fixture_auth": true,
+          "endpoint_first_native_click_logged": true,
+          "endpoint_first_logged_member": true,
+          "endpoint_first_unique_ip_campaign_accounting": true,
+          "endpoint_first_bounded_native_points": true,
+          "endpoint_repeat_entry_context": true,
+          "endpoint_repeat_hook_restored_fixture_auth": true,
+          "endpoint_repeat_native_click_logged": true,
+          "endpoint_repeat_logged_member": true,
+          "endpoint_repeat_unique_ip_campaign_accounting": true,
+          "endpoint_repeat_bounded_native_points": true,
+          "member_direct_entry_context": true,
+          "member_direct_hook_restored_fixture_auth": true,
+          "member_direct_native_click_logged": true,
+          "member_direct_logged_member": true,
+          "member_direct_unique_ip_campaign_accounting": true,
+          "member_direct_bounded_native_points": true,
+          "fixture_gift_accounting": true,
+          "other_members_stored_point_counters_unchanged": true,
+          "fixture_remains_unvalidated": true
+        },
+        "observations": {
+          "endpoint_first": {
+            "logged_member": 1,
+            "point_delta": 1,
+            "gift_rows": 1
+          },
+          "endpoint_repeat": {
+            "logged_member": 1,
+            "point_delta": 1,
+            "gift_rows": 1
+          },
+          "member_direct": {
+            "logged_member": 7,
+            "point_delta": 0,
+            "gift_rows": 0
+          }
+        },
+        "fixture_award": 2,
+        "limitations": "Native banners_script and real DB post-query hook under authenticated Commandr SU; no ordinary-login or HTTP endpoint authentication acceptance claim."
+      },
+      {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "banner": "w15_banner_84_1206",
+        "member": 7,
+        "checks": {
+          "site_closed": true,
+          "dependencies_registered": true,
+          "owned_member_identity": true,
+          "native_su_fixture_context": true,
+          "fixture_context_survives_hook_reinitialisation": true,
+          "unique_runtime_banner": true,
+          "inactive_owned_banner": true,
+          "normal_selection_filters_validation": true,
+          "native_image_banner_template": true,
+          "endpoint_first_entry_context": true,
+          "endpoint_first_hook_restored_fixture_auth": true,
+          "endpoint_first_native_click_logged": true,
+          "endpoint_first_logged_member": true,
+          "endpoint_first_unique_ip_campaign_accounting": true,
+          "endpoint_first_bounded_native_points": true,
+          "endpoint_repeat_entry_context": true,
+          "endpoint_repeat_hook_restored_fixture_auth": true,
+          "endpoint_repeat_native_click_logged": true,
+          "endpoint_repeat_logged_member": true,
+          "endpoint_repeat_unique_ip_campaign_accounting": true,
+          "endpoint_repeat_bounded_native_points": true,
+          "member_direct_entry_context": true,
+          "member_direct_hook_restored_fixture_auth": true,
+          "member_direct_native_click_logged": true,
+          "member_direct_logged_member": true,
+          "member_direct_unique_ip_campaign_accounting": true,
+          "member_direct_bounded_native_points": true,
+          "fixture_gift_accounting": true,
+          "other_members_stored_point_counters_unchanged": true,
+          "fixture_remains_unvalidated": true
+        },
+        "observations": {
+          "endpoint_first": {
+            "logged_member": 1,
+            "point_delta": 1,
+            "gift_rows": 1
+          },
+          "endpoint_repeat": {
+            "logged_member": 1,
+            "point_delta": 1,
+            "gift_rows": 1
+          },
+          "member_direct": {
+            "logged_member": 7,
+            "point_delta": 0,
+            "gift_rows": 0
+          }
+        },
+        "fixture_award": 2,
+        "limitations": "Native banners_script and real DB post-query hook under authenticated Commandr SU; no ordinary-login or HTTP endpoint authentication acceptance claim."
+      },
+      {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "banner": "w15_banner_85_1206",
+        "member": 7,
+        "checks": {
+          "site_closed": true,
+          "dependencies_registered": true,
+          "owned_member_identity": true,
+          "native_su_fixture_context": true,
+          "fixture_context_survives_hook_reinitialisation": true,
+          "unique_runtime_banner": true,
+          "inactive_owned_banner": true,
+          "normal_selection_filters_validation": true,
+          "native_image_banner_template": true,
+          "endpoint_first_entry_context": true,
+          "endpoint_first_hook_restored_fixture_auth": true,
+          "endpoint_first_native_click_logged": true,
+          "endpoint_first_logged_member": true,
+          "endpoint_first_unique_ip_campaign_accounting": true,
+          "endpoint_first_bounded_native_points": true,
+          "endpoint_repeat_entry_context": true,
+          "endpoint_repeat_hook_restored_fixture_auth": true,
+          "endpoint_repeat_native_click_logged": true,
+          "endpoint_repeat_logged_member": true,
+          "endpoint_repeat_unique_ip_campaign_accounting": true,
+          "endpoint_repeat_bounded_native_points": true,
+          "member_direct_entry_context": true,
+          "member_direct_hook_restored_fixture_auth": true,
+          "member_direct_native_click_logged": true,
+          "member_direct_logged_member": true,
+          "member_direct_unique_ip_campaign_accounting": true,
+          "member_direct_bounded_native_points": true,
+          "fixture_gift_accounting": true,
+          "other_members_stored_point_counters_unchanged": true,
+          "fixture_remains_unvalidated": true
+        },
+        "observations": {
+          "endpoint_first": {
+            "logged_member": 1,
+            "point_delta": 1,
+            "gift_rows": 1
+          },
+          "endpoint_repeat": {
+            "logged_member": 1,
+            "point_delta": 1,
+            "gift_rows": 1
+          },
+          "member_direct": {
+            "logged_member": 7,
+            "point_delta": 0,
+            "gift_rows": 0
+          }
+        },
+        "fixture_award": 2,
+        "limitations": "Native banners_script and real DB post-query hook under authenticated Commandr SU; no ordinary-login or HTTP endpoint authentication acceptance claim."
+      }
+    ],
+    "controller_requests": 16,
+    "pages": [
+      {
+        "php": "8.2.36",
+        "path": "cms/index.php?page=cms_banners",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tManage banners\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.2.36",
+        "path": "cms/index.php?page=cms_banners",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tManage banners\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.2.36",
+        "path": "adminzone/index.php?page=admin_banners",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tBanner statistics\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.2.36",
+        "path": "adminzone/index.php?page=admin_banners",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tBanner statistics\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.3.37",
+        "path": "cms/index.php?page=cms_banners",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tManage banners\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.3.37",
+        "path": "cms/index.php?page=cms_banners",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tManage banners\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.3.37",
+        "path": "adminzone/index.php?page=admin_banners",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tBanner statistics\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.3.37",
+        "path": "adminzone/index.php?page=admin_banners",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tBanner statistics\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.4.28",
+        "path": "cms/index.php?page=cms_banners",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tManage banners\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.4.28",
+        "path": "cms/index.php?page=cms_banners",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tManage banners\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.4.28",
+        "path": "adminzone/index.php?page=admin_banners",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tBanner statistics\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.4.28",
+        "path": "adminzone/index.php?page=admin_banners",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tBanner statistics\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.5.13",
+        "path": "cms/index.php?page=cms_banners",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tManage banners\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.5.13",
+        "path": "cms/index.php?page=cms_banners",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tManage banners\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.5.13",
+        "path": "adminzone/index.php?page=admin_banners",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tBanner statistics\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      },
+      {
+        "php": "8.5.13",
+        "path": "adminzone/index.php?page=admin_banners",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tBanner statistics\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "closed": true
+      }
+    ]
+  },
+  "observed_behavior": {
+    "entry_convention": "banner.php starts FORCE_INVISIBLE_GUEST=true; banners_script logs the click before the hook clears that flag and reloads authentication.",
+    "per_runtime_awards": {
+      "endpoint_first": 1,
+      "endpoint_repeat": 1,
+      "member_direct": 0
+    },
+    "policy_change": false,
+    "followup": 259
+  },
+  "fixture": {
+    "member": 7,
+    "username": "w15_bankr_1205",
+    "starting_available_points": 1044,
+    "final_available_points": 1052,
+    "banner_awards": 8,
+    "retained_inactive_banners": [
+      {
+        "name": "w15_banner_82_1206",
+        "validated": 0,
+        "submitter": 7,
+        "hits_to": 1,
+        "campaign_remaining": 19
+      },
+      {
+        "name": "w15_banner_83_1206",
+        "validated": 0,
+        "submitter": 7,
+        "hits_to": 1,
+        "campaign_remaining": 19
+      },
+      {
+        "name": "w15_banner_84_1206",
+        "validated": 0,
+        "submitter": 7,
+        "hits_to": 1,
+        "campaign_remaining": 19
+      },
+      {
+        "name": "w15_banner_85_1206",
+        "validated": 0,
+        "submitter": 7,
+        "hits_to": 1,
+        "campaign_remaining": 19
+      }
+    ],
+    "retained_clicks": [
+      {
+        "c_banner_id": "w15_banner_82_1206",
+        "c_member_id": 1
+      },
+      {
+        "c_banner_id": "w15_banner_82_1206",
+        "c_member_id": 1
+      },
+      {
+        "c_banner_id": "w15_banner_82_1206",
+        "c_member_id": 7
+      },
+      {
+        "c_banner_id": "w15_banner_83_1206",
+        "c_member_id": 1
+      },
+      {
+        "c_banner_id": "w15_banner_83_1206",
+        "c_member_id": 1
+      },
+      {
+        "c_banner_id": "w15_banner_83_1206",
+        "c_member_id": 7
+      },
+      {
+        "c_banner_id": "w15_banner_84_1206",
+        "c_member_id": 1
+      },
+      {
+        "c_banner_id": "w15_banner_84_1206",
+        "c_member_id": 1
+      },
+      {
+        "c_banner_id": "w15_banner_84_1206",
+        "c_member_id": 7
+      },
+      {
+        "c_banner_id": "w15_banner_85_1206",
+        "c_member_id": 1
+      },
+      {
+        "c_banner_id": "w15_banner_85_1206",
+        "c_member_id": 1
+      },
+      {
+        "c_banner_id": "w15_banner_85_1206",
+        "c_member_id": 7
+      }
+    ],
+    "banner_gift_rows": 8,
+    "other_members_spent_and_assigned_counters_unchanged": true,
+    "validated": 0,
+    "emails": 0,
+    "staff_emails": 0
+  },
+  "logs": {
+    "scope": "Complete inode/offset matrix window starts after addon installation and probe deployment and includes runtime switches, four native runs, controller reads and final restored-runtime check. Installation logs are not separately certified.",
+    "all_seven_windows_complete": true,
+    "application_growth": 0,
+    "site_php_growth": 0,
+    "apache_growth": 456,
+    "apache_lines": 2,
+    "apache_backend_socket_diagnostics": 2,
+    "apache_note": "One AH02454/AH01079 connection-refused pair during runtime switching. Retained as infrastructure evidence; not a PHP warning/deprecation/fatal and not claimed as a completely clean server-log window.",
+    "fpm_growth_per_runtime": 570,
+    "fpm_lines_per_runtime": 10,
+    "php_diagnostic_lines": 0,
+    "private_evidence": "/root/composr-banner-live-20261206",
+    "harness_notes": "Two read-only terminal Python verification attempts used the wrong import path/constant; corrected GUARDED_FILES comparison passes. Neither attempt touched installed files or application data."
+  },
+  "final": {
+    "php": "8.2.36",
+    "site_closed": true,
+    "release": "2026.12.1-alpha.27",
+    "restoration_timer": "inactive",
+    "protected_release_matches": 7,
+    "upgrader_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+    "addons_and_owned_fixtures_retained": true,
+    "next_installed_addon": "bantr"
+  },
+  "limits": [
+    "Native banners_script and actual CMS/MySQL post-query hook under authenticated administrator Commandr with native SU to fixture member7. No ordinary-user credential login or full HTTP banner.php authentication acceptance.",
+    "The two endpoint-convention calls log guest member1 by the production entry convention; only fixture7 receives points. No real advertiser or other member point counter changed.",
+    "No reward policy change, concurrent click/idempotency test, uninstall or backup restore test.",
+    "Overall W15/R05/R06/W16 acceptance remains incomplete."
+  ]
+}

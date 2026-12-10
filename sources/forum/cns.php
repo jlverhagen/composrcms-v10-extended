@@ -332,7 +332,7 @@ class Forum_driver_cns extends Forum_driver_base
     /**
      * Find whether a forum is threaded.
      *
-     * @param  integer $topic_id The topic ID
+     * @param  ?integer $topic_id The topic ID (null: no comment topic exists yet)
      * @return boolean Whether it is
      */
     public function topic_is_threaded($topic_id)
@@ -342,12 +342,13 @@ class Forum_driver_cns extends Forum_driver_base
         }
 
         global $TOPIC_IS_THREADED_CACHE;
-        if (array_key_exists($topic_id, $TOPIC_IS_THREADED_CACHE)) {
-            return $TOPIC_IS_THREADED_CACHE[$topic_id] == 1;
+        $cache_key = ($topic_id === null) ? '' : $topic_id;
+        if (array_key_exists($cache_key, $TOPIC_IS_THREADED_CACHE)) {
+            return $TOPIC_IS_THREADED_CACHE[$cache_key] == 1;
         }
 
-        $TOPIC_IS_THREADED_CACHE[$topic_id] = $this->connection->query_select_value_if_there('f_topics t JOIN ' . $this->connection->get_table_prefix() . 'f_forums f ON f.id=t.t_forum_id', 'f_is_threaded', array('t.id' => $topic_id));
-        return $TOPIC_IS_THREADED_CACHE[$topic_id] == 1;
+        $TOPIC_IS_THREADED_CACHE[$cache_key] = $this->connection->query_select_value_if_there('f_topics t JOIN ' . $this->connection->get_table_prefix() . 'f_forums f ON f.id=t.t_forum_id', 'f_is_threaded', array('t.id' => $topic_id));
+        return $TOPIC_IS_THREADED_CACHE[$cache_key] == 1;
     }
 
     /**

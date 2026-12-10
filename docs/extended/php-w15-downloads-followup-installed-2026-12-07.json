@@ -1,0 +1,822 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "addon": "downloads_followup_email",
+  "issue": 147,
+  "status": "bounded_installed_native_cron_php_pass_delivery_disabled",
+  "source_base": "4060a7b9d785669f874d4f7ae5f7ac250eee8d7f",
+  "production_source_changes": [],
+  "installation": "Native signed GitHub pilot; six source-matching payloads, none previously present. Downloads dependency retained from prior batch. Before installation, last_downloads_followup_email_send=2147483647 was verified persisted in a fresh request. Original timestamp/debug absent.",
+  "counts": {
+    "native_checks_per_runtime": 51,
+    "native_checks": 204,
+    "native_due_cron_cases": 12,
+    "paused_cron_calls": 4,
+    "browser_static_previews": 4,
+    "isolated_assertions": 1024,
+    "isolated_cases": 204,
+    "syntax_passes": 24
+  },
+  "final": {
+    "phase": "followup-final",
+    "php": "8.2.36",
+    "closed": "1",
+    "bantr": "2147483647",
+    "disastr": "2147483647",
+    "followup": "2147483647",
+    "debug": null,
+    "enabled_diseases": 0,
+    "points": 1102,
+    "state": {
+      "prior": {
+        "notifications_enabled": "52453e327ccac2f52109f4b54ff989b406a15a08a0bb985240951aaa52bfa1b1",
+        "digestives_tin": "99c76432714f1a07aa199ea21ecccd6f58c62c1de6fddf030a2f19f3f29c0fa5",
+        "digestives_consumed": "8132e180b4b2e14f4d8fde5f5b92ca0d1d6f13fc8a27b5ae8043e8ffb5547969",
+        "f_posts": "11507d5c275d8eef66b2255ce1796846640624a72d8ed40196c90cbe7293734c",
+        "f_topics": "19c09fbb39a5f745329608853a2598e97003c63d366ab6e4a8a54cc7f9decab4",
+        "download_downloads": "a4522cad13f6be5e3d0142cbf78c0125e1c3620d7779be91f71b324c31e9200c",
+        "chargelog": "0f58e76ccbbd9e5495a1e634c1fc6a16f63abd00517b837b3dc2884c1e37390e",
+        "gifts": "da674e6ca4d3d4f6bcbab03c5cd3282ae7b6f08436ac9281b381cf90d8db7b80",
+        "points": 1102
+      },
+      "epoch": 1796684681,
+      "logs": [
+        {
+          "id": 2,
+          "member_id": 7,
+          "ip": "192.0.2.147",
+          "date_and_time": 1796682881
+        },
+        {
+          "id": 1,
+          "member_id": 7,
+          "ip": "192.0.2.147",
+          "date_and_time": 1796683481
+        },
+        {
+          "id": 2147483000,
+          "member_id": 7,
+          "ip": "192.0.2.147",
+          "date_and_time": 1796684081
+        }
+      ]
+    },
+    "metrics": {
+      "start_epoch": 1796684522.1275682,
+      "end_epoch": 1796684897.2820535,
+      "logs": {
+        "/home/composr/public_html/data_custom/errorlog.php": {
+          "complete": true,
+          "start_inode": 208225,
+          "end_inode": 208225,
+          "start_offset": 5392,
+          "end_offset": 5392,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/php_log": {
+          "complete": true,
+          "start_inode": 68163720,
+          "end_inode": 68163720,
+          "start_offset": 0,
+          "end_offset": 0,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/error_log": {
+          "complete": true,
+          "start_inode": 201655181,
+          "end_inode": 201655181,
+          "start_offset": 12766,
+          "end_offset": 13242,
+          "growth": 476,
+          "lines": 2,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": [
+            "AH01079",
+            "AH02454"
+          ]
+        },
+        "/var/opt/remi/php82/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 72298093,
+          "end_inode": 72298093,
+          "start_offset": 14902,
+          "end_offset": 15472,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php83/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 203334401,
+          "end_inode": 203334401,
+          "start_offset": 15097,
+          "end_offset": 15667,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php84/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 1557132,
+          "end_inode": 1557132,
+          "start_offset": 14876,
+          "end_offset": 15446,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php85/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 135048874,
+          "end_inode": 135048874,
+          "start_offset": 14306,
+          "end_offset": 14876,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        }
+      },
+      "payloads": {
+        "sources_custom/hooks/systems/addon_registry/downloads_followup_email.php": true,
+        "lang_custom/EN/downloads_followup_email.ini": true,
+        "sources_custom/hooks/systems/cron/downloads_followup_email.php": true,
+        "sources_custom/hooks/systems/notifications/downloads_followup_email.php": true,
+        "themes/default/templates_custom/DOWNLOADS_FOLLOWUP_EMAIL.tpl": true,
+        "themes/default/templates_custom/DOWNLOADS_FOLLOWUP_EMAIL_DOWNLOAD_LIST.tpl": true
+      },
+      "syntax": {
+        "82": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_followup_email.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_followup_email.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/cron/downloads_followup_email.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/cron/downloads_followup_email.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/notifications/downloads_followup_email.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/notifications/downloads_followup_email.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-followup-live-20261207/downloads-followup-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-followup-live-20261207/downloads-followup-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-followup-live-20261207/downloads-followup-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-followup-live-20261207/downloads-followup-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-followup-live-20261207/downloads-followup-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-followup-live-20261207/downloads-followup-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "83": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_followup_email.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_followup_email.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/cron/downloads_followup_email.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/cron/downloads_followup_email.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/notifications/downloads_followup_email.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/notifications/downloads_followup_email.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-followup-live-20261207/downloads-followup-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-followup-live-20261207/downloads-followup-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-followup-live-20261207/downloads-followup-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-followup-live-20261207/downloads-followup-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-followup-live-20261207/downloads-followup-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-followup-live-20261207/downloads-followup-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "84": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_followup_email.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_followup_email.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/cron/downloads_followup_email.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/cron/downloads_followup_email.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/notifications/downloads_followup_email.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/notifications/downloads_followup_email.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-followup-live-20261207/downloads-followup-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-followup-live-20261207/downloads-followup-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-followup-live-20261207/downloads-followup-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-followup-live-20261207/downloads-followup-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-followup-live-20261207/downloads-followup-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-followup-live-20261207/downloads-followup-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "85": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_followup_email.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/downloads_followup_email.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/cron/downloads_followup_email.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/cron/downloads_followup_email.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/notifications/downloads_followup_email.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/notifications/downloads_followup_email.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-followup-live-20261207/downloads-followup-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-followup-live-20261207/downloads-followup-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-followup-live-20261207/downloads-followup-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-followup-live-20261207/downloads-followup-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-followup-live-20261207/downloads-followup-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-followup-live-20261207/downloads-followup-isolated.php\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "isolated": {
+        "82": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.2.36\",\"mode\":\"fixed\",\"checks\":256,\"cases\":51,\"payload_files\":6,\"diagnostics\":[],\"delivery\":\"captured in memory; no messages sent\"}\n",
+          "stderr": ""
+        },
+        "83": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.3.37\",\"mode\":\"fixed\",\"checks\":256,\"cases\":51,\"payload_files\":6,\"diagnostics\":[],\"delivery\":\"captured in memory; no messages sent\"}\n",
+          "stderr": ""
+        },
+        "84": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.4.28\",\"mode\":\"fixed\",\"checks\":256,\"cases\":51,\"payload_files\":6,\"diagnostics\":[],\"delivery\":\"captured in memory; no messages sent\"}\n",
+          "stderr": ""
+        },
+        "85": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.5.13\",\"mode\":\"fixed\",\"checks\":256,\"cases\":51,\"payload_files\":6,\"diagnostics\":[],\"delivery\":\"captured in memory; no messages sent\"}\n",
+          "stderr": ""
+        }
+      },
+      "alpha27_paths": {
+        "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+        "sources_custom/extended_addon_catalogue.php": true,
+        "sources_custom/extended_catalogue_high_water.php": true,
+        "sources_custom/extended_manifest_verify.php": true,
+        "sources_custom/extended_registry_trust.php": true,
+        "sources_custom/extended_addon_browser.php": true,
+        "sources_custom/extended_registry_admin_review.php": true,
+        "sources/cns_posts_action.php": true,
+        "sources/cns_topics_action.php": true,
+        "sources/cns_topicview.php": true
+      },
+      "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+      "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+      "backup_bytes": 1689939,
+      "timer": "inactive",
+      "probe_sha256": {
+        "downloads-followup-installed.php": "305b94c19b3e73e55ff8f6b14bcaa742616b7ee86ba16954f5a8838d6f91db26",
+        "downloads-followup-installed-commandr.php": "be5c5aa622d1119b761d3b4d6f816db0d1918d0c1d5366db7c71a0574298abb0",
+        "downloads-followup-isolated.php": "b49836861a832463d5dc4f28a46be697953dd84c20a89f145e1229885f126b5e"
+      }
+    },
+    "native": {
+      "82": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "owned_download_1": true,
+          "owned_download_2": true,
+          "only_owned_download_log_rows": true,
+          "delivery_content_ledgers_before": true,
+          "native_notification_parent": true,
+          "native_notification_label": true,
+          "native_category_support": true,
+          "native_initial_setting": true,
+          "native_owned_category_tree": true,
+          "native_owned_recipient_shape": true,
+          "no_existing_main_custom": true,
+          "no_existing_list_custom": true,
+          "native_paused_cron_no_effect": true,
+          "delivery_disabled_before_orphan_only": true,
+          "delivery_remained_disabled_orphan_only": true,
+          "native_watermark_write_orphan_only": true,
+          "native_dispatch_attempt_orphan_only": true,
+          "native_orphan_skipped_no_message": true,
+          "persistent_pause_restored_orphan_only": true,
+          "no_delivery_records_or_content_changes_orphan_only": true,
+          "delivery_disabled_before_one_download": true,
+          "delivery_remained_disabled_one_download": true,
+          "native_watermark_write_one_download": true,
+          "native_dispatch_attempt_one_download": true,
+          "native_default_main_one_download": true,
+          "native_count_one_download": true,
+          "native_owned_recipient_one_download": true,
+          "native_message_render_one_download": true,
+          "native_message_list_one_download": true,
+          "persistent_pause_restored_one_download": true,
+          "no_delivery_records_or_content_changes_one_download": true,
+          "delivery_disabled_before_two_downloads": true,
+          "delivery_remained_disabled_two_downloads": true,
+          "native_watermark_write_two_downloads": true,
+          "native_dispatch_attempt_two_downloads": true,
+          "native_default_main_two_downloads": true,
+          "native_count_two_downloads": true,
+          "native_owned_recipient_two_downloads": true,
+          "native_message_render_two_downloads": true,
+          "native_message_list_two_downloads": true,
+          "persistent_pause_restored_two_downloads": true,
+          "no_delivery_records_or_content_changes_two_downloads": true,
+          "delivery_content_ledgers_after": true,
+          "debug_setting_preserved": true,
+          "stored_followup_pause": true,
+          "owned_preview_page": true
+        },
+        "cases": {
+          "orphan_only": {
+            "download_count": 0,
+            "delivery_disabled": true,
+            "message_template": null,
+            "trace_sha256": "12a0e8bb002170c064e1685f0e828863dc9ecc1376de97468b17a1722a835a7f"
+          },
+          "one_download": {
+            "download_count": 1,
+            "delivery_disabled": true,
+            "message_template": "DOWNLOADS_FOLLOWUP_EMAIL",
+            "trace_sha256": "111dafd306294325e404c5e83a94b5fa53c0775e20d246dbebf6e2c89d0e710d"
+          },
+          "two_downloads": {
+            "download_count": 2,
+            "delivery_disabled": true,
+            "message_template": "DOWNLOADS_FOLLOWUP_EMAIL",
+            "trace_sha256": "7ed572700b366743b191734c02b27e4ae5aa0e41a33b5072af13796cfbc18f34"
+          }
+        },
+        "owned_log_rows": [
+          {
+            "id": 2,
+            "member_id": 7,
+            "ip": "192.0.2.147",
+            "date_and_time": 1796682881
+          },
+          {
+            "id": 1,
+            "member_id": 7,
+            "ip": "192.0.2.147",
+            "date_and_time": 1796683481
+          },
+          {
+            "id": 2147483000,
+            "member_id": 7,
+            "ip": "192.0.2.147",
+            "date_and_time": 1796684081
+          }
+        ],
+        "scope": "Actual installed cron SQL/missing-row/count/default-template/watermark paths. Request-local VALUE_OPTIONS_CACHE due/debug adapters; persistent pause stays future except native current-time write followed immediately by finally restoring future (current value still throttles 24h). Actual dispatch_notification returns at native NOTIFICATIONS_ON=false gate: no dispatcher/SMTP/PT/push delivery; no delivery or preferences/category-security certification. Custom-template combinations separately isolated only. Strict E_ALL after bootstrap; no function extraction/renaming/SQL/Tempcode adapters."
+      },
+      "83": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "owned_download_1": true,
+          "owned_download_2": true,
+          "only_owned_download_log_rows": true,
+          "delivery_content_ledgers_before": true,
+          "native_notification_parent": true,
+          "native_notification_label": true,
+          "native_category_support": true,
+          "native_initial_setting": true,
+          "native_owned_category_tree": true,
+          "native_owned_recipient_shape": true,
+          "no_existing_main_custom": true,
+          "no_existing_list_custom": true,
+          "native_paused_cron_no_effect": true,
+          "delivery_disabled_before_orphan_only": true,
+          "delivery_remained_disabled_orphan_only": true,
+          "native_watermark_write_orphan_only": true,
+          "native_dispatch_attempt_orphan_only": true,
+          "native_orphan_skipped_no_message": true,
+          "persistent_pause_restored_orphan_only": true,
+          "no_delivery_records_or_content_changes_orphan_only": true,
+          "delivery_disabled_before_one_download": true,
+          "delivery_remained_disabled_one_download": true,
+          "native_watermark_write_one_download": true,
+          "native_dispatch_attempt_one_download": true,
+          "native_default_main_one_download": true,
+          "native_count_one_download": true,
+          "native_owned_recipient_one_download": true,
+          "native_message_render_one_download": true,
+          "native_message_list_one_download": true,
+          "persistent_pause_restored_one_download": true,
+          "no_delivery_records_or_content_changes_one_download": true,
+          "delivery_disabled_before_two_downloads": true,
+          "delivery_remained_disabled_two_downloads": true,
+          "native_watermark_write_two_downloads": true,
+          "native_dispatch_attempt_two_downloads": true,
+          "native_default_main_two_downloads": true,
+          "native_count_two_downloads": true,
+          "native_owned_recipient_two_downloads": true,
+          "native_message_render_two_downloads": true,
+          "native_message_list_two_downloads": true,
+          "persistent_pause_restored_two_downloads": true,
+          "no_delivery_records_or_content_changes_two_downloads": true,
+          "delivery_content_ledgers_after": true,
+          "debug_setting_preserved": true,
+          "stored_followup_pause": true,
+          "owned_preview_page": true
+        },
+        "cases": {
+          "orphan_only": {
+            "download_count": 0,
+            "delivery_disabled": true,
+            "message_template": null,
+            "trace_sha256": "208a91d6303144489daa104691dddde2de5be855b0dda364f671228070608b2d"
+          },
+          "one_download": {
+            "download_count": 1,
+            "delivery_disabled": true,
+            "message_template": "DOWNLOADS_FOLLOWUP_EMAIL",
+            "trace_sha256": "5296b4bfe36a73728becfb23624f271328a86a13fb5234b7f5e5a826dbb24f42"
+          },
+          "two_downloads": {
+            "download_count": 2,
+            "delivery_disabled": true,
+            "message_template": "DOWNLOADS_FOLLOWUP_EMAIL",
+            "trace_sha256": "3631116d42e556a7e620b02727fd2fe30d451d75a39c52f5f214092ced9db927"
+          }
+        },
+        "owned_log_rows": [
+          {
+            "id": 2,
+            "member_id": 7,
+            "ip": "192.0.2.147",
+            "date_and_time": 1796682881
+          },
+          {
+            "id": 1,
+            "member_id": 7,
+            "ip": "192.0.2.147",
+            "date_and_time": 1796683481
+          },
+          {
+            "id": 2147483000,
+            "member_id": 7,
+            "ip": "192.0.2.147",
+            "date_and_time": 1796684081
+          }
+        ],
+        "scope": "Actual installed cron SQL/missing-row/count/default-template/watermark paths. Request-local VALUE_OPTIONS_CACHE due/debug adapters; persistent pause stays future except native current-time write followed immediately by finally restoring future (current value still throttles 24h). Actual dispatch_notification returns at native NOTIFICATIONS_ON=false gate: no dispatcher/SMTP/PT/push delivery; no delivery or preferences/category-security certification. Custom-template combinations separately isolated only. Strict E_ALL after bootstrap; no function extraction/renaming/SQL/Tempcode adapters."
+      },
+      "84": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "owned_download_1": true,
+          "owned_download_2": true,
+          "only_owned_download_log_rows": true,
+          "delivery_content_ledgers_before": true,
+          "native_notification_parent": true,
+          "native_notification_label": true,
+          "native_category_support": true,
+          "native_initial_setting": true,
+          "native_owned_category_tree": true,
+          "native_owned_recipient_shape": true,
+          "no_existing_main_custom": true,
+          "no_existing_list_custom": true,
+          "native_paused_cron_no_effect": true,
+          "delivery_disabled_before_orphan_only": true,
+          "delivery_remained_disabled_orphan_only": true,
+          "native_watermark_write_orphan_only": true,
+          "native_dispatch_attempt_orphan_only": true,
+          "native_orphan_skipped_no_message": true,
+          "persistent_pause_restored_orphan_only": true,
+          "no_delivery_records_or_content_changes_orphan_only": true,
+          "delivery_disabled_before_one_download": true,
+          "delivery_remained_disabled_one_download": true,
+          "native_watermark_write_one_download": true,
+          "native_dispatch_attempt_one_download": true,
+          "native_default_main_one_download": true,
+          "native_count_one_download": true,
+          "native_owned_recipient_one_download": true,
+          "native_message_render_one_download": true,
+          "native_message_list_one_download": true,
+          "persistent_pause_restored_one_download": true,
+          "no_delivery_records_or_content_changes_one_download": true,
+          "delivery_disabled_before_two_downloads": true,
+          "delivery_remained_disabled_two_downloads": true,
+          "native_watermark_write_two_downloads": true,
+          "native_dispatch_attempt_two_downloads": true,
+          "native_default_main_two_downloads": true,
+          "native_count_two_downloads": true,
+          "native_owned_recipient_two_downloads": true,
+          "native_message_render_two_downloads": true,
+          "native_message_list_two_downloads": true,
+          "persistent_pause_restored_two_downloads": true,
+          "no_delivery_records_or_content_changes_two_downloads": true,
+          "delivery_content_ledgers_after": true,
+          "debug_setting_preserved": true,
+          "stored_followup_pause": true,
+          "owned_preview_page": true
+        },
+        "cases": {
+          "orphan_only": {
+            "download_count": 0,
+            "delivery_disabled": true,
+            "message_template": null,
+            "trace_sha256": "b4c305db0413a5d6c0b5de08ed490d4489b5123f6841583f595af0821810595f"
+          },
+          "one_download": {
+            "download_count": 1,
+            "delivery_disabled": true,
+            "message_template": "DOWNLOADS_FOLLOWUP_EMAIL",
+            "trace_sha256": "392992c82ecba10fb009bcb5e12e6ac6ac74bd4424650b80d3326b0aeca63884"
+          },
+          "two_downloads": {
+            "download_count": 2,
+            "delivery_disabled": true,
+            "message_template": "DOWNLOADS_FOLLOWUP_EMAIL",
+            "trace_sha256": "ddff7ad6d8cac13f30bb6705146ec15829b759dd918d440dc36bc3f6b9f98bf7"
+          }
+        },
+        "owned_log_rows": [
+          {
+            "id": 2,
+            "member_id": 7,
+            "ip": "192.0.2.147",
+            "date_and_time": 1796682881
+          },
+          {
+            "id": 1,
+            "member_id": 7,
+            "ip": "192.0.2.147",
+            "date_and_time": 1796683481
+          },
+          {
+            "id": 2147483000,
+            "member_id": 7,
+            "ip": "192.0.2.147",
+            "date_and_time": 1796684081
+          }
+        ],
+        "scope": "Actual installed cron SQL/missing-row/count/default-template/watermark paths. Request-local VALUE_OPTIONS_CACHE due/debug adapters; persistent pause stays future except native current-time write followed immediately by finally restoring future (current value still throttles 24h). Actual dispatch_notification returns at native NOTIFICATIONS_ON=false gate: no dispatcher/SMTP/PT/push delivery; no delivery or preferences/category-security certification. Custom-template combinations separately isolated only. Strict E_ALL after bootstrap; no function extraction/renaming/SQL/Tempcode adapters."
+      },
+      "85": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "owned_download_1": true,
+          "owned_download_2": true,
+          "only_owned_download_log_rows": true,
+          "delivery_content_ledgers_before": true,
+          "native_notification_parent": true,
+          "native_notification_label": true,
+          "native_category_support": true,
+          "native_initial_setting": true,
+          "native_owned_category_tree": true,
+          "native_owned_recipient_shape": true,
+          "no_existing_main_custom": true,
+          "no_existing_list_custom": true,
+          "native_paused_cron_no_effect": true,
+          "delivery_disabled_before_orphan_only": true,
+          "delivery_remained_disabled_orphan_only": true,
+          "native_watermark_write_orphan_only": true,
+          "native_dispatch_attempt_orphan_only": true,
+          "native_orphan_skipped_no_message": true,
+          "persistent_pause_restored_orphan_only": true,
+          "no_delivery_records_or_content_changes_orphan_only": true,
+          "delivery_disabled_before_one_download": true,
+          "delivery_remained_disabled_one_download": true,
+          "native_watermark_write_one_download": true,
+          "native_dispatch_attempt_one_download": true,
+          "native_default_main_one_download": true,
+          "native_count_one_download": true,
+          "native_owned_recipient_one_download": true,
+          "native_message_render_one_download": true,
+          "native_message_list_one_download": true,
+          "persistent_pause_restored_one_download": true,
+          "no_delivery_records_or_content_changes_one_download": true,
+          "delivery_disabled_before_two_downloads": true,
+          "delivery_remained_disabled_two_downloads": true,
+          "native_watermark_write_two_downloads": true,
+          "native_dispatch_attempt_two_downloads": true,
+          "native_default_main_two_downloads": true,
+          "native_count_two_downloads": true,
+          "native_owned_recipient_two_downloads": true,
+          "native_message_render_two_downloads": true,
+          "native_message_list_two_downloads": true,
+          "persistent_pause_restored_two_downloads": true,
+          "no_delivery_records_or_content_changes_two_downloads": true,
+          "delivery_content_ledgers_after": true,
+          "debug_setting_preserved": true,
+          "stored_followup_pause": true,
+          "owned_preview_page": true
+        },
+        "cases": {
+          "orphan_only": {
+            "download_count": 0,
+            "delivery_disabled": true,
+            "message_template": null,
+            "trace_sha256": "13d7e08e7f9ef7137a2a2752cd55d3d8be2f6652a579a3dc0d625e0ee5a4526a"
+          },
+          "one_download": {
+            "download_count": 1,
+            "delivery_disabled": true,
+            "message_template": "DOWNLOADS_FOLLOWUP_EMAIL",
+            "trace_sha256": "92fa2d6e5704fa147957e686113e1459f56bcf1ef16a1f8c6d54d3076854166f"
+          },
+          "two_downloads": {
+            "download_count": 2,
+            "delivery_disabled": true,
+            "message_template": "DOWNLOADS_FOLLOWUP_EMAIL",
+            "trace_sha256": "4d4bb598992a3f4c0e53497f3c1d3934d74aef0aa66558140bb5e98438440c92"
+          }
+        },
+        "owned_log_rows": [
+          {
+            "id": 2,
+            "member_id": 7,
+            "ip": "192.0.2.147",
+            "date_and_time": 1796682881
+          },
+          {
+            "id": 1,
+            "member_id": 7,
+            "ip": "192.0.2.147",
+            "date_and_time": 1796683481
+          },
+          {
+            "id": 2147483000,
+            "member_id": 7,
+            "ip": "192.0.2.147",
+            "date_and_time": 1796684081
+          }
+        ],
+        "scope": "Actual installed cron SQL/missing-row/count/default-template/watermark paths. Request-local VALUE_OPTIONS_CACHE due/debug adapters; persistent pause stays future except native current-time write followed immediately by finally restoring future (current value still throttles 24h). Actual dispatch_notification returns at native NOTIFICATIONS_ON=false gate: no dispatcher/SMTP/PT/push delivery; no delivery or preferences/category-security certification. Custom-template combinations separately isolated only. Strict E_ALL after bootstrap; no function extraction/renaming/SQL/Tempcode adapters."
+      }
+    }
+  },
+  "browser": {
+    "82": {
+      "draft": true,
+      "no_delivery_label": true,
+      "owned_member": true,
+      "php_error": false,
+      "title": "W15 Follow-up preview PHP 8.2.36 – News Site",
+      "valid": true
+    },
+    "83": {
+      "draft": true,
+      "no_delivery_label": true,
+      "owned_member": true,
+      "php_error": false,
+      "title": "W15 Follow-up preview PHP 8.3.37 – News Site",
+      "valid": true
+    },
+    "84": {
+      "draft": true,
+      "no_delivery_label": true,
+      "owned_member": true,
+      "php_error": false,
+      "title": "W15 Follow-up preview PHP 8.4.28 – News Site",
+      "valid": true
+    },
+    "85": {
+      "draft": true,
+      "no_delivery_label": true,
+      "owned_member": true,
+      "php_error": false,
+      "title": "W15 Follow-up preview PHP 8.5.13 – News Site",
+      "valid": true
+    }
+  },
+  "limits": [
+    "Actual cron/database/Tempcode/default fallback/missing-row/count/watermark paths execute with request-local VALUE_OPTIONS_CACHE due/debug values. Persistent future timestamp is not made due; native completion writes current time, which still throttles normal cron for24h, then finally immediately restores future. Notification library is loaded before request-local NOTIFICATIONS_ON=false is set; actual dispatch_notification returns at its native no-delivery gate.",
+    "SMTP/private-topic/push delivery and full notification dispatcher/preferences/category/lockdown semantics are not accepted. Recipient-list helper reads only owned member7 restriction; broad delivery never executed. Existing aggregate blank-category dispatch/recipient semantics retained.",
+    "Custom main/list combinations are strict isolated-adapter coverage only; installed native tests cover the real default templates with both custom templates absent. Notification library loading regression has separate prior isolated negative controls; this native probe preloads notifications for its native parent class.",
+    "Browser pages show static captured two-download template text inside an Admin Zone code block. They are neither delivered emails nor mail-client rendering acceptance.",
+    "Strict diagnostics begin after CMS bootstrap. Commandr early XML/CSP/cookie-padding transport remains a test workaround for #261, not a production fix."
+  ],
+  "retained": {
+    "private": "/home/composr/w15-followup-live-20261207",
+    "root_backup_logs": "/root/composr-followup-live-20261207",
+    "owned_log_rows": 3,
+    "member": 7,
+    "downloads": [
+      1,
+      2
+    ],
+    "orphan_id": 2147483000,
+    "synthetic_ip": "192.0.2.147",
+    "preview_pages": [
+      "w15_followup_php82",
+      "w15_followup_php83",
+      "w15_followup_php84",
+      "w15_followup_php85"
+    ],
+    "points": 1102,
+    "notes": "Keep addon/dependencies/owned fixture logs/previews. Eight existing notification/PT/content/ledger table hashes unchanged. Persist follow-up/Bantr/Disastr pauses2147483647; debug remains absent."
+  },
+  "preparation": "First preparation report (52checks,including two unique/empty-table setup checks) retained privately as initial-preparation-php82.json. Final probe adds preview ownership assertion consistently; final matrix51/runtime. No harness/PHP failure in this batch.",
+  "log_interpretation": "Seven complete watched-file windows from before addon install/preparation through restoration/CLI collection. Zero PHP diagnostic lines. One Apache AH02454/AH01079 connection-refused/missing-backend pair retained; FPM lifecycle notices retained. Not a wholly clean Apache error window.",
+  "next": "ebay_store #148 installed prerequisites and no-provider-request plan",
+  "overall": "W15/R05/R06/W16 incomplete. No new source fix/release/Hub publication. #145 metadata visibility/#144 active infection/#263 CSRF/#141/#136 Hub refresh/#260/#113 Core release/#261 remain pending."
+}

@@ -1,0 +1,52 @@
+{
+  "addon": "mediaelement",
+  "date": "2026-12-09",
+  "issue": 172,
+  "functional_followup": 173,
+  "status": "prepared_only_installed_acceptance_pending",
+  "source_checkpoint": "748e33087542bfa8ce623703ef55181a5af779ae",
+  "installed_tests_this_batch": 0,
+  "blocker": "Connected Chrome Browser tool removed/unavailable. Existing root Webmin Terminal is not accessible through current tools. No local PHP or Docker executable available.",
+  "local_checks": {
+    "node_vendored_js_syntax": "pass",
+    "fixture_embedded_hashes": "pass",
+    "ffprobe_mp3": "mp3 audio, 8000Hz",
+    "ffprobe_webm": "VP8 video, 32x32",
+    "source_payload_files": 15,
+    "fixture_writer": "Creates a fresh owned directory; second invocation intentionally refuses existing directory with FileExistsError; retained files unchanged."
+  },
+  "expected_payload_sha256": {
+    "sources_custom/hooks/systems/addon_registry/mediaelement.php": "4efa485ca9a8d71648ab4bc64ba89ad7696d4a9e4a57b5f63f24af4da50ebb4f",
+    "data_custom/mediaelement/flashmediaelement.swf": "6d2e5296a64795791c88944db6cb831e2c07e74d70f7e81a459527cc45902206",
+    "data_custom/mediaelement/silverlightmediaelement.xap": "ae3f73a6a29bc3400f559adf69091cb5b9eb3215471dfb2016f153a8612427bd",
+    "themes/default/css_custom/mediaelementplayer.css": "cfd58a091c45bcafd4fb5be1f8606131bf13f7a9077e93e0b8ed077183e38de9",
+    "themes/default/images_custom/mediaelement/background.png": "cc98289a4a45b53318e7643555cef4a6ba3a8c7a36d440d7d69f2aa0e8d9b0ab",
+    "themes/default/images_custom/mediaelement/bigplay.png": "35b78dbafdaf629ca3551e32a246264721fc2c21e99a9eff7e54d7f128a27553",
+    "themes/default/images_custom/mediaelement/bigplay_svg.svg": "66778bcb649fbfee862cb405a0fc45e724a5105815f4d7faedeaeebe25c2e572",
+    "themes/default/images_custom/mediaelement/controls.png": "aa59caaf4dc1cd919038d05abee800e3aa3f1e5a264cfa33811572d5e8e0b1f9",
+    "themes/default/images_custom/mediaelement/controls_svg.svg": "016f259972a2aaaf499e93756f6182f73839b1af8c4187fd54976dac723bf853",
+    "themes/default/images_custom/mediaelement/jumpforward.png": "c5e4b12912477bcb4f26a6842e29ecd2e40eb167ab0bd35ef776faca16a8e6b3",
+    "themes/default/images_custom/mediaelement/loading.gif": "3036bee9f749fdca0544a5592ce8da4204fab8f2b68edc6ac3905c90266014d4",
+    "themes/default/images_custom/mediaelement/skipback.png": "c06d970497115b07edd5195f35960a390178894810f90adc6b87a1056b44c272",
+    "themes/default/javascript_custom/mediaelement-and-player.js": "ae22aea619ce8dd9a6a6ea71f5851500bb5e310b566107400de7ab3dab51f574",
+    "themes/default/templates_custom/MEDIA_AUDIO_WEBSAFE.tpl": "da01a2a3d6b8a0e02345da3adaa5bdd73bce868f629fee68b4659388b0ee2f73",
+    "themes/default/templates_custom/MEDIA_VIDEO_WEBSAFE.tpl": "da4276f5e2a73e59a8d55df2399e0e5d364f3ed78288ae5d36f8214347bf8501"
+  },
+  "fixture_files": {
+    "blue.webm": {
+      "sha256": "86a63318c3e0fab9fdc0e3ac539eb24be7809ae44bc4e87a1022686a2d3438d8",
+      "bytes": 524
+    },
+    "poster.png": {
+      "sha256": "4f53aad3f14de29b6627045fd1da8db81ddb354fdeab573f675a77e350bc7c96",
+      "bytes": 95
+    },
+    "silence.mp3": {
+      "sha256": "6d5ed7922bf6d42f0874aeecddfa28ed1d24b4a0516f0a3bcb5aeb92d900c4ce",
+      "bytes": 1100
+    }
+  },
+  "live_site_changes_this_batch": false,
+  "next": "Reconnect existing Chrome; preflight and full log/database backup; signed-install15files only after conflict review, then native PHP8.2-8.5 matrix and browser playback checks; restore8.2. Do not advance installed cursor.",
+  "production_source_changes_this_batch": false
+}

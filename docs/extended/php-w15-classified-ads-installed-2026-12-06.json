@@ -1,0 +1,448 @@
+{
+  "date": "2026-12-06",
+  "addon": "classified_ads",
+  "issue": 125,
+  "status": "bounded_installed_demo_populated_php82_85_pass",
+  "source_base": "2d4d9bf440b4e2492a46afe843012570666167a2",
+  "installed_release": "2026.12.1-alpha.27",
+  "installation": {
+    "method": "Native signed extended-github-pilot review and stock install",
+    "backup": "/root/composr-classified-ads-live-20261206/before-addon.tar.gz",
+    "backup_method": "Virtualmin mysql feature",
+    "backup_archive_readable": true,
+    "backup_bytes": 1625352,
+    "payloads": {
+      "total": 17,
+      "exact_matches": 17
+    },
+    "downloaded_archive_retained": false,
+    "archive_note": "Installer removed transient archive; no archive SHA is inferred from source matching.",
+    "dependencies": {
+      "forum_type": "cns",
+      "catalogues": true,
+      "ecommerce": true
+    },
+    "historical_lookup_limitation": "addon_installed('Conversr') is false; dependency was verified with native get_forum_type()==='cns'."
+  },
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "fpm-fcgi",
+    "checks_per_runtime": 29,
+    "checks_total": 116,
+    "prepare_checks": 9,
+    "prepare_not_counted_in_matrix": true,
+    "syntax": {
+      "82": {
+        "files": 11,
+        "passes": 11
+      },
+      "83": {
+        "files": 11,
+        "passes": 11
+      },
+      "84": {
+        "files": 11,
+        "passes": 11
+      },
+      "85": {
+        "files": 11,
+        "passes": 11
+      }
+    },
+    "syntax_total": 44,
+    "reports": {
+      "run-php82": {
+        "phase": "run",
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "owned_fixtures_prepared": true,
+          "preexisting_data_preserved": true,
+          "owned_advert_new": true,
+          "owned_advert_active": true,
+          "owned_advert_expired": true,
+          "native_free_period": true,
+          "native_free_period_persisted": true,
+          "native_paid_product": true,
+          "free_not_a_paid_product": true,
+          "native_identifier_validation": true,
+          "native_identifier_choices": true,
+          "identifier_sql_grouping": true,
+          "missing_identifier_empty": true,
+          "native_paid_price_0": true,
+          "native_free_price_filter_0": true,
+          "native_paid_price_1": true,
+          "native_free_price_filter_1": true,
+          "native_fixture_su": true,
+          "populated_deduplicated_advert_new": true,
+          "populated_deduplicated_advert_active": true,
+          "populated_deduplicated_advert_expired": true,
+          "advert_title_encoded": true,
+          "native_purchase_links_only": true,
+          "native_member_navigation": true,
+          "no_other_member_link": true,
+          "preexisting_data_still_preserved": true
+        },
+        "fixtures": {
+          "catalogue": "w15_classified_1206",
+          "category": 9,
+          "prices": {
+            "free": 6,
+            "paid": 7
+          },
+          "adverts": {
+            "new": 2,
+            "active": 3,
+            "expired": 4
+          }
+        },
+        "scope": "Native installed MySQL/helpers/Tempcode and owned SU. No transactions, purchase callbacks, external providers, cron notifications or security certification."
+      },
+      "run-php83": {
+        "phase": "run",
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "owned_fixtures_prepared": true,
+          "preexisting_data_preserved": true,
+          "owned_advert_new": true,
+          "owned_advert_active": true,
+          "owned_advert_expired": true,
+          "native_free_period": true,
+          "native_free_period_persisted": true,
+          "native_paid_product": true,
+          "free_not_a_paid_product": true,
+          "native_identifier_validation": true,
+          "native_identifier_choices": true,
+          "identifier_sql_grouping": true,
+          "missing_identifier_empty": true,
+          "native_paid_price_0": true,
+          "native_free_price_filter_0": true,
+          "native_paid_price_1": true,
+          "native_free_price_filter_1": true,
+          "native_fixture_su": true,
+          "populated_deduplicated_advert_new": true,
+          "populated_deduplicated_advert_active": true,
+          "populated_deduplicated_advert_expired": true,
+          "advert_title_encoded": true,
+          "native_purchase_links_only": true,
+          "native_member_navigation": true,
+          "no_other_member_link": true,
+          "preexisting_data_still_preserved": true
+        },
+        "fixtures": {
+          "catalogue": "w15_classified_1206",
+          "category": 9,
+          "prices": {
+            "free": 6,
+            "paid": 7
+          },
+          "adverts": {
+            "new": 2,
+            "active": 3,
+            "expired": 4
+          }
+        },
+        "scope": "Native installed MySQL/helpers/Tempcode and owned SU. No transactions, purchase callbacks, external providers, cron notifications or security certification."
+      },
+      "run-php84": {
+        "phase": "run",
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "owned_fixtures_prepared": true,
+          "preexisting_data_preserved": true,
+          "owned_advert_new": true,
+          "owned_advert_active": true,
+          "owned_advert_expired": true,
+          "native_free_period": true,
+          "native_free_period_persisted": true,
+          "native_paid_product": true,
+          "free_not_a_paid_product": true,
+          "native_identifier_validation": true,
+          "native_identifier_choices": true,
+          "identifier_sql_grouping": true,
+          "missing_identifier_empty": true,
+          "native_paid_price_0": true,
+          "native_free_price_filter_0": true,
+          "native_paid_price_1": true,
+          "native_free_price_filter_1": true,
+          "native_fixture_su": true,
+          "populated_deduplicated_advert_new": true,
+          "populated_deduplicated_advert_active": true,
+          "populated_deduplicated_advert_expired": true,
+          "advert_title_encoded": true,
+          "native_purchase_links_only": true,
+          "native_member_navigation": true,
+          "no_other_member_link": true,
+          "preexisting_data_still_preserved": true
+        },
+        "fixtures": {
+          "catalogue": "w15_classified_1206",
+          "category": 9,
+          "prices": {
+            "free": 6,
+            "paid": 7
+          },
+          "adverts": {
+            "new": 2,
+            "active": 3,
+            "expired": 4
+          }
+        },
+        "scope": "Native installed MySQL/helpers/Tempcode and owned SU. No transactions, purchase callbacks, external providers, cron notifications or security certification."
+      },
+      "run-php85": {
+        "phase": "run",
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_dependencies": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "owned_fixtures_prepared": true,
+          "preexisting_data_preserved": true,
+          "owned_advert_new": true,
+          "owned_advert_active": true,
+          "owned_advert_expired": true,
+          "native_free_period": true,
+          "native_free_period_persisted": true,
+          "native_paid_product": true,
+          "free_not_a_paid_product": true,
+          "native_identifier_validation": true,
+          "native_identifier_choices": true,
+          "identifier_sql_grouping": true,
+          "missing_identifier_empty": true,
+          "native_paid_price_0": true,
+          "native_free_price_filter_0": true,
+          "native_paid_price_1": true,
+          "native_free_price_filter_1": true,
+          "native_fixture_su": true,
+          "populated_deduplicated_advert_new": true,
+          "populated_deduplicated_advert_active": true,
+          "populated_deduplicated_advert_expired": true,
+          "advert_title_encoded": true,
+          "native_purchase_links_only": true,
+          "native_member_navigation": true,
+          "no_other_member_link": true,
+          "preexisting_data_still_preserved": true
+        },
+        "fixtures": {
+          "catalogue": "w15_classified_1206",
+          "category": 9,
+          "prices": {
+            "free": 6,
+            "paid": 7
+          },
+          "adverts": {
+            "new": 2,
+            "active": 3,
+            "expired": 4
+          }
+        },
+        "scope": "Native installed MySQL/helpers/Tempcode and owned SU. No transactions, purchase callbacks, external providers, cron notifications or security certification."
+      }
+    },
+    "strict": "E_ALL, reportable diagnostics throw during final run phase; setup uses native CMS diagnostics.",
+    "probes": [
+      "docs/extended/probes/classified-ads-installed.php",
+      "docs/extended/probes/classified-ads-installed-commandr.php"
+    ],
+    "probe_sha256": {
+      "classified-ads-installed.php": "0e4a1d258e666d51d06b0f57058ca7d3cc87d435c370dc0f5fad4328a0af2a7f",
+      "classified-ads-installed-commandr.php": "4b8ad0e796f59ab7655fd377d19404f59a4055be187b7c85c9584e3660a19a36"
+    },
+    "method": "Native installed MySQL, catalogue field mapping, helpers, actual populated Tempcode, ecommerce product/identifier metadata, free-period persistence, member navigation and native SU. No DB/renderer/permission adapters.",
+    "transport": "Early XML/CSP header test adapter bypasses unresolved #261 late response path; not a production Commandr fix or acceptance claim."
+  },
+  "browser": {
+    "observations": 8,
+    "pages_per_runtime": [
+      "owned advert page through native SU actor7",
+      "populated administrator pricing form"
+    ],
+    "advert_titles_once_each": [
+      "W15 new advert café & title",
+      "W15 active advert café & title",
+      "W15 expired advert café & title"
+    ],
+    "price_form_rows": 18,
+    "fixture_labels": [
+      "W15 free café & label",
+      "W15 paid café & label"
+    ],
+    "post_submissions": 0,
+    "navigation_timeouts": 3,
+    "timeout_runtimes": [
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "timeout_handling": "Retained initial timeout results; separate completed DOM reads verified all three advert rows and expected links. No repeated submissions or clean-navigation claim."
+  },
+  "fixtures": {
+    "prior": {
+      "entries": "6be68dd72a57fbb71e06173ca41bc6724655765f93b4b1742c4234ad9f870d84",
+      "prices": "ff80228bf6bb5a61022551fcd171408576565a73d8a5929add7a17620e169081",
+      "transactions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "catalogue": "w15_classified_1206",
+    "field": 37,
+    "category": 9,
+    "prices": {
+      "free": 6,
+      "paid": 7
+    },
+    "adverts": {
+      "new": 2,
+      "active": 3,
+      "expired": 4
+    },
+    "prepared": true,
+    "runs": {
+      "8.2": {
+        "complete": true,
+        "checks": 29
+      },
+      "8.3": {
+        "complete": true,
+        "checks": 29
+      },
+      "8.4": {
+        "complete": true,
+        "checks": 29
+      },
+      "8.5": {
+        "complete": true,
+        "checks": 29
+      }
+    }
+  },
+  "preservation": {
+    "retained": true,
+    "other_catalogue_entries_unchanged": true,
+    "preexisting_price_rows_unchanged": true,
+    "transaction_table_unchanged": true,
+    "new_transactions": 0,
+    "provider_calls": 0,
+    "purchase_callback_calls": 0,
+    "grants": "Actor7-only access to newly owned catalogue and category, verified guest denied. No global/group/administrator grants.",
+    "real_data_deletions": 0
+  },
+  "initial_failures": [
+    {
+      "kind": "probe price representation expectation",
+      "runtime": "8.2.36",
+      "diagnostic": "Classified Ads: native_paid_product",
+      "actual": "5.00",
+      "incorrect_expected": "5",
+      "resolution": "Corrected assertion only; no production source edit.",
+      "retained": "/root/composr-classified-ads-live-20261206/initial-product-expectation.json",
+      "addon_failure": false
+    }
+  ],
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "growth": 1377,
+      "lines": 6,
+      "php_diagnostics": 0,
+      "apache_codes": [
+        "AH02454",
+        "AH01079",
+        "AH02454",
+        "AH01079",
+        "AH02454",
+        "AH01079"
+      ]
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    }
+  },
+  "log_window": {
+    "start_epoch": 1796586590.9210994,
+    "end_epoch": 1796587086.7577841
+  },
+  "log_notes": "Raw increments retained privately under root. Three AH02454/AH01079 backend switch pairs and FPM lifecycle notices, separate from PHP diagnostics. Missing/rotated intervals would not count as clean.",
+  "restoration": {
+    "php": "8.2.36",
+    "site_closed": "1",
+    "bantr_pause": "2147483647",
+    "timer": "inactive",
+    "guarded_files_match_alpha27": 7,
+    "cache_originals_match_alpha27": 3
+  },
+  "limitations": [
+    "Incomplete demo; no feature completion, general production-readiness or full workflow claim.",
+    "No payment, actual purchase/renewal callback, transaction-history populated branch, provider authentication, replay/concurrency or financial acceptance.",
+    "Cron expiry/reminder delivery not exercised in this batch; initialised/active/expired fixture states do not establish cron acceptance.",
+    "No ordinary credentials, full cross-member controller/CSRF/security/privacy audit, notification delivery, uninstall or backup-restore acceptance.",
+    "Admin pricing form rendering only, no admin POST edits. Default five prices refer to absent classifieds catalogue and display blank catalogue selection; not repaired as demo feature scope.",
+    "Prototype production #261 remains unresolved; early-header XML transport only."
+  ],
+  "production_changes": 0,
+  "new_core_or_hub_release": false,
+  "hub_publication_unchanged": "104 addons / 4772 payload files in alpha101; 118 hooks accounted for.",
+  "pending": [
+    "#260/Bantr #113 consolidated release and installed retest",
+    "#261 Commandr late headers",
+    "#262 GNU filename case",
+    "#123 Charity Banners height context",
+    "Overall W15/R05/R06/W16 acceptance"
+  ],
+  "next_installed_workflow": "columns (Cloudinary already reviewed; inspect current ledger before starting)"
+}

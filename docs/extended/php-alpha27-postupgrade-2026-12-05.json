@@ -1,0 +1,465 @@
+{
+  "date": "2026-12-05",
+  "timezone": "America/Chicago",
+  "release": "2026.12.1-alpha.27",
+  "status": "installed_identity_and_bounded_live_four_runtime_smoke_pass",
+  "release_source": "ac04d59b90f10d08468320ab11d02d0a7b150be8",
+  "upgrader_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+  "user_confirmed_installed_and_caches_cleared": true,
+  "installed_identity": {
+    "matched": 4711,
+    "absent": 1547,
+    "different_existing": [],
+    "newline_only": [
+      "sources/diff/.htaccess",
+      "sources/diff/Diff/.htaccess",
+      "sources/diff/Diff/Engine/.htaccess",
+      "sources/diff/Diff/Renderer/.htaccess",
+      "sources/hooks/form_handlers/.htaccess",
+      "sources/hooks/form_handlers/join/.htaccess",
+      "sources/hooks/form_handlers/profile_edit/.htaccess"
+    ],
+    "scope": "All present packaged payloads match except seven newline-only .htaccess files; absent paths are not a claim to have installed every bundled addon."
+  },
+  "retained_optional_addons": {
+    "activity_feed": 28,
+    "ad_success": 3,
+    "amazon_affiliate_sales": 4,
+    "analysr": 2,
+    "antispam_question": 2,
+    "less": 87,
+    "related_members": 3,
+    "sortable_tables": 13,
+    "tag_cloud": 3,
+    "top_posters": 2,
+    "trickstr": 17
+  },
+  "retained_optional_identity": {
+    "addons": 11,
+    "payloads": 164,
+    "matched": 164,
+    "absent": 0,
+    "different": 0,
+    "refresh_needed": false,
+    "scope": "Exact installed-to-reviewed-source bytes only. Per-addon workflow acceptance retains its earlier scope and limitations."
+  },
+  "live_results": [
+    {
+      "runtime": "8.2",
+      "probe": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "version": true,
+          "site_closed": true,
+          "ratings_enabled": true,
+          "null_rating_result_array": true,
+          "null_rating_cache_reused": true,
+          "null_rating_empty_cache_key": true
+        },
+        "all_pass": true,
+        "scope": "Installed CMS/FPM, real rating reads and request-local cache only; no rating write or provider call."
+      },
+      "pages": [
+        {
+          "page": "front",
+          "headings": [
+            "",
+            "Welcome to News Site"
+          ],
+          "error": false,
+          "alpha27": null,
+          "catalogue104": null,
+          "repeat_error": false
+        },
+        {
+          "page": "dashboard",
+          "headings": [
+            "News Site",
+            "Admin Dashboard"
+          ],
+          "error": false,
+          "alpha27": true,
+          "catalogue104": null,
+          "repeat_error": false
+        },
+        {
+          "page": "addons",
+          "headings": [
+            "News Site",
+            "Addons"
+          ],
+          "error": false,
+          "alpha27": null,
+          "catalogue104": null,
+          "repeat_error": false
+        },
+        {
+          "page": "repository",
+          "headings": [
+            "News Site",
+            "Extended addon repositories"
+          ],
+          "error": false,
+          "alpha27": null,
+          "catalogue104": true,
+          "repeat_error": false
+        }
+      ]
+    },
+    {
+      "runtime": "8.3",
+      "probe": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "version": true,
+          "site_closed": true,
+          "ratings_enabled": true,
+          "null_rating_result_array": true,
+          "null_rating_cache_reused": true,
+          "null_rating_empty_cache_key": true
+        },
+        "all_pass": true,
+        "scope": "Installed CMS/FPM, real rating reads and request-local cache only; no rating write or provider call."
+      },
+      "pages": [
+        {
+          "page": "front",
+          "headings": [
+            "",
+            "Welcome to News Site"
+          ],
+          "error": false,
+          "alpha27": null,
+          "catalogue104": null,
+          "repeat_error": false
+        },
+        {
+          "page": "dashboard",
+          "headings": [
+            "News Site",
+            "Admin Dashboard"
+          ],
+          "error": false,
+          "alpha27": true,
+          "catalogue104": null,
+          "repeat_error": false
+        },
+        {
+          "page": "addons",
+          "headings": [
+            "News Site",
+            "Addons"
+          ],
+          "error": false,
+          "alpha27": null,
+          "catalogue104": null,
+          "repeat_error": false
+        },
+        {
+          "page": "repository",
+          "headings": [
+            "News Site",
+            "Extended addon repositories"
+          ],
+          "error": false,
+          "alpha27": null,
+          "catalogue104": true,
+          "repeat_error": false
+        }
+      ]
+    },
+    {
+      "runtime": "8.4",
+      "probe": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "version": true,
+          "site_closed": true,
+          "ratings_enabled": true,
+          "null_rating_result_array": true,
+          "null_rating_cache_reused": true,
+          "null_rating_empty_cache_key": true
+        },
+        "all_pass": true,
+        "scope": "Installed CMS/FPM, real rating reads and request-local cache only; no rating write or provider call."
+      },
+      "pages": [
+        {
+          "page": "front",
+          "headings": [
+            "",
+            "Welcome to News Site"
+          ],
+          "error": false,
+          "alpha27": null,
+          "catalogue104": null,
+          "repeat_error": false
+        },
+        {
+          "page": "dashboard",
+          "headings": [
+            "News Site",
+            "Admin Dashboard"
+          ],
+          "error": false,
+          "alpha27": true,
+          "catalogue104": null,
+          "repeat_error": false
+        },
+        {
+          "page": "addons",
+          "headings": [
+            "News Site",
+            "Addons"
+          ],
+          "error": false,
+          "alpha27": null,
+          "catalogue104": null,
+          "repeat_error": false
+        },
+        {
+          "page": "repository",
+          "headings": [
+            "News Site",
+            "Extended addon repositories"
+          ],
+          "error": false,
+          "alpha27": null,
+          "catalogue104": true,
+          "repeat_error": false
+        }
+      ]
+    },
+    {
+      "runtime": "8.5",
+      "probe": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "version": true,
+          "site_closed": true,
+          "ratings_enabled": true,
+          "null_rating_result_array": true,
+          "null_rating_cache_reused": true,
+          "null_rating_empty_cache_key": true
+        },
+        "all_pass": true,
+        "scope": "Installed CMS/FPM, real rating reads and request-local cache only; no rating write or provider call."
+      },
+      "pages": [
+        {
+          "page": "front",
+          "headings": [
+            "",
+            "Welcome to News Site"
+          ],
+          "error": false,
+          "alpha27": null,
+          "catalogue104": null,
+          "repeat_error": false
+        },
+        {
+          "page": "dashboard",
+          "headings": [
+            "News Site",
+            "Admin Dashboard"
+          ],
+          "error": false,
+          "alpha27": true,
+          "catalogue104": null,
+          "repeat_error": false
+        },
+        {
+          "page": "addons",
+          "headings": [
+            "News Site",
+            "Addons"
+          ],
+          "error": false,
+          "alpha27": null,
+          "catalogue104": null,
+          "repeat_error": false
+        },
+        {
+          "page": "repository",
+          "headings": [
+            "News Site",
+            "Extended addon repositories"
+          ],
+          "error": false,
+          "alpha27": null,
+          "catalogue104": true,
+          "repeat_error": false
+        }
+      ]
+    }
+  ],
+  "installed_addon_names": [
+    "actionlog",
+    "activity_feed",
+    "ad_success",
+    "AI Agent Builder",
+    "amazon_affiliate_sales",
+    "analysr",
+    "antispam_question",
+    "apache_config_files",
+    "breadcrumbs",
+    "captcha",
+    "catalogues",
+    "chat",
+    "cns_avatars",
+    "cns_cartoon_avatars",
+    "cns_cpfs",
+    "cns_forum",
+    "cns_member_avatars",
+    "cns_member_photos",
+    "cns_signatures",
+    "cns_thematic_avatars",
+    "code_editor",
+    "commandr",
+    "core",
+    "core_abstract_components",
+    "core_abstract_interfaces",
+    "core_addon_management",
+    "core_adminzone_dashboard",
+    "core_cleanup_tools",
+    "core_cns",
+    "core_comcode_pages",
+    "core_configuration",
+    "core_database_drivers",
+    "core_feedback_features",
+    "core_fields",
+    "core_form_interfaces",
+    "core_forum_drivers",
+    "core_graphic_text",
+    "core_html_abstractions",
+    "core_language_editing",
+    "core_menus",
+    "core_notifications",
+    "core_permission_management",
+    "core_primary_layout",
+    "core_rich_media",
+    "core_themeing",
+    "core_upgrader",
+    "core_webstandards",
+    "core_zone_editor",
+    "counting_blocks",
+    "custom_comcode",
+    "debrand",
+    "errorlog",
+    "extended_addon_browser_test",
+    "filedump",
+    "help_page",
+    "import",
+    "less",
+    "linux_helper_scripts",
+    "news",
+    "news_api",
+    "news_shared",
+    "page_management",
+    "phpinfo",
+    "redirects_editor",
+    "related_members",
+    "search",
+    "securitylogging",
+    "setupwizard",
+    "sortable_tables",
+    "stats",
+    "stats_block",
+    "syndication",
+    "syndication_blocks",
+    "tag_cloud",
+    "textbased_persistent_caching",
+    "themewizard",
+    "top_posters",
+    "trickstr",
+    "uninstaller",
+    "unvalidated",
+    "users_online_block",
+    "wiki",
+    "wordfilter",
+    "xml_fields"
+  ],
+  "live_counts": {
+    "page_loads_and_refreshes": 32,
+    "runtime_probe_invocations": 4,
+    "probe_checks": 24
+  },
+  "real_rating_probe": {
+    "content_type": "news",
+    "content_id": "w15-alpha27-read-only",
+    "form_tpl": null,
+    "queries": "Installed native CMS rating reads, twice per FPM request; no submitted rating",
+    "checks": [
+      "enabled ratings",
+      "array result",
+      "equal repeat result",
+      "request-local empty-string cache key"
+    ],
+    "persistent_user_data_written": false
+  },
+  "logs": {
+    "window": "matrix-log-baseline.json recorded after corrected probe setup; matrix-log-results.json and all seven deltas retained privately",
+    "application": {
+      "growth_bytes": 0,
+      "php_diagnostic_lines": 0
+    },
+    "site_php": {
+      "growth_bytes": 0,
+      "php_diagnostic_lines": 0
+    },
+    "apache": {
+      "growth_bytes": 0,
+      "php_diagnostic_lines": 0,
+      "backend_socket_lines": 0
+    },
+    "php_fpm": {
+      "runtimes": 4,
+      "growth_bytes_per_runtime": 570,
+      "notice_lines_per_runtime": 10,
+      "php_diagnostic_lines": 0,
+      "classification": "Restart lifecycle notices only"
+    }
+  },
+  "setup_error": {
+    "production_fix_needed": false,
+    "description": "Initial Commandr inventory probe called extended_distribution_version() without loading extended_version. The undefined-function error and stack traces remain in the preflight log window. Corrected require_code() probe passed; the acceptance-window baseline was taken afterwards.",
+    "optional_inventory_harness": "Initial PHP string concatenation used +; corrected to . before successful native registry inventory. No production source change.",
+    "cookie_harness": "For PHP8.3–8.5 probe calls, request-local synthetic cookie padding prevented Commandr state-cookie persistence under the existing guard. It was never sent as a browser cookie; this is not a fix or acceptance of Commandr #108."
+  },
+  "final_state": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "site_closed": true,
+    "dashboard_alpha27": true,
+    "default_repository_verified_addons": 104,
+    "protected_payloads_match_release": 7,
+    "restore_timer": "inactive",
+    "private_probe_retained": "/home/composr/w15-alpha27-live/probe.php",
+    "private_evidence": "/root/composr-core-candidate-20261205/installed-checks"
+  },
+  "operations": {
+    "site_runtime_switched_and_restored": true,
+    "production_php_patched": false,
+    "guard_configuration_changed": false,
+    "addons_installed_or_uninstalled": false,
+    "user_data_deleted": false,
+    "ratings_submitted": false,
+    "prior_backups_preserved": true
+  },
+  "limitations": [
+    "Authenticated existing session/Adminzone access, not a fresh credential-login test.",
+    "First load plus refresh per selected page and runtime; no independent cache purge between PHP versions.",
+    "No new per-addon provider calls, install/uninstall, bank balances, notification delivery, external APIs or full coexisting optional-addon workflows.",
+    "No comprehensive fresh installation, rollback restore or final R06/W16 acceptance.",
+    "W15 remains incomplete; deferred mobile SDK129 and broader addon lifecycle issues remain."
+  ],
+  "next_steps": [
+    "Prepare Bankr installed acceptance (#110/#111): points and pointstore are absent from the captured installed inventory; inspect prerequisite installation and disposable account/table fixtures before exercising actions. Preserve real balances.",
+    "Retain PHP8.2 as the resting runtime and preserve existing fixtures and unrelated data.",
+    "Keep the completed 118-hook component/package inventory separate from remaining installed/addon/provider acceptance."
+  ]
+}

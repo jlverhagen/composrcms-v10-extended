@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-05",
+  "timezone": "America/Chicago",
+  "addon": "bankr",
+  "audit_issue": 110,
+  "validation_fix_issue": 111,
+  "followup_issue": 258,
+  "status": "installed_native_php82_85_component_and_readonly_controller_pass",
+  "core_source": "e5ae5f7ebe94c6edaf702f0fdc4aca11d7283662",
+  "installed_release": "2026.12.1-alpha.27",
+  "bank_source_sha256": "8fe3bf2cdbf5bd161ad389844b5a9634c62336a05fcd5d9b6940cac010dc7825",
+  "installation": {
+    "database_backup": "/root/composr-bankr-live-20261205/before-dependencies-database.tar.gz",
+    "backup_method": "Virtualmin mysql feature",
+    "backup_completed": true,
+    "restore_tested": false,
+    "preexisting_tables": {
+      "bank": false,
+      "gifts": false,
+      "chargelog": false,
+      "prices": false
+    },
+    "bundled_dependencies": {
+      "points": {
+        "archive": "points.tar",
+        "payloads": 64,
+        "byte_identical": 9,
+        "newline_only": 55
+      },
+      "pointstore": {
+        "archive": "pointstore.tar",
+        "payloads": 76,
+        "byte_identical": 5,
+        "newline_only": 71
+      }
+    },
+    "dependency_other_differences": 0,
+    "method": "Native authenticated Addons UI for bundled dependencies; signed GitHub-pilot download/review/stock install for Bankr",
+    "bankr_payload_files": 6,
+    "bankr_installed_files_match_reviewed_source": 6,
+    "bankr_published_tar_sha256": "d0cb626573c8c73ea2ccd481d730b0635738df239e04a42fd8621a2685060919",
+    "hub_release": "addons-2026.12.1-alpha.101",
+    "new_production_source_changes": 0
+  },
+  "fixture": {
+    "member_id": 7,
+    "username": "w15_bankr_1205",
+    "validated": false,
+    "email_address": "w15-bankr-1205@example.invalid",
+    "allow_emails_final": 0,
+    "allow_staff_emails_final": 0,
+    "credential_logged_or_published": false,
+    "seeded_points_given": 1000,
+    "initial_available_points": 1040,
+    "final_available_points": 1044,
+    "context": "Actual native member and points fields; request-local MEMBER_CACHED set to the unprivileged fixture and restored in finally. No normal fixture credential login.",
+    "email_policy_note": "CNS creation forces m_allow_emails=1 when its contact-member option is unavailable. Final verification found that normal default; only owned member7 was explicitly set back to0, with auto monitoring disabled. No production policy change."
+  },
+  "native_probe": {
+    "file": "docs/extended/probes/bankr-installed.php",
+    "setup_checks": 6,
+    "runtime_checks_per_version": 32,
+    "total_runtime_checks": 128,
+    "normal_controller_readonly_loads_and_refreshes": 16,
+    "results": [
+      {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "member_id": 7,
+        "checks": 32,
+        "all_pass": true,
+        "balance_before": 1040,
+        "balance_after": 1041,
+        "payout": 26,
+        "scope": "Actual installed Bankr/CMS/MySQL/Tempcode/points helpers; fixture member context. No normal credential login or full Point Store controller/authorization acceptance.",
+        "browser": [
+          {
+            "page": "shop",
+            "error": false,
+            "bank_present": true,
+            "repeat_error": false
+          },
+          {
+            "page": "form",
+            "error": false,
+            "bank_present": true,
+            "repeat_error": false
+          }
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "member_id": 7,
+        "checks": 32,
+        "all_pass": true,
+        "balance_before": 1041,
+        "balance_after": 1042,
+        "payout": 26,
+        "scope": "Actual installed Bankr/CMS/MySQL/Tempcode/points helpers; fixture member context. No normal credential login or full Point Store controller/authorization acceptance.",
+        "browser": [
+          {
+            "page": "shop",
+            "error": false,
+            "bank_present": true,
+            "repeat_error": false
+          },
+          {
+            "page": "form",
+            "error": false,
+            "bank_present": true,
+            "repeat_error": false
+          }
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "member_id": 7,
+        "checks": 32,
+        "all_pass": true,
+        "balance_before": 1042,
+        "balance_after": 1043,
+        "payout": 26,
+        "scope": "Actual installed Bankr/CMS/MySQL/Tempcode/points helpers; fixture member context. No normal credential login or full Point Store controller/authorization acceptance.",
+        "browser": [
+          {
+            "page": "shop",
+            "error": false,
+            "bank_present": true,
+            "repeat_error": false
+          },
+          {
+            "page": "form",
+            "error": false,
+            "bank_present": true,
+            "repeat_error": false
+          }
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "member_id": 7,
+        "checks": 32,
+        "all_pass": true,
+        "balance_before": 1043,
+        "balance_after": 1044,
+        "payout": 26,
+        "scope": "Actual installed Bankr/CMS/MySQL/Tempcode/points helpers; fixture member context. No normal credential login or full Point Store controller/authorization acceptance.",
+        "browser": [
+          {
+            "page": "shop",
+            "error": false,
+            "bank_present": true,
+            "repeat_error": false
+          },
+          {
+            "page": "form",
+            "error": false,
+            "bank_present": true,
+            "repeat_error": false
+          }
+        ]
+      }
+    ],
+    "coverage": [
+      "Actual installed registry/dependencies and schema",
+      "Native Bankr shop and deposit Tempcode rendering",
+      "0,-1,-100 rejected before charge or bank insert, with unchanged fixture balance",
+      "Unaffordable positive amount rejected",
+      "25-point native charge, persisted deposit/rate and native charge log",
+      "Not-due deposit retained",
+      "Only fixture-owned bank rows present before explicit cron execution",
+      "Due payout26 via native points helpers, native gift log and consumed fixture row",
+      "Repeated cron does not repay",
+      "Other members' points_used and points_gained_given snapshots unchanged"
+    ],
+    "current_rate_tested": 4,
+    "sha256": "4f0bfc08a54051c63e5d8d5b84d82c8a12349a4dac7c27c6ccccebfc4a277b05"
+  },
+  "final_rows": {
+    "php": "8.2.36",
+    "closed": "1",
+    "bank": [],
+    "charges": [
+      {
+        "member_id": 7,
+        "amount": 25
+      },
+      {
+        "member_id": 7,
+        "amount": 25
+      },
+      {
+        "member_id": 7,
+        "amount": 25
+      },
+      {
+        "member_id": 7,
+        "amount": 25
+      }
+    ],
+    "gifts": [
+      {
+        "gift_to": 7,
+        "amount": 26
+      },
+      {
+        "gift_to": 7,
+        "amount": 26
+      },
+      {
+        "gift_to": 7,
+        "amount": 26
+      },
+      {
+        "gift_to": 7,
+        "amount": 26
+      }
+    ]
+  },
+  "preservation": {
+    "nonfixture_charges": 0,
+    "nonfixture_gifts": 0,
+    "nonfixture_bank_rows": 0,
+    "fixture_charges": 4,
+    "fixture_gifts": 4,
+    "fixture_bank_rows_consumed_by_cron": 4,
+    "pending_deposits": 0,
+    "other_member_manual_point_fields_unchanged": true,
+    "unrelated_user_data_deleted": false,
+    "scope": "Installing Points enables its normal calculated point features for the site. Preservation checks cover nonfixture spent/manually assigned points and bank/charge/gift rows, not every derived total or unrelated site activity."
+  },
+  "logs": {
+    "matrix": {
+      "application_growth": 0,
+      "site_php_growth": 0,
+      "apache_growth": 0,
+      "php_diagnostic_lines": 0,
+      "backend_socket_lines": 0,
+      "fpm_growth_bytes_per_runtime": 570,
+      "fpm_notice_lines_per_runtime": 10,
+      "fpm_classification": "Restart lifecycle notices only"
+    },
+    "installation_setup": {
+      "application_log_complete": true,
+      "application_php_diagnostic_lines": 0,
+      "other_six_log_windows_complete": false,
+      "reason": "Earlier log rotation/truncation prevents reconstructing the full installation/setup interval from the previous alpha27 baseline. Native UI succeeded; do not treat missing interval as a zero-diagnostic proof."
+    },
+    "evidence": "/root/composr-bankr-live-20261205/log-results.json and retained deltas"
+  },
+  "final_state": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "site_closed": true,
+    "alpha27": true,
+    "restore_timer": "inactive",
+    "protected_payloads_match_release": 7,
+    "retained_addons": [
+      "points",
+      "pointstore",
+      "bankr"
+    ],
+    "retained_fixture": "/home/composr/w15-bankr-live-20261205",
+    "retained_private_evidence": "/root/composr-bankr-live-20261205"
+  },
+  "scope_limits": [
+    "Normal Point Store browse and form controller views were tested as administrator; actual mutations ran through the real bank hook in a controlled fixture member context.",
+    "No fresh credential login, ordinary-user closed-site access, full controller POST/CSRF/authorization or concurrent-cron acceptance.",
+    "No live privileged deposit, rate-policy change, payout interruption/recovery, real-user balance operation, production uninstall or restore test.",
+    "Previous isolated regression remains separate evidence for registry upgrade/removal and administrator input cases.",
+    "All118 optional hooks remain accounted for; this advances Bankr installed acceptance, not complete W15 acceptance."
+  ],
+  "setup_notes": [
+    "Dependency archive comparison initially treated CRLF differences as byte differences; normalized comparison proved all140 reviewed payloads match except line endings.",
+    "The first attempt to reconstruct the older installation log interval stopped on a negative read length after log rotation; corrected analysis explicitly marks six earlier windows unavailable. Current matrix deltas remain complete.",
+    "CNS email-option forcing was handled only on the owned fixture account; no global mail preference changed."
+  ],
+  "next_installed_addon": "banner_click_points",
+  "next_step": "Inspect/install the banners prerequisite, then test Banner Click Points with owned banner/click/points fixtures. Reuse installed Points; preserve existing balances and retained Bankr state."
+}

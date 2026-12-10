@@ -1,0 +1,669 @@
+{
+  "date": "2026-12-06",
+  "timezone": "America/Chicago",
+  "addon": "bantr",
+  "audit_issue": 113,
+  "core_fix_issue": 260,
+  "status": "installed_candidate_php82_85_pass_core_cache_fix_pending_consolidated_release",
+  "core_base": "c4bcd83ae6d3500ffbcc5e04b23b77605f4d040e",
+  "installed_release": "2026.12.1-alpha.27",
+  "installation": {
+    "database_backup": "/root/composr-bantr-live-20261206/before-bantr.tar.gz",
+    "backup_bytes": 1566154,
+    "backup_method": "Virtualmin mysql feature",
+    "restore_tested": false,
+    "method": "Signed GitHub-pilot download/review/native stock install",
+    "payloads": 10,
+    "installed_exact_matches": 10,
+    "hub_release": "addons-2026.12.1-alpha.101",
+    "published_tar_sha256": "be1d03e5d14b405e71bea99fde6d3f3f95b6a82127e3d7b73c47f52a60bd7e63",
+    "bantr_production_changes": 0
+  },
+  "cron": {
+    "previous_last_insult_time": null,
+    "test_value": "2147483647",
+    "paused_before_install": true,
+    "pause_retained": true,
+    "scope": "Native cron daily throttle only. No random member selection or unsolicited messages to existing users. Do not delete/clear this pause without a controlled recipient plan."
+  },
+  "baseline": {
+    "result": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "topic": 5,
+      "recipient": 7,
+      "sender": 8,
+      "award": 10,
+      "checks": {
+        "dependencies_registered": true,
+        "site_closed": true,
+        "random_cron_paused": true,
+        "owned_identity_7": true,
+        "inactive_no_email_7": true,
+        "owned_identity_8": true,
+        "inactive_no_email_8": true,
+        "unique_runtime_pass": true,
+        "native_su_7": true,
+        "native_configured_reply_mapping": true,
+        "unique_reward_fixture": true,
+        "native_cron_throttle_no_messages": true,
+        "native_cron_keeps_pause": true,
+        "native_owned_private_topic": true,
+        "native_first_post_created": true,
+        "wrong_reply_no_award": true,
+        "native_su_8": true,
+        "wrong_recipient_no_award": true,
+        "correct_reply_native_gift": true,
+        "configured_points_awarded": true,
+        "native_congratulations_post": true,
+        "duplicate_reply_no_second_gift": true,
+        "duplicate_no_second_congratulations": true,
+        "other_members_point_counters_unchanged": true,
+        "random_cron_still_paused": true
+      },
+      "scope": "Native private-topic/post/reply-hook/points integration under fixture SU; cron throttle only. No ordinary-login/controller POST or random cron selection/notification-delivery acceptance."
+    },
+    "reportable_deprecations": 2,
+    "clean_php_pass": false,
+    "trace_post": 12,
+    "root_cause": "cns_make_post -> decache -> _decache -> db_string_equal_to('cached_for', integer member ID) -> mysqli db_escape_string -> ctype_alnum(int)",
+    "trace": {
+      "type": 8192,
+      "message": "ctype_alnum() [<a href='http://php.net/manual/en/function.ctype-alnum.php'>function.ctype-alnum.php</a>]: Argument of type int will be interpreted as string in the future",
+      "file": "/home/composr/public_html/sources/database/mysqli.php",
+      "line": 189,
+      "trace": [
+        {
+          "function": "{closure}",
+          "class": "Virtual_shell",
+          "type": "->"
+        },
+        {
+          "file": "/home/composr/public_html/sources/database/mysqli.php",
+          "line": 189,
+          "function": "ctype_alnum"
+        },
+        {
+          "file": "/home/composr/public_html/sources/database.php",
+          "line": 469,
+          "function": "db_escape_string",
+          "class": "Database_Static_mysqli",
+          "type": "->"
+        },
+        {
+          "file": "/home/composr/public_html/sources/database/shared/mysql.php",
+          "line": 306,
+          "function": "db_escape_string"
+        },
+        {
+          "file": "/home/composr/public_html/sources/database.php",
+          "line": 236,
+          "function": "db_string_equal_to",
+          "class": "Database_super_mysql",
+          "type": "->"
+        },
+        {
+          "file": "/home/composr/public_html/sources/caches2.php",
+          "line": 64,
+          "function": "db_string_equal_to"
+        },
+        {
+          "file": "/home/composr/public_html/sources/caches.php",
+          "line": 610,
+          "function": "_decache"
+        },
+        {
+          "file": "/home/composr/public_html/sources/cns_posts_action.php",
+          "line": 377,
+          "function": "decache"
+        },
+        {
+          "file": "/home/composr/public_html/sources/commandr.php(1293) : eval()'d code",
+          "line": 1,
+          "function": "cns_make_post"
+        },
+        {
+          "file": "/home/composr/public_html/sources/commandr.php",
+          "line": 1293,
+          "function": "eval"
+        },
+        {
+          "file": "/home/composr/public_html/sources/commandr.php",
+          "line": 1020,
+          "function": "_handle_php_command",
+          "class": "Virtual_shell",
+          "type": "->"
+        },
+        {
+          "file": "/home/composr/public_html/sources/commandr.php",
+          "line": 238,
+          "function": "parse_input",
+          "class": "Virtual_shell",
+          "type": "->"
+        },
+        {
+          "file": "/home/composr/public_html/sources/commandr.php",
+          "line": 134,
+          "function": "__construct",
+          "class": "Virtual_shell",
+          "type": "->"
+        },
+        {
+          "file": "/home/composr/public_html/data/commandr.php",
+          "line": 60,
+          "function": "commandr_script"
+        }
+      ]
+    },
+    "trace_capture_note": "An additional native diagnostic post captured all errors without respecting @ suppression. Other captured scanner/privilege-array notices originate from explicitly @-suppressed source expressions and are not promoted to new reportable defects. Original visible E_DEPRECATED calls are the candidate regression target."
+  },
+  "fix": {
+    "issue": 260,
+    "description": "Move member ID out of three private-topic cache-name arrays and into decache's third argument. SQL drivers remain unchanged.",
+    "files": [
+      {
+        "file": "sources/cns_posts_action.php",
+        "old_sha": "d992f4bce00cba005b1f6d7b6f222b41a1e820f07dd0e5790cc224991d0f04db",
+        "new_sha": "4b2bff87ba6e19698c20e54760c1a981d80b53660c7218407278ce01cc0d839c",
+        "old": "                    $with\n                ));\n",
+        "new": "                ), null, $with);\n"
+      },
+      {
+        "file": "sources/cns_topics_action.php",
+        "old_sha": "51f1cf4824f0f0e6f6028a6d190c769e7a110f2f25338bd9a54bc40b1c7f43c1",
+        "new_sha": "5a865a7307860b12147308dc76d1150c6849c16aa0ce0a7baa791b3d6ddbe2ba",
+        "old": "                $pt_to\n            ));\n",
+        "new": "            ), null, $pt_to);\n"
+      },
+      {
+        "file": "sources/cns_topicview.php",
+        "old_sha": "a4f64b22a1b26540bf3568b1eca22b2215f9b53298a639cca28fbb51eaabdf56",
+        "new_sha": "5d0325740d9e35c2319ed1a0b081da97e2e2df221b1c086b58b0d9aae4a64179",
+        "old": "                get_member()\n            ));\n",
+        "new": "            ), null, get_member());\n"
+      }
+    ],
+    "deployment": "Temporary hash-checked candidate deployment with root-only alpha27 backups and timed file/PHP restoration fallback; all three originals restored afterward.",
+    "requires_next_consolidated_release": true
+  },
+  "candidate": {
+    "probe": "docs/extended/probes/bantr-installed.php",
+    "probe_sha256": "bd06b8ef58e6f1b012640e029a5e263c6ef79e14bbc415ae1c0fae4d62d4c8d4",
+    "checks_per_runtime": 28,
+    "total_checks": 112,
+    "syntax_passes": 16,
+    "results": [
+      {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "topic": 6,
+        "recipient": 7,
+        "sender": 8,
+        "award": 10,
+        "cache_call_source": "cns_posts_action.php",
+        "checks": {
+          "dependencies_registered": true,
+          "site_closed": true,
+          "random_cron_paused": true,
+          "owned_identity_7": true,
+          "inactive_no_email_7": true,
+          "owned_identity_8": true,
+          "inactive_no_email_8": true,
+          "unique_runtime_pass": true,
+          "native_su_7": true,
+          "actual_cache_call_extracted": true,
+          "recipient_cache_invalidated": true,
+          "other_fixture_cache_preserved": true,
+          "native_configured_reply_mapping": true,
+          "unique_reward_fixture": true,
+          "native_cron_throttle_no_messages": true,
+          "native_cron_keeps_pause": true,
+          "native_owned_private_topic": true,
+          "native_first_post_created": true,
+          "wrong_reply_no_award": true,
+          "native_su_8": true,
+          "wrong_recipient_no_award": true,
+          "correct_reply_native_gift": true,
+          "configured_points_awarded": true,
+          "native_congratulations_post": true,
+          "duplicate_reply_no_second_gift": true,
+          "duplicate_no_second_congratulations": true,
+          "other_members_point_counters_unchanged": true,
+          "random_cron_still_paused": true
+        },
+        "scope": "Native private-topic/post/reply-hook/points integration under fixture SU; exact extracted production cache call with real MySQL ownership fixtures; cron throttle only. No ordinary-login/controller POST or random cron selection/notification-delivery acceptance."
+      },
+      {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "topic": 7,
+        "recipient": 7,
+        "sender": 8,
+        "award": 10,
+        "cache_call_source": "cns_topics_action.php",
+        "checks": {
+          "dependencies_registered": true,
+          "site_closed": true,
+          "random_cron_paused": true,
+          "owned_identity_7": true,
+          "inactive_no_email_7": true,
+          "owned_identity_8": true,
+          "inactive_no_email_8": true,
+          "unique_runtime_pass": true,
+          "native_su_7": true,
+          "actual_cache_call_extracted": true,
+          "recipient_cache_invalidated": true,
+          "other_fixture_cache_preserved": true,
+          "native_configured_reply_mapping": true,
+          "unique_reward_fixture": true,
+          "native_cron_throttle_no_messages": true,
+          "native_cron_keeps_pause": true,
+          "native_owned_private_topic": true,
+          "native_first_post_created": true,
+          "wrong_reply_no_award": true,
+          "native_su_8": true,
+          "wrong_recipient_no_award": true,
+          "correct_reply_native_gift": true,
+          "configured_points_awarded": true,
+          "native_congratulations_post": true,
+          "duplicate_reply_no_second_gift": true,
+          "duplicate_no_second_congratulations": true,
+          "other_members_point_counters_unchanged": true,
+          "random_cron_still_paused": true
+        },
+        "scope": "Native private-topic/post/reply-hook/points integration under fixture SU; exact extracted production cache call with real MySQL ownership fixtures; cron throttle only. No ordinary-login/controller POST or random cron selection/notification-delivery acceptance."
+      },
+      {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "topic": 8,
+        "recipient": 7,
+        "sender": 8,
+        "award": 10,
+        "cache_call_source": "cns_topicview.php",
+        "checks": {
+          "dependencies_registered": true,
+          "site_closed": true,
+          "random_cron_paused": true,
+          "owned_identity_7": true,
+          "inactive_no_email_7": true,
+          "owned_identity_8": true,
+          "inactive_no_email_8": true,
+          "unique_runtime_pass": true,
+          "native_su_7": true,
+          "actual_cache_call_extracted": true,
+          "recipient_cache_invalidated": true,
+          "other_fixture_cache_preserved": true,
+          "native_configured_reply_mapping": true,
+          "unique_reward_fixture": true,
+          "native_cron_throttle_no_messages": true,
+          "native_cron_keeps_pause": true,
+          "native_owned_private_topic": true,
+          "native_first_post_created": true,
+          "wrong_reply_no_award": true,
+          "native_su_8": true,
+          "wrong_recipient_no_award": true,
+          "correct_reply_native_gift": true,
+          "configured_points_awarded": true,
+          "native_congratulations_post": true,
+          "duplicate_reply_no_second_gift": true,
+          "duplicate_no_second_congratulations": true,
+          "other_members_point_counters_unchanged": true,
+          "random_cron_still_paused": true
+        },
+        "scope": "Native private-topic/post/reply-hook/points integration under fixture SU; exact extracted production cache call with real MySQL ownership fixtures; cron throttle only. No ordinary-login/controller POST or random cron selection/notification-delivery acceptance."
+      },
+      {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "topic": 9,
+        "recipient": 7,
+        "sender": 8,
+        "award": 10,
+        "cache_call_source": "cns_posts_action.php",
+        "checks": {
+          "dependencies_registered": true,
+          "site_closed": true,
+          "random_cron_paused": true,
+          "owned_identity_7": true,
+          "inactive_no_email_7": true,
+          "owned_identity_8": true,
+          "inactive_no_email_8": true,
+          "unique_runtime_pass": true,
+          "native_su_7": true,
+          "actual_cache_call_extracted": true,
+          "recipient_cache_invalidated": true,
+          "other_fixture_cache_preserved": true,
+          "native_configured_reply_mapping": true,
+          "unique_reward_fixture": true,
+          "native_cron_throttle_no_messages": true,
+          "native_cron_keeps_pause": true,
+          "native_owned_private_topic": true,
+          "native_first_post_created": true,
+          "wrong_reply_no_award": true,
+          "native_su_8": true,
+          "wrong_recipient_no_award": true,
+          "correct_reply_native_gift": true,
+          "configured_points_awarded": true,
+          "native_congratulations_post": true,
+          "duplicate_reply_no_second_gift": true,
+          "duplicate_no_second_congratulations": true,
+          "other_members_point_counters_unchanged": true,
+          "random_cron_still_paused": true
+        },
+        "scope": "Native private-topic/post/reply-hook/points integration under fixture SU; exact extracted production cache call with real MySQL ownership fixtures; cron throttle only. No ordinary-login/controller POST or random cron selection/notification-delivery acceptance."
+      }
+    ],
+    "pages": [
+      {
+        "php": "8.2.36",
+        "path": "adminzone/index.php?page=insults",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tEdit insults\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.2.36",
+        "path": "adminzone/index.php?page=insults",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tEdit insults\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.2.36",
+        "path": "forum/index.php?page=topicview&id=6&keep_su=w15_bankr_1205",
+        "refresh": false,
+        "headings": [
+          "",
+          "\n\tW15 Bantr 8.2-cachefix\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.2.36",
+        "path": "forum/index.php?page=topicview&id=6&keep_su=w15_bankr_1205",
+        "refresh": true,
+        "headings": [
+          "",
+          "\n\tW15 Bantr 8.2-cachefix\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.3.37",
+        "path": "adminzone/index.php?page=insults",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tEdit insults\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.3.37",
+        "path": "adminzone/index.php?page=insults",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tEdit insults\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.3.37",
+        "path": "forum/index.php?page=topicview&id=7&keep_su=w15_bankr_1205",
+        "refresh": false,
+        "headings": [
+          "",
+          "\n\tW15 Bantr 8.3-cachefix\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.3.37",
+        "path": "forum/index.php?page=topicview&id=7&keep_su=w15_bankr_1205",
+        "refresh": true,
+        "headings": [
+          "",
+          "\n\tW15 Bantr 8.3-cachefix\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.4.28",
+        "path": "adminzone/index.php?page=insults",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tEdit insults\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.4.28",
+        "path": "adminzone/index.php?page=insults",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tEdit insults\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.4.28",
+        "path": "forum/index.php?page=topicview&id=8&keep_su=w15_bankr_1205",
+        "refresh": false,
+        "headings": [
+          "",
+          "\n\tW15 Bantr 8.4-cachefix\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.4.28",
+        "path": "forum/index.php?page=topicview&id=8&keep_su=w15_bankr_1205",
+        "refresh": true,
+        "headings": [
+          "",
+          "\n\tW15 Bantr 8.4-cachefix\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.5.13",
+        "path": "adminzone/index.php?page=insults",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tEdit insults\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.5.13",
+        "path": "adminzone/index.php?page=insults",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tEdit insults\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.5.13",
+        "path": "forum/index.php?page=topicview&id=9&keep_su=w15_bankr_1205",
+        "refresh": false,
+        "headings": [
+          "",
+          "\n\tW15 Bantr 8.5-cachefix\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.5.13",
+        "path": "forum/index.php?page=topicview&id=9&keep_su=w15_bankr_1205",
+        "refresh": true,
+        "headings": [
+          "",
+          "\n\tW15 Bantr 8.5-cachefix\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      }
+    ],
+    "page_requests": 16,
+    "cache_regression": "Exact extracted production call from posts/topics/topicview sources invokes actual decache/MySQL against unique owned cache rows. Recipient rows removed, other fixture's three rows preserved. Actual topicview controller also loads and refreshes under native fixture SU on every runtime.",
+    "remaining_limit": "Topic creation API uses check_perms=false, as automated creation; extracted topic-creation call is tested but ordinary permitted topic submission is not. Ordinary credential login/controller POST/CSRF and random cron/notification delivery remain outside this batch."
+  },
+  "fixture": {
+    "recipient": 7,
+    "recipient_username": "w15_bankr_1205",
+    "sender": 8,
+    "sender_username": "w15_bantr_1206",
+    "sender_email": "w15-bantr-1206@example.invalid",
+    "sender_password_logged": false,
+    "starting_available_points": 1052,
+    "final_available_points": 1102,
+    "total_awards": 50,
+    "baseline_award": 10,
+    "candidate_awards": 40,
+    "owned_topics": 5,
+    "owned_posts": 31,
+    "diagnostic_extra_posts": 1,
+    "post_counts": [
+      {
+        "p_topic_id": 5,
+        "n": 7
+      },
+      {
+        "p_topic_id": 6,
+        "n": 6
+      },
+      {
+        "p_topic_id": 7,
+        "n": 6
+      },
+      {
+        "p_topic_id": 8,
+        "n": 6
+      },
+      {
+        "p_topic_id": 9,
+        "n": 6
+      }
+    ],
+    "members": [
+      {
+        "id": 7,
+        "m_validated": 0,
+        "m_allow_emails": 0,
+        "m_allow_emails_from_staff": 0
+      },
+      {
+        "id": 8,
+        "m_validated": 0,
+        "m_allow_emails": 0,
+        "m_allow_emails_from_staff": 0
+      }
+    ],
+    "checkpoint": {
+      "sender": 8,
+      "sender_username": "w15_bantr_1206",
+      "recipient": 7,
+      "recipient_username": "w15_bankr_1205",
+      "runs": {
+        "8.2": {
+          "topic": 5,
+          "complete": true,
+          "first_post": 6,
+          "correct_reply": 9,
+          "award": 10
+        },
+        "8.2-cachefix": {
+          "topic": 6,
+          "complete": true,
+          "first_post": 13,
+          "correct_reply": 16,
+          "award": 10
+        },
+        "8.3-cachefix": {
+          "topic": 7,
+          "complete": true,
+          "first_post": 19,
+          "correct_reply": 22,
+          "award": 10
+        },
+        "8.4-cachefix": {
+          "topic": 8,
+          "complete": true,
+          "first_post": 25,
+          "correct_reply": 28,
+          "award": 10
+        },
+        "8.5-cachefix": {
+          "topic": 9,
+          "complete": true,
+          "first_post": 31,
+          "correct_reply": 34,
+          "award": 10
+        }
+      }
+    },
+    "other_members_spent_and_assigned_point_fields_unchanged": true,
+    "notifications": "Probe-created starter/reply posts suppress their notifications. Bantr's native congratulations path remains unchanged and targets only owned recipient7. No notification transport/delivery assertion.",
+    "retained": true
+  },
+  "logs": {
+    "candidate_window": "Starts after initial diagnostic capture and temporary candidate deployment; includes four corrected native runs, all counted page reads, runtime switches and original-file/PHP restoration.",
+    "all_seven_windows_complete": true,
+    "application_growth": 0,
+    "site_php_growth": 0,
+    "apache_growth": 0,
+    "fpm_growth_each": 570,
+    "fpm_lifecycle_lines_each": 10,
+    "php_diagnostic_lines": 0,
+    "backend_socket_diagnostics": 0,
+    "initial_baseline_diagnostics_retained": true,
+    "private_root": "/root/composr-bantr-live-20261206",
+    "private_probe_state": "/home/composr/w15-bantr-live-20261206"
+  },
+  "final": {
+    "php": "8.2.36",
+    "site_closed": true,
+    "release": "2026.12.1-alpha.27",
+    "original_core_files_restored": 3,
+    "protected_release_files_match": 7,
+    "restoration_timers": "inactive",
+    "bantr_random_cron_paused": true,
+    "addon_and_owned_fixtures_retained": true,
+    "pending_production_core_paths": 3,
+    "next_installed_addon": "booking"
+  },
+  "limits": [
+    "This is candidate integration acceptance, not a clean unmodified alpha27 Bantr pass. Alpha27 still contains the cache-caller bug after originals are restored.",
+    "No ordinary fixture credential login, full controller POST/CSRF acceptance, random cron selection, notification delivery, concurrent reward, uninstall or backup restore test.",
+    "No new optional addon source/package changes; Core fixes require the next consolidated release and installed retest.",
+    "Overall W15/R05/R06/W16 acceptance remains incomplete."
+  ]
+}

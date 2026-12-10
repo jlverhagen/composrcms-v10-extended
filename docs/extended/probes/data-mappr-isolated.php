@@ -46,6 +46,7 @@ foreach(array(false,true) as $privacy){foreach(array('', '/', '7') as $select){f
  dm_check($result['WIDTH']==='640px'&&$result['HEIGHT']==='300px','numeric dimensions');
  dm_check(count($result['DATA'])===($skip?0:1),'numeric coordinates only');
  if(!$skip){$pin=$result['DATA'][0];dm_check($pin['ENTRY_TITLE']==='Fixture café'&&$pin['CC_ID']==='8'&&$pin['_GUID']==='fixture-guid','marker mapping');dm_check($pin['STAR']===($star?'1':'0'),'star flag');$q=$db->queries[0][0];dm_check(strpos($q,'fixture_filter=1')!==false&&((strpos($q,'fixture_privacy=1')!==false)===$privacy),'filter/privacy fragments');}
+ if($privacy&&$star){dm_check(strpos($q,' OR r.id=11) AND fixture_privacy=1')!==false,'privacy covers normal and forced selection');}
  $before=$db->field_reads;$block->run($p);dm_check($before===$db->field_reads,'field cache');
  ++$cases;
 }}}

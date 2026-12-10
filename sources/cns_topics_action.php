@@ -79,8 +79,7 @@ function cns_make_topic($forum_id, $description = '', $emoticon = '', $validated
                 array('side_cns_private_topics', null),
                 array('_new_pp', null),
                 array('_get_pts', null),
-                $pt_to
-            ));
+            ), null, $pt_to);
         }
 
         if (!is_null($forum_id)) {

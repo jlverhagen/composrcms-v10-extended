@@ -74,7 +74,8 @@ class Hook_choose_forum
                 continue; // Possible when we look under as a root
             }
             $title = $t['title'];
-            $description = array_key_exists($t['group'], $categories) ? $categories[$t['group']] : '';
+            $group_key = ($t['group'] === null) ? '' : $t['group'];
+            $description = array_key_exists($group_key, $categories) ? $categories[$group_key] : '';
             $has_children = ($t['child_count'] != 0);
             $selectable = ((!$addable_filter) || cns_may_post_topic($t['id']));
 

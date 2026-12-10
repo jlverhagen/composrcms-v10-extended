@@ -1,0 +1,22 @@
+"""Preserve full private windows; report blocked installed scope without promoting partial tests."""
+import pathlib,json,hashlib,time,re,subprocess
+base=pathlib.Path('/root/composr-nusearch-live-20261209');p=pathlib.Path('/home/composr/w15-nusearch-live-20261209');site=pathlib.Path('/home/composr/public_html');core=pathlib.Path('/root/composr-catalogue-refresh-20261205/core');b=json.loads((base/'log-baseline.json').read_text())
+def sha(f):
+ with f.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
+m={'start_epoch':b['start_epoch'],'end_epoch':time.time(),'status':'installed_integration_blocked','backup_bytes':b['backup_bytes'],'logs':{}}
+for i,(name,v) in enumerate(b['logs'].items()):
+ f=pathlib.Path(name);s=f.stat();complete=s.st_ino==v['inode'] and s.st_size>=v['offset']
+ with f.open('rb') as stream:stream.seek(v['offset'] if complete else 0);data=stream.read()
+ (base/('log-window-'+str(i)+'.txt')).write_bytes(data);text=data.decode(errors='replace');m['logs'][name]={'complete':complete,'start_inode':v['inode'],'end_inode':s.st_ino,'start_offset':v['offset'],'end_offset':s.st_size,'bytes':len(data),'lines':len(data.splitlines()),'apache_codes':sorted(set(re.findall(r'AH\d+',text))),'diagnostic_lines':len(re.findall(r'^.*(?:PHP (?:Warning|Deprecated|Fatal|Notice)|ErrorException|TypeError|CMSException).*$',text,re.M|re.I))}
+for key in ['protected','extra_guards','retained_fixtures']:m[key]={name:(site/name).is_file() and sha(site/name)==h for name,h in b[key].items()}
+m['whitelist_preserved']=sha(site/'text_custom/comcode_whitelist.txt')==b['whitelist']
+m['payloads']={}
+for f in (p/'payload-root'/'sources_custom').rglob('*.php'):
+ name=str(f.relative_to(p/'payload-root'));actual=p/'held-composr_fulltext_indexer.php' if '/cron/' in name else site/name;m['payloads'][name]={'staged_sha256':sha(f),'retained_sha256':sha(actual),'staged_matches_retained':sha(f)==sha(actual),'published_source_matches':sha(core/name)==sha(actual),'held_outside_discovery':'/cron/' in name}
+f=p/'payload-root/data_custom/search_test.php';m['payloads']['data_custom/search_test.php']={'staged_sha256':sha(f),'retained_sha256':sha(site/'data_custom/search_test.php'),'staged_matches_retained':sha(f)==sha(site/'data_custom/search_test.php'),'published_source_matches':sha(core/'data_custom/search_test.php')==sha(site/'data_custom/search_test.php'),'held_outside_discovery':False}
+m['native_loader']={v:json.loads((p/('loader-php'+v+'.json')).read_text()) for v in ['82','83','84','85']};m['cli']=json.loads((p/'cli-results.json').read_text());m['preflight']=json.loads((p/'preflight-php82.json').read_text());m['preservation']=json.loads((p/'preservation-php82.json').read_text());m['initial_reports']={f.name:json.loads(f.read_text()) for f in p.glob('initial-*.json')};m['inspect']=json.loads((p/'inspect-php82.json').read_text());m['diagnostic']=json.loads((p/'diagnostic-php82.json').read_text());m['timer']=subprocess.run(['systemctl','is-active','w15-nusearch-restore-1209.timer'],capture_output=True,text=True).stdout.strip();m['probe_hashes']={f.name:sha(f) for f in p.glob('nusearch-*') if f.is_file()};m['final']=json.loads((p/'final-php82.json').read_text());m['independent_schema']=json.loads((base/'independent-schema-comparison.json').read_text());m['metadata_schema']=json.loads((base/'db-meta-indices-schema-comparison.json').read_text());m['snapshot_metadata_keys']=[k for k in json.loads((p/'state.json').read_text())['prior'] if 'meta' in k];m['candidate_sha256']=sha(site/'sources_custom/search.php');m['published_search_sha256']=sha(p/'published-search.php')
+for key in ['protected','extra_guards','retained_fixtures']:assert all(m[key].values()),key
+assert m['whitelist_preserved'] and all(v['complete'] for v in m['logs'].values()) and m['timer']=='inactive'
+assert all(all(r['checks'].values()) and r['sapi']=='fpm-fcgi' for r in m['native_loader'].values())
+assert all(r['exit']==0 and not r['stderr'] and not r['result']['failures'] and not r['syntax_failures'] for r in m['cli'].values())
+(base/'metrics.json').write_text(json.dumps(m,indent=2));(p/'metrics.json').write_text(json.dumps(m,indent=2));print(json.dumps({'native_loader_checks':sum(len(r['checks']) for r in m['native_loader'].values()),'native_loader_cases':sum(r['native_cases'] for r in m['native_loader'].values()),'original_different_keys':m['preservation']['different_keys'],'logs':m['logs'],'timer':m['timer'],'fixtures':len(m['retained_fixtures'])}))

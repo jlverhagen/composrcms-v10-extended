@@ -15,10 +15,10 @@ function get_translated_text($s){return $s;}
 function do_lang_tempcode($s){return $s;}
 function warn_exit($s){throw new DomainException($s);}
 function get_catalogue_entry_field_values($catalogue,$id){return array(
- array('cf_name'=>'Name','cf_type'=>'short','cf_id'=>11,'effective_value_pure'=>'Fixture café'),
- array('cf_name'=>'Count','cf_type'=>'integer','cf_id'=>12,'effective_value'=>'7'),
- array('cf_name'=>'Price','cf_type'=>'float','cf_id'=>13,'effective_value'=>'1.5'),
- array('cf_name'=>'Description','cf_type'=>'long_trans','cf_id'=>14,'effective_value'=>'Body')
+ array('cf_name'=>'Name','cf_type'=>'short','id'=>11,'effective_value_pure'=>'Fixture café'),
+ array('cf_name'=>'Count','cf_type'=>'integer','id'=>12,'effective_value'=>'7'),
+ array('cf_name'=>'Price','cf_type'=>'float','id'=>13,'effective_value'=>'1.5'),
+ array('cf_name'=>'Description','cf_type'=>'long_trans','id'=>14,'effective_value'=>'Body')
 );}
 function get_fields_hook($type){return new class($type){private $type;function __construct($type){$this->type=$type;}function get_field_value_row_bits($v){return array(null,null,$this->type);}};}
 function insert_lang_comcode($field,$val,$level){return array($field=>101);}

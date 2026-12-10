@@ -1,0 +1,1927 @@
+{
+  "addon": "columns",
+  "issue": 126,
+  "date": "2026-12-06",
+  "status": "bounded_installed_native_startup_assets_browser_columns_php82_85_pass",
+  "source_base": "a61bd661cf1d619d2290ab3f5efb2768f8761908",
+  "installed_release": "2026.12.1-alpha.27",
+  "installation": {
+    "method": "Signed extended-github-pilot review and native stock install",
+    "backup": "/root/composr-columns-live-20261206/before-addon.tar.gz",
+    "backup_method": "Virtualmin mysql feature",
+    "backup_bytes": 1587333,
+    "backup_archive_readable": true,
+    "payloads": {
+      "total": 4,
+      "exact_matches": 4
+    },
+    "dependencies": "No registry dependencies; native bundled jQuery present.",
+    "archive_hash_not_remeasured": true
+  },
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "fpm-fcgi",
+    "native_checks_per_runtime": 23,
+    "native_checks_total": 92,
+    "strict": "E_ALL, reportable diagnostics throw during hook/asset/Comcode operations; native startup execution before probe uses CMS diagnostic handling.",
+    "reports": {
+      "run-php82": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "addon_registered": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "native_bootstrap_loaded_startup": true,
+          "native_bootstrap_css_queued": true,
+          "native_bootstrap_jquery_queued": true,
+          "native_bootstrap_columns_queued": true,
+          "native_jquery_before_columns": true,
+          "native_hook_returns_null": true,
+          "repeat_registration_idempotent": true,
+          "native_js_cache_jquery": true,
+          "native_js_bytes_jquery": true,
+          "native_js_content_jquery": true,
+          "native_js_cache_columns": true,
+          "native_js_bytes_columns": true,
+          "native_js_content_columns": true,
+          "native_css_cache": true,
+          "native_css_selectors": true,
+          "owned_private_page_matches": true,
+          "native_three_column_wrapper": true,
+          "native_two_column_wrapper": true,
+          "native_encoded_text": true,
+          "native_all_markers": true
+        },
+        "assets": {
+          "jquery": {
+            "path": "themes/News_Site/templates_cached/EN/jquery.js",
+            "sha256": "cf7024ac35532da35d5904d8bab41afd4519666e458453d08706590ff43d6dd0",
+            "bytes": 144519
+          },
+          "columns": {
+            "path": "themes/News_Site/templates_cached/EN/columns.js",
+            "sha256": "8bfb42457736158cdd1b974c74f3ff64c037936cb340326231ba6bd33253ace6",
+            "bytes": 9899
+          },
+          "css": {
+            "path": "themes/News_Site/templates_cached/EN/columns.css",
+            "sha256": "2be714f85d9beb8bede4a912c08f2cdb3d6219f6992f5b4769c1858e91287c94",
+            "bytes": 559
+          }
+        },
+        "page": "w15_columns_1206",
+        "page_sha256": "61df08d8b94ec0f03e409187bea6b55b21478dca74b71e3c045f6fd1af2f81fc",
+        "scope": "Actual installed startup queues, repeat hook registration, native JS/CSS cache compilation, Comcode and private adminzone fixture; browser activation recorded separately. No source/asset stubs, public grants or real user content edits."
+      },
+      "run-php83": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "addon_registered": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "native_bootstrap_loaded_startup": true,
+          "native_bootstrap_css_queued": true,
+          "native_bootstrap_jquery_queued": true,
+          "native_bootstrap_columns_queued": true,
+          "native_jquery_before_columns": true,
+          "native_hook_returns_null": true,
+          "repeat_registration_idempotent": true,
+          "native_js_cache_jquery": true,
+          "native_js_bytes_jquery": true,
+          "native_js_content_jquery": true,
+          "native_js_cache_columns": true,
+          "native_js_bytes_columns": true,
+          "native_js_content_columns": true,
+          "native_css_cache": true,
+          "native_css_selectors": true,
+          "owned_private_page_matches": true,
+          "native_three_column_wrapper": true,
+          "native_two_column_wrapper": true,
+          "native_encoded_text": true,
+          "native_all_markers": true
+        },
+        "assets": {
+          "jquery": {
+            "path": "themes/News_Site/templates_cached/EN/jquery.js",
+            "sha256": "cf7024ac35532da35d5904d8bab41afd4519666e458453d08706590ff43d6dd0",
+            "bytes": 144519
+          },
+          "columns": {
+            "path": "themes/News_Site/templates_cached/EN/columns.js",
+            "sha256": "8bfb42457736158cdd1b974c74f3ff64c037936cb340326231ba6bd33253ace6",
+            "bytes": 9899
+          },
+          "css": {
+            "path": "themes/News_Site/templates_cached/EN/columns.css",
+            "sha256": "2be714f85d9beb8bede4a912c08f2cdb3d6219f6992f5b4769c1858e91287c94",
+            "bytes": 559
+          }
+        },
+        "page": "w15_columns_1206",
+        "page_sha256": "61df08d8b94ec0f03e409187bea6b55b21478dca74b71e3c045f6fd1af2f81fc",
+        "scope": "Actual installed startup queues, repeat hook registration, native JS/CSS cache compilation, Comcode and private adminzone fixture; browser activation recorded separately. No source/asset stubs, public grants or real user content edits."
+      },
+      "run-php84": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "addon_registered": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "native_bootstrap_loaded_startup": true,
+          "native_bootstrap_css_queued": true,
+          "native_bootstrap_jquery_queued": true,
+          "native_bootstrap_columns_queued": true,
+          "native_jquery_before_columns": true,
+          "native_hook_returns_null": true,
+          "repeat_registration_idempotent": true,
+          "native_js_cache_jquery": true,
+          "native_js_bytes_jquery": true,
+          "native_js_content_jquery": true,
+          "native_js_cache_columns": true,
+          "native_js_bytes_columns": true,
+          "native_js_content_columns": true,
+          "native_css_cache": true,
+          "native_css_selectors": true,
+          "owned_private_page_matches": true,
+          "native_three_column_wrapper": true,
+          "native_two_column_wrapper": true,
+          "native_encoded_text": true,
+          "native_all_markers": true
+        },
+        "assets": {
+          "jquery": {
+            "path": "themes/News_Site/templates_cached/EN/jquery.js",
+            "sha256": "cf7024ac35532da35d5904d8bab41afd4519666e458453d08706590ff43d6dd0",
+            "bytes": 144519
+          },
+          "columns": {
+            "path": "themes/News_Site/templates_cached/EN/columns.js",
+            "sha256": "8bfb42457736158cdd1b974c74f3ff64c037936cb340326231ba6bd33253ace6",
+            "bytes": 9899
+          },
+          "css": {
+            "path": "themes/News_Site/templates_cached/EN/columns.css",
+            "sha256": "2be714f85d9beb8bede4a912c08f2cdb3d6219f6992f5b4769c1858e91287c94",
+            "bytes": 559
+          }
+        },
+        "page": "w15_columns_1206",
+        "page_sha256": "61df08d8b94ec0f03e409187bea6b55b21478dca74b71e3c045f6fd1af2f81fc",
+        "scope": "Actual installed startup queues, repeat hook registration, native JS/CSS cache compilation, Comcode and private adminzone fixture; browser activation recorded separately. No source/asset stubs, public grants or real user content edits."
+      },
+      "run-php85": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "addon_registered": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "native_bootstrap_loaded_startup": true,
+          "native_bootstrap_css_queued": true,
+          "native_bootstrap_jquery_queued": true,
+          "native_bootstrap_columns_queued": true,
+          "native_jquery_before_columns": true,
+          "native_hook_returns_null": true,
+          "repeat_registration_idempotent": true,
+          "native_js_cache_jquery": true,
+          "native_js_bytes_jquery": true,
+          "native_js_content_jquery": true,
+          "native_js_cache_columns": true,
+          "native_js_bytes_columns": true,
+          "native_js_content_columns": true,
+          "native_css_cache": true,
+          "native_css_selectors": true,
+          "owned_private_page_matches": true,
+          "native_three_column_wrapper": true,
+          "native_two_column_wrapper": true,
+          "native_encoded_text": true,
+          "native_all_markers": true
+        },
+        "assets": {
+          "jquery": {
+            "path": "themes/News_Site/templates_cached/EN/jquery.js",
+            "sha256": "cf7024ac35532da35d5904d8bab41afd4519666e458453d08706590ff43d6dd0",
+            "bytes": 144519
+          },
+          "columns": {
+            "path": "themes/News_Site/templates_cached/EN/columns.js",
+            "sha256": "8bfb42457736158cdd1b974c74f3ff64c037936cb340326231ba6bd33253ace6",
+            "bytes": 9899
+          },
+          "css": {
+            "path": "themes/News_Site/templates_cached/EN/columns.css",
+            "sha256": "2be714f85d9beb8bede4a912c08f2cdb3d6219f6992f5b4769c1858e91287c94",
+            "bytes": 559
+          }
+        },
+        "page": "w15_columns_1206",
+        "page_sha256": "61df08d8b94ec0f03e409187bea6b55b21478dca74b71e3c045f6fd1af2f81fc",
+        "scope": "Actual installed startup queues, repeat hook registration, native JS/CSS cache compilation, Comcode and private adminzone fixture; browser activation recorded separately. No source/asset stubs, public grants or real user content edits."
+      }
+    },
+    "probes": [
+      "docs/extended/probes/columns-installed.php",
+      "docs/extended/probes/columns-installed-commandr.php"
+    ],
+    "probe_sha256": {
+      "columns-installed.php": "943d63adbe1423d7633751880a0c5bd22b4d7cbef3f8e97bfb5ee1b4b689e5b9",
+      "columns-installed-commandr.php": "49712d59549f6301988c3b6aeeeedfe408f06300e3a002a5aec1d5a78681d7c3"
+    },
+    "syntax": {
+      "82": {
+        "production_files": 2,
+        "production_passes": 2,
+        "probe_files": 2,
+        "probe_passes": 2
+      },
+      "83": {
+        "production_files": 2,
+        "production_passes": 2,
+        "probe_files": 2,
+        "probe_passes": 2
+      },
+      "84": {
+        "production_files": 2,
+        "production_passes": 2,
+        "probe_files": 2,
+        "probe_passes": 2
+      },
+      "85": {
+        "production_files": 2,
+        "production_passes": 2,
+        "probe_files": 2,
+        "probe_passes": 2
+      }
+    },
+    "production_syntax_checks": 8,
+    "probe_syntax_checks": 8,
+    "method": "Actual automatically loaded startup class and queues, repeat hook registration with native functions, JS/CSS cache enforcement/compilation helpers, actual Comcode and owned administrator page. No registration, template, asset or database adapters.",
+    "cache_scope": "Checks use native enforcement and existing returned compiled cache content; cold cache generation/invalidation was not forced separately on every runtime. Normal native pages load browser assets.",
+    "commandr_limitation": "Test-only early-header XML adapter avoids unresolved #261 response path; no production Commandr acceptance."
+  },
+  "browser": {
+    "observations": [
+      {
+        "runtime": "82",
+        "pass": "first",
+        "ready": "complete",
+        "scripts": [
+          "jquery.js",
+          "global.js",
+          "modalwindow.js",
+          "ajax.js",
+          "notification_poller.js",
+          "columns.js",
+          "menu_popup.js",
+          "javascript.php",
+          "transitions.js",
+          "staff.js",
+          "button_commandr.js"
+        ],
+        "styles": [
+          "global.css",
+          "columns.css",
+          "adminzone.css",
+          "menu__dropdown.css",
+          "helper_panel.css",
+          "sheet.php",
+          "font_sizer.css"
+        ],
+        "title": "News Site",
+        "wrappers": [
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 746,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 13,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 738,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 273,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 672,
+                "last": true,
+                "visibility": "visible",
+                "width": 230,
+                "x": 533,
+                "y": 228
+              }
+            ],
+            "className": "column_wrapper",
+            "columns": 3,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C3-01"
+              },
+              {
+                "count": 1,
+                "id": "C3-02"
+              },
+              {
+                "count": 1,
+                "id": "C3-03"
+              },
+              {
+                "count": 1,
+                "id": "C3-04"
+              },
+              {
+                "count": 1,
+                "id": "C3-05"
+              },
+              {
+                "count": 1,
+                "id": "C3-06"
+              },
+              {
+                "count": 1,
+                "id": "C3-07"
+              },
+              {
+                "count": 1,
+                "id": "C3-08"
+              },
+              {
+                "count": 1,
+                "id": "C3-09"
+              },
+              {
+                "count": 1,
+                "id": "C3-10"
+              },
+              {
+                "count": 1,
+                "id": "C3-11"
+              },
+              {
+                "count": 1,
+                "id": "C3-12"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 582,
+                "last": false,
+                "visibility": "visible",
+                "width": 420,
+                "x": 13,
+                "y": 1043
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 574,
+                "last": true,
+                "visibility": "visible",
+                "width": 420,
+                "x": 463,
+                "y": 1043
+              }
+            ],
+            "className": "column_wrapper_2",
+            "columns": 2,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C2-01"
+              },
+              {
+                "count": 1,
+                "id": "C2-02"
+              },
+              {
+                "count": 1,
+                "id": "C2-03"
+              },
+              {
+                "count": 1,
+                "id": "C2-04"
+              },
+              {
+                "count": 1,
+                "id": "C2-05"
+              },
+              {
+                "count": 1,
+                "id": "C2-06"
+              },
+              {
+                "count": 1,
+                "id": "C2-07"
+              },
+              {
+                "count": 1,
+                "id": "C2-08"
+              },
+              {
+                "count": 1,
+                "id": "C2-09"
+              },
+              {
+                "count": 1,
+                "id": "C2-10"
+              },
+              {
+                "count": 1,
+                "id": "C2-11"
+              },
+              {
+                "count": 1,
+                "id": "C2-12"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "runtime": "82",
+        "pass": "refresh",
+        "ready": "complete",
+        "scripts": [
+          "jquery.js",
+          "global.js",
+          "modalwindow.js",
+          "notification_poller.js",
+          "ajax.js",
+          "columns.js",
+          "menu_popup.js",
+          "javascript.php",
+          "transitions.js",
+          "staff.js",
+          "button_commandr.js"
+        ],
+        "styles": [
+          "global.css",
+          "columns.css",
+          "adminzone.css",
+          "menu__dropdown.css",
+          "helper_panel.css",
+          "screen_actions.css",
+          "font_sizer.css"
+        ],
+        "title": "News Site",
+        "wrappers": [
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 746,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 13,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 738,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 273,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 672,
+                "last": true,
+                "visibility": "visible",
+                "width": 230,
+                "x": 533,
+                "y": 228
+              }
+            ],
+            "className": "column_wrapper",
+            "columns": 3,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C3-01"
+              },
+              {
+                "count": 1,
+                "id": "C3-02"
+              },
+              {
+                "count": 1,
+                "id": "C3-03"
+              },
+              {
+                "count": 1,
+                "id": "C3-04"
+              },
+              {
+                "count": 1,
+                "id": "C3-05"
+              },
+              {
+                "count": 1,
+                "id": "C3-06"
+              },
+              {
+                "count": 1,
+                "id": "C3-07"
+              },
+              {
+                "count": 1,
+                "id": "C3-08"
+              },
+              {
+                "count": 1,
+                "id": "C3-09"
+              },
+              {
+                "count": 1,
+                "id": "C3-10"
+              },
+              {
+                "count": 1,
+                "id": "C3-11"
+              },
+              {
+                "count": 1,
+                "id": "C3-12"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 582,
+                "last": false,
+                "visibility": "visible",
+                "width": 420,
+                "x": 13,
+                "y": 1043
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 574,
+                "last": true,
+                "visibility": "visible",
+                "width": 420,
+                "x": 463,
+                "y": 1043
+              }
+            ],
+            "className": "column_wrapper_2",
+            "columns": 2,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C2-01"
+              },
+              {
+                "count": 1,
+                "id": "C2-02"
+              },
+              {
+                "count": 1,
+                "id": "C2-03"
+              },
+              {
+                "count": 1,
+                "id": "C2-04"
+              },
+              {
+                "count": 1,
+                "id": "C2-05"
+              },
+              {
+                "count": 1,
+                "id": "C2-06"
+              },
+              {
+                "count": 1,
+                "id": "C2-07"
+              },
+              {
+                "count": 1,
+                "id": "C2-08"
+              },
+              {
+                "count": 1,
+                "id": "C2-09"
+              },
+              {
+                "count": 1,
+                "id": "C2-10"
+              },
+              {
+                "count": 1,
+                "id": "C2-11"
+              },
+              {
+                "count": 1,
+                "id": "C2-12"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "runtime": "83",
+        "pass": "first",
+        "ready": "complete",
+        "scripts": [
+          "jquery.js",
+          "global.js",
+          "modalwindow.js",
+          "notification_poller.js",
+          "ajax.js",
+          "columns.js",
+          "menu_popup.js",
+          "javascript.php",
+          "transitions.js",
+          "staff.js",
+          "button_commandr.js"
+        ],
+        "styles": [
+          "global.css",
+          "columns.css",
+          "adminzone.css",
+          "menu__dropdown.css",
+          "helper_panel.css",
+          "screen_actions.css",
+          "font_sizer.css"
+        ],
+        "title": "News Site",
+        "wrappers": [
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 746,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 13,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 738,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 273,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 672,
+                "last": true,
+                "visibility": "visible",
+                "width": 230,
+                "x": 533,
+                "y": 228
+              }
+            ],
+            "className": "column_wrapper",
+            "columns": 3,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C3-01"
+              },
+              {
+                "count": 1,
+                "id": "C3-02"
+              },
+              {
+                "count": 1,
+                "id": "C3-03"
+              },
+              {
+                "count": 1,
+                "id": "C3-04"
+              },
+              {
+                "count": 1,
+                "id": "C3-05"
+              },
+              {
+                "count": 1,
+                "id": "C3-06"
+              },
+              {
+                "count": 1,
+                "id": "C3-07"
+              },
+              {
+                "count": 1,
+                "id": "C3-08"
+              },
+              {
+                "count": 1,
+                "id": "C3-09"
+              },
+              {
+                "count": 1,
+                "id": "C3-10"
+              },
+              {
+                "count": 1,
+                "id": "C3-11"
+              },
+              {
+                "count": 1,
+                "id": "C3-12"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 582,
+                "last": false,
+                "visibility": "visible",
+                "width": 420,
+                "x": 13,
+                "y": 1043
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 574,
+                "last": true,
+                "visibility": "visible",
+                "width": 420,
+                "x": 463,
+                "y": 1043
+              }
+            ],
+            "className": "column_wrapper_2",
+            "columns": 2,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C2-01"
+              },
+              {
+                "count": 1,
+                "id": "C2-02"
+              },
+              {
+                "count": 1,
+                "id": "C2-03"
+              },
+              {
+                "count": 1,
+                "id": "C2-04"
+              },
+              {
+                "count": 1,
+                "id": "C2-05"
+              },
+              {
+                "count": 1,
+                "id": "C2-06"
+              },
+              {
+                "count": 1,
+                "id": "C2-07"
+              },
+              {
+                "count": 1,
+                "id": "C2-08"
+              },
+              {
+                "count": 1,
+                "id": "C2-09"
+              },
+              {
+                "count": 1,
+                "id": "C2-10"
+              },
+              {
+                "count": 1,
+                "id": "C2-11"
+              },
+              {
+                "count": 1,
+                "id": "C2-12"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "runtime": "83",
+        "pass": "refresh",
+        "ready": "complete",
+        "scripts": [
+          "jquery.js",
+          "global.js",
+          "modalwindow.js",
+          "notification_poller.js",
+          "ajax.js",
+          "columns.js",
+          "menu_popup.js",
+          "javascript.php",
+          "transitions.js",
+          "staff.js",
+          "button_commandr.js"
+        ],
+        "styles": [
+          "global.css",
+          "columns.css",
+          "adminzone.css",
+          "menu__dropdown.css",
+          "helper_panel.css",
+          "screen_actions.css",
+          "font_sizer.css"
+        ],
+        "title": "News Site",
+        "wrappers": [
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 746,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 13,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 738,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 273,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 672,
+                "last": true,
+                "visibility": "visible",
+                "width": 230,
+                "x": 533,
+                "y": 228
+              }
+            ],
+            "className": "column_wrapper",
+            "columns": 3,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C3-01"
+              },
+              {
+                "count": 1,
+                "id": "C3-02"
+              },
+              {
+                "count": 1,
+                "id": "C3-03"
+              },
+              {
+                "count": 1,
+                "id": "C3-04"
+              },
+              {
+                "count": 1,
+                "id": "C3-05"
+              },
+              {
+                "count": 1,
+                "id": "C3-06"
+              },
+              {
+                "count": 1,
+                "id": "C3-07"
+              },
+              {
+                "count": 1,
+                "id": "C3-08"
+              },
+              {
+                "count": 1,
+                "id": "C3-09"
+              },
+              {
+                "count": 1,
+                "id": "C3-10"
+              },
+              {
+                "count": 1,
+                "id": "C3-11"
+              },
+              {
+                "count": 1,
+                "id": "C3-12"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 582,
+                "last": false,
+                "visibility": "visible",
+                "width": 420,
+                "x": 13,
+                "y": 1043
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 574,
+                "last": true,
+                "visibility": "visible",
+                "width": 420,
+                "x": 463,
+                "y": 1043
+              }
+            ],
+            "className": "column_wrapper_2",
+            "columns": 2,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C2-01"
+              },
+              {
+                "count": 1,
+                "id": "C2-02"
+              },
+              {
+                "count": 1,
+                "id": "C2-03"
+              },
+              {
+                "count": 1,
+                "id": "C2-04"
+              },
+              {
+                "count": 1,
+                "id": "C2-05"
+              },
+              {
+                "count": 1,
+                "id": "C2-06"
+              },
+              {
+                "count": 1,
+                "id": "C2-07"
+              },
+              {
+                "count": 1,
+                "id": "C2-08"
+              },
+              {
+                "count": 1,
+                "id": "C2-09"
+              },
+              {
+                "count": 1,
+                "id": "C2-10"
+              },
+              {
+                "count": 1,
+                "id": "C2-11"
+              },
+              {
+                "count": 1,
+                "id": "C2-12"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "runtime": "84",
+        "pass": "first",
+        "ready": "complete",
+        "scripts": [
+          "jquery.js",
+          "global.js",
+          "modalwindow.js",
+          "notification_poller.js",
+          "ajax.js",
+          "columns.js",
+          "menu_popup.js",
+          "javascript.php",
+          "transitions.js",
+          "staff.js",
+          "button_commandr.js"
+        ],
+        "styles": [
+          "global.css",
+          "columns.css",
+          "adminzone.css",
+          "menu__dropdown.css",
+          "helper_panel.css",
+          "screen_actions.css",
+          "font_sizer.css"
+        ],
+        "title": "News Site",
+        "wrappers": [
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 746,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 13,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 738,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 273,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 672,
+                "last": true,
+                "visibility": "visible",
+                "width": 230,
+                "x": 533,
+                "y": 228
+              }
+            ],
+            "className": "column_wrapper",
+            "columns": 3,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C3-01"
+              },
+              {
+                "count": 1,
+                "id": "C3-02"
+              },
+              {
+                "count": 1,
+                "id": "C3-03"
+              },
+              {
+                "count": 1,
+                "id": "C3-04"
+              },
+              {
+                "count": 1,
+                "id": "C3-05"
+              },
+              {
+                "count": 1,
+                "id": "C3-06"
+              },
+              {
+                "count": 1,
+                "id": "C3-07"
+              },
+              {
+                "count": 1,
+                "id": "C3-08"
+              },
+              {
+                "count": 1,
+                "id": "C3-09"
+              },
+              {
+                "count": 1,
+                "id": "C3-10"
+              },
+              {
+                "count": 1,
+                "id": "C3-11"
+              },
+              {
+                "count": 1,
+                "id": "C3-12"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 582,
+                "last": false,
+                "visibility": "visible",
+                "width": 420,
+                "x": 13,
+                "y": 1043
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 574,
+                "last": true,
+                "visibility": "visible",
+                "width": 420,
+                "x": 463,
+                "y": 1043
+              }
+            ],
+            "className": "column_wrapper_2",
+            "columns": 2,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C2-01"
+              },
+              {
+                "count": 1,
+                "id": "C2-02"
+              },
+              {
+                "count": 1,
+                "id": "C2-03"
+              },
+              {
+                "count": 1,
+                "id": "C2-04"
+              },
+              {
+                "count": 1,
+                "id": "C2-05"
+              },
+              {
+                "count": 1,
+                "id": "C2-06"
+              },
+              {
+                "count": 1,
+                "id": "C2-07"
+              },
+              {
+                "count": 1,
+                "id": "C2-08"
+              },
+              {
+                "count": 1,
+                "id": "C2-09"
+              },
+              {
+                "count": 1,
+                "id": "C2-10"
+              },
+              {
+                "count": 1,
+                "id": "C2-11"
+              },
+              {
+                "count": 1,
+                "id": "C2-12"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "runtime": "84",
+        "pass": "refresh",
+        "ready": "complete",
+        "scripts": [
+          "jquery.js",
+          "global.js",
+          "modalwindow.js",
+          "notification_poller.js",
+          "ajax.js",
+          "columns.js",
+          "menu_popup.js",
+          "javascript.php",
+          "transitions.js",
+          "staff.js",
+          "button_commandr.js"
+        ],
+        "styles": [
+          "global.css",
+          "columns.css",
+          "adminzone.css",
+          "menu__dropdown.css",
+          "helper_panel.css",
+          "screen_actions.css",
+          "font_sizer.css"
+        ],
+        "title": "News Site",
+        "wrappers": [
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 746,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 13,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 738,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 273,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 672,
+                "last": true,
+                "visibility": "visible",
+                "width": 230,
+                "x": 533,
+                "y": 228
+              }
+            ],
+            "className": "column_wrapper",
+            "columns": 3,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C3-01"
+              },
+              {
+                "count": 1,
+                "id": "C3-02"
+              },
+              {
+                "count": 1,
+                "id": "C3-03"
+              },
+              {
+                "count": 1,
+                "id": "C3-04"
+              },
+              {
+                "count": 1,
+                "id": "C3-05"
+              },
+              {
+                "count": 1,
+                "id": "C3-06"
+              },
+              {
+                "count": 1,
+                "id": "C3-07"
+              },
+              {
+                "count": 1,
+                "id": "C3-08"
+              },
+              {
+                "count": 1,
+                "id": "C3-09"
+              },
+              {
+                "count": 1,
+                "id": "C3-10"
+              },
+              {
+                "count": 1,
+                "id": "C3-11"
+              },
+              {
+                "count": 1,
+                "id": "C3-12"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 582,
+                "last": false,
+                "visibility": "visible",
+                "width": 420,
+                "x": 13,
+                "y": 1043
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 574,
+                "last": true,
+                "visibility": "visible",
+                "width": 420,
+                "x": 463,
+                "y": 1043
+              }
+            ],
+            "className": "column_wrapper_2",
+            "columns": 2,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C2-01"
+              },
+              {
+                "count": 1,
+                "id": "C2-02"
+              },
+              {
+                "count": 1,
+                "id": "C2-03"
+              },
+              {
+                "count": 1,
+                "id": "C2-04"
+              },
+              {
+                "count": 1,
+                "id": "C2-05"
+              },
+              {
+                "count": 1,
+                "id": "C2-06"
+              },
+              {
+                "count": 1,
+                "id": "C2-07"
+              },
+              {
+                "count": 1,
+                "id": "C2-08"
+              },
+              {
+                "count": 1,
+                "id": "C2-09"
+              },
+              {
+                "count": 1,
+                "id": "C2-10"
+              },
+              {
+                "count": 1,
+                "id": "C2-11"
+              },
+              {
+                "count": 1,
+                "id": "C2-12"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "runtime": "85",
+        "pass": "first",
+        "ready": "complete",
+        "scripts": [
+          "jquery.js",
+          "global.js",
+          "modalwindow.js",
+          "notification_poller.js",
+          "ajax.js",
+          "columns.js",
+          "menu_popup.js",
+          "javascript.php",
+          "transitions.js",
+          "staff.js",
+          "button_commandr.js"
+        ],
+        "styles": [
+          "global.css",
+          "columns.css",
+          "adminzone.css",
+          "menu__dropdown.css",
+          "helper_panel.css",
+          "screen_actions.css",
+          "font_sizer.css"
+        ],
+        "title": "News Site",
+        "wrappers": [
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 746,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 13,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 738,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 273,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 672,
+                "last": true,
+                "visibility": "visible",
+                "width": 230,
+                "x": 533,
+                "y": 228
+              }
+            ],
+            "className": "column_wrapper",
+            "columns": 3,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C3-01"
+              },
+              {
+                "count": 1,
+                "id": "C3-02"
+              },
+              {
+                "count": 1,
+                "id": "C3-03"
+              },
+              {
+                "count": 1,
+                "id": "C3-04"
+              },
+              {
+                "count": 1,
+                "id": "C3-05"
+              },
+              {
+                "count": 1,
+                "id": "C3-06"
+              },
+              {
+                "count": 1,
+                "id": "C3-07"
+              },
+              {
+                "count": 1,
+                "id": "C3-08"
+              },
+              {
+                "count": 1,
+                "id": "C3-09"
+              },
+              {
+                "count": 1,
+                "id": "C3-10"
+              },
+              {
+                "count": 1,
+                "id": "C3-11"
+              },
+              {
+                "count": 1,
+                "id": "C3-12"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 582,
+                "last": false,
+                "visibility": "visible",
+                "width": 420,
+                "x": 13,
+                "y": 1043
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 574,
+                "last": true,
+                "visibility": "visible",
+                "width": 420,
+                "x": 463,
+                "y": 1043
+              }
+            ],
+            "className": "column_wrapper_2",
+            "columns": 2,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C2-01"
+              },
+              {
+                "count": 1,
+                "id": "C2-02"
+              },
+              {
+                "count": 1,
+                "id": "C2-03"
+              },
+              {
+                "count": 1,
+                "id": "C2-04"
+              },
+              {
+                "count": 1,
+                "id": "C2-05"
+              },
+              {
+                "count": 1,
+                "id": "C2-06"
+              },
+              {
+                "count": 1,
+                "id": "C2-07"
+              },
+              {
+                "count": 1,
+                "id": "C2-08"
+              },
+              {
+                "count": 1,
+                "id": "C2-09"
+              },
+              {
+                "count": 1,
+                "id": "C2-10"
+              },
+              {
+                "count": 1,
+                "id": "C2-11"
+              },
+              {
+                "count": 1,
+                "id": "C2-12"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "runtime": "85",
+        "pass": "refresh",
+        "ready": "complete",
+        "scripts": [
+          "jquery.js",
+          "global.js",
+          "modalwindow.js",
+          "notification_poller.js",
+          "ajax.js",
+          "columns.js",
+          "menu_popup.js",
+          "javascript.php",
+          "transitions.js",
+          "staff.js",
+          "button_commandr.js"
+        ],
+        "styles": [
+          "global.css",
+          "columns.css",
+          "adminzone.css",
+          "menu__dropdown.css",
+          "helper_panel.css",
+          "screen_actions.css",
+          "font_sizer.css"
+        ],
+        "title": "News Site",
+        "wrappers": [
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 746,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 13,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 738,
+                "last": false,
+                "visibility": "visible",
+                "width": 230,
+                "x": 273,
+                "y": 228
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 672,
+                "last": true,
+                "visibility": "visible",
+                "width": 230,
+                "x": 533,
+                "y": 228
+              }
+            ],
+            "className": "column_wrapper",
+            "columns": 3,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C3-01"
+              },
+              {
+                "count": 1,
+                "id": "C3-02"
+              },
+              {
+                "count": 1,
+                "id": "C3-03"
+              },
+              {
+                "count": 1,
+                "id": "C3-04"
+              },
+              {
+                "count": 1,
+                "id": "C3-05"
+              },
+              {
+                "count": 1,
+                "id": "C3-06"
+              },
+              {
+                "count": 1,
+                "id": "C3-07"
+              },
+              {
+                "count": 1,
+                "id": "C3-08"
+              },
+              {
+                "count": 1,
+                "id": "C3-09"
+              },
+              {
+                "count": 1,
+                "id": "C3-10"
+              },
+              {
+                "count": 1,
+                "id": "C3-11"
+              },
+              {
+                "count": 1,
+                "id": "C3-12"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "display": "block",
+                "first": true,
+                "height": 582,
+                "last": false,
+                "visibility": "visible",
+                "width": 420,
+                "x": 13,
+                "y": 1043
+              },
+              {
+                "display": "block",
+                "first": false,
+                "height": 574,
+                "last": true,
+                "visibility": "visible",
+                "width": 420,
+                "x": 463,
+                "y": 1043
+              }
+            ],
+            "className": "column_wrapper_2",
+            "columns": 2,
+            "markers": [
+              {
+                "count": 1,
+                "id": "C2-01"
+              },
+              {
+                "count": 1,
+                "id": "C2-02"
+              },
+              {
+                "count": 1,
+                "id": "C2-03"
+              },
+              {
+                "count": 1,
+                "id": "C2-04"
+              },
+              {
+                "count": 1,
+                "id": "C2-05"
+              },
+              {
+                "count": 1,
+                "id": "C2-06"
+              },
+              {
+                "count": 1,
+                "id": "C2-07"
+              },
+              {
+                "count": 1,
+                "id": "C2-08"
+              },
+              {
+                "count": 1,
+                "id": "C2-09"
+              },
+              {
+                "count": 1,
+                "id": "C2-10"
+              },
+              {
+                "count": 1,
+                "id": "C2-11"
+              },
+              {
+                "count": 1,
+                "id": "C2-12"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "observation_count": 8,
+    "wrappers_observed": 16,
+    "visible_columns_observed": 40,
+    "marker_occurrences_verified": 192,
+    "method": "One private desktop administrator page, initial observation and normal refresh per PHP runtime. DOM-backed counts, computed visibility, dimensions and left-to-right coordinates. Native JS activated without browser injection.",
+    "checks": [
+      "Three columns for column_wrapper, two for column_wrapper_2",
+      "All12 unique markers per wrapper appear exactly once",
+      "All child columns display:block and visibility:visible with nonzero dimensions",
+      "Native jQuery script precedes Columns; Columns CSS linked",
+      "first/last classes and column x positions recorded"
+    ],
+    "matrix_navigation_timeouts": 0,
+    "setup_navigation_timeout": {
+      "page": "extended addon catalogue",
+      "observed": true,
+      "resolution": "Completed verified DOM read before selecting package; no duplicate install."
+    },
+    "captured_columns_specific_console_messages": [],
+    "console_scope": "Filtered captured error/warn messages only, not independent full-console/network acceptance.",
+    "read_only_observer": "await nodeRepl.write(await review.playwright.evaluate(() => {\nconst wrappers=Array.from(document.querySelectorAll('.column_wrapper,.column_wrapper_2')).map(w=>{\nconst columns=Array.from(w.children).filter(c=>c.classList.contains('column'));\nconst text=w.textContent||''; const prefix=w.classList.contains('column_wrapper_2')?'C2-':'C3-';\nreturn {className:w.className,columns:columns.length,markers:Array.from({length:12},(_,i)=>{const id=prefix+String(i+1).padStart(2,'0');return {id,count:text.split(id).length-1};}),children:columns.map(c=>{const r=c.getBoundingClientRect();const s=getComputedStyle(c);return {x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height),visibility:s.visibility,display:s.display,first:c.classList.contains('first'),last:c.classList.contains('last')};})};\n});\nreturn {title:document.querySelector('h1')?.textContent,ready:document.readyState,wrappers,scripts:Array.from(document.scripts).filter(s=>s.src).map(s=>new URL(s.src).pathname.split('/').pop()),styles:Array.from(document.querySelectorAll('link[rel=stylesheet]')).map(s=>new URL(s.href).pathname.split('/').pop())};\n}));"
+  },
+  "fixtures": {
+    "private_page": "adminzone/pages/comcode_custom/EN/w15_columns_1206.txt",
+    "page_sha256": "61df08d8b94ec0f03e409187bea6b55b21478dca74b71e3c045f6fd1af2f81fc",
+    "wrappers": 2,
+    "paragraphs_per_wrapper": 12,
+    "retained": true,
+    "public_grants": 0,
+    "real_user_content_edits": 0,
+    "new_payment_or_point_operations": 0,
+    "deletions": 0,
+    "notes": "Native Comcode compilation/cache and ordinary addon-registration bookkeeping only; no whole-database equality claim."
+  },
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "growth": 456,
+      "lines": 2,
+      "php_diagnostics": 0,
+      "apache_codes": [
+        "AH02454",
+        "AH01079"
+      ]
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostics": 0,
+      "apache_codes": []
+    }
+  },
+  "log_window": {
+    "start_epoch": 1796598029.0446107,
+    "end_epoch": 1796598411.9770186
+  },
+  "log_notes": "Private root raw increments retained. All seven inode/offset intervals complete. One AH02454/AH01079 backend switch pair and FPM lifecycle notices separate from PHP diagnostics.",
+  "restoration": {
+    "php": "8.2.36",
+    "site_closed": "1",
+    "bantr_pause": "2147483647",
+    "timer": "inactive",
+    "guarded_files_match_alpha27": 7,
+    "cache_originals_match_alpha27": 3
+  },
+  "production_changes": 0,
+  "new_core_or_hub_release": false,
+  "publication": "Existing alpha101 four-payload package unchanged; Hub104/4772 and118-hook inventory unchanged.",
+  "limitations": [
+    "One desktop administrator theme/viewport only; no public guest, ordinary-login, mobile/responsive/resize, RTL, multiple same-class wrappers, protected form/image/overflow/explicit-break configurations or cross-browser acceptance.",
+    "Unique marker preservation is checked, not a byte-for-byte post-columnisation text equivalence proof; plugin continuation dashes are retained.",
+    "No independent HTTP cache/network-status/invalidation or every-site-page/startup performance acceptance.",
+    "No full security/dependency vulnerability, CSRF, uninstall or backup restore audit. No new apparent security finding demonstrated in bounded ordinary-content paths.",
+    "Production #261 still open; test transport workaround is not a fix."
+  ],
+  "pending": [
+    "Core260/Bantr113 consolidated release and installed retest",
+    "Commandr261",
+    "Charity262/height123",
+    "OverallW15/R05/R06/W16"
+  ],
+  "next_installed_workflow": "comcode_flip_tag (confirm current ledger/issue)"
+}

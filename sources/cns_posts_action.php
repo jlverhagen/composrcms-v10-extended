@@ -378,8 +378,7 @@ function cns_make_post($topic_id, $title, $post, $skip_sig = 0, $is_starter = fa
                     array('side_cns_private_topics', null),
                     array('_new_pp', null),
                     array('_get_pts', null),
-                    $with
-                ));
+                ), null, $with);
             }
         }
 

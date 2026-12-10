@@ -1,0 +1,738 @@
+{
+  "start_epoch": 1796842433.1569736,
+  "end_epoch": 1796843121.5500162,
+  "backup_bytes": 2013558,
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 17881,
+      "end_offset": 21684,
+      "bytes": 3803,
+      "lines": 20,
+      "php_diagnostic_lines": 20,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 24047,
+      "end_offset": 27085,
+      "bytes": 3038,
+      "lines": 14,
+      "php_diagnostic_lines": 0,
+      "apache_codes": [
+        "AH01079",
+        "AH02454"
+      ]
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 25162,
+      "end_offset": 25732,
+      "bytes": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 26127,
+      "end_offset": 26697,
+      "bytes": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 25136,
+      "end_offset": 25706,
+      "bytes": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 24566,
+      "end_offset": 25136,
+      "bytes": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    }
+  },
+  "payloads": {
+    "sources_custom/points2.php": true,
+    "sources_custom/hooks/systems/addon_registry/mentorr.php": true,
+    "sources_custom/hooks/systems/upon_query/add_mentor.php": true,
+    "sources_custom/hooks/systems/config/mentor_usergroup.php": true,
+    "lang_custom/EN/mentorr.ini": true
+  },
+  "extra_guards": {
+    "uploads/filedump/.htaccess": true,
+    "uploads/filedump/index.html": true,
+    "sources/forum/cns.php": true
+  },
+  "protected": {
+    "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+    "sources_custom/extended_addon_catalogue.php": true,
+    "sources_custom/extended_catalogue_high_water.php": true,
+    "sources_custom/extended_manifest_verify.php": true,
+    "sources_custom/extended_registry_trust.php": true,
+    "sources_custom/extended_addon_browser.php": true,
+    "sources_custom/extended_registry_admin_review.php": true,
+    "sources/cns_posts_action.php": true,
+    "sources/cns_topics_action.php": true,
+    "sources/cns_topicview.php": true
+  },
+  "whitelist_preserved": true,
+  "retained_fixtures": {
+    "adminzone/pages/comcode_custom/EN/w15_browser_detect_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_product_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_power_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_guard_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_main_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_side_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_columns_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_flip_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_whitelist_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_tutorials_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_directory_private_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_carousel_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_missing_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_1209.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_events_1209.txt": true,
+    "adminzone/pages/minimodules_custom/w15_ad_success_probe.php": true,
+    "data_custom/w15_carousel_1207/file.txt": true,
+    "data_custom/w15_carousel_1207/index.html": true,
+    "data_custom/w15_carousel_1207/first.png": true,
+    "data_custom/w15_carousel_1207/second.png": true,
+    "imports/addons/w15_ad_success_1128.tar": true,
+    "imports/addons/w15_activity_feed_1128.tar": true,
+    "pages/comcode_custom/EN/w15_tag_cloud.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters.txt": true,
+    "pages/comcode_custom/EN/w15_tag_permissions_compare.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters_max.txt": true,
+    "pages/comcode_custom/EN/w15_directory_public_1207.txt": true,
+    "pages/comcode_custom/EN/w15_idolisr_1208.txt": true,
+    "pages/comcode_custom/EN/w15_iotds_1208.txt": true,
+    "pages/comcode_custom/EN/w15_jestr_1208.txt": true,
+    "pages/comcode_custom/ES/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_ta_1208.txt": true,
+    "uploads/filedump/w15_bankr_1205/file2.txt": true,
+    "uploads/filedump/w15_bankr_1205/file10 & notes.txt": true,
+    "uploads/filedump/w15_bankr_1205/index.html": true,
+    "uploads/filedump/w15_bankr_1205/.htaccess": true,
+    "uploads/filedump/w15_bankr_1205/nested/report #?.txt": true,
+    "uploads/filedump/w15_bankr_1205/nested/index.html": true,
+    "uploads/filedump/w15_bankr_1205/nested/.htaccess": true,
+    "uploads/website_specific/w15_mediaelement_1209/blue.webm": true,
+    "uploads/website_specific/w15_mediaelement_1209/poster.png": true,
+    "uploads/website_specific/w15_mediaelement_1209/silence.mp3": true,
+    "uploads/iotds_addon/w15_iotds_1208.png": true,
+    "w15_directory_protect_1207/public0.txt": true,
+    "w15_directory_protect_1207/public1.txt": true,
+    "w15_directory_protect_1207/public2.txt": true,
+    "w15_directory_protect_1207/public3.txt": true,
+    "w15_directory_protect_1207/public4.txt": true,
+    "w15_directory_protect_1207/public5.txt": true,
+    "w15_directory_protect_1207/clip.bin": true,
+    "w15_directory_protect_1207/private.txt": true,
+    "w15_directory_protect_1207/orphan.txt": true,
+    "w15_directory_protect_1207/.htaccess": true
+  },
+  "native": {
+    "82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "phase": "accept",
+      "checks": 45,
+      "all_passed": true,
+      "native_cases": 22,
+      "config_default_added": true,
+      "config_default": "Super-members",
+      "sha256": "8e2d6a711752cca5d4b8c88bb84cf37f71faf27fd723c01879ff0d72dbe86fba"
+    },
+    "83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "phase": "accept",
+      "checks": 45,
+      "all_passed": true,
+      "native_cases": 22,
+      "config_default_added": true,
+      "config_default": "Super-members",
+      "sha256": "5fb34e3b155c063402984982552afed1b0be943c13e00d32880b2ae0a544e3f4"
+    },
+    "84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "phase": "accept",
+      "checks": 45,
+      "all_passed": true,
+      "native_cases": 22,
+      "config_default_added": true,
+      "config_default": "Super-members",
+      "sha256": "627d2e8607dfa5b2d3fe8417431a1c270303660a7d911de5dbb128ed3688fb80"
+    },
+    "85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "phase": "accept",
+      "checks": 45,
+      "all_passed": true,
+      "native_cases": 22,
+      "config_default_added": true,
+      "config_default": "Super-members",
+      "sha256": "b43c2d499ce7cf2fdb3d34991bc416548e50e7e7d5011de22de42d27e72288c9"
+    }
+  },
+  "cli": {
+    "82": {
+      "exit": 0,
+      "result": {
+        "php": "8.2.36",
+        "checks": 1176,
+        "cases": 108,
+        "failures": [],
+        "limits": "Actual addon source and extracted actual Core Comcode/point_info/gift helper bodies; named DB/forum/config/language/points-field/topic/post/notification/promotion services. All effects captured in memory; SQL not executed. No real points/accounts/friendships/topics/messages, actual override loader/CMS/SQL/registration/expiry/permission/Tempcode/install/FPM/browser/security acceptance."
+      },
+      "stderr": "",
+      "syntax_count": 10,
+      "syntax_failures": 0
+    },
+    "83": {
+      "exit": 0,
+      "result": {
+        "php": "8.3.37",
+        "checks": 1176,
+        "cases": 108,
+        "failures": [],
+        "limits": "Actual addon source and extracted actual Core Comcode/point_info/gift helper bodies; named DB/forum/config/language/points-field/topic/post/notification/promotion services. All effects captured in memory; SQL not executed. No real points/accounts/friendships/topics/messages, actual override loader/CMS/SQL/registration/expiry/permission/Tempcode/install/FPM/browser/security acceptance."
+      },
+      "stderr": "",
+      "syntax_count": 10,
+      "syntax_failures": 0
+    },
+    "84": {
+      "exit": 0,
+      "result": {
+        "php": "8.4.28",
+        "checks": 1176,
+        "cases": 108,
+        "failures": [],
+        "limits": "Actual addon source and extracted actual Core Comcode/point_info/gift helper bodies; named DB/forum/config/language/points-field/topic/post/notification/promotion services. All effects captured in memory; SQL not executed. No real points/accounts/friendships/topics/messages, actual override loader/CMS/SQL/registration/expiry/permission/Tempcode/install/FPM/browser/security acceptance."
+      },
+      "stderr": "",
+      "syntax_count": 10,
+      "syntax_failures": 0
+    },
+    "85": {
+      "exit": 0,
+      "result": {
+        "php": "8.5.13",
+        "checks": 1176,
+        "cases": 108,
+        "failures": [],
+        "limits": "Actual addon source and extracted actual Core Comcode/point_info/gift helper bodies; named DB/forum/config/language/points-field/topic/post/notification/promotion services. All effects captured in memory; SQL not executed. No real points/accounts/friendships/topics/messages, actual override loader/CMS/SQL/registration/expiry/permission/Tempcode/install/FPM/browser/security acceptance."
+      },
+      "stderr": "",
+      "syntax_count": 10,
+      "syntax_failures": 0
+    }
+  },
+  "final": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "phase": "final",
+    "checks": {
+      "resting_site_language": true,
+      "paused_last_insult_time": true,
+      "paused_last_disastr_time": true,
+      "paused_last_downloads_followup_email_send": true,
+      "native_prerequisites": true,
+      "owned_member_identities": true,
+      "sql_backup_original_configuration_preserved": true,
+      "native_intro_default_only": true,
+      "native_intro_default_preserved": true,
+      "prior_data_before": true,
+      "native_addon_and_table": true,
+      "no_assignment_rows": true,
+      "native_config_contract": true,
+      "native_legacy_name_default": true,
+      "mentor_config_preserved": true,
+      "native_override_loader_source": true,
+      "native_optional_logging_signature": true,
+      "native_owned_guest_ids": true,
+      "zero_award_7_1": true,
+      "zero_award_7_0": true,
+      "zero_award_8_1": true,
+      "zero_award_8_0": true,
+      "zero_award_1_1": true,
+      "zero_award_1_0": true,
+      "guest_award_guard_-5_1": true,
+      "guest_award_guard_-5_0": true,
+      "guest_award_guard_7_1": true,
+      "guest_award_guard_7_0": true,
+      "direct_nonregistration_guard_0": true,
+      "direct_nonregistration_guard_1": true,
+      "direct_nonregistration_guard_2": true,
+      "direct_invalid_insert_id_0": true,
+      "direct_invalid_insert_id_1": true,
+      "direct_invalid_insert_id_2": true,
+      "direct_invalid_insert_id_3": true,
+      "direct_invalid_insert_id_4": true,
+      "direct_insert_id_not_requested": true,
+      "native_minikernel_guard": true,
+      "native_mass_import_guard": true,
+      "invalid_group_is_absent": true,
+      "native_invalid_group_no_assignment": true,
+      "normal_native_select": true,
+      "native_query_hook_discovery": true,
+      "no_assignments_after": true,
+      "prior_data_after": true
+    },
+    "native_cases": 22,
+    "snapshot_keys": 62,
+    "members": 8,
+    "config_default_added": true,
+    "config_default": "Super-members",
+    "native_intro_default_added": true,
+    "scope": "Installed native override loader/reflection, normal query hook discovery/SELECT and direct installed hook no-effect guards. Direct INSERT-shaped hook arguments are not executed SQL or real registration. No real point award/mentor assignment/friend/topic/message; reward/duration/eligibility/delivery/concurrency/full authorization remain #178."
+  },
+  "preflight": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "phase": "preflight",
+    "checks": {
+      "resting_site_language": true,
+      "paused_last_insult_time": true,
+      "paused_last_disastr_time": true,
+      "paused_last_downloads_followup_email_send": true,
+      "native_prerequisites": true,
+      "owned_member_identities": true,
+      "baseline_preflight_only": true,
+      "mentor_table_absent_before": true,
+      "prior_data_before": true
+    },
+    "snapshot_keys": 62,
+    "members": 8
+  },
+  "timer": "inactive",
+  "config_backup_comparison": {
+    "backup_config_rows": 413,
+    "current_config_rows": 415,
+    "removed_names": [],
+    "added_names": [
+      "intro_forum_id",
+      "mentor_usergroup"
+    ],
+    "changed_existing_fields": [],
+    "values_disclosed": false
+  },
+  "mentor_config_state": [
+    {
+      "c_name": "mentor_usergroup",
+      "c_set": 0,
+      "c_value": "Super-members",
+      "c_value_trans": "",
+      "c_needs_dereference": 0
+    }
+  ],
+  "initial_reports": {
+    "initial-accept-php82.json": {
+      "sha256": "96d11e63be0c99e27b853c0fc93221fbad1b241aa19b9a088a296d996749dd6a",
+      "result": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "phase": "accept",
+        "checks": {
+          "resting_site_language": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "native_prerequisites": true,
+          "owned_member_identities": true,
+          "prior_data_before": true,
+          "native_addon_and_table": true,
+          "no_assignment_rows": true,
+          "native_config_contract": true,
+          "native_legacy_name_default": true,
+          "only_native_mentor_default_added": true,
+          "mentor_config_preserved": true,
+          "native_override_loader_source": true,
+          "native_optional_logging_signature": true,
+          "native_owned_guest_ids": true,
+          "zero_award_7_1": true,
+          "zero_award_7_0": true,
+          "zero_award_8_1": true,
+          "zero_award_8_0": true,
+          "zero_award_1_1": true,
+          "zero_award_1_0": true,
+          "guest_award_guard_-5_1": true,
+          "guest_award_guard_-5_0": true,
+          "guest_award_guard_7_1": true,
+          "guest_award_guard_7_0": true,
+          "direct_nonregistration_guard_0": true,
+          "direct_nonregistration_guard_1": true,
+          "direct_nonregistration_guard_2": true,
+          "direct_invalid_insert_id_0": true,
+          "direct_invalid_insert_id_1": true,
+          "direct_invalid_insert_id_2": true,
+          "direct_invalid_insert_id_3": true,
+          "direct_invalid_insert_id_4": true,
+          "direct_insert_id_not_requested": true,
+          "native_minikernel_guard": true,
+          "native_mass_import_guard": true,
+          "invalid_group_is_absent": true,
+          "native_invalid_group_no_assignment": true,
+          "normal_native_select": true,
+          "native_query_hook_discovery": true,
+          "no_assignments_after": true,
+          "prior_data_after": true
+        },
+        "native_cases": 22,
+        "snapshot_keys": 62,
+        "members": 8,
+        "config_default_added": true,
+        "config_default": "Super-members",
+        "scope": "Installed native override loader/reflection, normal query hook discovery/SELECT and direct installed hook no-effect guards. Direct INSERT-shaped hook arguments are not executed SQL or real registration. No real point award/mentor assignment/friend/topic/message; reward/duration/eligibility/delivery/concurrency/full authorization remain #178."
+      }
+    },
+    "initial-accept-php83.json": {
+      "sha256": "53c89e0b17894eaba7f1c50d542e014abb33b55b335b7ddc0bda06db3fa3570b",
+      "result": {
+        "php": "8.3.37",
+        "error": "RuntimeException",
+        "message": "Mentorr: prior_data_before",
+        "file": "/home/composr/w15-mentorr-live-20261209/mentorr-installed.php",
+        "line": 5
+      }
+    }
+  },
+  "core_chooser_isolated": {
+    "82": {
+      "published": {
+        "exit": 0,
+        "result": {
+          "php": "8.2.36",
+          "checks": 112,
+          "cases": 28,
+          "failures": [],
+          "source_sha256": "12916f19296cbfd523eaa55b12cf26146604ba63a29f685d86313d8804b4369f",
+          "scope": "Actual full Core choose_forum hook; named in-memory forum tree/SQL/access/XML services. No native CMS/MySQL/FPM/browser acceptance."
+        },
+        "stderr": ""
+      },
+      "candidate": {
+        "exit": 0,
+        "result": {
+          "php": "8.2.36",
+          "checks": 112,
+          "cases": 28,
+          "failures": [],
+          "source_sha256": "913be458f4cb69e1c5264cdfff01b1172801503f107dddf80c39f04294d5566f",
+          "scope": "Actual full Core choose_forum hook; named in-memory forum tree/SQL/access/XML services. No native CMS/MySQL/FPM/browser acceptance."
+        },
+        "stderr": ""
+      },
+      "syntax": [
+        {
+          "file": "choose_forum.php",
+          "exit": 0,
+          "stdout": "No syntax errors detected in /home/composr/w15-mentorr-live-20261209/choose_forum.php\n",
+          "stderr": ""
+        },
+        {
+          "file": "choose-forum-null-group-isolated.php",
+          "exit": 0,
+          "stdout": "No syntax errors detected in /home/composr/w15-mentorr-live-20261209/choose-forum-null-group-isolated.php\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "83": {
+      "published": {
+        "exit": 0,
+        "result": {
+          "php": "8.3.37",
+          "checks": 112,
+          "cases": 28,
+          "failures": [],
+          "source_sha256": "12916f19296cbfd523eaa55b12cf26146604ba63a29f685d86313d8804b4369f",
+          "scope": "Actual full Core choose_forum hook; named in-memory forum tree/SQL/access/XML services. No native CMS/MySQL/FPM/browser acceptance."
+        },
+        "stderr": ""
+      },
+      "candidate": {
+        "exit": 0,
+        "result": {
+          "php": "8.3.37",
+          "checks": 112,
+          "cases": 28,
+          "failures": [],
+          "source_sha256": "913be458f4cb69e1c5264cdfff01b1172801503f107dddf80c39f04294d5566f",
+          "scope": "Actual full Core choose_forum hook; named in-memory forum tree/SQL/access/XML services. No native CMS/MySQL/FPM/browser acceptance."
+        },
+        "stderr": ""
+      },
+      "syntax": [
+        {
+          "file": "choose_forum.php",
+          "exit": 0,
+          "stdout": "No syntax errors detected in /home/composr/w15-mentorr-live-20261209/choose_forum.php\n",
+          "stderr": ""
+        },
+        {
+          "file": "choose-forum-null-group-isolated.php",
+          "exit": 0,
+          "stdout": "No syntax errors detected in /home/composr/w15-mentorr-live-20261209/choose-forum-null-group-isolated.php\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "84": {
+      "published": {
+        "exit": 0,
+        "result": {
+          "php": "8.4.28",
+          "checks": 112,
+          "cases": 28,
+          "failures": [],
+          "source_sha256": "12916f19296cbfd523eaa55b12cf26146604ba63a29f685d86313d8804b4369f",
+          "scope": "Actual full Core choose_forum hook; named in-memory forum tree/SQL/access/XML services. No native CMS/MySQL/FPM/browser acceptance."
+        },
+        "stderr": ""
+      },
+      "candidate": {
+        "exit": 0,
+        "result": {
+          "php": "8.4.28",
+          "checks": 112,
+          "cases": 28,
+          "failures": [],
+          "source_sha256": "913be458f4cb69e1c5264cdfff01b1172801503f107dddf80c39f04294d5566f",
+          "scope": "Actual full Core choose_forum hook; named in-memory forum tree/SQL/access/XML services. No native CMS/MySQL/FPM/browser acceptance."
+        },
+        "stderr": ""
+      },
+      "syntax": [
+        {
+          "file": "choose_forum.php",
+          "exit": 0,
+          "stdout": "No syntax errors detected in /home/composr/w15-mentorr-live-20261209/choose_forum.php\n",
+          "stderr": ""
+        },
+        {
+          "file": "choose-forum-null-group-isolated.php",
+          "exit": 0,
+          "stdout": "No syntax errors detected in /home/composr/w15-mentorr-live-20261209/choose-forum-null-group-isolated.php\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "85": {
+      "published": {
+        "exit": 1,
+        "result": {
+          "php": "8.5.13",
+          "checks": 96,
+          "cases": 28,
+          "failures": [
+            {
+              "case": "{\"empty_key\":false,\"compound\":false,\"group\":null}",
+              "error": "ErrorException",
+              "message": "Using null as the key parameter for array_key_exists() is deprecated, use an empty string instead"
+            },
+            {
+              "case": "{\"empty_key\":false,\"compound\":true,\"group\":null}",
+              "error": "ErrorException",
+              "message": "Using null as the key parameter for array_key_exists() is deprecated, use an empty string instead"
+            },
+            {
+              "case": "{\"empty_key\":true,\"compound\":false,\"group\":null}",
+              "error": "ErrorException",
+              "message": "Using null as the key parameter for array_key_exists() is deprecated, use an empty string instead"
+            },
+            {
+              "case": "{\"empty_key\":true,\"compound\":true,\"group\":null}",
+              "error": "ErrorException",
+              "message": "Using null as the key parameter for array_key_exists() is deprecated, use an empty string instead"
+            }
+          ],
+          "source_sha256": "12916f19296cbfd523eaa55b12cf26146604ba63a29f685d86313d8804b4369f",
+          "scope": "Actual full Core choose_forum hook; named in-memory forum tree/SQL/access/XML services. No native CMS/MySQL/FPM/browser acceptance."
+        },
+        "stderr": ""
+      },
+      "candidate": {
+        "exit": 0,
+        "result": {
+          "php": "8.5.13",
+          "checks": 112,
+          "cases": 28,
+          "failures": [],
+          "source_sha256": "913be458f4cb69e1c5264cdfff01b1172801503f107dddf80c39f04294d5566f",
+          "scope": "Actual full Core choose_forum hook; named in-memory forum tree/SQL/access/XML services. No native CMS/MySQL/FPM/browser acceptance."
+        },
+        "stderr": ""
+      },
+      "syntax": [
+        {
+          "file": "choose_forum.php",
+          "exit": 0,
+          "stdout": "No syntax errors detected in /home/composr/w15-mentorr-live-20261209/choose_forum.php\n",
+          "stderr": ""
+        },
+        {
+          "file": "choose-forum-null-group-isolated.php",
+          "exit": 0,
+          "stdout": "No syntax errors detected in /home/composr/w15-mentorr-live-20261209/choose-forum-null-group-isolated.php\n",
+          "stderr": ""
+        }
+      ]
+    }
+  },
+  "core_chooser_live_original_preserved": true,
+  "probe_hashes": {
+    "mentorr-installed.php": "a300606cad3d6451940de6fc9caa58a435fd72a7a3f6ed9a96895e7e40ca713c",
+    "mentorr-installed-commandr.php": "70d09d50a199d4bfb2f9e7f55bbbc19691f05baa2b64fe2563de1fd5cd265d4f"
+  },
+  "browser": [
+    {
+      "php": "8.2.36",
+      "selector": {
+        "name": "mentor_usergroup",
+        "options": 10,
+        "selected": [
+          {
+            "label": "Super-members",
+            "value": "4"
+          }
+        ],
+        "value": "4"
+      },
+      "submitted": false
+    },
+    {
+      "php": "8.3.37",
+      "selector": {
+        "name": "mentor_usergroup",
+        "options": 10,
+        "selected": [
+          {
+            "label": "Super-members",
+            "value": "4"
+          }
+        ],
+        "value": "4"
+      },
+      "submitted": false
+    },
+    {
+      "php": "8.4.28",
+      "selector": {
+        "name": "mentor_usergroup",
+        "options": 10,
+        "selected": [
+          {
+            "label": "Super-members",
+            "value": "4"
+          }
+        ],
+        "value": "4"
+      },
+      "submitted": false
+    },
+    {
+      "php": "8.5.13",
+      "selector": {
+        "name": "mentor_usergroup",
+        "options": 10,
+        "selected": [
+          {
+            "label": "Super-members",
+            "value": "4"
+          }
+        ],
+        "value": "4"
+      },
+      "submitted": false
+    }
+  ],
+  "addon": "mentorr",
+  "date": "2026-12-09",
+  "issue": 179,
+  "functional_followup": 178,
+  "core_chooser_issue": 265,
+  "source_checkpoint": "a94d691410b835eb9efb844ebce4c821b24861cb",
+  "status": "bounded_native_no_award_no_assignment_pass_core_chooser_265_pending_release_retest",
+  "native_matrix_checks": 180,
+  "native_matrix_cases": 88,
+  "native_preflight_checks": 9,
+  "native_final_restoration_checks": 45,
+  "isolated_assertions": 4704,
+  "isolated_cases": 432,
+  "syntax_checks": 40,
+  "core_chooser_candidate_isolated_assertions": 448,
+  "core_chooser_candidate_isolated_cases": 112,
+  "core_chooser_candidate_syntax_checks": 8,
+  "addon_payload_changes": 0,
+  "core_source_candidates": 1,
+  "live_core_changes": 0,
+  "hub_changes": 0,
+  "releases": 0,
+  "next_addon": "meta_toolkit",
+  "log_review": {
+    "cms": "20 lines/3803 bytes: 19 known External DB Login PHP85 null-offset deprecations at sources_custom/external_db.php:74 (#152); one new shared Core choose_forum.php:77 null array_key_exists key deprecation (#265).",
+    "site_php": "No growth",
+    "apache": "14 lines/3038 bytes, seven AH02454/AH01079 switch pairs.",
+    "fpm": "Four complete 10-line/570-byte lifecycle NOTICE windows."
+  },
+  "limitations": "Native actual loader/reflection/query hook discovery/normal SQL SELECT, no-award system gifts to owned members7/8 and Guest, direct hook no-effect guards only. INSERT-shaped hook argument never executed as SQL; no actual registration, assignment/friend/private-topic creation/point movement/delivery/promotion/duration/concurrency/full authorization acceptance. Real config form viewed on four runtimes, never submitted. Isolated fixture services remain distinct.",
+  "initial_results": "Original PHP82 43-check pass and first PHP83 preservation stop retained/excluded. Actual config page lazily initialized intro_forum_id plus mentor_usergroup; independent private SQL-backup parser proves all 413 original rows/fields unchanged, zero removals, exactly those two additions. Both native defaults retained separately. Core chooser initial fixture used wrong class name and exited255 before cases; all eight initial reports and script retained/excluded. Corrected baseline reproduces four PHP85 null-group failures; candidate passes all four runtimes. No candidate installed."
+}

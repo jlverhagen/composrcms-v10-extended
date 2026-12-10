@@ -1,0 +1,1005 @@
+{
+  "addon": "custom_ratings",
+  "issue": 139,
+  "functional_followup": 140,
+  "date": "2026-12-07",
+  "core_base": "b7941d1b0267b6c2f2d1eb4ec56d4aa08539270e",
+  "hub_base": "336a2a2d3b789ac1eb538f22f299b1f47a52fd6f",
+  "status": "installed_loader_limitation_confirmed_conditional_native_consumer_php_pass",
+  "installation": {
+    "source": "Signed extended-github-pilot native stock install",
+    "payloads": 2,
+    "all_match_reviewed_source": true,
+    "preexisting_payloads": 0,
+    "backup_bytes": 1633395,
+    "backup": "Readable supported Virtualmin MySQL backup retained privately"
+  },
+  "counts": {
+    "runtime_checks_per_php": 117,
+    "runtime_checks_total": 468,
+    "separate_preparation_checks": 3,
+    "native_template_cases_per_runtime": 18,
+    "native_template_cases_total": 72,
+    "production_syntax_passes": 12,
+    "probe_syntax_passes": 8,
+    "browser_static_preview_observations": 4,
+    "local_rating_image_observations": 16
+  },
+  "loader_finding": {
+    "confirmed_on_all_four_runtimes": true,
+    "override_function": "sources_custom/feedback.php::init__feedback",
+    "stock_initializer_chained": true,
+    "ratings_structure_after_loader": [],
+    "reviews_structure_after_loader": [],
+    "issue_140_fixed": false,
+    "explicit_request_configuration": "The native consumer tests temporarily assign the packaged demo configuration to request globals, then restore them. This is a test workaround and does not establish automatic addon initialization."
+  },
+  "scope": [
+    "Actual installed override/native loader and stock initializer linkage, empty structure reset confirmed under strict PHP on all runtimes",
+    "Untransformed native rating SQL/already-rated/cache/Tempcode helpers; default fallback and null-template cache path",
+    "Eighteen conditional configured-consumer cases/runtime: catalogues__links/images/news, empty/populated SQL, null/form/static templates and warm cache equality",
+    "Three private virtual-resource seed rows owned by fixture actor7: images/news/catalogues rating8, no actual rating submission or content association",
+    "Four retained adminzone Comcode pages contain captured static previews, explicit #140 limitation label and no submission forms",
+    "Before/after unrelated rating rows hash unchanged"
+  ],
+  "limitations": [
+    "#140 remains unresolved; advertised custom-rating/review initialization does not work through the normal loader. Conditional consumer passes are PHP compatibility evidence only.",
+    "Browser pages show captured static native output, not live addon configuration/controllers/form submissions. No rating/review POST, notification/points/real content effects.",
+    "No criteria-specific scoring correctness, live review integration, full application consumer, ordinary-login/guest/security/CSRF/concurrency, uninstall or restore rehearsal.",
+    "Native strict error handler starts after CMS bootstrap. No renamed/extracted production functions, SQL/authorization/translation/Tempcode service adapters used.",
+    "Early XML/CSP test transport does not fix production Commandr #261.",
+    "One read-only browser inspection used a main element selector while the page uses role=main; failed read retained conceptually, corrected before acceptance. No navigation timeout or server failure.",
+    "Private Python metrics collector emitted a SyntaxWarning for missing whitespace before for in its final print expression; metrics collection completed. This was not a PHP diagnostic.",
+    "No new apparent security finding or production source fix established; demo retained without exclusion."
+  ],
+  "publication_correction": {
+    "supersedes_prior_no_hub_release_statements": true,
+    "cause": "Hub known_limitations-only commit336a2a2 triggered existing main manifest push workflow",
+    "run_id": 47775641025,
+    "run_number": 103,
+    "conclusion": "success",
+    "tag": "addons-2026.12.1-alpha.103",
+    "reviewed_core_pin": "97dd2cdcc480c1c53df55d5f7104a89a61359fb7",
+    "content_oop_fix_included": false,
+    "feed_activation": "Not established by unsigned release/Git tag; do not infer trusted feed changes.",
+    "followup": "jlverhagen/composrcms-v10-extended-hub#119",
+    "future": "Avoid limitation-only Hub main manifest updates; batch source/selection publication. No Hub repo mutation in this Custom Ratings batch."
+  },
+  "browser_observations": [
+    {
+      "php_family": "82",
+      "forms": 0,
+      "labels": [
+        {
+          "label": "General",
+          "present": true
+        },
+        {
+          "label": "Scenery",
+          "present": true
+        },
+        {
+          "label": "Quality",
+          "present": true
+        },
+        {
+          "label": "Artiness",
+          "present": true
+        }
+      ],
+      "limitation_text": true,
+      "rating_images": [
+        {
+          "complete": true,
+          "width": 14
+        },
+        {
+          "complete": true,
+          "width": 14
+        },
+        {
+          "complete": true,
+          "width": 14
+        },
+        {
+          "complete": true,
+          "width": 14
+        }
+      ],
+      "title": "W15 private Custom Ratings PHP 8.2 – News Site",
+      "visible": true
+    },
+    {
+      "php_family": "83",
+      "forms": 0,
+      "labels": [
+        {
+          "label": "General",
+          "present": true
+        },
+        {
+          "label": "Scenery",
+          "present": true
+        },
+        {
+          "label": "Quality",
+          "present": true
+        },
+        {
+          "label": "Artiness",
+          "present": true
+        }
+      ],
+      "limitation_text": true,
+      "rating_images": [
+        {
+          "complete": true,
+          "width": 14
+        },
+        {
+          "complete": true,
+          "width": 14
+        },
+        {
+          "complete": true,
+          "width": 14
+        },
+        {
+          "complete": true,
+          "width": 14
+        }
+      ],
+      "title": "W15 private Custom Ratings PHP 8.3 – News Site",
+      "visible": true
+    },
+    {
+      "php_family": "84",
+      "forms": 0,
+      "labels": [
+        {
+          "label": "General",
+          "present": true
+        },
+        {
+          "label": "Scenery",
+          "present": true
+        },
+        {
+          "label": "Quality",
+          "present": true
+        },
+        {
+          "label": "Artiness",
+          "present": true
+        }
+      ],
+      "limitation_text": true,
+      "rating_images": [
+        {
+          "complete": true,
+          "width": 14
+        },
+        {
+          "complete": true,
+          "width": 14
+        },
+        {
+          "complete": true,
+          "width": 14
+        },
+        {
+          "complete": true,
+          "width": 14
+        }
+      ],
+      "title": "W15 private Custom Ratings PHP 8.4 – News Site",
+      "visible": true
+    },
+    {
+      "php_family": "85",
+      "forms": 0,
+      "labels": [
+        {
+          "label": "General",
+          "present": true
+        },
+        {
+          "label": "Scenery",
+          "present": true
+        },
+        {
+          "label": "Quality",
+          "present": true
+        },
+        {
+          "label": "Artiness",
+          "present": true
+        }
+      ],
+      "limitation_text": true,
+      "rating_images": [
+        {
+          "complete": true,
+          "width": 14
+        },
+        {
+          "complete": true,
+          "width": 14
+        },
+        {
+          "complete": true,
+          "width": 14
+        },
+        {
+          "complete": true,
+          "width": 14
+        }
+      ],
+      "title": "W15 private Custom Ratings PHP 8.5 – News Site",
+      "visible": true
+    }
+  ],
+  "live_final": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "closed": "1",
+    "bantr_pause": "2147483647",
+    "ratings": [],
+    "reviews": [],
+    "fixtures_retained": true
+  },
+  "reports": {
+    "run-php82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "addon_registered": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "rating_enabled": true,
+        "whitelist_preserved": true,
+        "actual_override_loaded": true,
+        "stock_initializer_chained": true,
+        "loader_reset_ratings_140": true,
+        "loader_reset_reviews_140": true,
+        "new_owned_rating_images": true,
+        "new_owned_rating_news": true,
+        "new_owned_rating_catalogues": true,
+        "unrelated_ratings_before": true,
+        "default_fallback_single_criterion": true,
+        "native_null_template_default": true,
+        "native_array_catalogues__links_0_0": true,
+        "native_template_catalogues__links_0_0": true,
+        "native_sql_populated_catalogues__links_0_0": true,
+        "request_config_criteria_catalogues__links_0_0": true,
+        "native_null_template_catalogues__links_0_0": true,
+        "warm_cache_catalogues__links_0_0": true,
+        "native_array_catalogues__links_0_1": true,
+        "native_template_catalogues__links_0_1": true,
+        "native_sql_populated_catalogues__links_0_1": true,
+        "request_config_criteria_catalogues__links_0_1": true,
+        "warm_cache_catalogues__links_0_1": true,
+        "native_array_catalogues__links_0_2": true,
+        "native_template_catalogues__links_0_2": true,
+        "native_sql_populated_catalogues__links_0_2": true,
+        "request_config_criteria_catalogues__links_0_2": true,
+        "warm_cache_catalogues__links_0_2": true,
+        "native_array_catalogues__links_1_0": true,
+        "native_template_catalogues__links_1_0": true,
+        "native_sql_populated_catalogues__links_1_0": true,
+        "request_config_criteria_catalogues__links_1_0": true,
+        "native_null_template_catalogues__links_1_0": true,
+        "warm_cache_catalogues__links_1_0": true,
+        "native_array_catalogues__links_1_1": true,
+        "native_template_catalogues__links_1_1": true,
+        "native_sql_populated_catalogues__links_1_1": true,
+        "request_config_criteria_catalogues__links_1_1": true,
+        "warm_cache_catalogues__links_1_1": true,
+        "native_array_catalogues__links_1_2": true,
+        "native_template_catalogues__links_1_2": true,
+        "native_sql_populated_catalogues__links_1_2": true,
+        "request_config_criteria_catalogues__links_1_2": true,
+        "warm_cache_catalogues__links_1_2": true,
+        "native_array_images_0_0": true,
+        "native_template_images_0_0": true,
+        "native_sql_populated_images_0_0": true,
+        "request_config_criteria_images_0_0": true,
+        "native_null_template_images_0_0": true,
+        "warm_cache_images_0_0": true,
+        "native_array_images_0_1": true,
+        "native_template_images_0_1": true,
+        "native_sql_populated_images_0_1": true,
+        "request_config_criteria_images_0_1": true,
+        "warm_cache_images_0_1": true,
+        "native_array_images_0_2": true,
+        "native_template_images_0_2": true,
+        "native_sql_populated_images_0_2": true,
+        "request_config_criteria_images_0_2": true,
+        "warm_cache_images_0_2": true,
+        "native_array_images_1_0": true,
+        "native_template_images_1_0": true,
+        "native_sql_populated_images_1_0": true,
+        "request_config_criteria_images_1_0": true,
+        "native_null_template_images_1_0": true,
+        "warm_cache_images_1_0": true,
+        "native_array_images_1_1": true,
+        "native_template_images_1_1": true,
+        "native_sql_populated_images_1_1": true,
+        "request_config_criteria_images_1_1": true,
+        "warm_cache_images_1_1": true,
+        "native_array_images_1_2": true,
+        "native_template_images_1_2": true,
+        "native_sql_populated_images_1_2": true,
+        "request_config_criteria_images_1_2": true,
+        "warm_cache_images_1_2": true,
+        "native_array_news_0_0": true,
+        "native_template_news_0_0": true,
+        "native_sql_populated_news_0_0": true,
+        "request_config_criteria_news_0_0": true,
+        "native_null_template_news_0_0": true,
+        "warm_cache_news_0_0": true,
+        "native_array_news_0_1": true,
+        "native_template_news_0_1": true,
+        "native_sql_populated_news_0_1": true,
+        "request_config_criteria_news_0_1": true,
+        "warm_cache_news_0_1": true,
+        "native_array_news_0_2": true,
+        "native_template_news_0_2": true,
+        "native_sql_populated_news_0_2": true,
+        "request_config_criteria_news_0_2": true,
+        "warm_cache_news_0_2": true,
+        "native_array_news_1_0": true,
+        "native_template_news_1_0": true,
+        "native_sql_populated_news_1_0": true,
+        "request_config_criteria_news_1_0": true,
+        "native_null_template_news_1_0": true,
+        "warm_cache_news_1_0": true,
+        "native_array_news_1_1": true,
+        "native_template_news_1_1": true,
+        "native_sql_populated_news_1_1": true,
+        "request_config_criteria_news_1_1": true,
+        "warm_cache_news_1_1": true,
+        "native_array_news_1_2": true,
+        "native_template_news_1_2": true,
+        "native_sql_populated_news_1_2": true,
+        "request_config_criteria_news_1_2": true,
+        "warm_cache_news_1_2": true,
+        "native_configured_static_labels": true,
+        "static_preview_no_submission_form": true,
+        "owned_page_unique_or_exact": true,
+        "owned_static_preview_exact": true,
+        "request_config_restored": true,
+        "unrelated_ratings_after": true,
+        "owned_rating_preserved_images": true,
+        "owned_rating_preserved_news": true,
+        "owned_rating_preserved_catalogues": true
+      },
+      "native_cases": 18,
+      "loader_configuration_reset_140": true,
+      "explicit_request_configuration_workaround": true,
+      "owned_rating_rows": 3,
+      "page": "w15_custom_ratings_1207_php82",
+      "page_sha256": "d5aecfb1fbb2a914c77a41546b37f27dc3850468c763c827c522f17500f9b245",
+      "scope": "Actual installed override loader confirms #140. Native untransformed rating SQL/cache/Tempcode consumers run with separately labelled request-local configuration workaround. Three owned virtual-resource rating seed rows, no rating POST/review/points/notification action. Private browser page is a captured static preview, not addon initialization or controller acceptance."
+    },
+    "run-php83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "addon_registered": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "rating_enabled": true,
+        "whitelist_preserved": true,
+        "actual_override_loaded": true,
+        "stock_initializer_chained": true,
+        "loader_reset_ratings_140": true,
+        "loader_reset_reviews_140": true,
+        "unrelated_ratings_before": true,
+        "default_fallback_single_criterion": true,
+        "native_null_template_default": true,
+        "native_array_catalogues__links_0_0": true,
+        "native_template_catalogues__links_0_0": true,
+        "native_sql_populated_catalogues__links_0_0": true,
+        "request_config_criteria_catalogues__links_0_0": true,
+        "native_null_template_catalogues__links_0_0": true,
+        "warm_cache_catalogues__links_0_0": true,
+        "native_array_catalogues__links_0_1": true,
+        "native_template_catalogues__links_0_1": true,
+        "native_sql_populated_catalogues__links_0_1": true,
+        "request_config_criteria_catalogues__links_0_1": true,
+        "warm_cache_catalogues__links_0_1": true,
+        "native_array_catalogues__links_0_2": true,
+        "native_template_catalogues__links_0_2": true,
+        "native_sql_populated_catalogues__links_0_2": true,
+        "request_config_criteria_catalogues__links_0_2": true,
+        "warm_cache_catalogues__links_0_2": true,
+        "native_array_catalogues__links_1_0": true,
+        "native_template_catalogues__links_1_0": true,
+        "native_sql_populated_catalogues__links_1_0": true,
+        "request_config_criteria_catalogues__links_1_0": true,
+        "native_null_template_catalogues__links_1_0": true,
+        "warm_cache_catalogues__links_1_0": true,
+        "native_array_catalogues__links_1_1": true,
+        "native_template_catalogues__links_1_1": true,
+        "native_sql_populated_catalogues__links_1_1": true,
+        "request_config_criteria_catalogues__links_1_1": true,
+        "warm_cache_catalogues__links_1_1": true,
+        "native_array_catalogues__links_1_2": true,
+        "native_template_catalogues__links_1_2": true,
+        "native_sql_populated_catalogues__links_1_2": true,
+        "request_config_criteria_catalogues__links_1_2": true,
+        "warm_cache_catalogues__links_1_2": true,
+        "native_array_images_0_0": true,
+        "native_template_images_0_0": true,
+        "native_sql_populated_images_0_0": true,
+        "request_config_criteria_images_0_0": true,
+        "native_null_template_images_0_0": true,
+        "warm_cache_images_0_0": true,
+        "native_array_images_0_1": true,
+        "native_template_images_0_1": true,
+        "native_sql_populated_images_0_1": true,
+        "request_config_criteria_images_0_1": true,
+        "warm_cache_images_0_1": true,
+        "native_array_images_0_2": true,
+        "native_template_images_0_2": true,
+        "native_sql_populated_images_0_2": true,
+        "request_config_criteria_images_0_2": true,
+        "warm_cache_images_0_2": true,
+        "native_array_images_1_0": true,
+        "native_template_images_1_0": true,
+        "native_sql_populated_images_1_0": true,
+        "request_config_criteria_images_1_0": true,
+        "native_null_template_images_1_0": true,
+        "warm_cache_images_1_0": true,
+        "native_array_images_1_1": true,
+        "native_template_images_1_1": true,
+        "native_sql_populated_images_1_1": true,
+        "request_config_criteria_images_1_1": true,
+        "warm_cache_images_1_1": true,
+        "native_array_images_1_2": true,
+        "native_template_images_1_2": true,
+        "native_sql_populated_images_1_2": true,
+        "request_config_criteria_images_1_2": true,
+        "warm_cache_images_1_2": true,
+        "native_array_news_0_0": true,
+        "native_template_news_0_0": true,
+        "native_sql_populated_news_0_0": true,
+        "request_config_criteria_news_0_0": true,
+        "native_null_template_news_0_0": true,
+        "warm_cache_news_0_0": true,
+        "native_array_news_0_1": true,
+        "native_template_news_0_1": true,
+        "native_sql_populated_news_0_1": true,
+        "request_config_criteria_news_0_1": true,
+        "warm_cache_news_0_1": true,
+        "native_array_news_0_2": true,
+        "native_template_news_0_2": true,
+        "native_sql_populated_news_0_2": true,
+        "request_config_criteria_news_0_2": true,
+        "warm_cache_news_0_2": true,
+        "native_array_news_1_0": true,
+        "native_template_news_1_0": true,
+        "native_sql_populated_news_1_0": true,
+        "request_config_criteria_news_1_0": true,
+        "native_null_template_news_1_0": true,
+        "warm_cache_news_1_0": true,
+        "native_array_news_1_1": true,
+        "native_template_news_1_1": true,
+        "native_sql_populated_news_1_1": true,
+        "request_config_criteria_news_1_1": true,
+        "warm_cache_news_1_1": true,
+        "native_array_news_1_2": true,
+        "native_template_news_1_2": true,
+        "native_sql_populated_news_1_2": true,
+        "request_config_criteria_news_1_2": true,
+        "warm_cache_news_1_2": true,
+        "native_configured_static_labels": true,
+        "static_preview_no_submission_form": true,
+        "owned_page_unique_or_exact": true,
+        "owned_static_preview_exact": true,
+        "request_config_restored": true,
+        "unrelated_ratings_after": true,
+        "owned_rating_preserved_images": true,
+        "owned_rating_preserved_news": true,
+        "owned_rating_preserved_catalogues": true
+      },
+      "native_cases": 18,
+      "loader_configuration_reset_140": true,
+      "explicit_request_configuration_workaround": true,
+      "owned_rating_rows": 3,
+      "page": "w15_custom_ratings_1207_php83",
+      "page_sha256": "f1e31cbce2810f36cc6eee9c2c8d638fe947cf84a0779772b2bdbc565d81c020",
+      "scope": "Actual installed override loader confirms #140. Native untransformed rating SQL/cache/Tempcode consumers run with separately labelled request-local configuration workaround. Three owned virtual-resource rating seed rows, no rating POST/review/points/notification action. Private browser page is a captured static preview, not addon initialization or controller acceptance."
+    },
+    "run-php84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "addon_registered": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "rating_enabled": true,
+        "whitelist_preserved": true,
+        "actual_override_loaded": true,
+        "stock_initializer_chained": true,
+        "loader_reset_ratings_140": true,
+        "loader_reset_reviews_140": true,
+        "unrelated_ratings_before": true,
+        "default_fallback_single_criterion": true,
+        "native_null_template_default": true,
+        "native_array_catalogues__links_0_0": true,
+        "native_template_catalogues__links_0_0": true,
+        "native_sql_populated_catalogues__links_0_0": true,
+        "request_config_criteria_catalogues__links_0_0": true,
+        "native_null_template_catalogues__links_0_0": true,
+        "warm_cache_catalogues__links_0_0": true,
+        "native_array_catalogues__links_0_1": true,
+        "native_template_catalogues__links_0_1": true,
+        "native_sql_populated_catalogues__links_0_1": true,
+        "request_config_criteria_catalogues__links_0_1": true,
+        "warm_cache_catalogues__links_0_1": true,
+        "native_array_catalogues__links_0_2": true,
+        "native_template_catalogues__links_0_2": true,
+        "native_sql_populated_catalogues__links_0_2": true,
+        "request_config_criteria_catalogues__links_0_2": true,
+        "warm_cache_catalogues__links_0_2": true,
+        "native_array_catalogues__links_1_0": true,
+        "native_template_catalogues__links_1_0": true,
+        "native_sql_populated_catalogues__links_1_0": true,
+        "request_config_criteria_catalogues__links_1_0": true,
+        "native_null_template_catalogues__links_1_0": true,
+        "warm_cache_catalogues__links_1_0": true,
+        "native_array_catalogues__links_1_1": true,
+        "native_template_catalogues__links_1_1": true,
+        "native_sql_populated_catalogues__links_1_1": true,
+        "request_config_criteria_catalogues__links_1_1": true,
+        "warm_cache_catalogues__links_1_1": true,
+        "native_array_catalogues__links_1_2": true,
+        "native_template_catalogues__links_1_2": true,
+        "native_sql_populated_catalogues__links_1_2": true,
+        "request_config_criteria_catalogues__links_1_2": true,
+        "warm_cache_catalogues__links_1_2": true,
+        "native_array_images_0_0": true,
+        "native_template_images_0_0": true,
+        "native_sql_populated_images_0_0": true,
+        "request_config_criteria_images_0_0": true,
+        "native_null_template_images_0_0": true,
+        "warm_cache_images_0_0": true,
+        "native_array_images_0_1": true,
+        "native_template_images_0_1": true,
+        "native_sql_populated_images_0_1": true,
+        "request_config_criteria_images_0_1": true,
+        "warm_cache_images_0_1": true,
+        "native_array_images_0_2": true,
+        "native_template_images_0_2": true,
+        "native_sql_populated_images_0_2": true,
+        "request_config_criteria_images_0_2": true,
+        "warm_cache_images_0_2": true,
+        "native_array_images_1_0": true,
+        "native_template_images_1_0": true,
+        "native_sql_populated_images_1_0": true,
+        "request_config_criteria_images_1_0": true,
+        "native_null_template_images_1_0": true,
+        "warm_cache_images_1_0": true,
+        "native_array_images_1_1": true,
+        "native_template_images_1_1": true,
+        "native_sql_populated_images_1_1": true,
+        "request_config_criteria_images_1_1": true,
+        "warm_cache_images_1_1": true,
+        "native_array_images_1_2": true,
+        "native_template_images_1_2": true,
+        "native_sql_populated_images_1_2": true,
+        "request_config_criteria_images_1_2": true,
+        "warm_cache_images_1_2": true,
+        "native_array_news_0_0": true,
+        "native_template_news_0_0": true,
+        "native_sql_populated_news_0_0": true,
+        "request_config_criteria_news_0_0": true,
+        "native_null_template_news_0_0": true,
+        "warm_cache_news_0_0": true,
+        "native_array_news_0_1": true,
+        "native_template_news_0_1": true,
+        "native_sql_populated_news_0_1": true,
+        "request_config_criteria_news_0_1": true,
+        "warm_cache_news_0_1": true,
+        "native_array_news_0_2": true,
+        "native_template_news_0_2": true,
+        "native_sql_populated_news_0_2": true,
+        "request_config_criteria_news_0_2": true,
+        "warm_cache_news_0_2": true,
+        "native_array_news_1_0": true,
+        "native_template_news_1_0": true,
+        "native_sql_populated_news_1_0": true,
+        "request_config_criteria_news_1_0": true,
+        "native_null_template_news_1_0": true,
+        "warm_cache_news_1_0": true,
+        "native_array_news_1_1": true,
+        "native_template_news_1_1": true,
+        "native_sql_populated_news_1_1": true,
+        "request_config_criteria_news_1_1": true,
+        "warm_cache_news_1_1": true,
+        "native_array_news_1_2": true,
+        "native_template_news_1_2": true,
+        "native_sql_populated_news_1_2": true,
+        "request_config_criteria_news_1_2": true,
+        "warm_cache_news_1_2": true,
+        "native_configured_static_labels": true,
+        "static_preview_no_submission_form": true,
+        "owned_page_unique_or_exact": true,
+        "owned_static_preview_exact": true,
+        "request_config_restored": true,
+        "unrelated_ratings_after": true,
+        "owned_rating_preserved_images": true,
+        "owned_rating_preserved_news": true,
+        "owned_rating_preserved_catalogues": true
+      },
+      "native_cases": 18,
+      "loader_configuration_reset_140": true,
+      "explicit_request_configuration_workaround": true,
+      "owned_rating_rows": 3,
+      "page": "w15_custom_ratings_1207_php84",
+      "page_sha256": "3ee675be17d3bc0aabe962c33b5612f934c0197cf50b3e2790f1623300b6573e",
+      "scope": "Actual installed override loader confirms #140. Native untransformed rating SQL/cache/Tempcode consumers run with separately labelled request-local configuration workaround. Three owned virtual-resource rating seed rows, no rating POST/review/points/notification action. Private browser page is a captured static preview, not addon initialization or controller acceptance."
+    },
+    "run-php85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "addon_registered": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "rating_enabled": true,
+        "whitelist_preserved": true,
+        "actual_override_loaded": true,
+        "stock_initializer_chained": true,
+        "loader_reset_ratings_140": true,
+        "loader_reset_reviews_140": true,
+        "unrelated_ratings_before": true,
+        "default_fallback_single_criterion": true,
+        "native_null_template_default": true,
+        "native_array_catalogues__links_0_0": true,
+        "native_template_catalogues__links_0_0": true,
+        "native_sql_populated_catalogues__links_0_0": true,
+        "request_config_criteria_catalogues__links_0_0": true,
+        "native_null_template_catalogues__links_0_0": true,
+        "warm_cache_catalogues__links_0_0": true,
+        "native_array_catalogues__links_0_1": true,
+        "native_template_catalogues__links_0_1": true,
+        "native_sql_populated_catalogues__links_0_1": true,
+        "request_config_criteria_catalogues__links_0_1": true,
+        "warm_cache_catalogues__links_0_1": true,
+        "native_array_catalogues__links_0_2": true,
+        "native_template_catalogues__links_0_2": true,
+        "native_sql_populated_catalogues__links_0_2": true,
+        "request_config_criteria_catalogues__links_0_2": true,
+        "warm_cache_catalogues__links_0_2": true,
+        "native_array_catalogues__links_1_0": true,
+        "native_template_catalogues__links_1_0": true,
+        "native_sql_populated_catalogues__links_1_0": true,
+        "request_config_criteria_catalogues__links_1_0": true,
+        "native_null_template_catalogues__links_1_0": true,
+        "warm_cache_catalogues__links_1_0": true,
+        "native_array_catalogues__links_1_1": true,
+        "native_template_catalogues__links_1_1": true,
+        "native_sql_populated_catalogues__links_1_1": true,
+        "request_config_criteria_catalogues__links_1_1": true,
+        "warm_cache_catalogues__links_1_1": true,
+        "native_array_catalogues__links_1_2": true,
+        "native_template_catalogues__links_1_2": true,
+        "native_sql_populated_catalogues__links_1_2": true,
+        "request_config_criteria_catalogues__links_1_2": true,
+        "warm_cache_catalogues__links_1_2": true,
+        "native_array_images_0_0": true,
+        "native_template_images_0_0": true,
+        "native_sql_populated_images_0_0": true,
+        "request_config_criteria_images_0_0": true,
+        "native_null_template_images_0_0": true,
+        "warm_cache_images_0_0": true,
+        "native_array_images_0_1": true,
+        "native_template_images_0_1": true,
+        "native_sql_populated_images_0_1": true,
+        "request_config_criteria_images_0_1": true,
+        "warm_cache_images_0_1": true,
+        "native_array_images_0_2": true,
+        "native_template_images_0_2": true,
+        "native_sql_populated_images_0_2": true,
+        "request_config_criteria_images_0_2": true,
+        "warm_cache_images_0_2": true,
+        "native_array_images_1_0": true,
+        "native_template_images_1_0": true,
+        "native_sql_populated_images_1_0": true,
+        "request_config_criteria_images_1_0": true,
+        "native_null_template_images_1_0": true,
+        "warm_cache_images_1_0": true,
+        "native_array_images_1_1": true,
+        "native_template_images_1_1": true,
+        "native_sql_populated_images_1_1": true,
+        "request_config_criteria_images_1_1": true,
+        "warm_cache_images_1_1": true,
+        "native_array_images_1_2": true,
+        "native_template_images_1_2": true,
+        "native_sql_populated_images_1_2": true,
+        "request_config_criteria_images_1_2": true,
+        "warm_cache_images_1_2": true,
+        "native_array_news_0_0": true,
+        "native_template_news_0_0": true,
+        "native_sql_populated_news_0_0": true,
+        "request_config_criteria_news_0_0": true,
+        "native_null_template_news_0_0": true,
+        "warm_cache_news_0_0": true,
+        "native_array_news_0_1": true,
+        "native_template_news_0_1": true,
+        "native_sql_populated_news_0_1": true,
+        "request_config_criteria_news_0_1": true,
+        "warm_cache_news_0_1": true,
+        "native_array_news_0_2": true,
+        "native_template_news_0_2": true,
+        "native_sql_populated_news_0_2": true,
+        "request_config_criteria_news_0_2": true,
+        "warm_cache_news_0_2": true,
+        "native_array_news_1_0": true,
+        "native_template_news_1_0": true,
+        "native_sql_populated_news_1_0": true,
+        "request_config_criteria_news_1_0": true,
+        "native_null_template_news_1_0": true,
+        "warm_cache_news_1_0": true,
+        "native_array_news_1_1": true,
+        "native_template_news_1_1": true,
+        "native_sql_populated_news_1_1": true,
+        "request_config_criteria_news_1_1": true,
+        "warm_cache_news_1_1": true,
+        "native_array_news_1_2": true,
+        "native_template_news_1_2": true,
+        "native_sql_populated_news_1_2": true,
+        "request_config_criteria_news_1_2": true,
+        "warm_cache_news_1_2": true,
+        "native_configured_static_labels": true,
+        "static_preview_no_submission_form": true,
+        "owned_page_unique_or_exact": true,
+        "owned_static_preview_exact": true,
+        "request_config_restored": true,
+        "unrelated_ratings_after": true,
+        "owned_rating_preserved_images": true,
+        "owned_rating_preserved_news": true,
+        "owned_rating_preserved_catalogues": true
+      },
+      "native_cases": 18,
+      "loader_configuration_reset_140": true,
+      "explicit_request_configuration_workaround": true,
+      "owned_rating_rows": 3,
+      "page": "w15_custom_ratings_1207_php85",
+      "page_sha256": "962bce6f649b435415e78d3d6cc507c5d4df4c3649941b412ae2ee7e423ed048",
+      "scope": "Actual installed override loader confirms #140. Native untransformed rating SQL/cache/Tempcode consumers run with separately labelled request-local configuration workaround. Three owned virtual-resource rating seed rows, no rating POST/review/points/notification action. Private browser page is a captured static preview, not addon initialization or controller acceptance."
+    },
+    "audit-metrics": {
+      "start_epoch": 1796657492.8765094,
+      "end_epoch": 1796657984.9994102,
+      "preexisting_payloads": [],
+      "logs": {
+        "/home/composr/public_html/data_custom/errorlog.php": {
+          "complete": true,
+          "start_offset": 5392,
+          "end_offset": 5392,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/php_log": {
+          "complete": true,
+          "start_offset": 0,
+          "end_offset": 0,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/error_log": {
+          "complete": true,
+          "start_offset": 9628,
+          "end_offset": 10099,
+          "growth": 471,
+          "lines": 2,
+          "php_diagnostics": 0,
+          "apache_codes": [
+            "AH02454",
+            "AH01079"
+          ]
+        },
+        "/var/opt/remi/php82/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 11456,
+          "end_offset": 12026,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php83/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 12247,
+          "end_offset": 12817,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php84/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 12026,
+          "end_offset": 12596,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php85/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 11456,
+          "end_offset": 12026,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        }
+      },
+      "backup_bytes": 1633395,
+      "payloads": {
+        "sources_custom/feedback.php": true,
+        "sources_custom/hooks/systems/addon_registry/custom_ratings.php": true
+      },
+      "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+      "alpha27_paths": {
+        "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+        "sources_custom/extended_addon_catalogue.php": true,
+        "sources_custom/extended_catalogue_high_water.php": true,
+        "sources_custom/extended_manifest_verify.php": true,
+        "sources_custom/extended_registry_trust.php": true,
+        "sources_custom/extended_addon_browser.php": true,
+        "sources_custom/extended_registry_admin_review.php": true,
+        "sources/cns_posts_action.php": true,
+        "sources/cns_topics_action.php": true,
+        "sources/cns_topicview.php": true,
+        "sources/feedback.php": true
+      },
+      "timer": "inactive",
+      "syntax": {
+        "82": [
+          {
+            "file": "sources_custom/feedback.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/feedback.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/hooks/systems/addon_registry/custom_ratings.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/custom_ratings.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources/feedback.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources/feedback.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "custom-ratings-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-custom-ratings-live-20261207/custom-ratings-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "custom-ratings-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-custom-ratings-live-20261207/custom-ratings-installed-commandr.php\n",
+            "stderr": ""
+          }
+        ],
+        "83": [
+          {
+            "file": "sources_custom/feedback.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/feedback.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/hooks/systems/addon_registry/custom_ratings.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/custom_ratings.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources/feedback.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources/feedback.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "custom-ratings-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-custom-ratings-live-20261207/custom-ratings-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "custom-ratings-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-custom-ratings-live-20261207/custom-ratings-installed-commandr.php\n",
+            "stderr": ""
+          }
+        ],
+        "84": [
+          {
+            "file": "sources_custom/feedback.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/feedback.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/hooks/systems/addon_registry/custom_ratings.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/custom_ratings.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources/feedback.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources/feedback.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "custom-ratings-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-custom-ratings-live-20261207/custom-ratings-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "custom-ratings-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-custom-ratings-live-20261207/custom-ratings-installed-commandr.php\n",
+            "stderr": ""
+          }
+        ],
+        "85": [
+          {
+            "file": "sources_custom/feedback.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/feedback.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources_custom/hooks/systems/addon_registry/custom_ratings.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/custom_ratings.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "sources/feedback.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources/feedback.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "custom-ratings-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-custom-ratings-live-20261207/custom-ratings-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "custom-ratings-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-custom-ratings-live-20261207/custom-ratings-installed-commandr.php\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "probe_sha256": {
+        "custom-ratings-installed.php": "52d11e74be73e06038bebcb1dc68061bf5efc7e808877e51e9ce479467799091",
+        "custom-ratings-installed-commandr.php": "0a0c273d23e930458989ce08a89347b5fcd34143823951cfe1841a8760501e0a"
+      }
+    }
+  },
+  "next": "data_mappr #142 installed prerequisites; privacy/query follow-up #141 first; avoid provider/API-key/billing calls without a specific test plan",
+  "overall": "W15/R05/R06/W16 incomplete; #140 open, #136 pending consolidated Hub refresh/retest, Core260/Bantr113 pending consolidated Core release/retest;261/262/123/133/138 open; Hub119 workflow follow-up."
+}

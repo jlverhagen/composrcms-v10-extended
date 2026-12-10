@@ -1,0 +1,719 @@
+{
+  "date": "2026-12-06",
+  "addon": "comcode_html_whitelist",
+  "issue": 128,
+  "status": "bounded_installed_full_overrides_safe_configuration_php82_85_pass",
+  "source_base": "f0765615dcb9958f73a3b7a3910ef59d45b18cb0",
+  "installed_release": "2026.12.1-alpha.27",
+  "installation": {
+    "method": "Signed extended-github-pilot review and native stock installer, packaged text_custom/comcode_whitelist.txt deselected. Harmless owned configuration created before override installation.",
+    "backup": "/root/composr-whitelist-live-20261206/before-addon.tar.gz",
+    "backup_method": "Virtualmin mysql feature",
+    "backup_bytes": 1581750,
+    "backup_archive_readable": true,
+    "before_files": {
+      "sources_custom/hooks/systems/addon_registry/comcode_html_whitelist.php": {
+        "exists": false,
+        "sha256": null
+      },
+      "adminzone/pages/comcode_custom/EN/comcode_whitelist.txt": {
+        "exists": false,
+        "sha256": null
+      },
+      "sources_custom/comcode_renderer.php": {
+        "exists": false,
+        "sha256": null
+      },
+      "sources_custom/comcode_compiler.php": {
+        "exists": false,
+        "sha256": null
+      },
+      "sources_custom/hooks/systems/page_groupings/comcode_whitelist.php": {
+        "exists": false,
+        "sha256": null
+      },
+      "text_custom/comcode_whitelist.txt": {
+        "exists": false,
+        "sha256": null
+      }
+    },
+    "payloads": {
+      "total": 6,
+      "exact_matches": 5,
+      "intentional_config_deviation": [
+        "text_custom/comcode_whitelist.txt"
+      ]
+    },
+    "source_payloads_exact": 5,
+    "configuration_payload_intentionally_customized": true,
+    "archive_hash_not_remeasured": true,
+    "packaged_examples_preserved": "/root/composr-whitelist-live-20261206/packaged-example-whitelist.txt",
+    "packaged_external_embed_examples_activated": false
+  },
+  "configuration": {
+    "text": "[b]W15 literal[/b]\n/\\[i\\]W15 regex [0-9]+\\[\\/i\\]/\n<w15literal>\n</w15literal>\n/<w15regex data-w15=\"[0-9]+\">/\n</w15regex>\n",
+    "sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+    "scope": "Six harmless local-only entries: literal/regex formatting and inert HTML custom tags. No scripts, external embeds/resources or permission bypass grants.",
+    "retained": true,
+    "preexisting_configuration": false
+  },
+  "validation": {
+    "runtimes": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "sapi": "fpm-fcgi",
+    "native_checks_per_runtime": 56,
+    "native_checks_total": 224,
+    "filter_cases_per_runtime": 12,
+    "filter_cases_total": 48,
+    "full_parser_cases_per_runtime": 4,
+    "full_parser_cases_total": 16,
+    "reports": {
+      "run-php82": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "addon_registered": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "owned_harmless_configuration": true,
+          "native_text_reader": true,
+          "native_override_helpers_loaded": true,
+          "guest_no_very_dangerous_privilege": true,
+          "native_literal_regex_miss_0_0": true,
+          "native_literal_regex_miss_0_1": true,
+          "native_literal_regex_miss_1_0": true,
+          "native_literal_regex_miss_1_1": true,
+          "native_literal_regex_miss_2_0": true,
+          "native_literal_regex_miss_2_1": true,
+          "native_filtered_length_0_html": true,
+          "native_no_match_0_html": true,
+          "native_filtered_length_0_semihtml": true,
+          "native_no_match_0_semihtml": true,
+          "native_filtered_length_0_none": true,
+          "native_no_match_0_none": true,
+          "native_filtered_length_1_html": true,
+          "native_literal_regex_restoration_1_html": true,
+          "full_compiler_callback_path_1_html": true,
+          "native_filtered_length_1_semihtml": true,
+          "native_literal_regex_restoration_1_semihtml": true,
+          "full_compiler_callback_path_1_semihtml": true,
+          "native_filtered_length_1_none": true,
+          "native_literal_regex_restoration_1_none": true,
+          "full_compiler_callback_path_1_none": true,
+          "native_filtered_length_2_html": true,
+          "native_literal_regex_restoration_2_html": true,
+          "full_compiler_callback_path_2_html": true,
+          "native_filtered_length_2_semihtml": true,
+          "native_literal_regex_restoration_2_semihtml": true,
+          "full_compiler_callback_path_2_semihtml": true,
+          "native_filtered_length_2_none": true,
+          "native_literal_regex_restoration_2_none": true,
+          "full_compiler_callback_path_2_none": true,
+          "native_filtered_length_3_html": true,
+          "native_no_match_3_html": true,
+          "native_filtered_length_3_semihtml": true,
+          "native_no_match_3_semihtml": true,
+          "native_filtered_length_3_none": true,
+          "native_no_match_3_none": true,
+          "native_admin_branch_unchanged": true,
+          "full_guest_source_parser_literal": true,
+          "full_guest_source_parser_regex": true,
+          "full_guest_source_parser_miss": true,
+          "full_guest_source_parser_normal": true,
+          "full_parser_literal_whitelist": true,
+          "full_parser_regex_whitelist": true,
+          "full_parser_unlisted_tag_filtered": true,
+          "normal_comcode_preserved": true,
+          "native_admin_menu": true,
+          "owned_private_page": true,
+          "privilege_rows_unchanged_in_probe": true,
+          "configuration_unchanged_in_probe": true
+        },
+        "filter_cases": 12,
+        "parser_cases": 4,
+        "guest_source": 1,
+        "page": "w15_whitelist_1206",
+        "page_sha256": "3b2adcf6439c915da90ca742ef1508bdd930735374ffd3b4e3bc4b8dae2483c0",
+        "configuration_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+        "parser_outputs": {
+          "literal": "<w15literal>W15 literal HTML</w15literal>",
+          "regex": "<w15regex data-w15=\"42\">42</w15regex>",
+          "miss": "<!--filtered; no Subject to a more liberal HTML filter-->W15 missing text<!--filtered; no Subject to a more liberal HTML filter-->",
+          "normal": "<strong class=\"comcode_bold\">W15 ordinary café</strong>"
+        },
+        "scope": "Real installed overrides, native text reader, literal/regex helpers, full filter_html and full guest-source Comcode parser. No transformed-function renaming, fixture reader or permission adapters. Actual HTTP viewer remains administrator; no ordinary guest/login or full policy/security claim."
+      },
+      "run-php83": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "addon_registered": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "owned_harmless_configuration": true,
+          "native_text_reader": true,
+          "native_override_helpers_loaded": true,
+          "guest_no_very_dangerous_privilege": true,
+          "native_literal_regex_miss_0_0": true,
+          "native_literal_regex_miss_0_1": true,
+          "native_literal_regex_miss_1_0": true,
+          "native_literal_regex_miss_1_1": true,
+          "native_literal_regex_miss_2_0": true,
+          "native_literal_regex_miss_2_1": true,
+          "native_filtered_length_0_html": true,
+          "native_no_match_0_html": true,
+          "native_filtered_length_0_semihtml": true,
+          "native_no_match_0_semihtml": true,
+          "native_filtered_length_0_none": true,
+          "native_no_match_0_none": true,
+          "native_filtered_length_1_html": true,
+          "native_literal_regex_restoration_1_html": true,
+          "full_compiler_callback_path_1_html": true,
+          "native_filtered_length_1_semihtml": true,
+          "native_literal_regex_restoration_1_semihtml": true,
+          "full_compiler_callback_path_1_semihtml": true,
+          "native_filtered_length_1_none": true,
+          "native_literal_regex_restoration_1_none": true,
+          "full_compiler_callback_path_1_none": true,
+          "native_filtered_length_2_html": true,
+          "native_literal_regex_restoration_2_html": true,
+          "full_compiler_callback_path_2_html": true,
+          "native_filtered_length_2_semihtml": true,
+          "native_literal_regex_restoration_2_semihtml": true,
+          "full_compiler_callback_path_2_semihtml": true,
+          "native_filtered_length_2_none": true,
+          "native_literal_regex_restoration_2_none": true,
+          "full_compiler_callback_path_2_none": true,
+          "native_filtered_length_3_html": true,
+          "native_no_match_3_html": true,
+          "native_filtered_length_3_semihtml": true,
+          "native_no_match_3_semihtml": true,
+          "native_filtered_length_3_none": true,
+          "native_no_match_3_none": true,
+          "native_admin_branch_unchanged": true,
+          "full_guest_source_parser_literal": true,
+          "full_guest_source_parser_regex": true,
+          "full_guest_source_parser_miss": true,
+          "full_guest_source_parser_normal": true,
+          "full_parser_literal_whitelist": true,
+          "full_parser_regex_whitelist": true,
+          "full_parser_unlisted_tag_filtered": true,
+          "normal_comcode_preserved": true,
+          "native_admin_menu": true,
+          "owned_private_page": true,
+          "privilege_rows_unchanged_in_probe": true,
+          "configuration_unchanged_in_probe": true
+        },
+        "filter_cases": 12,
+        "parser_cases": 4,
+        "guest_source": 1,
+        "page": "w15_whitelist_1206",
+        "page_sha256": "3b2adcf6439c915da90ca742ef1508bdd930735374ffd3b4e3bc4b8dae2483c0",
+        "configuration_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+        "parser_outputs": {
+          "literal": "<w15literal>W15 literal HTML</w15literal>",
+          "regex": "<w15regex data-w15=\"42\">42</w15regex>",
+          "miss": "<!--filtered; no Subject to a more liberal HTML filter-->W15 missing text<!--filtered; no Subject to a more liberal HTML filter-->",
+          "normal": "<strong class=\"comcode_bold\">W15 ordinary café</strong>"
+        },
+        "scope": "Real installed overrides, native text reader, literal/regex helpers, full filter_html and full guest-source Comcode parser. No transformed-function renaming, fixture reader or permission adapters. Actual HTTP viewer remains administrator; no ordinary guest/login or full policy/security claim."
+      },
+      "run-php84": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "addon_registered": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "owned_harmless_configuration": true,
+          "native_text_reader": true,
+          "native_override_helpers_loaded": true,
+          "guest_no_very_dangerous_privilege": true,
+          "native_literal_regex_miss_0_0": true,
+          "native_literal_regex_miss_0_1": true,
+          "native_literal_regex_miss_1_0": true,
+          "native_literal_regex_miss_1_1": true,
+          "native_literal_regex_miss_2_0": true,
+          "native_literal_regex_miss_2_1": true,
+          "native_filtered_length_0_html": true,
+          "native_no_match_0_html": true,
+          "native_filtered_length_0_semihtml": true,
+          "native_no_match_0_semihtml": true,
+          "native_filtered_length_0_none": true,
+          "native_no_match_0_none": true,
+          "native_filtered_length_1_html": true,
+          "native_literal_regex_restoration_1_html": true,
+          "full_compiler_callback_path_1_html": true,
+          "native_filtered_length_1_semihtml": true,
+          "native_literal_regex_restoration_1_semihtml": true,
+          "full_compiler_callback_path_1_semihtml": true,
+          "native_filtered_length_1_none": true,
+          "native_literal_regex_restoration_1_none": true,
+          "full_compiler_callback_path_1_none": true,
+          "native_filtered_length_2_html": true,
+          "native_literal_regex_restoration_2_html": true,
+          "full_compiler_callback_path_2_html": true,
+          "native_filtered_length_2_semihtml": true,
+          "native_literal_regex_restoration_2_semihtml": true,
+          "full_compiler_callback_path_2_semihtml": true,
+          "native_filtered_length_2_none": true,
+          "native_literal_regex_restoration_2_none": true,
+          "full_compiler_callback_path_2_none": true,
+          "native_filtered_length_3_html": true,
+          "native_no_match_3_html": true,
+          "native_filtered_length_3_semihtml": true,
+          "native_no_match_3_semihtml": true,
+          "native_filtered_length_3_none": true,
+          "native_no_match_3_none": true,
+          "native_admin_branch_unchanged": true,
+          "full_guest_source_parser_literal": true,
+          "full_guest_source_parser_regex": true,
+          "full_guest_source_parser_miss": true,
+          "full_guest_source_parser_normal": true,
+          "full_parser_literal_whitelist": true,
+          "full_parser_regex_whitelist": true,
+          "full_parser_unlisted_tag_filtered": true,
+          "normal_comcode_preserved": true,
+          "native_admin_menu": true,
+          "owned_private_page": true,
+          "privilege_rows_unchanged_in_probe": true,
+          "configuration_unchanged_in_probe": true
+        },
+        "filter_cases": 12,
+        "parser_cases": 4,
+        "guest_source": 1,
+        "page": "w15_whitelist_1206",
+        "page_sha256": "3b2adcf6439c915da90ca742ef1508bdd930735374ffd3b4e3bc4b8dae2483c0",
+        "configuration_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+        "parser_outputs": {
+          "literal": "<w15literal>W15 literal HTML</w15literal>",
+          "regex": "<w15regex data-w15=\"42\">42</w15regex>",
+          "miss": "<!--filtered; no Subject to a more liberal HTML filter-->W15 missing text<!--filtered; no Subject to a more liberal HTML filter-->",
+          "normal": "<strong class=\"comcode_bold\">W15 ordinary café</strong>"
+        },
+        "scope": "Real installed overrides, native text reader, literal/regex helpers, full filter_html and full guest-source Comcode parser. No transformed-function renaming, fixture reader or permission adapters. Actual HTTP viewer remains administrator; no ordinary guest/login or full policy/security claim."
+      },
+      "run-php85": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "addon_registered": true,
+          "site_closed": true,
+          "bantr_paused": true,
+          "owned_harmless_configuration": true,
+          "native_text_reader": true,
+          "native_override_helpers_loaded": true,
+          "guest_no_very_dangerous_privilege": true,
+          "native_literal_regex_miss_0_0": true,
+          "native_literal_regex_miss_0_1": true,
+          "native_literal_regex_miss_1_0": true,
+          "native_literal_regex_miss_1_1": true,
+          "native_literal_regex_miss_2_0": true,
+          "native_literal_regex_miss_2_1": true,
+          "native_filtered_length_0_html": true,
+          "native_no_match_0_html": true,
+          "native_filtered_length_0_semihtml": true,
+          "native_no_match_0_semihtml": true,
+          "native_filtered_length_0_none": true,
+          "native_no_match_0_none": true,
+          "native_filtered_length_1_html": true,
+          "native_literal_regex_restoration_1_html": true,
+          "full_compiler_callback_path_1_html": true,
+          "native_filtered_length_1_semihtml": true,
+          "native_literal_regex_restoration_1_semihtml": true,
+          "full_compiler_callback_path_1_semihtml": true,
+          "native_filtered_length_1_none": true,
+          "native_literal_regex_restoration_1_none": true,
+          "full_compiler_callback_path_1_none": true,
+          "native_filtered_length_2_html": true,
+          "native_literal_regex_restoration_2_html": true,
+          "full_compiler_callback_path_2_html": true,
+          "native_filtered_length_2_semihtml": true,
+          "native_literal_regex_restoration_2_semihtml": true,
+          "full_compiler_callback_path_2_semihtml": true,
+          "native_filtered_length_2_none": true,
+          "native_literal_regex_restoration_2_none": true,
+          "full_compiler_callback_path_2_none": true,
+          "native_filtered_length_3_html": true,
+          "native_no_match_3_html": true,
+          "native_filtered_length_3_semihtml": true,
+          "native_no_match_3_semihtml": true,
+          "native_filtered_length_3_none": true,
+          "native_no_match_3_none": true,
+          "native_admin_branch_unchanged": true,
+          "full_guest_source_parser_literal": true,
+          "full_guest_source_parser_regex": true,
+          "full_guest_source_parser_miss": true,
+          "full_guest_source_parser_normal": true,
+          "full_parser_literal_whitelist": true,
+          "full_parser_regex_whitelist": true,
+          "full_parser_unlisted_tag_filtered": true,
+          "normal_comcode_preserved": true,
+          "native_admin_menu": true,
+          "owned_private_page": true,
+          "privilege_rows_unchanged_in_probe": true,
+          "configuration_unchanged_in_probe": true
+        },
+        "filter_cases": 12,
+        "parser_cases": 4,
+        "guest_source": 1,
+        "page": "w15_whitelist_1206",
+        "page_sha256": "3b2adcf6439c915da90ca742ef1508bdd930735374ffd3b4e3bc4b8dae2483c0",
+        "configuration_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+        "parser_outputs": {
+          "literal": "<w15literal>W15 literal HTML</w15literal>",
+          "regex": "<w15regex data-w15=\"42\">42</w15regex>",
+          "miss": "<!--filtered; no Subject to a more liberal HTML filter-->W15 missing text<!--filtered; no Subject to a more liberal HTML filter-->",
+          "normal": "<strong class=\"comcode_bold\">W15 ordinary café</strong>"
+        },
+        "scope": "Real installed overrides, native text reader, literal/regex helpers, full filter_html and full guest-source Comcode parser. No transformed-function renaming, fixture reader or permission adapters. Actual HTTP viewer remains administrator; no ordinary guest/login or full policy/security claim."
+      }
+    },
+    "strict": "E_ALL with reportable diagnostics throwing after native CMS bootstrap during actual helpers/filter/parser operations.",
+    "probes": [
+      "docs/extended/probes/whitelist-installed.php",
+      "docs/extended/probes/whitelist-installed-commandr.php"
+    ],
+    "probe_sha256": {
+      "whitelist-installed.php": "7b81168541483994ff47627da885caa25541a6ecbf79fbdd8051ce20ef0fe54b",
+      "whitelist-installed-commandr.php": "c302f9019d6f8f3e12df9bb60914c111d0592a2f4874e6d0d25926c9f8ff9dce"
+    },
+    "syntax": {
+      "82": {
+        "production_files": 4,
+        "production_passes": 4,
+        "probe_files": 2,
+        "probe_passes": 2
+      },
+      "83": {
+        "production_files": 4,
+        "production_passes": 4,
+        "probe_files": 2,
+        "probe_passes": 2
+      },
+      "84": {
+        "production_files": 4,
+        "production_passes": 4,
+        "probe_files": 2,
+        "probe_passes": 2
+      },
+      "85": {
+        "production_files": 4,
+        "production_passes": 4,
+        "probe_files": 2,
+        "probe_passes": 2
+      }
+    },
+    "production_syntax_checks": 16,
+    "probe_syntax_checks": 8,
+    "method": "Actual installed compiler/renderer overrides; real native text-file reader, literal/regex/miss helpers, complete native filter_html including actual obfuscation/restoration callbacks, full guest-source parser, ordinary formatting and unlisted inert-tag filtering. No transformed-function renaming, fixture-reader, permission or filter adapters.",
+    "permission_scope": "Native guest source has no use_very_dangerous_comcode. Group privilege rows unchanged within every helper run. HTTP viewer is administrator, not ordinary guest/login acceptance.",
+    "transport": "Test-only early-header XML transport avoids unresolved production #261 late headers; not a Commandr fix."
+  },
+  "browser": {
+    "observations": [
+      {
+        "runtime": "8.2.36",
+        "page": "fixture",
+        "observation": {
+          "ready": "complete",
+          "literal": [
+            "W15 literal HTML"
+          ],
+          "regex": [
+            {
+              "text": "42",
+              "value": "42"
+            }
+          ],
+          "bold": [
+            "W15 ordinary café"
+          ]
+        }
+      },
+      {
+        "runtime": "8.2.36",
+        "page": "editor_read_only",
+        "observation": {
+          "ready": "complete",
+          "notes": "[b]W15 literal[/b]\n/\\[i\\]W15 regex [0-9]+\\[\\/i\\]/\n<w15literal>\n</w15literal>\n/<w15regex data-w15=\"[0-9]+\">/\n</w15regex>\n"
+        }
+      },
+      {
+        "runtime": "8.3.37",
+        "page": "fixture",
+        "observation": {
+          "bold": [
+            "W15 ordinary café"
+          ],
+          "literal": [
+            "W15 literal HTML"
+          ],
+          "ready": "complete",
+          "regex": [
+            {
+              "text": "42",
+              "value": "42"
+            }
+          ]
+        }
+      },
+      {
+        "runtime": "8.3.37",
+        "page": "editor_read_only",
+        "observation": {
+          "ready": "complete",
+          "notes": "[b]W15 literal[/b]\n/\\[i\\]W15 regex [0-9]+\\[\\/i\\]/\n<w15literal>\n</w15literal>\n/<w15regex data-w15=\"[0-9]+\">/\n</w15regex>\n"
+        }
+      },
+      {
+        "runtime": "8.4.28",
+        "page": "fixture",
+        "observation": {
+          "bold": [
+            "W15 ordinary café"
+          ],
+          "literal": [
+            "W15 literal HTML"
+          ],
+          "ready": "complete",
+          "regex": [
+            {
+              "text": "42",
+              "value": "42"
+            }
+          ]
+        }
+      },
+      {
+        "runtime": "8.4.28",
+        "page": "editor_read_only",
+        "observation": {
+          "ready": "complete",
+          "notes": "[b]W15 literal[/b]\n/\\[i\\]W15 regex [0-9]+\\[\\/i\\]/\n<w15literal>\n</w15literal>\n/<w15regex data-w15=\"[0-9]+\">/\n</w15regex>\n"
+        }
+      },
+      {
+        "runtime": "8.5.13",
+        "page": "fixture",
+        "observation": {
+          "bold": [
+            "W15 ordinary café"
+          ],
+          "literal": [
+            "W15 literal HTML"
+          ],
+          "ready": "complete",
+          "regex": [
+            {
+              "text": "42",
+              "value": "42"
+            }
+          ]
+        }
+      },
+      {
+        "runtime": "8.5.13",
+        "page": "editor_read_only",
+        "observation": {
+          "ready": "complete",
+          "notes": "[b]W15 literal[/b]\n/\\[i\\]W15 regex [0-9]+\\[\\/i\\]/\n<w15literal>\n</w15literal>\n/<w15regex data-w15=\"[0-9]+\">/\n</w15regex>\n"
+        }
+      }
+    ],
+    "count": 8,
+    "pages_per_runtime": [
+      "private harmless-markup fixture",
+      "native administrator whitelist editor"
+    ],
+    "editor_saves": 0,
+    "navigation_timeouts": 0,
+    "scope": "Actual visible custom-element text/data attribute, ordinary bold UTF-8 text and exact Notes textarea content; read-only editor presentation."
+  },
+  "initial_failures": [
+    {
+      "kind": "probe obsolete permission table",
+      "runtime": "8.2.36",
+      "diagnostic": "CMSException: table composr.cms_gsp does not exist",
+      "resolution": "Probe-only correction from gsp to group_privileges before corrected four-runtime matrix; no source fix or permissions change.",
+      "retained": "/root/composr-whitelist-live-20261206/initial-obsolete-table.json",
+      "addon_failure": false,
+      "counted_in_matrix": false
+    }
+  ],
+  "logs": {
+    "overall": {
+      "start_epoch": 1796601500.6359432,
+      "end_epoch": 1796601979.9656594,
+      "logs": {
+        "/home/composr/public_html/data_custom/errorlog.php": {
+          "complete": true,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": []
+        },
+        "/home/composr/logs/php_log": {
+          "complete": true,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": []
+        },
+        "/home/composr/logs/error_log": {
+          "complete": true,
+          "growth": 456,
+          "lines": 2,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": [
+            "AH02454",
+            "AH01079"
+          ]
+        },
+        "/var/opt/remi/php82/log/php-fpm/error.log": {
+          "complete": true,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php83/log/php-fpm/error.log": {
+          "complete": true,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php84/log/php-fpm/error.log": {
+          "complete": true,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php85/log/php-fpm/error.log": {
+          "complete": true,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": []
+        }
+      }
+    },
+    "corrected": {
+      "start_epoch": 1796601774.6623557,
+      "end_epoch": 1796601979.96996,
+      "logs": {
+        "/home/composr/public_html/data_custom/errorlog.php": {
+          "complete": true,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": []
+        },
+        "/home/composr/logs/php_log": {
+          "complete": true,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": []
+        },
+        "/home/composr/logs/error_log": {
+          "complete": true,
+          "growth": 456,
+          "lines": 2,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": [
+            "AH02454",
+            "AH01079"
+          ]
+        },
+        "/var/opt/remi/php82/log/php-fpm/error.log": {
+          "complete": true,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php83/log/php-fpm/error.log": {
+          "complete": true,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php84/log/php-fpm/error.log": {
+          "complete": true,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php85/log/php-fpm/error.log": {
+          "complete": true,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "obsolete_gsp_table_mentioned": false,
+          "apache_codes": []
+        }
+      }
+    }
+  },
+  "log_notes": "Both overall and corrected inode/offset windows complete for all seven paths, zero PHP diagnostic lines in each. Initial CMSException was caught in probe metadata and remains retained; absence from PHP logs does not erase that failed attempt. One Apache backend switch pair and FPM lifecycle notices separate from PHP findings. Raw increments private.",
+  "restoration": {
+    "php": "8.2.36",
+    "site_closed": "1",
+    "bantr_pause": "2147483647",
+    "timer": "inactive",
+    "guarded_files_match_alpha27": 7,
+    "cache_originals_match_alpha27": 3
+  },
+  "fixtures": {
+    "private_page": "adminzone/pages/comcode_custom/EN/w15_whitelist_1206.txt",
+    "page_sha256": "3b2adcf6439c915da90ca742ef1508bdd930735374ffd3b4e3bc4b8dae2483c0",
+    "private_probe_metadata": "/home/composr/w15-whitelist-live-20261206",
+    "root_backup_logs": "/root/composr-whitelist-live-20261206",
+    "retained": true,
+    "privilege_changes": 0,
+    "public_grants": 0,
+    "real_user_content_edits": 0,
+    "provider_payment_point_operations": 0,
+    "deletions": 0
+  },
+  "limitations": [
+    "Installed acceptance is for the documented restricted harmless configuration. Packaged external embed examples were retained but never activated, and arbitrary administrator regex policy is untested.",
+    "Full guest-source parser calls run in authenticated administrator HTTP requests. No ordinary-login/guest browser, broad filtering bypass privilege, dangerous Comcode exception/exploit, full authorization/security or dependency-vulnerability acceptance.",
+    "Native editor displayed only; no Save/POST/CSRF, permission management, malformed-regex, concurrency, uninstall or backup-restore acceptance.",
+    "Native loader and normal pages exercised; no forced cold-cache/rebuild/invalidation or all content types/every-site-page acceptance.",
+    "Group privilege equality checked within each native run only; no whole-database equality claim.",
+    "Production #261 remains unfixed; early-header test adapter is a workaround."
+  ],
+  "production_source_changes": 0,
+  "new_core_or_hub_release": false,
+  "publication_unchanged": "Hub alpha101:104 reviewed addons /4772payloads,118hooks accounted for.",
+  "pending": [
+    "Core260/Bantr113 consolidated release and installed retest",
+    "Commandr261",
+    "Charity262/height123",
+    "Overall W15/R05/R06/W16"
+  ],
+  "next_installed_workflow": "composr_tutorials #132 prerequisites; mobile SDK #129 deferred, release_build #130 excluded, homesite tools already reviewed."
+}

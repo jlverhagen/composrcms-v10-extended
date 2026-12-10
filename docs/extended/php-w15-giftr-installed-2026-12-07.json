@@ -1,0 +1,404 @@
+{
+  "start_epoch": 1796701571.5163383,
+  "end_epoch": 1796701889.9917958,
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 6332,
+      "end_offset": 6332,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 16226,
+      "end_offset": 16682,
+      "growth": 456,
+      "lines": 2,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": [
+        "AH01079",
+        "AH02454"
+      ]
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 17752,
+      "end_offset": 18322,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 18147,
+      "end_offset": 18717,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 17726,
+      "end_offset": 18296,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 17156,
+      "end_offset": 17726,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    }
+  },
+  "payloads": {
+    "themes/default/images_custom/icons/24x24/menu/giftr.png": true,
+    "themes/default/images_custom/icons/48x48/menu/giftr.png": true,
+    "sources_custom/hooks/systems/addon_registry/giftr.php": true,
+    "sources_custom/hooks/systems/notifications/gift.php": true,
+    "adminzone/pages/modules_custom/admin_giftr.php": true,
+    "lang_custom/EN/giftr.ini": true,
+    "sources_custom/hooks/modules/members/gifts.php": true,
+    "sources_custom/hooks/modules/pointstore/giftr.php": true,
+    "sources_custom/hooks/systems/page_groupings/giftr.php": true,
+    "themes/default/templates_custom/POINTSTORE_GIFTR.tpl": true,
+    "themes/default/templates_custom/POINTSTORE_GIFTR_GIFTS.tpl": true,
+    "themes/default/templates_custom/CNS_MEMBER_SCREEN_GIFTS_WRAP.tpl": true,
+    "themes/default/css_custom/gifts.css": true,
+    "uploads/giftr_addon/index.html": true,
+    "data_custom/images/giftr/2a kiss.jpg": true,
+    "data_custom/images/giftr/2Football_(soccer).gif": true,
+    "data_custom/images/giftr/2Muga_Glass_of_red_wine.png": true,
+    "data_custom/images/giftr/3Football_(soccer).gif": true,
+    "data_custom/images/giftr/a kiss.jpg": true,
+    "data_custom/images/giftr/Birthday_cake.gif": true,
+    "data_custom/images/giftr/bouquet_of_flowers.gif": true,
+    "data_custom/images/giftr/Champagne.jpg": true,
+    "data_custom/images/giftr/Drum_Kit_3.jpg": true,
+    "data_custom/images/giftr/electric_guitar.jpg": true,
+    "data_custom/images/giftr/Football_(soccer).gif": true,
+    "data_custom/images/giftr/ghirlande_festa.gif": true,
+    "data_custom/images/giftr/glass_of_beer.gif": true,
+    "data_custom/images/giftr/hrum_cocktail.gif": true,
+    "data_custom/images/giftr/jean_victor_balin_balloons.gif": true,
+    "data_custom/images/giftr/liftarn_Four_leaf_clover.gif": true,
+    "data_custom/images/giftr/liftarn_Green_hat.gif": true,
+    "data_custom/images/giftr/love note.jpg": true,
+    "data_custom/images/giftr/love_heart.gif": true,
+    "data_custom/images/giftr/Money_Bag_Icon.gif": true,
+    "data_custom/images/giftr/Muga_Glass_of_red_wine.png": true,
+    "data_custom/images/giftr/piano.jpg": true,
+    "data_custom/images/giftr/red-rose.jpg": true,
+    "data_custom/images/giftr/reporter_Happy_Valentine.gif": true,
+    "data_custom/images/giftr/Santa_Hat.jpg": true,
+    "data_custom/images/giftr/index.html": true,
+    "themes/default/templates_custom/BLOCK_MAIN_BOTTOM_BAR.tpl": true,
+    "themes/default/templates_custom/CNS_USER_MEMBER.tpl": true
+  },
+  "syntax": {
+    "82": {
+      "count": 9,
+      "failures": 0
+    },
+    "83": {
+      "count": 9,
+      "failures": 0
+    },
+    "84": {
+      "count": 9,
+      "failures": 0
+    },
+    "85": {
+      "count": 9,
+      "failures": 0
+    }
+  },
+  "isolated": {
+    "82": {
+      "exit": 0,
+      "result": {
+        "php": "8.2.36",
+        "checks": 210,
+        "cases": 38,
+        "diagnostics": [],
+        "limits": "Direct source with named in-memory DB/forum/points/notification/upload/language/template adapters; actual file existence checks only. No native CMS, SQL, real charges, messages, upload deletion, install/FPM/browser or authorization acceptance."
+      },
+      "stderr": ""
+    },
+    "83": {
+      "exit": 0,
+      "result": {
+        "php": "8.3.37",
+        "checks": 210,
+        "cases": 38,
+        "diagnostics": [],
+        "limits": "Direct source with named in-memory DB/forum/points/notification/upload/language/template adapters; actual file existence checks only. No native CMS, SQL, real charges, messages, upload deletion, install/FPM/browser or authorization acceptance."
+      },
+      "stderr": ""
+    },
+    "84": {
+      "exit": 0,
+      "result": {
+        "php": "8.4.28",
+        "checks": 210,
+        "cases": 38,
+        "diagnostics": [],
+        "limits": "Direct source with named in-memory DB/forum/points/notification/upload/language/template adapters; actual file existence checks only. No native CMS, SQL, real charges, messages, upload deletion, install/FPM/browser or authorization acceptance."
+      },
+      "stderr": ""
+    },
+    "85": {
+      "exit": 0,
+      "result": {
+        "php": "8.5.13",
+        "checks": 210,
+        "cases": 38,
+        "diagnostics": [],
+        "limits": "Direct source with named in-memory DB/forum/points/notification/upload/language/template adapters; actual file existence checks only. No native CMS, SQL, real charges, messages, upload deletion, install/FPM/browser or authorization acceptance."
+      },
+      "stderr": ""
+    }
+  },
+  "alpha27_paths": {
+    "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+    "sources_custom/extended_addon_catalogue.php": true,
+    "sources_custom/extended_catalogue_high_water.php": true,
+    "sources_custom/extended_manifest_verify.php": true,
+    "sources_custom/extended_registry_trust.php": true,
+    "sources_custom/extended_addon_browser.php": true,
+    "sources_custom/extended_registry_admin_review.php": true,
+    "sources/cns_posts_action.php": true,
+    "sources/cns_topics_action.php": true,
+    "sources/cns_topicview.php": true
+  },
+  "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+  "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+  "backup_bytes": 1734952,
+  "timer": "inactive",
+  "probe_sha256": {
+    "giftr-installed.php": "e8b26245405c1ea23caa8350198fbe04d1d31a12012432529c9c4a45623c6c4b",
+    "giftr-installed-commandr.php": "1b3fb693f3636fd38ebc95b4fbbd37a0d859e3e35053731ba1166949fa7659cb",
+    "giftr-isolated.php": "e31be4493acbc0445adb811f2624e76ff27bdea8ef95b41d410ec966ed128551"
+  },
+  "native": {
+    "82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "count": 77,
+      "all_passed": true,
+      "sha256": "685e800072829b3f83a7a45462cc049212d8026047faed7bd8f4d4afe1007b86"
+    },
+    "83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "count": 77,
+      "all_passed": true,
+      "sha256": "6a51fa71a4bf03fbcad0cd32002019bfbb510735711ac9f74667f24bf3a28299"
+    },
+    "84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "count": 77,
+      "all_passed": true,
+      "sha256": "32ecca463351f35965e008728c580a659eab05bd6ca9db8171b8406ce5fb9252"
+    },
+    "85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "count": 77,
+      "all_passed": true,
+      "sha256": "0072d242220c0718398fc79179f5aea4680efb9056e48d6d4ce2b4092aad9cd2"
+    }
+  },
+  "check_names": [
+    "native_dependencies",
+    "site_closed",
+    "paused_last_insult_time",
+    "paused_last_disastr_time",
+    "paused_last_downloads_followup_email_send",
+    "points_ledgers_before",
+    "native_crud_parent",
+    "native_module_version",
+    "native_entry_points",
+    "native_admin_navigation",
+    "native_selection_named",
+    "native_view_named",
+    "native_edit_fields_named",
+    "native_enabled_form_named",
+    "native_selection_anonymous",
+    "native_view_anonymous",
+    "native_edit_fields_anonymous",
+    "native_enabled_form_anonymous",
+    "native_selection_disabled",
+    "native_view_disabled",
+    "native_edit_fields_disabled",
+    "native_enabled_form_disabled",
+    "native_selection_missing-image",
+    "native_view_missing-image",
+    "native_edit_fields_missing-image",
+    "native_enabled_form_missing-image",
+    "native_shop_front",
+    "native_owned_actor_su",
+    "native_shop_enabled_named",
+    "native_shop_enabled_anonymous",
+    "native_shop_enabled_missing-image",
+    "native_shop_disabled_omitted",
+    "native_shop_encoded_image",
+    "native_shop_missing_image_empty",
+    "native_category_members",
+    "native_category_excludes_other",
+    "native_empty_category",
+    "native_purchase_form_username",
+    "native_purchase_form_gift_message",
+    "native_purchase_form_anonymous",
+    "native_purchase_form_target_not_submitted",
+    "native_self_profile_no_send_link",
+    "native_profile_section",
+    "native_profile_named",
+    "native_profile_anonymous",
+    "native_profile_orphan_skipped",
+    "native_profile_encoded_image",
+    "native_guest_su",
+    "native_guest_no_send_link",
+    "native_guest_profile_section_existing_behavior",
+    "native_notification_metadata",
+    "native_notification_default",
+    "native_page_grouping",
+    "all_gift_rows_preserved",
+    "all_received_rows_preserved",
+    "points_ledgers_after",
+    "installed_seed_preserved_1",
+    "installed_seed_preserved_2",
+    "installed_seed_preserved_3",
+    "installed_seed_preserved_4",
+    "installed_seed_preserved_5",
+    "installed_seed_preserved_6",
+    "installed_seed_preserved_7",
+    "installed_seed_preserved_8",
+    "installed_seed_preserved_9",
+    "installed_seed_preserved_10",
+    "installed_seed_preserved_11",
+    "installed_seed_preserved_12",
+    "installed_seed_preserved_13",
+    "installed_seed_preserved_14",
+    "installed_seed_preserved_15",
+    "installed_seed_preserved_16",
+    "installed_seed_preserved_17",
+    "installed_seed_preserved_18",
+    "installed_seed_preserved_19",
+    "installed_seed_preserved_20",
+    "installed_seed_preserved_21"
+  ],
+  "fixtures": {
+    "gifts": {
+      "named": 22,
+      "anonymous": 23,
+      "disabled": 24,
+      "missing-image": 25
+    },
+    "received": {
+      "named": 1,
+      "anonymous": 2,
+      "orphan": 3
+    },
+    "member": 7
+  },
+  "points": 1102,
+  "log_review": {
+    "php_diagnostics": 0,
+    "apache": "Two backend connection failures (AH02454 connection refused to FPM Unix socket; AH01079 failed backend connection; Commandr referer) at 2026-12-07 21:50:49 server local during the PHP switching batch. All four probes completed; connection failure is retained, not a clean Apache-window claim.",
+    "fpm": "Four 570-byte, ten-line windows; no PHP diagnostic patterns detected; complete raw windows retained privately.",
+    "initial_harness_failure": "Initial PHP8.2 native_shop_encoded_image assertion expected the original URL literal, but native THUMBNAIL renders a cache URL. Assertion corrected to check the generated kiss.jpg thumbnail suffix; initial result and shop HTML retained privately. No production code change."
+  },
+  "addon": "giftr",
+  "issue": 154,
+  "date": "2026-12-07",
+  "source_commit": "24a725bf83d4f576b3f73fe5fa4b0c9bbb606ba8",
+  "scope": "Bounded installed PHP acceptance; purchase/action_done2, point charging, notification dispatch, uploads, concurrent purchase and #153 eligibility/negative-price paths remain untested natively.",
+  "browser": {
+    "versions": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "observations": 4,
+    "title": "Gifts \u2013 News Site",
+    "owned_actor": "w15_bankr_1205",
+    "category": "W15 Giftr category",
+    "purchase_links_each": 2,
+    "first_page_native_thumbnail_elements": 2,
+    "forms_submitted": 0
+  },
+  "final_state": {
+    "php": "8.2.36 FPM",
+    "site_closed": "1",
+    "bantr": "2147483647",
+    "disastr": "2147483647",
+    "downloads_followup": "2147483647",
+    "gift_rows": 25,
+    "received_rows": 3,
+    "fixture_points": 1102,
+    "restore_timer": "inactive",
+    "installed_addon_retained": true
+  },
+  "preinstallation": {
+    "all_42_payloads_absent": true,
+    "shared_custom_templates_absent": true,
+    "giftr_table": false,
+    "members_gifts_table": false,
+    "pointstore": true,
+    "points": true,
+    "backup_readable_tar": true
+  },
+  "private_evidence": {
+    "root": "/root/composr-giftr-live-20261207",
+    "private": "/home/composr/w15-giftr-live-20261207"
+  },
+  "totals": {
+    "native_checks": 308,
+    "isolated_assertions": 840,
+    "isolated_cases": 152,
+    "syntax_checks": 36,
+    "payloads": 42
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "start_epoch": 1796743241.538031,
+  "end_epoch": 1796743542.2167132,
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 6332,
+      "end_offset": 6332,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 17917,
+      "end_offset": 17917,
+      "growth": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 18892,
+      "end_offset": 19462,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 19287,
+      "end_offset": 19857,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 18866,
+      "end_offset": 19436,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 18296,
+      "end_offset": 18866,
+      "growth": 570,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "permission_denied_mentions": 0,
+      "apache_codes": []
+    }
+  },
+  "payloads": {
+    "sources_custom/hooks/systems/addon_registry/group_points.php": true,
+    "sources_custom/points.php": true,
+    "sources_custom/hooks/systems/page_groupings/group_points.php": true,
+    "adminzone/pages/minimodules_custom/group_points.php": true,
+    "sources_custom/hooks/systems/symbols/POINTS_FROM_USERGROUPS.php": true,
+    "sources_custom/hooks/systems/cron/group_points.php": true,
+    "sources_custom/miniblocks/group_points.php": true
+  },
+  "syntax": {
+    "82": {
+      "count": 10,
+      "failures": 0
+    },
+    "83": {
+      "count": 10,
+      "failures": 0
+    },
+    "84": {
+      "count": 10,
+      "failures": 0
+    },
+    "85": {
+      "count": 10,
+      "failures": 0
+    }
+  },
+  "isolated": {
+    "82": {
+      "exit": 0,
+      "result": {
+        "php": "8.2.36",
+        "checks": 167,
+        "cases": 40,
+        "diagnostics": [],
+        "limits": "Exact sources evaluated in fixture namespace, redirect-free. Clock/date, SQL, forum, stock-total, points awards, configuration, UI and language functions are named adapters. No CMS override-loader/native DB/Tempcode/install/FPM/browser, real points/settings/watermarks/cron scheduling or full authorization/security acceptance."
+      },
+      "stderr": ""
+    },
+    "83": {
+      "exit": 0,
+      "result": {
+        "php": "8.3.37",
+        "checks": 167,
+        "cases": 40,
+        "diagnostics": [],
+        "limits": "Exact sources evaluated in fixture namespace, redirect-free. Clock/date, SQL, forum, stock-total, points awards, configuration, UI and language functions are named adapters. No CMS override-loader/native DB/Tempcode/install/FPM/browser, real points/settings/watermarks/cron scheduling or full authorization/security acceptance."
+      },
+      "stderr": ""
+    },
+    "84": {
+      "exit": 0,
+      "result": {
+        "php": "8.4.28",
+        "checks": 167,
+        "cases": 40,
+        "diagnostics": [],
+        "limits": "Exact sources evaluated in fixture namespace, redirect-free. Clock/date, SQL, forum, stock-total, points awards, configuration, UI and language functions are named adapters. No CMS override-loader/native DB/Tempcode/install/FPM/browser, real points/settings/watermarks/cron scheduling or full authorization/security acceptance."
+      },
+      "stderr": ""
+    },
+    "85": {
+      "exit": 0,
+      "result": {
+        "php": "8.5.13",
+        "checks": 167,
+        "cases": 40,
+        "diagnostics": [],
+        "limits": "Exact sources evaluated in fixture namespace, redirect-free. Clock/date, SQL, forum, stock-total, points awards, configuration, UI and language functions are named adapters. No CMS override-loader/native DB/Tempcode/install/FPM/browser, real points/settings/watermarks/cron scheduling or full authorization/security acceptance."
+      },
+      "stderr": ""
+    }
+  },
+  "alpha27_paths": {
+    "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+    "sources_custom/extended_addon_catalogue.php": true,
+    "sources_custom/extended_catalogue_high_water.php": true,
+    "sources_custom/extended_manifest_verify.php": true,
+    "sources_custom/extended_registry_trust.php": true,
+    "sources_custom/extended_addon_browser.php": true,
+    "sources_custom/extended_registry_admin_review.php": true,
+    "sources/cns_posts_action.php": true,
+    "sources/cns_topics_action.php": true,
+    "sources/cns_topicview.php": true
+  },
+  "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+  "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+  "backup_bytes": 1722062,
+  "timer": "inactive",
+  "probe_sha256": {
+    "group-points-installed.php": "0fe589ccf65bc6b016d65cd8e31472ab059d69dea9a56c3feeece3a53d6c7c51",
+    "group-points-installed-commandr.php": "a58a70a268b3b4a077393e2b6cb35fca76d97fa1ece277f01b62616e41efd50f",
+    "group-points-isolated.php": "ebea0806616a7471a91c01ee02f190742b352df5ad8163dba2d97a5c6bb9b6a9"
+  },
+  "native": {
+    "82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "count": 64,
+      "all_passed": true,
+      "sha256": "5fdbe0b49f2f6696fa16cf247fac5a5676043cfe4d78585b9bf046b4fc0bda52"
+    },
+    "83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "count": 61,
+      "all_passed": true,
+      "sha256": "26eab4c7b203409ee1a435d7bec77592a129e1b7a9ee7f0b28f279f498c4ff1e"
+    },
+    "84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "count": 61,
+      "all_passed": true,
+      "sha256": "bceb5719bd5c1d1ac105e267cfc208ade0a7d74a02b7652c00d5a46895050341"
+    },
+    "85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "count": 61,
+      "all_passed": true,
+      "sha256": "e0ca81af8359d194075f23cbc27451756d54eaa75da4fda9053cfcb680e292ff"
+    }
+  },
+  "check_names": [
+    "native_dependencies",
+    "site_closed",
+    "paused_last_insult_time",
+    "paused_last_disastr_time",
+    "paused_last_downloads_followup_email_send",
+    "native_points_override_loaded",
+    "native_installer_created_table",
+    "credit_purchases_absent",
+    "prep_empty_configuration",
+    "owned_group_empty",
+    "owned_group_closed_hidden_nonprivileged",
+    "prep_unique_config_11",
+    "prep_unique_config_2147483000",
+    "native_configuration_map",
+    "native_orphan_configuration",
+    "zero_monthly_11",
+    "zero_monthly_2147483000",
+    "orphan_group_absent",
+    "native_miniblock_group_escaped_0",
+    "native_miniblock_orphan_skipped_0",
+    "native_miniblock_bonus_display_0",
+    "native_miniblock_nonmembership_0",
+    "native_miniblock_group_escaped_1",
+    "native_miniblock_orphan_skipped_1",
+    "native_miniblock_bonus_display_1",
+    "native_miniblock_nonmembership_1",
+    "native_miniblock_group_escaped_2",
+    "native_miniblock_orphan_skipped_2",
+    "native_miniblock_bonus_display_2",
+    "native_miniblock_nonmembership_2",
+    "native_miniblock_group_escaped_3",
+    "native_miniblock_orphan_skipped_3",
+    "native_miniblock_bonus_display_3",
+    "native_miniblock_nonmembership_3",
+    "native_miniblock_loader",
+    "native_admin_bonus_field",
+    "native_admin_monthly_field",
+    "native_admin_group_escaped",
+    "admin_get_configuration_unchanged",
+    "native_override_stock_total_7",
+    "native_override_repeat_7",
+    "native_symbol_zero_delta_7",
+    "native_override_stock_total_1",
+    "native_override_repeat_1",
+    "native_symbol_zero_delta_1",
+    "native_historical_stock_total",
+    "native_cron_non_first_day_gate",
+    "native_cron_watermark_unchanged",
+    "native_cron_configuration_unchanged",
+    "native_page_grouping",
+    "preinstall_preserved_chargelog",
+    "preinstall_preserved_gifts",
+    "preinstall_preserved_f_group_members",
+    "preinstall_preserved_f_groups",
+    "primary_groups_preserved",
+    "preinstall_points_preserved_1",
+    "preinstall_points_preserved_2",
+    "preinstall_points_preserved_3",
+    "preinstall_points_preserved_4",
+    "preinstall_points_preserved_5",
+    "preinstall_points_preserved_6",
+    "preinstall_points_preserved_7",
+    "preinstall_points_preserved_8",
+    "whitelist_preserved"
+  ],
+  "fixtures": {
+    "empty_group": 11,
+    "config_ids": [
+      11,
+      2147483000
+    ],
+    "members_added": 0,
+    "monthly_awards": 0
+  },
+  "owned_points": {
+    "total": 1226,
+    "available": 1102
+  },
+  "addon": "group_points",
+  "issue": 160,
+  "date": "2026-12-08",
+  "source_commit": "050396ab9ebb6f007db1d9eff301ed4b297e6417",
+  "totals": {
+    "native_checks": 247,
+    "native_repeated_checks": 244,
+    "one_time_preparation_checks": 3,
+    "isolated_assertions": 668,
+    "isolated_cases": 160,
+    "syntax_checks": 40,
+    "payloads": 7
+  },
+  "preinstallation": {
+    "all_seven_payloads_absent": true,
+    "custom_points_override_absent": true,
+    "group_points_table": false,
+    "credit_purchases": false,
+    "members": 8,
+    "backup_readable_tar": true
+  },
+  "browser": {
+    "observations": 4,
+    "versions": [
+      "8.2.36",
+      "8.3.37",
+      "8.4.28",
+      "8.5.13"
+    ],
+    "title": "Usergroup point assignments – News Site",
+    "owned_bonus_first_page": 17,
+    "owned_monthly_each": 0,
+    "forms_submitted": 0
+  },
+  "final_state": {
+    "php": "8.2.36 FPM",
+    "site_closed": "1",
+    "bantr": "2147483647",
+    "disastr": "2147483647",
+    "downloads_followup": "2147483647",
+    "last_group_points": null,
+    "restore_timer": "inactive",
+    "all_8_member_point_totals_preserved": true,
+    "all_memberships_preserved": true,
+    "original_group_rows_preserved": true,
+    "point_ledgers_preserved": true,
+    "owned_group_empty": true,
+    "addon_retained": true
+  },
+  "limitations": [
+    "Real non-first-day cron gate only; first-day awards, 101-member paging and alternate clock behavior remain isolated-only. No live awards or watermark changes.",
+    "Native one-off display uses an empty audit group with no member eligibility. One-off membership bonus behavior and partial admin POST/configuration/concurrency remain open in #159; no native exploit or full security acceptance.",
+    "Shared credit purchase table absent. Historical/stock/cache/zero symbol paths checked natively, credit arithmetic branches remain isolated-only.",
+    "Four direct strict miniblock includes per runtime and native loader render checked; loader can relax diagnostics, so direct strict checks are separate.",
+    "Early XML/CSP Commandr wrapper is test transport, not a fix for #261."
+  ],
+  "log_review": {
+    "complete_windows": 7,
+    "php_diagnostic_lines": 0,
+    "application_php_apache_growth": 0,
+    "fpm": "Four ten-line/570-byte windows reviewed: terminating/exiting/running/ready/systemd-monitor NOTICE lifecycle messages only.",
+    "harness_failures": 0
+  },
+  "private_evidence": {
+    "root": "/root/composr-group-points-live-20261208",
+    "private": "/home/composr/w15-group-points-live-20261208"
+  }
+}

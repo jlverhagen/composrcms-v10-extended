@@ -1,0 +1,255 @@
+{
+  "scope": "offline CLI syntax/export/four-format consistency; no installation, FPM, SQL, import, mail or site changes",
+  "runtimes": [
+    {
+      "php": "8.2.36",
+      "package_verification": {
+        "version": "2026.12.1-alpha.28",
+        "core_payload_files": 6266,
+        "integrity_entries": 6265,
+        "guarded_files": 7,
+        "archive_sha256": {
+          "catalogue-enforcement-2026.12.1-alpha.28.sha256": "cf3c2c8364dccd9551ebd82731a789b82d76ef1f3b80dde98f36789a685a9395",
+          "composr-2026.12.1-alpha.28.tar.gz": "652ced5e318fd1d454052a87d2e286e615cc5686e3d5bc61ed4c29aa38d4de57",
+          "composr_manualextraction_installer-2026.12.1-alpha.28.zip": "79d2ef0fced5fd093715646cfdf71332df8fd8d5bfb5a8a5cceb9fe821291343",
+          "composr_quick_installer-2026.12.1-alpha.28.zip": "f817e1938761b5ccb8fa5068e077897637b9cba53e6979a046c120467a80c220",
+          "composr_upgrader-2026.12.1-alpha.28.cms": "573aa5b79ddcb7a20300d09f11d043bacd9f7bb7b1578565c1aca8f48193d6fc"
+        },
+        "checks": [
+          "excluded paths",
+          "SHA256SUMS",
+          "matching four-format payloads",
+          "quick installer index offsets",
+          "integrity inventory and CRCs",
+          "enforcement checksums",
+          "Extended version stamp"
+        ],
+        "limitation": "Archive consistency only; installer execution and CMS workflows are not tested"
+      },
+      "syntax_files": 30,
+      "newsletter_payloads": 57,
+      "newsletter_sha256": "37fd10e76833a82e6af08bc3e31de499cab8e683e23ce1ab93028e791fb42153",
+      "release_hashes": {
+        "SHA256SUMS": "3bc5c7b0527a8532c36d1e34d86a021f6e451f77560d8b812a944e7e6893025e",
+        "catalogue-enforcement-2026.12.1-alpha.28.sha256": "cf3c2c8364dccd9551ebd82731a789b82d76ef1f3b80dde98f36789a685a9395",
+        "composr-2026.12.1-alpha.28.tar.gz": "652ced5e318fd1d454052a87d2e286e615cc5686e3d5bc61ed4c29aa38d4de57",
+        "composr_manualextraction_installer-2026.12.1-alpha.28.zip": "79d2ef0fced5fd093715646cfdf71332df8fd8d5bfb5a8a5cceb9fe821291343",
+        "composr_quick_installer-2026.12.1-alpha.28.zip": "f817e1938761b5ccb8fa5068e077897637b9cba53e6979a046c120467a80c220",
+        "composr_upgrader-2026.12.1-alpha.28.cms": "573aa5b79ddcb7a20300d09f11d043bacd9f7bb7b1578565c1aca8f48193d6fc"
+      },
+      "stock_tar_reader": {
+        "members": 58,
+        "payloads": 57
+      }
+    },
+    {
+      "php": "8.3.37",
+      "package_verification": {
+        "version": "2026.12.1-alpha.28",
+        "core_payload_files": 6266,
+        "integrity_entries": 6265,
+        "guarded_files": 7,
+        "archive_sha256": {
+          "catalogue-enforcement-2026.12.1-alpha.28.sha256": "cf3c2c8364dccd9551ebd82731a789b82d76ef1f3b80dde98f36789a685a9395",
+          "composr-2026.12.1-alpha.28.tar.gz": "652ced5e318fd1d454052a87d2e286e615cc5686e3d5bc61ed4c29aa38d4de57",
+          "composr_manualextraction_installer-2026.12.1-alpha.28.zip": "79d2ef0fced5fd093715646cfdf71332df8fd8d5bfb5a8a5cceb9fe821291343",
+          "composr_quick_installer-2026.12.1-alpha.28.zip": "f817e1938761b5ccb8fa5068e077897637b9cba53e6979a046c120467a80c220",
+          "composr_upgrader-2026.12.1-alpha.28.cms": "573aa5b79ddcb7a20300d09f11d043bacd9f7bb7b1578565c1aca8f48193d6fc"
+        },
+        "checks": [
+          "excluded paths",
+          "SHA256SUMS",
+          "matching four-format payloads",
+          "quick installer index offsets",
+          "integrity inventory and CRCs",
+          "enforcement checksums",
+          "Extended version stamp"
+        ],
+        "limitation": "Archive consistency only; installer execution and CMS workflows are not tested"
+      },
+      "syntax_files": 30,
+      "newsletter_payloads": 57,
+      "newsletter_sha256": "37fd10e76833a82e6af08bc3e31de499cab8e683e23ce1ab93028e791fb42153",
+      "release_hashes": {
+        "SHA256SUMS": "3bc5c7b0527a8532c36d1e34d86a021f6e451f77560d8b812a944e7e6893025e",
+        "catalogue-enforcement-2026.12.1-alpha.28.sha256": "cf3c2c8364dccd9551ebd82731a789b82d76ef1f3b80dde98f36789a685a9395",
+        "composr-2026.12.1-alpha.28.tar.gz": "652ced5e318fd1d454052a87d2e286e615cc5686e3d5bc61ed4c29aa38d4de57",
+        "composr_manualextraction_installer-2026.12.1-alpha.28.zip": "79d2ef0fced5fd093715646cfdf71332df8fd8d5bfb5a8a5cceb9fe821291343",
+        "composr_quick_installer-2026.12.1-alpha.28.zip": "f817e1938761b5ccb8fa5068e077897637b9cba53e6979a046c120467a80c220",
+        "composr_upgrader-2026.12.1-alpha.28.cms": "573aa5b79ddcb7a20300d09f11d043bacd9f7bb7b1578565c1aca8f48193d6fc"
+      },
+      "stock_tar_reader": {
+        "members": 58,
+        "payloads": 57
+      }
+    },
+    {
+      "php": "8.4.28",
+      "package_verification": {
+        "version": "2026.12.1-alpha.28",
+        "core_payload_files": 6266,
+        "integrity_entries": 6265,
+        "guarded_files": 7,
+        "archive_sha256": {
+          "catalogue-enforcement-2026.12.1-alpha.28.sha256": "cf3c2c8364dccd9551ebd82731a789b82d76ef1f3b80dde98f36789a685a9395",
+          "composr-2026.12.1-alpha.28.tar.gz": "652ced5e318fd1d454052a87d2e286e615cc5686e3d5bc61ed4c29aa38d4de57",
+          "composr_manualextraction_installer-2026.12.1-alpha.28.zip": "79d2ef0fced5fd093715646cfdf71332df8fd8d5bfb5a8a5cceb9fe821291343",
+          "composr_quick_installer-2026.12.1-alpha.28.zip": "f817e1938761b5ccb8fa5068e077897637b9cba53e6979a046c120467a80c220",
+          "composr_upgrader-2026.12.1-alpha.28.cms": "573aa5b79ddcb7a20300d09f11d043bacd9f7bb7b1578565c1aca8f48193d6fc"
+        },
+        "checks": [
+          "excluded paths",
+          "SHA256SUMS",
+          "matching four-format payloads",
+          "quick installer index offsets",
+          "integrity inventory and CRCs",
+          "enforcement checksums",
+          "Extended version stamp"
+        ],
+        "limitation": "Archive consistency only; installer execution and CMS workflows are not tested"
+      },
+      "syntax_files": 30,
+      "newsletter_payloads": 57,
+      "newsletter_sha256": "37fd10e76833a82e6af08bc3e31de499cab8e683e23ce1ab93028e791fb42153",
+      "release_hashes": {
+        "SHA256SUMS": "3bc5c7b0527a8532c36d1e34d86a021f6e451f77560d8b812a944e7e6893025e",
+        "catalogue-enforcement-2026.12.1-alpha.28.sha256": "cf3c2c8364dccd9551ebd82731a789b82d76ef1f3b80dde98f36789a685a9395",
+        "composr-2026.12.1-alpha.28.tar.gz": "652ced5e318fd1d454052a87d2e286e615cc5686e3d5bc61ed4c29aa38d4de57",
+        "composr_manualextraction_installer-2026.12.1-alpha.28.zip": "79d2ef0fced5fd093715646cfdf71332df8fd8d5bfb5a8a5cceb9fe821291343",
+        "composr_quick_installer-2026.12.1-alpha.28.zip": "f817e1938761b5ccb8fa5068e077897637b9cba53e6979a046c120467a80c220",
+        "composr_upgrader-2026.12.1-alpha.28.cms": "573aa5b79ddcb7a20300d09f11d043bacd9f7bb7b1578565c1aca8f48193d6fc"
+      },
+      "stock_tar_reader": {
+        "members": 58,
+        "payloads": 57
+      }
+    },
+    {
+      "php": "8.5.13",
+      "package_verification": {
+        "version": "2026.12.1-alpha.28",
+        "core_payload_files": 6266,
+        "integrity_entries": 6265,
+        "guarded_files": 7,
+        "archive_sha256": {
+          "catalogue-enforcement-2026.12.1-alpha.28.sha256": "cf3c2c8364dccd9551ebd82731a789b82d76ef1f3b80dde98f36789a685a9395",
+          "composr-2026.12.1-alpha.28.tar.gz": "652ced5e318fd1d454052a87d2e286e615cc5686e3d5bc61ed4c29aa38d4de57",
+          "composr_manualextraction_installer-2026.12.1-alpha.28.zip": "79d2ef0fced5fd093715646cfdf71332df8fd8d5bfb5a8a5cceb9fe821291343",
+          "composr_quick_installer-2026.12.1-alpha.28.zip": "f817e1938761b5ccb8fa5068e077897637b9cba53e6979a046c120467a80c220",
+          "composr_upgrader-2026.12.1-alpha.28.cms": "573aa5b79ddcb7a20300d09f11d043bacd9f7bb7b1578565c1aca8f48193d6fc"
+        },
+        "checks": [
+          "excluded paths",
+          "SHA256SUMS",
+          "matching four-format payloads",
+          "quick installer index offsets",
+          "integrity inventory and CRCs",
+          "enforcement checksums",
+          "Extended version stamp"
+        ],
+        "limitation": "Archive consistency only; installer execution and CMS workflows are not tested"
+      },
+      "syntax_files": 30,
+      "newsletter_payloads": 57,
+      "newsletter_sha256": "37fd10e76833a82e6af08bc3e31de499cab8e683e23ce1ab93028e791fb42153",
+      "release_hashes": {
+        "SHA256SUMS": "3bc5c7b0527a8532c36d1e34d86a021f6e451f77560d8b812a944e7e6893025e",
+        "catalogue-enforcement-2026.12.1-alpha.28.sha256": "cf3c2c8364dccd9551ebd82731a789b82d76ef1f3b80dde98f36789a685a9395",
+        "composr-2026.12.1-alpha.28.tar.gz": "652ced5e318fd1d454052a87d2e286e615cc5686e3d5bc61ed4c29aa38d4de57",
+        "composr_manualextraction_installer-2026.12.1-alpha.28.zip": "79d2ef0fced5fd093715646cfdf71332df8fd8d5bfb5a8a5cceb9fe821291343",
+        "composr_quick_installer-2026.12.1-alpha.28.zip": "f817e1938761b5ccb8fa5068e077897637b9cba53e6979a046c120467a80c220",
+        "composr_upgrader-2026.12.1-alpha.28.cms": "573aa5b79ddcb7a20300d09f11d043bacd9f7bb7b1578565c1aca8f48193d6fc"
+      },
+      "stock_tar_reader": {
+        "members": 58,
+        "payloads": 57
+      }
+    }
+  ],
+  "newsletter_payload_hashes": {
+    "adminzone/pages/modules/admin_newsletter.php": "0b7420187a33654a6a7677b96c90c9dbaa409edfbe637413d4e4076e94276400",
+    "data/incoming_bounced_email.php": "1b38e8464aab19d4b831ea2c3ed06bf109663cee089b4e1a2dc793ad4e53cc78",
+    "lang/EN/newsletter.ini": "ad7976158111681e1035f8a7d56161c93679e665220afa494a108ed24bb79e6f",
+    "site/pages/modules/newsletter.php": "753cad9a2b1a6fcac60b25e830183a3078738577aac02c35cfb5deb7cc03d429",
+    "sources/blocks/main_newsletter_signup.php": "b0c5327cd12cf28d94a70cbdfa7622915c0add225c4741c6c6fdb64c9acb705d",
+    "sources/hooks/blocks/main_staff_checklist/newsletter.php": "9262d08ec535bdf7253d03eca1952f65cc1e553aa492c970e15287262ba5ec07",
+    "sources/hooks/modules/admin_import/newsletter_subscribers.php": "3bb0e25c09efd3d4b8b77c52a0480ab25551ac8c47d80fec7a20621d163154c2",
+    "sources/hooks/modules/admin_import_types/newsletter.php": "a9785ffe98df2f26dccd00886f739cf9afeecdd08cc8eabe0f733d225603a683",
+    "sources/hooks/modules/admin_newsletter/.htaccess": "993fbb6e808109dcd1ed503fe4aa7787c702170bbf64f19d40d950adf71eac83",
+    "sources/hooks/modules/admin_newsletter/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sources/hooks/modules/admin_setupwizard/newsletter.php": "83a07f84bfd78f042cce700d678f8cbd460d254d7cfe0ca1e8075808078f4429",
+    "sources/hooks/systems/addon_registry/newsletter.php": "699ed0d5b623f1e89603c5dc1cf95c482cd5aaf77cc4ab63f09f055767c80169",
+    "sources/hooks/systems/block_ui_renderers/newsletters.php": "f86d9ea25004eb579c515d18f61721f5fab6de3f44f187db0df3675870c3dbb0",
+    "sources/hooks/systems/commandr_fs/newsletter_subscribers.php": "d2e0a2e29b821929c40076f436ec047321c9f9286e10c4ee5f19ab6d1b371b77",
+    "sources/hooks/systems/commandr_fs/newsletters.php": "9b49bbf7667a537d44d91c851e88720926e714e482560cbe8dabbfe0763e972a",
+    "sources/hooks/systems/commandr_fs/periodic_newsletters.php": "24d008cfeb459c20f2f1a1df69285f210cbc6cf5e1570af4c9e61028219c6cf6",
+    "sources/hooks/systems/config/dual_format_newsletters.php": "4694aef43111597f97c5d4b2dcc3118a8d286ec6931b9a0e66cdbe1633ee49c5",
+    "sources/hooks/systems/config/interest_levels.php": "ca47a4176574dd0613257f21213a783a87c20267efac28c3eecbeffbdeb2b8f0",
+    "sources/hooks/systems/config/mails_per_send.php": "1e43347125e99aa655355a5155e36c5e613120f559740e8a7b414f11e5dbdac2",
+    "sources/hooks/systems/config/max_newsletter_whatsnew.php": "a09facb880185ca0fd48c24d7b6dba21075d459cb7427e90aa9765bf55ec7bb1",
+    "sources/hooks/systems/config/minutes_between_sends.php": "27792c7dd2ae8999ead026bab09ff688117c41f6f63caf35c4539a4c9d772822",
+    "sources/hooks/systems/config/newsletter_text.php": "b2adf654d923edf000c61f48b01204d1bfd8c1709b4c884d408bb3b9231236fe",
+    "sources/hooks/systems/config/newsletter_title.php": "3466239f87c7ec8b0e605f0c3539429d85fa8359a8483be9904bf4103db0d3f1",
+    "sources/hooks/systems/config/newsletter_update_time.php": "1e6e33428450f11775ffec40e2d79043a08c244d0d689662d4fe1a75b43152c1",
+    "sources/hooks/systems/cron/newsletter_drip_send.php": "c6a74e1124b4d5f890f409b0cd5c7f996b023eefe7e88520015fefc71d534670",
+    "sources/hooks/systems/cron/newsletter_periodic.php": "ea40a6d115f9e89c9d1e3100fed2dc17ee1ebd9fab7f81276dd3bb149da7b59b",
+    "sources/hooks/systems/page_groupings/newsletter.php": "f4ed15c66eddfa9d84b78403df62398bd925289d9658803dea56d32499005664",
+    "sources/hooks/systems/resource_meta_aware/newsletter.php": "31b99c0edb471edae806430a421b768e68d623202cb4cb53de5a5f011ffcf87e",
+    "sources/hooks/systems/resource_meta_aware/newsletter_subscriber.php": "583da96f6c2b0990a97e8a5e5d0de053d3cd331cccd115b79978ddd7324312c8",
+    "sources/hooks/systems/resource_meta_aware/periodic_newsletter.php": "d875ba70477569d6ffd3d94dc196d391c4809463228dc1327c8fde84826fffd5",
+    "sources/hooks/systems/tasks/import_newsletter_subscribers.php": "e91b0ef3bda7deee7e9155ed8306e34e8060dec181dec5bb33c0e2edd6c16bc9",
+    "sources/hooks/systems/tasks/send_newsletter.php": "03cbb3495c9a91b2b4594287460d790988c78d41539c22aa25f5b2958affc066",
+    "sources/newsletter.php": "769faa40f9fb4107c7f3d5254b9c2a0c9e9e9fb20148ac951c8cebe2e9ab21ec",
+    "sources_custom/hooks/modules/admin_newsletter/.htaccess": "993fbb6e808109dcd1ed503fe4aa7787c702170bbf64f19d40d950adf71eac83",
+    "sources_custom/hooks/modules/admin_newsletter/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "themes/default/css/newsletter.css": "e96aaf822643a75ed222e2fac7748e75af98798244d44c89bef7ae299a05de83",
+    "themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/import_subscribers.png": "7a8902dc80d31c725e83d59f2db1426c22137dbbb898f27fb4ec73b78bd04f94",
+    "themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": "0ff63cf8f13864c83e513c9b9be2a34c16804c9826a0b00cba9e01fcd7c8833c",
+    "themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_from_changes.png": "0c338fe9699942c661d585fc55bde385e5192c3200e54409f6ef5be2e2fd4b92",
+    "themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/subscribers.png": "50db10851b7dd1653305f8d0b6f644c00114e6a140e3d89870d16b898a8b7b2d",
+    "themes/default/images/icons/24x24/menu/site_meta/newsletters.png": "fec8af56475547ee0291579746d26cd46cda474993c382b0a7df5219a7f3f738",
+    "themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/import_subscribers.png": "a878a6f53053ff259babebf2dcb6da02c662979f9016465ed6dbbe3796d302ca",
+    "themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": "3e807661cd25e57005f76d8da68e56120a2d0d5384881e2fd823eff5c0834461",
+    "themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_from_changes.png": "b50b06510b11870965c9d7a4094dd65badcd6c389a0971576cf45ecf7fc8bbf2",
+    "themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/subscribers.png": "c28344499e22fc12af61151ace2d71060944dbd3a0100f0cf2c12f8e03f69bd3",
+    "themes/default/images/icons/48x48/menu/site_meta/newsletters.png": "b92b7ed39f397eed849d62388336c4ede824d2a5475c9bf9b68bc5c2bca420a2",
+    "themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP.tpl": "a9effbf5c409cbd62fc9308822a1ceb2a49ab1324cc4b22a77cb7710db010391",
+    "themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP_DONE.tpl": "c53f3bfd4e012b41db2d8bb6e0618d36c199e41d1f7c3a4e42a8630b0dd58fb9",
+    "themes/default/templates/NEWSLETTER_CONFIRM_WRAP.tpl": "92cc7aafeb89920f2c998e96518b2060202d2dd9c6ea43512f013eb08e5f32c8",
+    "themes/default/templates/NEWSLETTER_SUBSCRIBER.tpl": "f200649f4e5dbce0bbba4d0fa1059550a66c1bf0a66e336bd627582ed8fb3f26",
+    "themes/default/templates/NEWSLETTER_SUBSCRIBERS_SCREEN.tpl": "3128d38c20b3812388179812da3860b83cc79803cfa060dd6e0c2bbf35847160",
+    "themes/default/templates/PERIODIC_NEWSLETTER_REMOVE.tpl": "0a2f084c52aab97d617a1d4907167a79d4b43640db65566a8cccdb20fb33a3f6",
+    "themes/default/text/NEWSLETTER_WHATSNEW_FCOMCODE.txt": "bfa9cdd81c803e8ce4352acabf0742e686e31bfba0062887bf9f5e5372fed685",
+    "themes/default/text/NEWSLETTER_WHATSNEW_RESOURCE_FCOMCODE.txt": "b8380034c4d6fe5f52c4bf011a57566b1e510aab4c7d032777e256f9b16d1a63",
+    "themes/default/text/NEWSLETTER_WHATSNEW_SECTION_FCOMCODE.txt": "5c0056112c0310acac6372fafee25c45177900a484effbb528df2752b7e4c9ca"
+  },
+  "date": "2026-12-10",
+  "timezone": "America/Chicago",
+  "status": "offline_consolidated_candidate_verified_not_published_or_installed",
+  "source": {
+    "core": "99a9859e1686803044c2bb6991e6d9a137b854b3",
+    "hub_base": "f41a89d8034aa8287e956e93120a3857849f92be",
+    "hub_builder": "7c525874b1b3193ec7c2815e5af722e5f79b08f3",
+    "hub_main_unchanged": "f41a89d8034aa8287e956e93120a3857849f92be"
+  },
+  "package_tests": {
+    "per_runtime": 10,
+    "total": 40
+  },
+  "syntax": {
+    "per_runtime": 30,
+    "total": 120
+  },
+  "all_runtime_release_bytes_identical": true,
+  "retained_evidence": "/root/composr-newsletter-package-20261210",
+  "limits": [
+    "No release/tag/Hub main/canonical feed publication. Version alpha.28 is an offline candidate label only.",
+    "Core main release workflow still pins older Hub cc43ef07fe7210c8378a7f4040172886a95ca1a0; select the new builder in consolidated publication.",
+    "The 57-file archive now includes declared .htaccess/index.html defaults in the custom Newsletter hook directory. No installed guard file was touched. Inspect and preserve any existing customization before addon refresh.",
+    "No native installed import, blocked-address reader, database writes, mail, FPM switching or scheduler acceptance. #266 remains open.",
+    "No fresh DB backup/seven-log baseline claimed for this offline source/export batch. Obtain both before subsequent installed testing.",
+    "Live PHP 8.2 selection and held indexer were not changed; prior fixtures and real data were outside this batch."
+  ]
+}

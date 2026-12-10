@@ -1,0 +1,693 @@
+{
+  "date": "2026-12-06",
+  "timezone": "America/Chicago",
+  "addon": "booking",
+  "issue": 114,
+  "status": "bounded_installed_demo_php82_85_helpers_and_form_render_pass",
+  "core_source": "0d6078ce4250cb845deebb6d21920eb659fa3188",
+  "installed_release": "2026.12.1-alpha.27",
+  "production_source_changes": 0,
+  "installation": {
+    "backup": "/root/composr-booking-live-20261206/before-dependencies.tar.gz",
+    "backup_method": "Virtualmin mysql feature",
+    "backup_bytes": 1542450,
+    "restore_tested": false,
+    "dependencies": {
+      "calendar": {
+        "payloads": 91,
+        "exact": 25,
+        "newline_only": 66,
+        "other_differences": 0,
+        "archive_sha256": "0c4d1a03c91febfdad1c62770148228579b12e0addaa6b6d0d4621132148dbd4"
+      },
+      "ecommerce": {
+        "payloads": 123,
+        "exact": 26,
+        "newline_only": 97,
+        "other_differences": 0,
+        "archive_sha256": "7782ce95f5ed503860b0c7dcbe647644abda06cc5f01918409f8a6e8b347010b"
+      }
+    },
+    "method": "Native bundled Addons UI for Calendar and E-commerce, then signed GitHub-pilot Booking download/review/stock install.",
+    "booking_payloads": 43,
+    "booking_installed_exact_matches": 43,
+    "hub_release": "addons-2026.12.1-alpha.101",
+    "booking_published_tar_sha256": "792a8ae56108970bc91470ef420ba42e14199684b1bd60a0128f9c93b9eddd3a"
+  },
+  "probe": {
+    "path": "docs/extended/probes/booking-installed.php",
+    "sha256": "6570644f38301a6fbf7ad3f023003abfa07db68bab548446b35ffabbc5741ff3",
+    "runtime_checks_per_version": 32,
+    "total_runtime_checks": 128,
+    "probe_syntax_passes": 4,
+    "results": [
+      {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "bookable": 1,
+        "supplement": 1,
+        "booking_ids": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "calendar_type": 9,
+        "checks": {
+          "dependencies_registered": true,
+          "site_closed": true,
+          "bantr_random_cron_stays_paused": true,
+          "owned_member_identity": true,
+          "unique_runtime_pass": true,
+          "native_owned_disabled_bookable": true,
+          "native_calendar_type_created": true,
+          "two_native_allocation_codes": true,
+          "native_supplement_relation": true,
+          "disabled_bookable_rejected": true,
+          "owned_capacity_initially_available": true,
+          "preferred_free_code_selected": true,
+          "native_leap_day_range": true,
+          "native_year_boundary_range": true,
+          "native_two_day_supplement_price": true,
+          "native_request_availability": true,
+          "native_four_reservation_rows_saved": true,
+          "owned_unpaid_row_1": true,
+          "owned_unpaid_row_2": true,
+          "owned_unpaid_row_3": true,
+          "owned_unpaid_row_4": true,
+          "four_actual_mysql_rows": true,
+          "native_two_code_allocation": true,
+          "occupied_codes_unavailable": true,
+          "occupied_capacity_rejected": true,
+          "owned_edit_ids_can_be_ignored": true,
+          "native_quantity_date_reconstitution": true,
+          "native_date_roundtrip": true,
+          "native_price_roundtrip": true,
+          "native_display_template": true,
+          "other_members_booking_rows_unchanged": true,
+          "earlier_owned_bookings_unchanged": true
+        },
+        "price": 52,
+        "scope": "Incomplete demo: native creation/pricing/capacity/save/read/display helpers and real MySQL/Tempcode only. No checkout, payment, emails, provider or full controller POST acceptance."
+      },
+      {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "bookable": 2,
+        "supplement": 2,
+        "booking_ids": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "calendar_type": 10,
+        "checks": {
+          "dependencies_registered": true,
+          "site_closed": true,
+          "bantr_random_cron_stays_paused": true,
+          "owned_member_identity": true,
+          "unique_runtime_pass": true,
+          "native_owned_disabled_bookable": true,
+          "native_calendar_type_created": true,
+          "two_native_allocation_codes": true,
+          "native_supplement_relation": true,
+          "disabled_bookable_rejected": true,
+          "owned_capacity_initially_available": true,
+          "preferred_free_code_selected": true,
+          "native_leap_day_range": true,
+          "native_year_boundary_range": true,
+          "native_two_day_supplement_price": true,
+          "native_request_availability": true,
+          "native_four_reservation_rows_saved": true,
+          "owned_unpaid_row_5": true,
+          "owned_unpaid_row_6": true,
+          "owned_unpaid_row_7": true,
+          "owned_unpaid_row_8": true,
+          "four_actual_mysql_rows": true,
+          "native_two_code_allocation": true,
+          "occupied_codes_unavailable": true,
+          "occupied_capacity_rejected": true,
+          "owned_edit_ids_can_be_ignored": true,
+          "native_quantity_date_reconstitution": true,
+          "native_date_roundtrip": true,
+          "native_price_roundtrip": true,
+          "native_display_template": true,
+          "other_members_booking_rows_unchanged": true,
+          "earlier_owned_bookings_unchanged": true
+        },
+        "price": 52,
+        "scope": "Incomplete demo: native creation/pricing/capacity/save/read/display helpers and real MySQL/Tempcode only. No checkout, payment, emails, provider or full controller POST acceptance."
+      },
+      {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "bookable": 3,
+        "supplement": 3,
+        "booking_ids": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "calendar_type": 11,
+        "checks": {
+          "dependencies_registered": true,
+          "site_closed": true,
+          "bantr_random_cron_stays_paused": true,
+          "owned_member_identity": true,
+          "unique_runtime_pass": true,
+          "native_owned_disabled_bookable": true,
+          "native_calendar_type_created": true,
+          "two_native_allocation_codes": true,
+          "native_supplement_relation": true,
+          "disabled_bookable_rejected": true,
+          "owned_capacity_initially_available": true,
+          "preferred_free_code_selected": true,
+          "native_leap_day_range": true,
+          "native_year_boundary_range": true,
+          "native_two_day_supplement_price": true,
+          "native_request_availability": true,
+          "native_four_reservation_rows_saved": true,
+          "owned_unpaid_row_9": true,
+          "owned_unpaid_row_10": true,
+          "owned_unpaid_row_11": true,
+          "owned_unpaid_row_12": true,
+          "four_actual_mysql_rows": true,
+          "native_two_code_allocation": true,
+          "occupied_codes_unavailable": true,
+          "occupied_capacity_rejected": true,
+          "owned_edit_ids_can_be_ignored": true,
+          "native_quantity_date_reconstitution": true,
+          "native_date_roundtrip": true,
+          "native_price_roundtrip": true,
+          "native_display_template": true,
+          "other_members_booking_rows_unchanged": true,
+          "earlier_owned_bookings_unchanged": true
+        },
+        "price": 52,
+        "scope": "Incomplete demo: native creation/pricing/capacity/save/read/display helpers and real MySQL/Tempcode only. No checkout, payment, emails, provider or full controller POST acceptance."
+      },
+      {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "bookable": 4,
+        "supplement": 4,
+        "booking_ids": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "calendar_type": 12,
+        "checks": {
+          "dependencies_registered": true,
+          "site_closed": true,
+          "bantr_random_cron_stays_paused": true,
+          "owned_member_identity": true,
+          "unique_runtime_pass": true,
+          "native_owned_disabled_bookable": true,
+          "native_calendar_type_created": true,
+          "two_native_allocation_codes": true,
+          "native_supplement_relation": true,
+          "disabled_bookable_rejected": true,
+          "owned_capacity_initially_available": true,
+          "preferred_free_code_selected": true,
+          "native_leap_day_range": true,
+          "native_year_boundary_range": true,
+          "native_two_day_supplement_price": true,
+          "native_request_availability": true,
+          "native_four_reservation_rows_saved": true,
+          "owned_unpaid_row_13": true,
+          "owned_unpaid_row_14": true,
+          "owned_unpaid_row_15": true,
+          "owned_unpaid_row_16": true,
+          "four_actual_mysql_rows": true,
+          "native_two_code_allocation": true,
+          "occupied_codes_unavailable": true,
+          "occupied_capacity_rejected": true,
+          "owned_edit_ids_can_be_ignored": true,
+          "native_quantity_date_reconstitution": true,
+          "native_date_roundtrip": true,
+          "native_price_roundtrip": true,
+          "native_display_template": true,
+          "other_members_booking_rows_unchanged": true,
+          "earlier_owned_bookings_unchanged": true
+        },
+        "price": 52,
+        "scope": "Incomplete demo: native creation/pricing/capacity/save/read/display helpers and real MySQL/Tempcode only. No checkout, payment, emails, provider or full controller POST acceptance."
+      }
+    ],
+    "scope": "Native actual CMS/FPM/MySQL/Tempcode creation, allocation, availability, pricing, unpaid reservation save/read/reconstitution and display. No stubs for these helpers."
+  },
+  "browser": {
+    "counted_management_form_reads": 16,
+    "pages": [
+      {
+        "php": "8.2.36",
+        "path": "cms/index.php?page=cms_booking",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tBookings\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.2.36",
+        "path": "cms/index.php?page=cms_booking",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tBookings\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.2.36",
+        "path": "cms/index.php?page=cms_booking&type=add",
+        "refresh": false,
+        "headings": [
+          "News Site",
+          "\n\tAdd bookable\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.2.36",
+        "path": "cms/index.php?page=cms_booking&type=add",
+        "refresh": true,
+        "headings": [
+          "News Site",
+          "\n\tAdd bookable\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.3.37",
+        "path": "cms/index.php?page=cms_booking",
+        "refresh": false,
+        "navigation_timed_out": true,
+        "headings": [
+          "News Site",
+          "\n\tBookings\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.3.37",
+        "path": "cms/index.php?page=cms_booking",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "News Site",
+          "\n\tBookings\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.3.37",
+        "path": "cms/index.php?page=cms_booking&type=add",
+        "refresh": false,
+        "navigation_timed_out": false,
+        "headings": [
+          "News Site",
+          "\n\tAdd bookable\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.3.37",
+        "path": "cms/index.php?page=cms_booking&type=add",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "News Site",
+          "\n\tAdd bookable\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.4.28",
+        "path": "cms/index.php?page=cms_booking",
+        "refresh": false,
+        "navigation_timed_out": true,
+        "headings": [
+          "News Site",
+          "\n\tBookings\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.4.28",
+        "path": "cms/index.php?page=cms_booking",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "News Site",
+          "\n\tBookings\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.4.28",
+        "path": "cms/index.php?page=cms_booking&type=add",
+        "refresh": false,
+        "navigation_timed_out": false,
+        "headings": [
+          "News Site",
+          "\n\tAdd bookable\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.4.28",
+        "path": "cms/index.php?page=cms_booking&type=add",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "News Site",
+          "\n\tAdd bookable\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.5.13",
+        "path": "cms/index.php?page=cms_booking",
+        "refresh": false,
+        "navigation_timed_out": true,
+        "headings": [
+          "News Site",
+          "\n\tBookings\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.5.13",
+        "path": "cms/index.php?page=cms_booking",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "News Site",
+          "\n\tBookings\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.5.13",
+        "path": "cms/index.php?page=cms_booking&type=add",
+        "refresh": false,
+        "navigation_timed_out": false,
+        "headings": [
+          "News Site",
+          "\n\tAdd bookable\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      },
+      {
+        "php": "8.5.13",
+        "path": "cms/index.php?page=cms_booking&type=add",
+        "refresh": true,
+        "navigation_timed_out": false,
+        "headings": [
+          "News Site",
+          "\n\tAdd bookable\n\n\t\n"
+        ],
+        "diagnostic": false,
+        "content_present": true
+      }
+    ],
+    "counted_navigation_timeouts": 3,
+    "timeout_handling": "Three first management navigations after runtime changes timed out at the browser API, then actual DOM headings/content were verified. All corresponding refreshes completed. These are render observations, not a complete network/navigation performance pass.",
+    "additional_read": "PHP8.2 public chooser initially exceeded navigation timeout, then displayed Create booking/There are no categories at this time because retained bookables are disabled. Not counted in the 16 page matrix; no enabled-bookable public form/checkout acceptance."
+  },
+  "fixture": {
+    "member_id": 7,
+    "username": "w15_bankr_1205",
+    "bookables": [
+      {
+        "id": 1,
+        "submitter": 7,
+        "enabled": 0
+      },
+      {
+        "id": 2,
+        "submitter": 7,
+        "enabled": 0
+      },
+      {
+        "id": 3,
+        "submitter": 7,
+        "enabled": 0
+      },
+      {
+        "id": 4,
+        "submitter": 7,
+        "enabled": 0
+      }
+    ],
+    "supplements": 4,
+    "allocation_codes": 8,
+    "calendar_type_ids": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "unpaid_reservations": [
+      {
+        "id": 1,
+        "member_id": 7,
+        "bookable_id": 1,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 2,
+        "member_id": 7,
+        "bookable_id": 1,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 3,
+        "member_id": 7,
+        "bookable_id": 1,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 4,
+        "member_id": 7,
+        "bookable_id": 1,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 5,
+        "member_id": 7,
+        "bookable_id": 2,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 6,
+        "member_id": 7,
+        "bookable_id": 2,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 7,
+        "member_id": 7,
+        "bookable_id": 2,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 8,
+        "member_id": 7,
+        "bookable_id": 2,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 9,
+        "member_id": 7,
+        "bookable_id": 3,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 10,
+        "member_id": 7,
+        "bookable_id": 3,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 11,
+        "member_id": 7,
+        "bookable_id": 3,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 12,
+        "member_id": 7,
+        "bookable_id": 3,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 13,
+        "member_id": 7,
+        "bookable_id": 4,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 14,
+        "member_id": 7,
+        "bookable_id": 4,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 15,
+        "member_id": 7,
+        "bookable_id": 4,
+        "paid_at": null,
+        "paid_trans_id": null
+      },
+      {
+        "id": 16,
+        "member_id": 7,
+        "bookable_id": 4,
+        "paid_at": null,
+        "paid_trans_id": null
+      }
+    ],
+    "supplement_rows": 16,
+    "customer_email": "w15-booking-1206@example.invalid",
+    "native_price_per_runtime": 52,
+    "expected_price": "Two rooms x two days x10 plus per-period supplement quantity3 x2 x two days =52.",
+    "checkpoint": {
+      "runs": {
+        "8.2": {
+          "bookable": 1,
+          "complete": true,
+          "supplement": 1,
+          "calendar_type": 9,
+          "booking_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "price": 52
+        },
+        "8.3": {
+          "bookable": 2,
+          "complete": true,
+          "supplement": 2,
+          "calendar_type": 10,
+          "booking_ids": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "price": 52
+        },
+        "8.4": {
+          "bookable": 3,
+          "complete": true,
+          "supplement": 3,
+          "calendar_type": 11,
+          "booking_ids": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "price": 52
+        },
+        "8.5": {
+          "bookable": 4,
+          "complete": true,
+          "supplement": 4,
+          "calendar_type": 12,
+          "booking_ids": [
+            13,
+            14,
+            15,
+            16
+          ],
+          "price": 52
+        }
+      }
+    },
+    "enabled_during_helper_calls_only": true,
+    "all_bookables_final_disabled": true,
+    "other_member_bookings_and_earlier_owned_reservations_unchanged": true,
+    "calendar_feed_note": "Native add_bookable creates its private calendar type/feed linkage. Feed URLs or pass values are not read, logged or published by this probe. No iCalendar feed/provider acceptance.",
+    "retained": true
+  },
+  "logs": {
+    "window": "Starts after addon/dependency installation, before module bootstrap and probe runs; includes four runtime native tests, counted controller reads, initial public chooser read and PHP8.2 restoration. Installation diagnostics are not separately certified.",
+    "seven_windows_complete": true,
+    "application_growth": 0,
+    "site_php_growth": 0,
+    "apache_growth": 1368,
+    "apache_lines": 6,
+    "apache_codes": [
+      "AH02454",
+      "AH01079",
+      "AH02454",
+      "AH01079",
+      "AH02454",
+      "AH01079"
+    ],
+    "apache_other_lines": 0,
+    "apache_note": "Three connection-refused/backend-failure pairs during the runtime-switch window. Not PHP diagnostics and not presented as entirely clean infrastructure logs.",
+    "fpm_growth_per_runtime": 570,
+    "fpm_lifecycle_lines_each": 10,
+    "php_diagnostic_lines": 0,
+    "private_root": "/root/composr-booking-live-20261206"
+  },
+  "final": {
+    "php": "8.2.36",
+    "release": "2026.12.1-alpha.27",
+    "site_closed": true,
+    "restoration_timer": "inactive",
+    "protected_release_matches": 7,
+    "cache_fix_alpha27_originals_match": 3,
+    "bantr_pause": "2147483647",
+    "pending_core_issue": 260,
+    "pending_core_paths": 3,
+    "next_installed_addon": "browser_bookmarks"
+  },
+  "limits": [
+    "Booking remains an incomplete demo per owner direction; bounded PHP compatibility evidence is not production readiness or feature completion.",
+    "Administrative native helper calls explicitly target owned member7; no ordinary member credentials, controller POST/CSRF/permission or lifecycle edit/delete/uninstall acceptance.",
+    "No booking email helper, checkout, payment, paid transition, iCalendar feed or external provider invoked for acceptance; notification/payment transports remain untested.",
+    "No concurrency, cross-bookable capacity, full enabled public booking form or configured customer directory privacy assessment.",
+    "No backup restore or final consolidated release acceptance. Core #260 remains queued; overall W15/R05/R06/W16 remains incomplete."
+  ]
+}

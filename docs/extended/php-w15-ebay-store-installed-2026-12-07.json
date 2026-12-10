@@ -1,0 +1,1030 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "addon": "ebay_store",
+  "issue": 148,
+  "status": "bounded_installed_php_pass_provider_not_executed",
+  "source_base": "e046781527887d5a7c5bf46c2e29e028325045ba",
+  "production_source_changes": [],
+  "installation": "Native signed GitHub pilot; four source-matching payloads, none previously present. Readable private database backup before installation. No additional dependencies required.",
+  "counts": {
+    "native_checks_per_runtime": 73,
+    "native_checks": 292,
+    "direct_render_cases": 48,
+    "native_do_block_renders": 8,
+    "browser_pages": 8,
+    "isolated_assertions": 964,
+    "isolated_cases": 264,
+    "syntax_passes": 20
+  },
+  "final": {
+    "phase": "ebay-final",
+    "php": "8.2.36",
+    "closed": "1",
+    "bantr": "2147483647",
+    "disastr": "2147483647",
+    "followup": "2147483647",
+    "points": 1102,
+    "state": {
+      "prior": {
+        "download_downloads": "a4522cad13f6be5e3d0142cbf78c0125e1c3620d7779be91f71b324c31e9200c",
+        "download_logging": "f1a031b244dc10bd42aafeabef3af6fe00c4dd0f5782dd4c926284f7d43fe983",
+        "notifications_enabled": "52453e327ccac2f52109f4b54ff989b406a15a08a0bb985240951aaa52bfa1b1",
+        "digestives_tin": "99c76432714f1a07aa199ea21ecccd6f58c62c1de6fddf030a2f19f3f29c0fa5",
+        "digestives_consumed": "8132e180b4b2e14f4d8fde5f5b92ca0d1d6f13fc8a27b5ae8043e8ffb5547969",
+        "f_posts": "11507d5c275d8eef66b2255ce1796846640624a72d8ed40196c90cbe7293734c",
+        "f_topics": "19c09fbb39a5f745329608853a2598e97003c63d366ab6e4a8a54cc7f9decab4",
+        "chargelog": "0f58e76ccbbd9e5495a1e634c1fc6a16f63abd00517b837b3dc2884c1e37390e",
+        "gifts": "da674e6ca4d3d4f6bcbab03c5cd3282ae7b6f08436ac9281b381cf90d8db7b80",
+        "group_category_access": "990a1b260755f2c86b355775df31a45fdf0e3b1512cfa29b30ae2948dc4ef77b",
+        "member_category_access": "74e17a63d4a4f4f16835a098ccca12d90267d3efaa65d19980407e29926b54f4",
+        "points": 1102
+      }
+    },
+    "metrics": {
+      "start_epoch": 1796685476.4448156,
+      "end_epoch": 1796685824.741798,
+      "logs": {
+        "/home/composr/public_html/data_custom/errorlog.php": {
+          "complete": true,
+          "start_inode": 208225,
+          "end_inode": 208225,
+          "start_offset": 5392,
+          "end_offset": 5392,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/php_log": {
+          "complete": true,
+          "start_inode": 68163720,
+          "end_inode": 68163720,
+          "start_offset": 0,
+          "end_offset": 0,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/error_log": {
+          "complete": true,
+          "start_inode": 201655181,
+          "end_inode": 201655181,
+          "start_offset": 13242,
+          "end_offset": 16226,
+          "growth": 2984,
+          "lines": 14,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": [
+            "AH01079",
+            "AH02454"
+          ]
+        },
+        "/var/opt/remi/php82/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 72298093,
+          "end_inode": 72298093,
+          "start_offset": 15472,
+          "end_offset": 16042,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php83/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 203334401,
+          "end_inode": 203334401,
+          "start_offset": 15667,
+          "end_offset": 16237,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php84/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 1557132,
+          "end_inode": 1557132,
+          "start_offset": 15446,
+          "end_offset": 16016,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php85/log/php-fpm/error.log": {
+          "complete": true,
+          "start_inode": 135048874,
+          "end_inode": 135048874,
+          "start_offset": 14876,
+          "end_offset": 15446,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostic_lines": 0,
+          "permission_denied_mentions": 0,
+          "apache_codes": []
+        }
+      },
+      "payloads": {
+        "sources_custom/hooks/systems/addon_registry/ebay_store.php": true,
+        "sources_custom/blocks/main_ebay.php": true,
+        "lang_custom/EN/ebay.ini": true,
+        "themes/default/templates_custom/BLOCK_MAIN_EBAY.tpl": true
+      },
+      "syntax": {
+        "82": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/ebay_store.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/ebay_store.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/blocks/main_ebay.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/blocks/main_ebay.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-ebay-live-20261207/ebay-store-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-ebay-live-20261207/ebay-store-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-ebay-live-20261207/ebay-store-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-ebay-live-20261207/ebay-store-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-ebay-live-20261207/ebay-store-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-ebay-live-20261207/ebay-store-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "83": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/ebay_store.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/ebay_store.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/blocks/main_ebay.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/blocks/main_ebay.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-ebay-live-20261207/ebay-store-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-ebay-live-20261207/ebay-store-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-ebay-live-20261207/ebay-store-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-ebay-live-20261207/ebay-store-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-ebay-live-20261207/ebay-store-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-ebay-live-20261207/ebay-store-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "84": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/ebay_store.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/ebay_store.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/blocks/main_ebay.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/blocks/main_ebay.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-ebay-live-20261207/ebay-store-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-ebay-live-20261207/ebay-store-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-ebay-live-20261207/ebay-store-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-ebay-live-20261207/ebay-store-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-ebay-live-20261207/ebay-store-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-ebay-live-20261207/ebay-store-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "85": [
+          {
+            "file": "/home/composr/public_html/sources_custom/hooks/systems/addon_registry/ebay_store.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/hooks/systems/addon_registry/ebay_store.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/public_html/sources_custom/blocks/main_ebay.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/public_html/sources_custom/blocks/main_ebay.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-ebay-live-20261207/ebay-store-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-ebay-live-20261207/ebay-store-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-ebay-live-20261207/ebay-store-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-ebay-live-20261207/ebay-store-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-ebay-live-20261207/ebay-store-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-ebay-live-20261207/ebay-store-isolated.php\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "isolated": {
+        "82": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.2.36\",\"checks\":241,\"cases\":66,\"payload_files\":4,\"diagnostics\":[],\"limits\":\"Direct-source registry/block CLI and static template/language inspection with named language/configuration/Tempcode adapters. No actual template compilation/rendering, installed CMS/FPM/browser/JavaScript/Auction Nudge/eBay/provider requests or full security acceptance.\"}\n",
+          "stderr": ""
+        },
+        "83": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.3.37\",\"checks\":241,\"cases\":66,\"payload_files\":4,\"diagnostics\":[],\"limits\":\"Direct-source registry/block CLI and static template/language inspection with named language/configuration/Tempcode adapters. No actual template compilation/rendering, installed CMS/FPM/browser/JavaScript/Auction Nudge/eBay/provider requests or full security acceptance.\"}\n",
+          "stderr": ""
+        },
+        "84": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.4.28\",\"checks\":241,\"cases\":66,\"payload_files\":4,\"diagnostics\":[],\"limits\":\"Direct-source registry/block CLI and static template/language inspection with named language/configuration/Tempcode adapters. No actual template compilation/rendering, installed CMS/FPM/browser/JavaScript/Auction Nudge/eBay/provider requests or full security acceptance.\"}\n",
+          "stderr": ""
+        },
+        "85": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.5.13\",\"checks\":241,\"cases\":66,\"payload_files\":4,\"diagnostics\":[],\"limits\":\"Direct-source registry/block CLI and static template/language inspection with named language/configuration/Tempcode adapters. No actual template compilation/rendering, installed CMS/FPM/browser/JavaScript/Auction Nudge/eBay/provider requests or full security acceptance.\"}\n",
+          "stderr": ""
+        }
+      },
+      "alpha27_paths": {
+        "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+        "sources_custom/extended_addon_catalogue.php": true,
+        "sources_custom/extended_catalogue_high_water.php": true,
+        "sources_custom/extended_manifest_verify.php": true,
+        "sources_custom/extended_registry_trust.php": true,
+        "sources_custom/extended_addon_browser.php": true,
+        "sources_custom/extended_registry_admin_review.php": true,
+        "sources/cns_posts_action.php": true,
+        "sources/cns_topics_action.php": true,
+        "sources/cns_topicview.php": true
+      },
+      "alpha27_asset_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
+      "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+      "backup_bytes": 1678909,
+      "timer": "inactive",
+      "probe_sha256": {
+        "ebay-store-installed.php": "d00af123a82dca4ccb40bf4804a3a8d14f79f06c14b02bf361ce16501b2a2638",
+        "ebay-store-installed-commandr.php": "023f11f60a6cf6d712f24c7c5a3a7bf3e3060236deb8cc56b2cfb31c4cc4cd23",
+        "ebay-store-isolated.php": "1e09ced2580e234f2e47a4aee2d725c6d685add152efc8573a941c31500bb778"
+      }
+    },
+    "native": {
+      "82": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_installed": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "unrelated_rows_before": true,
+          "native_block_version": true,
+          "native_block_parameters": true,
+          "native_cache_string_one": true,
+          "native_cache_integer_one": true,
+          "native_cache_zero": true,
+          "native_cache_null": true,
+          "native_render_missing": true,
+          "native_missing_seller_no_script": true,
+          "native_render_default": true,
+          "native_single_script_default": true,
+          "fixed_provider_origin_default": true,
+          "native_widget_container_default": true,
+          "native_render_empty_seller": true,
+          "native_single_script_empty_seller": true,
+          "fixed_provider_origin_empty_seller": true,
+          "native_widget_container_empty_seller": true,
+          "native_render_null_seller": true,
+          "native_single_script_null_seller": true,
+          "fixed_provider_origin_null_seller": true,
+          "native_widget_container_null_seller": true,
+          "native_render_uk": true,
+          "native_single_script_uk": true,
+          "fixed_provider_origin_uk": true,
+          "native_widget_container_uk": true,
+          "native_render_query": true,
+          "native_single_script_query": true,
+          "fixed_provider_origin_query": true,
+          "native_widget_container_query": true,
+          "native_render_zero": true,
+          "native_single_script_zero": true,
+          "fixed_provider_origin_zero": true,
+          "native_widget_container_zero": true,
+          "native_render_numeric": true,
+          "native_single_script_numeric": true,
+          "fixed_provider_origin_numeric": true,
+          "native_widget_container_numeric": true,
+          "native_render_empty_optional": true,
+          "native_single_script_empty_optional": true,
+          "fixed_provider_origin_empty_optional": true,
+          "native_widget_container_empty_optional": true,
+          "native_render_title": true,
+          "native_single_script_title": true,
+          "fixed_provider_origin_title": true,
+          "native_widget_container_title": true,
+          "native_render_attribute": true,
+          "native_single_script_attribute": true,
+          "fixed_provider_origin_attribute": true,
+          "native_widget_container_attribute": true,
+          "native_render_bad_country": true,
+          "native_single_script_bad_country": true,
+          "fixed_provider_origin_bad_country": true,
+          "native_widget_container_bad_country": true,
+          "native_default_parameters": true,
+          "native_country_label": true,
+          "native_query_whitespace_unicode": true,
+          "native_zero_values": true,
+          "native_numeric_truncation": true,
+          "native_empty_optional_defaults": true,
+          "native_invalid_country_legacy_zero": true,
+          "native_null_empty_seller": true,
+          "native_title_override": true,
+          "native_attribute_html_escaping": true,
+          "native_do_block_missing_seller": true,
+          "native_do_block_populated_private_only": true,
+          "owned_page_w15_ebay_missing_1207": true,
+          "owned_page_w15_ebay_preview_php82": true,
+          "unrelated_rows_after": true
+        },
+        "cases": {
+          "missing": {
+            "bytes": 53,
+            "sha256": "447c3ff7ceed1bb6c21e5f0619a8c9f20b4711ea55896796b27067984a763779",
+            "script_count": 0,
+            "script_src": null
+          },
+          "default": {
+            "bytes": 417,
+            "sha256": "fe396d7ca9c3c36a611bb659508e5e61fcf9b6c993c8271012a36f928507493f",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "empty_seller": {
+            "bytes": 401,
+            "sha256": "5ce470233eb31fc2fc591fb45d4b7f3fc22d751c2cc8aba6246a404de642a3fe",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID//siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "null_seller": {
+            "bytes": 401,
+            "sha256": "5ce470233eb31fc2fc591fb45d4b7f3fc22d751c2cc8aba6246a404de642a3fe",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID//siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "uk": {
+            "bytes": 417,
+            "sha256": "1295396011951a05614b31a707257a6a646d1abd44e62b8d4e8f0ed6b49925af",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/3/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "query": {
+            "bytes": 461,
+            "sha256": "a066fcc9cf8334c6ba8a2ea8684fd14cca20506910359778508beee47fc79f01",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80/keyword/café+++test++x/sortOrder/BestMatch"
+          },
+          "zero": {
+            "bytes": 416,
+            "sha256": "b3a0a19a9c38e0d38e360d718416e08db3a1123c6fc9eda6a6a13b8a28a4d06e",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/0/page/init/show_logo/0/img_size/0"
+          },
+          "numeric": {
+            "bytes": 417,
+            "sha256": "66b74b1b3c695ed9430d80881430ac1a1ca50e29f9880ef2d7f343c4a0fb4406",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/2/page/init/show_logo/0/img_size/90"
+          },
+          "empty_optional": {
+            "bytes": 417,
+            "sha256": "fe396d7ca9c3c36a611bb659508e5e61fcf9b6c993c8271012a36f928507493f",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "title": {
+            "bytes": 433,
+            "sha256": "c37f78dac4b567fe605f84663e75988440224099e3fb80ce335be49f431708b5",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "attribute": {
+            "bytes": 497,
+            "sha256": "d0e15b8cfa1724c6321385d280ed2b77425d769bae3ec41aa3b8215e4afefde3",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15\"&<'seller>/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80/keyword/w15\"&<'query>/sortOrder/BestMatch"
+          },
+          "bad_country": {
+            "bytes": 417,
+            "sha256": "fe396d7ca9c3c36a611bb659508e5e61fcf9b6c993c8271012a36f928507493f",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          }
+        },
+        "scope": "Native installed block/metadata/cache boundaries/Tempcode/do_block output. Request-local no_block_timeout adapter only; option persistence unchanged. Provider script HTML stays private or inert inside code preview; no provider request/JavaScript/seller inventory/widget availability/purchase/network/parser acceptance. Missing-seller page is actual live block. Strict E_ALL after CMS bootstrap; no block/template/helper extraction or replacements."
+      },
+      "83": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_installed": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "unrelated_rows_before": true,
+          "native_block_version": true,
+          "native_block_parameters": true,
+          "native_cache_string_one": true,
+          "native_cache_integer_one": true,
+          "native_cache_zero": true,
+          "native_cache_null": true,
+          "native_render_missing": true,
+          "native_missing_seller_no_script": true,
+          "native_render_default": true,
+          "native_single_script_default": true,
+          "fixed_provider_origin_default": true,
+          "native_widget_container_default": true,
+          "native_render_empty_seller": true,
+          "native_single_script_empty_seller": true,
+          "fixed_provider_origin_empty_seller": true,
+          "native_widget_container_empty_seller": true,
+          "native_render_null_seller": true,
+          "native_single_script_null_seller": true,
+          "fixed_provider_origin_null_seller": true,
+          "native_widget_container_null_seller": true,
+          "native_render_uk": true,
+          "native_single_script_uk": true,
+          "fixed_provider_origin_uk": true,
+          "native_widget_container_uk": true,
+          "native_render_query": true,
+          "native_single_script_query": true,
+          "fixed_provider_origin_query": true,
+          "native_widget_container_query": true,
+          "native_render_zero": true,
+          "native_single_script_zero": true,
+          "fixed_provider_origin_zero": true,
+          "native_widget_container_zero": true,
+          "native_render_numeric": true,
+          "native_single_script_numeric": true,
+          "fixed_provider_origin_numeric": true,
+          "native_widget_container_numeric": true,
+          "native_render_empty_optional": true,
+          "native_single_script_empty_optional": true,
+          "fixed_provider_origin_empty_optional": true,
+          "native_widget_container_empty_optional": true,
+          "native_render_title": true,
+          "native_single_script_title": true,
+          "fixed_provider_origin_title": true,
+          "native_widget_container_title": true,
+          "native_render_attribute": true,
+          "native_single_script_attribute": true,
+          "fixed_provider_origin_attribute": true,
+          "native_widget_container_attribute": true,
+          "native_render_bad_country": true,
+          "native_single_script_bad_country": true,
+          "fixed_provider_origin_bad_country": true,
+          "native_widget_container_bad_country": true,
+          "native_default_parameters": true,
+          "native_country_label": true,
+          "native_query_whitespace_unicode": true,
+          "native_zero_values": true,
+          "native_numeric_truncation": true,
+          "native_empty_optional_defaults": true,
+          "native_invalid_country_legacy_zero": true,
+          "native_null_empty_seller": true,
+          "native_title_override": true,
+          "native_attribute_html_escaping": true,
+          "native_do_block_missing_seller": true,
+          "native_do_block_populated_private_only": true,
+          "owned_page_w15_ebay_missing_1207": true,
+          "owned_page_w15_ebay_preview_php83": true,
+          "unrelated_rows_after": true
+        },
+        "cases": {
+          "missing": {
+            "bytes": 53,
+            "sha256": "447c3ff7ceed1bb6c21e5f0619a8c9f20b4711ea55896796b27067984a763779",
+            "script_count": 0,
+            "script_src": null
+          },
+          "default": {
+            "bytes": 417,
+            "sha256": "fe396d7ca9c3c36a611bb659508e5e61fcf9b6c993c8271012a36f928507493f",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "empty_seller": {
+            "bytes": 401,
+            "sha256": "5ce470233eb31fc2fc591fb45d4b7f3fc22d751c2cc8aba6246a404de642a3fe",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID//siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "null_seller": {
+            "bytes": 401,
+            "sha256": "5ce470233eb31fc2fc591fb45d4b7f3fc22d751c2cc8aba6246a404de642a3fe",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID//siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "uk": {
+            "bytes": 417,
+            "sha256": "1295396011951a05614b31a707257a6a646d1abd44e62b8d4e8f0ed6b49925af",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/3/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "query": {
+            "bytes": 461,
+            "sha256": "a066fcc9cf8334c6ba8a2ea8684fd14cca20506910359778508beee47fc79f01",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80/keyword/café+++test++x/sortOrder/BestMatch"
+          },
+          "zero": {
+            "bytes": 416,
+            "sha256": "b3a0a19a9c38e0d38e360d718416e08db3a1123c6fc9eda6a6a13b8a28a4d06e",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/0/page/init/show_logo/0/img_size/0"
+          },
+          "numeric": {
+            "bytes": 417,
+            "sha256": "66b74b1b3c695ed9430d80881430ac1a1ca50e29f9880ef2d7f343c4a0fb4406",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/2/page/init/show_logo/0/img_size/90"
+          },
+          "empty_optional": {
+            "bytes": 417,
+            "sha256": "fe396d7ca9c3c36a611bb659508e5e61fcf9b6c993c8271012a36f928507493f",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "title": {
+            "bytes": 433,
+            "sha256": "c37f78dac4b567fe605f84663e75988440224099e3fb80ce335be49f431708b5",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "attribute": {
+            "bytes": 497,
+            "sha256": "d0e15b8cfa1724c6321385d280ed2b77425d769bae3ec41aa3b8215e4afefde3",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15\"&<'seller>/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80/keyword/w15\"&<'query>/sortOrder/BestMatch"
+          },
+          "bad_country": {
+            "bytes": 417,
+            "sha256": "fe396d7ca9c3c36a611bb659508e5e61fcf9b6c993c8271012a36f928507493f",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          }
+        },
+        "scope": "Native installed block/metadata/cache boundaries/Tempcode/do_block output. Request-local no_block_timeout adapter only; option persistence unchanged. Provider script HTML stays private or inert inside code preview; no provider request/JavaScript/seller inventory/widget availability/purchase/network/parser acceptance. Missing-seller page is actual live block. Strict E_ALL after CMS bootstrap; no block/template/helper extraction or replacements."
+      },
+      "84": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_installed": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "unrelated_rows_before": true,
+          "native_block_version": true,
+          "native_block_parameters": true,
+          "native_cache_string_one": true,
+          "native_cache_integer_one": true,
+          "native_cache_zero": true,
+          "native_cache_null": true,
+          "native_render_missing": true,
+          "native_missing_seller_no_script": true,
+          "native_render_default": true,
+          "native_single_script_default": true,
+          "fixed_provider_origin_default": true,
+          "native_widget_container_default": true,
+          "native_render_empty_seller": true,
+          "native_single_script_empty_seller": true,
+          "fixed_provider_origin_empty_seller": true,
+          "native_widget_container_empty_seller": true,
+          "native_render_null_seller": true,
+          "native_single_script_null_seller": true,
+          "fixed_provider_origin_null_seller": true,
+          "native_widget_container_null_seller": true,
+          "native_render_uk": true,
+          "native_single_script_uk": true,
+          "fixed_provider_origin_uk": true,
+          "native_widget_container_uk": true,
+          "native_render_query": true,
+          "native_single_script_query": true,
+          "fixed_provider_origin_query": true,
+          "native_widget_container_query": true,
+          "native_render_zero": true,
+          "native_single_script_zero": true,
+          "fixed_provider_origin_zero": true,
+          "native_widget_container_zero": true,
+          "native_render_numeric": true,
+          "native_single_script_numeric": true,
+          "fixed_provider_origin_numeric": true,
+          "native_widget_container_numeric": true,
+          "native_render_empty_optional": true,
+          "native_single_script_empty_optional": true,
+          "fixed_provider_origin_empty_optional": true,
+          "native_widget_container_empty_optional": true,
+          "native_render_title": true,
+          "native_single_script_title": true,
+          "fixed_provider_origin_title": true,
+          "native_widget_container_title": true,
+          "native_render_attribute": true,
+          "native_single_script_attribute": true,
+          "fixed_provider_origin_attribute": true,
+          "native_widget_container_attribute": true,
+          "native_render_bad_country": true,
+          "native_single_script_bad_country": true,
+          "fixed_provider_origin_bad_country": true,
+          "native_widget_container_bad_country": true,
+          "native_default_parameters": true,
+          "native_country_label": true,
+          "native_query_whitespace_unicode": true,
+          "native_zero_values": true,
+          "native_numeric_truncation": true,
+          "native_empty_optional_defaults": true,
+          "native_invalid_country_legacy_zero": true,
+          "native_null_empty_seller": true,
+          "native_title_override": true,
+          "native_attribute_html_escaping": true,
+          "native_do_block_missing_seller": true,
+          "native_do_block_populated_private_only": true,
+          "owned_page_w15_ebay_missing_1207": true,
+          "owned_page_w15_ebay_preview_php84": true,
+          "unrelated_rows_after": true
+        },
+        "cases": {
+          "missing": {
+            "bytes": 53,
+            "sha256": "447c3ff7ceed1bb6c21e5f0619a8c9f20b4711ea55896796b27067984a763779",
+            "script_count": 0,
+            "script_src": null
+          },
+          "default": {
+            "bytes": 417,
+            "sha256": "fe396d7ca9c3c36a611bb659508e5e61fcf9b6c993c8271012a36f928507493f",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "empty_seller": {
+            "bytes": 401,
+            "sha256": "5ce470233eb31fc2fc591fb45d4b7f3fc22d751c2cc8aba6246a404de642a3fe",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID//siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "null_seller": {
+            "bytes": 401,
+            "sha256": "5ce470233eb31fc2fc591fb45d4b7f3fc22d751c2cc8aba6246a404de642a3fe",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID//siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "uk": {
+            "bytes": 417,
+            "sha256": "1295396011951a05614b31a707257a6a646d1abd44e62b8d4e8f0ed6b49925af",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/3/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "query": {
+            "bytes": 461,
+            "sha256": "a066fcc9cf8334c6ba8a2ea8684fd14cca20506910359778508beee47fc79f01",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80/keyword/café+++test++x/sortOrder/BestMatch"
+          },
+          "zero": {
+            "bytes": 416,
+            "sha256": "b3a0a19a9c38e0d38e360d718416e08db3a1123c6fc9eda6a6a13b8a28a4d06e",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/0/page/init/show_logo/0/img_size/0"
+          },
+          "numeric": {
+            "bytes": 417,
+            "sha256": "66b74b1b3c695ed9430d80881430ac1a1ca50e29f9880ef2d7f343c4a0fb4406",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/2/page/init/show_logo/0/img_size/90"
+          },
+          "empty_optional": {
+            "bytes": 417,
+            "sha256": "fe396d7ca9c3c36a611bb659508e5e61fcf9b6c993c8271012a36f928507493f",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "title": {
+            "bytes": 433,
+            "sha256": "c37f78dac4b567fe605f84663e75988440224099e3fb80ce335be49f431708b5",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "attribute": {
+            "bytes": 497,
+            "sha256": "d0e15b8cfa1724c6321385d280ed2b77425d769bae3ec41aa3b8215e4afefde3",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15\"&<'seller>/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80/keyword/w15\"&<'query>/sortOrder/BestMatch"
+          },
+          "bad_country": {
+            "bytes": 417,
+            "sha256": "fe396d7ca9c3c36a611bb659508e5e61fcf9b6c993c8271012a36f928507493f",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          }
+        },
+        "scope": "Native installed block/metadata/cache boundaries/Tempcode/do_block output. Request-local no_block_timeout adapter only; option persistence unchanged. Provider script HTML stays private or inert inside code preview; no provider request/JavaScript/seller inventory/widget availability/purchase/network/parser acceptance. Missing-seller page is actual live block. Strict E_ALL after CMS bootstrap; no block/template/helper extraction or replacements."
+      },
+      "85": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "checks": {
+          "native_installed": true,
+          "site_closed": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "unrelated_rows_before": true,
+          "native_block_version": true,
+          "native_block_parameters": true,
+          "native_cache_string_one": true,
+          "native_cache_integer_one": true,
+          "native_cache_zero": true,
+          "native_cache_null": true,
+          "native_render_missing": true,
+          "native_missing_seller_no_script": true,
+          "native_render_default": true,
+          "native_single_script_default": true,
+          "fixed_provider_origin_default": true,
+          "native_widget_container_default": true,
+          "native_render_empty_seller": true,
+          "native_single_script_empty_seller": true,
+          "fixed_provider_origin_empty_seller": true,
+          "native_widget_container_empty_seller": true,
+          "native_render_null_seller": true,
+          "native_single_script_null_seller": true,
+          "fixed_provider_origin_null_seller": true,
+          "native_widget_container_null_seller": true,
+          "native_render_uk": true,
+          "native_single_script_uk": true,
+          "fixed_provider_origin_uk": true,
+          "native_widget_container_uk": true,
+          "native_render_query": true,
+          "native_single_script_query": true,
+          "fixed_provider_origin_query": true,
+          "native_widget_container_query": true,
+          "native_render_zero": true,
+          "native_single_script_zero": true,
+          "fixed_provider_origin_zero": true,
+          "native_widget_container_zero": true,
+          "native_render_numeric": true,
+          "native_single_script_numeric": true,
+          "fixed_provider_origin_numeric": true,
+          "native_widget_container_numeric": true,
+          "native_render_empty_optional": true,
+          "native_single_script_empty_optional": true,
+          "fixed_provider_origin_empty_optional": true,
+          "native_widget_container_empty_optional": true,
+          "native_render_title": true,
+          "native_single_script_title": true,
+          "fixed_provider_origin_title": true,
+          "native_widget_container_title": true,
+          "native_render_attribute": true,
+          "native_single_script_attribute": true,
+          "fixed_provider_origin_attribute": true,
+          "native_widget_container_attribute": true,
+          "native_render_bad_country": true,
+          "native_single_script_bad_country": true,
+          "fixed_provider_origin_bad_country": true,
+          "native_widget_container_bad_country": true,
+          "native_default_parameters": true,
+          "native_country_label": true,
+          "native_query_whitespace_unicode": true,
+          "native_zero_values": true,
+          "native_numeric_truncation": true,
+          "native_empty_optional_defaults": true,
+          "native_invalid_country_legacy_zero": true,
+          "native_null_empty_seller": true,
+          "native_title_override": true,
+          "native_attribute_html_escaping": true,
+          "native_do_block_missing_seller": true,
+          "native_do_block_populated_private_only": true,
+          "owned_page_w15_ebay_missing_1207": true,
+          "owned_page_w15_ebay_preview_php85": true,
+          "unrelated_rows_after": true
+        },
+        "cases": {
+          "missing": {
+            "bytes": 53,
+            "sha256": "447c3ff7ceed1bb6c21e5f0619a8c9f20b4711ea55896796b27067984a763779",
+            "script_count": 0,
+            "script_src": null
+          },
+          "default": {
+            "bytes": 417,
+            "sha256": "fe396d7ca9c3c36a611bb659508e5e61fcf9b6c993c8271012a36f928507493f",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "empty_seller": {
+            "bytes": 401,
+            "sha256": "5ce470233eb31fc2fc591fb45d4b7f3fc22d751c2cc8aba6246a404de642a3fe",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID//siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "null_seller": {
+            "bytes": 401,
+            "sha256": "5ce470233eb31fc2fc591fb45d4b7f3fc22d751c2cc8aba6246a404de642a3fe",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID//siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "uk": {
+            "bytes": 417,
+            "sha256": "1295396011951a05614b31a707257a6a646d1abd44e62b8d4e8f0ed6b49925af",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/3/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "query": {
+            "bytes": 461,
+            "sha256": "a066fcc9cf8334c6ba8a2ea8684fd14cca20506910359778508beee47fc79f01",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80/keyword/café+++test++x/sortOrder/BestMatch"
+          },
+          "zero": {
+            "bytes": 416,
+            "sha256": "b3a0a19a9c38e0d38e360d718416e08db3a1123c6fc9eda6a6a13b8a28a4d06e",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/0/page/init/show_logo/0/img_size/0"
+          },
+          "numeric": {
+            "bytes": 417,
+            "sha256": "66b74b1b3c695ed9430d80881430ac1a1ca50e29f9880ef2d7f343c4a0fb4406",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/2/page/init/show_logo/0/img_size/90"
+          },
+          "empty_optional": {
+            "bytes": 417,
+            "sha256": "fe396d7ca9c3c36a611bb659508e5e61fcf9b6c993c8271012a36f928507493f",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "title": {
+            "bytes": 433,
+            "sha256": "c37f78dac4b567fe605f84663e75988440224099e3fb80ce335be49f431708b5",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          },
+          "attribute": {
+            "bytes": 497,
+            "sha256": "d0e15b8cfa1724c6321385d280ed2b77425d769bae3ec41aa3b8215e4afefde3",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15\"&<'seller>/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80/keyword/w15\"&<'query>/sortOrder/BestMatch"
+          },
+          "bad_country": {
+            "bytes": 417,
+            "sha256": "fe396d7ca9c3c36a611bb659508e5e61fcf9b6c993c8271012a36f928507493f",
+            "script_count": 1,
+            "script_src": "//www.auctionnudge.com/item_build/js/SellerID/w15_owned_seller/siteid/0/theme/responsive/MaxEntries/4/page/init/show_logo/0/img_size/80"
+          }
+        },
+        "scope": "Native installed block/metadata/cache boundaries/Tempcode/do_block output. Request-local no_block_timeout adapter only; option persistence unchanged. Provider script HTML stays private or inert inside code preview; no provider request/JavaScript/seller inventory/widget availability/purchase/network/parser acceptance. Missing-seller page is actual live block. Strict E_ALL after CMS bootstrap; no block/template/helper extraction or replacements."
+      }
+    }
+  },
+  "browser": {
+    "82": {
+      "missing": {
+        "has_php_error": false,
+        "provider_scripts": 0,
+        "seller_text": true,
+        "title": "W15 eBay missing seller – News Site",
+        "widget_nodes": 0
+      },
+      "preview": {
+        "has_php_error": false,
+        "inert_source": true,
+        "provider_scripts": 0,
+        "title": "W15 eBay source preview PHP 8.2.36 – News Site",
+        "widget_nodes": 0
+      }
+    },
+    "83": {
+      "missing": {
+        "has_php_error": false,
+        "provider_scripts": 0,
+        "seller_text": true,
+        "title": "W15 eBay missing seller – News Site",
+        "widget_nodes": 0
+      },
+      "preview": {
+        "has_php_error": false,
+        "inert_source": true,
+        "provider_scripts": 0,
+        "title": "W15 eBay source preview PHP 8.3.37 – News Site",
+        "widget_nodes": 0
+      }
+    },
+    "84": {
+      "missing": {
+        "has_php_error": false,
+        "provider_scripts": 0,
+        "seller_text": true,
+        "title": "W15 eBay missing seller – News Site",
+        "widget_nodes": 0
+      },
+      "preview": {
+        "has_php_error": false,
+        "inert_source": true,
+        "provider_scripts": 0,
+        "title": "W15 eBay source preview PHP 8.4.28 – News Site",
+        "widget_nodes": 0
+      }
+    },
+    "85": {
+      "missing": {
+        "has_php_error": false,
+        "provider_scripts": 0,
+        "seller_text": true,
+        "title": "W15 eBay missing seller – News Site",
+        "widget_nodes": 0
+      },
+      "preview": {
+        "has_php_error": false,
+        "inert_source": true,
+        "provider_scripts": 0,
+        "title": "W15 eBay source preview PHP 8.5.13 – News Site",
+        "widget_nodes": 0
+      }
+    }
+  },
+  "limits": [
+    "No Auction Nudge/eBay requests, seller inventory, JavaScript/widget availability, purchase or provider security acceptance. Generated script HTML remains private or inert code text; no actual provider script/widget nodes in browser pages. No active parameterized-widget page created.",
+    "Browser coverage is actual missing-seller do_block page plus static captured generated-HTML source preview per runtime. It is not browser widget/rendering/interaction acceptance. No network-capture claim; provider-free behavior established by inert construction and observed DOM.",
+    "Request-local no_block_timeout cache values cover strict cache-option boundary; persistent option/caching behavior is unchanged and not accepted. Native block run/Tempcode and cache0 do_block are actual installed code; strict diagnostics after CMS bootstrap.",
+    "Native attribute escaping checks cover fixed provider origin and quote-bearing seller/query values in generated script attribute only. No general XSS/URL-segment/provider parser certification. Existing numeric bounds/invalid-country/null/empty seller semantics retained.",
+    "Early XML/CSP/cookie-padding is test-only transport for unfixed Commandr #261."
+  ],
+  "retained": {
+    "private": "/home/composr/w15-ebay-live-20261207",
+    "root_backup_logs": "/root/composr-ebay-live-20261207",
+    "missing_page": "w15_ebay_missing_1207",
+    "preview_pages": [
+      "w15_ebay_preview_php82",
+      "w15_ebay_preview_php83",
+      "w15_ebay_preview_php84",
+      "w15_ebay_preview_php85"
+    ],
+    "seller": "w15_owned_seller",
+    "notes": "Keep addon/pages/reports. No seller account or existing content modified. Eleven existing content/notification/PT/ledger/permission table hashes unchanged; member7 points1102."
+  },
+  "log_interpretation": "Seven complete watched-file windows from before install/preparation through PHP restoration/CLI collection. Zero PHP diagnostic lines. Apache retains14backend failure lines (AH02454/AH01079), FPM lifecycle notices retained. Not a wholly clean Apache error window. No PHP/probe failure.",
+  "next": "extended_media_rendering #149; existing CNN/retired Flash follow-up #150 remains open and does not exclude the whole addon",
+  "overall": "W15/R05/R06/W16 incomplete. No new source fix/release/Hub publication. #145/#144/#263/#141/#136/#260/#113/#261 and Hub119 remain pending.",
+  "apache_backend_counts": {
+    "AH02454": 7,
+    "AH01079": 7,
+    "connection_refused": 6,
+    "missing_socket": 1
+  }
+}

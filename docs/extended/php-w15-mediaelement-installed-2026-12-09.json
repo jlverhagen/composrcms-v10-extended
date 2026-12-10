@@ -1,0 +1,1386 @@
+{
+  "addon": "mediaelement",
+  "date": "2026-12-09",
+  "issue": 172,
+  "functional_followup": 173,
+  "status": "bounded_installed_native_php_and_owned_html5_playback_pass",
+  "source_checkpoint": "bceb33d3bcd6d2204a0f19b8981bd59b851040b5",
+  "production_source_changes": 0,
+  "hub_changes": 0,
+  "releases": 0,
+  "native_matrix_checks": 493,
+  "native_matrix_render_cases": 100,
+  "preflight_checks": 7,
+  "restoration_checks": 123,
+  "isolated_assertions": 656,
+  "isolated_cases": 188,
+  "php_syntax_checks": 28,
+  "node_vendored_syntax": "pass",
+  "install": {
+    "source": "extended-github-pilot",
+    "verified_payloads": 15,
+    "existing_payloads": 0,
+    "backup_bytes": 1807888
+  },
+  "native_scope": "Actual installed Core audio/video hooks, parent, dispatcher, parameter normalization and custom Tempcode templates. Explicit trusted MIME/filename/size/description/thumb=0; owned PNG supplies native fallback dimensions. Framed/unframed explicit/default/null/zero/invalid dimensions, Tempcode URL with escaped query, unique IDs, declaration order, raw_video. Strict error handler begins after full CMS bootstrap. No service/source/template replacements in native matrix.",
+  "browser_scope": "Normal private Admin Zone Comcode pages initialize two MP3 players and one VP8 WebM player from owned local URLs, local poster and native jQuery dependency order. Instrumented owned page records actual play/playing/ended and error events. Final sequential runs show all three playing and ended on each PHP runtime; durations0.25s MP3/0.5s VP8. Native player rewinds before the instrumentation's ended observer, so recorded ended time0 is not an assertion of zero duration.",
+  "browser_evidence": {
+    "native": [
+      {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "phase": "accept",
+        "checks": 124,
+        "passed": true,
+        "cases": 25
+      },
+      {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "phase": "accept",
+        "checks": 123,
+        "passed": true,
+        "cases": 25
+      },
+      {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "phase": "accept",
+        "checks": 123,
+        "passed": true,
+        "cases": 25
+      },
+      {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "phase": "accept",
+        "checks": 123,
+        "passed": true,
+        "cases": 25
+      }
+    ],
+    "final": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "phase": "final",
+      "checks": 123,
+      "passed": true,
+      "cases": 25
+    },
+    "browser": [
+      {
+        "php": "8.2.36",
+        "stage": "audio_first_after_click",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1037519687",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_201421243",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": null,
+            "ended": false,
+            "error": null,
+            "id": "player_1199352213",
+            "paused": true,
+            "ready": 0,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js",
+          "/data/script.php"
+        ]
+      },
+      {
+        "php": "8.2.36",
+        "stage": "basic_video_after_click",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1037519687",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_201421243",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": null,
+            "ended": false,
+            "error": null,
+            "id": "player_1199352213",
+            "paused": true,
+            "ready": 0,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js",
+          "/data/script.php"
+        ]
+      },
+      {
+        "php": "8.2.36",
+        "stage": "events_final",
+        "events": "W15 events ready\n{\"index\":0,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":0,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":1,\"type\":\"play\",\"time\":0.0528,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"playing\",\"time\":0.0534,\"duration\":0.5,\"error\":null}\n{\"index\":2,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":2,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":2,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":2,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1458659558",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": true,
+            "error": null,
+            "id": "player_1703755396",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0.5
+          },
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_946171866",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js",
+          "/themes/admin/templates_cached/EN/mediaelement-and-player.js"
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "stage": "audio_first",
+        "events": "W15 events ready\n{\"index\":0,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":0,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1927194977",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_523537366",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": null,
+            "ended": false,
+            "error": null,
+            "id": "player_1158715298",
+            "paused": true,
+            "ready": 0,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/themes/admin/templates_cached/EN/mediaelement-and-player.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js"
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "stage": "video",
+        "events": "W15 events ready\n{\"index\":0,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":0,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":1,\"type\":\"play\",\"time\":0,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"playing\",\"time\":0,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"ended\",\"time\":0,\"duration\":0.5,\"error\":null}",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1927194977",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_523537366",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": null,
+            "ended": false,
+            "error": null,
+            "id": "player_1158715298",
+            "paused": true,
+            "ready": 0,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/themes/admin/templates_cached/EN/mediaelement-and-player.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js"
+        ]
+      },
+      {
+        "php": "8.3.37",
+        "stage": "events_final",
+        "events": "W15 events ready\n{\"index\":0,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":0,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":1,\"type\":\"play\",\"time\":0,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"playing\",\"time\":0,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"ended\",\"time\":0,\"duration\":0.5,\"error\":null}\n{\"index\":2,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":2,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":2,\"type\":\"playing\",\"time\":0.00057,\"duration\":0.25,\"error\":null}\n{\"index\":2,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1927194977",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_523537366",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1158715298",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/themes/admin/templates_cached/EN/mediaelement-and-player.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js"
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "stage": "audio_first",
+        "events": "W15 events ready\n{\"index\":0,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":0,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1173248265",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_2141706075",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": null,
+            "ended": false,
+            "error": null,
+            "id": "player_1930934106",
+            "paused": true,
+            "ready": 0,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/themes/admin/templates_cached/EN/mediaelement-and-player.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js"
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "stage": "video",
+        "events": "W15 events ready\n{\"index\":0,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":0,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":1,\"type\":\"play\",\"time\":0.0237,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"playing\",\"time\":0.0247,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"ended\",\"time\":0,\"duration\":0.5,\"error\":null}",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1173248265",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_2141706075",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": null,
+            "ended": false,
+            "error": null,
+            "id": "player_1930934106",
+            "paused": true,
+            "ready": 0,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/themes/admin/templates_cached/EN/mediaelement-and-player.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js"
+        ]
+      },
+      {
+        "php": "8.4.28",
+        "stage": "events_final",
+        "events": "W15 events ready\n{\"index\":0,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":0,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":1,\"type\":\"play\",\"time\":0.0237,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"playing\",\"time\":0.0247,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"ended\",\"time\":0,\"duration\":0.5,\"error\":null}\n{\"index\":2,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":2,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":2,\"type\":\"playing\",\"time\":0.000617,\"duration\":0.25,\"error\":null}\n{\"index\":2,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1173248265",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_2141706075",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1930934106",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/themes/admin/templates_cached/EN/mediaelement-and-player.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js"
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "stage": "audio_first",
+        "events": "W15 events ready\n{\"index\":0,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":0,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1941687588",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_45749944",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": null,
+            "ended": false,
+            "error": null,
+            "id": "player_1552237187",
+            "paused": true,
+            "ready": 0,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/themes/admin/templates_cached/EN/mediaelement-and-player.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js"
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "stage": "video",
+        "events": "W15 events ready\n{\"index\":0,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":0,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":1,\"type\":\"play\",\"time\":0.0247,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"playing\",\"time\":0.0255,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"ended\",\"time\":0,\"duration\":0.5,\"error\":null}",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1941687588",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_45749944",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": null,
+            "ended": false,
+            "error": null,
+            "id": "player_1552237187",
+            "paused": true,
+            "ready": 0,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/themes/admin/templates_cached/EN/mediaelement-and-player.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js"
+        ]
+      },
+      {
+        "php": "8.5.13",
+        "stage": "events_final",
+        "events": "W15 events ready\n{\"index\":0,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":0,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":1,\"type\":\"play\",\"time\":0.0247,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"playing\",\"time\":0.0255,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"ended\",\"time\":0,\"duration\":0.5,\"error\":null}\n{\"index\":2,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":2,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":2,\"type\":\"playing\",\"time\":0.000408,\"duration\":0.25,\"error\":null}\n{\"index\":2,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1941687588",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_45749944",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_1552237187",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/themes/admin/templates_cached/EN/mediaelement-and-player.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js"
+        ]
+      },
+      {
+        "php": "8.2.36",
+        "stage": "restored_video",
+        "events": "W15 events ready\n{\"index\":1,\"type\":\"play\",\"time\":0.0599,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"playing\",\"time\":0.0605,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"ended\",\"time\":0,\"duration\":0.5,\"error\":null}",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": null,
+            "ended": false,
+            "error": null,
+            "id": "player_44819105",
+            "paused": true,
+            "ready": 0,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_1140431768",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": null,
+            "ended": false,
+            "error": null,
+            "id": "player_2130351172",
+            "paused": true,
+            "ready": 0,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/themes/admin/templates_cached/EN/mediaelement-and-player.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js"
+        ]
+      },
+      {
+        "php": "8.2.36",
+        "stage": "restored_audio_first",
+        "events": "W15 events ready\n{\"index\":1,\"type\":\"play\",\"time\":0.0599,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"playing\",\"time\":0.0605,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"ended\",\"time\":0,\"duration\":0.5,\"error\":null}\n{\"index\":0,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":0,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_44819105",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_1140431768",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": null,
+            "ended": false,
+            "error": null,
+            "id": "player_2130351172",
+            "paused": true,
+            "ready": 0,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/themes/admin/templates_cached/EN/mediaelement-and-player.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js"
+        ]
+      },
+      {
+        "php": "8.2.36",
+        "stage": "restored_events_final",
+        "events": "W15 events ready\n{\"index\":1,\"type\":\"play\",\"time\":0.0599,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"playing\",\"time\":0.0605,\"duration\":0.5,\"error\":null}\n{\"index\":1,\"type\":\"ended\",\"time\":0,\"duration\":0.5,\"error\":null}\n{\"index\":0,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":0,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":0,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":2,\"type\":\"play\",\"time\":0,\"duration\":null,\"error\":null}\n{\"index\":2,\"type\":\"loadedmetadata\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":2,\"type\":\"playing\",\"time\":0,\"duration\":0.25,\"error\":null}\n{\"index\":2,\"type\":\"ended\",\"time\":0,\"duration\":0.25,\"error\":null}",
+        "heading": "News Site",
+        "legacyObjects": 3,
+        "media": [
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_44819105",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          },
+          {
+            "duration": 0.5,
+            "ended": false,
+            "error": null,
+            "id": "player_1140431768",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/blue.webm",
+            "tag": "VIDEO",
+            "time": 0
+          },
+          {
+            "duration": 0.25,
+            "ended": false,
+            "error": null,
+            "id": "player_2130351172",
+            "paused": true,
+            "ready": 4,
+            "source": "/uploads/website_specific/w15_mediaelement_1209/silence.mp3",
+            "tag": "AUDIO",
+            "time": 0
+          }
+        ],
+        "scriptPaths": [
+          "/themes/admin/templates_cached/EN/jquery.js",
+          "/themes/admin/templates_cached/EN/global.js",
+          "/themes/admin/templates_cached/EN/modalwindow.js",
+          "/themes/admin/templates_cached/EN/notification_poller.js",
+          "/themes/admin/templates_cached/EN/ajax.js",
+          "/themes/admin/templates_cached/EN/columns.js",
+          "/themes/admin/templates_cached/EN/menu_popup.js",
+          "/themes/admin/templates_cached/EN/mediaelement-and-player.js",
+          "/data/javascript.php",
+          "/themes/admin/templates_cached/EN/transitions.js",
+          "/themes/admin/templates_cached/EN/staff.js",
+          "/themes/admin/templates_cached/EN/button_commandr.js"
+        ]
+      }
+    ],
+    "console": []
+  },
+  "fixtures": {
+    "media_directory": "uploads/website_specific/w15_mediaelement_1209",
+    "files": {
+      "blue.webm": true,
+      "poster.png": true,
+      "silence.mp3": true
+    },
+    "pages": {
+      "w15_mediaelement_1209.txt": "38a33bd7a1ae29b0428488a75a4cf4f3e15796ed5ef1c0dae755aa7f05f6d003",
+      "w15_mediaelement_events_1209.txt": "0d7bec693e6d8e2ce2d1ef40b603dafcacddcbcd0287a47d9edbdd033279ebe2"
+    },
+    "retained": true
+  },
+  "preservation": "25-key native baseline includes all8 members' total/available/gift-used balances, identity/validation/primarygroup/language/avatar/credential-field digest, fullcustomfields/groups/memberships and selected existing ledgers/content/permissions/notification tables. Native before/after checks pass across matrix and restoration. All62 preexisting owned fixture files,10 protected alpha27 paths,restrictedwhitelist and15new payload hashes preserved. No existing addon/file overwritten; no user row update, permission grant or deletion requested by these probes. This does not certify every volatile member column or every database table.",
+  "failures_and_limits": [
+    "Initial preflight input incorrectly used :php; Commandr returned Internal error before probe execution. Corrected to the documented leading-colon syntax; no acceptance counted.",
+    "Initial preflight snapshot queried obsolete m_banned instead of m_is_perm_banned. Caught CMSException retained with original probe as initial-preflight-obsolete-field.*; no production fix or failed run counted.",
+    "Initial basic owned page native124-check pass retained as initial-basic-page-php82.json, excluded from primary493checks. It lacked event instrumentation. Bothbasic andinstrumented pages retained.",
+    "Initial PHP82 rapid three-player sequence produced VP8 play/playing and native ended=true at0.5s but no captured ended event; subsequent attempt to find its Play button found no visible button. Selector timeout retained as browser limitation, no uncertain mutation repeated. Fresh PHP82 sequential replay after restoration captured all3 ended events.",
+    "Bundled legacy Flash OBJECT fallback markup remains in HTML; Chrome used native AUDIO/VIDEO. No SWF/XAP binary was executed; Silverlight/Flash compatibility/security is not accepted.",
+    "No fullscreen/mobile/keyboard/accessibility/autoplay/slideshow/statistics semantics, crossbrowser/codec breadth/cache invalidation/fullsecurity/uninstall acceptance. Remain under173.",
+    "Five known PHP85 External DB Login null-offset deprecations at sources_custom/external_db.php:74 occurred outside the strict media probe bootstrap scope. Published helper remains unchanged; candidate awaits consolidated publication/retest under152. Overall log window is not clean.",
+    "One Apache AH02454/AH01079 backend-refused pair during PHP switching retained; four FPM windows contain lifecycle NOTICE messages only. All seven raw intervals complete; no rotated interval assumed clean.",
+    "Commandr261 early XML/CSP/cookie-padding wrapper is test transport only; production issue remains unfixed."
+  ],
+  "log_review": "Seven complete raw windows: CMS5lines940bytes known External DB Login PHP85 null-offset deprecations; sitePHP0growth; Apache2lines470bytes AH02454/AH01079; fourFPM10lines570bytes each lifecycleNOTICEonly. Initial caught harness failures retained separately.",
+  "metrics": {
+    "start_epoch": 1796807612.0309384,
+    "end_epoch": 1796808209.4435794,
+    "backup_bytes": 1807888,
+    "logs": {
+      "/home/composr/public_html/data_custom/errorlog.php": {
+        "complete": true,
+        "start_inode": 208225,
+        "end_inode": 208225,
+        "start_offset": 8669,
+        "end_offset": 9609,
+        "bytes": 940,
+        "lines": 5,
+        "php_diagnostic_lines": 5,
+        "apache_codes": []
+      },
+      "/home/composr/logs/php_log": {
+        "complete": true,
+        "start_inode": 68163720,
+        "end_inode": 68163720,
+        "start_offset": 0,
+        "end_offset": 0,
+        "bytes": 0,
+        "lines": 0,
+        "php_diagnostic_lines": 0,
+        "apache_codes": []
+      },
+      "/home/composr/logs/error_log": {
+        "complete": true,
+        "start_inode": 201655181,
+        "end_inode": 201655181,
+        "start_offset": 20681,
+        "end_offset": 21151,
+        "bytes": 470,
+        "lines": 2,
+        "php_diagnostic_lines": 0,
+        "apache_codes": [
+          "AH01079",
+          "AH02454"
+        ]
+      },
+      "/var/opt/remi/php82/log/php-fpm/error.log": {
+        "complete": true,
+        "start_inode": 72298093,
+        "end_inode": 72298093,
+        "start_offset": 22882,
+        "end_offset": 23452,
+        "bytes": 570,
+        "lines": 10,
+        "php_diagnostic_lines": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php83/log/php-fpm/error.log": {
+        "complete": true,
+        "start_inode": 203334401,
+        "end_inode": 203334401,
+        "start_offset": 23847,
+        "end_offset": 24417,
+        "bytes": 570,
+        "lines": 10,
+        "php_diagnostic_lines": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php84/log/php-fpm/error.log": {
+        "complete": true,
+        "start_inode": 1557132,
+        "end_inode": 1557132,
+        "start_offset": 22856,
+        "end_offset": 23426,
+        "bytes": 570,
+        "lines": 10,
+        "php_diagnostic_lines": 0,
+        "apache_codes": []
+      },
+      "/var/opt/remi/php85/log/php-fpm/error.log": {
+        "complete": true,
+        "start_inode": 135048874,
+        "end_inode": 135048874,
+        "start_offset": 22286,
+        "end_offset": 22856,
+        "bytes": 570,
+        "lines": 10,
+        "php_diagnostic_lines": 0,
+        "apache_codes": []
+      }
+    },
+    "payloads": {
+      "sources_custom/hooks/systems/addon_registry/mediaelement.php": true,
+      "data_custom/mediaelement/flashmediaelement.swf": true,
+      "data_custom/mediaelement/silverlightmediaelement.xap": true,
+      "themes/default/css_custom/mediaelementplayer.css": true,
+      "themes/default/images_custom/mediaelement/background.png": true,
+      "themes/default/images_custom/mediaelement/bigplay.png": true,
+      "themes/default/images_custom/mediaelement/bigplay_svg.svg": true,
+      "themes/default/images_custom/mediaelement/controls.png": true,
+      "themes/default/images_custom/mediaelement/controls_svg.svg": true,
+      "themes/default/images_custom/mediaelement/jumpforward.png": true,
+      "themes/default/images_custom/mediaelement/loading.gif": true,
+      "themes/default/images_custom/mediaelement/skipback.png": true,
+      "themes/default/javascript_custom/mediaelement-and-player.js": true,
+      "themes/default/templates_custom/MEDIA_AUDIO_WEBSAFE.tpl": true,
+      "themes/default/templates_custom/MEDIA_VIDEO_WEBSAFE.tpl": true
+    },
+    "protected": {
+      "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+      "sources_custom/extended_addon_catalogue.php": true,
+      "sources_custom/extended_catalogue_high_water.php": true,
+      "sources_custom/extended_manifest_verify.php": true,
+      "sources_custom/extended_registry_trust.php": true,
+      "sources_custom/extended_addon_browser.php": true,
+      "sources_custom/extended_registry_admin_review.php": true,
+      "sources/cns_posts_action.php": true,
+      "sources/cns_topics_action.php": true,
+      "sources/cns_topicview.php": true
+    },
+    "whitelist_preserved": true,
+    "retained_fixtures": {
+      "adminzone/pages/comcode_custom/EN/w15_browser_detect_1206.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_calculatr_product_1206.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_calculatr_power_1206.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_calculatr_guard_1206.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_charity_main_1206.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_charity_side_1206.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_columns_1206.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_flip_1206.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_whitelist_1206.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_tutorials_1206.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php82.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php83.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php84.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php85.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php82.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php83.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php84.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php85.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_directory_private_1207.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_carousel_1207.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_followup_php82.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_followup_php83.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_followup_php84.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_followup_php85.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_ebay_missing_1207.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php82.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php83.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php84.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php85.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_media_preview_php82.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_media_preview_php83.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_media_preview_php84.txt": true,
+      "adminzone/pages/comcode_custom/EN/w15_media_preview_php85.txt": true,
+      "adminzone/pages/minimodules_custom/w15_ad_success_probe.php": true,
+      "data_custom/w15_carousel_1207/file.txt": true,
+      "data_custom/w15_carousel_1207/index.html": true,
+      "data_custom/w15_carousel_1207/first.png": true,
+      "data_custom/w15_carousel_1207/second.png": true,
+      "imports/addons/w15_ad_success_1128.tar": true,
+      "imports/addons/w15_activity_feed_1128.tar": true,
+      "pages/comcode_custom/EN/w15_tag_cloud.txt": true,
+      "pages/comcode_custom/EN/w15_top_posters.txt": true,
+      "pages/comcode_custom/EN/w15_tag_permissions_compare.txt": true,
+      "pages/comcode_custom/EN/w15_top_posters_max.txt": true,
+      "pages/comcode_custom/EN/w15_directory_public_1207.txt": true,
+      "pages/comcode_custom/EN/w15_idolisr_1208.txt": true,
+      "pages/comcode_custom/EN/w15_iotds_1208.txt": true,
+      "pages/comcode_custom/EN/w15_jestr_1208.txt": true,
+      "pages/comcode_custom/ES/w15_languages_1208.txt": true,
+      "pages/comcode_custom/TA/w15_languages_1208.txt": true,
+      "pages/comcode_custom/TA/w15_languages_ta_1208.txt": true,
+      "uploads/iotds_addon/w15_iotds_1208.png": true,
+      "w15_directory_protect_1207/public0.txt": true,
+      "w15_directory_protect_1207/public1.txt": true,
+      "w15_directory_protect_1207/public2.txt": true,
+      "w15_directory_protect_1207/public3.txt": true,
+      "w15_directory_protect_1207/public4.txt": true,
+      "w15_directory_protect_1207/public5.txt": true,
+      "w15_directory_protect_1207/clip.bin": true,
+      "w15_directory_protect_1207/private.txt": true,
+      "w15_directory_protect_1207/orphan.txt": true,
+      "w15_directory_protect_1207/.htaccess": true
+    },
+    "owned_assets": {
+      "blue.webm": true,
+      "poster.png": true,
+      "silence.mp3": true
+    },
+    "native": {
+      "82": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "phase": "accept",
+        "checks": 124,
+        "all_passed": true,
+        "render_cases": 25,
+        "sha256": "36a0d817da7d774723154097e0e78b319bdd0465c551d90a34709472b7ba7ae2"
+      },
+      "83": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "phase": "accept",
+        "checks": 123,
+        "all_passed": true,
+        "render_cases": 25,
+        "sha256": "c9837d4520aa8ca1b750059db3aa67dbc0c719b5ebb47c091a1a3ee8e7426fb8"
+      },
+      "84": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "phase": "accept",
+        "checks": 123,
+        "all_passed": true,
+        "render_cases": 25,
+        "sha256": "d1c718cb3273f5eda3f3bd1c9c41c12b877640fc1a9b145513f5cb78e0a6b5a4"
+      },
+      "85": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "phase": "accept",
+        "checks": 123,
+        "all_passed": true,
+        "render_cases": 25,
+        "sha256": "e27b447c7d68bf9e94b94ebc1201f71b2ede56e114b4a16522ce90b0a7f91706"
+      }
+    },
+    "cli": {
+      "82": {
+        "exit": 0,
+        "result": {
+          "php": "8.2.36",
+          "checks": 164,
+          "cases": 47,
+          "diagnostics": [],
+          "limits": "Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Native image header inspection, static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance."
+        },
+        "stderr": "",
+        "syntax_count": 7,
+        "syntax_failures": 0
+      },
+      "83": {
+        "exit": 0,
+        "result": {
+          "php": "8.3.37",
+          "checks": 164,
+          "cases": 47,
+          "diagnostics": [],
+          "limits": "Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Native image header inspection, static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance."
+        },
+        "stderr": "",
+        "syntax_count": 7,
+        "syntax_failures": 0
+      },
+      "84": {
+        "exit": 0,
+        "result": {
+          "php": "8.4.28",
+          "checks": 164,
+          "cases": 47,
+          "diagnostics": [],
+          "limits": "Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Native image header inspection, static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance."
+        },
+        "stderr": "",
+        "syntax_count": 7,
+        "syntax_failures": 0
+      },
+      "85": {
+        "exit": 0,
+        "result": {
+          "php": "8.5.13",
+          "checks": 164,
+          "cases": 47,
+          "diagnostics": [],
+          "limits": "Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Native image header inspection, static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance."
+        },
+        "stderr": "",
+        "syntax_count": 7,
+        "syntax_failures": 0
+      }
+    },
+    "final": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "phase": "final",
+      "checks": {
+        "site_closed": true,
+        "language_state": true,
+        "paused_last_insult_time": true,
+        "paused_last_disastr_time": true,
+        "paused_last_downloads_followup_email_send": true,
+        "data_preserved_before": true,
+        "native_installed": true,
+        "native_parent_audio": true,
+        "native_label_audio": true,
+        "native_mime_audio": true,
+        "native_element_audio_explicit_0": true,
+        "local_source_audio_explicit_0": true,
+        "native_framing_audio_explicit_0": true,
+        "native_description_audio_explicit_0": true,
+        "native_player_id_audio_explicit_0": true,
+        "native_element_audio_explicit_1": true,
+        "local_source_audio_explicit_1": true,
+        "native_framing_audio_explicit_1": true,
+        "native_description_audio_explicit_1": true,
+        "native_player_id_audio_explicit_1": true,
+        "native_element_audio_defaults_0": true,
+        "local_source_audio_defaults_0": true,
+        "native_framing_audio_defaults_0": true,
+        "native_description_audio_defaults_0": true,
+        "native_player_id_audio_defaults_0": true,
+        "native_element_audio_defaults_1": true,
+        "local_source_audio_defaults_1": true,
+        "native_framing_audio_defaults_1": true,
+        "native_description_audio_defaults_1": true,
+        "native_player_id_audio_defaults_1": true,
+        "native_element_audio_null_0": true,
+        "local_source_audio_null_0": true,
+        "native_framing_audio_null_0": true,
+        "native_description_audio_null_0": true,
+        "native_player_id_audio_null_0": true,
+        "native_element_audio_null_1": true,
+        "local_source_audio_null_1": true,
+        "native_framing_audio_null_1": true,
+        "native_description_audio_null_1": true,
+        "native_player_id_audio_null_1": true,
+        "native_element_audio_zero_0": true,
+        "local_source_audio_zero_0": true,
+        "native_framing_audio_zero_0": true,
+        "native_description_audio_zero_0": true,
+        "native_player_id_audio_zero_0": true,
+        "native_element_audio_zero_1": true,
+        "local_source_audio_zero_1": true,
+        "native_framing_audio_zero_1": true,
+        "native_description_audio_zero_1": true,
+        "native_player_id_audio_zero_1": true,
+        "native_element_audio_invalid_0": true,
+        "local_source_audio_invalid_0": true,
+        "native_framing_audio_invalid_0": true,
+        "native_description_audio_invalid_0": true,
+        "native_player_id_audio_invalid_0": true,
+        "native_element_audio_invalid_1": true,
+        "local_source_audio_invalid_1": true,
+        "native_framing_audio_invalid_1": true,
+        "native_description_audio_invalid_1": true,
+        "native_player_id_audio_invalid_1": true,
+        "native_tempcode_url_escaped_audio": true,
+        "native_dispatch_audio": true,
+        "installed_dependency_declaration_audio": true,
+        "native_parent_video": true,
+        "native_label_video": true,
+        "native_mime_video": true,
+        "native_element_video_explicit_0": true,
+        "local_source_video_explicit_0": true,
+        "native_framing_video_explicit_0": true,
+        "native_description_video_explicit_0": true,
+        "native_player_id_video_explicit_0": true,
+        "native_element_video_explicit_1": true,
+        "local_source_video_explicit_1": true,
+        "native_framing_video_explicit_1": true,
+        "native_description_video_explicit_1": true,
+        "native_player_id_video_explicit_1": true,
+        "native_element_video_defaults_0": true,
+        "local_source_video_defaults_0": true,
+        "native_framing_video_defaults_0": true,
+        "native_description_video_defaults_0": true,
+        "native_player_id_video_defaults_0": true,
+        "native_element_video_defaults_1": true,
+        "local_source_video_defaults_1": true,
+        "native_framing_video_defaults_1": true,
+        "native_description_video_defaults_1": true,
+        "native_player_id_video_defaults_1": true,
+        "native_element_video_null_0": true,
+        "local_source_video_null_0": true,
+        "native_framing_video_null_0": true,
+        "native_description_video_null_0": true,
+        "native_player_id_video_null_0": true,
+        "native_element_video_null_1": true,
+        "local_source_video_null_1": true,
+        "native_framing_video_null_1": true,
+        "native_description_video_null_1": true,
+        "native_player_id_video_null_1": true,
+        "native_element_video_zero_0": true,
+        "local_source_video_zero_0": true,
+        "native_framing_video_zero_0": true,
+        "native_description_video_zero_0": true,
+        "native_player_id_video_zero_0": true,
+        "native_element_video_zero_1": true,
+        "local_source_video_zero_1": true,
+        "native_framing_video_zero_1": true,
+        "native_description_video_zero_1": true,
+        "native_player_id_video_zero_1": true,
+        "native_element_video_invalid_0": true,
+        "local_source_video_invalid_0": true,
+        "native_framing_video_invalid_0": true,
+        "native_description_video_invalid_0": true,
+        "native_player_id_video_invalid_0": true,
+        "native_element_video_invalid_1": true,
+        "local_source_video_invalid_1": true,
+        "native_framing_video_invalid_1": true,
+        "native_description_video_invalid_1": true,
+        "native_player_id_video_invalid_1": true,
+        "native_tempcode_url_escaped_video": true,
+        "native_dispatch_video": true,
+        "installed_dependency_declaration_video": true,
+        "multiple_unique_ids": true,
+        "native_raw_video": true,
+        "owned_page_preserved": true,
+        "data_preserved_after": true
+      },
+      "render_cases": 25,
+      "scope": "Actual installed Core media hooks/dispatcher/Tempcode/custom audio-video templates. Trusted explicit metadata, local PNG dimension fallback, native source/description escaping, framing, unique IDs and raw_video. Strict diagnostics after bootstrap. Browser playback recorded separately; no Flash/Silverlight execution or provider requests."
+    },
+    "preflight": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "phase": "preflight",
+      "checks": {
+        "site_closed": true,
+        "language_state": true,
+        "paused_last_insult_time": true,
+        "paused_last_disastr_time": true,
+        "paused_last_downloads_followup_email_send": true,
+        "baseline_only_preflight": true,
+        "data_preserved_before": true
+      },
+      "snapshot_keys": 25
+    },
+    "timer": "inactive",
+    "owned_pages": {
+      "w15_mediaelement_1209.txt": "38a33bd7a1ae29b0428488a75a4cf4f3e15796ed5ef1c0dae755aa7f05f6d003",
+      "w15_mediaelement_events_1209.txt": "0d7bec693e6d8e2ce2d1ef40b603dafcacddcbcd0287a47d9edbdd033279ebe2"
+    },
+    "probe_hashes": {
+      "mediaelement-installed.php": "9eb1b77b6f0df435feb8c4daafd53ffb456eb60977a9cab94d5fa48c4bba8721",
+      "mediaelement-installed-commandr.php": "46993af036a2eaf4c2e9513df09e3447d2955580380df2674c8cd07cda83c767"
+    }
+  },
+  "resting": {
+    "version": "2026.12.1-alpha.27",
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "site_closed": true,
+    "default_language": "EN",
+    "multilingual_content": false,
+    "three_pauses": "2147483647",
+    "timer": "inactive"
+  },
+  "retained_private": "/home/composr/w15-mediaelement-live-20261209",
+  "retained_root": "/root/composr-mediaelement-live-20261209",
+  "next": "member_comments",
+  "overall_W15_R05_R06_W16_complete": false
+}

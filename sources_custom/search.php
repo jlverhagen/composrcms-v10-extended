@@ -72,7 +72,7 @@ And change create_table code
 
 function init__search()
 {
-    non_overridden__init__search();
+    // The override loader invokes the Core initializer after loading the parent source.
 
     define('APPEARANCE_CONTEXT_title', 1);
     define('APPEARANCE_CONTEXT_meta', 2);
@@ -474,6 +474,14 @@ class Composr_fulltext_engine
     {
         if (!addon_installed('catalogues')) {
             return;
+        }
+
+        // These synthetic fields belong to this entry/language only. Callers may
+        // reuse the index map for an entry with fewer or non-string fields.
+        foreach (array_keys($fields_to_index) as $field_name) {
+            if (preg_match('/^field_\d+$/D', $field_name) != 0) {
+                unset($fields_to_index[$field_name], $content_fields[$field_name]);
+            }
         }
 
         require_code('catalogues');

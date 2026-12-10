@@ -1,0 +1,668 @@
+{
+  "addon": "content_oop_api",
+  "issue": 136,
+  "date": "2026-12-07",
+  "core_base": "936588b88842446437d64b6b2736c7549c5030fb",
+  "status": "candidate_pass_published_package_requires_consolidated_refresh_and_retest",
+  "installation": {
+    "source": "extended-github-pilot signed alpha101; native download/review/stock install",
+    "payloads": 2,
+    "preexisting_payloads": 0,
+    "backup": "Private supported Virtualmin MySQL archive; tar listing readable",
+    "backup_bytes": 1685495,
+    "published_payloads_match_reviewed_source_after_restore": true
+  },
+  "production_finding": {
+    "initial": {
+      "phase": "test",
+      "php": "8.2.36",
+      "error": "ErrorException",
+      "message": "Undefined array key \"cf_id\"",
+      "file": "/home/composr/public_html/sources_custom/content3.php",
+      "line": 211
+    },
+    "cause": "CMS_API_catalogue_object::set reads cf_id, but get_catalogue_entry_field_values returns catalogue_fields.id. Native metadata raises Undefined array key cf_id before the setter can target a valid field.",
+    "fix": "Use $__val['id'], the native catalogue_fields primary key.",
+    "source_files_changed": 1,
+    "isolated_probe_correction": "Named field metadata adapter incorrectly provided cf_id and masked the native contract mismatch. Corrected to id; historical isolated checks do not establish native setters.",
+    "published_source_restored": true,
+    "release_required": "Consolidated Hub addon publication and installed payload refresh/retest. No quick prerelease or Hub publication performed."
+  },
+  "counts": {
+    "prepare_checks": 8,
+    "candidate_native_fpm_checks_per_runtime": 63,
+    "candidate_native_fpm_checks_total": 252,
+    "isolated_checks_per_runtime": 55,
+    "isolated_checks_total": 220,
+    "production_syntax": 8,
+    "installed_probe_syntax": 8,
+    "isolated_probe_syntax": 4,
+    "browser_consumer_pages": 0
+  },
+  "scope": [
+    "Installed production loader; actual catalogue schema and two owned unvalidated entries with four fields",
+    "Native option join, Unicode field labels/values, four projections, native filtercode custom-field/ID count, pagination and empty results",
+    "Request cache warm-read equality; native catalogue/base/database wrappers and key lookup",
+    "Owned text/integer/float setters including empty/null values, actual translated-field remap and local properties",
+    "Native database-object select/cache/update with connection-local temporary table dropped in finally",
+    "Before/after SHA256 snapshots of eight unrelated catalogue tables; guest denial checked through native helper"
+  ],
+  "limitations": [
+    "Candidate FPM tests temporarily substituted one production file; original signed-pilot payload restored. #136 remains open pending consolidated Hub package/retest.",
+    "No full application consumer UI, HTTP API, ordinary login/guest browser authorization, CSRF, concurrency, security certification, uninstall or restore rehearsal.",
+    "Library queries and setters are trusted server-side developer primitives; caller permissions/validation remain caller responsibility.",
+    "No cache invalidation/coherency acceptance. Options cache excludes where from its key; native catalogue field reads have request-local caches. Persistence asserted directly through SQL.",
+    "Only existing translated-value remap path tested; missing translated-row branch not exercised; current live language storage configuration only.",
+    "No expected warn_exit error-page paths, absent Catalogues native branch or missing-field misuse; historical isolated guards remain separate.",
+    "Early XML/CSP adapter is test transport only; Commandr #261 remains unfixed.",
+    "Seven log windows begin before package download/install and fixture creation, after the prerequisite read. Initial caught production warning is retained even though it did not emit to PHP logs.",
+    "No native browser rendering claim for this developer library. Download/install browser UI succeeded; no navigation timeouts."
+  ],
+  "live_final": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "site_closed": "1",
+    "bantr_pause": "2147483647",
+    "addon_retained": true
+  },
+  "reports": {
+    "prepare-php82": {
+      "phase": "prepare",
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "native_addons": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "whitelist_preserved": true,
+        "unique_fixture": true,
+        "guest_catalogue_denied": true,
+        "guest_category_denied": true,
+        "preexisting_catalogue_data_preserved": true
+      },
+      "fixtures": {
+        "prior": {
+          "catalogues": "acc49079a4ab03dfd22c59e45a3bd7fd4f07d18f553f46ea1dae0da1e3d8ef0c",
+          "catalogue_categories": "df75fa64e220ffb98894ff52eb98050ee3fde9a0f4e5747284c568e00e653ed5",
+          "catalogue_fields": "0979e748900757cf86188d2693e60468c175202686a586587ffb580cc17616c7",
+          "catalogue_entries": "a491c0308d5d36e690cda7b95bab416d6e8c3aca8b25a65fa27a89db9e0efecc",
+          "catalogue_efv_short": "b1e9d4541d54f2bc65a398616374929e52018fba912f8ec8ea026f7921c65d5a",
+          "catalogue_efv_short_trans": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+          "catalogue_efv_integer": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+          "catalogue_efv_float": "191fb8480236ccddc94f754be2d1e218537b23e8369a4c71ab51d92c1d99427b"
+        },
+        "catalogue": "w15_capi_1207",
+        "fields": {
+          "Code": 38,
+          "Count": 39,
+          "Price": 40,
+          "Description": 41
+        },
+        "category": 10,
+        "entries": {
+          "A": 5,
+          "B": 6
+        },
+        "prepared": true
+      }
+    },
+    "test-php82": {
+      "phase": "test",
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "native_addons": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "whitelist_preserved": true,
+        "owned_fixtures_prepared": true,
+        "preexisting_data_before": true,
+        "native_option_join": true,
+        "native_option_unicode": true,
+        "warm_option_cache": true,
+        "projection_rows_0": true,
+        "projection_keys_0_5": true,
+        "projection_keys_0_6": true,
+        "warm_query_cache_0": true,
+        "projection_rows_1": true,
+        "projection_keys_1_14": true,
+        "projection_keys_1_15": true,
+        "warm_query_cache_1": true,
+        "projection_rows_2": true,
+        "projection_keys_2_5": true,
+        "projection_keys_2_6": true,
+        "warm_query_cache_2": true,
+        "projection_rows_3": true,
+        "projection_keys_3_22": true,
+        "projection_keys_3_23": true,
+        "warm_query_cache_3": true,
+        "native_count": true,
+        "native_where_id": true,
+        "native_custom_field_filter": true,
+        "native_filtered_count": true,
+        "native_pagination": true,
+        "native_empty_result": true,
+        "native_empty_count": true,
+        "native_catalogue_object": true,
+        "native_field_references": true,
+        "warm_object_cache": true,
+        "native_key_lookup": true,
+        "native_key_missing": true,
+        "native_setter_sql_0": true,
+        "native_setter_local_0": true,
+        "native_setter_sql_1": true,
+        "native_setter_local_1": true,
+        "native_setter_sql_2": true,
+        "native_setter_local_2": true,
+        "native_setter_sql_3": true,
+        "native_setter_local_3": true,
+        "native_setter_sql_4": true,
+        "native_setter_local_4": true,
+        "native_setter_sql_5": true,
+        "native_setter_local_5": true,
+        "native_setter_sql_6": true,
+        "native_setter_local_6": true,
+        "native_translation_remap": true,
+        "native_translation_local": true,
+        "owned_code_reset": true,
+        "native_missing_ok": true,
+        "native_database_object": true,
+        "warm_database_cache": true,
+        "native_database_setter_sql": true,
+        "native_database_setter_local": true,
+        "preexisting_data_after": true,
+        "owned_unvalidated_A": true,
+        "owned_unvalidated_B": true,
+        "guest_still_denied": true
+      },
+      "fixture_ids": {
+        "A": 5,
+        "B": 6
+      },
+      "scope": "Installed native catalogue SQL/filter/projection/options/cache reads, numeric/null and translated setters, DB object temporary table. Request caches explicitly reset; no invalidation/security/consumer UI certification."
+    },
+    "test-php83": {
+      "phase": "test",
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "native_addons": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "whitelist_preserved": true,
+        "owned_fixtures_prepared": true,
+        "preexisting_data_before": true,
+        "native_option_join": true,
+        "native_option_unicode": true,
+        "warm_option_cache": true,
+        "projection_rows_0": true,
+        "projection_keys_0_5": true,
+        "projection_keys_0_6": true,
+        "warm_query_cache_0": true,
+        "projection_rows_1": true,
+        "projection_keys_1_14": true,
+        "projection_keys_1_15": true,
+        "warm_query_cache_1": true,
+        "projection_rows_2": true,
+        "projection_keys_2_5": true,
+        "projection_keys_2_6": true,
+        "warm_query_cache_2": true,
+        "projection_rows_3": true,
+        "projection_keys_3_22": true,
+        "projection_keys_3_23": true,
+        "warm_query_cache_3": true,
+        "native_count": true,
+        "native_where_id": true,
+        "native_custom_field_filter": true,
+        "native_filtered_count": true,
+        "native_pagination": true,
+        "native_empty_result": true,
+        "native_empty_count": true,
+        "native_catalogue_object": true,
+        "native_field_references": true,
+        "warm_object_cache": true,
+        "native_key_lookup": true,
+        "native_key_missing": true,
+        "native_setter_sql_0": true,
+        "native_setter_local_0": true,
+        "native_setter_sql_1": true,
+        "native_setter_local_1": true,
+        "native_setter_sql_2": true,
+        "native_setter_local_2": true,
+        "native_setter_sql_3": true,
+        "native_setter_local_3": true,
+        "native_setter_sql_4": true,
+        "native_setter_local_4": true,
+        "native_setter_sql_5": true,
+        "native_setter_local_5": true,
+        "native_setter_sql_6": true,
+        "native_setter_local_6": true,
+        "native_translation_remap": true,
+        "native_translation_local": true,
+        "owned_code_reset": true,
+        "native_missing_ok": true,
+        "native_database_object": true,
+        "warm_database_cache": true,
+        "native_database_setter_sql": true,
+        "native_database_setter_local": true,
+        "preexisting_data_after": true,
+        "owned_unvalidated_A": true,
+        "owned_unvalidated_B": true,
+        "guest_still_denied": true
+      },
+      "fixture_ids": {
+        "A": 5,
+        "B": 6
+      },
+      "scope": "Installed native catalogue SQL/filter/projection/options/cache reads, numeric/null and translated setters, DB object temporary table. Request caches explicitly reset; no invalidation/security/consumer UI certification."
+    },
+    "test-php84": {
+      "phase": "test",
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "native_addons": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "whitelist_preserved": true,
+        "owned_fixtures_prepared": true,
+        "preexisting_data_before": true,
+        "native_option_join": true,
+        "native_option_unicode": true,
+        "warm_option_cache": true,
+        "projection_rows_0": true,
+        "projection_keys_0_5": true,
+        "projection_keys_0_6": true,
+        "warm_query_cache_0": true,
+        "projection_rows_1": true,
+        "projection_keys_1_14": true,
+        "projection_keys_1_15": true,
+        "warm_query_cache_1": true,
+        "projection_rows_2": true,
+        "projection_keys_2_5": true,
+        "projection_keys_2_6": true,
+        "warm_query_cache_2": true,
+        "projection_rows_3": true,
+        "projection_keys_3_22": true,
+        "projection_keys_3_23": true,
+        "warm_query_cache_3": true,
+        "native_count": true,
+        "native_where_id": true,
+        "native_custom_field_filter": true,
+        "native_filtered_count": true,
+        "native_pagination": true,
+        "native_empty_result": true,
+        "native_empty_count": true,
+        "native_catalogue_object": true,
+        "native_field_references": true,
+        "warm_object_cache": true,
+        "native_key_lookup": true,
+        "native_key_missing": true,
+        "native_setter_sql_0": true,
+        "native_setter_local_0": true,
+        "native_setter_sql_1": true,
+        "native_setter_local_1": true,
+        "native_setter_sql_2": true,
+        "native_setter_local_2": true,
+        "native_setter_sql_3": true,
+        "native_setter_local_3": true,
+        "native_setter_sql_4": true,
+        "native_setter_local_4": true,
+        "native_setter_sql_5": true,
+        "native_setter_local_5": true,
+        "native_setter_sql_6": true,
+        "native_setter_local_6": true,
+        "native_translation_remap": true,
+        "native_translation_local": true,
+        "owned_code_reset": true,
+        "native_missing_ok": true,
+        "native_database_object": true,
+        "warm_database_cache": true,
+        "native_database_setter_sql": true,
+        "native_database_setter_local": true,
+        "preexisting_data_after": true,
+        "owned_unvalidated_A": true,
+        "owned_unvalidated_B": true,
+        "guest_still_denied": true
+      },
+      "fixture_ids": {
+        "A": 5,
+        "B": 6
+      },
+      "scope": "Installed native catalogue SQL/filter/projection/options/cache reads, numeric/null and translated setters, DB object temporary table. Request caches explicitly reset; no invalidation/security/consumer UI certification."
+    },
+    "test-php85": {
+      "phase": "test",
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "native_addons": true,
+        "site_closed": true,
+        "bantr_paused": true,
+        "whitelist_preserved": true,
+        "owned_fixtures_prepared": true,
+        "preexisting_data_before": true,
+        "native_option_join": true,
+        "native_option_unicode": true,
+        "warm_option_cache": true,
+        "projection_rows_0": true,
+        "projection_keys_0_5": true,
+        "projection_keys_0_6": true,
+        "warm_query_cache_0": true,
+        "projection_rows_1": true,
+        "projection_keys_1_14": true,
+        "projection_keys_1_15": true,
+        "warm_query_cache_1": true,
+        "projection_rows_2": true,
+        "projection_keys_2_5": true,
+        "projection_keys_2_6": true,
+        "warm_query_cache_2": true,
+        "projection_rows_3": true,
+        "projection_keys_3_22": true,
+        "projection_keys_3_23": true,
+        "warm_query_cache_3": true,
+        "native_count": true,
+        "native_where_id": true,
+        "native_custom_field_filter": true,
+        "native_filtered_count": true,
+        "native_pagination": true,
+        "native_empty_result": true,
+        "native_empty_count": true,
+        "native_catalogue_object": true,
+        "native_field_references": true,
+        "warm_object_cache": true,
+        "native_key_lookup": true,
+        "native_key_missing": true,
+        "native_setter_sql_0": true,
+        "native_setter_local_0": true,
+        "native_setter_sql_1": true,
+        "native_setter_local_1": true,
+        "native_setter_sql_2": true,
+        "native_setter_local_2": true,
+        "native_setter_sql_3": true,
+        "native_setter_local_3": true,
+        "native_setter_sql_4": true,
+        "native_setter_local_4": true,
+        "native_setter_sql_5": true,
+        "native_setter_local_5": true,
+        "native_setter_sql_6": true,
+        "native_setter_local_6": true,
+        "native_translation_remap": true,
+        "native_translation_local": true,
+        "owned_code_reset": true,
+        "native_missing_ok": true,
+        "native_database_object": true,
+        "warm_database_cache": true,
+        "native_database_setter_sql": true,
+        "native_database_setter_local": true,
+        "preexisting_data_after": true,
+        "owned_unvalidated_A": true,
+        "owned_unvalidated_B": true,
+        "guest_still_denied": true
+      },
+      "fixture_ids": {
+        "A": 5,
+        "B": 6
+      },
+      "scope": "Installed native catalogue SQL/filter/projection/options/cache reads, numeric/null and translated setters, DB object temporary table. Request caches explicitly reset; no invalidation/security/consumer UI certification."
+    },
+    "initial-published-php82": {
+      "phase": "test",
+      "php": "8.2.36",
+      "error": "ErrorException",
+      "message": "Undefined array key \"cf_id\"",
+      "file": "/home/composr/public_html/sources_custom/content3.php",
+      "line": 211
+    },
+    "audit-metrics": {
+      "start_epoch": 1796629369.1768687,
+      "end_epoch": 1796629798.8632638,
+      "preexisting_payloads": [],
+      "logs": {
+        "/home/composr/public_html/data_custom/errorlog.php": {
+          "complete": true,
+          "start_offset": 5392,
+          "end_offset": 5392,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/php_log": {
+          "complete": true,
+          "start_offset": 0,
+          "end_offset": 0,
+          "growth": 0,
+          "lines": 0,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/home/composr/logs/error_log": {
+          "complete": true,
+          "start_offset": 8671,
+          "end_offset": 9628,
+          "growth": 957,
+          "lines": 4,
+          "php_diagnostics": 0,
+          "apache_codes": [
+            "AH02454",
+            "AH01079",
+            "AH02454",
+            "AH01079"
+          ]
+        },
+        "/var/opt/remi/php82/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 10316,
+          "end_offset": 10886,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php83/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 11107,
+          "end_offset": 11677,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php84/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 10886,
+          "end_offset": 11456,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        },
+        "/var/opt/remi/php85/log/php-fpm/error.log": {
+          "complete": true,
+          "start_offset": 10316,
+          "end_offset": 10886,
+          "growth": 570,
+          "lines": 10,
+          "php_diagnostics": 0,
+          "apache_codes": []
+        }
+      },
+      "backup_bytes": 1685495,
+      "published_payloads_restored": {
+        "sources_custom/content3.php": true,
+        "sources_custom/hooks/systems/addon_registry/content_oop_api.php": true
+      },
+      "candidate_sha256": "df16ef146ede766088c824d24847e04310ad76280827ba1ac2f33aff2a10c2c8",
+      "published_sha256": "19257b87241f1e424c8d3f248acbf8660c8814dc3222a6e81f3e9efd5ed1e2ba",
+      "whitelist_sha256": "cbe9d24935e82aa39c129c1e13b933ee90f5dfeb79a1dd614796325c5cd834d5",
+      "alpha27_paths": {
+        "adminzone/pages/modules_custom/admin_extended_addons.php": true,
+        "sources_custom/extended_addon_catalogue.php": true,
+        "sources_custom/extended_catalogue_high_water.php": true,
+        "sources_custom/extended_manifest_verify.php": true,
+        "sources_custom/extended_registry_trust.php": true,
+        "sources_custom/extended_addon_browser.php": true,
+        "sources_custom/extended_registry_admin_review.php": true,
+        "sources/cns_posts_action.php": true,
+        "sources/cns_topics_action.php": true,
+        "sources/cns_topicview.php": true
+      },
+      "timer": "inactive",
+      "syntax": {
+        "82": [
+          {
+            "file": "/home/composr/w15-capi-live-20261207/candidate-root/sources_custom/content3.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/candidate-root/sources_custom/content3.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/candidate-root/sources_custom/hooks/systems/addon_registry/content_oop_api.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/candidate-root/sources_custom/hooks/systems/addon_registry/content_oop_api.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/content-oop-api-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/content-oop-api-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/content-oop-api-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/content-oop-api-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/content-oop-api-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/content-oop-api-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "83": [
+          {
+            "file": "/home/composr/w15-capi-live-20261207/candidate-root/sources_custom/content3.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/candidate-root/sources_custom/content3.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/candidate-root/sources_custom/hooks/systems/addon_registry/content_oop_api.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/candidate-root/sources_custom/hooks/systems/addon_registry/content_oop_api.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/content-oop-api-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/content-oop-api-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/content-oop-api-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/content-oop-api-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/content-oop-api-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/content-oop-api-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "84": [
+          {
+            "file": "/home/composr/w15-capi-live-20261207/candidate-root/sources_custom/content3.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/candidate-root/sources_custom/content3.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/candidate-root/sources_custom/hooks/systems/addon_registry/content_oop_api.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/candidate-root/sources_custom/hooks/systems/addon_registry/content_oop_api.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/content-oop-api-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/content-oop-api-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/content-oop-api-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/content-oop-api-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/content-oop-api-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/content-oop-api-isolated.php\n",
+            "stderr": ""
+          }
+        ],
+        "85": [
+          {
+            "file": "/home/composr/w15-capi-live-20261207/candidate-root/sources_custom/content3.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/candidate-root/sources_custom/content3.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/candidate-root/sources_custom/hooks/systems/addon_registry/content_oop_api.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/candidate-root/sources_custom/hooks/systems/addon_registry/content_oop_api.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/content-oop-api-installed.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/content-oop-api-installed.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/content-oop-api-installed-commandr.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/content-oop-api-installed-commandr.php\n",
+            "stderr": ""
+          },
+          {
+            "file": "/home/composr/w15-capi-live-20261207/content-oop-api-isolated.php",
+            "exit": 0,
+            "stdout": "No syntax errors detected in /home/composr/w15-capi-live-20261207/content-oop-api-isolated.php\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "isolated": {
+        "82": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.2.36\",\"checks\":55,\"payloads\":2,\"diagnostics\":[],\"real_database_writes\":0}\n",
+          "stderr": ""
+        },
+        "83": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.3.37\",\"checks\":55,\"payloads\":2,\"diagnostics\":[],\"real_database_writes\":0}\n",
+          "stderr": ""
+        },
+        "84": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.4.28\",\"checks\":55,\"payloads\":2,\"diagnostics\":[],\"real_database_writes\":0}\n",
+          "stderr": ""
+        },
+        "85": {
+          "exit": 0,
+          "stdout": "{\"php\":\"8.5.13\",\"checks\":55,\"payloads\":2,\"diagnostics\":[],\"real_database_writes\":0}\n",
+          "stderr": ""
+        }
+      }
+    }
+  },
+  "next": "crosswordr installed prerequisites, issue #137; inactive legacy client follow-up #138 remains separate",
+  "overall_acceptance": "W15/R05/R06/W16 incomplete; Core260/Bantr113 require consolidated Core release/retest; Commandr261 and Charity262/123 remain open."
+}
