@@ -4,7 +4,7 @@ if(!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member()))access_denied('I_ERRO
 return(function(){
  $dir='/home/composr/w15-newsletter-upload-live-20261210';$db=$GLOBALS['SITE_DB'];$v=strval(PHP_MAJOR_VERSION).strval(PHP_MINOR_VERSION);$phase=$GLOBALS['W15_CSV_UPLOAD_PHASE']??'browser';$checks=array();$ck=function($b,$n)use(&$checks){$checks[$n]=(bool)$b;if(!$b)throw new RuntimeException('CSV upload: '.$n);};
  $GLOBALS['W15_NUSEARCH_HELPER_PHASE']='accept';$p=require '/home/composr/w15-post-messaging-preservation-20261210/preservation.php';$ck($p['snapshot_keys']===76&&!in_array(false,$p['checks'],true),'full76_before');
- require_code('newsletter');require_code('crud_module');require_code('global4');require_lang('newsletter');require_lang('cns');require_once(get_file_base().'/adminzone/pages/modules/admin_newsletter.php');
+ require_code('newsletter');require_code('crud_module');require_code('global4');require_lang('newsletter');require_lang('cns');require_code('adminzone/pages/modules/admin_newsletter.php');
  $expected=json_decode(file_get_contents($dir.'/expected-'.$v.'.json'),true,512,JSON_THROW_ON_ERROR);$email=$expected['email'];
  $ck(hash_file('sha256',get_file_base().'/adminzone/pages/modules/admin_newsletter.php')==='0b7420187a33654a6a7677b96c90c9dbaa409edfbe637413d4e4076e94276400','released_controller');
  $ck(hash_file('sha256',get_file_base().'/sources/hooks/systems/tasks/import_newsletter_subscribers.php')==='e91b0ef3bda7deee7e9155ed8306e34e8060dec181dec5bb33c0e2edd6c16bc9','released_task');
