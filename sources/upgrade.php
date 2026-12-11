@@ -463,6 +463,11 @@ function upgrade_script()
                             continue;
                         }
 
+                        // Preserve runtime diagnostics when a full installer is used for upgrading.
+                        if (($upgrade_file['path'] == 'data_custom/errorlog.php') && ((file_exists(get_file_base() . '/' . $upgrade_file['path'])) || (is_link(get_file_base() . '/' . $upgrade_file['path'])))) {
+                            continue;
+                        }
+
                         // Optimisation
                         if (!$popup_simple_extract) {
                             // See if we can skip the file, if the on-disk version is identical?
