@@ -1,0 +1,1820 @@
+{
+  "end_epoch": 1797026799.808192,
+  "before_backup_bytes": 3291579,
+  "after_backup_bytes": 3343183,
+  "independent_sql": {
+    "before_tables": 237,
+    "after_tables": 237,
+    "added_tables": [],
+    "removed_tables": [],
+    "changed_schema": [],
+    "tables": {
+      "bookable": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked_for": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_codes": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement_for": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking_supplement": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_events": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_interests": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_jobs": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_reminders": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_types": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_cat_treecache": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_categories": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_childcountcache": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_float": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_integer": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long_trans": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short_trans": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entries": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entry_linkage": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_fields": {
+        "before_rows": 28,
+        "after_rows": 28,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogues": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ce_fulltext_index": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chargelog": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chat_friends": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "config": {
+        "before_rows": 418,
+        "after_rows": 418,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta": {
+        "before_rows": 1677,
+        "after_rows": 1677,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta_indices": {
+        "before_rows": 495,
+        "after_rows": 495,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_consumed": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_tin": {
+        "before_rows": 15,
+        "after_rows": 15,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_downloads": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_logging": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forum_groupings": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forums": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_group_members": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_groups": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_member_custom_fields": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_posts": {
+        "before_rows": 44,
+        "after_rows": 44,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_topics": {
+        "before_rows": 13,
+        "after_rows": 13,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "filedump": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ft_index_commonality": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "gifts": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_category_access": {
+        "before_rows": 395,
+        "after_rows": 395,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_points": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_privileges": {
+        "before_rows": 564,
+        "after_rows": 564,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "iotd": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "member_category_access": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_diseases": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_gifts": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_mentors": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_archive": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_drip_send": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_periodic": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribe": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribers": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletters": {
+        "before_rows": 1,
+        "after_rows": 1,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "notifications_enabled": {
+        "before_rows": 106,
+        "after_rows": 106,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "prices": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "privilege_list": {
+        "before_rows": 180,
+        "after_rows": 180,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entries": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entry_answer": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_member_last_visit": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_question_answers": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_questions": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_winner": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quizzes": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "rating": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "review_supplement": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_1209_content": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_fulltext_index": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "incoming_uploads": {
+        "before_rows": 21,
+        "after_rows": 21,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "logged_mail_messages": {
+        "before_rows": 77,
+        "after_rows": 77,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "task_queue": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "post_tokens": {
+        "before_rows": 10386,
+        "after_rows": 10404,
+        "added_keys": 18,
+        "removed_keys": 0,
+        "changed_fields": []
+      }
+    }
+  },
+  "native": {
+    "82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "phase": "test",
+      "checks": {
+        "full76_before": true,
+        "published_alpha29": true,
+        "published_archive": true,
+        "exact_registry_ownership": true,
+        "published_payload_adminzone/pages/modules/admin_newsletter.php": true,
+        "published_payload_data/incoming_bounced_email.php": true,
+        "published_payload_lang/EN/newsletter.ini": true,
+        "published_payload_site/pages/modules/newsletter.php": true,
+        "published_payload_sources/blocks/main_newsletter_signup.php": true,
+        "published_payload_sources/hooks/blocks/main_staff_checklist/newsletter.php": true,
+        "published_payload_sources/hooks/modules/admin_import/newsletter_subscribers.php": true,
+        "published_payload_sources/hooks/modules/admin_import_types/newsletter.php": true,
+        "published_payload_sources/hooks/modules/admin_newsletter/.htaccess": true,
+        "published_payload_sources/hooks/modules/admin_newsletter/index.html": true,
+        "published_payload_sources/hooks/modules/admin_setupwizard/newsletter.php": true,
+        "published_payload_sources/hooks/systems/addon_registry/newsletter.php": true,
+        "published_payload_sources/hooks/systems/block_ui_renderers/newsletters.php": true,
+        "published_payload_sources/hooks/systems/commandr_fs/newsletter_subscribers.php": true,
+        "published_payload_sources/hooks/systems/commandr_fs/newsletters.php": true,
+        "published_payload_sources/hooks/systems/commandr_fs/periodic_newsletters.php": true,
+        "published_payload_sources/hooks/systems/config/dual_format_newsletters.php": true,
+        "published_payload_sources/hooks/systems/config/interest_levels.php": true,
+        "published_payload_sources/hooks/systems/config/mails_per_send.php": true,
+        "published_payload_sources/hooks/systems/config/max_newsletter_whatsnew.php": true,
+        "published_payload_sources/hooks/systems/config/minutes_between_sends.php": true,
+        "published_payload_sources/hooks/systems/config/newsletter_text.php": true,
+        "published_payload_sources/hooks/systems/config/newsletter_title.php": true,
+        "published_payload_sources/hooks/systems/config/newsletter_update_time.php": true,
+        "published_payload_sources/hooks/systems/cron/newsletter_drip_send.php": true,
+        "published_payload_sources/hooks/systems/cron/newsletter_periodic.php": true,
+        "published_payload_sources/hooks/systems/page_groupings/newsletter.php": true,
+        "published_payload_sources/hooks/systems/resource_meta_aware/newsletter.php": true,
+        "published_payload_sources/hooks/systems/resource_meta_aware/newsletter_subscriber.php": true,
+        "published_payload_sources/hooks/systems/resource_meta_aware/periodic_newsletter.php": true,
+        "published_payload_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+        "published_payload_sources/hooks/systems/tasks/send_newsletter.php": true,
+        "published_payload_sources/newsletter.php": true,
+        "published_payload_sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+        "published_payload_sources_custom/hooks/modules/admin_newsletter/index.html": true,
+        "published_payload_themes/default/css/newsletter.css": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/import_subscribers.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/index.html": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_from_changes.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/subscribers.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/site_meta/newsletters.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/import_subscribers.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/index.html": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_from_changes.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/subscribers.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/site_meta/newsletters.png": true,
+        "published_payload_themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP.tpl": true,
+        "published_payload_themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP_DONE.tpl": true,
+        "published_payload_themes/default/templates/NEWSLETTER_CONFIRM_WRAP.tpl": true,
+        "published_payload_themes/default/templates/NEWSLETTER_SUBSCRIBER.tpl": true,
+        "published_payload_themes/default/templates/NEWSLETTER_SUBSCRIBERS_SCREEN.tpl": true,
+        "published_payload_themes/default/templates/PERIODIC_NEWSLETTER_REMOVE.tpl": true,
+        "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_FCOMCODE.txt": true,
+        "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_RESOURCE_FCOMCODE.txt": true,
+        "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_SECTION_FCOMCODE.txt": true,
+        "new_guard_owner_mode_sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+        "new_guard_owner_mode_sources_custom/hooks/modules/admin_newsletter/index.html": true,
+        "directory_guards_not_hooks": true,
+        "full76_after": true
+      },
+      "payloads": 57,
+      "added_guards": 2,
+      "scope": "Actual installed registry, exact published file hashes, new guard ownership/modes and native hook discovery. Native preservation helper before/after. No subscriber/import/controller POST/mail/send/scheduling or full addon feature acceptance. Ordinary browser import-form GET is recorded separately."
+    },
+    "83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "phase": "test",
+      "checks": {
+        "full76_before": true,
+        "published_alpha29": true,
+        "published_archive": true,
+        "exact_registry_ownership": true,
+        "published_payload_adminzone/pages/modules/admin_newsletter.php": true,
+        "published_payload_data/incoming_bounced_email.php": true,
+        "published_payload_lang/EN/newsletter.ini": true,
+        "published_payload_site/pages/modules/newsletter.php": true,
+        "published_payload_sources/blocks/main_newsletter_signup.php": true,
+        "published_payload_sources/hooks/blocks/main_staff_checklist/newsletter.php": true,
+        "published_payload_sources/hooks/modules/admin_import/newsletter_subscribers.php": true,
+        "published_payload_sources/hooks/modules/admin_import_types/newsletter.php": true,
+        "published_payload_sources/hooks/modules/admin_newsletter/.htaccess": true,
+        "published_payload_sources/hooks/modules/admin_newsletter/index.html": true,
+        "published_payload_sources/hooks/modules/admin_setupwizard/newsletter.php": true,
+        "published_payload_sources/hooks/systems/addon_registry/newsletter.php": true,
+        "published_payload_sources/hooks/systems/block_ui_renderers/newsletters.php": true,
+        "published_payload_sources/hooks/systems/commandr_fs/newsletter_subscribers.php": true,
+        "published_payload_sources/hooks/systems/commandr_fs/newsletters.php": true,
+        "published_payload_sources/hooks/systems/commandr_fs/periodic_newsletters.php": true,
+        "published_payload_sources/hooks/systems/config/dual_format_newsletters.php": true,
+        "published_payload_sources/hooks/systems/config/interest_levels.php": true,
+        "published_payload_sources/hooks/systems/config/mails_per_send.php": true,
+        "published_payload_sources/hooks/systems/config/max_newsletter_whatsnew.php": true,
+        "published_payload_sources/hooks/systems/config/minutes_between_sends.php": true,
+        "published_payload_sources/hooks/systems/config/newsletter_text.php": true,
+        "published_payload_sources/hooks/systems/config/newsletter_title.php": true,
+        "published_payload_sources/hooks/systems/config/newsletter_update_time.php": true,
+        "published_payload_sources/hooks/systems/cron/newsletter_drip_send.php": true,
+        "published_payload_sources/hooks/systems/cron/newsletter_periodic.php": true,
+        "published_payload_sources/hooks/systems/page_groupings/newsletter.php": true,
+        "published_payload_sources/hooks/systems/resource_meta_aware/newsletter.php": true,
+        "published_payload_sources/hooks/systems/resource_meta_aware/newsletter_subscriber.php": true,
+        "published_payload_sources/hooks/systems/resource_meta_aware/periodic_newsletter.php": true,
+        "published_payload_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+        "published_payload_sources/hooks/systems/tasks/send_newsletter.php": true,
+        "published_payload_sources/newsletter.php": true,
+        "published_payload_sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+        "published_payload_sources_custom/hooks/modules/admin_newsletter/index.html": true,
+        "published_payload_themes/default/css/newsletter.css": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/import_subscribers.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/index.html": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_from_changes.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/subscribers.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/site_meta/newsletters.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/import_subscribers.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/index.html": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_from_changes.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/subscribers.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/site_meta/newsletters.png": true,
+        "published_payload_themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP.tpl": true,
+        "published_payload_themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP_DONE.tpl": true,
+        "published_payload_themes/default/templates/NEWSLETTER_CONFIRM_WRAP.tpl": true,
+        "published_payload_themes/default/templates/NEWSLETTER_SUBSCRIBER.tpl": true,
+        "published_payload_themes/default/templates/NEWSLETTER_SUBSCRIBERS_SCREEN.tpl": true,
+        "published_payload_themes/default/templates/PERIODIC_NEWSLETTER_REMOVE.tpl": true,
+        "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_FCOMCODE.txt": true,
+        "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_RESOURCE_FCOMCODE.txt": true,
+        "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_SECTION_FCOMCODE.txt": true,
+        "new_guard_owner_mode_sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+        "new_guard_owner_mode_sources_custom/hooks/modules/admin_newsletter/index.html": true,
+        "directory_guards_not_hooks": true,
+        "full76_after": true
+      },
+      "payloads": 57,
+      "added_guards": 2,
+      "scope": "Actual installed registry, exact published file hashes, new guard ownership/modes and native hook discovery. Native preservation helper before/after. No subscriber/import/controller POST/mail/send/scheduling or full addon feature acceptance. Ordinary browser import-form GET is recorded separately."
+    },
+    "84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "phase": "test",
+      "checks": {
+        "full76_before": true,
+        "published_alpha29": true,
+        "published_archive": true,
+        "exact_registry_ownership": true,
+        "published_payload_adminzone/pages/modules/admin_newsletter.php": true,
+        "published_payload_data/incoming_bounced_email.php": true,
+        "published_payload_lang/EN/newsletter.ini": true,
+        "published_payload_site/pages/modules/newsletter.php": true,
+        "published_payload_sources/blocks/main_newsletter_signup.php": true,
+        "published_payload_sources/hooks/blocks/main_staff_checklist/newsletter.php": true,
+        "published_payload_sources/hooks/modules/admin_import/newsletter_subscribers.php": true,
+        "published_payload_sources/hooks/modules/admin_import_types/newsletter.php": true,
+        "published_payload_sources/hooks/modules/admin_newsletter/.htaccess": true,
+        "published_payload_sources/hooks/modules/admin_newsletter/index.html": true,
+        "published_payload_sources/hooks/modules/admin_setupwizard/newsletter.php": true,
+        "published_payload_sources/hooks/systems/addon_registry/newsletter.php": true,
+        "published_payload_sources/hooks/systems/block_ui_renderers/newsletters.php": true,
+        "published_payload_sources/hooks/systems/commandr_fs/newsletter_subscribers.php": true,
+        "published_payload_sources/hooks/systems/commandr_fs/newsletters.php": true,
+        "published_payload_sources/hooks/systems/commandr_fs/periodic_newsletters.php": true,
+        "published_payload_sources/hooks/systems/config/dual_format_newsletters.php": true,
+        "published_payload_sources/hooks/systems/config/interest_levels.php": true,
+        "published_payload_sources/hooks/systems/config/mails_per_send.php": true,
+        "published_payload_sources/hooks/systems/config/max_newsletter_whatsnew.php": true,
+        "published_payload_sources/hooks/systems/config/minutes_between_sends.php": true,
+        "published_payload_sources/hooks/systems/config/newsletter_text.php": true,
+        "published_payload_sources/hooks/systems/config/newsletter_title.php": true,
+        "published_payload_sources/hooks/systems/config/newsletter_update_time.php": true,
+        "published_payload_sources/hooks/systems/cron/newsletter_drip_send.php": true,
+        "published_payload_sources/hooks/systems/cron/newsletter_periodic.php": true,
+        "published_payload_sources/hooks/systems/page_groupings/newsletter.php": true,
+        "published_payload_sources/hooks/systems/resource_meta_aware/newsletter.php": true,
+        "published_payload_sources/hooks/systems/resource_meta_aware/newsletter_subscriber.php": true,
+        "published_payload_sources/hooks/systems/resource_meta_aware/periodic_newsletter.php": true,
+        "published_payload_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+        "published_payload_sources/hooks/systems/tasks/send_newsletter.php": true,
+        "published_payload_sources/newsletter.php": true,
+        "published_payload_sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+        "published_payload_sources_custom/hooks/modules/admin_newsletter/index.html": true,
+        "published_payload_themes/default/css/newsletter.css": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/import_subscribers.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/index.html": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_from_changes.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/subscribers.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/site_meta/newsletters.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/import_subscribers.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/index.html": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_from_changes.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/subscribers.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/site_meta/newsletters.png": true,
+        "published_payload_themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP.tpl": true,
+        "published_payload_themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP_DONE.tpl": true,
+        "published_payload_themes/default/templates/NEWSLETTER_CONFIRM_WRAP.tpl": true,
+        "published_payload_themes/default/templates/NEWSLETTER_SUBSCRIBER.tpl": true,
+        "published_payload_themes/default/templates/NEWSLETTER_SUBSCRIBERS_SCREEN.tpl": true,
+        "published_payload_themes/default/templates/PERIODIC_NEWSLETTER_REMOVE.tpl": true,
+        "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_FCOMCODE.txt": true,
+        "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_RESOURCE_FCOMCODE.txt": true,
+        "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_SECTION_FCOMCODE.txt": true,
+        "new_guard_owner_mode_sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+        "new_guard_owner_mode_sources_custom/hooks/modules/admin_newsletter/index.html": true,
+        "directory_guards_not_hooks": true,
+        "full76_after": true
+      },
+      "payloads": 57,
+      "added_guards": 2,
+      "scope": "Actual installed registry, exact published file hashes, new guard ownership/modes and native hook discovery. Native preservation helper before/after. No subscriber/import/controller POST/mail/send/scheduling or full addon feature acceptance. Ordinary browser import-form GET is recorded separately."
+    },
+    "85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "phase": "test",
+      "checks": {
+        "full76_before": true,
+        "published_alpha29": true,
+        "published_archive": true,
+        "exact_registry_ownership": true,
+        "published_payload_adminzone/pages/modules/admin_newsletter.php": true,
+        "published_payload_data/incoming_bounced_email.php": true,
+        "published_payload_lang/EN/newsletter.ini": true,
+        "published_payload_site/pages/modules/newsletter.php": true,
+        "published_payload_sources/blocks/main_newsletter_signup.php": true,
+        "published_payload_sources/hooks/blocks/main_staff_checklist/newsletter.php": true,
+        "published_payload_sources/hooks/modules/admin_import/newsletter_subscribers.php": true,
+        "published_payload_sources/hooks/modules/admin_import_types/newsletter.php": true,
+        "published_payload_sources/hooks/modules/admin_newsletter/.htaccess": true,
+        "published_payload_sources/hooks/modules/admin_newsletter/index.html": true,
+        "published_payload_sources/hooks/modules/admin_setupwizard/newsletter.php": true,
+        "published_payload_sources/hooks/systems/addon_registry/newsletter.php": true,
+        "published_payload_sources/hooks/systems/block_ui_renderers/newsletters.php": true,
+        "published_payload_sources/hooks/systems/commandr_fs/newsletter_subscribers.php": true,
+        "published_payload_sources/hooks/systems/commandr_fs/newsletters.php": true,
+        "published_payload_sources/hooks/systems/commandr_fs/periodic_newsletters.php": true,
+        "published_payload_sources/hooks/systems/config/dual_format_newsletters.php": true,
+        "published_payload_sources/hooks/systems/config/interest_levels.php": true,
+        "published_payload_sources/hooks/systems/config/mails_per_send.php": true,
+        "published_payload_sources/hooks/systems/config/max_newsletter_whatsnew.php": true,
+        "published_payload_sources/hooks/systems/config/minutes_between_sends.php": true,
+        "published_payload_sources/hooks/systems/config/newsletter_text.php": true,
+        "published_payload_sources/hooks/systems/config/newsletter_title.php": true,
+        "published_payload_sources/hooks/systems/config/newsletter_update_time.php": true,
+        "published_payload_sources/hooks/systems/cron/newsletter_drip_send.php": true,
+        "published_payload_sources/hooks/systems/cron/newsletter_periodic.php": true,
+        "published_payload_sources/hooks/systems/page_groupings/newsletter.php": true,
+        "published_payload_sources/hooks/systems/resource_meta_aware/newsletter.php": true,
+        "published_payload_sources/hooks/systems/resource_meta_aware/newsletter_subscriber.php": true,
+        "published_payload_sources/hooks/systems/resource_meta_aware/periodic_newsletter.php": true,
+        "published_payload_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+        "published_payload_sources/hooks/systems/tasks/send_newsletter.php": true,
+        "published_payload_sources/newsletter.php": true,
+        "published_payload_sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+        "published_payload_sources_custom/hooks/modules/admin_newsletter/index.html": true,
+        "published_payload_themes/default/css/newsletter.css": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/import_subscribers.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/index.html": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_from_changes.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/subscribers.png": true,
+        "published_payload_themes/default/images/icons/24x24/menu/site_meta/newsletters.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/import_subscribers.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/index.html": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_from_changes.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/subscribers.png": true,
+        "published_payload_themes/default/images/icons/48x48/menu/site_meta/newsletters.png": true,
+        "published_payload_themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP.tpl": true,
+        "published_payload_themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP_DONE.tpl": true,
+        "published_payload_themes/default/templates/NEWSLETTER_CONFIRM_WRAP.tpl": true,
+        "published_payload_themes/default/templates/NEWSLETTER_SUBSCRIBER.tpl": true,
+        "published_payload_themes/default/templates/NEWSLETTER_SUBSCRIBERS_SCREEN.tpl": true,
+        "published_payload_themes/default/templates/PERIODIC_NEWSLETTER_REMOVE.tpl": true,
+        "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_FCOMCODE.txt": true,
+        "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_RESOURCE_FCOMCODE.txt": true,
+        "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_SECTION_FCOMCODE.txt": true,
+        "new_guard_owner_mode_sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+        "new_guard_owner_mode_sources_custom/hooks/modules/admin_newsletter/index.html": true,
+        "directory_guards_not_hooks": true,
+        "full76_after": true
+      },
+      "payloads": 57,
+      "added_guards": 2,
+      "scope": "Actual installed registry, exact published file hashes, new guard ownership/modes and native hook discovery. Native preservation helper before/after. No subscriber/import/controller POST/mail/send/scheduling or full addon feature acceptance. Ordinary browser import-form GET is recorded separately."
+    }
+  },
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 18315,
+      "end_offset": 18315,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 54250,
+      "end_offset": 55369,
+      "bytes": 1119,
+      "lines": 6,
+      "php_diagnostic_lines": 0,
+      "apache_codes": [
+        "AH01079",
+        "AH02454"
+      ]
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 39667,
+      "end_offset": 40235,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 38822,
+      "end_offset": 39390,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 37262,
+      "end_offset": 37830,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 36692,
+      "end_offset": 37260,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    }
+  },
+  "failed_reports": [],
+  "scope": "Native published file/registry/hook checks and ordinary authenticated browser import-form GET only. No upload, controller POST, subscription, mail, send or scheduling. Remaining authorization and multipart scope is not certified.",
+  "browser": [
+    {
+      "php": "8.2.36",
+      "heading": true,
+      "upload": true,
+      "proceed": true,
+      "status": "4",
+      "submitted": false
+    },
+    {
+      "php": "8.3.37",
+      "heading": true,
+      "upload": true,
+      "proceed": true,
+      "status": "4",
+      "submitted": false
+    },
+    {
+      "php": "8.4.28",
+      "heading": true,
+      "upload": true,
+      "proceed": true,
+      "status": "4",
+      "submitted": false
+    },
+    {
+      "php": "8.5.13",
+      "heading": true,
+      "upload": true,
+      "proceed": true,
+      "status": "4",
+      "submitted": false
+    }
+  ],
+  "cron_journal_lines": 0,
+  "published_payloads": {
+    "adminzone/pages/modules/admin_newsletter.php": true,
+    "data/incoming_bounced_email.php": true,
+    "lang/EN/newsletter.ini": true,
+    "site/pages/modules/newsletter.php": true,
+    "sources/blocks/main_newsletter_signup.php": true,
+    "sources/hooks/blocks/main_staff_checklist/newsletter.php": true,
+    "sources/hooks/modules/admin_import/newsletter_subscribers.php": true,
+    "sources/hooks/modules/admin_import_types/newsletter.php": true,
+    "sources/hooks/modules/admin_newsletter/.htaccess": true,
+    "sources/hooks/modules/admin_newsletter/index.html": true,
+    "sources/hooks/modules/admin_setupwizard/newsletter.php": true,
+    "sources/hooks/systems/addon_registry/newsletter.php": true,
+    "sources/hooks/systems/block_ui_renderers/newsletters.php": true,
+    "sources/hooks/systems/commandr_fs/newsletter_subscribers.php": true,
+    "sources/hooks/systems/commandr_fs/newsletters.php": true,
+    "sources/hooks/systems/commandr_fs/periodic_newsletters.php": true,
+    "sources/hooks/systems/config/dual_format_newsletters.php": true,
+    "sources/hooks/systems/config/interest_levels.php": true,
+    "sources/hooks/systems/config/mails_per_send.php": true,
+    "sources/hooks/systems/config/max_newsletter_whatsnew.php": true,
+    "sources/hooks/systems/config/minutes_between_sends.php": true,
+    "sources/hooks/systems/config/newsletter_text.php": true,
+    "sources/hooks/systems/config/newsletter_title.php": true,
+    "sources/hooks/systems/config/newsletter_update_time.php": true,
+    "sources/hooks/systems/cron/newsletter_drip_send.php": true,
+    "sources/hooks/systems/cron/newsletter_periodic.php": true,
+    "sources/hooks/systems/page_groupings/newsletter.php": true,
+    "sources/hooks/systems/resource_meta_aware/newsletter.php": true,
+    "sources/hooks/systems/resource_meta_aware/newsletter_subscriber.php": true,
+    "sources/hooks/systems/resource_meta_aware/periodic_newsletter.php": true,
+    "sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+    "sources/hooks/systems/tasks/send_newsletter.php": true,
+    "sources/newsletter.php": true,
+    "sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+    "sources_custom/hooks/modules/admin_newsletter/index.html": true,
+    "themes/default/css/newsletter.css": true,
+    "themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/import_subscribers.png": true,
+    "themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/index.html": true,
+    "themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": true,
+    "themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_from_changes.png": true,
+    "themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/subscribers.png": true,
+    "themes/default/images/icons/24x24/menu/site_meta/newsletters.png": true,
+    "themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/import_subscribers.png": true,
+    "themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/index.html": true,
+    "themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": true,
+    "themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_from_changes.png": true,
+    "themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/subscribers.png": true,
+    "themes/default/images/icons/48x48/menu/site_meta/newsletters.png": true,
+    "themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP.tpl": true,
+    "themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP_DONE.tpl": true,
+    "themes/default/templates/NEWSLETTER_CONFIRM_WRAP.tpl": true,
+    "themes/default/templates/NEWSLETTER_SUBSCRIBER.tpl": true,
+    "themes/default/templates/NEWSLETTER_SUBSCRIBERS_SCREEN.tpl": true,
+    "themes/default/templates/PERIODIC_NEWSLETTER_REMOVE.tpl": true,
+    "themes/default/text/NEWSLETTER_WHATSNEW_FCOMCODE.txt": true,
+    "themes/default/text/NEWSLETTER_WHATSNEW_RESOURCE_FCOMCODE.txt": true,
+    "themes/default/text/NEWSLETTER_WHATSNEW_SECTION_FCOMCODE.txt": true
+  },
+  "retained_fixtures": {
+    "adminzone/pages/comcode_custom/EN/w15_browser_detect_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_product_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_power_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_guard_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_main_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_side_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_columns_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_flip_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_whitelist_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_tutorials_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_directory_private_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_carousel_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_missing_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_1209.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_events_1209.txt": true,
+    "adminzone/pages/minimodules_custom/w15_ad_success_probe.php": true,
+    "data_custom/w15_carousel_1207/file.txt": true,
+    "data_custom/w15_carousel_1207/index.html": true,
+    "data_custom/w15_carousel_1207/first.png": true,
+    "data_custom/w15_carousel_1207/second.png": true,
+    "data_custom/w15_meta_toolkit_1209/first.php": true,
+    "data_custom/w15_meta_toolkit_1209/ignored.txt": true,
+    "data_custom/w15_meta_toolkit_1209/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/.htaccess": true,
+    "data_custom/w15_meta_toolkit_1209/nested/second.php": true,
+    "data_custom/w15_meta_toolkit_1209/nested/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/hidden.php": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/index.html": true,
+    "imports/addons/w15_ad_success_1128.tar": true,
+    "imports/addons/w15_activity_feed_1128.tar": true,
+    "pages/comcode_custom/EN/w15_tag_cloud.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters.txt": true,
+    "pages/comcode_custom/EN/w15_tag_permissions_compare.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters_max.txt": true,
+    "pages/comcode_custom/EN/w15_directory_public_1207.txt": true,
+    "pages/comcode_custom/EN/w15_idolisr_1208.txt": true,
+    "pages/comcode_custom/EN/w15_iotds_1208.txt": true,
+    "pages/comcode_custom/EN/w15_jestr_1208.txt": true,
+    "pages/comcode_custom/ES/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_ta_1208.txt": true,
+    "uploads/filedump/w15_bankr_1205/file2.txt": true,
+    "uploads/filedump/w15_bankr_1205/file10 & notes.txt": true,
+    "uploads/filedump/w15_bankr_1205/index.html": true,
+    "uploads/filedump/w15_bankr_1205/.htaccess": true,
+    "uploads/filedump/w15_bankr_1205/nested/report #?.txt": true,
+    "uploads/filedump/w15_bankr_1205/nested/index.html": true,
+    "uploads/filedump/w15_bankr_1205/nested/.htaccess": true,
+    "uploads/website_specific/w15_mediaelement_1209/blue.webm": true,
+    "uploads/website_specific/w15_mediaelement_1209/poster.png": true,
+    "uploads/website_specific/w15_mediaelement_1209/silence.mp3": true,
+    "uploads/iotds_addon/w15_iotds_1208.png": true,
+    "w15_directory_protect_1207/public0.txt": true,
+    "w15_directory_protect_1207/public1.txt": true,
+    "w15_directory_protect_1207/public2.txt": true,
+    "w15_directory_protect_1207/public3.txt": true,
+    "w15_directory_protect_1207/public4.txt": true,
+    "w15_directory_protect_1207/public5.txt": true,
+    "w15_directory_protect_1207/clip.bin": true,
+    "w15_directory_protect_1207/private.txt": true,
+    "w15_directory_protect_1207/orphan.txt": true,
+    "w15_directory_protect_1207/.htaccess": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php82.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php83.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php84.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php85.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/index.html": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/.htaccess": true,
+    "adminzone/pages/minimodules_custom/w15_newsletter_upload_1210.php": true,
+    "uploads/incoming/6b1b98bcb06f95.06096294.bin": true,
+    "uploads/incoming/6b1b99afd7b335.88488458.bin": true,
+    "uploads/incoming/6b1b99eb4f1097.50992993.bin": true,
+    "uploads/incoming/6b1b9a4dec77c2.89672800.bin": true,
+    "uploads/incoming/6b09be7b6ef2f8.12518447.bin": true,
+    "uploads/incoming/6b09c0867a2835.30321133.bin": true,
+    "uploads/incoming/6b09be09524aa0.86305524.bin": true,
+    "uploads/incoming/6b09be4a9dd944.32500999.bin": true,
+    "uploads/incoming/6b09c057ab60d8.34016887.bin": true,
+    "uploads/incoming/6b09bdcf4491c2.93415300.bin": true,
+    "uploads/incoming/6b09c0256e2288.13256193.bin": true,
+    "uploads/incoming/6b09bfeaed8278.94958911.bin": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-82-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-82-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-83-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-83-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-84-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-84-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-85-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-85-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/index.html": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/.htaccess": true,
+    "adminzone/pages/minimodules_custom/w15_newsletter_preview_1211.php": true,
+    "uploads/incoming/6b1baeea0c8405.71854994.bin": true,
+    "uploads/incoming/6b1bac9a6442c1.34682178.bin": true,
+    "uploads/incoming/6b1bae08181fd1.06221389.bin": true,
+    "uploads/incoming/6b1bae4f6f1642.00258586.bin": true,
+    "uploads/incoming/6b1baef020f020.66835444.bin": true,
+    "uploads/incoming/6b1bae486b8a56.55609545.bin": true,
+    "uploads/incoming/6b1bae92c91f05.65943889.bin": true,
+    "uploads/incoming/6b1bac68306503.61410348.bin": true,
+    "uploads/incoming/6b1bae98e0e185.25873028.bin": true
+  },
+  "pending_files": {
+    "uploads/incoming/6b1bae98e0e185.25873028.bin": true,
+    "uploads/incoming/6b1baef020f020.66835444.bin": true,
+    "uploads/incoming/6b1baeea0c8405.71854994.bin": true,
+    "uploads/incoming/6b1bae4f6f1642.00258586.bin": true,
+    "uploads/incoming/6b1bae92c91f05.65943889.bin": true,
+    "uploads/incoming/6b1b9a4dec77c2.89672800.bin": true,
+    "uploads/incoming/6b1b99eb4f1097.50992993.bin": true,
+    "uploads/incoming/6b1b99afd7b335.88488458.bin": true,
+    "uploads/incoming/6b1b98bcb06f95.06096294.bin": true,
+    "uploads/incoming/6b1bae486b8a56.55609545.bin": true,
+    "uploads/incoming/6b1bae08181fd1.06221389.bin": true,
+    "uploads/incoming/6b1bac9a6442c1.34682178.bin": true,
+    "uploads/incoming/6b1bac68306503.61410348.bin": true,
+    "uploads/incoming/6b09c057ab60d8.34016887.bin": true,
+    "uploads/incoming/6b09be09524aa0.86305524.bin": true,
+    "uploads/incoming/6b09be4a9dd944.32500999.bin": true,
+    "uploads/incoming/6b09c0867a2835.30321133.bin": true,
+    "uploads/incoming/6b09be7b6ef2f8.12518447.bin": true,
+    "uploads/incoming/6b09bdcf4491c2.93415300.bin": true,
+    "uploads/incoming/6b09c0256e2288.13256193.bin": true,
+    "uploads/incoming/6b09bfeaed8278.94958911.bin": true
+  },
+  "manifest_count": 123,
+  "config_preserved": true,
+  "float_preserved": true,
+  "restored": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "phase": "final",
+    "checks": {
+      "full76_before": true,
+      "published_alpha29": true,
+      "published_archive": true,
+      "exact_registry_ownership": true,
+      "published_payload_adminzone/pages/modules/admin_newsletter.php": true,
+      "published_payload_data/incoming_bounced_email.php": true,
+      "published_payload_lang/EN/newsletter.ini": true,
+      "published_payload_site/pages/modules/newsletter.php": true,
+      "published_payload_sources/blocks/main_newsletter_signup.php": true,
+      "published_payload_sources/hooks/blocks/main_staff_checklist/newsletter.php": true,
+      "published_payload_sources/hooks/modules/admin_import/newsletter_subscribers.php": true,
+      "published_payload_sources/hooks/modules/admin_import_types/newsletter.php": true,
+      "published_payload_sources/hooks/modules/admin_newsletter/.htaccess": true,
+      "published_payload_sources/hooks/modules/admin_newsletter/index.html": true,
+      "published_payload_sources/hooks/modules/admin_setupwizard/newsletter.php": true,
+      "published_payload_sources/hooks/systems/addon_registry/newsletter.php": true,
+      "published_payload_sources/hooks/systems/block_ui_renderers/newsletters.php": true,
+      "published_payload_sources/hooks/systems/commandr_fs/newsletter_subscribers.php": true,
+      "published_payload_sources/hooks/systems/commandr_fs/newsletters.php": true,
+      "published_payload_sources/hooks/systems/commandr_fs/periodic_newsletters.php": true,
+      "published_payload_sources/hooks/systems/config/dual_format_newsletters.php": true,
+      "published_payload_sources/hooks/systems/config/interest_levels.php": true,
+      "published_payload_sources/hooks/systems/config/mails_per_send.php": true,
+      "published_payload_sources/hooks/systems/config/max_newsletter_whatsnew.php": true,
+      "published_payload_sources/hooks/systems/config/minutes_between_sends.php": true,
+      "published_payload_sources/hooks/systems/config/newsletter_text.php": true,
+      "published_payload_sources/hooks/systems/config/newsletter_title.php": true,
+      "published_payload_sources/hooks/systems/config/newsletter_update_time.php": true,
+      "published_payload_sources/hooks/systems/cron/newsletter_drip_send.php": true,
+      "published_payload_sources/hooks/systems/cron/newsletter_periodic.php": true,
+      "published_payload_sources/hooks/systems/page_groupings/newsletter.php": true,
+      "published_payload_sources/hooks/systems/resource_meta_aware/newsletter.php": true,
+      "published_payload_sources/hooks/systems/resource_meta_aware/newsletter_subscriber.php": true,
+      "published_payload_sources/hooks/systems/resource_meta_aware/periodic_newsletter.php": true,
+      "published_payload_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+      "published_payload_sources/hooks/systems/tasks/send_newsletter.php": true,
+      "published_payload_sources/newsletter.php": true,
+      "published_payload_sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+      "published_payload_sources_custom/hooks/modules/admin_newsletter/index.html": true,
+      "published_payload_themes/default/css/newsletter.css": true,
+      "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/import_subscribers.png": true,
+      "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/index.html": true,
+      "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": true,
+      "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/newsletter_from_changes.png": true,
+      "published_payload_themes/default/images/icons/24x24/menu/adminzone/tools/newsletter/subscribers.png": true,
+      "published_payload_themes/default/images/icons/24x24/menu/site_meta/newsletters.png": true,
+      "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/import_subscribers.png": true,
+      "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/index.html": true,
+      "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_email_bounce.png": true,
+      "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/newsletter_from_changes.png": true,
+      "published_payload_themes/default/images/icons/48x48/menu/adminzone/tools/newsletter/subscribers.png": true,
+      "published_payload_themes/default/images/icons/48x48/menu/site_meta/newsletters.png": true,
+      "published_payload_themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP.tpl": true,
+      "published_payload_themes/default/templates/BLOCK_MAIN_NEWSLETTER_SIGNUP_DONE.tpl": true,
+      "published_payload_themes/default/templates/NEWSLETTER_CONFIRM_WRAP.tpl": true,
+      "published_payload_themes/default/templates/NEWSLETTER_SUBSCRIBER.tpl": true,
+      "published_payload_themes/default/templates/NEWSLETTER_SUBSCRIBERS_SCREEN.tpl": true,
+      "published_payload_themes/default/templates/PERIODIC_NEWSLETTER_REMOVE.tpl": true,
+      "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_FCOMCODE.txt": true,
+      "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_RESOURCE_FCOMCODE.txt": true,
+      "published_payload_themes/default/text/NEWSLETTER_WHATSNEW_SECTION_FCOMCODE.txt": true,
+      "new_guard_owner_mode_sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+      "new_guard_owner_mode_sources_custom/hooks/modules/admin_newsletter/index.html": true,
+      "directory_guards_not_hooks": true,
+      "full76_after": true
+    },
+    "payloads": 57,
+    "added_guards": 2,
+    "scope": "Actual installed registry, exact published file hashes, new guard ownership/modes and native hook discovery. Native preservation helper before/after. No subscriber/import/controller POST/mail/send/scheduling or full addon feature acceptance. Ordinary browser import-form GET is recorded separately."
+  },
+  "timer": "inactive",
+  "indexer_held": true,
+  "guard_reconciliation_sql": {
+    "before_tables": 237,
+    "after_tables": 237,
+    "added_tables": [],
+    "removed_tables": [],
+    "changed_schema": [],
+    "tables": {
+      "bookable": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked_for": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_codes": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement_for": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking_supplement": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_events": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_interests": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_jobs": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_reminders": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_types": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_cat_treecache": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_categories": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_childcountcache": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_float": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_integer": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long_trans": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short_trans": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entries": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entry_linkage": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_fields": {
+        "before_rows": 28,
+        "after_rows": 28,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogues": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {
+          "c_description__text_parsed": 3
+        }
+      },
+      "ce_fulltext_index": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chargelog": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chat_friends": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "config": {
+        "before_rows": 418,
+        "after_rows": 418,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta": {
+        "before_rows": 1677,
+        "after_rows": 1677,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta_indices": {
+        "before_rows": 495,
+        "after_rows": 495,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_consumed": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_tin": {
+        "before_rows": 15,
+        "after_rows": 15,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {
+          "d_message__text_parsed": 1
+        }
+      },
+      "download_downloads": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_logging": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forum_groupings": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forums": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_group_members": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_groups": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_member_custom_fields": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_posts": {
+        "before_rows": 44,
+        "after_rows": 44,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_topics": {
+        "before_rows": 13,
+        "after_rows": 13,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "filedump": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ft_index_commonality": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "gifts": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_category_access": {
+        "before_rows": 395,
+        "after_rows": 395,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_points": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_privileges": {
+        "before_rows": 564,
+        "after_rows": 564,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "iotd": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "member_category_access": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_diseases": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_gifts": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_mentors": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_archive": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_drip_send": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_periodic": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribe": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribers": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletters": {
+        "before_rows": 1,
+        "after_rows": 1,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "notifications_enabled": {
+        "before_rows": 106,
+        "after_rows": 106,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "prices": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "privilege_list": {
+        "before_rows": 180,
+        "after_rows": 180,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entries": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entry_answer": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_member_last_visit": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_question_answers": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_questions": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_winner": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quizzes": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "rating": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "review_supplement": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_1209_content": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_fulltext_index": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      }
+    }
+  },
+  "initial_stops": {
+    "initial_preflight": {
+      "retained_report": "/home/composr/w15-alpha29-language-live-20261211/preflight-php82.json.1797026299",
+      "result": {
+        "php": "8.2.36",
+        "error": "RuntimeException",
+        "message": "Nusearch helper: all_baseline_rows_before",
+        "file": "/home/composr/w15-alpha29-language-live-20261211/preservation.php",
+        "line": 4
+      }
+    },
+    "initial_preparation": {
+      "error": "AssertionError",
+      "stage": "pinned archive hash check before backup/site writes",
+      "reason": "65-character copied digest; immutable published archive actually matches the 64-character measured digest",
+      "site_files_changed": false,
+      "retained_source": "/root/composr-newsletter-guards-20261211/prepare.initial.py"
+    }
+  },
+  "native_checks": 260,
+  "native_payload_batches": 4,
+  "browser_get_cases": 4,
+  "syntax_checks": 16
+}
