@@ -113,7 +113,7 @@ class Hook_task_import_newsletter_subscribers
                             $salt_index = $j;
                         }
                         if (in_array(strtolower($val), array('lang', 'language', strtolower(do_lang('LANGUAGE'))))) {
-                            $hash_index = $j;
+                            $language_index = $j;
                         }
                         if (in_array(strtolower($val), array('confirm code', strtolower(do_lang('CONFIRM_CODE'))))) {
                             $code_confirm_index = $j;
