@@ -288,6 +288,11 @@ function upgrader2_copy_in_file($target_file, $myfile, $offset, $length)
 {
     global $FILE_BASE;
 
+    // This file contains runtime diagnostics, not replaceable release data (#269).
+    if (($target_file == 'data_custom/errorlog.php') && ((file_exists($FILE_BASE . '/' . $target_file)) || (is_link($FILE_BASE . '/' . $target_file)))) {
+        return;
+    }
+
     // Make any needed directories
     @mkdir($FILE_BASE . '/' . dirname($target_file), 0777, true);
 

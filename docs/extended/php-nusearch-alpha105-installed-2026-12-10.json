@@ -1,0 +1,1596 @@
+{
+  "end_epoch": 1796960433.7932024,
+  "before_backup_bytes": 2889406,
+  "after_backup_bytes": 2890491,
+  "native": {
+    "82": {
+      "test": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "phase": "test",
+        "checks": {
+          "current_full76_before": true,
+          "published_data_custom_search_test.php": true,
+          "published_sources_custom_hooks_modules_search_catalogue_entries.php": true,
+          "published_sources_custom_hooks_modules_search_cns_own_pt.php": true,
+          "published_sources_custom_hooks_modules_search_cns_posts.php": true,
+          "published_sources_custom_hooks_modules_search_comcode_pages.php": true,
+          "published_sources_custom_hooks_systems_addon_registry_nusearch.php": true,
+          "published_sources_custom_hooks_systems_cron_composr_fulltext_indexer.php": true,
+          "published_sources_custom_lang_tokeniser_EN.php": true,
+          "published_sources_custom_search.php": true,
+          "indexer_outside_discovery": true,
+          "all_index_rows_and_cursor_before": true,
+          "native_loader_and_sql_pass": true,
+          "all_index_rows_and_cursor_after": true,
+          "zero_write_attempts": true,
+          "current_full76_after": true
+        },
+        "loader": {
+          "php": "8.2.36",
+          "sapi": "fpm-fcgi",
+          "phase": "test",
+          "status": "bounded_loader_pass",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "parent_loaded_after_override": true,
+            "all_initializers_complete": true,
+            "native_tokeniser": true,
+            "token_tuple_1": true,
+            "token_tuple_2": true,
+            "token_tuple_3": true,
+            "token_tuple_4": true,
+            "token_tuple_5": true,
+            "token_tuple_6": true,
+            "boolean_contract": true,
+            "cron_gate_0": true,
+            "cron_gate_1": true,
+            "blank_guard": true,
+            "url_off": true,
+            "heavy_filter": true
+          },
+          "native_cases": 8,
+          "index_counts": {
+            "ft_index_commonality": 0,
+            "ce_fulltext_index": 16,
+            "cpages_fulltext_index": null,
+            "f_posts_fulltext_index": 0,
+            "f_pposts_fulltext_index": null
+          },
+          "cursor": null,
+          "scope": "Read-only actual CMS override initialization/tokeniser/selector. Broader SQL harness stopped on mismatch and unexpected index lifecycle change. Original failure retained. Full indexing, permissions, ranking and benchmark remain unaccepted. Indexer hook held outside discovery pending investigation."
+        },
+        "queries": {
+          "php": "8.2.36",
+          "sapi": "fpm-fcgi",
+          "phase": "test",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "native_initializers": true,
+            "original_owned_rows_retained": true,
+            "native_select_ids_0": true,
+            "native_count_0": true,
+            "native_select_ids_1": true,
+            "native_count_1": true,
+            "native_select_ids_2": true,
+            "native_count_2": true,
+            "native_select_ids_3": true,
+            "native_count_3": true,
+            "native_select_ids_4": true,
+            "native_count_4": true,
+            "native_pagination_count": true,
+            "no_write_attempt": true
+          },
+          "native_cases": 6,
+          "write_attempts": 0,
+          "queries_observed": 15,
+          "collision_witness": {
+            "terms": {
+              "alpha": {
+                "stem": "alpha",
+                "crc": 10730490
+              },
+              "elephant": {
+                "stem": "eleph",
+                "crc": 10730490
+              },
+              "ox": {
+                "stem": "ox",
+                "crc": 16444864
+              }
+            },
+            "returned_ids": [
+              821,
+              821,
+              822
+            ],
+            "total": 3,
+            "expected_text_match_ids": [
+              821
+            ],
+            "is_correct_search_result": false
+          },
+          "scope": "Actual installed CMS/MySQL read-only synthetic rows: non-colliding title/body/filter/meta/count/pagination checks. Collision witness is observed failure, not search correctness acceptance. No SQL writes, indexer execution, hook info/run/render, global migration, real content search, permission or performance acceptance."
+        },
+        "helper": {
+          "php": "8.2.36",
+          "sapi": "fpm-fcgi",
+          "phase": "accept",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "native_interest_default_preserved": true,
+            "all_baseline_rows_before": true,
+            "metadata_baseline_present": true,
+            "native_loader": true,
+            "current_native_field_map_0": true,
+            "stale_field_removed_0": true,
+            "caller_fields_preserved_0": true,
+            "native_current_value_0_0": true,
+            "current_native_field_map_1": true,
+            "stale_field_removed_1": true,
+            "caller_fields_preserved_1": true,
+            "native_current_value_1_0": true,
+            "zero_write_attempts": true,
+            "all76_baseline_rows_after": true
+          },
+          "native_cases": 2,
+          "snapshot_keys": 76,
+          "metadata_included": true,
+          "selected_owned": true,
+          "selected_field_count": 1,
+          "blocked_writes": 0,
+          "queries_observed": 491,
+          "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+        },
+        "preservation_after": {
+          "php": "8.2.36",
+          "sapi": "fpm-fcgi",
+          "phase": "accept",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "native_interest_default_preserved": true,
+            "all_baseline_rows_before": true,
+            "metadata_baseline_present": true,
+            "native_loader": true,
+            "current_native_field_map_0": true,
+            "stale_field_removed_0": true,
+            "caller_fields_preserved_0": true,
+            "native_current_value_0_0": true,
+            "current_native_field_map_1": true,
+            "stale_field_removed_1": true,
+            "caller_fields_preserved_1": true,
+            "native_current_value_1_0": true,
+            "zero_write_attempts": true,
+            "all76_baseline_rows_after": true
+          },
+          "native_cases": 2,
+          "snapshot_keys": 76,
+          "metadata_included": true,
+          "selected_owned": true,
+          "selected_field_count": 1,
+          "blocked_writes": 0,
+          "queries_observed": 467,
+          "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+        },
+        "index_baseline": {
+          "tables": {
+            "ce_fulltext_index": {
+              "rows": 16,
+              "sha256": "7ebfba2e5e3a029c37d1385ab9314b017a29b99afd280f0b291b26030f646c24"
+            },
+            "f_posts_fulltext_index": {
+              "rows": 0,
+              "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+            },
+            "ft_index_commonality": {
+              "rows": 0,
+              "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+            },
+            "w15_nu_1209_content": {
+              "rows": 2,
+              "sha256": "1ecb64a6a25e5394b848cfee8b871a0bb3558283e0bea13d2e4ae2e8f698dbc5"
+            },
+            "w15_nu_fulltext_index": {
+              "rows": 4,
+              "sha256": "4d3c3dc835ddfe33cb3a87b313a5ee85a206aebd1a4f82426d393f5b287dd34e"
+            }
+          },
+          "cursor": null
+        },
+        "sql_write_attempts": 0,
+        "reads": 505,
+        "scope": "Published eight live payloads plus one held cron payload; native loader, retained synthetic SELECTs and catalogue helper only. No full indexer, hook execution, migration, global content search, provider requests, permission or performance acceptance. Known CRC result failure remains separately recorded."
+      }
+    },
+    "83": {
+      "test": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "phase": "test",
+        "checks": {
+          "current_full76_before": true,
+          "published_data_custom_search_test.php": true,
+          "published_sources_custom_hooks_modules_search_catalogue_entries.php": true,
+          "published_sources_custom_hooks_modules_search_cns_own_pt.php": true,
+          "published_sources_custom_hooks_modules_search_cns_posts.php": true,
+          "published_sources_custom_hooks_modules_search_comcode_pages.php": true,
+          "published_sources_custom_hooks_systems_addon_registry_nusearch.php": true,
+          "published_sources_custom_hooks_systems_cron_composr_fulltext_indexer.php": true,
+          "published_sources_custom_lang_tokeniser_EN.php": true,
+          "published_sources_custom_search.php": true,
+          "indexer_outside_discovery": true,
+          "all_index_rows_and_cursor_before": true,
+          "native_loader_and_sql_pass": true,
+          "all_index_rows_and_cursor_after": true,
+          "zero_write_attempts": true,
+          "current_full76_after": true
+        },
+        "loader": {
+          "php": "8.3.37",
+          "sapi": "fpm-fcgi",
+          "phase": "test",
+          "status": "bounded_loader_pass",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "parent_loaded_after_override": true,
+            "all_initializers_complete": true,
+            "native_tokeniser": true,
+            "token_tuple_1": true,
+            "token_tuple_2": true,
+            "token_tuple_3": true,
+            "token_tuple_4": true,
+            "token_tuple_5": true,
+            "token_tuple_6": true,
+            "boolean_contract": true,
+            "cron_gate_0": true,
+            "cron_gate_1": true,
+            "blank_guard": true,
+            "url_off": true,
+            "heavy_filter": true
+          },
+          "native_cases": 8,
+          "index_counts": {
+            "ft_index_commonality": 0,
+            "ce_fulltext_index": 16,
+            "cpages_fulltext_index": null,
+            "f_posts_fulltext_index": 0,
+            "f_pposts_fulltext_index": null
+          },
+          "cursor": null,
+          "scope": "Read-only actual CMS override initialization/tokeniser/selector. Broader SQL harness stopped on mismatch and unexpected index lifecycle change. Original failure retained. Full indexing, permissions, ranking and benchmark remain unaccepted. Indexer hook held outside discovery pending investigation."
+        },
+        "queries": {
+          "php": "8.3.37",
+          "sapi": "fpm-fcgi",
+          "phase": "test",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "native_initializers": true,
+            "original_owned_rows_retained": true,
+            "native_select_ids_0": true,
+            "native_count_0": true,
+            "native_select_ids_1": true,
+            "native_count_1": true,
+            "native_select_ids_2": true,
+            "native_count_2": true,
+            "native_select_ids_3": true,
+            "native_count_3": true,
+            "native_select_ids_4": true,
+            "native_count_4": true,
+            "native_pagination_count": true,
+            "no_write_attempt": true
+          },
+          "native_cases": 6,
+          "write_attempts": 0,
+          "queries_observed": 15,
+          "collision_witness": {
+            "terms": {
+              "alpha": {
+                "stem": "alpha",
+                "crc": 10730490
+              },
+              "elephant": {
+                "stem": "eleph",
+                "crc": 10730490
+              },
+              "ox": {
+                "stem": "ox",
+                "crc": 16444864
+              }
+            },
+            "returned_ids": [
+              821,
+              821,
+              822
+            ],
+            "total": 3,
+            "expected_text_match_ids": [
+              821
+            ],
+            "is_correct_search_result": false
+          },
+          "scope": "Actual installed CMS/MySQL read-only synthetic rows: non-colliding title/body/filter/meta/count/pagination checks. Collision witness is observed failure, not search correctness acceptance. No SQL writes, indexer execution, hook info/run/render, global migration, real content search, permission or performance acceptance."
+        },
+        "helper": {
+          "php": "8.3.37",
+          "sapi": "fpm-fcgi",
+          "phase": "accept",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "native_interest_default_preserved": true,
+            "all_baseline_rows_before": true,
+            "metadata_baseline_present": true,
+            "native_loader": true,
+            "current_native_field_map_0": true,
+            "stale_field_removed_0": true,
+            "caller_fields_preserved_0": true,
+            "native_current_value_0_0": true,
+            "current_native_field_map_1": true,
+            "stale_field_removed_1": true,
+            "caller_fields_preserved_1": true,
+            "native_current_value_1_0": true,
+            "zero_write_attempts": true,
+            "all76_baseline_rows_after": true
+          },
+          "native_cases": 2,
+          "snapshot_keys": 76,
+          "metadata_included": true,
+          "selected_owned": true,
+          "selected_field_count": 1,
+          "blocked_writes": 0,
+          "queries_observed": 491,
+          "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+        },
+        "preservation_after": {
+          "php": "8.3.37",
+          "sapi": "fpm-fcgi",
+          "phase": "accept",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "native_interest_default_preserved": true,
+            "all_baseline_rows_before": true,
+            "metadata_baseline_present": true,
+            "native_loader": true,
+            "current_native_field_map_0": true,
+            "stale_field_removed_0": true,
+            "caller_fields_preserved_0": true,
+            "native_current_value_0_0": true,
+            "current_native_field_map_1": true,
+            "stale_field_removed_1": true,
+            "caller_fields_preserved_1": true,
+            "native_current_value_1_0": true,
+            "zero_write_attempts": true,
+            "all76_baseline_rows_after": true
+          },
+          "native_cases": 2,
+          "snapshot_keys": 76,
+          "metadata_included": true,
+          "selected_owned": true,
+          "selected_field_count": 1,
+          "blocked_writes": 0,
+          "queries_observed": 467,
+          "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+        },
+        "index_baseline": {
+          "tables": {
+            "ce_fulltext_index": {
+              "rows": 16,
+              "sha256": "7ebfba2e5e3a029c37d1385ab9314b017a29b99afd280f0b291b26030f646c24"
+            },
+            "f_posts_fulltext_index": {
+              "rows": 0,
+              "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+            },
+            "ft_index_commonality": {
+              "rows": 0,
+              "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+            },
+            "w15_nu_1209_content": {
+              "rows": 2,
+              "sha256": "1ecb64a6a25e5394b848cfee8b871a0bb3558283e0bea13d2e4ae2e8f698dbc5"
+            },
+            "w15_nu_fulltext_index": {
+              "rows": 4,
+              "sha256": "4d3c3dc835ddfe33cb3a87b313a5ee85a206aebd1a4f82426d393f5b287dd34e"
+            }
+          },
+          "cursor": null
+        },
+        "sql_write_attempts": 0,
+        "reads": 505,
+        "scope": "Published eight live payloads plus one held cron payload; native loader, retained synthetic SELECTs and catalogue helper only. No full indexer, hook execution, migration, global content search, provider requests, permission or performance acceptance. Known CRC result failure remains separately recorded."
+      }
+    },
+    "84": {
+      "test": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "phase": "test",
+        "checks": {
+          "current_full76_before": true,
+          "published_data_custom_search_test.php": true,
+          "published_sources_custom_hooks_modules_search_catalogue_entries.php": true,
+          "published_sources_custom_hooks_modules_search_cns_own_pt.php": true,
+          "published_sources_custom_hooks_modules_search_cns_posts.php": true,
+          "published_sources_custom_hooks_modules_search_comcode_pages.php": true,
+          "published_sources_custom_hooks_systems_addon_registry_nusearch.php": true,
+          "published_sources_custom_hooks_systems_cron_composr_fulltext_indexer.php": true,
+          "published_sources_custom_lang_tokeniser_EN.php": true,
+          "published_sources_custom_search.php": true,
+          "indexer_outside_discovery": true,
+          "all_index_rows_and_cursor_before": true,
+          "native_loader_and_sql_pass": true,
+          "all_index_rows_and_cursor_after": true,
+          "zero_write_attempts": true,
+          "current_full76_after": true
+        },
+        "loader": {
+          "php": "8.4.28",
+          "sapi": "fpm-fcgi",
+          "phase": "test",
+          "status": "bounded_loader_pass",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "parent_loaded_after_override": true,
+            "all_initializers_complete": true,
+            "native_tokeniser": true,
+            "token_tuple_1": true,
+            "token_tuple_2": true,
+            "token_tuple_3": true,
+            "token_tuple_4": true,
+            "token_tuple_5": true,
+            "token_tuple_6": true,
+            "boolean_contract": true,
+            "cron_gate_0": true,
+            "cron_gate_1": true,
+            "blank_guard": true,
+            "url_off": true,
+            "heavy_filter": true
+          },
+          "native_cases": 8,
+          "index_counts": {
+            "ft_index_commonality": 0,
+            "ce_fulltext_index": 16,
+            "cpages_fulltext_index": null,
+            "f_posts_fulltext_index": 0,
+            "f_pposts_fulltext_index": null
+          },
+          "cursor": null,
+          "scope": "Read-only actual CMS override initialization/tokeniser/selector. Broader SQL harness stopped on mismatch and unexpected index lifecycle change. Original failure retained. Full indexing, permissions, ranking and benchmark remain unaccepted. Indexer hook held outside discovery pending investigation."
+        },
+        "queries": {
+          "php": "8.4.28",
+          "sapi": "fpm-fcgi",
+          "phase": "test",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "native_initializers": true,
+            "original_owned_rows_retained": true,
+            "native_select_ids_0": true,
+            "native_count_0": true,
+            "native_select_ids_1": true,
+            "native_count_1": true,
+            "native_select_ids_2": true,
+            "native_count_2": true,
+            "native_select_ids_3": true,
+            "native_count_3": true,
+            "native_select_ids_4": true,
+            "native_count_4": true,
+            "native_pagination_count": true,
+            "no_write_attempt": true
+          },
+          "native_cases": 6,
+          "write_attempts": 0,
+          "queries_observed": 15,
+          "collision_witness": {
+            "terms": {
+              "alpha": {
+                "stem": "alpha",
+                "crc": 10730490
+              },
+              "elephant": {
+                "stem": "eleph",
+                "crc": 10730490
+              },
+              "ox": {
+                "stem": "ox",
+                "crc": 16444864
+              }
+            },
+            "returned_ids": [
+              821,
+              821,
+              822
+            ],
+            "total": 3,
+            "expected_text_match_ids": [
+              821
+            ],
+            "is_correct_search_result": false
+          },
+          "scope": "Actual installed CMS/MySQL read-only synthetic rows: non-colliding title/body/filter/meta/count/pagination checks. Collision witness is observed failure, not search correctness acceptance. No SQL writes, indexer execution, hook info/run/render, global migration, real content search, permission or performance acceptance."
+        },
+        "helper": {
+          "php": "8.4.28",
+          "sapi": "fpm-fcgi",
+          "phase": "accept",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "native_interest_default_preserved": true,
+            "all_baseline_rows_before": true,
+            "metadata_baseline_present": true,
+            "native_loader": true,
+            "current_native_field_map_0": true,
+            "stale_field_removed_0": true,
+            "caller_fields_preserved_0": true,
+            "native_current_value_0_0": true,
+            "current_native_field_map_1": true,
+            "stale_field_removed_1": true,
+            "caller_fields_preserved_1": true,
+            "native_current_value_1_0": true,
+            "zero_write_attempts": true,
+            "all76_baseline_rows_after": true
+          },
+          "native_cases": 2,
+          "snapshot_keys": 76,
+          "metadata_included": true,
+          "selected_owned": true,
+          "selected_field_count": 1,
+          "blocked_writes": 0,
+          "queries_observed": 491,
+          "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+        },
+        "preservation_after": {
+          "php": "8.4.28",
+          "sapi": "fpm-fcgi",
+          "phase": "accept",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "native_interest_default_preserved": true,
+            "all_baseline_rows_before": true,
+            "metadata_baseline_present": true,
+            "native_loader": true,
+            "current_native_field_map_0": true,
+            "stale_field_removed_0": true,
+            "caller_fields_preserved_0": true,
+            "native_current_value_0_0": true,
+            "current_native_field_map_1": true,
+            "stale_field_removed_1": true,
+            "caller_fields_preserved_1": true,
+            "native_current_value_1_0": true,
+            "zero_write_attempts": true,
+            "all76_baseline_rows_after": true
+          },
+          "native_cases": 2,
+          "snapshot_keys": 76,
+          "metadata_included": true,
+          "selected_owned": true,
+          "selected_field_count": 1,
+          "blocked_writes": 0,
+          "queries_observed": 467,
+          "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+        },
+        "index_baseline": {
+          "tables": {
+            "ce_fulltext_index": {
+              "rows": 16,
+              "sha256": "7ebfba2e5e3a029c37d1385ab9314b017a29b99afd280f0b291b26030f646c24"
+            },
+            "f_posts_fulltext_index": {
+              "rows": 0,
+              "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+            },
+            "ft_index_commonality": {
+              "rows": 0,
+              "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+            },
+            "w15_nu_1209_content": {
+              "rows": 2,
+              "sha256": "1ecb64a6a25e5394b848cfee8b871a0bb3558283e0bea13d2e4ae2e8f698dbc5"
+            },
+            "w15_nu_fulltext_index": {
+              "rows": 4,
+              "sha256": "4d3c3dc835ddfe33cb3a87b313a5ee85a206aebd1a4f82426d393f5b287dd34e"
+            }
+          },
+          "cursor": null
+        },
+        "sql_write_attempts": 0,
+        "reads": 505,
+        "scope": "Published eight live payloads plus one held cron payload; native loader, retained synthetic SELECTs and catalogue helper only. No full indexer, hook execution, migration, global content search, provider requests, permission or performance acceptance. Known CRC result failure remains separately recorded."
+      }
+    },
+    "85": {
+      "test": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "phase": "test",
+        "checks": {
+          "current_full76_before": true,
+          "published_data_custom_search_test.php": true,
+          "published_sources_custom_hooks_modules_search_catalogue_entries.php": true,
+          "published_sources_custom_hooks_modules_search_cns_own_pt.php": true,
+          "published_sources_custom_hooks_modules_search_cns_posts.php": true,
+          "published_sources_custom_hooks_modules_search_comcode_pages.php": true,
+          "published_sources_custom_hooks_systems_addon_registry_nusearch.php": true,
+          "published_sources_custom_hooks_systems_cron_composr_fulltext_indexer.php": true,
+          "published_sources_custom_lang_tokeniser_EN.php": true,
+          "published_sources_custom_search.php": true,
+          "indexer_outside_discovery": true,
+          "all_index_rows_and_cursor_before": true,
+          "native_loader_and_sql_pass": true,
+          "all_index_rows_and_cursor_after": true,
+          "zero_write_attempts": true,
+          "current_full76_after": true
+        },
+        "loader": {
+          "php": "8.5.13",
+          "sapi": "fpm-fcgi",
+          "phase": "test",
+          "status": "bounded_loader_pass",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "parent_loaded_after_override": true,
+            "all_initializers_complete": true,
+            "native_tokeniser": true,
+            "token_tuple_1": true,
+            "token_tuple_2": true,
+            "token_tuple_3": true,
+            "token_tuple_4": true,
+            "token_tuple_5": true,
+            "token_tuple_6": true,
+            "boolean_contract": true,
+            "cron_gate_0": true,
+            "cron_gate_1": true,
+            "blank_guard": true,
+            "url_off": true,
+            "heavy_filter": true
+          },
+          "native_cases": 8,
+          "index_counts": {
+            "ft_index_commonality": 0,
+            "ce_fulltext_index": 16,
+            "cpages_fulltext_index": null,
+            "f_posts_fulltext_index": 0,
+            "f_pposts_fulltext_index": null
+          },
+          "cursor": null,
+          "scope": "Read-only actual CMS override initialization/tokeniser/selector. Broader SQL harness stopped on mismatch and unexpected index lifecycle change. Original failure retained. Full indexing, permissions, ranking and benchmark remain unaccepted. Indexer hook held outside discovery pending investigation."
+        },
+        "queries": {
+          "php": "8.5.13",
+          "sapi": "fpm-fcgi",
+          "phase": "test",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "native_initializers": true,
+            "original_owned_rows_retained": true,
+            "native_select_ids_0": true,
+            "native_count_0": true,
+            "native_select_ids_1": true,
+            "native_count_1": true,
+            "native_select_ids_2": true,
+            "native_count_2": true,
+            "native_select_ids_3": true,
+            "native_count_3": true,
+            "native_select_ids_4": true,
+            "native_count_4": true,
+            "native_pagination_count": true,
+            "no_write_attempt": true
+          },
+          "native_cases": 6,
+          "write_attempts": 0,
+          "queries_observed": 15,
+          "collision_witness": {
+            "terms": {
+              "alpha": {
+                "stem": "alpha",
+                "crc": 10730490
+              },
+              "elephant": {
+                "stem": "eleph",
+                "crc": 10730490
+              },
+              "ox": {
+                "stem": "ox",
+                "crc": 16444864
+              }
+            },
+            "returned_ids": [
+              821,
+              821,
+              822
+            ],
+            "total": 3,
+            "expected_text_match_ids": [
+              821
+            ],
+            "is_correct_search_result": false
+          },
+          "scope": "Actual installed CMS/MySQL read-only synthetic rows: non-colliding title/body/filter/meta/count/pagination checks. Collision witness is observed failure, not search correctness acceptance. No SQL writes, indexer execution, hook info/run/render, global migration, real content search, permission or performance acceptance."
+        },
+        "helper": {
+          "php": "8.5.13",
+          "sapi": "fpm-fcgi",
+          "phase": "accept",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "native_interest_default_preserved": true,
+            "all_baseline_rows_before": true,
+            "metadata_baseline_present": true,
+            "native_loader": true,
+            "current_native_field_map_0": true,
+            "stale_field_removed_0": true,
+            "caller_fields_preserved_0": true,
+            "native_current_value_0_0": true,
+            "current_native_field_map_1": true,
+            "stale_field_removed_1": true,
+            "caller_fields_preserved_1": true,
+            "native_current_value_1_0": true,
+            "zero_write_attempts": true,
+            "all76_baseline_rows_after": true
+          },
+          "native_cases": 2,
+          "snapshot_keys": 76,
+          "metadata_included": true,
+          "selected_owned": true,
+          "selected_field_count": 1,
+          "blocked_writes": 0,
+          "queries_observed": 491,
+          "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+        },
+        "preservation_after": {
+          "php": "8.5.13",
+          "sapi": "fpm-fcgi",
+          "phase": "accept",
+          "checks": {
+            "resting_site": true,
+            "paused_last_insult_time": true,
+            "paused_last_disastr_time": true,
+            "paused_last_downloads_followup_email_send": true,
+            "native_interest_default_preserved": true,
+            "all_baseline_rows_before": true,
+            "metadata_baseline_present": true,
+            "native_loader": true,
+            "current_native_field_map_0": true,
+            "stale_field_removed_0": true,
+            "caller_fields_preserved_0": true,
+            "native_current_value_0_0": true,
+            "current_native_field_map_1": true,
+            "stale_field_removed_1": true,
+            "caller_fields_preserved_1": true,
+            "native_current_value_1_0": true,
+            "zero_write_attempts": true,
+            "all76_baseline_rows_after": true
+          },
+          "native_cases": 2,
+          "snapshot_keys": 76,
+          "metadata_included": true,
+          "selected_owned": true,
+          "selected_field_count": 1,
+          "blocked_writes": 0,
+          "queries_observed": 467,
+          "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+        },
+        "index_baseline": {
+          "tables": {
+            "ce_fulltext_index": {
+              "rows": 16,
+              "sha256": "7ebfba2e5e3a029c37d1385ab9314b017a29b99afd280f0b291b26030f646c24"
+            },
+            "f_posts_fulltext_index": {
+              "rows": 0,
+              "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+            },
+            "ft_index_commonality": {
+              "rows": 0,
+              "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+            },
+            "w15_nu_1209_content": {
+              "rows": 2,
+              "sha256": "1ecb64a6a25e5394b848cfee8b871a0bb3558283e0bea13d2e4ae2e8f698dbc5"
+            },
+            "w15_nu_fulltext_index": {
+              "rows": 4,
+              "sha256": "4d3c3dc835ddfe33cb3a87b313a5ee85a206aebd1a4f82426d393f5b287dd34e"
+            }
+          },
+          "cursor": null
+        },
+        "sql_write_attempts": 0,
+        "reads": 505,
+        "scope": "Published eight live payloads plus one held cron payload; native loader, retained synthetic SELECTs and catalogue helper only. No full indexer, hook execution, migration, global content search, provider requests, permission or performance acceptance. Known CRC result failure remains separately recorded."
+      }
+    }
+  },
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 17313,
+      "end_offset": 17313,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 48137,
+      "end_offset": 49344,
+      "bytes": 1207,
+      "lines": 6,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": [
+        "AH01079",
+        "AH02454"
+      ]
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 36259,
+      "end_offset": 36827,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 35414,
+      "end_offset": 35982,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 33854,
+      "end_offset": 34422,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 33284,
+      "end_offset": 33852,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    }
+  },
+  "syntax": {
+    "82": {
+      "checks": 4,
+      "failures": 0
+    },
+    "83": {
+      "checks": 4,
+      "failures": 0
+    },
+    "84": {
+      "checks": 4,
+      "failures": 0
+    },
+    "85": {
+      "checks": 4,
+      "failures": 0
+    }
+  },
+  "independent_sql": {
+    "before_tables": 237,
+    "after_tables": 237,
+    "added_tables": [],
+    "removed_tables": [],
+    "changed_schema": [],
+    "tables": {
+      "bookable": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_events": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_types": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_categories": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short_trans": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogues": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chargelog": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_tin": {
+        "before_rows": 15,
+        "after_rows": 15,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_downloads": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forums": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_member_custom_fields": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_posts": {
+        "before_rows": 44,
+        "after_rows": 44,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "gifts": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "iotd": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_question_answers": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_questions": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quizzes": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "config": {
+        "before_rows": 418,
+        "after_rows": 418,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta": {
+        "before_rows": 1677,
+        "after_rows": 1677,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta_indices": {
+        "before_rows": 495,
+        "after_rows": 495,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletters": {
+        "before_rows": 1,
+        "after_rows": 1,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_archive": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribers": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribe": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_drip_send": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_periodic": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_1209_content": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_fulltext_index": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ce_fulltext_index": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_posts_fulltext_index": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ft_index_commonality": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "content_privacy": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_read_logs": {
+        "before_rows": 27,
+        "after_rows": 27,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_integer": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_float": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_topics": {
+        "before_rows": 13,
+        "after_rows": 13,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forum_groupings": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_groups": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_group_members": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "notifications_enabled": {
+        "before_rows": 106,
+        "after_rows": 106,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_points": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_gifts": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      }
+    }
+  },
+  "initial_failures": [],
+  "cron_journal_lines": 0,
+  "retained_fixtures": {
+    "adminzone/pages/comcode_custom/EN/w15_browser_detect_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_product_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_power_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_guard_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_main_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_side_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_columns_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_flip_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_whitelist_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_tutorials_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_directory_private_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_carousel_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_missing_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_1209.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_events_1209.txt": true,
+    "adminzone/pages/minimodules_custom/w15_ad_success_probe.php": true,
+    "data_custom/w15_carousel_1207/file.txt": true,
+    "data_custom/w15_carousel_1207/index.html": true,
+    "data_custom/w15_carousel_1207/first.png": true,
+    "data_custom/w15_carousel_1207/second.png": true,
+    "data_custom/w15_meta_toolkit_1209/first.php": true,
+    "data_custom/w15_meta_toolkit_1209/ignored.txt": true,
+    "data_custom/w15_meta_toolkit_1209/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/.htaccess": true,
+    "data_custom/w15_meta_toolkit_1209/nested/second.php": true,
+    "data_custom/w15_meta_toolkit_1209/nested/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/hidden.php": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/index.html": true,
+    "imports/addons/w15_ad_success_1128.tar": true,
+    "imports/addons/w15_activity_feed_1128.tar": true,
+    "pages/comcode_custom/EN/w15_tag_cloud.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters.txt": true,
+    "pages/comcode_custom/EN/w15_tag_permissions_compare.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters_max.txt": true,
+    "pages/comcode_custom/EN/w15_directory_public_1207.txt": true,
+    "pages/comcode_custom/EN/w15_idolisr_1208.txt": true,
+    "pages/comcode_custom/EN/w15_iotds_1208.txt": true,
+    "pages/comcode_custom/EN/w15_jestr_1208.txt": true,
+    "pages/comcode_custom/ES/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_ta_1208.txt": true,
+    "uploads/filedump/w15_bankr_1205/file2.txt": true,
+    "uploads/filedump/w15_bankr_1205/file10 & notes.txt": true,
+    "uploads/filedump/w15_bankr_1205/index.html": true,
+    "uploads/filedump/w15_bankr_1205/.htaccess": true,
+    "uploads/filedump/w15_bankr_1205/nested/report #?.txt": true,
+    "uploads/filedump/w15_bankr_1205/nested/index.html": true,
+    "uploads/filedump/w15_bankr_1205/nested/.htaccess": true,
+    "uploads/website_specific/w15_mediaelement_1209/blue.webm": true,
+    "uploads/website_specific/w15_mediaelement_1209/poster.png": true,
+    "uploads/website_specific/w15_mediaelement_1209/silence.mp3": true,
+    "uploads/iotds_addon/w15_iotds_1208.png": true,
+    "w15_directory_protect_1207/public0.txt": true,
+    "w15_directory_protect_1207/public1.txt": true,
+    "w15_directory_protect_1207/public2.txt": true,
+    "w15_directory_protect_1207/public3.txt": true,
+    "w15_directory_protect_1207/public4.txt": true,
+    "w15_directory_protect_1207/public5.txt": true,
+    "w15_directory_protect_1207/clip.bin": true,
+    "w15_directory_protect_1207/private.txt": true,
+    "w15_directory_protect_1207/orphan.txt": true,
+    "w15_directory_protect_1207/.htaccess": true
+  },
+  "timer": "inactive",
+  "restored": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "phase": "final",
+    "checks": {
+      "current_full76_before": true,
+      "published_data_custom_search_test.php": true,
+      "published_sources_custom_hooks_modules_search_catalogue_entries.php": true,
+      "published_sources_custom_hooks_modules_search_cns_own_pt.php": true,
+      "published_sources_custom_hooks_modules_search_cns_posts.php": true,
+      "published_sources_custom_hooks_modules_search_comcode_pages.php": true,
+      "published_sources_custom_hooks_systems_addon_registry_nusearch.php": true,
+      "published_sources_custom_hooks_systems_cron_composr_fulltext_indexer.php": true,
+      "published_sources_custom_lang_tokeniser_EN.php": true,
+      "published_sources_custom_search.php": true,
+      "indexer_outside_discovery": true,
+      "all_index_rows_and_cursor_before": true,
+      "native_loader_and_sql_pass": true,
+      "all_index_rows_and_cursor_after": true,
+      "zero_write_attempts": true,
+      "current_full76_after": true
+    },
+    "loader": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "phase": "final",
+      "status": "bounded_loader_pass",
+      "checks": {
+        "resting_site": true,
+        "paused_last_insult_time": true,
+        "paused_last_disastr_time": true,
+        "paused_last_downloads_followup_email_send": true,
+        "parent_loaded_after_override": true,
+        "all_initializers_complete": true,
+        "native_tokeniser": true,
+        "token_tuple_1": true,
+        "token_tuple_2": true,
+        "token_tuple_3": true,
+        "token_tuple_4": true,
+        "token_tuple_5": true,
+        "token_tuple_6": true,
+        "boolean_contract": true,
+        "cron_gate_0": true,
+        "cron_gate_1": true,
+        "blank_guard": true,
+        "url_off": true,
+        "heavy_filter": true
+      },
+      "native_cases": 8,
+      "index_counts": {
+        "ft_index_commonality": 0,
+        "ce_fulltext_index": 16,
+        "cpages_fulltext_index": null,
+        "f_posts_fulltext_index": 0,
+        "f_pposts_fulltext_index": null
+      },
+      "cursor": null,
+      "scope": "Read-only actual CMS override initialization/tokeniser/selector. Broader SQL harness stopped on mismatch and unexpected index lifecycle change. Original failure retained. Full indexing, permissions, ranking and benchmark remain unaccepted. Indexer hook held outside discovery pending investigation."
+    },
+    "queries": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "phase": "final",
+      "checks": {
+        "resting_site": true,
+        "paused_last_insult_time": true,
+        "paused_last_disastr_time": true,
+        "paused_last_downloads_followup_email_send": true,
+        "native_initializers": true,
+        "original_owned_rows_retained": true,
+        "native_select_ids_0": true,
+        "native_count_0": true,
+        "native_select_ids_1": true,
+        "native_count_1": true,
+        "native_select_ids_2": true,
+        "native_count_2": true,
+        "native_select_ids_3": true,
+        "native_count_3": true,
+        "native_select_ids_4": true,
+        "native_count_4": true,
+        "native_pagination_count": true,
+        "no_write_attempt": true
+      },
+      "native_cases": 6,
+      "write_attempts": 0,
+      "queries_observed": 15,
+      "collision_witness": {
+        "terms": {
+          "alpha": {
+            "stem": "alpha",
+            "crc": 10730490
+          },
+          "elephant": {
+            "stem": "eleph",
+            "crc": 10730490
+          },
+          "ox": {
+            "stem": "ox",
+            "crc": 16444864
+          }
+        },
+        "returned_ids": [
+          821,
+          821,
+          822
+        ],
+        "total": 3,
+        "expected_text_match_ids": [
+          821
+        ],
+        "is_correct_search_result": false
+      },
+      "private_package_directory": "/var/lib/composr-extended/composr.duckdns.org/pilot-addon-review",
+      "scope": "Actual installed CMS/MySQL read-only synthetic rows: non-colliding title/body/filter/meta/count/pagination checks. Collision witness is observed failure, not search correctness acceptance. No SQL writes, indexer execution, hook info/run/render, global migration, real content search, permission or performance acceptance."
+    },
+    "helper": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "phase": "accept",
+      "checks": {
+        "resting_site": true,
+        "paused_last_insult_time": true,
+        "paused_last_disastr_time": true,
+        "paused_last_downloads_followup_email_send": true,
+        "native_interest_default_preserved": true,
+        "all_baseline_rows_before": true,
+        "metadata_baseline_present": true,
+        "native_loader": true,
+        "current_native_field_map_0": true,
+        "stale_field_removed_0": true,
+        "caller_fields_preserved_0": true,
+        "native_current_value_0_0": true,
+        "current_native_field_map_1": true,
+        "stale_field_removed_1": true,
+        "caller_fields_preserved_1": true,
+        "native_current_value_1_0": true,
+        "zero_write_attempts": true,
+        "all76_baseline_rows_after": true
+      },
+      "native_cases": 2,
+      "snapshot_keys": 76,
+      "metadata_included": true,
+      "selected_owned": true,
+      "selected_field_count": 1,
+      "blocked_writes": 0,
+      "queries_observed": 491,
+      "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+    },
+    "preservation_after": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "phase": "accept",
+      "checks": {
+        "resting_site": true,
+        "paused_last_insult_time": true,
+        "paused_last_disastr_time": true,
+        "paused_last_downloads_followup_email_send": true,
+        "native_interest_default_preserved": true,
+        "all_baseline_rows_before": true,
+        "metadata_baseline_present": true,
+        "native_loader": true,
+        "current_native_field_map_0": true,
+        "stale_field_removed_0": true,
+        "caller_fields_preserved_0": true,
+        "native_current_value_0_0": true,
+        "current_native_field_map_1": true,
+        "stale_field_removed_1": true,
+        "caller_fields_preserved_1": true,
+        "native_current_value_1_0": true,
+        "zero_write_attempts": true,
+        "all76_baseline_rows_after": true
+      },
+      "native_cases": 2,
+      "snapshot_keys": 76,
+      "metadata_included": true,
+      "selected_owned": true,
+      "selected_field_count": 1,
+      "blocked_writes": 0,
+      "queries_observed": 467,
+      "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+    },
+    "index_baseline": {
+      "tables": {
+        "ce_fulltext_index": {
+          "rows": 16,
+          "sha256": "7ebfba2e5e3a029c37d1385ab9314b017a29b99afd280f0b291b26030f646c24"
+        },
+        "f_posts_fulltext_index": {
+          "rows": 0,
+          "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+        },
+        "ft_index_commonality": {
+          "rows": 0,
+          "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+        },
+        "w15_nu_1209_content": {
+          "rows": 2,
+          "sha256": "1ecb64a6a25e5394b848cfee8b871a0bb3558283e0bea13d2e4ae2e8f698dbc5"
+        },
+        "w15_nu_fulltext_index": {
+          "rows": 4,
+          "sha256": "4d3c3dc835ddfe33cb3a87b313a5ee85a206aebd1a4f82426d393f5b287dd34e"
+        }
+      },
+      "cursor": null
+    },
+    "sql_write_attempts": 0,
+    "reads": 505,
+    "scope": "Published eight live payloads plus one held cron payload; native loader, retained synthetic SELECTs and catalogue helper only. No full indexer, hook execution, migration, global content search, provider requests, permission or performance acceptance. Known CRC result failure remains separately recorded."
+  },
+  "native_checks": 284,
+  "native_workflow_runs": 4,
+  "native_cases": 64,
+  "config_file_preserved": true,
+  "published_payloads": {
+    "data_custom/search_test.php": true,
+    "sources_custom/hooks/modules/search/catalogue_entries.php": true,
+    "sources_custom/hooks/modules/search/cns_own_pt.php": true,
+    "sources_custom/hooks/modules/search/cns_posts.php": true,
+    "sources_custom/hooks/modules/search/comcode_pages.php": true,
+    "sources_custom/hooks/systems/addon_registry/nusearch.php": true,
+    "sources_custom/hooks/systems/cron/composr_fulltext_indexer.php": true,
+    "sources_custom/lang_tokeniser_EN.php": true,
+    "sources_custom/search.php": true
+  },
+  "shared_float_preserved": true,
+  "package_sha256": "5909698edb72cf4b375316145f254270043199a0fc3fe96883c42bb0ba59100e",
+  "probe_hashes": {
+    "nusearch-alpha105-commandr.php": "fc928d2eac034ae3672bab06e47329c544713fbb5cc7d0b3fd4faf96b58747cc",
+    "nusearch-alpha105-query.php": "22c42add1c2533042b1f069455e5bc59da83232dda77285690e3d6ae115259c3",
+    "nusearch-alpha105-loader.php": "32dfa6e57004aa1923dfdc04c803ad40c50b6bed7bbdeb78735072d14f0ea5bd",
+    "nusearch-alpha105-installed.php": "f9df0b09620865d4280c852f6733375f14d115dc97e36d069483f7656fadae5e"
+  },
+  "indexer_held": true
+}

@@ -1,0 +1,944 @@
+{
+  "end_epoch": 1796952059.1698377,
+  "before_backup_bytes": 2829985,
+  "after_backup_bytes": 2831400,
+  "native": {
+    "82": {
+      "accept": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "phase": "accept",
+        "checks": {
+          "resting_site": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "native_interest_default_preserved": true,
+          "all_baseline_rows_before": true,
+          "metadata_baseline_present": true,
+          "native_loader": true,
+          "current_native_field_map_0": true,
+          "stale_field_removed_0": true,
+          "caller_fields_preserved_0": true,
+          "native_current_value_0_0": true,
+          "current_native_field_map_1": true,
+          "stale_field_removed_1": true,
+          "caller_fields_preserved_1": true,
+          "native_current_value_1_0": true,
+          "zero_write_attempts": true,
+          "all76_baseline_rows_after": true
+        },
+        "native_cases": 2,
+        "snapshot_keys": 76,
+        "metadata_included": true,
+        "selected_owned": true,
+        "selected_field_count": 1,
+        "blocked_writes": 0,
+        "queries_observed": 491,
+        "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+      }
+    },
+    "83": {
+      "accept": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "phase": "accept",
+        "checks": {
+          "resting_site": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "native_interest_default_preserved": true,
+          "all_baseline_rows_before": true,
+          "metadata_baseline_present": true,
+          "native_loader": true,
+          "current_native_field_map_0": true,
+          "stale_field_removed_0": true,
+          "caller_fields_preserved_0": true,
+          "native_current_value_0_0": true,
+          "current_native_field_map_1": true,
+          "stale_field_removed_1": true,
+          "caller_fields_preserved_1": true,
+          "native_current_value_1_0": true,
+          "zero_write_attempts": true,
+          "all76_baseline_rows_after": true
+        },
+        "native_cases": 2,
+        "snapshot_keys": 76,
+        "metadata_included": true,
+        "selected_owned": true,
+        "selected_field_count": 1,
+        "blocked_writes": 0,
+        "queries_observed": 491,
+        "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+      }
+    },
+    "84": {
+      "accept": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "phase": "accept",
+        "checks": {
+          "resting_site": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "native_interest_default_preserved": true,
+          "all_baseline_rows_before": true,
+          "metadata_baseline_present": true,
+          "native_loader": true,
+          "current_native_field_map_0": true,
+          "stale_field_removed_0": true,
+          "caller_fields_preserved_0": true,
+          "native_current_value_0_0": true,
+          "current_native_field_map_1": true,
+          "stale_field_removed_1": true,
+          "caller_fields_preserved_1": true,
+          "native_current_value_1_0": true,
+          "zero_write_attempts": true,
+          "all76_baseline_rows_after": true
+        },
+        "native_cases": 2,
+        "snapshot_keys": 76,
+        "metadata_included": true,
+        "selected_owned": true,
+        "selected_field_count": 1,
+        "blocked_writes": 0,
+        "queries_observed": 491,
+        "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+      }
+    },
+    "85": {
+      "accept": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "phase": "accept",
+        "checks": {
+          "resting_site": true,
+          "paused_last_insult_time": true,
+          "paused_last_disastr_time": true,
+          "paused_last_downloads_followup_email_send": true,
+          "native_interest_default_preserved": true,
+          "all_baseline_rows_before": true,
+          "metadata_baseline_present": true,
+          "native_loader": true,
+          "current_native_field_map_0": true,
+          "stale_field_removed_0": true,
+          "caller_fields_preserved_0": true,
+          "native_current_value_0_0": true,
+          "current_native_field_map_1": true,
+          "stale_field_removed_1": true,
+          "caller_fields_preserved_1": true,
+          "native_current_value_1_0": true,
+          "zero_write_attempts": true,
+          "all76_baseline_rows_after": true
+        },
+        "native_cases": 2,
+        "snapshot_keys": 76,
+        "metadata_included": true,
+        "selected_owned": true,
+        "selected_field_count": 1,
+        "blocked_writes": 0,
+        "queries_observed": 491,
+        "scope": "Actual installed helper and actual CMS catalogue-field reads, using request-local stale field_999 inputs. SQL write guard permits SELECT/SHOW only. Text-only entry; no values/identifiers exported, no index writes/full cron or catalogue creation acceptance."
+      }
+    }
+  },
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 15433,
+      "end_offset": 17313,
+      "bytes": 1880,
+      "lines": 10,
+      "php_diagnostic_lines": 10,
+      "external_db_null_offset_lines": 10,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 41398,
+      "end_offset": 42144,
+      "bytes": 746,
+      "lines": 4,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": [
+        "AH01079",
+        "AH02454"
+      ]
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 31607,
+      "end_offset": 32175,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 33142,
+      "end_offset": 33710,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 31582,
+      "end_offset": 32150,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 31012,
+      "end_offset": 31580,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    }
+  },
+  "syntax": {
+    "82": {
+      "checks": 2,
+      "failures": 0
+    },
+    "83": {
+      "checks": 2,
+      "failures": 0
+    },
+    "84": {
+      "checks": 2,
+      "failures": 0
+    },
+    "85": {
+      "checks": 2,
+      "failures": 0
+    }
+  },
+  "independent_sql": {
+    "before_tables": 237,
+    "after_tables": 237,
+    "added_tables": [],
+    "removed_tables": [],
+    "changed_schema": [],
+    "tables": {
+      "bookable": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_events": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_types": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_categories": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short_trans": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogues": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chargelog": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_tin": {
+        "before_rows": 15,
+        "after_rows": 15,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_downloads": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forums": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_member_custom_fields": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_posts": {
+        "before_rows": 44,
+        "after_rows": 44,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "gifts": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "iotd": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_question_answers": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_questions": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quizzes": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "config": {
+        "before_rows": 418,
+        "after_rows": 418,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta": {
+        "before_rows": 1677,
+        "after_rows": 1677,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta_indices": {
+        "before_rows": 495,
+        "after_rows": 495,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletters": {
+        "before_rows": 1,
+        "after_rows": 1,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_archive": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribers": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribe": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_drip_send": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_periodic": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_read_logs": {
+        "before_rows": 27,
+        "after_rows": 27,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_topics": {
+        "before_rows": 13,
+        "after_rows": 13,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forum_groupings": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_groups": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_group_members": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "notifications_enabled": {
+        "before_rows": 106,
+        "after_rows": 106,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_points": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_gifts": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      }
+    }
+  },
+  "initial_failures": [],
+  "cron_journal_lines": 0,
+  "retained_fixtures": {
+    "adminzone/pages/comcode_custom/EN/w15_browser_detect_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_product_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_power_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_guard_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_main_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_side_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_columns_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_flip_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_whitelist_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_tutorials_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_directory_private_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_carousel_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_missing_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_1209.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_events_1209.txt": true,
+    "adminzone/pages/minimodules_custom/w15_ad_success_probe.php": true,
+    "data_custom/w15_carousel_1207/file.txt": true,
+    "data_custom/w15_carousel_1207/index.html": true,
+    "data_custom/w15_carousel_1207/first.png": true,
+    "data_custom/w15_carousel_1207/second.png": true,
+    "data_custom/w15_meta_toolkit_1209/first.php": true,
+    "data_custom/w15_meta_toolkit_1209/ignored.txt": true,
+    "data_custom/w15_meta_toolkit_1209/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/.htaccess": true,
+    "data_custom/w15_meta_toolkit_1209/nested/second.php": true,
+    "data_custom/w15_meta_toolkit_1209/nested/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/hidden.php": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/index.html": true,
+    "imports/addons/w15_ad_success_1128.tar": true,
+    "imports/addons/w15_activity_feed_1128.tar": true,
+    "pages/comcode_custom/EN/w15_tag_cloud.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters.txt": true,
+    "pages/comcode_custom/EN/w15_tag_permissions_compare.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters_max.txt": true,
+    "pages/comcode_custom/EN/w15_directory_public_1207.txt": true,
+    "pages/comcode_custom/EN/w15_idolisr_1208.txt": true,
+    "pages/comcode_custom/EN/w15_iotds_1208.txt": true,
+    "pages/comcode_custom/EN/w15_jestr_1208.txt": true,
+    "pages/comcode_custom/ES/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_ta_1208.txt": true,
+    "uploads/filedump/w15_bankr_1205/file2.txt": true,
+    "uploads/filedump/w15_bankr_1205/file10 & notes.txt": true,
+    "uploads/filedump/w15_bankr_1205/index.html": true,
+    "uploads/filedump/w15_bankr_1205/.htaccess": true,
+    "uploads/filedump/w15_bankr_1205/nested/report #?.txt": true,
+    "uploads/filedump/w15_bankr_1205/nested/index.html": true,
+    "uploads/filedump/w15_bankr_1205/nested/.htaccess": true,
+    "uploads/website_specific/w15_mediaelement_1209/blue.webm": true,
+    "uploads/website_specific/w15_mediaelement_1209/poster.png": true,
+    "uploads/website_specific/w15_mediaelement_1209/silence.mp3": true,
+    "uploads/iotds_addon/w15_iotds_1208.png": true,
+    "w15_directory_protect_1207/public0.txt": true,
+    "w15_directory_protect_1207/public1.txt": true,
+    "w15_directory_protect_1207/public2.txt": true,
+    "w15_directory_protect_1207/public3.txt": true,
+    "w15_directory_protect_1207/public4.txt": true,
+    "w15_directory_protect_1207/public5.txt": true,
+    "w15_directory_protect_1207/clip.bin": true,
+    "w15_directory_protect_1207/private.txt": true,
+    "w15_directory_protect_1207/orphan.txt": true,
+    "w15_directory_protect_1207/.htaccess": true
+  },
+  "timer": "inactive",
+  "restored": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "phase": "preflight",
+    "checks": {
+      "resting_site": true,
+      "paused_last_insult_time": true,
+      "paused_last_disastr_time": true,
+      "paused_last_downloads_followup_email_send": true,
+      "native_interest_default_preserved": true,
+      "all_baseline_rows_before": true,
+      "metadata_baseline_present": true
+    },
+    "snapshot_keys": 76,
+    "eligible_count": 3,
+    "selected_owned": true,
+    "selected_field_count": 1
+  },
+  "native_checks": 72,
+  "native_cases": 8,
+  "diagnose": {
+    "php": "8.2.36",
+    "phase": "diagnose",
+    "changed_keys": [
+      "f_member_custom_fields",
+      "f_posts",
+      "f_topics"
+    ],
+    "snapshot_keys": 76
+  },
+  "reconcile": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "phase": "reconcile",
+    "checks": {
+      "resting_site": true,
+      "paused_last_insult_time": true,
+      "paused_last_disastr_time": true,
+      "paused_last_downloads_followup_email_send": true,
+      "native_interest_default_preserved": true,
+      "fresh_separate_state": true,
+      "only_expected_three_keys": true,
+      "completed_native_messaging_evidence": true,
+      "independent_existing_posts_topics_unchanged": true,
+      "independent_exact_derived_cache_only": true,
+      "current_backup_rows_unchanged": true,
+      "remaining_original_keys_preserved": true
+    },
+    "reconciled_keys": [
+      "f_member_custom_fields",
+      "f_posts",
+      "f_topics"
+    ],
+    "snapshot_keys": 76,
+    "scope": "Separate private full-row baseline includes exact retained owned messages and current derived cache; old guard/state untouched. Independent SQL proof precedes updating only3hashes. No SQL writes."
+  },
+  "reconciled_keys": [
+    "f_member_custom_fields",
+    "f_posts",
+    "f_topics"
+  ],
+  "original_guard_unchanged": true,
+  "original_state_unchanged": true,
+  "baseline_current_sql": {
+    "before_tables": 237,
+    "after_tables": 237,
+    "added_tables": [],
+    "removed_tables": [],
+    "changed_schema": [],
+    "tables": {
+      "bookable": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_events": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_types": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_categories": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short_trans": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogues": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chargelog": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_tin": {
+        "before_rows": 15,
+        "after_rows": 15,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_downloads": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forums": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_member_custom_fields": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_posts": {
+        "before_rows": 44,
+        "after_rows": 44,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "gifts": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "iotd": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_question_answers": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_questions": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quizzes": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "config": {
+        "before_rows": 418,
+        "after_rows": 418,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta": {
+        "before_rows": 1677,
+        "after_rows": 1677,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta_indices": {
+        "before_rows": 495,
+        "after_rows": 495,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletters": {
+        "before_rows": 1,
+        "after_rows": 1,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_archive": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribers": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribe": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_drip_send": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_periodic": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_read_logs": {
+        "before_rows": 27,
+        "after_rows": 27,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_topics": {
+        "before_rows": 13,
+        "after_rows": 13,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forum_groupings": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_groups": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_group_members": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "notifications_enabled": {
+        "before_rows": 106,
+        "after_rows": 106,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_points": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_gifts": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      }
+    }
+  },
+  "probe_hashes": {
+    "preservation.php": "45cba101b7cf04a8e974c54944d77c3e33252bd35940282e9464c3e61f099d7b",
+    "preservation-commandr.php": "0f6b7005a56d372f14508f38247d37937ee8231cb606c399edfe88f37cdf221e"
+  },
+  "indexer_held": true,
+  "audit": {
+    "date": "2026-12-10",
+    "source_checkpoint": "a1652497f06aaadc857849eb3b233861d82d1cd2",
+    "status": "full76_key_preservation_reconciled_and_verified",
+    "native_checks": 72,
+    "native_cases": 8,
+    "scope": "Separate private full-row guard/state copied from retained CSV guard; exact3changedkeys reconciled only after independent SQL proof. Same76-key coverage now includes topics10–13/posts37–44/current customfield parse cache. Complete guard executes actual read-only catalogue helper under native FPM PHP8.2–8.5; zero SQL write attempts.",
+    "reconciled_keys": [
+      "f_member_custom_fields",
+      "f_posts",
+      "f_topics"
+    ],
+    "originals": "Original csv-preservation.php and csv-preservation-state.json byte-identical; original-state.json retained separately. Other73priorhashes/balances and selected fixture metadata unchanged.",
+    "new_guard": "/home/composr/w15-post-messaging-preservation-20261210/preservation.php",
+    "new_state": "/home/composr/w15-post-messaging-preservation-20261210/state.json",
+    "usage": "For future native read-only checks set W15_NUSEARCH_HELPER_PHASE=accept and require the new guard; do not alter/reuse old state. The extra interest_levels row is checked in full separately from the417originalconfigrows.",
+    "limits": [
+      "This is preservation/read-only helper verification, not full nusearch indexing/search-correctness acceptance",
+      "No index writes, full scheduler, addon refresh or external authentication acceptance",
+      "Other volatile database/member fields remain outside selected preservation coverage"
+    ],
+    "private_evidence": "/root/composr-post-messaging-preservation-20261210",
+    "log_classification": "CMS10known#152null-offsetdeprecations/1880bytes; sitePHP0; Apache4backendlines/746bytes; each4FPM10NOTICE/568bytes. Seven full windows complete; tagged cron journal0lines.",
+    "adapter_note": "A JavaScript result gate mistakenly rejected the successful82response because it had phase=accept; corrected gate advanced without repeating or changing the native72check matrix. No native failing report or SQL write resulted.",
+    "restored_php": "8.2.36",
+    "overall": "W15/R05/R06/W16 incomplete; nusearch indexer held."
+  }
+}

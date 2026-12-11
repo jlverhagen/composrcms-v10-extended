@@ -1,0 +1,1172 @@
+{
+  "end_epoch": 1796941847.6004944,
+  "native": {
+    "82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "phase": "matrix",
+      "checks": {
+        "resting_site": true,
+        "paused_last_insult_time": true,
+        "paused_last_disastr_time": true,
+        "paused_last_downloads_followup_email_send": true,
+        "native_default_row_preserved_before": true,
+        "prior_76_keys_preserved_before": true,
+        "installed_alpha28": true,
+        "installed_source_import_newsletter_subscribers.php": true,
+        "installed_source_admin_newsletter.php": true,
+        "installed_source_newsletter.php": true,
+        "request_local_no_effect_logging_policy": true,
+        "native_newsletter_exists": true,
+        "new_ephemeral_input_empty": true,
+        "native_import_empty": true,
+        "new_ephemeral_input_blank": true,
+        "native_import_blank": true,
+        "new_ephemeral_input_comma-header": true,
+        "native_import_comma-header": true,
+        "new_ephemeral_input_semicolon-header": true,
+        "native_import_semicolon-header": true,
+        "native_block_list_missing": true,
+        "native_block_list_empty": true,
+        "native_block_list_blank": true,
+        "native_block_list_normal": true,
+        "native_block_list_quoted": true,
+        "native_block_list_unicode": true,
+        "native_block_list_duplicate": true,
+        "installed_admin_fragment_boundaries": true,
+        "custom_base_restored": true,
+        "zero_sql_write_attempts": true,
+        "prior_76_keys_preserved_after": true,
+        "native_default_row_preserved_after": true
+      },
+      "native_csv_cases": 11,
+      "isolated_installed_admin_fragment": {
+        "empty": true,
+        "blank": true,
+        "comma-header": true,
+        "semicolon-header": true
+      },
+      "sql_write_attempts": 0,
+      "stored_stats_when_closed": "1",
+      "scope": "Actual installed task empty/header imports and actual block-list function with request-local private custom-base fixtures and closed-site no-effect logging policy. Real SELECT/SHOW only; no subscription/member writes or mail. Admin reader fragment is isolated installed-source execution, not native upload/controller/preview/send acceptance. Original master files retained; task consumes only temporary copies."
+    },
+    "83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "phase": "matrix",
+      "checks": {
+        "resting_site": true,
+        "paused_last_insult_time": true,
+        "paused_last_disastr_time": true,
+        "paused_last_downloads_followup_email_send": true,
+        "native_default_row_preserved_before": true,
+        "prior_76_keys_preserved_before": true,
+        "installed_alpha28": true,
+        "installed_source_import_newsletter_subscribers.php": true,
+        "installed_source_admin_newsletter.php": true,
+        "installed_source_newsletter.php": true,
+        "request_local_no_effect_logging_policy": true,
+        "native_newsletter_exists": true,
+        "new_ephemeral_input_empty": true,
+        "native_import_empty": true,
+        "new_ephemeral_input_blank": true,
+        "native_import_blank": true,
+        "new_ephemeral_input_comma-header": true,
+        "native_import_comma-header": true,
+        "new_ephemeral_input_semicolon-header": true,
+        "native_import_semicolon-header": true,
+        "native_block_list_missing": true,
+        "native_block_list_empty": true,
+        "native_block_list_blank": true,
+        "native_block_list_normal": true,
+        "native_block_list_quoted": true,
+        "native_block_list_unicode": true,
+        "native_block_list_duplicate": true,
+        "installed_admin_fragment_boundaries": true,
+        "custom_base_restored": true,
+        "zero_sql_write_attempts": true,
+        "prior_76_keys_preserved_after": true,
+        "native_default_row_preserved_after": true
+      },
+      "native_csv_cases": 11,
+      "isolated_installed_admin_fragment": {
+        "empty": true,
+        "blank": true,
+        "comma-header": true,
+        "semicolon-header": true
+      },
+      "sql_write_attempts": 0,
+      "stored_stats_when_closed": "1",
+      "scope": "Actual installed task empty/header imports and actual block-list function with request-local private custom-base fixtures and closed-site no-effect logging policy. Real SELECT/SHOW only; no subscription/member writes or mail. Admin reader fragment is isolated installed-source execution, not native upload/controller/preview/send acceptance. Original master files retained; task consumes only temporary copies."
+    },
+    "84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "phase": "matrix",
+      "checks": {
+        "resting_site": true,
+        "paused_last_insult_time": true,
+        "paused_last_disastr_time": true,
+        "paused_last_downloads_followup_email_send": true,
+        "native_default_row_preserved_before": true,
+        "prior_76_keys_preserved_before": true,
+        "installed_alpha28": true,
+        "installed_source_import_newsletter_subscribers.php": true,
+        "installed_source_admin_newsletter.php": true,
+        "installed_source_newsletter.php": true,
+        "request_local_no_effect_logging_policy": true,
+        "native_newsletter_exists": true,
+        "new_ephemeral_input_empty": true,
+        "native_import_empty": true,
+        "new_ephemeral_input_blank": true,
+        "native_import_blank": true,
+        "new_ephemeral_input_comma-header": true,
+        "native_import_comma-header": true,
+        "new_ephemeral_input_semicolon-header": true,
+        "native_import_semicolon-header": true,
+        "native_block_list_missing": true,
+        "native_block_list_empty": true,
+        "native_block_list_blank": true,
+        "native_block_list_normal": true,
+        "native_block_list_quoted": true,
+        "native_block_list_unicode": true,
+        "native_block_list_duplicate": true,
+        "installed_admin_fragment_boundaries": true,
+        "custom_base_restored": true,
+        "zero_sql_write_attempts": true,
+        "prior_76_keys_preserved_after": true,
+        "native_default_row_preserved_after": true
+      },
+      "native_csv_cases": 11,
+      "isolated_installed_admin_fragment": {
+        "empty": true,
+        "blank": true,
+        "comma-header": true,
+        "semicolon-header": true
+      },
+      "sql_write_attempts": 0,
+      "stored_stats_when_closed": "1",
+      "scope": "Actual installed task empty/header imports and actual block-list function with request-local private custom-base fixtures and closed-site no-effect logging policy. Real SELECT/SHOW only; no subscription/member writes or mail. Admin reader fragment is isolated installed-source execution, not native upload/controller/preview/send acceptance. Original master files retained; task consumes only temporary copies."
+    },
+    "85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "phase": "matrix",
+      "checks": {
+        "resting_site": true,
+        "paused_last_insult_time": true,
+        "paused_last_disastr_time": true,
+        "paused_last_downloads_followup_email_send": true,
+        "native_default_row_preserved_before": true,
+        "prior_76_keys_preserved_before": true,
+        "installed_alpha28": true,
+        "installed_source_import_newsletter_subscribers.php": true,
+        "installed_source_admin_newsletter.php": true,
+        "installed_source_newsletter.php": true,
+        "request_local_no_effect_logging_policy": true,
+        "native_newsletter_exists": true,
+        "new_ephemeral_input_empty": true,
+        "native_import_empty": true,
+        "new_ephemeral_input_blank": true,
+        "native_import_blank": true,
+        "new_ephemeral_input_comma-header": true,
+        "native_import_comma-header": true,
+        "new_ephemeral_input_semicolon-header": true,
+        "native_import_semicolon-header": true,
+        "native_block_list_missing": true,
+        "native_block_list_empty": true,
+        "native_block_list_blank": true,
+        "native_block_list_normal": true,
+        "native_block_list_quoted": true,
+        "native_block_list_unicode": true,
+        "native_block_list_duplicate": true,
+        "installed_admin_fragment_boundaries": true,
+        "custom_base_restored": true,
+        "zero_sql_write_attempts": true,
+        "prior_76_keys_preserved_after": true,
+        "native_default_row_preserved_after": true
+      },
+      "native_csv_cases": 11,
+      "isolated_installed_admin_fragment": {
+        "empty": true,
+        "blank": true,
+        "comma-header": true,
+        "semicolon-header": true
+      },
+      "sql_write_attempts": 0,
+      "stored_stats_when_closed": "1",
+      "scope": "Actual installed task empty/header imports and actual block-list function with request-local private custom-base fixtures and closed-site no-effect logging policy. Real SELECT/SHOW only; no subscription/member writes or mail. Admin reader fragment is isolated installed-source execution, not native upload/controller/preview/send acceptance. Original master files retained; task consumes only temporary copies."
+    }
+  },
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 17,
+      "end_offset": 3401,
+      "bytes": 3384,
+      "lines": 18,
+      "php_diagnostic_lines": 18,
+      "external_db_null_offset_lines": 18,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 35515,
+      "end_offset": 36639,
+      "bytes": 1124,
+      "lines": 6,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": [
+        "AH01079",
+        "AH02454"
+      ]
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 29335,
+      "end_offset": 29903,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 30870,
+      "end_offset": 31438,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 29310,
+      "end_offset": 29878,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 28740,
+      "end_offset": 29308,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    }
+  },
+  "upgrade_logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": false,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 103262,
+      "end_offset": 3401,
+      "bytes": 3401,
+      "lines": 19,
+      "php_diagnostic_lines": 18,
+      "external_db_null_offset_lines": 18,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 35515,
+      "end_offset": 36639,
+      "bytes": 1124,
+      "lines": 6,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": [
+        "AH01079",
+        "AH02454"
+      ]
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 29335,
+      "end_offset": 29903,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 30870,
+      "end_offset": 31438,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 29310,
+      "end_offset": 29878,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 28740,
+      "end_offset": 29308,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "external_db_null_offset_lines": 0,
+      "apache_codes": []
+    }
+  },
+  "syntax": {
+    "82": {
+      "checks": 3,
+      "failures": 0
+    },
+    "83": {
+      "checks": 3,
+      "failures": 0
+    },
+    "84": {
+      "checks": 3,
+      "failures": 0
+    },
+    "85": {
+      "checks": 3,
+      "failures": 0
+    }
+  },
+  "after_backup_bytes": 2701291,
+  "independent_sql": {
+    "before_tables": 237,
+    "after_tables": 237,
+    "added_tables": [],
+    "removed_tables": [],
+    "changed_schema": [],
+    "tables": {
+      "bookable": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "bookable_supplement": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "calendar_events": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "calendar_types": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "catalogue_categories": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "catalogue_efv_short_trans": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "catalogues": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "chargelog": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "digestives_tin": {
+        "before_rows": 15,
+        "after_rows": 15,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "download_downloads": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "f_forums": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "f_member_custom_fields": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "f_posts": {
+        "before_rows": 36,
+        "after_rows": 36,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "gifts": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "iotd": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "quiz_question_answers": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "quiz_questions": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "quizzes": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "config": {
+        "before_rows": 418,
+        "after_rows": 418,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "db_meta": {
+        "before_rows": 1677,
+        "after_rows": 1677,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "db_meta_indices": {
+        "before_rows": 495,
+        "after_rows": 495,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "newsletters": {
+        "before_rows": 1,
+        "after_rows": 1,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "newsletter_archive": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "newsletter_subscribers": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "newsletter_subscribe": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "newsletter_drip_send": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      },
+      "newsletter_periodic": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {}
+      }
+    }
+  },
+  "native_default": {
+    "original_rows": 417,
+    "current_rows": 418,
+    "added_names": [
+      "interest_levels"
+    ],
+    "changed_original_rows": 0,
+    "removed_rows": 0,
+    "native_default": "0",
+    "backup_bytes": 2698482
+  },
+  "upgrade_cache_comparison": {
+    "helper_to_preupgrade": {
+      "before_tables": 237,
+      "after_tables": 237,
+      "added_tables": [],
+      "removed_tables": [],
+      "changed_schema": [],
+      "tables": {
+        "bookable": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "bookable_supplement": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "calendar_events": {
+          "before_rows": 2,
+          "after_rows": 2,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "calendar_types": {
+          "before_rows": 12,
+          "after_rows": 12,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "catalogue_categories": {
+          "before_rows": 9,
+          "after_rows": 9,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "catalogue_efv_short_trans": {
+          "before_rows": 2,
+          "after_rows": 2,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "catalogues": {
+          "before_rows": 7,
+          "after_rows": 7,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "chargelog": {
+          "before_rows": 12,
+          "after_rows": 12,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "digestives_tin": {
+          "before_rows": 15,
+          "after_rows": 15,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "download_downloads": {
+          "before_rows": 5,
+          "after_rows": 5,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "f_forums": {
+          "before_rows": 7,
+          "after_rows": 7,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "f_member_custom_fields": {
+          "before_rows": 8,
+          "after_rows": 8,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "f_posts": {
+          "before_rows": 36,
+          "after_rows": 36,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "gifts": {
+          "before_rows": 25,
+          "after_rows": 25,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "iotd": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "quiz_question_answers": {
+          "before_rows": 8,
+          "after_rows": 8,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "quiz_questions": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        },
+        "quizzes": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {}
+        }
+      }
+    },
+    "preupgrade_to_postupgrade": {
+      "before_tables": 237,
+      "after_tables": 237,
+      "added_tables": [],
+      "removed_tables": [],
+      "changed_schema": [],
+      "tables": {
+        "bookable": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "title__text_parsed": 4,
+            "description__text_parsed": 4,
+            "categorisation__text_parsed": 4
+          }
+        },
+        "bookable_supplement": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "title__text_parsed": 4
+          }
+        },
+        "calendar_events": {
+          "before_rows": 2,
+          "after_rows": 2,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "e_title__text_parsed": 2,
+            "e_content__text_parsed": 2
+          }
+        },
+        "calendar_types": {
+          "before_rows": 12,
+          "after_rows": 12,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "t_title__text_parsed": 4
+          }
+        },
+        "catalogue_categories": {
+          "before_rows": 9,
+          "after_rows": 9,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "cc_description__text_parsed": 3
+          }
+        },
+        "catalogue_efv_short_trans": {
+          "before_rows": 2,
+          "after_rows": 2,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "cv_value__text_parsed": 2
+          }
+        },
+        "catalogues": {
+          "before_rows": 7,
+          "after_rows": 7,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "c_description__text_parsed": 6
+          }
+        },
+        "chargelog": {
+          "before_rows": 12,
+          "after_rows": 12,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "reason__text_parsed": 12
+          }
+        },
+        "digestives_tin": {
+          "before_rows": 15,
+          "after_rows": 15,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "d_message__text_parsed": 1
+          }
+        },
+        "download_downloads": {
+          "before_rows": 5,
+          "after_rows": 5,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "description__text_parsed": 5,
+            "additional_details__text_parsed": 5
+          }
+        },
+        "f_forums": {
+          "before_rows": 7,
+          "after_rows": 7,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "f_description__text_parsed": 1,
+            "f_intro_question__text_parsed": 1
+          }
+        },
+        "f_member_custom_fields": {
+          "before_rows": 8,
+          "after_rows": 8,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "field_1__text_parsed": 2,
+            "field_2__text_parsed": 2,
+            "field_4__text_parsed": 2
+          }
+        },
+        "f_posts": {
+          "before_rows": 36,
+          "after_rows": 36,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "p_post__text_parsed": 31
+          }
+        },
+        "gifts": {
+          "before_rows": 25,
+          "after_rows": 25,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "reason__text_parsed": 25
+          }
+        },
+        "iotd": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "i_title__text_parsed": 4,
+            "caption__text_parsed": 4
+          }
+        },
+        "quiz_question_answers": {
+          "before_rows": 8,
+          "after_rows": 8,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "q_answer_text__text_parsed": 8
+          }
+        },
+        "quiz_questions": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "q_question_text__text_parsed": 4,
+            "q_question_extra_text__text_parsed": 4
+          }
+        },
+        "quizzes": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "q_start_text__text_parsed": 4,
+            "q_end_text__text_parsed": 4,
+            "q_end_text_fail__text_parsed": 4
+          }
+        }
+      }
+    }
+  },
+  "final": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "phase": "final",
+    "checks": {
+      "resting_site": true,
+      "paused_last_insult_time": true,
+      "paused_last_disastr_time": true,
+      "paused_last_downloads_followup_email_send": true,
+      "native_default_row_preserved_before": true,
+      "prior_76_keys_preserved_before": true,
+      "installed_alpha28": true,
+      "installed_source_import_newsletter_subscribers.php": true,
+      "installed_source_admin_newsletter.php": true,
+      "installed_source_newsletter.php": true,
+      "request_local_no_effect_logging_policy": true,
+      "native_newsletter_exists": true,
+      "new_ephemeral_input_empty": true,
+      "native_import_empty": true,
+      "new_ephemeral_input_blank": true,
+      "native_import_blank": true,
+      "new_ephemeral_input_comma-header": true,
+      "native_import_comma-header": true,
+      "new_ephemeral_input_semicolon-header": true,
+      "native_import_semicolon-header": true,
+      "native_block_list_missing": true,
+      "native_block_list_empty": true,
+      "native_block_list_blank": true,
+      "native_block_list_normal": true,
+      "native_block_list_quoted": true,
+      "native_block_list_unicode": true,
+      "native_block_list_duplicate": true,
+      "installed_admin_fragment_boundaries": true,
+      "custom_base_restored": true,
+      "zero_sql_write_attempts": true,
+      "prior_76_keys_preserved_after": true,
+      "native_default_row_preserved_after": true
+    },
+    "native_csv_cases": 11,
+    "isolated_installed_admin_fragment": {
+      "empty": true,
+      "blank": true,
+      "comma-header": true,
+      "semicolon-header": true
+    },
+    "sql_write_attempts": 0,
+    "stored_stats_when_closed": "1",
+    "scope": "Actual installed task empty/header imports and actual block-list function with request-local private custom-base fixtures and closed-site no-effect logging policy. Real SELECT/SHOW only; no subscription/member writes or mail. Admin reader fragment is isolated installed-source execution, not native upload/controller/preview/send acceptance. Original master files retained; task consumes only temporary copies."
+  },
+  "preflight": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "phase": "preflight",
+    "checks": {
+      "resting_site": true,
+      "paused_last_insult_time": true,
+      "paused_last_disastr_time": true,
+      "paused_last_downloads_followup_email_send": true,
+      "prior_76_keys_preserved_before": true
+    },
+    "version": "2026.12.1-alpha.28",
+    "stats_when_closed": "1",
+    "scope": "Pre-upgrade readonly preparation only."
+  },
+  "initial_results": {
+    "initial-preflight-php82.json": {
+      "php": "8.2.36",
+      "error": "RuntimeException",
+      "message": "Newsletter CSV: native_closed_site_logging_policy",
+      "file": "/home/composr/w15-alpha28-live-20261210/newsletter-csv-installed.php",
+      "line": 5
+    },
+    "post-upgrade-preflight-snapshot-stop-php82.json": {
+      "php": "8.2.36",
+      "error": "RuntimeException",
+      "message": "Nusearch helper: all_baseline_rows_before",
+      "file": "/home/composr/w15-nusearch-helper-live-20261210/nusearch-helper-installed.php",
+      "line": 4
+    },
+    "initial-accept-php82-guard-stop.json": {
+      "php": "8.2.36",
+      "error": "RuntimeException",
+      "message": "CSV read-only guard blocked an unexpected SQL write",
+      "file": "/home/composr/w15-alpha28-live-20261210/newsletter-csv-installed.php",
+      "line": 19
+    },
+    "diagnostic-php82.json": {
+      "php": "8.2.36",
+      "error": "RuntimeException",
+      "message": "CSV read-only guard blocked an unexpected SQL write",
+      "file": "/home/composr/w15-alpha28-live-20261210/newsletter-csv-installed.php",
+      "line": 19
+    }
+  },
+  "logs_cron_journal_lines": 0,
+  "upgrade_logs_cron_journal_lines": 0,
+  "retained_fixture_files": {
+    "adminzone/pages/comcode_custom/EN/w15_browser_detect_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_product_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_power_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_guard_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_main_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_side_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_columns_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_flip_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_whitelist_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_tutorials_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_directory_private_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_carousel_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_missing_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_1209.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_events_1209.txt": true,
+    "adminzone/pages/minimodules_custom/w15_ad_success_probe.php": true,
+    "data_custom/w15_carousel_1207/file.txt": true,
+    "data_custom/w15_carousel_1207/index.html": true,
+    "data_custom/w15_carousel_1207/first.png": true,
+    "data_custom/w15_carousel_1207/second.png": true,
+    "data_custom/w15_meta_toolkit_1209/first.php": true,
+    "data_custom/w15_meta_toolkit_1209/ignored.txt": true,
+    "data_custom/w15_meta_toolkit_1209/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/.htaccess": true,
+    "data_custom/w15_meta_toolkit_1209/nested/second.php": true,
+    "data_custom/w15_meta_toolkit_1209/nested/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/hidden.php": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/index.html": true,
+    "imports/addons/w15_ad_success_1128.tar": true,
+    "imports/addons/w15_activity_feed_1128.tar": true,
+    "pages/comcode_custom/EN/w15_tag_cloud.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters.txt": true,
+    "pages/comcode_custom/EN/w15_tag_permissions_compare.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters_max.txt": true,
+    "pages/comcode_custom/EN/w15_directory_public_1207.txt": true,
+    "pages/comcode_custom/EN/w15_idolisr_1208.txt": true,
+    "pages/comcode_custom/EN/w15_iotds_1208.txt": true,
+    "pages/comcode_custom/EN/w15_jestr_1208.txt": true,
+    "pages/comcode_custom/ES/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_ta_1208.txt": true,
+    "uploads/filedump/w15_bankr_1205/file2.txt": true,
+    "uploads/filedump/w15_bankr_1205/file10 & notes.txt": true,
+    "uploads/filedump/w15_bankr_1205/index.html": true,
+    "uploads/filedump/w15_bankr_1205/.htaccess": true,
+    "uploads/filedump/w15_bankr_1205/nested/report #?.txt": true,
+    "uploads/filedump/w15_bankr_1205/nested/index.html": true,
+    "uploads/filedump/w15_bankr_1205/nested/.htaccess": true,
+    "uploads/website_specific/w15_mediaelement_1209/blue.webm": true,
+    "uploads/website_specific/w15_mediaelement_1209/poster.png": true,
+    "uploads/website_specific/w15_mediaelement_1209/silence.mp3": true,
+    "uploads/iotds_addon/w15_iotds_1208.png": true,
+    "w15_directory_protect_1207/public0.txt": true,
+    "w15_directory_protect_1207/public1.txt": true,
+    "w15_directory_protect_1207/public2.txt": true,
+    "w15_directory_protect_1207/public3.txt": true,
+    "w15_directory_protect_1207/public4.txt": true,
+    "w15_directory_protect_1207/public5.txt": true,
+    "w15_directory_protect_1207/clip.bin": true,
+    "w15_directory_protect_1207/private.txt": true,
+    "w15_directory_protect_1207/orphan.txt": true,
+    "w15_directory_protect_1207/.htaccess": true
+  },
+  "config_file_preserved": true,
+  "installed_sources_preserved": {
+    "sources/cns_posts_action.php": true,
+    "sources/cns_topics_action.php": true,
+    "sources/cns_topicview.php": true,
+    "sources/forum/cns.php": true,
+    "sources/hooks/systems/ajax_tree/choose_forum.php": true,
+    "sources/newsletter.php": true,
+    "sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+    "adminzone/pages/modules/admin_newsletter.php": true,
+    "imports/addons/newsletter.tar": true
+  },
+  "indexer_held": true,
+  "held_sha256": "b92490e04a181ddc7b4848b3e91af4801c6916f24dec507394b3af1158554306",
+  "timer": "inactive",
+  "native_checks": 128,
+  "native_csv_cases": 44,
+  "isolated_fragment_cases": 16,
+  "probe_hashes": {
+    "newsletter-csv-installed.php": "f53c61cc49f17f2982073c4b04712399240b01f431a5823a0ab579d9b90148fa",
+    "newsletter-csv-commandr.php": "ae7020ec15dd9fee3b035c72191fcf8fc479a4b5ef64b45e500ef2071894b1ee",
+    "initial-newsletter-csv-installed.php": "36d36c2a83883ae6bec88be51a376b13af6b50c6273888f4a8b5ff060b48c1bc",
+    "csv-snapshot-diagnostic.php": "dd365e6b477c3e84287ab1bba050a5b6d85ea4a8f271012c4a426889991d9c76",
+    "post-upgrade-initial-newsletter-csv-installed.php": "8048483048022c6557068b8eafca93203009665e8bc068b375acbc77d5aff454",
+    "csv-preservation.php": "a04a9a356be55c0bc1c8e28c23eaee22002fb8c490258199335141abb523000e",
+    "initial-guard-stop-newsletter-csv-installed.php": "0390deb2f77d52da95e4de42f480a139819f0a8286a54d3c05c6060fed005559",
+    "native-default.php": "a1dad96bbd69b31b3a67a64c906464109857acb6e3657de76bd3aa48b5b665eb",
+    "initial-prerequisite-guard-newsletter-csv-installed.php": "8d8433cadd97b078dd5dde8dbfcdc38f12772fddb6919d7914e7a0ae80cdaec0"
+  },
+  "private_fixture_checks": {
+    "import_masters": 4,
+    "block_cases": 7,
+    "expected_map": true,
+    "preserved": true
+  },
+  "date": "2026-12-10",
+  "timezone": "America/Chicago",
+  "status": "bounded_installed_csv_pass_full_workflows_incomplete",
+  "version": "2026.12.1-alpha.28",
+  "source": {
+    "core_release": "46ad6aa41e03fa4be034d8ead8a9528d814fb8f3",
+    "core_evidence_base": "cac998ab7c50d17803bcc8d1e7a0bedfa2860f05",
+    "hub_publication": "a258e12461844ac7a7ebacd54e6336ce5e01ec83"
+  },
+  "scope_notes": [
+    "128 FPM harness checks /44 actual native CSV cases across PHP8.2–8.5; final restored PHP82 32checks/11cases excluded from matrix total.",
+    "16 installed admin-reader fragment cases are isolated source execution, not native upload/controller/preview/send acceptance.",
+    "Native empty/header import tasks use actual CMS and SQL SELECT/SHOW, request-local stats_when_closed=0 to prevent logging/autosave/notification effects, and temporary copies of retained input masters.",
+    "Actual blocked-address reader uses request-local custom_file_base pointing to seven private owned file fixtures. No real blocked-address file was replaced.",
+    "One missing prerequisite interest_levels=0 was initialized through native get_option before final tests. Independent backups prove all417original config rows unchanged and exactly this one addition; final418-row config and the full added row remained unchanged.",
+    "Original pre-upgrade snapshot retained. Independent before/after backups prove only parsed-text cache columns in18guarded tables changed through upgrade/cache-clear; no row additions/removals or schema changes. Separate post-clear76-key baseline guards CSV testing, with original417configrows and newdefault guarded separately.",
+    "All seven CSV log windows complete. Original upgrade CMS error-log window is incomplete because upgrade reset data_custom/errorlog.php; before-upgrade file backup and other windows retained. Follow-up #269.",
+    "Complete CSV CMS log has18known External DB Login #152 null-offset deprecations, not new CSV diagnostics. Published optional fix still needs installed refresh/retest.",
+    "No populated subscriber import/removal, actual browser file upload, preview/send/mail, broad authorization/consent or full scheduler/indexing acceptance.",
+    "Indexer remains held; PHP8.2 restored/siteclosed/EN/multilingualoff/threepauses2147483647/timerinactive. #266 and all other remaining acceptance follow-ups stay open."
+  ],
+  "log_preservation_issue": {
+    "number": 269,
+    "url": "https://github.com/jlverhagen/composrcms-v10-extended/issues/269"
+  },
+  "upgrade_log_backup": {
+    "path": "before-existing-release-files.tar.gz:data_custom/errorlog.php",
+    "bytes": 103262,
+    "post_upgrade_CSV_baseline_offset": 17,
+    "original_upgrade_window_complete": false
+  }
+}
