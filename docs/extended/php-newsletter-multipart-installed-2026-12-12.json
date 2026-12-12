@@ -1,0 +1,1894 @@
+{
+  "end_epoch": 1797034840.80789,
+  "before_backup_bytes": 3437825,
+  "after_backup_bytes": 3442901,
+  "independent_sql": {
+    "before_tables": 237,
+    "after_tables": 237,
+    "added_tables": [],
+    "removed_tables": [],
+    "changed_schema": [],
+    "tables": {
+      "bookable": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked_for": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_codes": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement_for": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking_supplement": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_events": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_interests": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_jobs": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_reminders": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_types": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_cat_treecache": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_categories": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_childcountcache": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_float": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_integer": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long_trans": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short_trans": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entries": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entry_linkage": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_fields": {
+        "before_rows": 28,
+        "after_rows": 28,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogues": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ce_fulltext_index": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chargelog": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chat_friends": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "config": {
+        "before_rows": 418,
+        "after_rows": 418,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta": {
+        "before_rows": 1677,
+        "after_rows": 1677,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta_indices": {
+        "before_rows": 495,
+        "after_rows": 495,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_consumed": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_tin": {
+        "before_rows": 15,
+        "after_rows": 15,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_downloads": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_logging": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forum_groupings": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forums": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_group_members": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_groups": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_member_custom_fields": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_posts": {
+        "before_rows": 44,
+        "after_rows": 44,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_topics": {
+        "before_rows": 13,
+        "after_rows": 13,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "filedump": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ft_index_commonality": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "gifts": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_category_access": {
+        "before_rows": 395,
+        "after_rows": 395,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_points": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_privileges": {
+        "before_rows": 564,
+        "after_rows": 564,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "iotd": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "member_category_access": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_diseases": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_gifts": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_mentors": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_archive": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_drip_send": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_periodic": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribe": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribers": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletters": {
+        "before_rows": 1,
+        "after_rows": 1,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "notifications_enabled": {
+        "before_rows": 106,
+        "after_rows": 106,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "prices": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "privilege_list": {
+        "before_rows": 180,
+        "after_rows": 180,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entries": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entry_answer": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_member_last_visit": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_question_answers": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_questions": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_winner": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quizzes": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "rating": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "review_supplement": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_1209_content": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_fulltext_index": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "incoming_uploads": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "logged_mail_messages": {
+        "before_rows": 77,
+        "after_rows": 77,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "task_queue": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "post_tokens": {
+        "before_rows": 10665,
+        "after_rows": 10683,
+        "added_keys": 18,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "autosave": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      }
+    },
+    "subscriber_counter": {
+      "before": 71,
+      "after": 75,
+      "reset": false
+    }
+  },
+  "native": {
+    "82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "route": "admin-newsletter:import_subscribers",
+      "stage": "after_native_route",
+      "native_php_uploaded_file": true,
+      "native_plupload": false,
+      "owned_subscriber_id": 71,
+      "checks": {
+        "actual_super_admin": true,
+        "ordinary_import_route": true,
+        "native_csrf_enabled_token_present": true,
+        "native_csrf_filter_loaded": true,
+        "native_supported_immediate_selector": true,
+        "bounded_target_fields": true,
+        "published_source_adminzone/pages/modules/admin_newsletter.php": true,
+        "published_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+        "published_source_sources/tasks.php": true,
+        "published_source_sources/global2.php": true,
+        "published_source_sources/global4.php": true,
+        "published_source_sources/mail.php": true,
+        "published_source_sources/csrf_filter.php": true,
+        "published_source_sources/form_templates.php": true,
+        "published_source_themes/default/templates/FORM_SCREEN_INPUT_UPLOAD.tpl": true,
+        "full76_before": true,
+        "new_owned_address_absent": true,
+        "no_copyright_update_needed": true,
+        "exact_actual_uploaded_owned_csv": true,
+        "one_post_per_runtime": true,
+        "no_fatal_shutdown": true,
+        "native_controller_loaded": true,
+        "native_task_loaded": true,
+        "native_controller_file_preserved": true,
+        "real_upload_mode": true,
+        "actual_php_multipart_only": true,
+        "one_native_subscriber": true,
+        "native_field_n_forename": true,
+        "native_field_n_surname": true,
+        "native_field_the_password": true,
+        "native_field_pass_salt": true,
+        "native_field_language": true,
+        "native_field_code_confirm": true,
+        "native_field_join_time": true,
+        "one_native_level4_subscription": true,
+        "no_mail_or_background_queue_change": true,
+        "real_autosaves_unchanged": true,
+        "owned_rows_removed": true,
+        "full76_after": true
+      },
+      "scope": "Actual ordinary authenticated module POST with native CSRF filtering before this startup observer, actual upload/controller/task and MySQL. Supported keep_debug_tasks selector; request-local no-email and closed-site logging suppression protect autosaves/delivery. Observer pins owned fields/CSV and cleans only absent-at-start synthetic rows. No auth/CSRF services or file/POST/controller/task substitution. Positive actual PHP multipart upload via alternate owned form. Original form fallback rendering, negative authorization and delivery/scheduling untested; missing-CSRF cases measured separately."
+    },
+    "83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "route": "admin-newsletter:import_subscribers",
+      "stage": "after_native_route",
+      "native_php_uploaded_file": true,
+      "native_plupload": false,
+      "owned_subscriber_id": 72,
+      "checks": {
+        "actual_super_admin": true,
+        "ordinary_import_route": true,
+        "native_csrf_enabled_token_present": true,
+        "native_csrf_filter_loaded": true,
+        "native_supported_immediate_selector": true,
+        "bounded_target_fields": true,
+        "published_source_adminzone/pages/modules/admin_newsletter.php": true,
+        "published_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+        "published_source_sources/tasks.php": true,
+        "published_source_sources/global2.php": true,
+        "published_source_sources/global4.php": true,
+        "published_source_sources/mail.php": true,
+        "published_source_sources/csrf_filter.php": true,
+        "published_source_sources/form_templates.php": true,
+        "published_source_themes/default/templates/FORM_SCREEN_INPUT_UPLOAD.tpl": true,
+        "full76_before": true,
+        "new_owned_address_absent": true,
+        "no_copyright_update_needed": true,
+        "exact_actual_uploaded_owned_csv": true,
+        "one_post_per_runtime": true,
+        "no_fatal_shutdown": true,
+        "native_controller_loaded": true,
+        "native_task_loaded": true,
+        "native_controller_file_preserved": true,
+        "real_upload_mode": true,
+        "actual_php_multipart_only": true,
+        "one_native_subscriber": true,
+        "native_field_n_forename": true,
+        "native_field_n_surname": true,
+        "native_field_the_password": true,
+        "native_field_pass_salt": true,
+        "native_field_language": true,
+        "native_field_code_confirm": true,
+        "native_field_join_time": true,
+        "one_native_level4_subscription": true,
+        "no_mail_or_background_queue_change": true,
+        "real_autosaves_unchanged": true,
+        "owned_rows_removed": true,
+        "full76_after": true
+      },
+      "scope": "Actual ordinary authenticated module POST with native CSRF filtering before this startup observer, actual upload/controller/task and MySQL. Supported keep_debug_tasks selector; request-local no-email and closed-site logging suppression protect autosaves/delivery. Observer pins owned fields/CSV and cleans only absent-at-start synthetic rows. No auth/CSRF services or file/POST/controller/task substitution. Positive actual PHP multipart upload via alternate owned form. Original form fallback rendering, negative authorization and delivery/scheduling untested; missing-CSRF cases measured separately."
+    },
+    "84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "route": "admin-newsletter:import_subscribers",
+      "stage": "after_native_route",
+      "native_php_uploaded_file": true,
+      "native_plupload": false,
+      "owned_subscriber_id": 73,
+      "checks": {
+        "actual_super_admin": true,
+        "ordinary_import_route": true,
+        "native_csrf_enabled_token_present": true,
+        "native_csrf_filter_loaded": true,
+        "native_supported_immediate_selector": true,
+        "bounded_target_fields": true,
+        "published_source_adminzone/pages/modules/admin_newsletter.php": true,
+        "published_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+        "published_source_sources/tasks.php": true,
+        "published_source_sources/global2.php": true,
+        "published_source_sources/global4.php": true,
+        "published_source_sources/mail.php": true,
+        "published_source_sources/csrf_filter.php": true,
+        "published_source_sources/form_templates.php": true,
+        "published_source_themes/default/templates/FORM_SCREEN_INPUT_UPLOAD.tpl": true,
+        "full76_before": true,
+        "new_owned_address_absent": true,
+        "no_copyright_update_needed": true,
+        "exact_actual_uploaded_owned_csv": true,
+        "one_post_per_runtime": true,
+        "no_fatal_shutdown": true,
+        "native_controller_loaded": true,
+        "native_task_loaded": true,
+        "native_controller_file_preserved": true,
+        "real_upload_mode": true,
+        "actual_php_multipart_only": true,
+        "one_native_subscriber": true,
+        "native_field_n_forename": true,
+        "native_field_n_surname": true,
+        "native_field_the_password": true,
+        "native_field_pass_salt": true,
+        "native_field_language": true,
+        "native_field_code_confirm": true,
+        "native_field_join_time": true,
+        "one_native_level4_subscription": true,
+        "no_mail_or_background_queue_change": true,
+        "real_autosaves_unchanged": true,
+        "owned_rows_removed": true,
+        "full76_after": true
+      },
+      "scope": "Actual ordinary authenticated module POST with native CSRF filtering before this startup observer, actual upload/controller/task and MySQL. Supported keep_debug_tasks selector; request-local no-email and closed-site logging suppression protect autosaves/delivery. Observer pins owned fields/CSV and cleans only absent-at-start synthetic rows. No auth/CSRF services or file/POST/controller/task substitution. Positive actual PHP multipart upload via alternate owned form. Original form fallback rendering, negative authorization and delivery/scheduling untested; missing-CSRF cases measured separately."
+    },
+    "85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "route": "admin-newsletter:import_subscribers",
+      "stage": "after_native_route",
+      "native_php_uploaded_file": true,
+      "native_plupload": false,
+      "owned_subscriber_id": 74,
+      "checks": {
+        "actual_super_admin": true,
+        "ordinary_import_route": true,
+        "native_csrf_enabled_token_present": true,
+        "native_csrf_filter_loaded": true,
+        "native_supported_immediate_selector": true,
+        "bounded_target_fields": true,
+        "published_source_adminzone/pages/modules/admin_newsletter.php": true,
+        "published_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+        "published_source_sources/tasks.php": true,
+        "published_source_sources/global2.php": true,
+        "published_source_sources/global4.php": true,
+        "published_source_sources/mail.php": true,
+        "published_source_sources/csrf_filter.php": true,
+        "published_source_sources/form_templates.php": true,
+        "published_source_themes/default/templates/FORM_SCREEN_INPUT_UPLOAD.tpl": true,
+        "full76_before": true,
+        "new_owned_address_absent": true,
+        "no_copyright_update_needed": true,
+        "exact_actual_uploaded_owned_csv": true,
+        "one_post_per_runtime": true,
+        "no_fatal_shutdown": true,
+        "native_controller_loaded": true,
+        "native_task_loaded": true,
+        "native_controller_file_preserved": true,
+        "real_upload_mode": true,
+        "actual_php_multipart_only": true,
+        "one_native_subscriber": true,
+        "native_field_n_forename": true,
+        "native_field_n_surname": true,
+        "native_field_the_password": true,
+        "native_field_pass_salt": true,
+        "native_field_language": true,
+        "native_field_code_confirm": true,
+        "native_field_join_time": true,
+        "one_native_level4_subscription": true,
+        "no_mail_or_background_queue_change": true,
+        "real_autosaves_unchanged": true,
+        "owned_rows_removed": true,
+        "full76_after": true
+      },
+      "scope": "Actual ordinary authenticated module POST with native CSRF filtering before this startup observer, actual upload/controller/task and MySQL. Supported keep_debug_tasks selector; request-local no-email and closed-site logging suppression protect autosaves/delivery. Observer pins owned fields/CSV and cleans only absent-at-start synthetic rows. No auth/CSRF services or file/POST/controller/task substitution. Positive actual PHP multipart upload via alternate owned form. Original form fallback rendering, negative authorization and delivery/scheduling untested; missing-CSRF cases measured separately."
+    }
+  },
+  "negative": {
+    "82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "observer_not_entered": true,
+        "full76_preserved": true,
+        "no_owned_subscriber": true,
+        "no_owned_subscription": true
+      }
+    },
+    "83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "observer_not_entered": true,
+        "full76_preserved": true,
+        "no_owned_subscriber": true,
+        "no_owned_subscription": true
+      }
+    },
+    "84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "observer_not_entered": true,
+        "full76_preserved": true,
+        "no_owned_subscriber": true,
+        "no_owned_subscription": true
+      }
+    },
+    "85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "checks": {
+        "observer_not_entered": true,
+        "full76_preserved": true,
+        "no_owned_subscriber": true,
+        "no_owned_subscription": true
+      }
+    }
+  },
+  "failed_reports": [],
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 18315,
+      "end_offset": 19454,
+      "bytes": 1139,
+      "lines": 2,
+      "php_diagnostic_lines": 2,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 56115,
+      "end_offset": 56115,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 40803,
+      "end_offset": 41371,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 39958,
+      "end_offset": 40526,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 38398,
+      "end_offset": 38966,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 37828,
+      "end_offset": 38396,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    }
+  },
+  "syntax": {
+    "82": {
+      "checks": 5,
+      "failures": 0
+    },
+    "83": {
+      "checks": 5,
+      "failures": 0
+    },
+    "84": {
+      "checks": 5,
+      "failures": 0
+    },
+    "85": {
+      "checks": 5,
+      "failures": 0
+    }
+  },
+  "browser": [
+    {
+      "php": "8.2.36",
+      "mode": "negative",
+      "csrf_inputs": 0,
+      "encoding": "multipart/form-data",
+      "native_denial": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n An error has occurred\nAn error has occurred\nA POST request was made without a security token; this has been blocked as it represents a security threat."
+    },
+    {
+      "php": "8.2.36",
+      "mode": "positive",
+      "csrf_inputs": 1,
+      "encoding": "multipart/form-data",
+      "imported_one": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n Newsletter\n→\n Import newsletter subsc…\nImport newsletter subscribers\n\nYou have imported 1 new e-mail address, processing 1 record into the chosen newsletter."
+    },
+    {
+      "php": "8.3.37",
+      "mode": "negative",
+      "csrf_inputs": 0,
+      "encoding": "multipart/form-data",
+      "native_denial": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n An error has occurred\nAn error has occurred\nA POST request was made without a security token; this has been blocked as it represents a security threat."
+    },
+    {
+      "php": "8.3.37",
+      "mode": "positive",
+      "csrf_inputs": 1,
+      "encoding": "multipart/form-data",
+      "imported_one": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n Newsletter\n→\n Import newsletter subsc…\nImport newsletter subscribers\n\nYou have imported 1 new e-mail address, processing 1 record into the chosen newsletter."
+    },
+    {
+      "php": "8.4.28",
+      "mode": "negative",
+      "csrf_inputs": 0,
+      "encoding": "multipart/form-data",
+      "native_denial": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n An error has occurred\nAn error has occurred\nA POST request was made without a security token; this has been blocked as it represents a security threat."
+    },
+    {
+      "php": "8.4.28",
+      "mode": "positive",
+      "csrf_inputs": 1,
+      "encoding": "multipart/form-data",
+      "imported_one": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n Newsletter\n→\n Import newsletter subsc…\nImport newsletter subscribers\n\nYou have imported 1 new e-mail address, processing 1 record into the chosen newsletter."
+    },
+    {
+      "php": "8.5.13",
+      "mode": "negative",
+      "csrf_inputs": 0,
+      "encoding": "multipart/form-data",
+      "native_denial": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n An error has occurred\nAn error has occurred\nA POST request was made without a security token; this has been blocked as it represents a security threat."
+    },
+    {
+      "php": "8.5.13",
+      "mode": "positive",
+      "csrf_inputs": 1,
+      "encoding": "multipart/form-data",
+      "imported_one": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n Newsletter\n→\n Import newsletter subsc…\nImport newsletter subscribers\n\nYou have imported 1 new e-mail address, processing 1 record into the chosen newsletter."
+    }
+  ],
+  "cron_journal_lines": 0,
+  "retained_fixtures": {
+    "adminzone/pages/comcode_custom/EN/w15_browser_detect_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_product_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_power_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_guard_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_main_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_side_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_columns_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_flip_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_whitelist_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_tutorials_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_directory_private_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_carousel_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_missing_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_1209.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_events_1209.txt": true,
+    "adminzone/pages/minimodules_custom/w15_ad_success_probe.php": true,
+    "data_custom/w15_carousel_1207/file.txt": true,
+    "data_custom/w15_carousel_1207/index.html": true,
+    "data_custom/w15_carousel_1207/first.png": true,
+    "data_custom/w15_carousel_1207/second.png": true,
+    "data_custom/w15_meta_toolkit_1209/first.php": true,
+    "data_custom/w15_meta_toolkit_1209/ignored.txt": true,
+    "data_custom/w15_meta_toolkit_1209/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/.htaccess": true,
+    "data_custom/w15_meta_toolkit_1209/nested/second.php": true,
+    "data_custom/w15_meta_toolkit_1209/nested/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/hidden.php": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/index.html": true,
+    "imports/addons/w15_ad_success_1128.tar": true,
+    "imports/addons/w15_activity_feed_1128.tar": true,
+    "pages/comcode_custom/EN/w15_tag_cloud.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters.txt": true,
+    "pages/comcode_custom/EN/w15_tag_permissions_compare.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters_max.txt": true,
+    "pages/comcode_custom/EN/w15_directory_public_1207.txt": true,
+    "pages/comcode_custom/EN/w15_idolisr_1208.txt": true,
+    "pages/comcode_custom/EN/w15_iotds_1208.txt": true,
+    "pages/comcode_custom/EN/w15_jestr_1208.txt": true,
+    "pages/comcode_custom/ES/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_ta_1208.txt": true,
+    "uploads/filedump/w15_bankr_1205/file2.txt": true,
+    "uploads/filedump/w15_bankr_1205/file10 & notes.txt": true,
+    "uploads/filedump/w15_bankr_1205/index.html": true,
+    "uploads/filedump/w15_bankr_1205/.htaccess": true,
+    "uploads/filedump/w15_bankr_1205/nested/report #?.txt": true,
+    "uploads/filedump/w15_bankr_1205/nested/index.html": true,
+    "uploads/filedump/w15_bankr_1205/nested/.htaccess": true,
+    "uploads/website_specific/w15_mediaelement_1209/blue.webm": true,
+    "uploads/website_specific/w15_mediaelement_1209/poster.png": true,
+    "uploads/website_specific/w15_mediaelement_1209/silence.mp3": true,
+    "uploads/iotds_addon/w15_iotds_1208.png": true,
+    "w15_directory_protect_1207/public0.txt": true,
+    "w15_directory_protect_1207/public1.txt": true,
+    "w15_directory_protect_1207/public2.txt": true,
+    "w15_directory_protect_1207/public3.txt": true,
+    "w15_directory_protect_1207/public4.txt": true,
+    "w15_directory_protect_1207/public5.txt": true,
+    "w15_directory_protect_1207/clip.bin": true,
+    "w15_directory_protect_1207/private.txt": true,
+    "w15_directory_protect_1207/orphan.txt": true,
+    "w15_directory_protect_1207/.htaccess": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php82.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php83.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php84.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php85.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/index.html": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/.htaccess": true,
+    "adminzone/pages/minimodules_custom/w15_newsletter_upload_1210.php": true,
+    "uploads/incoming/6b1b98bcb06f95.06096294.bin": true,
+    "uploads/incoming/6b1b99afd7b335.88488458.bin": true,
+    "uploads/incoming/6b1b99eb4f1097.50992993.bin": true,
+    "uploads/incoming/6b1b9a4dec77c2.89672800.bin": true,
+    "uploads/incoming/6b09be7b6ef2f8.12518447.bin": true,
+    "uploads/incoming/6b09c0867a2835.30321133.bin": true,
+    "uploads/incoming/6b09be09524aa0.86305524.bin": true,
+    "uploads/incoming/6b09be4a9dd944.32500999.bin": true,
+    "uploads/incoming/6b09c057ab60d8.34016887.bin": true,
+    "uploads/incoming/6b09bdcf4491c2.93415300.bin": true,
+    "uploads/incoming/6b09c0256e2288.13256193.bin": true,
+    "uploads/incoming/6b09bfeaed8278.94958911.bin": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-82-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-82-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-83-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-83-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-84-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-84-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-85-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-85-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/index.html": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/.htaccess": true,
+    "adminzone/pages/minimodules_custom/w15_newsletter_preview_1211.php": true,
+    "uploads/incoming/6b1baeea0c8405.71854994.bin": true,
+    "uploads/incoming/6b1bac9a6442c1.34682178.bin": true,
+    "uploads/incoming/6b1bae08181fd1.06221389.bin": true,
+    "uploads/incoming/6b1bae4f6f1642.00258586.bin": true,
+    "uploads/incoming/6b1baef020f020.66835444.bin": true,
+    "uploads/incoming/6b1bae486b8a56.55609545.bin": true,
+    "uploads/incoming/6b1bae92c91f05.65943889.bin": true,
+    "uploads/incoming/6b1bac68306503.61410348.bin": true,
+    "uploads/incoming/6b1bae98e0e185.25873028.bin": true,
+    "sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+    "sources_custom/hooks/modules/admin_newsletter/index.html": true,
+    "uploads/website_specific/w15_newsletter_route_1211/route-82.csv": true,
+    "uploads/website_specific/w15_newsletter_route_1211/route-83.csv": true,
+    "uploads/website_specific/w15_newsletter_route_1211/route-84.csv": true,
+    "uploads/website_specific/w15_newsletter_route_1211/route-85.csv": true,
+    "uploads/website_specific/w15_newsletter_route_1211/index.html": true,
+    "uploads/website_specific/w15_newsletter_route_1211/.htaccess": true,
+    "sources_custom/hooks/systems/startup/w15_newsletter_route_1211.php": true,
+    "uploads/incoming/6b1c7c4ab8c410.83953951.bin": true,
+    "uploads/incoming/6b1c7d118ba690.80098846.bin": true,
+    "uploads/incoming/6b1c7ba25f0728.52156632.bin": true,
+    "uploads/incoming/6b1c7cd0aafae8.73014310.bin": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/multipart-82.csv": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/multipart-83.csv": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/multipart-84.csv": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/multipart-85.csv": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/index.html": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/.htaccess": true,
+    "sources_custom/hooks/systems/startup/w15_newsletter_multipart_1212.php": true
+  },
+  "retained_manifest_count": 141,
+  "original_pending_rows": {
+    "php": "8.2.36",
+    "restored_rows": 0,
+    "original_rows": 25,
+    "exact_original_rows": true,
+    "total_rows": 25
+  },
+  "original_pending_files": [
+    {
+      "path": "uploads/incoming/6b1bae98e0e185.25873028.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "91840ccdfa71126abbbffa87040e5ea49dd96982430dc5ab49711406e1b9ace2"
+    },
+    {
+      "path": "uploads/incoming/6b1baef020f020.66835444.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "b4a29df89dbe10a3ba1a827c74780661e03f350e4c4cfaa3c666ef21c564d99d"
+    },
+    {
+      "path": "uploads/incoming/6b1baeea0c8405.71854994.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "d6c60a232fd6d787afa2993fd345e4ed786364ec953300c0c60c653f1bf95b0c"
+    },
+    {
+      "path": "uploads/incoming/6b1bae4f6f1642.00258586.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "e00cd42c28482a2414a2c855a74f1a895eba45a50036c447eaca92602a0db656"
+    },
+    {
+      "path": "uploads/incoming/6b1bae92c91f05.65943889.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "1d120b6df008bb6f1b7c55a59629784e90533190cc6bb480670a167dd498ea8d"
+    },
+    {
+      "path": "uploads/incoming/6b1b9a4dec77c2.89672800.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "7390d7f2767f63878b7a0907188d2b2684e4790a6ee425efbfa13e0d06a859c4"
+    },
+    {
+      "path": "uploads/incoming/6b1b99eb4f1097.50992993.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "e11f11e80b1ab3973d6a3e43720a3baf6ad32131e6a55d769edf65f982620b8d"
+    },
+    {
+      "path": "uploads/incoming/6b1b99afd7b335.88488458.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "87b7a67d050d089e27a4bd3ef90d609e192403ce819334f6e84f7e9e8b730226"
+    },
+    {
+      "path": "uploads/incoming/6b1b98bcb06f95.06096294.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "5050490fa9628b08b01b8a50fc11420440284935d75fda9d050d50bd4999486f"
+    },
+    {
+      "path": "uploads/incoming/6b1bae486b8a56.55609545.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "1b4307fea716286f1a3d7fed09991160a9d1a938edef2b6660528431425e7402"
+    },
+    {
+      "path": "uploads/incoming/6b1bae08181fd1.06221389.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "390bf1afcb5a7e1d77c25550f1574a1a4227952b969f9d133ba960119c47db27"
+    },
+    {
+      "path": "uploads/incoming/6b1bac9a6442c1.34682178.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "5dac7bdf7d9074b61d6c1ffae884912eb21546f07c5a1c39fe25cb6a14549aad"
+    },
+    {
+      "path": "uploads/incoming/6b1bac68306503.61410348.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "5dac7bdf7d9074b61d6c1ffae884912eb21546f07c5a1c39fe25cb6a14549aad"
+    },
+    {
+      "path": "uploads/incoming/6b09c0867a2835.30321133.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "5241828c3a321aa7dd08ad3de2c47a25dc2ae225e237a4c7c3c1f47795c3dae1"
+    },
+    {
+      "path": "uploads/incoming/6b09be4a9dd944.32500999.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "c2899532a306601fec4592eaac3eebaf872c53cb094e9382bfb46bdbca2ae75f"
+    },
+    {
+      "path": "uploads/incoming/6b09be09524aa0.86305524.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "c2899532a306601fec4592eaac3eebaf872c53cb094e9382bfb46bdbca2ae75f"
+    },
+    {
+      "path": "uploads/incoming/6b09c057ab60d8.34016887.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "5241828c3a321aa7dd08ad3de2c47a25dc2ae225e237a4c7c3c1f47795c3dae1"
+    },
+    {
+      "path": "uploads/incoming/6b1c7d118ba690.80098846.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "ce7e6e9a8571ca35bef77e163136e9b2fe8445e92e3fdd78146216b866c41f13"
+    },
+    {
+      "path": "uploads/incoming/6b1c7cd0aafae8.73014310.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "ccae77ca3e8a41d21eee28675a21c64b4d00db6297f69b92f369757a8c87a547"
+    },
+    {
+      "path": "uploads/incoming/6b1c7c4ab8c410.83953951.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "6362f4c00727348acbe40262c5de74a50101f3e92663740a65018609d3e00d1e"
+    },
+    {
+      "path": "uploads/incoming/6b1c7ba25f0728.52156632.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "87b31bda644792b1b0d7e88796d54f248773c7ddc066ba6657148d62f97915df"
+    },
+    {
+      "path": "uploads/incoming/6b09be7b6ef2f8.12518447.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "c2899532a306601fec4592eaac3eebaf872c53cb094e9382bfb46bdbca2ae75f"
+    },
+    {
+      "path": "uploads/incoming/6b09bdcf4491c2.93415300.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "c2899532a306601fec4592eaac3eebaf872c53cb094e9382bfb46bdbca2ae75f"
+    },
+    {
+      "path": "uploads/incoming/6b09c0256e2288.13256193.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "5241828c3a321aa7dd08ad3de2c47a25dc2ae225e237a4c7c3c1f47795c3dae1"
+    },
+    {
+      "path": "uploads/incoming/6b09bfeaed8278.94958911.bin",
+      "restored": false,
+      "exact_prebatch_sha256": "5241828c3a321aa7dd08ad3de2c47a25dc2ae225e237a4c7c3c1f47795c3dae1"
+    }
+  ],
+  "expected_files": {
+    "expected-82.json": true,
+    "expected-83.json": true,
+    "expected-84.json": true,
+    "expected-85.json": true
+  },
+  "lease": {
+    "enabled": false,
+    "cases": {
+      "82": "done",
+      "83": "done",
+      "84": "done",
+      "85": "done"
+    }
+  },
+  "config_preserved": true,
+  "float_preserved": true,
+  "restored": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "checks": {
+      "full76_preservation": true,
+      "published_alpha29": true,
+      "copyright_no_persistent_update": true,
+      "new_address_82": true,
+      "new_address_83": true,
+      "new_address_84": true,
+      "new_address_85": true
+    },
+    "scope": "Read-only preservation, published version, copyright no-write gate and absence of four owned synthetic addresses. No ordinary controller/POST/task invoked."
+  },
+  "timer": "inactive",
+  "indexer_held": true,
+  "positive_native_checks": 156,
+  "negative_native_checks": 16,
+  "ordinary_browser_post_cases": 8,
+  "prebatch_drift": {
+    "before_tables": 237,
+    "after_tables": 237,
+    "added_tables": [],
+    "removed_tables": [],
+    "changed_schema": [],
+    "tables": {
+      "bookable": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked_for": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_codes": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement_for": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking_supplement": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_events": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_interests": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_jobs": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_reminders": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_types": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_cat_treecache": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_categories": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_childcountcache": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_float": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_integer": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long_trans": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short_trans": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entries": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entry_linkage": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_fields": {
+        "before_rows": 28,
+        "after_rows": 28,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogues": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ce_fulltext_index": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chargelog": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chat_friends": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "config": {
+        "before_rows": 418,
+        "after_rows": 418,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta": {
+        "before_rows": 1677,
+        "after_rows": 1677,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta_indices": {
+        "before_rows": 495,
+        "after_rows": 495,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_consumed": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_tin": {
+        "before_rows": 15,
+        "after_rows": 15,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_downloads": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_logging": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forum_groupings": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forums": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_group_members": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_groups": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_member_custom_fields": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {
+          "field_15": 1
+        }
+      },
+      "f_posts": {
+        "before_rows": 44,
+        "after_rows": 44,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_topics": {
+        "before_rows": 13,
+        "after_rows": 13,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "filedump": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ft_index_commonality": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "gifts": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_category_access": {
+        "before_rows": 395,
+        "after_rows": 395,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_points": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_privileges": {
+        "before_rows": 564,
+        "after_rows": 564,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "iotd": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "member_category_access": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_diseases": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_gifts": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_mentors": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_archive": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_drip_send": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_periodic": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribe": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribers": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletters": {
+        "before_rows": 1,
+        "after_rows": 1,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "notifications_enabled": {
+        "before_rows": 106,
+        "after_rows": 106,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "prices": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "privilege_list": {
+        "before_rows": 180,
+        "after_rows": 180,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entries": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entry_answer": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_member_last_visit": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_question_answers": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_questions": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_winner": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quizzes": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "rating": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "review_supplement": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_1209_content": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_fulltext_index": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "incoming_uploads": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "logged_mail_messages": {
+        "before_rows": 77,
+        "after_rows": 77,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "task_queue": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "autosave": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "post_tokens": {
+        "before_rows": 10509,
+        "after_rows": 10663,
+        "added_keys": 154,
+        "removed_keys": 0,
+        "changed_fields": []
+      }
+    }
+  },
+  "guard_current": "/home/composr/w15-newsletter-multipart-reconcile-v2-live-20261212/preservation.php",
+  "adapter_failed_form": {
+    "phase": "negative_form_get_before_post",
+    "php": "8.2.36",
+    "error": "Audit form adapter called ob_clean without an active buffer",
+    "text": " Home → Admin Zone → Tools → An error has occurred\nAn error has occurred\n\nPHP NOTICE [8] ob_clean() [<a href='http://php.net/manual/en/ref.outcontrol.php'>ref.outcontrol.php</a>]: Failed to delete buffer. No buffer to delete in /home/composr/w15-newsletter-multipart-live-20261212/newsletter-multipart-observer.php on line 18 (version: 10.0.52, PHP version: 8.2.36, URL: /adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_multipart_audit=1212&keep_w15_multipart_form=negative)\n\nHere is the stack trace:\n\nBelow is a stack trace revealing the state Composr was in when the error occurred. If this represents a bug in the unmodified software, you may want to check Composr website for a fix, and if there isn't one, report this as a bug. Please note that merely posting a stack trace is not sufficient for us to solve your problem; the stack trace is just an aid that presents us with additional information. We still need to know the error message, what you tried to do, how you tried to do it, version numbers, and any other appropriate information.\nWe apologise for this problem and if it's a bug we hope you will work with us so that we can fix it for you promptly.\n\nFile\t'/home/composr/public_html/sources/failure.php'\nLine\t1,067\nFunction\t'get_html_trace'\nArgs\t\nFile\t'/home/composr/public_html/sources/global2.php'\nLine\t1,073\nFunction\t'_fatal_exit'\nArgs\t\n\n'PHP NOTICE [8] ob_clean() [<a href='http://php.net/manual/en/ref.outcontrol.php'>ref.outcontrol.php</a>]: Failed to delete buffer. No buffer to delete in /home/composr/w15-newsletter-multipart-live-20261212/newsletter-multipart-observer.php on line 18 (version: 10.0.52, PHP version: 8.2.36, URL: /adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_multipart_audit=1212&keep_w15_multipart_form=negative)'\n\nFile\t'/home/composr/public_html/sources/failure.php'\nLine\t287\nFunction\t'fatal_exit'\nArgs\t\n\n'PHP NOTICE [8] ob_clean() [<a href='http://php.net/manual/en/ref.outcontrol.php'>ref.outcontrol.php</a>]: Failed to delete buffer. No buffer to delete in /home/composr/w15-newsletter-multipart-live-20261212/newsletter-multipart-observer.php on line 18'\n\nFile\t'/home/composr/public_html/sources/global2.php'\nLine\t942\nFunction\t'_composr_error_handler'\nArgs\t\n\n'notice'\n\n8\n\n'ob_clean() [<a href='http://php.net/manual/en/ref.outcontrol.php'>ref.outcontrol.php</a>]: Failed to delete buffer. No buffer to delete'\n\n'/home/composr/w15-newsletter-multipart-live-20261212/newsletter-multipart-observer.php'\n\n18\n\n5\n\nFunction\t'composr_error_handler'\nArgs\t\n\n8\n\n'ob_clean() [<a href='http://php.net/manual/en/ref.outcontrol.php'>ref.outcontrol.php</a>]: Failed to delete buffer. No buffer to delete'\n\n'/home/composr/w15-newsletter-multipart-live-20261212/newsletter-multipart-observer.php'\n\n18\n\nFile\t'/home/composr/w15-newsletter-multipart-live-20261212/newsletter-multipart-observer.php'\nLine\t18\nFunction\t'ob_clean'\nArgs\t\nFile\t'/home/composr/w15-newsletter-multipart-live-20261212/newsletter-multipart-observer.php'\nLine\t58\nFunction\t'{closure}'\nClass\t'Hook_startup_w15_newsletter_multipart_1212'\nObject\tO:42:\"Hook_startup_w15_newsletter_multipart_1212\":0:{}\nType\t'->'\nArgs\t\nFile\t'/home/composr/public_html/sources_custom/hooks/systems/startup/w15_newsletter_multipart_1212.php'\nLine\t11\nArgs\t\n\n'/home/composr/w15-newsletter-multipart-live-20261212/newsletter-multipart-observer.php'\n\n\nFunction\t'require'\nFile\t'/home/composr/public_html/sources/global2.php'\nLine\t537\nFunction\t'run'\nClass\t'Hook_startup_w15_newsletter_multipart_1212'\nObject\tO:42:\"Hook_startup_w15_newsletter_multipart_1212\":0:{}\nType\t'->'\nArgs\t\n\nfalse\n\nfalse\n\n0\n\nFile\t'/home/composr/public_html/sources/global.php'\nLine\t359\nFunction\t'init__global2'\nArgs\t\nFile\t'/home/composr/public_html/sources/global.php'\nLine\t868\nFunction\t'require_code'\nArgs\t\n\n'global2'\n\nFile\t'/home/composr/public_html/adminzone/index.php'\nLine\t56\nArgs\t\n\n'/home/composr/public_html/sources/global.php'\n\n\nFunction\t'require'"
+  },
+  "scope": "Four actual ordinary native PHP multipart imports and four native missing-CSRF denials across PHP8.2-8.5; alternate owned form generated using native non-plupload field helper and native positive token. No original form JS-disabled fallback rendering or negative auth/send/delivery/scheduling acceptance. Supported immediate selector, conditional observer request-local no-email/logging containment. All data preserved against fresh pre-batch baseline; one preexisting visiting-points counter drift retained without reverting. Failed adapter GET and raw seven logs retained.",
+  "log_classification": {
+    "audit_form_adapter_notice_lines": 2,
+    "unexpected_native_import_php_diagnostic_lines": 0,
+    "note": "Two CMS errorlog entries are one retained failed form GET ob_clean notice and its CMS mirror. Corrected before any POST. No native import/CSRF PHP diagnostics."
+  },
+  "pending_backup_archive": {
+    "files": 25,
+    "bytes": 4830,
+    "sha256": "4136ae3515273aa9c3915b3b99e7b28c8a142160778650fe097c51e1c77d1361",
+    "readable": true
+  },
+  "preflight_stop": {
+    "php": "8.2.36",
+    "error": "RuntimeException",
+    "message": "Nusearch helper: all_baseline_rows_before",
+    "changed_snapshot_keys": [
+      "f_member_custom_fields"
+    ],
+    "independent_changed_column": "field_15",
+    "metadata_name": "cms_points_gained_visiting",
+    "changed_rows": 1,
+    "cause": "Not independently attributed; preexisting live value retained. All other75 snapshot keys matched; old guard/state unchanged."
+  }
+}
