@@ -1359,7 +1359,7 @@
       },
       "followup_openid_realm": {
         "date": "2026-11-21",
-        "status": "fixed_locally_awaiting_combined_addon_publication",
+        "status": "published_bounded_provider_free_installed_pass",
         "addon_owner": "openid",
         "source": "sources_custom/openid.php",
         "checks_per_runtime": 27,
@@ -1372,7 +1372,13 @@
         "baseline_diagnostics_per_runtime": 2,
         "fixed_diagnostics_per_runtime": 0,
         "observations_preserved": true,
-        "evidence": "php-openid-boundary-review-2026-11-21.json"
+        "evidence": "php-openid-boundary-review-2026-11-21.json",
+        "installed_retest": {
+          "date": "2026-12-12",
+          "evidence": "php-w15-openid-installed-2026-12-12.json",
+          "nullable_realm_and_alias_checks_per_runtime": 2,
+          "scope": "Published source matches installed payload; provider-free native FPM realm boundaries pass on PHP 8.2-8.5. Provider authentication and wider integration remain open in #272."
+        }
       },
       "followup_json_null": {
         "date": "2026-11-21",
