@@ -273,6 +273,11 @@ class Module_tester
         $_testers2 = collapse_1d_complexity('t_assigned_to', $GLOBALS['SITE_DB']->query_select('tests', array('DISTINCT t_assigned_to')));
         $_testers = array_unique(array_merge($_testers1, $_testers2));
         foreach ($_testers as $tester) {
+            if (is_null($tester)) {
+                // Unassigned tests are counted under their section's tester.
+                continue;
+            }
+
             $t_username = $GLOBALS['FORUM_DRIVER']->get_username($tester);
             if (is_null($t_username)) {
                 continue;
@@ -463,11 +468,12 @@ class Module_tester
             $count = $GLOBALS['SITE_DB']->query_select_value('tests', 'COUNT(*)', array('t_section' => $id));
             $extra = new Tempcode();
             if (!$unassigned) {
-                $username = $GLOBALS['FORUM_DRIVER']->get_username($_section['s_assigned_to']);
-                if (is_null($username)) {
-                    $username = do_lang('UNKNOWN');
+                if (is_null($_section['s_assigned_to'])) {
+                    $extra = do_lang_tempcode('TEST_UNASSIGNED');
+                } else {
+                    $username = $GLOBALS['FORUM_DRIVER']->get_username($_section['s_assigned_to']);
+                    $extra = make_string_tempcode($username ?? do_lang('UNKNOWN'));
                 }
-                $extra = (is_null($_section['s_assigned_to'])) ? do_lang_tempcode('TEST_UNASSIGNED') : make_string_tempcode($username);
             }
             $list2->attach(form_input_list_entry(strval($id), $it == $id, do_lang_tempcode('TEST_SECTION_ASSIGNMENT', make_string_tempcode(escape_html($section)), make_string_tempcode(integer_format($count)), $extra)));
         }
