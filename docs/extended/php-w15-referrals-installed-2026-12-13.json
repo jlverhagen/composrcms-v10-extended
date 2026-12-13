@@ -1,0 +1,3714 @@
+{
+  "end_epoch": 1797146996.8278353,
+  "before_backup_bytes": 4260086,
+  "after_backup_bytes": 4214397,
+  "independent_sql": {
+    "before_tables": 237,
+    "after_tables": 239,
+    "added_tables": [
+      "cms_referees_qualified_for",
+      "cms_referrer_override"
+    ],
+    "removed_tables": [],
+    "changed_schema": [],
+    "tables": {
+      "bookable": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked_for": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_codes": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement_for": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking_supplement": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_events": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_interests": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_jobs": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_reminders": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_types": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_cat_treecache": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_categories": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_childcountcache": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_float": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_integer": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long_trans": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short_trans": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entries": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entry_linkage": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_fields": {
+        "before_rows": 28,
+        "after_rows": 28,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogues": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ce_fulltext_index": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chargelog": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chat_friends": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "config": {
+        "before_rows": 421,
+        "after_rows": 421,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta": {
+        "before_rows": 1677,
+        "after_rows": 1688,
+        "added_keys": 11,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta_indices": {
+        "before_rows": 495,
+        "after_rows": 495,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_consumed": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_tin": {
+        "before_rows": 15,
+        "after_rows": 15,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_downloads": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_logging": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forum_groupings": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forums": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_group_members": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_groups": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_member_custom_fields": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_posts": {
+        "before_rows": 44,
+        "after_rows": 44,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_topics": {
+        "before_rows": 13,
+        "after_rows": 13,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "filedump": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ft_index_commonality": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "gifts": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_category_access": {
+        "before_rows": 395,
+        "after_rows": 395,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_points": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_privileges": {
+        "before_rows": 564,
+        "after_rows": 564,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "iotd": {
+        "before_rows": 44,
+        "after_rows": 44,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "member_category_access": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_diseases": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_gifts": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_mentors": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_archive": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_drip_send": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_periodic": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribe": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribers": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletters": {
+        "before_rows": 1,
+        "after_rows": 1,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "notifications_enabled": {
+        "before_rows": 106,
+        "after_rows": 106,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "prices": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "privilege_list": {
+        "before_rows": 180,
+        "after_rows": 180,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entries": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entry_answer": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_member_last_visit": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_question_answers": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_questions": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_winner": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quizzes": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "rating": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "review_supplement": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_1209_content": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_fulltext_index": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "incoming_uploads": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "logged_mail_messages": {
+        "before_rows": 77,
+        "after_rows": 77,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "task_queue": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "post_tokens": {
+        "before_rows": 18887,
+        "after_rows": 18970,
+        "added_keys": 83,
+        "removed_keys": 0,
+        "changed_fields": {
+          "usage_tally": 1
+        }
+      },
+      "autosave": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_zone_access": {
+        "before_rows": 60,
+        "after_rows": 60,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "member_zone_access": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_page_access": {
+        "before_rows": 70,
+        "after_rows": 70,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "member_page_access": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_custom_fields": {
+        "before_rows": 34,
+        "after_rows": 34,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "addons": {
+        "before_rows": 146,
+        "after_rows": 147,
+        "added_keys": 1,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "addons_files": {
+        "before_rows": 8770,
+        "after_rows": 8787,
+        "added_keys": 17,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "addons_dependencies": {
+        "before_rows": 64,
+        "after_rows": 65,
+        "added_keys": 1,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "values": {
+        "before_rows": 27,
+        "after_rows": 27,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {
+          "date_and_time": 5,
+          "the_value": 4
+        }
+      },
+      "actionlogs": {
+        "before_rows": 1213,
+        "after_rows": 1216,
+        "added_keys": 3,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "alternative_ids": {
+        "before_rows": 110,
+        "after_rows": 110,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "sitemap_cache": {
+        "before_rows": 252,
+        "after_rows": 252,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_invites": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "modules": {
+        "before_rows": 106,
+        "after_rows": 107,
+        "added_keys": 1,
+        "removed_keys": 0,
+        "changed_fields": []
+      }
+    }
+  },
+  "native_addon_metadata_additions": {
+    "db_meta": [
+      {
+        "m_table": "referees_qualified_for",
+        "m_name": "q_scheme_name",
+        "m_type": "ID_TEXT"
+      },
+      {
+        "m_table": "referees_qualified_for",
+        "m_name": "q_action",
+        "m_type": "ID_TEXT"
+      },
+      {
+        "m_table": "referrer_override",
+        "m_name": "o_scheme_name",
+        "m_type": "*ID_TEXT"
+      },
+      {
+        "m_table": "referrer_override",
+        "m_name": "o_is_qualified",
+        "m_type": "?BINARY"
+      },
+      {
+        "m_table": "referees_qualified_for",
+        "m_name": "q_time",
+        "m_type": "TIME"
+      },
+      {
+        "m_table": "referees_qualified_for",
+        "m_name": "q_referee",
+        "m_type": "MEMBER"
+      },
+      {
+        "m_table": "referrer_override",
+        "m_name": "o_referrer",
+        "m_type": "*MEMBER"
+      },
+      {
+        "m_table": "referees_qualified_for",
+        "m_name": "id",
+        "m_type": "*AUTO"
+      },
+      {
+        "m_table": "referees_qualified_for",
+        "m_name": "q_referrer",
+        "m_type": "MEMBER"
+      },
+      {
+        "m_table": "referees_qualified_for",
+        "m_name": "q_email_address",
+        "m_type": "SHORT_TEXT"
+      },
+      {
+        "m_table": "referrer_override",
+        "m_name": "o_referrals_dif",
+        "m_type": "INTEGER"
+      }
+    ],
+    "db_meta_indices": [],
+    "addons": [
+      {
+        "addon_name": "referrals",
+        "addon_author": "Chris Graham",
+        "addon_organisation": "",
+        "addon_version": "10",
+        "addon_category": "New Features",
+        "addon_copyright_attribution": "Icon by Titan Creations",
+        "addon_licence": "Licensed on the same terms as Composr",
+        "addon_description": "A referrals package.\n\nAllows people to specify who referred them when they join your site or other configurable triggers in the system, and defines award levels people can reach. Note that tracking of referrals and award of point is a default part of Composr, but referrals are only picked up if made via the recommend module and the new member uses the same address they were recommended to. This addon will allow referrals to be specified explicitly via the URL or typed in manually.\n\n1) Edit the settings in text_custom/referrals.txt (there is an editing link for this on the setup menu)\n\n2) Edit the messages in the referrals.ini language file as required.\n\n3) Probably set up a page on your site explaining the awards you give.",
+        "addon_install_time": "1797146212"
+      }
+    ],
+    "addons_files": [
+      {
+        "id": "13730",
+        "addon_name": "referrals",
+        "filename": "sources_custom/hooks/systems/startup/referrals.php"
+      },
+      {
+        "id": "13726",
+        "addon_name": "referrals",
+        "filename": "sources_custom/hooks/systems/ecommerce/usergroup.php"
+      },
+      {
+        "id": "13724",
+        "addon_name": "referrals",
+        "filename": "sources_custom/hooks/systems/addon_registry/referrals.php"
+      },
+      {
+        "id": "13721",
+        "addon_name": "referrals",
+        "filename": "lang_custom/EN/referrals.ini"
+      },
+      {
+        "id": "13727",
+        "addon_name": "referrals",
+        "filename": "sources_custom/hooks/systems/notifications/referral.php"
+      },
+      {
+        "id": "13722",
+        "addon_name": "referrals",
+        "filename": "sources_custom/cns_join.php"
+      },
+      {
+        "id": "13719",
+        "addon_name": "referrals",
+        "filename": "adminzone/pages/modules_custom/admin_referrals.php"
+      },
+      {
+        "id": "13731",
+        "addon_name": "referrals",
+        "filename": "sources_custom/referrals.php"
+      },
+      {
+        "id": "13734",
+        "addon_name": "referrals",
+        "filename": "themes/default/images_custom/icons/48x48/menu/referrals.png"
+      },
+      {
+        "id": "13729",
+        "addon_name": "referrals",
+        "filename": "sources_custom/hooks/systems/page_groupings/referrals.php"
+      },
+      {
+        "id": "13725",
+        "addon_name": "referrals",
+        "filename": "sources_custom/hooks/systems/ecommerce/cart_orders.php"
+      },
+      {
+        "id": "13733",
+        "addon_name": "referrals",
+        "filename": "themes/default/images_custom/icons/24x24/menu/referrals.png"
+      },
+      {
+        "id": "13732",
+        "addon_name": "referrals",
+        "filename": "text_custom/referrals.txt"
+      },
+      {
+        "id": "13718",
+        "addon_name": "referrals",
+        "filename": "adminzone/pages/comcode_custom/EN/referrals.txt"
+      },
+      {
+        "id": "13720",
+        "addon_name": "referrals",
+        "filename": "data_custom/referrer_report.php"
+      },
+      {
+        "id": "13728",
+        "addon_name": "referrals",
+        "filename": "sources_custom/hooks/systems/notifications/referral_staff.php"
+      },
+      {
+        "id": "13723",
+        "addon_name": "referrals",
+        "filename": "sources_custom/hooks/modules/members/referrals.php"
+      }
+    ],
+    "addons_dependencies": [
+      {
+        "id": "98",
+        "addon_name": "referrals",
+        "addon_name_dependant_upon": "cns_forum",
+        "addon_name_incompatibility": "0"
+      }
+    ],
+    "actionlogs": [
+      {
+        "the_type": "MODULE_INSTALLED",
+        "param_a": "admin_referrals",
+        "param_b": ""
+      },
+      {
+        "the_type": "INSTALL_ADDON",
+        "param_a": "referrals",
+        "param_b": ""
+      },
+      {
+        "the_type": "MODULE_UNINSTALLED",
+        "param_a": "admin_referrals",
+        "param_b": ""
+      }
+    ],
+    "modules": [
+      {
+        "module_the_name": "admin_referrals",
+        "module_author": "Chris Graham",
+        "module_organisation": "ocProducts",
+        "module_hacked_by": "",
+        "module_hack_version": null,
+        "module_version": "1"
+      }
+    ]
+  },
+  "native": {
+    "82": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "scope": "Native installed registry/configuration, schemas/empty qualification rows, live read-only counts, bounded pure qualification inputs, member/menu/notification metadata, actual signup/eCommerce override loading and referral form rendering. No registration/award/payment/adjustment POST, delivery or correctness/security/privacy acceptance.",
+      "untested_optional_cart_loader": "Shopping addon/stock cart parent absent; forced orphan override load previously failed and is retained for #198. No cart integration acceptance.",
+      "checks": {
+        "actual_admin": true,
+        "native_dependencies": true,
+        "password_censor_paused": true,
+        "payload_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "payload_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "payload_sources_custom/hooks/systems/addon_registry/referrals.php": true,
+        "payload_sources_custom/hooks/systems/notifications/referral.php": true,
+        "payload_sources_custom/hooks/systems/notifications/referral_staff.php": true,
+        "payload_text_custom/referrals.txt": true,
+        "payload_data_custom/referrer_report.php": true,
+        "payload_lang_custom/EN/referrals.ini": true,
+        "payload_sources_custom/cns_join.php": true,
+        "payload_sources_custom/referrals.php": true,
+        "payload_sources_custom/hooks/systems/ecommerce/usergroup.php": true,
+        "payload_sources_custom/hooks/systems/ecommerce/cart_orders.php": true,
+        "payload_sources_custom/hooks/systems/page_groupings/referrals.php": true,
+        "payload_sources_custom/hooks/modules/members/referrals.php": true,
+        "payload_adminzone/pages/comcode_custom/EN/referrals.txt": true,
+        "payload_adminzone/pages/modules_custom/admin_referrals.php": true,
+        "payload_sources_custom/hooks/systems/startup/referrals.php": true,
+        "full76_before": true,
+        "actual_registry_loader": true,
+        "registry17paths": true,
+        "native_registry_dependency": true,
+        "native_table_referrer_override": true,
+        "empty_native_table_referrer_override": true,
+        "native_table_referees_qualified_for": true,
+        "empty_native_table_referees_qualified_for": true,
+        "native_ini_sections": true,
+        "native_global_visible_referrer_field": true,
+        "native_global_referrer_cookies": true,
+        "native_no_unsolicited_notification": true,
+        "native_stats_shape_0": true,
+        "empty_qualification_count_0": true,
+        "native_stats_shape_1": true,
+        "empty_qualification_count_1": true,
+        "guest_qualification_false": true,
+        "explicit_all_qualification_true": true,
+        "actual_signup_override_loaded": true,
+        "native_referrer_field_0": true,
+        "native_referrer_field_1": true,
+        "actual_ecommerce_loader_usergroup": true,
+        "native_override_initializer_usergroup": true,
+        "optional_cart_parent_absent": true,
+        "native_member_links": true,
+        "native_member_tracking": true,
+        "native_menu_links": true,
+        "native_notification_metadata_referral": true,
+        "native_notification_metadata_referral_staff": true,
+        "native_icon_header_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "native_icon_decode_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "native_icon_header_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "native_icon_decode_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "full76_after": true
+      },
+      "cases": 18,
+      "images": [
+        {
+          "path": "themes/default/images_custom/icons/24x24/menu/referrals.png",
+          "width": 24,
+          "height": 24
+        },
+        {
+          "path": "themes/default/images_custom/icons/48x48/menu/referrals.png",
+          "width": 48,
+          "height": 48
+        }
+      ],
+      "native_member_link_count": 2,
+      "native_tracking_count": 2
+    },
+    "83": {
+      "php": "8.3.37",
+      "sapi": "fpm-fcgi",
+      "scope": "Native installed registry/configuration, schemas/empty qualification rows, live read-only counts, bounded pure qualification inputs, member/menu/notification metadata, actual signup/eCommerce override loading and referral form rendering. No registration/award/payment/adjustment POST, delivery or correctness/security/privacy acceptance.",
+      "untested_optional_cart_loader": "Shopping addon/stock cart parent absent; forced orphan override load previously failed and is retained for #198. No cart integration acceptance.",
+      "checks": {
+        "actual_admin": true,
+        "native_dependencies": true,
+        "password_censor_paused": true,
+        "payload_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "payload_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "payload_sources_custom/hooks/systems/addon_registry/referrals.php": true,
+        "payload_sources_custom/hooks/systems/notifications/referral.php": true,
+        "payload_sources_custom/hooks/systems/notifications/referral_staff.php": true,
+        "payload_text_custom/referrals.txt": true,
+        "payload_data_custom/referrer_report.php": true,
+        "payload_lang_custom/EN/referrals.ini": true,
+        "payload_sources_custom/cns_join.php": true,
+        "payload_sources_custom/referrals.php": true,
+        "payload_sources_custom/hooks/systems/ecommerce/usergroup.php": true,
+        "payload_sources_custom/hooks/systems/ecommerce/cart_orders.php": true,
+        "payload_sources_custom/hooks/systems/page_groupings/referrals.php": true,
+        "payload_sources_custom/hooks/modules/members/referrals.php": true,
+        "payload_adminzone/pages/comcode_custom/EN/referrals.txt": true,
+        "payload_adminzone/pages/modules_custom/admin_referrals.php": true,
+        "payload_sources_custom/hooks/systems/startup/referrals.php": true,
+        "full76_before": true,
+        "actual_registry_loader": true,
+        "registry17paths": true,
+        "native_registry_dependency": true,
+        "native_table_referrer_override": true,
+        "empty_native_table_referrer_override": true,
+        "native_table_referees_qualified_for": true,
+        "empty_native_table_referees_qualified_for": true,
+        "native_ini_sections": true,
+        "native_global_visible_referrer_field": true,
+        "native_global_referrer_cookies": true,
+        "native_no_unsolicited_notification": true,
+        "native_stats_shape_0": true,
+        "empty_qualification_count_0": true,
+        "native_stats_shape_1": true,
+        "empty_qualification_count_1": true,
+        "guest_qualification_false": true,
+        "explicit_all_qualification_true": true,
+        "actual_signup_override_loaded": true,
+        "native_referrer_field_0": true,
+        "native_referrer_field_1": true,
+        "actual_ecommerce_loader_usergroup": true,
+        "native_override_initializer_usergroup": true,
+        "optional_cart_parent_absent": true,
+        "native_member_links": true,
+        "native_member_tracking": true,
+        "native_menu_links": true,
+        "native_notification_metadata_referral": true,
+        "native_notification_metadata_referral_staff": true,
+        "native_icon_header_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "native_icon_decode_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "native_icon_header_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "native_icon_decode_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "full76_after": true
+      },
+      "cases": 18,
+      "images": [
+        {
+          "path": "themes/default/images_custom/icons/24x24/menu/referrals.png",
+          "width": 24,
+          "height": 24
+        },
+        {
+          "path": "themes/default/images_custom/icons/48x48/menu/referrals.png",
+          "width": 48,
+          "height": 48
+        }
+      ],
+      "native_member_link_count": 2,
+      "native_tracking_count": 2
+    },
+    "84": {
+      "php": "8.4.28",
+      "sapi": "fpm-fcgi",
+      "scope": "Native installed registry/configuration, schemas/empty qualification rows, live read-only counts, bounded pure qualification inputs, member/menu/notification metadata, actual signup/eCommerce override loading and referral form rendering. No registration/award/payment/adjustment POST, delivery or correctness/security/privacy acceptance.",
+      "untested_optional_cart_loader": "Shopping addon/stock cart parent absent; forced orphan override load previously failed and is retained for #198. No cart integration acceptance.",
+      "checks": {
+        "actual_admin": true,
+        "native_dependencies": true,
+        "password_censor_paused": true,
+        "payload_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "payload_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "payload_sources_custom/hooks/systems/addon_registry/referrals.php": true,
+        "payload_sources_custom/hooks/systems/notifications/referral.php": true,
+        "payload_sources_custom/hooks/systems/notifications/referral_staff.php": true,
+        "payload_text_custom/referrals.txt": true,
+        "payload_data_custom/referrer_report.php": true,
+        "payload_lang_custom/EN/referrals.ini": true,
+        "payload_sources_custom/cns_join.php": true,
+        "payload_sources_custom/referrals.php": true,
+        "payload_sources_custom/hooks/systems/ecommerce/usergroup.php": true,
+        "payload_sources_custom/hooks/systems/ecommerce/cart_orders.php": true,
+        "payload_sources_custom/hooks/systems/page_groupings/referrals.php": true,
+        "payload_sources_custom/hooks/modules/members/referrals.php": true,
+        "payload_adminzone/pages/comcode_custom/EN/referrals.txt": true,
+        "payload_adminzone/pages/modules_custom/admin_referrals.php": true,
+        "payload_sources_custom/hooks/systems/startup/referrals.php": true,
+        "full76_before": true,
+        "actual_registry_loader": true,
+        "registry17paths": true,
+        "native_registry_dependency": true,
+        "native_table_referrer_override": true,
+        "empty_native_table_referrer_override": true,
+        "native_table_referees_qualified_for": true,
+        "empty_native_table_referees_qualified_for": true,
+        "native_ini_sections": true,
+        "native_global_visible_referrer_field": true,
+        "native_global_referrer_cookies": true,
+        "native_no_unsolicited_notification": true,
+        "native_stats_shape_0": true,
+        "empty_qualification_count_0": true,
+        "native_stats_shape_1": true,
+        "empty_qualification_count_1": true,
+        "guest_qualification_false": true,
+        "explicit_all_qualification_true": true,
+        "actual_signup_override_loaded": true,
+        "native_referrer_field_0": true,
+        "native_referrer_field_1": true,
+        "actual_ecommerce_loader_usergroup": true,
+        "native_override_initializer_usergroup": true,
+        "optional_cart_parent_absent": true,
+        "native_member_links": true,
+        "native_member_tracking": true,
+        "native_menu_links": true,
+        "native_notification_metadata_referral": true,
+        "native_notification_metadata_referral_staff": true,
+        "native_icon_header_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "native_icon_decode_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "native_icon_header_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "native_icon_decode_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "full76_after": true
+      },
+      "cases": 18,
+      "images": [
+        {
+          "path": "themes/default/images_custom/icons/24x24/menu/referrals.png",
+          "width": 24,
+          "height": 24
+        },
+        {
+          "path": "themes/default/images_custom/icons/48x48/menu/referrals.png",
+          "width": 48,
+          "height": 48
+        }
+      ],
+      "native_member_link_count": 2,
+      "native_tracking_count": 2
+    },
+    "85": {
+      "php": "8.5.13",
+      "sapi": "fpm-fcgi",
+      "scope": "Native installed registry/configuration, schemas/empty qualification rows, live read-only counts, bounded pure qualification inputs, member/menu/notification metadata, actual signup/eCommerce override loading and referral form rendering. No registration/award/payment/adjustment POST, delivery or correctness/security/privacy acceptance.",
+      "untested_optional_cart_loader": "Shopping addon/stock cart parent absent; forced orphan override load previously failed and is retained for #198. No cart integration acceptance.",
+      "checks": {
+        "actual_admin": true,
+        "native_dependencies": true,
+        "password_censor_paused": true,
+        "payload_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "payload_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "payload_sources_custom/hooks/systems/addon_registry/referrals.php": true,
+        "payload_sources_custom/hooks/systems/notifications/referral.php": true,
+        "payload_sources_custom/hooks/systems/notifications/referral_staff.php": true,
+        "payload_text_custom/referrals.txt": true,
+        "payload_data_custom/referrer_report.php": true,
+        "payload_lang_custom/EN/referrals.ini": true,
+        "payload_sources_custom/cns_join.php": true,
+        "payload_sources_custom/referrals.php": true,
+        "payload_sources_custom/hooks/systems/ecommerce/usergroup.php": true,
+        "payload_sources_custom/hooks/systems/ecommerce/cart_orders.php": true,
+        "payload_sources_custom/hooks/systems/page_groupings/referrals.php": true,
+        "payload_sources_custom/hooks/modules/members/referrals.php": true,
+        "payload_adminzone/pages/comcode_custom/EN/referrals.txt": true,
+        "payload_adminzone/pages/modules_custom/admin_referrals.php": true,
+        "payload_sources_custom/hooks/systems/startup/referrals.php": true,
+        "full76_before": true,
+        "actual_registry_loader": true,
+        "registry17paths": true,
+        "native_registry_dependency": true,
+        "native_table_referrer_override": true,
+        "empty_native_table_referrer_override": true,
+        "native_table_referees_qualified_for": true,
+        "empty_native_table_referees_qualified_for": true,
+        "native_ini_sections": true,
+        "native_global_visible_referrer_field": true,
+        "native_global_referrer_cookies": true,
+        "native_no_unsolicited_notification": true,
+        "native_stats_shape_0": true,
+        "empty_qualification_count_0": true,
+        "native_stats_shape_1": true,
+        "empty_qualification_count_1": true,
+        "guest_qualification_false": true,
+        "explicit_all_qualification_true": true,
+        "actual_signup_override_loaded": true,
+        "native_referrer_field_0": true,
+        "native_referrer_field_1": true,
+        "actual_ecommerce_loader_usergroup": true,
+        "native_override_initializer_usergroup": true,
+        "optional_cart_parent_absent": true,
+        "native_member_links": true,
+        "native_member_tracking": true,
+        "native_menu_links": true,
+        "native_notification_metadata_referral": true,
+        "native_notification_metadata_referral_staff": true,
+        "native_icon_header_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "native_icon_decode_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "native_icon_header_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "native_icon_decode_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "full76_after": true
+      },
+      "cases": 18,
+      "images": [
+        {
+          "path": "themes/default/images_custom/icons/24x24/menu/referrals.png",
+          "width": 24,
+          "height": 24
+        },
+        {
+          "path": "themes/default/images_custom/icons/48x48/menu/referrals.png",
+          "width": 48,
+          "height": 48
+        }
+      ],
+      "native_member_link_count": 2,
+      "native_tracking_count": 2
+    }
+  },
+  "failed_reports": {
+    "accept-php82.json": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "scope": "Native installed registry/configuration, schemas/empty qualification rows, live read-only counts, bounded pure qualification inputs, member/menu/notification metadata, actual signup/eCommerce override loading and referral form rendering. No registration/award/payment/adjustment POST, delivery or correctness/security/privacy acceptance.",
+      "error": "RuntimeException",
+      "message": "Referrals audit: actual_signup_override_loaded",
+      "checks": {
+        "actual_admin": true,
+        "native_dependencies": true,
+        "password_censor_paused": true,
+        "payload_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "payload_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "payload_sources_custom/hooks/systems/addon_registry/referrals.php": true,
+        "payload_sources_custom/hooks/systems/notifications/referral.php": true,
+        "payload_sources_custom/hooks/systems/notifications/referral_staff.php": true,
+        "payload_text_custom/referrals.txt": true,
+        "payload_data_custom/referrer_report.php": true,
+        "payload_lang_custom/EN/referrals.ini": true,
+        "payload_sources_custom/cns_join.php": true,
+        "payload_sources_custom/referrals.php": true,
+        "payload_sources_custom/hooks/systems/ecommerce/usergroup.php": true,
+        "payload_sources_custom/hooks/systems/ecommerce/cart_orders.php": true,
+        "payload_sources_custom/hooks/systems/page_groupings/referrals.php": true,
+        "payload_sources_custom/hooks/modules/members/referrals.php": true,
+        "payload_adminzone/pages/comcode_custom/EN/referrals.txt": true,
+        "payload_adminzone/pages/modules_custom/admin_referrals.php": true,
+        "payload_sources_custom/hooks/systems/startup/referrals.php": true,
+        "full76_before": true,
+        "actual_registry_loader": true,
+        "registry17paths": true,
+        "native_registry_dependency": true,
+        "native_table_referrer_override": true,
+        "empty_native_table_referrer_override": true,
+        "native_table_referees_qualified_for": true,
+        "empty_native_table_referees_qualified_for": true,
+        "native_ini_sections": true,
+        "native_global_visible_referrer_field": true,
+        "native_global_referrer_cookies": true,
+        "native_no_unsolicited_notification": true,
+        "native_stats_shape_0": true,
+        "empty_qualification_count_0": true,
+        "native_stats_shape_1": true,
+        "empty_qualification_count_1": true,
+        "guest_qualification_false": true,
+        "explicit_all_qualification_true": true,
+        "actual_signup_override_loaded": false
+      },
+      "cases": 8
+    },
+    "accept-php82.json.1797146421": {
+      "php": "8.2.36",
+      "sapi": "fpm-fcgi",
+      "scope": "Native installed registry/configuration, schemas/empty qualification rows, live read-only counts, bounded pure qualification inputs, member/menu/notification metadata, actual signup/eCommerce override loading and referral form rendering. No registration/award/payment/adjustment POST, delivery or correctness/security/privacy acceptance.",
+      "error": "Error",
+      "message": "Call to undefined function form_input_username()",
+      "checks": {
+        "actual_admin": true,
+        "native_dependencies": true,
+        "password_censor_paused": true,
+        "payload_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+        "payload_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+        "payload_sources_custom/hooks/systems/addon_registry/referrals.php": true,
+        "payload_sources_custom/hooks/systems/notifications/referral.php": true,
+        "payload_sources_custom/hooks/systems/notifications/referral_staff.php": true,
+        "payload_text_custom/referrals.txt": true,
+        "payload_data_custom/referrer_report.php": true,
+        "payload_lang_custom/EN/referrals.ini": true,
+        "payload_sources_custom/cns_join.php": true,
+        "payload_sources_custom/referrals.php": true,
+        "payload_sources_custom/hooks/systems/ecommerce/usergroup.php": true,
+        "payload_sources_custom/hooks/systems/ecommerce/cart_orders.php": true,
+        "payload_sources_custom/hooks/systems/page_groupings/referrals.php": true,
+        "payload_sources_custom/hooks/modules/members/referrals.php": true,
+        "payload_adminzone/pages/comcode_custom/EN/referrals.txt": true,
+        "payload_adminzone/pages/modules_custom/admin_referrals.php": true,
+        "payload_sources_custom/hooks/systems/startup/referrals.php": true,
+        "full76_before": true,
+        "actual_registry_loader": true,
+        "registry17paths": true,
+        "native_registry_dependency": true,
+        "native_table_referrer_override": true,
+        "empty_native_table_referrer_override": true,
+        "native_table_referees_qualified_for": true,
+        "empty_native_table_referees_qualified_for": true,
+        "native_ini_sections": true,
+        "native_global_visible_referrer_field": true,
+        "native_global_referrer_cookies": true,
+        "native_no_unsolicited_notification": true,
+        "native_stats_shape_0": true,
+        "empty_qualification_count_0": true,
+        "native_stats_shape_1": true,
+        "empty_qualification_count_1": true,
+        "guest_qualification_false": true,
+        "explicit_all_qualification_true": true,
+        "actual_signup_override_loaded": true,
+        "native_referrer_field_0": true
+      },
+      "cases": 9
+    }
+  },
+  "additional_reports": [],
+  "syntax": {
+    "82": {
+      "checks": 19,
+      "failures": 0
+    },
+    "83": {
+      "checks": 19,
+      "failures": 0
+    },
+    "84": {
+      "checks": 19,
+      "failures": 0
+    },
+    "85": {
+      "checks": 19,
+      "failures": 0
+    }
+  },
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 21235,
+      "end_offset": 21235,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68848994,
+      "end_inode": 68848994,
+      "start_offset": 0,
+      "end_offset": 0,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655188,
+      "end_inode": 201655188,
+      "start_offset": 0,
+      "end_offset": 2475,
+      "bytes": 2475,
+      "lines": 12,
+      "php_diagnostic_lines": 0,
+      "apache_codes": [
+        "AH01079",
+        "AH02454"
+      ]
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 69748091,
+      "end_inode": 69748091,
+      "start_offset": 56,
+      "end_offset": 624,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334415,
+      "end_inode": 203334415,
+      "start_offset": 846,
+      "end_offset": 1414,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 2709969,
+      "end_inode": 2709969,
+      "start_offset": 56,
+      "end_offset": 624,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 136025562,
+      "end_inode": 136025562,
+      "start_offset": 56,
+      "end_offset": 624,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    }
+  },
+  "browser": [
+    {
+      "php": "8.2.36",
+      "checks": 54,
+      "cases": 18,
+      "images": [
+        {
+          "complete": true,
+          "height": 24,
+          "src": "https://composr.duckdns.org/themes/default/images_custom/icons/24x24/menu/referrals.png",
+          "width": 24
+        },
+        {
+          "complete": true,
+          "height": 48,
+          "src": "https://composr.duckdns.org/themes/default/images_custom/icons/48x48/menu/referrals.png",
+          "width": 48
+        }
+      ],
+      "fields": [
+        {
+          "name": "referrer",
+          "type": "hidden"
+        },
+        {
+          "name": "referrer",
+          "type": "text"
+        }
+      ],
+      "all_passed": true
+    },
+    {
+      "php": "8.3.37",
+      "checks": 54,
+      "cases": 18,
+      "images": [
+        {
+          "complete": true,
+          "height": 24,
+          "src": "https://composr.duckdns.org/themes/default/images_custom/icons/24x24/menu/referrals.png",
+          "width": 24
+        },
+        {
+          "complete": true,
+          "height": 48,
+          "src": "https://composr.duckdns.org/themes/default/images_custom/icons/48x48/menu/referrals.png",
+          "width": 48
+        }
+      ],
+      "fields": [
+        {
+          "name": "referrer",
+          "type": "hidden"
+        },
+        {
+          "name": "referrer",
+          "type": "text"
+        }
+      ],
+      "all_passed": true
+    },
+    {
+      "php": "8.4.28",
+      "checks": 54,
+      "cases": 18,
+      "images": [
+        {
+          "complete": true,
+          "height": 24,
+          "src": "https://composr.duckdns.org/themes/default/images_custom/icons/24x24/menu/referrals.png",
+          "width": 24
+        },
+        {
+          "complete": true,
+          "height": 48,
+          "src": "https://composr.duckdns.org/themes/default/images_custom/icons/48x48/menu/referrals.png",
+          "width": 48
+        }
+      ],
+      "fields": [
+        {
+          "name": "referrer",
+          "type": "hidden"
+        },
+        {
+          "name": "referrer",
+          "type": "text"
+        }
+      ],
+      "all_passed": true
+    },
+    {
+      "php": "8.5.13",
+      "checks": 54,
+      "cases": 18,
+      "images": [
+        {
+          "complete": true,
+          "height": 24,
+          "src": "https://composr.duckdns.org/themes/default/images_custom/icons/24x24/menu/referrals.png",
+          "width": 24
+        },
+        {
+          "complete": true,
+          "height": 48,
+          "src": "https://composr.duckdns.org/themes/default/images_custom/icons/48x48/menu/referrals.png",
+          "width": 48
+        }
+      ],
+      "fields": [
+        {
+          "name": "referrer",
+          "type": "hidden"
+        },
+        {
+          "name": "referrer",
+          "type": "text"
+        }
+      ],
+      "all_passed": true
+    }
+  ],
+  "web_images_loaded": 8,
+  "preparation_log_windows": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "bytes": 0,
+      "start_inode": 208225,
+      "start_offset": 21235,
+      "end_offset": 21235,
+      "php_diagnostic_lines": 0
+    },
+    "/home/composr/logs/php_log": {
+      "complete": false,
+      "start_inode": 68163720,
+      "end_inode": 68848994,
+      "start_offset": 0,
+      "end_offset": 0,
+      "scope": "Rotation during pre-login delay; refreshed seven-window native batch is independently complete. No complete preparation-history claim."
+    },
+    "/home/composr/logs/error_log": {
+      "complete": false,
+      "start_inode": 201655181,
+      "end_inode": 201655188,
+      "start_offset": 68065,
+      "end_offset": 0,
+      "scope": "Rotation during pre-login delay; refreshed seven-window native batch is independently complete. No complete preparation-history claim."
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": false,
+      "start_inode": 72298093,
+      "end_inode": 69748091,
+      "start_offset": 46483,
+      "end_offset": 56,
+      "scope": "Rotation during pre-login delay; refreshed seven-window native batch is independently complete. No complete preparation-history claim."
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": false,
+      "start_inode": 203334401,
+      "end_inode": 203334415,
+      "start_offset": 45638,
+      "end_offset": 846,
+      "scope": "Rotation during pre-login delay; refreshed seven-window native batch is independently complete. No complete preparation-history claim."
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": false,
+      "start_inode": 1557132,
+      "end_inode": 2709969,
+      "start_offset": 44078,
+      "end_offset": 56,
+      "scope": "Rotation during pre-login delay; refreshed seven-window native batch is independently complete. No complete preparation-history claim."
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": false,
+      "start_inode": 135048874,
+      "end_inode": 136025562,
+      "start_offset": 43508,
+      "end_offset": 56,
+      "scope": "Rotation during pre-login delay; refreshed seven-window native batch is independently complete. No complete preparation-history claim."
+    }
+  },
+  "cron_journal_lines": 0,
+  "fixtures": {
+    "adminzone/pages/comcode_custom/EN/w15_browser_detect_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_product_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_power_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_guard_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_main_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_side_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_columns_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_flip_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_whitelist_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_tutorials_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_directory_private_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_carousel_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_missing_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_1209.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_events_1209.txt": true,
+    "adminzone/pages/minimodules_custom/w15_ad_success_probe.php": true,
+    "data_custom/w15_carousel_1207/file.txt": true,
+    "data_custom/w15_carousel_1207/index.html": true,
+    "data_custom/w15_carousel_1207/first.png": true,
+    "data_custom/w15_carousel_1207/second.png": true,
+    "data_custom/w15_meta_toolkit_1209/first.php": true,
+    "data_custom/w15_meta_toolkit_1209/ignored.txt": true,
+    "data_custom/w15_meta_toolkit_1209/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/.htaccess": true,
+    "data_custom/w15_meta_toolkit_1209/nested/second.php": true,
+    "data_custom/w15_meta_toolkit_1209/nested/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/hidden.php": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/index.html": true,
+    "imports/addons/w15_ad_success_1128.tar": true,
+    "imports/addons/w15_activity_feed_1128.tar": true,
+    "pages/comcode_custom/EN/w15_tag_cloud.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters.txt": true,
+    "pages/comcode_custom/EN/w15_tag_permissions_compare.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters_max.txt": true,
+    "pages/comcode_custom/EN/w15_directory_public_1207.txt": true,
+    "pages/comcode_custom/EN/w15_idolisr_1208.txt": true,
+    "pages/comcode_custom/EN/w15_iotds_1208.txt": true,
+    "pages/comcode_custom/EN/w15_jestr_1208.txt": true,
+    "pages/comcode_custom/ES/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_ta_1208.txt": true,
+    "uploads/filedump/w15_bankr_1205/file2.txt": true,
+    "uploads/filedump/w15_bankr_1205/file10 & notes.txt": true,
+    "uploads/filedump/w15_bankr_1205/index.html": true,
+    "uploads/filedump/w15_bankr_1205/.htaccess": true,
+    "uploads/filedump/w15_bankr_1205/nested/report #?.txt": true,
+    "uploads/filedump/w15_bankr_1205/nested/index.html": true,
+    "uploads/filedump/w15_bankr_1205/nested/.htaccess": true,
+    "uploads/website_specific/w15_mediaelement_1209/blue.webm": true,
+    "uploads/website_specific/w15_mediaelement_1209/poster.png": true,
+    "uploads/website_specific/w15_mediaelement_1209/silence.mp3": true,
+    "uploads/iotds_addon/w15_iotds_1208.png": true,
+    "w15_directory_protect_1207/public0.txt": true,
+    "w15_directory_protect_1207/public1.txt": true,
+    "w15_directory_protect_1207/public2.txt": true,
+    "w15_directory_protect_1207/public3.txt": true,
+    "w15_directory_protect_1207/public4.txt": true,
+    "w15_directory_protect_1207/public5.txt": true,
+    "w15_directory_protect_1207/clip.bin": true,
+    "w15_directory_protect_1207/private.txt": true,
+    "w15_directory_protect_1207/orphan.txt": true,
+    "w15_directory_protect_1207/.htaccess": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php82.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php83.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php84.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php85.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/index.html": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/.htaccess": true,
+    "adminzone/pages/minimodules_custom/w15_newsletter_upload_1210.php": true,
+    "uploads/incoming/6b1b98bcb06f95.06096294.bin": true,
+    "uploads/incoming/6b1b99afd7b335.88488458.bin": true,
+    "uploads/incoming/6b1b99eb4f1097.50992993.bin": true,
+    "uploads/incoming/6b1b9a4dec77c2.89672800.bin": true,
+    "uploads/incoming/6b09be7b6ef2f8.12518447.bin": true,
+    "uploads/incoming/6b09c0867a2835.30321133.bin": true,
+    "uploads/incoming/6b09be09524aa0.86305524.bin": true,
+    "uploads/incoming/6b09be4a9dd944.32500999.bin": true,
+    "uploads/incoming/6b09c057ab60d8.34016887.bin": true,
+    "uploads/incoming/6b09bdcf4491c2.93415300.bin": true,
+    "uploads/incoming/6b09c0256e2288.13256193.bin": true,
+    "uploads/incoming/6b09bfeaed8278.94958911.bin": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-82-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-82-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-83-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-83-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-84-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-84-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-85-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-85-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/index.html": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/.htaccess": true,
+    "adminzone/pages/minimodules_custom/w15_newsletter_preview_1211.php": true,
+    "uploads/incoming/6b1baeea0c8405.71854994.bin": true,
+    "uploads/incoming/6b1bac9a6442c1.34682178.bin": true,
+    "uploads/incoming/6b1bae08181fd1.06221389.bin": true,
+    "uploads/incoming/6b1bae4f6f1642.00258586.bin": true,
+    "uploads/incoming/6b1baef020f020.66835444.bin": true,
+    "uploads/incoming/6b1bae486b8a56.55609545.bin": true,
+    "uploads/incoming/6b1bae92c91f05.65943889.bin": true,
+    "uploads/incoming/6b1bac68306503.61410348.bin": true,
+    "uploads/incoming/6b1bae98e0e185.25873028.bin": true,
+    "sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+    "sources_custom/hooks/modules/admin_newsletter/index.html": true,
+    "uploads/website_specific/w15_newsletter_route_1211/route-82.csv": true,
+    "uploads/website_specific/w15_newsletter_route_1211/route-83.csv": true,
+    "uploads/website_specific/w15_newsletter_route_1211/route-84.csv": true,
+    "uploads/website_specific/w15_newsletter_route_1211/route-85.csv": true,
+    "uploads/website_specific/w15_newsletter_route_1211/index.html": true,
+    "uploads/website_specific/w15_newsletter_route_1211/.htaccess": true,
+    "sources_custom/hooks/systems/startup/w15_newsletter_route_1211.php": true,
+    "uploads/incoming/6b1c7c4ab8c410.83953951.bin": true,
+    "uploads/incoming/6b1c7d118ba690.80098846.bin": true,
+    "uploads/incoming/6b1c7ba25f0728.52156632.bin": true,
+    "uploads/incoming/6b1c7cd0aafae8.73014310.bin": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/multipart-82.csv": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/multipart-83.csv": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/multipart-84.csv": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/multipart-85.csv": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/index.html": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/.htaccess": true,
+    "sources_custom/hooks/systems/startup/w15_newsletter_multipart_1212.php": true,
+    "sources_custom/hooks/systems/startup/w15_newsletter_negative_1212.php": true,
+    "sources_custom/hooks/systems/startup/w15_newsletter_token_1212.php": true,
+    "adminzone/pages/comcode_custom/EN/w15_openid_1212.txt": true,
+    "sources_custom/hooks/systems/addon_registry/openid.php": true,
+    "sources_custom/hooks/systems/login_providers/openid.php": true,
+    "sources_custom/miniblocks/openid.php": true,
+    "sources_custom/openid.php": true,
+    "sources_custom/users.php": true,
+    "sources_custom/users_active_actions.php": true,
+    "themes/default/css_custom/openid.css": true,
+    "themes/default/images_custom/openid/balloon.png": true,
+    "themes/default/images_custom/openid/indicator.gif": true,
+    "themes/default/images_custom/openid/openid-icons.png": true,
+    "themes/default/javascript_custom/openid.js": true,
+    "themes/default/templates_custom/LOGIN_SCREEN.tpl": true,
+    "adminzone/pages/minimodules_custom/w15_pagination_1212.php": true,
+    "sources_custom/hooks/systems/startup/w15_pagination_1212.php": true,
+    "sources_custom/hooks/systems/addon_registry/pagination_protection.php": true,
+    "sources_custom/hooks/systems/startup/param_restrict.php": true,
+    "adminzone/pages/minimodules_custom/w15_password_censor_1212.php": true,
+    "sources_custom/hooks/systems/startup/w15_password_censor_1212.php": true,
+    "sources_custom/hooks/systems/addon_registry/password_censor.php": true,
+    "data_custom/password_censor.php": true,
+    "sources_custom/password_censor.php": true,
+    "sources_custom/hooks/systems/cron/password_censor.php": true,
+    "sources_custom/hooks/systems/comcode/encrypt.php": true,
+    "sources_custom/hooks/systems/comcode/self_destruct.php": true,
+    "sources_custom/notifications.php": true,
+    "sources_custom/hooks/systems/startup/password_censor.php": true,
+    "sources_custom/hooks/systems/symbols/DECRYPT.php": true,
+    "themes/default/templates_custom/COMCODE_ENCRYPT.tpl": true,
+    "themes/default/templates_custom/COMCODE_SELF_DESTRUCT.tpl": true,
+    "uploads/website_specific/w15_pdf_viewer_1212/owned-two-pages.pdf": true,
+    "uploads/website_specific/w15_pdf_viewer_1212/index.html": true,
+    "uploads/website_specific/w15_pdf_viewer_1212/.htaccess": true,
+    "adminzone/pages/minimodules_custom/w15_pdf_viewer_1212.php": true,
+    "sources_custom/hooks/systems/startup/w15_pdf_viewer_1212.php": true,
+    "sources_custom/hooks/systems/addon_registry/pdf_viewer.php": true,
+    "data_custom/pdf_viewer/LICENSE": true,
+    "data_custom/pdf_viewer/build/pdf.js": true,
+    "data_custom/pdf_viewer/build/pdf.js.map": true,
+    "data_custom/pdf_viewer/build/pdf.worker.js": true,
+    "data_custom/pdf_viewer/build/pdf.worker.js.map": true,
+    "data_custom/pdf_viewer/web/cmaps/78-EUC-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/78-EUC-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/78-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/78-RKSJ-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/78-RKSJ-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/78-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/78ms-RKSJ-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/78ms-RKSJ-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/83pv-RKSJ-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/90ms-RKSJ-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/90ms-RKSJ-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/90msp-RKSJ-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/90msp-RKSJ-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/90pv-RKSJ-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/90pv-RKSJ-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Add-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Add-RKSJ-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Add-RKSJ-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Add-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-CNS1-0.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-CNS1-1.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-CNS1-2.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-CNS1-3.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-CNS1-4.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-CNS1-5.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-CNS1-6.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-CNS1-UCS2.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-GB1-0.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-GB1-1.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-GB1-2.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-GB1-3.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-GB1-4.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-GB1-5.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-GB1-UCS2.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-Japan1-0.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-Japan1-1.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-Japan1-2.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-Japan1-3.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-Japan1-4.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-Japan1-5.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-Japan1-6.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-Japan1-UCS2.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-Korea1-0.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-Korea1-1.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-Korea1-2.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Adobe-Korea1-UCS2.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/B5-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/B5-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/B5pc-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/B5pc-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/CNS-EUC-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/CNS-EUC-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/CNS1-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/CNS1-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/CNS2-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/CNS2-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/ETHK-B5-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/ETHK-B5-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/ETen-B5-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/ETen-B5-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/ETenms-B5-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/ETenms-B5-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/EUC-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/EUC-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Ext-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Ext-RKSJ-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Ext-RKSJ-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Ext-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GB-EUC-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GB-EUC-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GB-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GB-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBK-EUC-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBK-EUC-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBK2K-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBK2K-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBKp-EUC-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBKp-EUC-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBT-EUC-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBT-EUC-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBT-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBT-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBTpc-EUC-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBTpc-EUC-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBpc-EUC-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/GBpc-EUC-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/HKdla-B5-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/HKdla-B5-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/HKdlb-B5-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/HKdlb-B5-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/HKgccs-B5-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/HKgccs-B5-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/HKm314-B5-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/HKm314-B5-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/HKm471-B5-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/HKm471-B5-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/HKscs-B5-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/HKscs-B5-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Hankaku.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Hiragana.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/KSC-EUC-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/KSC-EUC-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/KSC-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/KSC-Johab-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/KSC-Johab-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/KSC-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/KSCms-UHC-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/KSCms-UHC-HW-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/KSCms-UHC-HW-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/KSCms-UHC-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/KSCpc-EUC-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/KSCpc-EUC-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Katakana.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/LICENSE": true,
+    "data_custom/pdf_viewer/web/cmaps/NWP-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/NWP-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/RKSJ-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/RKSJ-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/Roman.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniCNS-UCS2-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniCNS-UCS2-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniCNS-UTF16-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniCNS-UTF16-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniCNS-UTF32-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniCNS-UTF32-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniCNS-UTF8-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniCNS-UTF8-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniGB-UCS2-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniGB-UCS2-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniGB-UTF16-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniGB-UTF16-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniGB-UTF32-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniGB-UTF32-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniGB-UTF8-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniGB-UTF8-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS-UCS2-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS-UCS2-HW-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS-UCS2-HW-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS-UCS2-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS-UTF16-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS-UTF16-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS-UTF32-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS-UTF32-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS-UTF8-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS-UTF8-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS2004-UTF16-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS2004-UTF16-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS2004-UTF32-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS2004-UTF32-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS2004-UTF8-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJIS2004-UTF8-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJISPro-UCS2-HW-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJISPro-UCS2-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJISPro-UTF8-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJISX0213-UTF32-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJISX0213-UTF32-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJISX02132004-UTF32-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniJISX02132004-UTF32-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniKS-UCS2-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniKS-UCS2-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniKS-UTF16-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniKS-UTF16-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniKS-UTF32-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniKS-UTF32-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniKS-UTF8-H.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/UniKS-UTF8-V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/V.bcmap": true,
+    "data_custom/pdf_viewer/web/cmaps/WP-Symbol.bcmap": true,
+    "data_custom/pdf_viewer/web/debugger.js": true,
+    "data_custom/pdf_viewer/web/images/annotation-check.svg": true,
+    "data_custom/pdf_viewer/web/images/annotation-comment.svg": true,
+    "data_custom/pdf_viewer/web/images/annotation-help.svg": true,
+    "data_custom/pdf_viewer/web/images/annotation-insert.svg": true,
+    "data_custom/pdf_viewer/web/images/annotation-key.svg": true,
+    "data_custom/pdf_viewer/web/images/annotation-newparagraph.svg": true,
+    "data_custom/pdf_viewer/web/images/annotation-noicon.svg": true,
+    "data_custom/pdf_viewer/web/images/annotation-note.svg": true,
+    "data_custom/pdf_viewer/web/images/annotation-paragraph.svg": true,
+    "data_custom/pdf_viewer/web/images/findbarButton-next-rtl.png": true,
+    "data_custom/pdf_viewer/web/images/findbarButton-next-rtl@2x.png": true,
+    "data_custom/pdf_viewer/web/images/findbarButton-next.png": true,
+    "data_custom/pdf_viewer/web/images/findbarButton-next@2x.png": true,
+    "data_custom/pdf_viewer/web/images/findbarButton-previous-rtl.png": true,
+    "data_custom/pdf_viewer/web/images/findbarButton-previous-rtl@2x.png": true,
+    "data_custom/pdf_viewer/web/images/findbarButton-previous.png": true,
+    "data_custom/pdf_viewer/web/images/findbarButton-previous@2x.png": true,
+    "data_custom/pdf_viewer/web/images/grab.cur": true,
+    "data_custom/pdf_viewer/web/images/grabbing.cur": true,
+    "data_custom/pdf_viewer/web/images/loading-icon.gif": true,
+    "data_custom/pdf_viewer/web/images/loading-small.png": true,
+    "data_custom/pdf_viewer/web/images/loading-small@2x.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-documentProperties.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-documentProperties@2x.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-firstPage.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-firstPage@2x.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-handTool.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-handTool@2x.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-lastPage.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-lastPage@2x.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-rotateCcw.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-rotateCcw@2x.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-rotateCw.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-rotateCw@2x.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-scrollHorizontal.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-scrollHorizontal@2x.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-scrollVertical.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-scrollVertical@2x.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-scrollWrapped.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-scrollWrapped@2x.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-selectTool.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-selectTool@2x.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-spreadEven.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-spreadEven@2x.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-spreadNone.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-spreadNone@2x.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-spreadOdd.png": true,
+    "data_custom/pdf_viewer/web/images/secondaryToolbarButton-spreadOdd@2x.png": true,
+    "data_custom/pdf_viewer/web/images/shadow.png": true,
+    "data_custom/pdf_viewer/web/images/texture.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-bookmark.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-bookmark@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-download.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-download@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-menuArrows.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-menuArrows@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-openFile.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-openFile@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-pageDown-rtl.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-pageDown-rtl@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-pageDown.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-pageDown@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-pageUp-rtl.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-pageUp-rtl@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-pageUp.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-pageUp@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-presentationMode.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-presentationMode@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-print.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-print@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-search.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-search@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-secondaryToolbarToggle-rtl.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-secondaryToolbarToggle-rtl@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-secondaryToolbarToggle.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-secondaryToolbarToggle@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-sidebarToggle-rtl.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-sidebarToggle-rtl@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-sidebarToggle.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-sidebarToggle@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-viewAttachments.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-viewAttachments@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-viewOutline-rtl.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-viewOutline-rtl@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-viewOutline.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-viewOutline@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-viewThumbnail.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-viewThumbnail@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-zoomIn.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-zoomIn@2x.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-zoomOut.png": true,
+    "data_custom/pdf_viewer/web/images/toolbarButton-zoomOut@2x.png": true,
+    "data_custom/pdf_viewer/web/images/treeitem-collapsed-rtl.png": true,
+    "data_custom/pdf_viewer/web/images/treeitem-collapsed-rtl@2x.png": true,
+    "data_custom/pdf_viewer/web/images/treeitem-collapsed.png": true,
+    "data_custom/pdf_viewer/web/images/treeitem-collapsed@2x.png": true,
+    "data_custom/pdf_viewer/web/images/treeitem-expanded.png": true,
+    "data_custom/pdf_viewer/web/images/treeitem-expanded@2x.png": true,
+    "data_custom/pdf_viewer/web/locale/ach/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/af/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ak/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/an/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ar/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/as/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ast/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/az/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/be/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/bg/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/bn-BD/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/bn-IN/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/br/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/brx/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/bs/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ca/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/cak/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/crh/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/cs/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/csb/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/cy/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/da/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/de/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/el/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/en-CA/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/en-GB/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/en-US/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/en-ZA/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/eo/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/es-AR/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/es-CL/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/es-ES/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/es-MX/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/et/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/eu/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/fa/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ff/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/fi/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/fr/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/fy-NL/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ga-IE/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/gd/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/gl/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/gn/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/gu-IN/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/he/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/hi-IN/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/hr/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/hsb/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/hto/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/hu/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/hy-AM/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ia/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/id/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/is/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/it/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ja/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ka/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/kab/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/kk/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/km/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/kn/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ko/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/kok/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ks/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ku/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/lg/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/lij/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/lo/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/locale.properties": true,
+    "data_custom/pdf_viewer/web/locale/lt/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ltg/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/lv/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/mai/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/meh/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/mk/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ml/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/mn/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/mr/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ms/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/my/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/nb-NO/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ne-NP/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/nl/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/nn-NO/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/nso/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/oc/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/or/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/pa-IN/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/pl/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/pt-BR/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/pt-PT/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/rm/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ro/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ru/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/rw/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/sah/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/sat/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/si/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/sk/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/sl/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/son/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/sq/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/sr/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/sv-SE/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/sw/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ta-LK/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ta/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/te/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/th/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/tl/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/tn/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/tr/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/tsz/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/uk/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/ur/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/uz/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/vi/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/wo/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/xh/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/zam/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/zh-CN/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/zh-TW/viewer.properties": true,
+    "data_custom/pdf_viewer/web/locale/zu/viewer.properties": true,
+    "data_custom/pdf_viewer/web/viewer.css": true,
+    "data_custom/pdf_viewer/web/viewer.html": true,
+    "data_custom/pdf_viewer/web/viewer.js": true,
+    "data_custom/pdf_viewer/web/viewer.js.map": true,
+    "themes/default/templates_custom/MEDIA_PDF.tpl": true,
+    "adminzone/pages/minimodules_custom/w15_pointstore_main_1212.php": true,
+    "sources_custom/hooks/systems/startup/w15_pointstore_main_1212.php": true,
+    "sources_custom/hooks/systems/addon_registry/pointstore_to_main.php": true,
+    "sources_custom/hooks/systems/ecommerce/custom.php": true,
+    "sources_custom/hooks/systems/ecommerce/permission.php": true,
+    "adminzone/pages/minimodules_custom/w15_psds_1212.php": true,
+    "sources_custom/hooks/systems/startup/w15_psds_1212.php": true,
+    "sources_custom/hooks/systems/addon_registry/psds.php": true,
+    "data_custom/images/psds/blank_emoticon.png": true,
+    "data_custom/images/psds/chatcode.psd": true,
+    "data_custom/images/psds/whisper.psd": true,
+    "data_custom/images/psds/comcode.psd": true,
+    "data_custom/images/psds/dark_emoticons/blink.gif": true,
+    "data_custom/images/psds/dark_emoticons/devil.gif": true,
+    "data_custom/images/psds/dark_emoticons/guitar.gif": true,
+    "data_custom/images/psds/dark_emoticons/lol.gif": true,
+    "data_custom/images/psds/dark_emoticons/ninja2.gif": true,
+    "data_custom/images/psds/dark_emoticons/nod.gif": true,
+    "data_custom/images/psds/dark_emoticons/reallybadday.gif": true,
+    "data_custom/images/psds/dark_emoticons/rockon.gif": true,
+    "data_custom/images/psds/dark_emoticons/rolleyes.gif": true,
+    "data_custom/images/psds/dark_emoticons/shake.gif": true,
+    "data_custom/images/psds/dark_emoticons/shutup.gif": true,
+    "adminzone/pages/minimodules_custom/w15_purrrr_1212.php": true,
+    "sources_custom/hooks/systems/startup/w15_purrrr_1212.php": true,
+    "sources_custom/hooks/systems/addon_registry/purrrr.php": true,
+    "data_custom/images/lolcats/index.html": true,
+    "data_custom/images/lolcats/thumbs/index.html": true,
+    "data_custom/images/lolcats/funny-pictures-basement-cat-has-pink-sheets.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-ai-calld-jenny-craig.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-asks-you-for-a-favor.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-asks-you-to-pay-fine.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-can-poop-rainbows.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-comes-to-save-day.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-decides-what-to-do.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-does-math.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-does-not-see-your-point.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-eyes-steak.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-has-a-beatle.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-has-a-close-encounter.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-has-had-fun.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-has-trophy-wife.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-hates-your-tablecloth.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-is-a-doctor.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-is-a-hoarder.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-is-a-people-lady.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-is-on-steroids.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-is-stuck-in-drawer.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-is-very-comfortable.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-kermit-was-about.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-looks-like-a-vase.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-looks-like-boots.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-ok-captain-obvious.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-pounces-on-deer.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-sits-in-box.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-sits-on-your-laptop.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-special-delivery.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cat-winks-at-you.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cats-are-in-a-musical.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-cats-have-war.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-fish-and-cat-judge-your-outfit.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-kitten-drops-a-nickel-under-couch.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-kitten-ends-meeting2.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-kitten-fixes-puppy.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-kitten-tries-to-stay-neutral.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-kittens-dispose-of-boyfriend.jpg": true,
+    "data_custom/images/lolcats/funny-pictures-kittens-yell-at-eachother.jpg": true,
+    "data_custom/images/lolcats/ridiculous_poses_moddles.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-basement-cat-has-pink-sheets.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-ai-calld-jenny-craig.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-asks-you-for-a-favor.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-asks-you-to-pay-fine.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-can-poop-rainbows.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-comes-to-save-day.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-decides-what-to-do.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-does-math.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-does-not-see-your-point.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-eyes-steak.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-has-a-beatle.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-has-a-close-encounter.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-has-had-fun.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-has-trophy-wife.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-hates-your-tablecloth.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-is-a-doctor.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-is-a-hoarder.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-is-a-people-lady.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-is-on-steroids.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-is-stuck-in-drawer.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-is-very-comfortable.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-kermit-was-about.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-looks-like-a-vase.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-looks-like-boots.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-ok-captain-obvious.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-pounces-on-deer.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-sits-in-box.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-sits-on-your-laptop.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-special-delivery.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cat-winks-at-you.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cats-are-in-a-musical.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-cats-have-war.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-fish-and-cat-judge-your-outfit.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-kitten-drops-a-nickel-under-couch.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-kitten-ends-meeting2.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-kitten-fixes-puppy.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-kitten-tries-to-stay-neutral.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-kittens-dispose-of-boyfriend.jpg": true,
+    "data_custom/images/lolcats/thumbs/funny-pictures-kittens-yell-at-eachother.jpg": true,
+    "data_custom/images/lolcats/thumbs/ridiculous_poses_moddles.jpg": true,
+    "adminzone/pages/minimodules_custom/w15_referrals_1212.php": true,
+    "sources_custom/hooks/systems/startup/w15_referrals_1212.php": true
+  },
+  "payloads": {
+    "themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+    "themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+    "sources_custom/hooks/systems/addon_registry/referrals.php": true,
+    "sources_custom/hooks/systems/notifications/referral.php": true,
+    "sources_custom/hooks/systems/notifications/referral_staff.php": true,
+    "text_custom/referrals.txt": true,
+    "data_custom/referrer_report.php": true,
+    "lang_custom/EN/referrals.ini": true,
+    "sources_custom/cns_join.php": true,
+    "sources_custom/referrals.php": true,
+    "sources_custom/hooks/systems/ecommerce/usergroup.php": true,
+    "sources_custom/hooks/systems/ecommerce/cart_orders.php": true,
+    "sources_custom/hooks/systems/page_groupings/referrals.php": true,
+    "sources_custom/hooks/modules/members/referrals.php": true,
+    "adminzone/pages/comcode_custom/EN/referrals.txt": true,
+    "adminzone/pages/modules_custom/admin_referrals.php": true,
+    "sources_custom/hooks/systems/startup/referrals.php": true
+  },
+  "retained_manifest_count": 708,
+  "pending_files": {
+    "uploads/incoming/6b1bae98e0e185.25873028.bin": true,
+    "uploads/incoming/6b1baef020f020.66835444.bin": true,
+    "uploads/incoming/6b1baeea0c8405.71854994.bin": true,
+    "uploads/incoming/6b1bae4f6f1642.00258586.bin": true,
+    "uploads/incoming/6b1bae92c91f05.65943889.bin": true,
+    "uploads/incoming/6b1b9a4dec77c2.89672800.bin": true,
+    "uploads/incoming/6b1b99eb4f1097.50992993.bin": true,
+    "uploads/incoming/6b1b99afd7b335.88488458.bin": true,
+    "uploads/incoming/6b1b98bcb06f95.06096294.bin": true,
+    "uploads/incoming/6b1bae486b8a56.55609545.bin": true,
+    "uploads/incoming/6b1bae08181fd1.06221389.bin": true,
+    "uploads/incoming/6b1bac9a6442c1.34682178.bin": true,
+    "uploads/incoming/6b1bac68306503.61410348.bin": true,
+    "uploads/incoming/6b09c0867a2835.30321133.bin": true,
+    "uploads/incoming/6b09be4a9dd944.32500999.bin": true,
+    "uploads/incoming/6b09be09524aa0.86305524.bin": true,
+    "uploads/incoming/6b09c057ab60d8.34016887.bin": true,
+    "uploads/incoming/6b1c7d118ba690.80098846.bin": true,
+    "uploads/incoming/6b1c7cd0aafae8.73014310.bin": true,
+    "uploads/incoming/6b1c7c4ab8c410.83953951.bin": true,
+    "uploads/incoming/6b1c7ba25f0728.52156632.bin": true,
+    "uploads/incoming/6b09be7b6ef2f8.12518447.bin": true,
+    "uploads/incoming/6b09bdcf4491c2.93415300.bin": true,
+    "uploads/incoming/6b09c0256e2288.13256193.bin": true,
+    "uploads/incoming/6b09bfeaed8278.94958911.bin": true
+  },
+  "pending_backup_archive": {
+    "files": 25,
+    "bytes": 4830,
+    "sha256": "f6500859a2d5ceb3dc764d339b2aa633cd552b89a73e9fa0151f7805b52de254",
+    "readable": true
+  },
+  "config_preserved": true,
+  "float_preserved": true,
+  "restored": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "phase": "final",
+    "checks": {
+      "full76_preservation": true,
+      "password_censor_paused": true,
+      "target_themes/default/images_custom/icons/24x24/menu/referrals.png": true,
+      "target_themes/default/images_custom/icons/48x48/menu/referrals.png": true,
+      "target_sources_custom/hooks/systems/addon_registry/referrals.php": true,
+      "target_sources_custom/hooks/systems/notifications/referral.php": true,
+      "target_sources_custom/hooks/systems/notifications/referral_staff.php": true,
+      "target_text_custom/referrals.txt": true,
+      "target_data_custom/referrer_report.php": true,
+      "target_lang_custom/EN/referrals.ini": true,
+      "target_sources_custom/cns_join.php": true,
+      "target_sources_custom/referrals.php": true,
+      "target_sources_custom/hooks/systems/ecommerce/usergroup.php": true,
+      "target_sources_custom/hooks/systems/ecommerce/cart_orders.php": true,
+      "target_sources_custom/hooks/systems/page_groupings/referrals.php": true,
+      "target_sources_custom/hooks/modules/members/referrals.php": true,
+      "target_adminzone/pages/comcode_custom/EN/referrals.txt": true,
+      "target_adminzone/pages/modules_custom/admin_referrals.php": true,
+      "target_sources_custom/hooks/systems/startup/referrals.php": true,
+      "native_addon_state": true
+    }
+  },
+  "timer": "inactive",
+  "indexer_held": true,
+  "native_checks": 216,
+  "ordinary_request_cases": 4,
+  "additional_native_checks": 0,
+  "native_cases": 72,
+  "values_scope": {
+    "allowed_changed_names": [
+      "users_online",
+      "last_cron",
+      "site_maintenance_lock",
+      "user_peak_week",
+      "last_classified_refresh"
+    ],
+    "other_rows_exact": true,
+    "password_censor_pause_unchanged": "2147483647"
+  },
+  "preparation_backup_bytes": 4174532,
+  "dashboard_default_proof": {
+    "defaults": [
+      {
+        "c_name": "iotd_update_time",
+        "c_set": "0",
+        "c_value": "24",
+        "c_value_trans": "",
+        "c_needs_dereference": "0"
+      },
+      {
+        "c_name": "newsletter_update_time",
+        "c_set": "0",
+        "c_value": "168",
+        "c_value_trans": "",
+        "c_needs_dereference": "0"
+      }
+    ],
+    "independent_sql": {
+      "before_tables": 237,
+      "after_tables": 237,
+      "added_tables": [],
+      "removed_tables": [],
+      "changed_schema": [],
+      "tables": {
+        "bookable": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "bookable_blacked": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "bookable_blacked_for": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "bookable_codes": {
+          "before_rows": 8,
+          "after_rows": 8,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "bookable_supplement": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "bookable_supplement_for": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "booking": {
+          "before_rows": 16,
+          "after_rows": 16,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "booking_supplement": {
+          "before_rows": 16,
+          "after_rows": 16,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "calendar_events": {
+          "before_rows": 2,
+          "after_rows": 2,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "calendar_interests": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "calendar_jobs": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "calendar_reminders": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "calendar_types": {
+          "before_rows": 12,
+          "after_rows": 12,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "catalogue_cat_treecache": {
+          "before_rows": 8,
+          "after_rows": 8,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "catalogue_categories": {
+          "before_rows": 9,
+          "after_rows": 9,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "catalogue_childcountcache": {
+          "before_rows": 5,
+          "after_rows": 5,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "catalogue_efv_float": {
+          "before_rows": 9,
+          "after_rows": 9,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "catalogue_efv_integer": {
+          "before_rows": 2,
+          "after_rows": 2,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "catalogue_efv_long": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "catalogue_efv_long_trans": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "catalogue_efv_short": {
+          "before_rows": 11,
+          "after_rows": 11,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "catalogue_efv_short_trans": {
+          "before_rows": 2,
+          "after_rows": 2,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "catalogue_entries": {
+          "before_rows": 9,
+          "after_rows": 9,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "catalogue_entry_linkage": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "catalogue_fields": {
+          "before_rows": 28,
+          "after_rows": 28,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "catalogues": {
+          "before_rows": 7,
+          "after_rows": 7,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "ce_fulltext_index": {
+          "before_rows": 16,
+          "after_rows": 16,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "chargelog": {
+          "before_rows": 12,
+          "after_rows": 12,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "chat_friends": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "config": {
+          "before_rows": 419,
+          "after_rows": 421,
+          "added_keys": 2,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "db_meta": {
+          "before_rows": 1677,
+          "after_rows": 1677,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "db_meta_indices": {
+          "before_rows": 495,
+          "after_rows": 495,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "digestives_consumed": {
+          "before_rows": 2,
+          "after_rows": 2,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "digestives_tin": {
+          "before_rows": 15,
+          "after_rows": 15,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "download_downloads": {
+          "before_rows": 5,
+          "after_rows": 5,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "download_logging": {
+          "before_rows": 3,
+          "after_rows": 3,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "f_forum_groupings": {
+          "before_rows": 2,
+          "after_rows": 2,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "f_forums": {
+          "before_rows": 7,
+          "after_rows": 7,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "f_group_members": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "f_groups": {
+          "before_rows": 11,
+          "after_rows": 11,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "f_member_custom_fields": {
+          "before_rows": 8,
+          "after_rows": 8,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "f_posts": {
+          "before_rows": 44,
+          "after_rows": 44,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "f_topics": {
+          "before_rows": 13,
+          "after_rows": 13,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "filedump": {
+          "before_rows": 6,
+          "after_rows": 6,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "ft_index_commonality": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "gifts": {
+          "before_rows": 25,
+          "after_rows": 25,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "group_category_access": {
+          "before_rows": 395,
+          "after_rows": 395,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "group_points": {
+          "before_rows": 2,
+          "after_rows": 2,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "group_privileges": {
+          "before_rows": 564,
+          "after_rows": 564,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "iotd": {
+          "before_rows": 44,
+          "after_rows": 44,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "member_category_access": {
+          "before_rows": 6,
+          "after_rows": 6,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "members_diseases": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "members_gifts": {
+          "before_rows": 3,
+          "after_rows": 3,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "members_mentors": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "newsletter_archive": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "newsletter_drip_send": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "newsletter_periodic": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "newsletter_subscribe": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "newsletter_subscribers": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "newsletters": {
+          "before_rows": 1,
+          "after_rows": 1,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "notifications_enabled": {
+          "before_rows": 106,
+          "after_rows": 106,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "prices": {
+          "before_rows": 5,
+          "after_rows": 5,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "privilege_list": {
+          "before_rows": 180,
+          "after_rows": 180,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "quiz_entries": {
+          "before_rows": 8,
+          "after_rows": 8,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "quiz_entry_answer": {
+          "before_rows": 8,
+          "after_rows": 8,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "quiz_member_last_visit": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "quiz_question_answers": {
+          "before_rows": 8,
+          "after_rows": 8,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "quiz_questions": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "quiz_winner": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "quizzes": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "rating": {
+          "before_rows": 3,
+          "after_rows": 3,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "review_supplement": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "w15_nu_1209_content": {
+          "before_rows": 2,
+          "after_rows": 2,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "w15_nu_fulltext_index": {
+          "before_rows": 4,
+          "after_rows": 4,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "incoming_uploads": {
+          "before_rows": 25,
+          "after_rows": 25,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "logged_mail_messages": {
+          "before_rows": 77,
+          "after_rows": 77,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "task_queue": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "post_tokens": {
+          "before_rows": 18102,
+          "after_rows": 18887,
+          "added_keys": 785,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "autosave": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "group_zone_access": {
+          "before_rows": 60,
+          "after_rows": 60,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "member_zone_access": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "group_page_access": {
+          "before_rows": 70,
+          "after_rows": 70,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "member_page_access": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "f_custom_fields": {
+          "before_rows": 34,
+          "after_rows": 34,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "addons": {
+          "before_rows": 146,
+          "after_rows": 146,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "addons_files": {
+          "before_rows": 8770,
+          "after_rows": 8770,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "addons_dependencies": {
+          "before_rows": 64,
+          "after_rows": 64,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "values": {
+          "before_rows": 27,
+          "after_rows": 27,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": {
+            "the_value": 5,
+            "date_and_time": 5
+          }
+        },
+        "alternative_ids": {
+          "before_rows": 110,
+          "after_rows": 110,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "sitemap_cache": {
+          "before_rows": 252,
+          "after_rows": 252,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        },
+        "actionlogs": {
+          "before_rows": 1213,
+          "after_rows": 1213,
+          "added_keys": 0,
+          "removed_keys": 0,
+          "changed_fields": []
+        }
+      }
+    }
+  },
+  "installation_proof": {
+    "before_tables": 237,
+    "after_tables": 239,
+    "added_tables": [
+      "cms_referees_qualified_for",
+      "cms_referrer_override"
+    ],
+    "removed_tables": [],
+    "changed_schema": [],
+    "tables": {
+      "bookable": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked_for": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_codes": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement_for": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking_supplement": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_events": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_interests": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_jobs": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_reminders": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_types": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_cat_treecache": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_categories": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_childcountcache": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_float": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_integer": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long_trans": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short_trans": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entries": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entry_linkage": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_fields": {
+        "before_rows": 28,
+        "after_rows": 28,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogues": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ce_fulltext_index": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chargelog": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chat_friends": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "config": {
+        "before_rows": 421,
+        "after_rows": 421,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta": {
+        "before_rows": 1677,
+        "after_rows": 1688,
+        "added_keys": 11,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta_indices": {
+        "before_rows": 495,
+        "after_rows": 495,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_consumed": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_tin": {
+        "before_rows": 15,
+        "after_rows": 15,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_downloads": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_logging": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forum_groupings": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forums": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_group_members": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_groups": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_member_custom_fields": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_posts": {
+        "before_rows": 44,
+        "after_rows": 44,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_topics": {
+        "before_rows": 13,
+        "after_rows": 13,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "filedump": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ft_index_commonality": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "gifts": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_category_access": {
+        "before_rows": 395,
+        "after_rows": 395,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_points": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_privileges": {
+        "before_rows": 564,
+        "after_rows": 564,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "iotd": {
+        "before_rows": 44,
+        "after_rows": 44,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "member_category_access": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_diseases": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_gifts": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_mentors": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_archive": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_drip_send": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_periodic": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribe": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribers": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletters": {
+        "before_rows": 1,
+        "after_rows": 1,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "notifications_enabled": {
+        "before_rows": 106,
+        "after_rows": 106,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "prices": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "privilege_list": {
+        "before_rows": 180,
+        "after_rows": 180,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entries": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entry_answer": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_member_last_visit": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_question_answers": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_questions": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_winner": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quizzes": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "rating": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "review_supplement": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_1209_content": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_fulltext_index": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "incoming_uploads": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "logged_mail_messages": {
+        "before_rows": 77,
+        "after_rows": 77,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "task_queue": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "post_tokens": {
+        "before_rows": 18887,
+        "after_rows": 18904,
+        "added_keys": 17,
+        "removed_keys": 0,
+        "changed_fields": {
+          "usage_tally": 1
+        }
+      },
+      "autosave": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_zone_access": {
+        "before_rows": 60,
+        "after_rows": 60,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "member_zone_access": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_page_access": {
+        "before_rows": 70,
+        "after_rows": 70,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "member_page_access": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_custom_fields": {
+        "before_rows": 34,
+        "after_rows": 34,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "addons": {
+        "before_rows": 146,
+        "after_rows": 147,
+        "added_keys": 1,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "addons_files": {
+        "before_rows": 8770,
+        "after_rows": 8787,
+        "added_keys": 17,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "addons_dependencies": {
+        "before_rows": 64,
+        "after_rows": 65,
+        "added_keys": 1,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "values": {
+        "before_rows": 27,
+        "after_rows": 27,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": {
+          "date_and_time": 3,
+          "the_value": 1
+        }
+      },
+      "alternative_ids": {
+        "before_rows": 110,
+        "after_rows": 110,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "sitemap_cache": {
+        "before_rows": 252,
+        "after_rows": 252,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "actionlogs": {
+        "before_rows": 1213,
+        "after_rows": 1216,
+        "added_keys": 3,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_invites": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "modules": {
+        "before_rows": 106,
+        "after_rows": 107,
+        "added_keys": 1,
+        "removed_keys": 0,
+        "changed_fields": []
+      }
+    }
+  },
+  "new_referral_tables_empty": true,
+  "failed_requests_without_json": {
+    "forced_optional_cart_loader": {
+      "php": "8.2.36",
+      "response": "- heading \"Critical error \u2013 bailing out\" [level=1]\n- generic: An override seems to no longer be compatible, sources_custom/hooks/systems/ecommerce/cart_orders.php:24.\n- paragraph:\n - text: Details here are intended only for the website/system-administrator, not for regular website users.\n - text: \u00bb\n - strong: If you are a regular website user, please let the website staff deal with this problem.\n- paragraph:\n - text: Depending on the error, and only if the website installation finished, you may need to\n - link \"edit the installation options\":\n - /url: \"#\"\n - text: (the _config.php file).\n- paragraph:\n - text: ocProducts maintains full documentation for all procedures and tools (including\n - link \"disaster recovery\":\n - /url: http://compo.sr/docs/tut-disaster.htm\n - text: ). These may be found on the\n - link \"Composr website\":\n - /url: http://compo.sr\n - text: . If you are unable to easily solve this problem, we may be contacted from our website and can help resolve it for you.\n- separator\n- paragraph:\n - link \"Composr\":\n - /url: http://compo.sr/\n - text: is a CMS for building websites, developed by ocProducts.",
+      "scope": "Stock Shopping cart parent absent. Forced orphan override load terminated via critical_error; no completed private observer JSON. Retained and untested cart integration, follow-up198."
+    }
+  },
+  "preparation_failures": [
+    {
+      "phase": "second collector",
+      "error": "Stopped on pre-login php_log inode rotation (both observed endpoints zero); native refreshed test windows all complete. Historical preparation gaps separately marked incomplete, never relabelled complete."
+    },
+    {
+      "phase": "first final collector",
+      "error": "Stopped on native last_classified_refresh timestamp drift; exact changed-name comparison and classified refresh source inspected, protected catalogue/content tables unchanged. Original collector/output retained. Only this routine value name added to allowed five-name set."
+    },
+    {
+      "phase": "first metadata reconciliation",
+      "error": "Stopped on three native installer actionlog additions before changing guard; exact MODULE_UNINSTALLED/MODULE_INSTALLED admin_referrals and INSTALL_ADDON referrals confirmed; original script/output/backup retained."
+    }
+  ],
+  "scope": "Native signed catalogue install once on82; two new empty tables and11physical metadata rows. Ordinary owned CMS/FPM/Chrome installed read/render checks across82-85, real signup and installed usergroup code-modifier loading without invoking signup or purchase/awards. Shopping stock cart parent is absent; forced orphan loader produced retained critical response, optional cart integration explicitly untested (#198). Zero accepted invites/backfill. No adjustment POST, registrations, points, payments, notifications, CSV/report correctness/privacy/security acceptance. Known #198 counting/qualification/reporting/lifecycle remains open. Early Commandr XML/CSP transport is #261 workaround. Two failed82adapter requests retained: expected function renaming that does not apply to code modifiers; missing form_templates prerequisite normally loaded by native signup form. Corrected only private observer prerequisites/assertions; production unchanged.",
+  "publication_redactions": "Native installer event IP/member identifiers omitted from exported summaries; complete rows preserved in private readable SQL backups."
+}

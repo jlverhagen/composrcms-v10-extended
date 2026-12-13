@@ -1,6 +1,12 @@
 # Referrals installed acceptance preparation - 2026-12-12
 
-Status: **prepared, native installation and installed acceptance NOT started**. The actual catalogue page requires developer-admin login confirmation. Root Terminal works (UID0); existing Commandr can still execute its early authenticated XML/CSP audit transport. Do not use that transport or root access to bypass the catalogue login requirement.
+## Execution update - 2026-12-13
+
+Bounded native installed batch now completed: **216 FPM checks /72cases across PHP82–85, eight icon-loading and eight native referral-field browser observations**. Three failed82requests retained/excluded: two adapter assumptions corrected; forced cart loader fails because stock Shopping parent is absent, explicitly outside accepted integration (#198). No production patch, registration/payment/award/adjustment POST or notification delivery. Final PHP82/siteclosed/resting guard passes;93existing tables/239schemas/708retainedpaths/pending25files checked. New two referral tables remain empty. Measured evidence **php-w15-referrals-installed-2026-12-13.json** and current handoff supersede the original preparation status below. Current guard is private referrals/preservation.php; additionally preserve new empty referral tables. Seven refreshed test windows complete; six old pre-login log rotation gaps explicitly not a continuous-history claim. See handoff for exact failures, native dashboard default initialization and metadata-only audit-hash reconciliations.
+
+The original preparation record follows unchanged apart from labeling it historical.
+
+Historical preparation status on December12: **prepared, native installation and installed acceptance NOT started**. The actual catalogue page requires developer-admin login confirmation. Root Terminal works (UID0); existing Commandr can still execute its early authenticated XML/CSP audit transport. Do not use that transport or root access to bypass the catalogue login requirement.
 
 Current Core audit branch c516b00ae234e10928cd8fd31191ce08c98448ba; Hub main/audit unchanged57c2fc1c475e42396f6d7dd390869a5d83a91c9a. Scratch and VPS were clean at those heads before this preparation. Read current #198/#199 and latest #36 on continuation. #199 remains closed for bounded source compatibility; #198 remains open for qualification/count/report/payment/privacy/lifecycle. #193 remains open by user instruction.
 
