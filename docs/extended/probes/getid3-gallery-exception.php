@@ -1,6 +1,10 @@
 <?php
 // CLI control: the real gallery function with a deliberately throwing parser.
 if (PHP_SAPI !== 'cli' || $argc !== 2) exit(2);
+if (!is_file($argv[1].'/sources_custom/getid3/getid3.php')) {
+    fwrite(STDERR, "The gallery exception control requires an installation with getID3.\n");
+    exit(2);
+}
 function get_file_base() { return $GLOBALS['argv'][1]; }
 function get_file_extension($name) { return pathinfo($name, PATHINFO_EXTENSION); }
 function in_safe_mode() { return false; }

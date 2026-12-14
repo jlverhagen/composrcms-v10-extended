@@ -2311,7 +2311,7 @@
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
       "current_evidence": "php-w15-status-2026-12-13.md",
-      "next_audit_step": "Alphabetical pass complete. W10 passed in four private copies. See current_evidence for #113, #168 and partial #152. Queue #76 and #261 for consolidated Core publication and authenticated retests. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
+      "next_audit_step": "Alphabetical pass complete. W10 passed in four private copies. See current_evidence for #113, #168 and partial #152. Alpha.30 authenticated #76 and #261 retests passed. Queue #274 for the next Core batch. Protect 33 pending uploads. Review #79 and #80. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2446,6 +2446,15 @@
     ]
   },
   "installed_candidate": {
+    "version": "2026.12.1-alpha.30",
+    "core_commit": "3470247a729677ced1719811f77f97899f366fed",
+    "upgrader_sha256": "c860a8a6ba7e84b12c9254d2fada33fd11f734d2f5beb55c2debc0beed92d3d8",
+    "evidence": "php-alpha30-acceptance-2026-12-14.md",
+    "post_upgrade_scope": "Authenticated Commandr and gallery WAV uploads on four PHP versions. Shared addons2.php updated beyond alpha.30 with dcfe81ec for #274. Signed getID3 installed.",
+    "runtime_restored": "8.2.36 fpm-fcgi",
+    "site_closed": true
+  },
+  "previous_installed_candidate_alpha27": {
     "version": "2026.12.1-alpha.27",
     "core_commit": "ac04d59b90f10d08468320ab11d02d0a7b150be8",
     "upgrader_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",
