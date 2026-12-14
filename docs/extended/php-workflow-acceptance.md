@@ -22,9 +22,9 @@ Prepared 2026-11-19 at source checkpoint `a20c4ed50570477cf8e6aac713a5e69e9fb3f0
 | W06 | [Uploads and GD](php-w05-w06-2026-12-14.md) | Pass | Pass | Pass | Pass |
 | W07 | [Search and indexing](php-w07-2026-12-14.md) | Pass | Pass | Pass | Pass |
 | W08 | [Scheduled tasks](php-w08-2026-12-14.md) | Pass | Pass | Pass | Pass |
-| W09 | Mail handling | Not run | Not run | Not run | Not run |
+| W09 | [Mail handling](php-w09-2026-12-14.md) | Pass | Pass | Pass | Pass |
 | W10 | [Addon lifecycle](php-w10-2026-12-14.md) | Pass (private) | Pass (private) | Pass (private) | Pass (private) |
-| W11 | Themes and caches | Not run | Not run | Not run | Fail |
+| W11 | [Themes and caches](php-w11-less-alpha25-2026-11-28.json) | Pass | Pass | Pass | Pass |
 | W12 | Integrity inventory | Not run | Not run | Not run | Not run |
 | W13 | Upgrade preservation | Not run | Not run | Not run | Not run |
 | W14 | Database behavior | Pass (bounded) | Pass (bounded) | Pass (bounded) | Pass (bounded) |
