@@ -86,10 +86,19 @@ $done = 0;
 $csvfile = fopen(get_custom_file_base() . '/data_custom/free_article_import__articles.csv', 'rt');
 fgetcsv($csvfile, 1024000, escape: '\\'); // Skip header row
 while (($r = fgetcsv($csvfile, 1024000, escape: '\\')) !== false) {
+    if ((count($r) == 1) && (trim($r[0] ?? '') === '')) {
+        continue;
+    }
+    // URL-only imports and articles without optional trailing columns are valid.
+    $r = array_pad($r, 8, '');
     $url = $r[1];
 
     if ($r[5] == '') {
         $parsed_url = parse_url($url);
+        if (empty($parsed_url['host'])) {
+            set_http_status_code('400');
+            warn_exit('An article URL with a host is required when the body is empty.');
+        }
         switch ($parsed_url['host']) {
             case 'ezinearticles.com':
                 $r = parse_ezinearticles($r);
@@ -101,12 +110,20 @@ while (($r = fgetcsv($csvfile, 1024000, escape: '\\')) !== false) {
                 $r = parse_articletrader($r);
                 break;
             default:
+                set_http_status_code('400');
                 warn_exit('No screen-scraping code written for articles on ' . $parsed_url['host']);
         }
     }
 
     if ((empty($r[0])) || (empty($r[2])) || (empty($r[3])) || (empty($r[5]))) {
+        set_http_status_code('400');
         warn_exit('Failed to get full data for ' . $url);
+    }
+
+    $time = ($r[4] == '') ? time() : strtotime($r[4]);
+    if ($time === false) {
+        set_http_status_code('400');
+        warn_exit('Invalid article date.');
     }
 
     $main_news_category = array_search($r[0], $categories_existing);
@@ -120,7 +137,6 @@ while (($r = fgetcsv($csvfile, 1024000, escape: '\\')) !== false) {
     }
     $author = trim($r[2]);
     $title = trim($r[3]);
-    $time = ($r[4] == '') ? time() : strtotime($r[4]);
     $r[5] = trim($r[5]);
     $r[5] = cms_preg_replace_safe('#.*<body[^<>]*>\s*#si', '', $r[5]);
     $r[5] = cms_preg_replace_safe('#\s*<h1[^<>]*>[^<>]*</h1>\s*#si', '', $r[5]);
@@ -150,25 +166,28 @@ function parse_ezinearticles($r)
 
     $matches = array();
     preg_match('#&id=(\d+)#s', $r[1], $matches);
+    if (!isset($matches[1])) {
+        return array();
+    }
     $id = $matches[1];
 
     $matches = array();
     preg_match('#Submitted On (.*)\.#Us', $f, $matches);
-    $date = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
+    $date = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
 
     $matches = array();
     cms_preg_match_safe('#<a href="[^"]*" rel="author" class="author-name" title="[^"]*">\s*(.*)\s*</a>#Us', $f, $matches);
-    $author = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
+    $author = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
 
     $matches = array();
     preg_match('#<h1>(.*)</h1>#Us', $f, $matches);
-    $title = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
+    $title = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
 
     $f = http_download_file_cached('http://ezinearticles.com/ezinepublisher/?id=' . urlencode($id), $r[1]);
 
     $matches = array();
     preg_match('#<textarea id="formatted-article" wrap="physical" style="width:98%;height:200px;" readonly>(.*)</textarea>#Us', $f, $matches);
-    $body = $matches[1];
+    $body = $matches[1] ?? '';
     $body = cms_preg_replace_safe('#.*<body[^<>]*>\s*#si', '', $body);
     $body = cms_preg_replace_safe('#\s*<h1[^<>]*>[^<>]*</h1>\s*#si', '', $body);
     $body = cms_preg_replace_safe('#\s*</body>\s*</html>#si', '', $body);
@@ -176,11 +195,11 @@ function parse_ezinearticles($r)
 
     $matches = array();
     preg_match('#<textarea rows="5" id="article-summary" cols="50" wrap="physical" readonly>(.*)</textarea>#Us', $f, $matches);
-    $summary = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
+    $summary = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
 
     $matches = array();
     preg_match('#<input type="text" id="article-keywords" size="75" value="([^"]*)" readonly>#Us', $f, $matches);
-    $keywords = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
+    $keywords = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
 
     return array(
         $r[0], // Category
@@ -204,39 +223,42 @@ function parse_articlesbase($r)
 
     $matches = array();
     preg_match('#-(\d+)\.html$#Us', $r[1], $matches);
+    if (!isset($matches[1])) {
+        return array();
+    }
     $id = $matches[1];
 
     $matches = array();
     preg_match('#<span class="date">(.*)</span>#Us', $f, $matches);
-    $date = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
+    $date = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
 
     $matches = array();
     if ((cms_preg_match_safe('#rel="author" itemprop="author">.*</a>\s*</strong>\s*<p>(.*) is #Us', $f, $matches) != 0) && (strlen($matches[1]) < 20)) {
-        $author = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
+        $author = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
     } else {
         preg_match('#rel="author" itemprop="author">(.*)</a>#Us', $f, $matches);
-        $author = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
+        $author = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
     }
 
     $matches = array();
     preg_match('#<h1 class="atitle" itemprop="name">(.*)</h1>#Us', $f, $matches);
-    $title = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
+    $title = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
 
     $f = http_download_file_cached('http://www.articlesbase.com/ezine/' . $id, $r[1], $cookies);
 
     $matches = array();
     preg_match('#<textarea id="ezine_html" onclick="\$\(this\).select\(\)">(.*)</textarea>#Us', $f, $matches);
-    $body = $matches[1];
+    $body = $matches[1] ?? '';
     $body = cms_preg_replace_safe('#\s*<h1[^<>]*>[^<>]*</h1>\s*#si', '', $body);
     $body = cms_preg_replace_safe('#^\s*<strong>Author: .*</strong><br />#U', '', $body);
 
     $matches = array();
     preg_match('#<textarea class="summary" id="ezine_summary">(.*)</textarea>#Us', $f, $matches);
-    $summary = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
+    $summary = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
 
     $matches = array();
     preg_match('#<input type="text" value="([^"]*)" />#Us', $f, $matches);
-    $keywords = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
+    $keywords = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
 
     return array(
         $r[0], // Category
@@ -256,22 +278,25 @@ function parse_articletrader($r)
 
     $matches = array();
     preg_match('#<a rel="nofollow" href=\'([^\']*)\'>Get Html Code</a>#Us', $f, $matches);
+    if (!isset($matches[1])) {
+        return array();
+    }
     $synd_url = $matches[1];
 
     $matches = array();
     cms_preg_match_safe("#<div style='font-size:80%;margin-top:0px'>Submitted by <a href='[^']*'>(.*)</a><br>\s*(.*)</div>#Us", $f, $matches);
-    $author = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
-    $date = html_entity_decode($matches[2], ENT_QUOTES, get_charset());
+    $author = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
+    $date = html_entity_decode($matches[2] ?? '', ENT_QUOTES, get_charset());
 
     $matches = array();
     preg_match('#<h1 style="margin-bottom:3px">(.*)</h1>#Us', $f, $matches);
-    $title = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
+    $title = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
 
     $f = http_download_file_cached('http://www.articletrader.com' . $synd_url, $r[1]);
 
     $matches = array();
     preg_match('#<textarea style="width:99%" rows=30>(.*)</textarea>#Us', $f, $matches);
-    $body = html_entity_decode($matches[1], ENT_QUOTES, get_charset());
+    $body = html_entity_decode($matches[1] ?? '', ENT_QUOTES, get_charset());
     $body = str_replace("\n", '<br />', $body);
 
     $summary = '';
