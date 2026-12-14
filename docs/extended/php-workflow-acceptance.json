@@ -258,32 +258,44 @@
       "caution": "Existing test checks privilege language strings; it does not establish authorization behavior.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w03-2026-12-14.md",
+          "diagnostics": "Clean private FPM runs. Expected HTTP 401 login responses for disallowed roles.",
+          "fixture_ids": [
+            "fresh-roles-82-quick-4",
+            "fresh-roles-82-manualextraction-4"
+          ],
+          "notes": "Guest, member and administrator read-only page access, identity and permission snapshots verified on both installer families."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w03-2026-12-14.md",
+          "diagnostics": "Clean private FPM runs. Expected HTTP 401 login responses for disallowed roles.",
+          "fixture_ids": [
+            "fresh-roles-83-quick-4",
+            "fresh-roles-83-manualextraction-4"
+          ],
+          "notes": "Guest, member and administrator read-only page access, identity and permission snapshots verified on both installer families."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w03-2026-12-14.md",
+          "diagnostics": "Clean private FPM runs. Expected HTTP 401 login responses for disallowed roles.",
+          "fixture_ids": [
+            "fresh-roles-84-quick-4",
+            "fresh-roles-84-manualextraction-4"
+          ],
+          "notes": "Guest, member and administrator read-only page access, identity and permission snapshots verified on both installer families."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w03-2026-12-14.md",
+          "diagnostics": "Clean private FPM runs. Expected HTTP 401 login responses for disallowed roles.",
+          "fixture_ids": [
+            "fresh-roles-85-quick-4",
+            "fresh-roles-85-manualextraction-4"
+          ],
+          "notes": "Guest, member and administrator read-only page access, identity and permission snapshots verified on both installer families."
         }
       }
     },
@@ -2341,7 +2353,7 @@
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
       "current_evidence": "php-w15-status-2026-12-13.md",
-      "next_audit_step": "Alphabetical pass complete. W10 passed in four private copies. See current_evidence for #113, #168 and partial #152. Alpha.30 authenticated #76 and #261 retests passed. Queue #274 for the next Core batch. Protect 33 pending uploads. See php-w15-blocks-2026-12-14.md for #78–80 acceptance. Retain shared fixtures. #80 remains functional follow-up. #152 private sessions and controllers passed with a simulated endpoint. Browser integration remains open. #166 passed private FastCGI streaming. Hold live export for #165. Check both quotas before new copies. See php-newsletter-fallback-2026-12-14.md for 220 private #266 checks. Browser fallback remains open. See php-upgrade-errorlog-2026-12-14.md for 192 private #269 cases. W01 passed on private corrected packages. Queue the version2.php null-feed guard alongside #274. Live FTP remains open. W02 passed in eight copies. Queue the permissions.php category cache fix. Next W03 private role checks. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
+      "next_audit_step": "Alphabetical pass complete. W10 passed in four private copies. See current_evidence for #113, #168 and partial #152. Alpha.30 authenticated #76 and #261 retests passed. Queue #274 for the next Core batch. Protect 33 pending uploads. See php-w15-blocks-2026-12-14.md for #78–80 acceptance. Retain shared fixtures. #80 remains functional follow-up. #152 private sessions and controllers passed with a simulated endpoint. Browser integration remains open. #166 passed private FastCGI streaming. Hold live export for #165. Check both quotas before new copies. See php-newsletter-fallback-2026-12-14.md for 220 private #266 checks. Browser fallback remains open. See php-upgrade-errorlog-2026-12-14.md for 192 private #269 cases. W01 passed on private corrected packages. Queue the version2.php null-feed guard alongside #274. Live FTP remains open. W02 passed in eight copies. Queue the permissions.php category cache fix. W03 passed eight role matrices. Next W04 dashboard and update checks. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",

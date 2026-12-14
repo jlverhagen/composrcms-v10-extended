@@ -16,7 +16,7 @@ Prepared 2026-11-19 at source checkpoint `a20c4ed50570477cf8e6aac713a5e69e9fb3f0
 |---|---|---|---|---|---|
 | W01 | [Fresh install](php-w01-2026-12-14.md) | Pass | Pass | Pass | Pass |
 | W02 | [Session and authentication](php-w02-2026-12-14.md) | Pass | Pass | Pass | Pass |
-| W03 | Permissions | Not run | Not run | Not run | Not run |
+| W03 | [Permissions](php-w03-2026-12-14.md) | Pass | Pass | Pass | Pass |
 | W04 | Admin Zone and update check | Not run | Not run | Not run | Not run |
 | W05 | Content and rendering | Pass | Not run | Not run | Not run |
 | W06 | Uploads and GD | Pass | Not run | Not run | Not run |
