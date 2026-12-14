@@ -209,32 +209,44 @@
       "caution": "Use dedicated test account and retain the administrator recovery session.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w02-2026-12-14.md",
+          "diagnostics": "Corrected private FPM matrix clean. Pre-fix PHP 8.5 null category-cache key reproduced separately.",
+          "fixture_ids": [
+            "session-82-quick-fixed",
+            "session-82-manualextraction-fixed"
+          ],
+          "notes": "Guest, failed login, confirmed login, redirects, logout and expiry verified in both private copies. Only the synthetic session timestamp was aged."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w02-2026-12-14.md",
+          "diagnostics": "Corrected private FPM matrix clean. Pre-fix PHP 8.5 null category-cache key reproduced separately.",
+          "fixture_ids": [
+            "session-83-quick-fixed",
+            "session-83-manualextraction-fixed"
+          ],
+          "notes": "Guest, failed login, confirmed login, redirects, logout and expiry verified in both private copies. Only the synthetic session timestamp was aged."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w02-2026-12-14.md",
+          "diagnostics": "Corrected private FPM matrix clean. Pre-fix PHP 8.5 null category-cache key reproduced separately.",
+          "fixture_ids": [
+            "session-84-quick-fixed",
+            "session-84-manualextraction-fixed"
+          ],
+          "notes": "Guest, failed login, confirmed login, redirects, logout and expiry verified in both private copies. Only the synthetic session timestamp was aged."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w02-2026-12-14.md",
+          "diagnostics": "Corrected private FPM matrix clean. Pre-fix PHP 8.5 null category-cache key reproduced separately.",
+          "fixture_ids": [
+            "session-85-quick-fixed",
+            "session-85-manualextraction-fixed"
+          ],
+          "notes": "Guest, failed login, confirmed login, redirects, logout and expiry verified in both private copies. Only the synthetic session timestamp was aged."
         }
       }
     },
@@ -2329,7 +2341,7 @@
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
       "current_evidence": "php-w15-status-2026-12-13.md",
-      "next_audit_step": "Alphabetical pass complete. W10 passed in four private copies. See current_evidence for #113, #168 and partial #152. Alpha.30 authenticated #76 and #261 retests passed. Queue #274 for the next Core batch. Protect 33 pending uploads. See php-w15-blocks-2026-12-14.md for #78–80 acceptance. Retain shared fixtures. #80 remains functional follow-up. #152 private sessions and controllers passed with a simulated endpoint. Browser integration remains open. #166 passed private FastCGI streaming. Hold live export for #165. Check both quotas before new copies. See php-newsletter-fallback-2026-12-14.md for 220 private #266 checks. Browser fallback remains open. See php-upgrade-errorlog-2026-12-14.md for 192 private #269 cases. W01 passed on private corrected packages. Queue the version2.php null-feed guard alongside #274. Live FTP remains open. Next W02 private session lifecycle. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
+      "next_audit_step": "Alphabetical pass complete. W10 passed in four private copies. See current_evidence for #113, #168 and partial #152. Alpha.30 authenticated #76 and #261 retests passed. Queue #274 for the next Core batch. Protect 33 pending uploads. See php-w15-blocks-2026-12-14.md for #78–80 acceptance. Retain shared fixtures. #80 remains functional follow-up. #152 private sessions and controllers passed with a simulated endpoint. Browser integration remains open. #166 passed private FastCGI streaming. Hold live export for #165. Check both quotas before new copies. See php-newsletter-fallback-2026-12-14.md for 220 private #266 checks. Browser fallback remains open. See php-upgrade-errorlog-2026-12-14.md for 192 private #269 cases. W01 passed on private corrected packages. Queue the version2.php null-feed guard alongside #274. Live FTP remains open. W02 passed in eight copies. Queue the permissions.php category cache fix. Next W03 private role checks. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
