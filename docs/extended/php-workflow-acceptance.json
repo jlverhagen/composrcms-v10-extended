@@ -1575,9 +1575,10 @@
           "installed": true,
           "source_files_changed": 0,
           "publication": "Three published payloads installed/source-matching; no production source/Hub/release changes.166 remains open for hardened live-export/transport acceptance alongside165.",
-          "limits": "212CMS-dependent owned-data FPMchecks/16privateexports,16realTARs32membersindependentlyverified,1032isolatedassertions/24cases/40syntaxpasses. Installed generator source namespace+exit exception; data/config/hook discovery/page roots/header/TAR path/inert setters are fixture boundaries. ActualCoreescaping/hookextractor/Comcodeparser/TARwriter; generatedprofilescompile/run. No liveexport/HTTPdownload/SetupWizardapplication. FakeAPIkeyincludedin12populatedprivateexports confirms165controlleddata, no live-secret disclosure.166/165/164remainopen. Initialhookformat and24missing-Core-helper CLIharnessfailuresretained;correctedmatrixpasses. SevenwatchedwindowsnoCMS/PHP/Apachegrowth,FPMlifecycleonly. PHP82restored/siteclosed/3cronspaused/timerinactive;data/guards preserved.",
+          "limits": "212CMS-dependent owned-data FPMchecks/16privateexports,16realTARs32membersindependentlyverified,1032isolatedassertions/24cases/40syntaxpasses. Installed generator source namespace+exit exception; data/config/hook discovery/page roots/header/TAR path/inert setters are fixture boundaries. ActualCoreescaping/hookextractor/Comcodeparser/TARwriter; generatedprofilescompile/run. December 8 covered file output. December 14 verified 16 native FastCGI attachments with synthetic data. No live export, browser download or Setup Wizard application. FakeAPIkeyincludedin12populatedprivateexports confirms165controlleddata, no live-secret disclosure.166/165/164remainopen. Initialhookformat and24missing-Core-helper CLIharnessfailuresretained;correctedmatrixpasses. SevenwatchedwindowsnoCMS/PHP/Apachegrowth,FPMlifecycleonly. PHP82restored/siteclosed/3cronspaused/timerinactive;data/guards preserved.",
           "installed_evidence": "php-w15-installprofile-generator-installed-2026-12-08.json",
-          "native_CMS_status": "212_CMS_dependent_owned_data_FPM_checks_not_live_export",
+          "native_CMS_status": "212_prior_checks_plus_16_synthetic_FastCGI_downloads_live_export_pending",
+          "stream_evidence": "php-w15-profile-stream-2026-12-14.md",
           "issue_remains_open": true
         },
         "iotds": {
@@ -2316,7 +2317,7 @@
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
       "current_evidence": "php-w15-status-2026-12-13.md",
-      "next_audit_step": "Alphabetical pass complete. W10 passed in four private copies. See current_evidence for #113, #168 and partial #152. Alpha.30 authenticated #76 and #261 retests passed. Queue #274 for the next Core batch. Protect 33 pending uploads. See php-w15-blocks-2026-12-14.md for #78–80 acceptance. Retain shared fixtures. #80 remains functional follow-up. #152 private sessions and controllers passed with a simulated endpoint. Browser integration remains open. Review synthetic-only #166. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
+      "next_audit_step": "Alphabetical pass complete. W10 passed in four private copies. See current_evidence for #113, #168 and partial #152. Alpha.30 authenticated #76 and #261 retests passed. Queue #274 for the next Core batch. Protect 33 pending uploads. See php-w15-blocks-2026-12-14.md for #78–80 acceptance. Retain shared fixtures. #80 remains functional follow-up. #152 private sessions and controllers passed with a simulated endpoint. Browser integration remains open. #166 passed private FastCGI streaming. Hold live export for #165. Check both quotas before new copies. Review #266 without delivery. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
