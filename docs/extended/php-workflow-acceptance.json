@@ -2292,7 +2292,8 @@
         }
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
-      "next_audit_step": "Continue member_filedumps installed acceptance. Member_comments175 remains open pending consolidated Core264 release/retest; lifecycle174 remains open. OverallW15/R05/R06/W16 incomplete.",
+      "current_evidence": "php-w15-status-2026-12-13.md",
+      "next_audit_step": "Alphabetical pass complete. Inspect remaining acceptance gates in current_evidence, including #261. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
