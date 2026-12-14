@@ -61,12 +61,19 @@ function do_user_import()
     require_code('cns_members_action2');
     require_code('cns_members');
 
-    global $USER_IMPORT_WANTED;
+    // Resolve column positions per file without overwriting the configured headings.
+    $USER_IMPORT_WANTED = $GLOBALS['USER_IMPORT_WANTED'];
     $header_row = fgetcsv($infile, 0, USER_IMPORT_DELIM, escape: '\\');
+    if (($header_row === false) || ($header_row === array(null))) {
+        fclose($infile);
+        return;
+    }
+    $required_columns = 0;
     foreach ($USER_IMPORT_WANTED as $local_key => $remote_key) {
         $remote_index = array_search($remote_key, $header_row);
         if ($remote_index !== false) {
             $USER_IMPORT_WANTED[$local_key] = $remote_index;
+            $required_columns = max($required_columns, $remote_index + 1);
         } else {
             fatal_exit('Could not find the ' . $remote_key . ' field.');
         }
@@ -81,6 +88,9 @@ function do_user_import()
     do {
         $row = fgetcsv($infile, 0, USER_IMPORT_DELIM, escape: '\\');
         if ($row !== false) {
+            if (count($row) < $required_columns) {
+                continue; // Never apply a partial member record
+            }
             // Match to ID
             $remote_match_key_value = $row[$USER_IMPORT_WANTED[USER_IMPORT_MATCH_KEY]];
             if ($remote_match_key_value == '') {
@@ -118,7 +128,7 @@ function do_user_import()
                         require_code('crypt');
                         $password = produce_salt();
                     }
-                    cns_make_member($username, $password, $email_address, $groups, $dob_day, $dob_month, $dob_year, $custom_fields, $timezone, $primary_group, 1, null, null, '', null, '', 0, 0, 1, '', $photo_url, '', 1, null, null, 1, 1, null, '', false, 'plain');
+                    cns_make_member($username, $password, $email_address, $groups, $dob_day, $dob_month, $dob_year, $custom_fields, $timezone, $primary_group, 1, null, null, '', null, '', 0, 0, 1, '', $photo_url ?? '', '', 1, null, null, 1, 1, null, '', false, 'plain');
                 }
             } else {
                 // Edit
