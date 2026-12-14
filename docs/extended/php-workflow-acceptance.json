@@ -2293,7 +2293,7 @@
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
       "current_evidence": "php-w15-status-2026-12-13.md",
-      "next_audit_step": "Alphabetical pass complete. Continue media #76 and W10 in private copies. See current_evidence for #113, #168 and partial #152. Queue #261 for consolidated Core publication and authenticated retest. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
+      "next_audit_step": "Alphabetical pass complete. Continue W10 in private copies. See current_evidence for #113, #168 and partial #152. Queue #76 and #261 for consolidated Core publication and authenticated retests. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
