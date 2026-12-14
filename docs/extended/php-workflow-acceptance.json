@@ -515,32 +515,56 @@
       "caution": "Select a task with bounded effects; do not run every cron hook indiscriminately.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": "Earlier preflight found the cron service active and inferred a five-minute test-site bridge schedule. A 2026-11-24 recheck did not substantiate that attribution; see the correction in php-workflow-acceptance.md. A disposable hook invoked twice via the web bridge with limit_hook recorded two runs; the hook and marker were removed and their absence verified. This confirms the selected web invocation, not the system schedule firing, failure reporting, diagnostics, or the complete W08 case. Admin Zone required session reconfirmation. Follow-up: system journal contains recent entries launching the site cron bridge; these establish launch, not completion. Optional Composr cron log was absent. Failure reporting remains untested. Isolated CLI harness using extracted bridge and stubbed dependencies: an intentionally thrown exception retained the simulated hook lock and skipped the finished marker on PHP 8.2, 8.3 and 8.5. Full CMS reporting and database persistence are unverified. Follow-up issue #61. On 2026-11-24 the site dashboard showed the scheduler setup task; crond was active, but the site's last_cron and start/finish marker timestamps were 2026-11-22 08:50:51 UTC. No explicit test-site document-root or domain bridge entry was found in the inspected system cron files, and recent bridge command log entries matched other paths. Indirect wrappers or systemd timers have not been ruled out. No full cron hook or schedule change was made; W08 remains not_run."
+          "status": "pass",
+          "evidence": "php-w08-2026-12-14.md",
+          "diagnostics": "Private FPM and CMS logs clean. Expected bridge exception caught in fixture. Empty FastCGI stderr.",
+          "fixture_ids": [
+            "W03Member",
+            "cns_members_recache",
+            "w08_reject",
+            "w08_throw",
+            "w08_other"
+          ],
+          "notes": "Queue, run, idle, repeat, failure message and restored baseline passed. Dispatch disabled. Bridge exception retained a lock on retry (#61). See historical scheduler observations in php-workflow-acceptance.md."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w08-2026-12-14.md",
+          "diagnostics": "Private FPM and CMS logs clean. Expected bridge exception caught in fixture. Empty FastCGI stderr.",
+          "fixture_ids": [
+            "W03Member",
+            "cns_members_recache",
+            "w08_reject",
+            "w08_throw",
+            "w08_other"
+          ],
+          "notes": "Queue, run, idle, repeat, failure message and restored baseline passed. Dispatch disabled. Bridge exception retained a lock on retry (#61). See historical scheduler observations in php-workflow-acceptance.md."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w08-2026-12-14.md",
+          "diagnostics": "Private FPM and CMS logs clean. Expected bridge exception caught in fixture. Empty FastCGI stderr.",
+          "fixture_ids": [
+            "W03Member",
+            "cns_members_recache",
+            "w08_reject",
+            "w08_throw",
+            "w08_other"
+          ],
+          "notes": "Queue, run, idle, repeat, failure message and restored baseline passed. Dispatch disabled. Bridge exception retained a lock on retry (#61). See historical scheduler observations in php-workflow-acceptance.md."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w08-2026-12-14.md",
+          "diagnostics": "Private FPM and CMS logs clean. Expected bridge exception caught in fixture. Empty FastCGI stderr.",
+          "fixture_ids": [
+            "W03Member",
+            "cns_members_recache",
+            "w08_reject",
+            "w08_throw",
+            "w08_other"
+          ],
+          "notes": "Queue, run, idle, repeat, failure message and restored baseline passed. Dispatch disabled. Bridge exception retained a lock on retry (#61). See historical scheduler observations in php-workflow-acceptance.md."
         }
       }
     },
@@ -2404,7 +2428,7 @@
       },
       "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
       "current_evidence": "php-w15-status-2026-12-13.md",
-      "next_audit_step": "Alphabetical pass complete. W10 passed in four private copies. See current_evidence for #113, #168 and partial #152. Alpha.30 authenticated #76 and #261 retests passed. Queue #274 for the next Core batch. Protect 33 pending uploads. See php-w15-blocks-2026-12-14.md for #78–80 acceptance. Retain shared fixtures. #80 remains functional follow-up. #152 private sessions and controllers passed with a simulated endpoint. Browser integration remains open. #166 passed private FastCGI streaming. Hold live export for #165. Check both quotas before new copies. See php-newsletter-fallback-2026-12-14.md for 220 private #266 checks. Browser fallback remains open. See php-upgrade-errorlog-2026-12-14.md for 192 private #269 cases. W01 passed on private corrected packages. Queue the version2.php null-feed guard alongside #274. Live FTP remains open. W02 passed in eight copies. Queue the permissions.php category cache fix. W03 passed eight role matrices. W04 passed. Queue tickets.php. Track external lookups in #275. W05 and W06 passed. W07 PHP checks passed. Keep F16 in #60. Next W08 bounded scheduled task. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
+      "next_audit_step": "Alphabetical pass complete. W10 passed in four private copies. See current_evidence for #113, #168 and partial #152. Alpha.30 authenticated #76 and #261 retests passed. Queue #274 for the next Core batch. Protect 33 pending uploads. See php-w15-blocks-2026-12-14.md for #78–80 acceptance. Retain shared fixtures. #80 remains functional follow-up. #152 private sessions and controllers passed with a simulated endpoint. Browser integration remains open. #166 passed private FastCGI streaming. Hold live export for #165. Check both quotas before new copies. See php-newsletter-fallback-2026-12-14.md for 220 private #266 checks. Browser fallback remains open. See php-upgrade-errorlog-2026-12-14.md for 192 private #269 cases. W01 passed on private corrected packages. Queue the version2.php null-feed guard alongside #274. Live FTP remains open. W02 passed in eight copies. Queue the permissions.php category cache fix. W03 passed eight role matrices. W04 passed. Queue tickets.php. Track external lookups in #275. W05 and W06 passed. W07 PHP checks passed. Keep F16 in #60. W08 passed. Keep bridge recovery in #61. Next W09 private mail handling. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
