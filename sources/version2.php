@@ -315,6 +315,10 @@ function is_php_version_supported($v)
 
     $matches = array();
 
+    if (!is_string($data)) {
+        return null;
+    }
+
     // Corruption?
     if (preg_match('#\$data\[\'(\d+)\.(\d+)\'] = \[#', $data, $matches) == 0) {
         return null;

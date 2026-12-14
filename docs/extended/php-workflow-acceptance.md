@@ -14,7 +14,7 @@ Prepared 2026-11-19 at source checkpoint `a20c4ed50570477cf8e6aac713a5e69e9fb3f0
 
 | ID | Workflow | PHP 8.2 | PHP 8.3 | PHP 8.4 | PHP 8.5 |
 |---|---|---|---|---|---|
-| W01 | Fresh install | Not run | Not run | Not run | Not run |
+| W01 | [Fresh install](php-w01-2026-12-14.md) | Pass | Pass | Pass | Pass |
 | W02 | Session and authentication | Not run | Not run | Not run | Not run |
 | W03 | Permissions | Not run | Not run | Not run | Not run |
 | W04 | Admin Zone and update check | Not run | Not run | Not run | Not run |
