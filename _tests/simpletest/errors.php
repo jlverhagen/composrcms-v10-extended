@@ -141,11 +141,13 @@ class SimpleErrorQueue {
      *    @access public
      */
     function tally() {
-        while (list($severity, $message, $file, $line) = $this->extract()) {
+        while (($error = $this->extract()) !== false) {
+            list($severity, $message, $file, $line) = $error;
             $severity = self::getSeverityAsString($severity);
             $this->_test->error($severity, $message, $file, $line);
         }
-        while (list($expected, $message) = $this->_extractExpectation()) {
+        while (($expectation = $this->_extractExpectation()) !== false) {
+            list($expected, $message) = $expectation;
             $this->_test->assert($expected, false, "%s -> Expected error not caught");
         }
     }

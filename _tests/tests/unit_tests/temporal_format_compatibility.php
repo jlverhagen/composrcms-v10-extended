@@ -68,7 +68,8 @@ class temporal_format_compatibility_test_set extends cms_test_case
                         if (nl_langinfo($settings[0]) === '') {
                             $locale_formats[] = $format;
                         } else {
-                            $this->assertTrue(_cms_strftime_linux($format, 0) === null, 'Locale-specific modifier must keep the fallback: ' . $locale . ' / ' . $format);
+                            // SimpleTest passes assertion messages through sprintf.
+                            $this->assertTrue(_cms_strftime_linux($format, 0) === null, str_replace('%', '%%', 'Locale-specific modifier must keep the fallback: ' . $locale . ' / ' . $format));
                         }
                     }
                 }
@@ -80,9 +81,9 @@ class temporal_format_compatibility_test_set extends cms_test_case
                             $legacy_format = str_replace(array('%e', '%l', '%o'), array('%-d', '%-I', date('S', $timestamp)), $format);
                             $expected = trim(@strftime($legacy_format, $timestamp));
                             $raw = _cms_strftime_linux($format, $timestamp);
-                            $this->assertTrue($raw !== null, 'Expected native replacement for ' . $locale . ' / ' . $format);
+                            $this->assertTrue($raw !== null, str_replace('%', '%%', 'Expected native replacement for ' . $locale . ' / ' . $format));
                             $actual = cms_strftime($format, $timestamp);
-                            $this->assertTrue($actual === $expected, $locale . ' / ' . $timezone . ' / ' . $timestamp . ' / ' . $format . ': ' . var_export(array($expected, $actual), true));
+                            $this->assertTrue($actual === $expected, str_replace('%', '%%', $locale . ' / ' . $timezone . ' / ' . $timestamp . ' / ' . $format . ': ' . var_export(array($expected, $actual), true)));
                         }
                     }
                 }
