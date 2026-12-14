@@ -163,16 +163,18 @@ function _get_local_video($row)
 
     $categories = array();
     $parent_id = $row['cat'];
-    while ($parent_id != '') {
-        array_push($categories, $parent_id);
-        if (array_key_exists($parent_id, $tree)) {
-            $parent_id = $tree[$parent_id];
-        } else {
-            $parent_id = $GLOBALS['SITE_DB']->query_select_value_if_there('galleries', 'parent_id', array('name' => $parent_id));
-            $tree[$parent_id] = $parent_id;
+    $seen = array();
+    while (($parent_id !== null) && ($parent_id !== '') && (!isset($seen[$parent_id]))) {
+        $seen[$parent_id] = true;
+        if (!array_key_exists($parent_id, $tree)) {
+            $tree[$parent_id] = $GLOBALS['SITE_DB']->query_select_value_if_there('galleries', 'parent_id', array('name' => $parent_id));
         }
+        $next = $tree[$parent_id];
+        if (($next !== null) && ($next !== '')) { // Skip missing galleries and the root
+            $categories[] = $parent_id;
+        }
+        $parent_id = $next;
     }
-    array_pop($categories); // We don't need root category on there
 
     $url = $row['url'];
     if (url_is_local($url)) {
