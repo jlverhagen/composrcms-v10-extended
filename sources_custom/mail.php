@@ -67,7 +67,8 @@ function mail_wrap($subject_line, $message_raw, $to_email = null, $to_name = nul
     if (method_exists($GLOBALS['FORUM_DRIVER'], 'get_member_from_email_address')) {
         if ($priority != 1 && $to_email !== null) {
             foreach ($to_email as $key => $email) {
-                if ($GLOBALS['FORUM_DRIVER']->is_banned($GLOBALS['FORUM_DRIVER']->get_member_from_email_address($email))) {
+                $recipient_id = $GLOBALS['FORUM_DRIVER']->get_member_from_email_address($email);
+                if (($recipient_id !== null) && $GLOBALS['FORUM_DRIVER']->is_banned($recipient_id)) {
                     unset($to_email[$key]);
                 }
 
