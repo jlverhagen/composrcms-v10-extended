@@ -1383,6 +1383,10 @@ function run_integrity_check($basic = false, $allow_merging = true, $unix_help =
         }
     }
     unset($hook_files);
+    // The distribution README is in the package manifest, outside addon ownership.
+    if (isset($master_data['README.md']) && is_file(get_file_base() . '/README.md') && !in_array('README.md', $files_to_check, true)) {
+        $files_to_check[] = 'README.md';
+    }
     sort($files_to_check);
     foreach ($files_to_check as $file) {
         if (($basic) && (time() - $_SERVER['REQUEST_TIME'] > 5)) {
