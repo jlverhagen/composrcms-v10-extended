@@ -80,7 +80,7 @@ $FORCE_INVISIBLE_GUEST = false;
 global $EXTERNAL_CALL;
 $EXTERNAL_CALL = false;
 
-$ua = $_SERVER['HTTP_USER_AGENT'];
+$ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
 $ipod = stripos($ua, 'iPod') !== false;
 $iphone = stripos($ua, 'iPhone') !== false;
 $ipad = stripos($ua, 'iPad') !== false;

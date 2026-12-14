@@ -32,6 +32,21 @@ function init__commandr()
 }
 
 /**
+ * Prepare the XML response before a command can flush the FPM headers.
+ * Reapply the policy at serialization if headers are still mutable.
+ */
+function commandr_xml_headers()
+{
+    if (headers_sent()) {
+        return;
+    }
+
+    header('Content-Type: text/xml; charset=' . get_charset());
+    header("Content-Security-Policy: default-src 'none'");
+    header('HTTP/1.0 200 Ok');
+}
+
+/**
  * Commandr entry script.
  */
 function commandr_script()
@@ -130,19 +145,28 @@ function commandr_script()
         } else {
             require_code('failure');
             set_throw_errors();
+            commandr_xml_headers();
+            $response_buffer_level = ob_get_level();
             try {
                 $temp = new Virtual_shell(trim($command));
                 $temp->output_xml();
             } catch (Exception $e) {
+                // A failed command can leave captured text before the XML declaration.
+                while (ob_get_level() > $response_buffer_level) {
+                    if ((ob_get_status()['flags'] & PHP_OUTPUT_HANDLER_REMOVABLE) == 0) {
+                        break;
+                    }
+                    if (!ob_end_clean()) {
+                        break;
+                    }
+                }
                 if (has_smart_quotes($command)) {
                     $_stderr = do_lang('EVAL_ERROR') . do_lang('EVAL_ERROR_QUOTE_ISSUE');
                 } else {
                     $_stderr = do_lang('EVAL_ERROR');
                 }
 
-                @header('HTTP/1.0 200 Ok');
-                @header('Content-Type: text/xml; charset=' . get_charset());
-                header("Content-Security-Policy: default-src 'none'"); // Don't allow special execution via a vector of namespace-injected HTML
+                commandr_xml_headers();
                 $output = '<' . '?xml version="1.0" encoding="' . get_charset() . '" ?' . '>
                     <response>
                         <result>
@@ -278,9 +302,7 @@ class Virtual_shell
             return false;
         }
 
-        header('Content-Type: text/xml');
-        header("Content-Security-Policy: default-src 'none'"); // Don't allow special execution via a vector of namespace-injected HTML
-        header('HTTP/1.0 200 Ok');
+        commandr_xml_headers();
 
         if (is_object($this->output[STREAM_STDCOMMAND])) {
             $this->output[STREAM_STDCOMMAND] = $this->output[STREAM_STDCOMMAND]->evaluate();
@@ -1303,7 +1325,7 @@ class Virtual_shell
             // Save settings...
 
             $cookie_size = strlen(serialize($_COOKIE));
-            if ($cookie_size < 4096) { // Be careful, large cookies can block Apache requests
+            if ((!headers_sent()) && ($cookie_size < 4096)) { // Be careful, large cookies can block Apache requests
                 // Variables
                 $commandr_env_neglect = array('SITE_DB', 'FORUM_DB', 'FORUM_DRIVER', 'GLOBALS', '_SERVER', '_COOKIE', '_GET', '_POST', '_ENV', '_FILES', '_REQUEST', '_SESSION', 'this', 'php_errormsg');
                 $commandr_env_after = get_defined_vars();
@@ -1334,7 +1356,7 @@ class Virtual_shell
 
 
                 // ^ We use base64 encoding to work around inane modsecurity restrictions. We can't always work around modsecurity (GET/POST encoding would be too messy), but for cookies it is an easy win
-            } else {
+            } elseif (!headers_sent()) {
                 cms_eatcookie('commandr_state');
             }
         } else {

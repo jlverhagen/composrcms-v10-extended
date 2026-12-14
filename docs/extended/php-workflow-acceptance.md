@@ -23,7 +23,7 @@ Prepared 2026-11-19 at source checkpoint `a20c4ed50570477cf8e6aac713a5e69e9fb3f0
 | W07 | Search and indexing | Not run | Not run | Not run | Not run |
 | W08 | Scheduled tasks | Not run | Not run | Not run | Not run |
 | W09 | Mail handling | Not run | Not run | Not run | Not run |
-| W10 | Addon lifecycle | Fail | Not run | Not run | Not run |
+| W10 | [Addon lifecycle](php-w10-2026-12-14.md) | Pass (private) | Pass (private) | Pass (private) | Pass (private) |
 | W11 | Themes and caches | Not run | Not run | Not run | Fail |
 | W12 | Integrity inventory | Not run | Not run | Not run | Not run |
 | W13 | Upgrade preservation | Not run | Not run | Not run | Not run |

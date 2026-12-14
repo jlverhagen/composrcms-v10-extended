@@ -1,0 +1,1936 @@
+{
+  "end_epoch": 1797090407.2245529,
+  "before_backup_bytes": 3845307,
+  "after_backup_bytes": 3850336,
+  "independent_sql": {
+    "before_tables": 237,
+    "after_tables": 237,
+    "added_tables": [],
+    "removed_tables": [],
+    "changed_schema": [],
+    "tables": {
+      "bookable": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_blacked_for": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_codes": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "bookable_supplement_for": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "booking_supplement": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_events": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_interests": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_jobs": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_reminders": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "calendar_types": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_cat_treecache": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_categories": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_childcountcache": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_float": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_integer": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_long_trans": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_efv_short_trans": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entries": {
+        "before_rows": 9,
+        "after_rows": 9,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_entry_linkage": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogue_fields": {
+        "before_rows": 28,
+        "after_rows": 28,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "catalogues": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ce_fulltext_index": {
+        "before_rows": 16,
+        "after_rows": 16,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chargelog": {
+        "before_rows": 12,
+        "after_rows": 12,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "chat_friends": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "config": {
+        "before_rows": 418,
+        "after_rows": 418,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta": {
+        "before_rows": 1677,
+        "after_rows": 1677,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "db_meta_indices": {
+        "before_rows": 495,
+        "after_rows": 495,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_consumed": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "digestives_tin": {
+        "before_rows": 15,
+        "after_rows": 15,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_downloads": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "download_logging": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forum_groupings": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_forums": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_group_members": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_groups": {
+        "before_rows": 11,
+        "after_rows": 11,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_member_custom_fields": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_posts": {
+        "before_rows": 44,
+        "after_rows": 44,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_topics": {
+        "before_rows": 13,
+        "after_rows": 13,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "filedump": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "ft_index_commonality": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "gifts": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_category_access": {
+        "before_rows": 395,
+        "after_rows": 395,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_points": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_privileges": {
+        "before_rows": 564,
+        "after_rows": 564,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "iotd": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "member_category_access": {
+        "before_rows": 6,
+        "after_rows": 6,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_diseases": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_gifts": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "members_mentors": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_archive": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_drip_send": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_periodic": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribe": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletter_subscribers": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "newsletters": {
+        "before_rows": 1,
+        "after_rows": 1,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "notifications_enabled": {
+        "before_rows": 106,
+        "after_rows": 106,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "prices": {
+        "before_rows": 5,
+        "after_rows": 5,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "privilege_list": {
+        "before_rows": 180,
+        "after_rows": 180,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entries": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_entry_answer": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_member_last_visit": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_question_answers": {
+        "before_rows": 8,
+        "after_rows": 8,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_questions": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quiz_winner": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "quizzes": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "rating": {
+        "before_rows": 3,
+        "after_rows": 3,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "review_supplement": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_1209_content": {
+        "before_rows": 2,
+        "after_rows": 2,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "w15_nu_fulltext_index": {
+        "before_rows": 4,
+        "after_rows": 4,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "incoming_uploads": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "logged_mail_messages": {
+        "before_rows": 77,
+        "after_rows": 77,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "task_queue": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "post_tokens": {
+        "before_rows": 13238,
+        "after_rows": 13270,
+        "added_keys": 32,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "autosave": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_zone_access": {
+        "before_rows": 60,
+        "after_rows": 60,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "member_zone_access": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "group_page_access": {
+        "before_rows": 70,
+        "after_rows": 70,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "member_page_access": {
+        "before_rows": 0,
+        "after_rows": 0,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      },
+      "f_custom_fields": {
+        "before_rows": 34,
+        "after_rows": 34,
+        "added_keys": 0,
+        "removed_keys": 0,
+        "changed_fields": []
+      }
+    },
+    "subscriber_counter": {
+      "before": 75,
+      "after": 75,
+      "reset": false
+    }
+  },
+  "native": {
+    "82": {
+      "unknown": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "unknown",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      },
+      "empty": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "empty",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      },
+      "member": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "member",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true,
+          "native_token_unused_authorization_precedes_csrf": true,
+          "native_strict_su_target": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      },
+      "guest": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "guest",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true,
+          "native_token_unused_authorization_precedes_csrf": true,
+          "native_strict_su_target": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      }
+    },
+    "83": {
+      "unknown": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "unknown",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      },
+      "empty": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "empty",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      },
+      "member": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "member",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true,
+          "native_token_unused_authorization_precedes_csrf": true,
+          "native_strict_su_target": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      },
+      "guest": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "guest",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true,
+          "native_token_unused_authorization_precedes_csrf": true,
+          "native_strict_su_target": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      }
+    },
+    "84": {
+      "unknown": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "unknown",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      },
+      "empty": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "empty",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      },
+      "member": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "member",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true,
+          "native_token_unused_authorization_precedes_csrf": true,
+          "native_strict_su_target": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      },
+      "guest": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "guest",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true,
+          "native_token_unused_authorization_precedes_csrf": true,
+          "native_strict_su_target": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      }
+    },
+    "85": {
+      "unknown": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "unknown",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      },
+      "empty": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "empty",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      },
+      "member": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "member",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true,
+          "native_token_unused_authorization_precedes_csrf": true,
+          "native_strict_su_target": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      },
+      "guest": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "phase": "case",
+        "case": "guest",
+        "checks": {
+          "native_fpm": true,
+          "full76_preservation": true,
+          "installed_alpha29": true,
+          "native_source_sources/global2.php": true,
+          "native_source_sources/site.php": true,
+          "native_source_sources/users.php": true,
+          "native_source_sources/users_inactive_occasionals.php": true,
+          "native_source_sources/permissions.php": true,
+          "native_source_sources/failure.php": true,
+          "native_source_sources/csrf_filter.php": true,
+          "native_source_sources/form_templates.php": true,
+          "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+          "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+          "owned_member_denied_adminzone": true,
+          "owned_inactive_no_email": true,
+          "guest_denied_adminzone": true,
+          "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+          "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+          "six_complete_tables_unchanged": true,
+          "known_case": true,
+          "one_case_confirmation": true,
+          "one_owned_form": true,
+          "form_runtime_native_csrf": true,
+          "rejected_before_startup_tripwire": true,
+          "native_token_unused_authorization_precedes_csrf": true,
+          "native_strict_su_target": true
+        },
+        "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+      }
+    }
+  },
+  "forms": {
+    "82": {
+      "unknown": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "case": "unknown",
+        "native_csrf_active": true,
+        "token_mode": "unknown",
+        "target_strict_su": false,
+        "expected_actor": "administrator",
+        "alternate_owned_form": true
+      },
+      "empty": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "case": "empty",
+        "native_csrf_active": true,
+        "token_mode": "empty",
+        "target_strict_su": false,
+        "expected_actor": "administrator",
+        "alternate_owned_form": true
+      },
+      "member": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "case": "member",
+        "native_csrf_active": true,
+        "token_mode": "native_generated_admin_token",
+        "target_strict_su": true,
+        "expected_actor": "w15_bankr_1205",
+        "alternate_owned_form": true
+      },
+      "guest": {
+        "php": "8.2.36",
+        "sapi": "fpm-fcgi",
+        "case": "guest",
+        "native_csrf_active": true,
+        "token_mode": "native_generated_admin_token",
+        "target_strict_su": true,
+        "expected_actor": "Guest",
+        "alternate_owned_form": true
+      }
+    },
+    "83": {
+      "unknown": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "case": "unknown",
+        "native_csrf_active": true,
+        "token_mode": "unknown",
+        "target_strict_su": false,
+        "expected_actor": "administrator",
+        "alternate_owned_form": true
+      },
+      "empty": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "case": "empty",
+        "native_csrf_active": true,
+        "token_mode": "empty",
+        "target_strict_su": false,
+        "expected_actor": "administrator",
+        "alternate_owned_form": true
+      },
+      "member": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "case": "member",
+        "native_csrf_active": true,
+        "token_mode": "native_generated_admin_token",
+        "target_strict_su": true,
+        "expected_actor": "w15_bankr_1205",
+        "alternate_owned_form": true
+      },
+      "guest": {
+        "php": "8.3.37",
+        "sapi": "fpm-fcgi",
+        "case": "guest",
+        "native_csrf_active": true,
+        "token_mode": "native_generated_admin_token",
+        "target_strict_su": true,
+        "expected_actor": "Guest",
+        "alternate_owned_form": true
+      }
+    },
+    "84": {
+      "unknown": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "case": "unknown",
+        "native_csrf_active": true,
+        "token_mode": "unknown",
+        "target_strict_su": false,
+        "expected_actor": "administrator",
+        "alternate_owned_form": true
+      },
+      "empty": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "case": "empty",
+        "native_csrf_active": true,
+        "token_mode": "empty",
+        "target_strict_su": false,
+        "expected_actor": "administrator",
+        "alternate_owned_form": true
+      },
+      "member": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "case": "member",
+        "native_csrf_active": true,
+        "token_mode": "native_generated_admin_token",
+        "target_strict_su": true,
+        "expected_actor": "w15_bankr_1205",
+        "alternate_owned_form": true
+      },
+      "guest": {
+        "php": "8.4.28",
+        "sapi": "fpm-fcgi",
+        "case": "guest",
+        "native_csrf_active": true,
+        "token_mode": "native_generated_admin_token",
+        "target_strict_su": true,
+        "expected_actor": "Guest",
+        "alternate_owned_form": true
+      }
+    },
+    "85": {
+      "unknown": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "case": "unknown",
+        "native_csrf_active": true,
+        "token_mode": "unknown",
+        "target_strict_su": false,
+        "expected_actor": "administrator",
+        "alternate_owned_form": true
+      },
+      "empty": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "case": "empty",
+        "native_csrf_active": true,
+        "token_mode": "empty",
+        "target_strict_su": false,
+        "expected_actor": "administrator",
+        "alternate_owned_form": true
+      },
+      "member": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "case": "member",
+        "native_csrf_active": true,
+        "token_mode": "native_generated_admin_token",
+        "target_strict_su": true,
+        "expected_actor": "w15_bankr_1205",
+        "alternate_owned_form": true
+      },
+      "guest": {
+        "php": "8.5.13",
+        "sapi": "fpm-fcgi",
+        "case": "guest",
+        "native_csrf_active": true,
+        "token_mode": "native_generated_admin_token",
+        "target_strict_su": true,
+        "expected_actor": "Guest",
+        "alternate_owned_form": true
+      }
+    }
+  },
+  "failed_reports": [],
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "complete": true,
+      "start_inode": 208225,
+      "end_inode": 208225,
+      "start_offset": 19454,
+      "end_offset": 19454,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/php_log": {
+      "complete": true,
+      "start_inode": 68163720,
+      "end_inode": 68163720,
+      "start_offset": 0,
+      "end_offset": 0,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/home/composr/logs/error_log": {
+      "complete": true,
+      "start_inode": 201655181,
+      "end_inode": 201655181,
+      "start_offset": 56115,
+      "end_offset": 56115,
+      "bytes": 0,
+      "lines": 0,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php82/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 72298093,
+      "end_inode": 72298093,
+      "start_offset": 41371,
+      "end_offset": 41939,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php83/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 203334401,
+      "end_inode": 203334401,
+      "start_offset": 40526,
+      "end_offset": 41094,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php84/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 1557132,
+      "end_inode": 1557132,
+      "start_offset": 38966,
+      "end_offset": 39534,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    },
+    "/var/opt/remi/php85/log/php-fpm/error.log": {
+      "complete": true,
+      "start_inode": 135048874,
+      "end_inode": 135048874,
+      "start_offset": 38396,
+      "end_offset": 38964,
+      "bytes": 568,
+      "lines": 10,
+      "php_diagnostic_lines": 0,
+      "apache_codes": []
+    }
+  },
+  "syntax": {
+    "82": {
+      "checks": 4,
+      "failures": 0
+    },
+    "83": {
+      "checks": 4,
+      "failures": 0
+    },
+    "84": {
+      "checks": 4,
+      "failures": 0
+    },
+    "85": {
+      "checks": 4,
+      "failures": 0
+    }
+  },
+  "normal_transient_token_expiry": {
+    "removed_rows": 0,
+    "maximum_age_hours": 1680,
+    "all_removed_expired_by_end": true,
+    "restored": false
+  },
+  "browser": [
+    {
+      "php": "8.2.36",
+      "mode": "unknown",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=unknown",
+        "csrf_count": 1,
+        "csrf_empty": false,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n An error has occurred\nAn error has occurred\nA POST request was made with a non-recognised security token; this has been blocked as it represents a security threat.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=unknown"
+    },
+    {
+      "php": "8.2.36",
+      "mode": "empty",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=empty",
+        "csrf_count": 1,
+        "csrf_empty": true,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n An error has occurred\nAn error has occurred\nA POST request was made with a non-recognised security token; this has been blocked as it represents a security threat.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=empty"
+    },
+    {
+      "php": "8.2.36",
+      "mode": "member",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=member&keep_su=w15_bankr_1205&keep_su_strict=1",
+        "csrf_count": 1,
+        "csrf_empty": false,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": "“w15_bankr_1205” does not have access to the zone adminzone.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=member&keep_su=w15_bankr_1205&keep_su_strict=1"
+    },
+    {
+      "php": "8.2.36",
+      "mode": "guest",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=guest&keep_su=Guest&keep_su_strict=1",
+        "csrf_count": 1,
+        "csrf_empty": false,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": "“Guest” does not have access to the zone adminzone.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=guest&keep_su=Guest&keep_su_strict=1"
+    },
+    {
+      "php": "8.3.37",
+      "mode": "unknown",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=unknown",
+        "csrf_count": 1,
+        "csrf_empty": false,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n An error has occurred\nAn error has occurred\nA POST request was made with a non-recognised security token; this has been blocked as it represents a security threat.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=unknown"
+    },
+    {
+      "php": "8.3.37",
+      "mode": "empty",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=empty",
+        "csrf_count": 1,
+        "csrf_empty": true,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n An error has occurred\nAn error has occurred\nA POST request was made with a non-recognised security token; this has been blocked as it represents a security threat.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=empty"
+    },
+    {
+      "php": "8.3.37",
+      "mode": "member",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=member&keep_su=w15_bankr_1205&keep_su_strict=1",
+        "csrf_count": 1,
+        "csrf_empty": false,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": "“w15_bankr_1205” does not have access to the zone adminzone.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=member&keep_su=w15_bankr_1205&keep_su_strict=1"
+    },
+    {
+      "php": "8.3.37",
+      "mode": "guest",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=guest&keep_su=Guest&keep_su_strict=1",
+        "csrf_count": 1,
+        "csrf_empty": false,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": "“Guest” does not have access to the zone adminzone.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=guest&keep_su=Guest&keep_su_strict=1"
+    },
+    {
+      "php": "8.4.28",
+      "mode": "unknown",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=unknown",
+        "csrf_count": 1,
+        "csrf_empty": false,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n An error has occurred\nAn error has occurred\nA POST request was made with a non-recognised security token; this has been blocked as it represents a security threat.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=unknown"
+    },
+    {
+      "php": "8.4.28",
+      "mode": "empty",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=empty",
+        "csrf_count": 1,
+        "csrf_empty": true,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n An error has occurred\nAn error has occurred\nA POST request was made with a non-recognised security token; this has been blocked as it represents a security threat.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=empty"
+    },
+    {
+      "php": "8.4.28",
+      "mode": "member",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=member&keep_su=w15_bankr_1205&keep_su_strict=1",
+        "csrf_count": 1,
+        "csrf_empty": false,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": "“w15_bankr_1205” does not have access to the zone adminzone.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=member&keep_su=w15_bankr_1205&keep_su_strict=1"
+    },
+    {
+      "php": "8.4.28",
+      "mode": "guest",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=guest&keep_su=Guest&keep_su_strict=1",
+        "csrf_count": 1,
+        "csrf_empty": false,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": "“Guest” does not have access to the zone adminzone.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=guest&keep_su=Guest&keep_su_strict=1"
+    },
+    {
+      "php": "8.5.13",
+      "mode": "unknown",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=unknown",
+        "csrf_count": 1,
+        "csrf_empty": false,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n An error has occurred\nAn error has occurred\nA POST request was made with a non-recognised security token; this has been blocked as it represents a security threat.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=unknown"
+    },
+    {
+      "php": "8.5.13",
+      "mode": "empty",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=empty",
+        "csrf_count": 1,
+        "csrf_empty": true,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": " Home\n→\n Admin Zone\n→\n Tools\n→\n An error has occurred\nAn error has occurred\nA POST request was made with a non-recognised security token; this has been blocked as it represents a security threat.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=empty"
+    },
+    {
+      "php": "8.5.13",
+      "mode": "member",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=member&keep_su=w15_bankr_1205&keep_su_strict=1",
+        "csrf_count": 1,
+        "csrf_empty": false,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": "“w15_bankr_1205” does not have access to the zone adminzone.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=member&keep_su=w15_bankr_1205&keep_su_strict=1"
+    },
+    {
+      "php": "8.5.13",
+      "mode": "guest",
+      "form": {
+        "action": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=guest&keep_su=Guest&keep_su_strict=1",
+        "csrf_count": 1,
+        "csrf_empty": false,
+        "encoding": "multipart/form-data"
+      },
+      "submitted": true,
+      "native_denial": true,
+      "response": "“Guest” does not have access to the zone adminzone.",
+      "url": "https://composr.duckdns.org/adminzone/index.php?page=admin-newsletter&type=import_subscribers&lang=EN&keep_debug_tasks=1&keep_w15_negative_audit=1212&keep_w15_negative_case=guest&keep_su=Guest&keep_su_strict=1"
+    }
+  ],
+  "cron_journal_lines": 0,
+  "retained_fixtures": {
+    "adminzone/pages/comcode_custom/EN/w15_browser_detect_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_product_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_power_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_calculatr_guard_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_main_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_charity_side_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_columns_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_flip_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_whitelist_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_tutorials_1206.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_crossword_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_custom_ratings_1207_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_directory_private_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_carousel_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_followup_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_missing_1207.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_ebay_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php82.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php83.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php84.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_media_preview_php85.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_1209.txt": true,
+    "adminzone/pages/comcode_custom/EN/w15_mediaelement_events_1209.txt": true,
+    "adminzone/pages/minimodules_custom/w15_ad_success_probe.php": true,
+    "data_custom/w15_carousel_1207/file.txt": true,
+    "data_custom/w15_carousel_1207/index.html": true,
+    "data_custom/w15_carousel_1207/first.png": true,
+    "data_custom/w15_carousel_1207/second.png": true,
+    "data_custom/w15_meta_toolkit_1209/first.php": true,
+    "data_custom/w15_meta_toolkit_1209/ignored.txt": true,
+    "data_custom/w15_meta_toolkit_1209/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/.htaccess": true,
+    "data_custom/w15_meta_toolkit_1209/nested/second.php": true,
+    "data_custom/w15_meta_toolkit_1209/nested/index.html": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/hidden.php": true,
+    "data_custom/w15_meta_toolkit_1209/custom_skip/index.html": true,
+    "imports/addons/w15_ad_success_1128.tar": true,
+    "imports/addons/w15_activity_feed_1128.tar": true,
+    "pages/comcode_custom/EN/w15_tag_cloud.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters.txt": true,
+    "pages/comcode_custom/EN/w15_tag_permissions_compare.txt": true,
+    "pages/comcode_custom/EN/w15_top_posters_max.txt": true,
+    "pages/comcode_custom/EN/w15_directory_public_1207.txt": true,
+    "pages/comcode_custom/EN/w15_idolisr_1208.txt": true,
+    "pages/comcode_custom/EN/w15_iotds_1208.txt": true,
+    "pages/comcode_custom/EN/w15_jestr_1208.txt": true,
+    "pages/comcode_custom/ES/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_1208.txt": true,
+    "pages/comcode_custom/TA/w15_languages_ta_1208.txt": true,
+    "uploads/filedump/w15_bankr_1205/file2.txt": true,
+    "uploads/filedump/w15_bankr_1205/file10 & notes.txt": true,
+    "uploads/filedump/w15_bankr_1205/index.html": true,
+    "uploads/filedump/w15_bankr_1205/.htaccess": true,
+    "uploads/filedump/w15_bankr_1205/nested/report #?.txt": true,
+    "uploads/filedump/w15_bankr_1205/nested/index.html": true,
+    "uploads/filedump/w15_bankr_1205/nested/.htaccess": true,
+    "uploads/website_specific/w15_mediaelement_1209/blue.webm": true,
+    "uploads/website_specific/w15_mediaelement_1209/poster.png": true,
+    "uploads/website_specific/w15_mediaelement_1209/silence.mp3": true,
+    "uploads/iotds_addon/w15_iotds_1208.png": true,
+    "w15_directory_protect_1207/public0.txt": true,
+    "w15_directory_protect_1207/public1.txt": true,
+    "w15_directory_protect_1207/public2.txt": true,
+    "w15_directory_protect_1207/public3.txt": true,
+    "w15_directory_protect_1207/public4.txt": true,
+    "w15_directory_protect_1207/public5.txt": true,
+    "w15_directory_protect_1207/clip.bin": true,
+    "w15_directory_protect_1207/private.txt": true,
+    "w15_directory_protect_1207/orphan.txt": true,
+    "w15_directory_protect_1207/.htaccess": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php82.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php83.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php84.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/owned-php85.csv": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/index.html": true,
+    "uploads/website_specific/w15_newsletter_upload_1210/.htaccess": true,
+    "adminzone/pages/minimodules_custom/w15_newsletter_upload_1210.php": true,
+    "uploads/incoming/6b1b98bcb06f95.06096294.bin": true,
+    "uploads/incoming/6b1b99afd7b335.88488458.bin": true,
+    "uploads/incoming/6b1b99eb4f1097.50992993.bin": true,
+    "uploads/incoming/6b1b9a4dec77c2.89672800.bin": true,
+    "uploads/incoming/6b09be7b6ef2f8.12518447.bin": true,
+    "uploads/incoming/6b09c0867a2835.30321133.bin": true,
+    "uploads/incoming/6b09be09524aa0.86305524.bin": true,
+    "uploads/incoming/6b09be4a9dd944.32500999.bin": true,
+    "uploads/incoming/6b09c057ab60d8.34016887.bin": true,
+    "uploads/incoming/6b09bdcf4491c2.93415300.bin": true,
+    "uploads/incoming/6b09c0256e2288.13256193.bin": true,
+    "uploads/incoming/6b09bfeaed8278.94958911.bin": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-82-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-82-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-83-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-83-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-84-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-84-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-85-text.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/preview-85-html.csv": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/index.html": true,
+    "uploads/website_specific/w15_newsletter_preview_1211/.htaccess": true,
+    "adminzone/pages/minimodules_custom/w15_newsletter_preview_1211.php": true,
+    "uploads/incoming/6b1baeea0c8405.71854994.bin": true,
+    "uploads/incoming/6b1bac9a6442c1.34682178.bin": true,
+    "uploads/incoming/6b1bae08181fd1.06221389.bin": true,
+    "uploads/incoming/6b1bae4f6f1642.00258586.bin": true,
+    "uploads/incoming/6b1baef020f020.66835444.bin": true,
+    "uploads/incoming/6b1bae486b8a56.55609545.bin": true,
+    "uploads/incoming/6b1bae92c91f05.65943889.bin": true,
+    "uploads/incoming/6b1bac68306503.61410348.bin": true,
+    "uploads/incoming/6b1bae98e0e185.25873028.bin": true,
+    "sources_custom/hooks/modules/admin_newsletter/.htaccess": true,
+    "sources_custom/hooks/modules/admin_newsletter/index.html": true,
+    "uploads/website_specific/w15_newsletter_route_1211/route-82.csv": true,
+    "uploads/website_specific/w15_newsletter_route_1211/route-83.csv": true,
+    "uploads/website_specific/w15_newsletter_route_1211/route-84.csv": true,
+    "uploads/website_specific/w15_newsletter_route_1211/route-85.csv": true,
+    "uploads/website_specific/w15_newsletter_route_1211/index.html": true,
+    "uploads/website_specific/w15_newsletter_route_1211/.htaccess": true,
+    "sources_custom/hooks/systems/startup/w15_newsletter_route_1211.php": true,
+    "uploads/incoming/6b1c7c4ab8c410.83953951.bin": true,
+    "uploads/incoming/6b1c7d118ba690.80098846.bin": true,
+    "uploads/incoming/6b1c7ba25f0728.52156632.bin": true,
+    "uploads/incoming/6b1c7cd0aafae8.73014310.bin": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/multipart-82.csv": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/multipart-83.csv": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/multipart-84.csv": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/multipart-85.csv": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/index.html": true,
+    "uploads/website_specific/w15_newsletter_multipart_1212/.htaccess": true,
+    "sources_custom/hooks/systems/startup/w15_newsletter_multipart_1212.php": true,
+    "sources_custom/hooks/systems/startup/w15_newsletter_negative_1212.php": true
+  },
+  "retained_manifest_count": 142,
+  "original_pending_files": {
+    "uploads/incoming/6b1bae98e0e185.25873028.bin": true,
+    "uploads/incoming/6b1baef020f020.66835444.bin": true,
+    "uploads/incoming/6b1baeea0c8405.71854994.bin": true,
+    "uploads/incoming/6b1bae4f6f1642.00258586.bin": true,
+    "uploads/incoming/6b1bae92c91f05.65943889.bin": true,
+    "uploads/incoming/6b1b9a4dec77c2.89672800.bin": true,
+    "uploads/incoming/6b1b99eb4f1097.50992993.bin": true,
+    "uploads/incoming/6b1b99afd7b335.88488458.bin": true,
+    "uploads/incoming/6b1b98bcb06f95.06096294.bin": true,
+    "uploads/incoming/6b1bae486b8a56.55609545.bin": true,
+    "uploads/incoming/6b1bae08181fd1.06221389.bin": true,
+    "uploads/incoming/6b1bac9a6442c1.34682178.bin": true,
+    "uploads/incoming/6b1bac68306503.61410348.bin": true,
+    "uploads/incoming/6b09c0867a2835.30321133.bin": true,
+    "uploads/incoming/6b09be4a9dd944.32500999.bin": true,
+    "uploads/incoming/6b09be09524aa0.86305524.bin": true,
+    "uploads/incoming/6b09c057ab60d8.34016887.bin": true,
+    "uploads/incoming/6b1c7d118ba690.80098846.bin": true,
+    "uploads/incoming/6b1c7cd0aafae8.73014310.bin": true,
+    "uploads/incoming/6b1c7c4ab8c410.83953951.bin": true,
+    "uploads/incoming/6b1c7ba25f0728.52156632.bin": true,
+    "uploads/incoming/6b09be7b6ef2f8.12518447.bin": true,
+    "uploads/incoming/6b09bdcf4491c2.93415300.bin": true,
+    "uploads/incoming/6b09c0256e2288.13256193.bin": true,
+    "uploads/incoming/6b09bfeaed8278.94958911.bin": true
+  },
+  "pending_backup_archive": {
+    "files": 25,
+    "bytes": 4830,
+    "sha256": "5e486c6f4d758d211a8f6f24c0aa94fb97c9066e9cd28f796899ea4cab6bdc4a",
+    "readable": true
+  },
+  "expected_preserved": true,
+  "lease": {
+    "enabled": false,
+    "cases": {
+      "82-unknown": "done",
+      "82-empty": "done",
+      "82-member": "done",
+      "82-guest": "done",
+      "83-unknown": "done",
+      "83-empty": "done",
+      "83-member": "done",
+      "83-guest": "done",
+      "84-unknown": "done",
+      "84-empty": "done",
+      "84-member": "done",
+      "84-guest": "done",
+      "85-unknown": "done",
+      "85-empty": "done",
+      "85-member": "done",
+      "85-guest": "done"
+    }
+  },
+  "config_preserved": true,
+  "float_preserved": true,
+  "restored": {
+    "php": "8.2.36",
+    "sapi": "fpm-fcgi",
+    "phase": "final",
+    "case": "",
+    "checks": {
+      "native_fpm": true,
+      "full76_preservation": true,
+      "installed_alpha29": true,
+      "native_source_sources/global2.php": true,
+      "native_source_sources/site.php": true,
+      "native_source_sources/users.php": true,
+      "native_source_sources/users_inactive_occasionals.php": true,
+      "native_source_sources/permissions.php": true,
+      "native_source_sources/failure.php": true,
+      "native_source_sources/csrf_filter.php": true,
+      "native_source_sources/form_templates.php": true,
+      "native_source_adminzone/pages/modules/admin_newsletter.php": true,
+      "native_source_sources/hooks/systems/tasks/import_newsletter_subscribers.php": true,
+      "owned_member_denied_adminzone": true,
+      "owned_inactive_no_email": true,
+      "guest_denied_adminzone": true,
+      "owned_address_absent_w15_multipart_1212_82@example.invalid": true,
+      "owned_address_absent_w15_multipart_1212_83@example.invalid": true,
+      "owned_address_absent_w15_multipart_1212_84@example.invalid": true,
+      "owned_address_absent_w15_multipart_1212_85@example.invalid": true,
+      "six_complete_tables_unchanged": true
+    },
+    "scope": "Read-only native-state assertions after actual ordinary browser negative POST; native gate denial text recorded separately in browser evidence. Strict native SU member/Guest outer-zone denials; owned member is inactive. No independent login or finer role permission acceptance. No auth/CSRF service replacement."
+  },
+  "timer": "inactive",
+  "indexer_held": true,
+  "native_checks": 432,
+  "ordinary_browser_post_cases": 16,
+  "guard_current": "/home/composr/w15-newsletter-multipart-reconcile-v2-live-20261212/preservation.php",
+  "browser_pre_submit_stop": {
+    "case": "82-empty",
+    "reason": "Initial DOM attribute check treated absent empty value attribute as nonempty; property check confirmed empty string before upload/submission. No case request was sent by the stopped check; original form reused, no server code change."
+  },
+  "scope": "Sixteen actual ordinary negative multipart POSTs across PHP8.2-8.5: unknown token, empty token, strict native SU owned inactive member and Guest. Native outer adminzone denial runs before CSRF/startup; generated native auth-case tokens remain unused. Alternate owned forms; no separate account login, validated role matrix, finer page/entry permissions, expired/mismatched-token variants or original-form JS-disabled UI acceptance. No controller/task invocation or mail/scheduling. Native auth/CSRF services and request fields are not replaced; late startup tripwire would stop unexpected passage and is required never to execute."
+}

@@ -243,6 +243,11 @@ class Hook_chat_bot_trickstr
                 set_value('trickstr_installed', '1');
             }
 
+            // Program E uses MySQLi directly. A read-only request may still have a lazy write connection.
+            if (is_bool($GLOBALS['SITE_DB']->connection_write[0])) {
+                $GLOBALS['SITE_DB']->query('DO 1');
+            }
+
             require_code('programe/respond');
             $response = replybotname(str_replace('?', '.', $string), get_session_id(), 'trickstr');
 

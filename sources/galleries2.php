@@ -69,34 +69,38 @@ function get_video_details($file_path, $filename, $delay_errors = false)
             break;
         default:
             if ((file_exists(get_file_base() . '/sources_custom/getid3/getid3.php')) && (!in_safe_mode())) {
-                error_reporting(0);
-
-                if (!defined('GETID3_HELPERAPPSDIR')) {
-                    define('GETID3_HELPERAPPSDIR', get_file_base() . '/sources_custom/getid3/helperapps');
-                }
-
-                require_code('getid3/getid3');
-                if (class_exists('getID3')) {
-                    $id3_ob = new getID3();
-                    $_info = $id3_ob->analyze($file_path);
-                    $info = array(
-                        isset($_info['video']['resolution_x']) ? $_info['video']['resolution_x'] : null,
-                        isset($_info['video']['resolution_y']) ? $_info['video']['resolution_y'] : null,
-                        array_key_exists('playtime_seconds', $_info) ? intval($_info['playtime_seconds']) : null,
-                    );
-                    if (isset($_info['meta']['onMetaData']['width'])) {
-                        $info[0] = intval($_info['meta']['onMetaData']['width']);
-                    }
-                    if (isset($_info['meta']['onMetaData']['height'])) {
-                        $info[1] = intval($_info['meta']['onMetaData']['height']);
+                // Limit legacy parser suppression to this lookup, including exceptional exits.
+                $previous_reporting = error_reporting(0);
+                try {
+                    if (!defined('GETID3_HELPERAPPSDIR')) {
+                        define('GETID3_HELPERAPPSDIR', get_file_base() . '/sources_custom/getid3/helperapps');
                     }
 
-                    require_code('mime_types');
-                    $mime_type = get_mime_type($extension, true);
-                    if (substr($mime_type, 0, 6) == 'audio/') {
-                        $info[0] = null;
-                        $info[1] = null;
+                    require_code('getid3/getid3');
+                    if (class_exists('getID3')) {
+                        $id3_ob = new getID3();
+                        $_info = $id3_ob->analyze($file_path);
+                        $info = array(
+                            isset($_info['video']['resolution_x']) ? $_info['video']['resolution_x'] : null,
+                            isset($_info['video']['resolution_y']) ? $_info['video']['resolution_y'] : null,
+                            array_key_exists('playtime_seconds', $_info) ? intval($_info['playtime_seconds']) : null,
+                        );
+                        if (isset($_info['meta']['onMetaData']['width'])) {
+                            $info[0] = intval($_info['meta']['onMetaData']['width']);
+                        }
+                        if (isset($_info['meta']['onMetaData']['height'])) {
+                            $info[1] = intval($_info['meta']['onMetaData']['height']);
+                        }
+
+                        require_code('mime_types');
+                        $mime_type = get_mime_type($extension, true);
+                        if (substr($mime_type, 0, 6) == 'audio/') {
+                            $info[0] = null;
+                            $info[1] = null;
+                        }
                     }
+                } finally {
+                    error_reporting($previous_reporting);
                 }
             }
             break;
