@@ -1,0 +1,20 @@
+from pathlib import Path
+import sys,re
+w=Path(sys.argv[1])
+for suffix,requests,count in [('c',12,19),('profile',5,4),('d',13,19)]:
+    for v in ('82','83','84','85'):
+        n='points31-'+v+'-'+suffix
+        d=w/'copies'/n
+        r=w/n
+        log=(w/('points109-'+suffix)/(n+'.log')).read_text()
+        assert log.endswith('verified '+str(count)+'\n') and 'Traceback' not in log
+        assert not list(d.glob('*.sock')) and not (d/'db.pid').exists()
+        assert 'Shutdown complete' in (r/'db.log').read_text().splitlines()[-1]
+        assert (d/'site/data_custom/errorlog.php').read_bytes()==b'<?php return; ?>\n'
+        assert not list(d.glob('php*.log'))
+        assert len(list(r.glob('*.out')))==len(list(r.glob('*.err')))==requests
+        assert not any(f.stat().st_size for f in r.glob('*.err'))
+        for f in list(r.glob('*.out'))+list(r.glob('run8?'))+list(d.glob('*.log')):
+            assert not re.search(rb'PHP (?:Deprecated|Warning|Notice|Fatal|Parse)|Stack trace:|ERROR:|WARNING:',f.read_bytes()),f.name
+        assert len(re.findall(r'^\w+ 200 \d+$',log,re.M))==requests
+        print(n,requests,'clean')
