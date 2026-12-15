@@ -1,7 +1,12 @@
 from pathlib import Path
 import sys,re
 w=Path(sys.argv[1])
-for suffix,requests,count in [('c',12,19),('profile',5,4),('d',13,19)]:
+batches=[('c',12,19),('profile',5,4),('d',13,19)]
+if sys.argv[2:]==['groups']:
+    batches=[('groups',11,6)]
+else:
+    assert len(sys.argv)==2
+for suffix,requests,count in batches:
     for v in ('82','83','84','85'):
         n='points31-'+v+'-'+suffix
         d=w/'copies'/n

@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below and four in the [points and comments batch](php-w15-points-comments-109.md), 23 have direct alpha.109 installed evidence. The other 78 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
+All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md) and three in the [usergroups and avatars batch](php-w15-groups-109.md), 26 have direct alpha.109 installed evidence. The other 75 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
 
 ## Published replays
 
@@ -120,7 +120,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `remote_content_grabber` | 2 | Same | Exact | [Earlier](php-w15-remote-content-grabber-installed-2026-12-13.json) |  |
 | `reported_content` | 5 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#reported-content---bounded-installed-acceptance-complete-2026-12-13) |  |
 | `shoutr` | 7 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#shoutr---bounded-installed-acceptance-complete-2026-12-13) |  |
-| `show_group_avatars` | 2 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#show-group-avatars---installed-php-checks-complete-2026-12-13) |  |
+| `show_group_avatars` | 2 | Same | Exact | [alpha.109](php-w15-groups-109.md) | #206, [Earlier](php-w15-resume-2026-12-06.md#show-group-avatars---installed-php-checks-complete-2026-12-13) |
 | `simplified_emails` | 3 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#simplified-emails---installed-rendering-complete-2026-12-13) |  |
 | `sortable_tables` | 13 | Changed | Exact | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `static_export` | 4 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#static-export---bounded-installed-checks-2026-12-13) |  |
@@ -139,8 +139,8 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `unslider` | 17 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#unslider---installed-block-and-comcode-rendering-2026-12-13) |  |
 | `user_mappr` | 10 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#user-mappr---installed-guest-map-and-profile-fields-2026-12-13) | Shared override preserved |
 | `user_simple_csv_sync` | 9 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#user-simple-csv-sync---installed-import-and-export-fixes-2026-12-13) | Private import and export only |
-| `usergroup_field_match` | 2 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#usergroup-field-match---installed-conversr-checks-2026-12-13) |  |
-| `usergroup_intersection` | 2 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#usergroup-intersection---installed-conversr-checks-2026-12-13) |  |
+| `usergroup_field_match` | 2 | Same | Unregistered | [alpha.109](php-w15-groups-109.md) | #235, [Earlier](php-w15-resume-2026-12-06.md#usergroup-field-match---installed-conversr-checks-2026-12-13) |
+| `usergroup_intersection` | 2 | Same | Unregistered | [alpha.109](php-w15-groups-109.md) | #237, [Earlier](php-w15-resume-2026-12-06.md#usergroup-intersection---installed-conversr-checks-2026-12-13) |
 | `webdav` | 170 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#webdav---installed-root-requests-and-missing-user-agent-2026-12-13) | Root requests only |
 | `wordpress_style_page_children` | 2 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |  |
 | `world_regions` | 9 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |  |
