@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 59 have direct alpha.109 installed evidence and 42 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 61 have direct alpha.109 installed evidence and 40 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -32,7 +32,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Search and community blocks](php-w15-discovery-109.md) | 4 | 44 |
 | [Catalogue and member maps](php-w15-maps-109.md) | 3 | 32 |
 | [Banner workflows](php-w15-banner-109.md) | 2 | 32 |
-| **Total** | **59** | **1,040** |
+| [Downloads](php-w15-downloads-109.md) | 2 | 32 |
+| **Total** | **61** | **1,072** |
 
 ## Published replays
 
@@ -99,8 +100,8 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `data_mappr` | 10 | Same | Local | [alpha.109](php-w15-maps-109.md) | Shared override preserved, [Earlier](php-data-mappr-alpha105-installed-2026-12-10.json) |
 | `directory_protect` | 2 | Same | Exact | [Earlier](php-w15-directory-protect-installed-2026-12-07.json) |  |
 | `disastr` | 15 | Same | Exact | [alpha.109](php-w15-rewards-109.md) | Points Store purchases, [Earlier](php-w15-status-2026-12-13.md) |
-| `downloads_carousel` | 3 | Same | Exact | [Earlier](php-w15-downloads-carousel-installed-2026-12-07.json) |  |
-| `downloads_followup_email` | 6 | Same | Exact | [Earlier](php-w15-downloads-followup-installed-2026-12-07.json) |  |
+| `downloads_carousel` | 3 | Same | Exact | [alpha.109](php-w15-downloads-109.md) | Visibility review #145, [Earlier](php-w15-downloads-carousel-installed-2026-12-07.json) |
+| `downloads_followup_email` | 6 | Same | Exact | [alpha.109](php-w15-downloads-109.md) | Delivery disabled, [Earlier](php-w15-downloads-followup-installed-2026-12-07.json) |
 | `ebay_store` | 4 | Same | Exact | [Earlier](php-w15-ebay-store-installed-2026-12-07.json) |  |
 | `extended_media_rendering` | 4 | Same | Exact | [alpha.109](php-w15-media-109.md) | Server rendering, [Earlier](php-w15-extended-media-installed-2026-12-07.json) |
 | `external_db_login` | 8 | Same | Exact | [Earlier](php-w15-guest-provider-2026-12-14.md) | Provider deferred #152 |

@@ -26,6 +26,8 @@ elif sys.argv[2:]==['maps']:
     batches=[('mapsb',8,19)]
 elif sys.argv[2:]==["banner"]:
     batches=[("banner",8,26)]
+elif sys.argv[2:]==['downloads']:
+    batches=[('downloads',8,9)]
 else:
     assert len(sys.argv)==2
 for suffix,requests,count in batches:
