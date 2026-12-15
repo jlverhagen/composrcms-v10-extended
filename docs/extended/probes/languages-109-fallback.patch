@@ -1,0 +1,7 @@
+--- languages-109-installed.php
++++ languages-109-installed.php
+@@ -96,0 +97,4 @@
++            early(!extension_loaded('intl'),'intl disabled');
++            $fn=new ReflectionFunction('transliterator_transliterate');
++            early($fn->getFileName()===__DIR__.'/sources_custom/transliteration.php','fallback');
++            early(transliterate_string('CAFÉ')==='CAFE','accent');

@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md), three in the [usergroups and avatars batch](php-w15-groups-109.md), three in the [referrals and purchases batch](php-w15-shop-109.md), [Shoutr](php-w15-shout-109.md), [Disastr and Stealr](php-w15-rewards-109.md), three in the [pages and regions batch](php-w15-pages-109.md) and two more in the [newsletter batch](php-w15-news-109.md), 37 have direct alpha.109 installed evidence. The other 64 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
+All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md), three in the [usergroups and avatars batch](php-w15-groups-109.md), three in the [referrals and purchases batch](php-w15-shop-109.md), [Shoutr](php-w15-shout-109.md), [Disastr and Stealr](php-w15-rewards-109.md), three in the [pages and regions batch](php-w15-pages-109.md), two more in the [newsletter batch](php-w15-news-109.md) and four in the [language batch](php-w15-languages-109.md), 41 have direct alpha.109 installed evidence. The other 60 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
 
 ## Published replays
 
@@ -96,8 +96,8 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `installprofile_generator` | 3 | Same | Exact | [Earlier](php-w15-native-profile-2026-12-14.md) | Private only #165/#166 |
 | `iotds` | 31 | Same | Exact | [Earlier](php-w15-status-2026-12-13.md) |  |
 | `jestr` | 13 | Same | Exact | [Earlier](php-w15-jestr-installed-2026-12-08.json) |  |
-| `language_ES` | 131 | Same | Exact | [Earlier](php-w15-language-packs-installed-2026-12-08.json) |  |
-| `language_TA` | 115 | Same | Exact | [Earlier](php-w15-language-packs-installed-2026-12-08.json) |  |
+| `language_ES` | 131 | Same | Exact | [alpha.109](php-w15-languages-109.md) | Page cache #170, [Earlier](php-w15-language-packs-installed-2026-12-08.json) |
+| `language_TA` | 115 | Same | Exact | [alpha.109](php-w15-languages-109.md) | Page cache #170, [Earlier](php-w15-language-packs-installed-2026-12-08.json) |
 | `less` | 87 | Same | Exact | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `locations_catalogues` | 7 | Same | Unregistered | [alpha.109](#published-replays) |  |
 | `mediaelement` | 15 | Same | Exact | [Earlier](php-w15-mediaelement-installed-2026-12-09.json) |  |
@@ -131,8 +131,8 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `theme_debug` | 5 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#theme-debug---installed-read-only-css-analysis-2026-12-13) |  |
 | `thumbnail_editor` | 9 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#thumbnail-editor---installed-gd-compatibility-2026-12-13) |  |
 | `top_posters` | 2 | Same | Exact | [Earlier](php-w15-blocks-2026-12-14.md) | Ranking only #80 |
-| `translation` | 5 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#translation---installed-offline-acceptance-2026-12-13) |  |
-| `transliteration` | 179 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#transliteration---installed-icu-and-fallback-acceptance-2026-12-13) |  |
+| `translation` | 5 | Same | Unregistered | [alpha.109](php-w15-languages-109.md) | Offline cache #221, [Earlier](php-w15-resume-2026-12-06.md#translation---installed-offline-acceptance-2026-12-13) |
+| `transliteration` | 179 | Same | Unregistered | [alpha.109](php-w15-languages-109.md) | Private fallback, [Earlier](php-w15-resume-2026-12-06.md#transliteration---installed-icu-and-fallback-acceptance-2026-12-13) |
 | `trickstr` | 17 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#trickstr---lazy-mysqli-connection-fix-2026-12-13) |  |
 | `twitter_support` | 10 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#twitter-support---installed-setup-and-tls-verification-2026-12-13) | No live provider claim |
 | `under18s` | 2 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#under18s---installed-conversr-membership-checks-2026-12-13) |  |
