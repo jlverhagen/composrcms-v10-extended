@@ -164,6 +164,10 @@ class Block_main_sortable_table
             $myfile = fopen($path, 'rt');
             $full_header_row = mixed();
             while (($row = fgetcsv($myfile, 8192, escape: '\\')) !== false) {
+                if ($row === array(null)) { // fgetcsv returns one null field for a blank line
+                    $row = array('');
+                }
+
                 // Fix any bad unicode
                 if (get_charset() == 'utf-8') {
                     foreach ($row as $j => $val) {
