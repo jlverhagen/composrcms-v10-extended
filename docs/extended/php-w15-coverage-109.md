@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 46 have direct alpha.109 installed evidence and 55 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 50 have direct alpha.109 installed evidence and 51 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -28,7 +28,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Newsletter](php-w15-news-109.md) | 2 | 40 |
 | [Languages](php-w15-languages-109.md) | 4 | 116 |
 | [Combined Comcode page](php-w15-mixed-109.md) | 5 | 52 |
-| **Total** | **46** | **820** |
+| [Installed media](php-w15-media-109.md) | 4 | 112 |
+| **Total** | **50** | **932** |
 
 ## Published replays
 
@@ -98,13 +99,13 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `downloads_carousel` | 3 | Same | Exact | [Earlier](php-w15-downloads-carousel-installed-2026-12-07.json) |  |
 | `downloads_followup_email` | 6 | Same | Exact | [Earlier](php-w15-downloads-followup-installed-2026-12-07.json) |  |
 | `ebay_store` | 4 | Same | Exact | [Earlier](php-w15-ebay-store-installed-2026-12-07.json) |  |
-| `extended_media_rendering` | 4 | Same | Exact | [Earlier](php-w15-extended-media-installed-2026-12-07.json) |  |
+| `extended_media_rendering` | 4 | Same | Exact | [alpha.109](php-w15-media-109.md) | Server rendering, [Earlier](php-w15-extended-media-installed-2026-12-07.json) |
 | `external_db_login` | 8 | Same | Exact | [Earlier](php-w15-guest-provider-2026-12-14.md) | Provider deferred #152 |
 | `facebook_support` | 51 | Same | Unregistered | [alpha.109](#published-replays) | Local SDK and markup only |
 | `free_article_import` | 3 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `gallery_syndication` | 22 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `geshi` | 264 | Same | Unregistered | [alpha.109](#published-replays) |  |
-| `getid3` | 86 | Same | Exact | [Earlier](php-alpha30-acceptance-2026-12-14.md) |  |
+| `getid3` | 86 | Same | Exact | [alpha.109](php-w15-media-109.md) | Server rendering, [Earlier](php-alpha30-acceptance-2026-12-14.md) |
 | `giftr` | 42 | Same | Exact | [alpha.109](php-w15-shop-109.md) | #153, [Earlier](php-w15-giftr-installed-2026-12-07.json) |
 | `google_search` | 8 | Same | Exact | [Earlier](php-w15-google-search-installed-2026-12-07.json) | No live service claim |
 | `group_points` | 7 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | #159, [Earlier](php-w15-group-points-installed-2026-12-08.json) |
@@ -119,7 +120,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `language_TA` | 115 | Same | Exact | [alpha.109](php-w15-languages-109.md) | Page cache #170, [Earlier](php-w15-language-packs-installed-2026-12-08.json) |
 | `less` | 87 | Same | Exact | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `locations_catalogues` | 7 | Same | Unregistered | [alpha.109](#published-replays) |  |
-| `mediaelement` | 15 | Same | Exact | [Earlier](php-w15-mediaelement-installed-2026-12-09.json) |  |
+| `mediaelement` | 15 | Same | Exact | [alpha.109](php-w15-media-109.md) | Server rendering, [Earlier](php-w15-mediaelement-installed-2026-12-09.json) |
 | `member_comments` | 4 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | #174, [Earlier](php-alpha28-core-installed-2026-12-10.json) |
 | `member_filedumps` | 5 | Same | Exact | [Earlier](php-w15-member-filedumps-installed-2026-12-09.json) |  |
 | `mentorr` | 5 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | #178, [Earlier](php-alpha28-chooser-browser-2026-12-10.json), Chooser retest #265, see also [initial checks](php-w15-mentorr-installed-2026-12-09.json) |
@@ -130,7 +131,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `openid` | 12 | Same | Exact | [Earlier](php-w15-openid-installed-2026-12-12.json) | Provider-free only |
 | `pagination_protection` | 2 | Same | Exact | [Earlier](php-w15-pagination-protection-installed-2026-12-12.json) |  |
 | `password_censor` | 11 | Same | Exact | [Earlier](php-w15-password-censor-installed-2026-12-12.json) |  |
-| `pdf_viewer` | 403 | Same | Exact | [Earlier](php-w15-pdf-viewer-installed-2026-12-12.json) |  |
+| `pdf_viewer` | 403 | Same | Exact | [alpha.109](php-w15-media-109.md) | Server rendering, [Earlier](php-w15-pdf-viewer-installed-2026-12-12.json) |
 | `pointstore_to_main` | 3 | Same | Exact | [alpha.109](php-w15-shop-109.md) | #193, [Earlier](php-w15-pointstore-main-installed-2026-12-12.json) |
 | `psds` | 16 | Same | Exact | [Earlier](php-w15-psds-installed-2026-12-12.json) |  |
 | `purrrr` | 83 | Same | Exact | [Earlier](php-w15-purrrr-installed-2026-12-12.json) |  |

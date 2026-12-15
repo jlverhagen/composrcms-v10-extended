@@ -18,6 +18,8 @@ elif sys.argv[2:]==['languages']:
     batches=[('langb',9,430),('langm',10,430),('langf',10,430)]
 elif sys.argv[2:]==['mixed']:
     batches=[('mixed',13,32)]
+elif sys.argv[2:]==['media']:
+    batches=[('mediac',13,508),('mediad',15,508)]
 else:
     assert len(sys.argv)==2
 for suffix,requests,count in batches:
@@ -35,5 +37,8 @@ for suffix,requests,count in batches:
         assert not any(f.stat().st_size for f in r.glob('*.err'))
         for f in list(r.glob('*.out'))+list(r.glob('run8?'))+list(d.glob('*.log')):
             assert not re.search(rb'PHP (?:Deprecated|Warning|Notice|Fatal|Parse)|Stack trace:|ERROR:|WARNING:',f.read_bytes()),f.name
-        assert len(re.findall(r'^\w+ 200 \d+$',log,re.M))==requests
+        redirects=2 if suffix=='mediad' else 0
+        assert len(re.findall(r'^\w+ 200 \d+$',log,re.M))==requests-redirects
+        if redirects:
+            assert sorted(re.findall(r"^(\w+) 301 0$",log,re.M))==["audioredirect","videoredirect"]
         print(n,requests,'clean')
