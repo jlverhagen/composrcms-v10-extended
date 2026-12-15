@@ -36,6 +36,8 @@ elif sys.argv[2:]==['community']:
     batches=[('communityb',9,40)]
 elif sys.argv[2:]==['calendar']:
     batches=[('calendarf',12,48)]
+elif sys.argv[2:]==['world']:
+    batches=[('worldb',9,124)]
 elif sys.argv[2:]==['classified']:
     batches=[('classified',8,19)]
 else:

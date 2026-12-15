@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 72 have direct alpha.109 installed evidence and 29 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 75 have direct alpha.109 installed evidence and 26 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -38,7 +38,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Bantr, Jestr and Trickstr](php-w15-community-109.md) | 3 | 36 |
 | [Booking and Calendar from 6am](php-w15-calendar-109.md) | 2 | 48 |
 | [Classified Ads and Custom Ratings](php-w15-classified-109.md) | 2 | 32 |
-| **Total** | **72** | **1,256** |
+| [Buildr, Comcode HTML Whitelist and Member Filedumps](php-w15-world-109.md) | 3 | 36 |
+| **Total** | **75** | **1,292** |
 
 ## Published replays
 
@@ -86,7 +87,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `booking` | 43 | Same | Exact | [alpha.109](php-w15-calendar-109.md) | Demo scope, unpaid only, [Earlier](php-w15-booking-installed-2026-12-06.json) |
 | `browser_bookmarks` | 3 | Same | Exact | [alpha.109](php-w15-pages-109.md) | Admin Zone attachment, [Earlier](php-w15-browser-bookmarks-installed-2026-12-06.json) |
 | `browser_detect` | 4 | Same | Exact | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-browser-detect-installed-2026-12-06.json) |
-| `buildr` | 113 | Same | Exact | [Earlier](php-w15-buildr-installed-2026-12-06.json) |  |
+| `buildr` | 113 | Same | Exact | [alpha.109](php-w15-world-109.md) | World helpers and map, [Earlier](php-w15-buildr-installed-2026-12-06.json) |
 | `calculatr` | 2 | Same | Exact | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-calculatr-installed-2026-12-06.json) |
 | `calendar_from_6am` | 5 | Same | Exact | [alpha.109](php-w15-calendar-109.md) | Day routes and week helper, [Earlier](php-w15-calendar-from-6am-installed-2026-12-06.json) |
 | `challengr` | 5 | Same | Exact | [alpha.109](php-w15-quiz-109.md) | Module scoring and points, [Earlier](php-w15-challengr-installed-2026-12-06.json) |
@@ -94,7 +95,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `classified_ads` | 17 | Same | Exact | [alpha.109](php-w15-classified-109.md) | Demo scope, no checkout, [Earlier](php-w15-classified-ads-installed-2026-12-06.json) |
 | `columns` | 4 | Same | Exact | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-columns-installed-2026-12-06.json) |
 | `comcode_flip_tag` | 5 | Same | Exact | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-flip-installed-2026-12-06.json) |
-| `comcode_html_whitelist` | 6 | Same | Local | [Earlier](php-w15-whitelist-installed-2026-12-06.json) | Local configuration preserved |
+| `comcode_html_whitelist` | 6 | Same | Local | [alpha.109](php-w15-world-109.md) | Local configuration preserved, [Earlier](php-w15-whitelist-installed-2026-12-06.json) |
 | `community_billboard` | 20 | Same | Unregistered | [alpha.109](#published-replays) |  |
 | `composer` | 3 | Same | Unregistered | [alpha.109](#published-replays) | Synthetic loader only #254 |
 | `composr_tutorials` | 1454 | Same | Exact | [Earlier](php-w15-tutorials-installed-2026-12-06.json) |  |
@@ -131,7 +132,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `locations_catalogues` | 7 | Same | Unregistered | [alpha.109](#published-replays) |  |
 | `mediaelement` | 15 | Same | Exact | [alpha.109](php-w15-media-109.md) | Server rendering, [Earlier](php-w15-mediaelement-installed-2026-12-09.json) |
 | `member_comments` | 4 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | #174, [Earlier](php-alpha28-core-installed-2026-12-10.json) |
-| `member_filedumps` | 5 | Same | Exact | [Earlier](php-w15-member-filedumps-installed-2026-12-09.json) |  |
+| `member_filedumps` | 5 | Same | Exact | [alpha.109](php-w15-world-109.md) | Synthetic files only #176, [Earlier](php-w15-member-filedumps-installed-2026-12-09.json) |
 | `mentorr` | 5 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | #178, [Earlier](php-alpha28-chooser-browser-2026-12-10.json), Chooser retest #265, see also [initial checks](php-w15-mentorr-installed-2026-12-09.json) |
 | `meta_toolkit` | 15 | Same | Exact | [Earlier](php-w15-meta-toolkit-installed-2026-12-09.json) |  |
 | `multi_domain_login` | 3 | Same | Exact | [Earlier](php-w15-multi-domain-login-installed-2026-12-09.json) |  |
