@@ -1,0 +1,155 @@
+# W15 installed coverage for Hub alpha.109
+
+December 14, 2026 Central. Core audit 45e276b0, shared Core alpha.31, Hub 120fdeff. This index covers all 101 selected addons and 4,689 payload references. The 16 exclusions and deferred mobile SDK remain outside the selection. W15 stays open under #36. The table records evidence scope, not 101 full integration passes.
+
+## Release comparison
+
+The [comparison](probes/w15-compare-109.py) verified both sets of package digests against their catalogues and compared names and contents including addon.inf. The alpha.108 entries matched the signed catalogue at 4e40e002. The alpha.109 entries matched 120fdeff. The only removals were addon_publish, cloudinary and composr_homesite. Of the retained addons, 97 had identical member contents. This comparison ignores archive headers. The other four had five changed files.
+
+- Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
+- Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
+
+All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, 19 have direct alpha.109 installed evidence. The other 82 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
+
+## Published replays
+
+Twenty independent copies of stopped W16 alpha.31 upgrades ran on PHP-FPM 8.2.36, 8.3.37, 8.4.28 and 8.5.13. Each package was checked against the signed alpha.109 digest and compared with the installed payload. All 124 accepted requests returned HTTP 200, with empty stderr, no new PHP diagnostics or traces, 17-byte CMS logs and clean shutdowns.
+
+| Group | Requests per PHP | Files per PHP | Exercised paths |
+| --- | ---: | ---: | --- |
+| early31 | 13 | 39 | Activity Feed, Ad Success, Amazon Affiliate Sales, cached Analysr and configured Antispam Question |
+| pair31 | 3 | 27 | Alternate Emoticons registry, theme lookup and GD decode of 26 images |
+| social31 | 4 | 58 | Facebook SDK and markup, synthetic Locations Catalogues distances and searches |
+| render31 | 4 | 277 | GeSHi and Image Slider cold and repeated output |
+| bill31 | 7 | 23 | Community Billboard lifecycle, synthetic Composer autoload and invalid durations |
+
+The new #109 test created a real list profile field on each private database after checking the absent-field case. Separate requests read blank, wrong, Unicode, correct and repeated correct answers. The member check, exclusive flag, list, count and offset agreed. No shared fields or identities changed.
+
+The first 8.2 Alternate Emoticons harness relied on implicit registry loading from the retired publication helper. It stopped on a missing class. The corrected fixture explicitly loads the registry and checks its own metadata. All four fresh standalone runs passed. Exclude the first copy. A malformed local verifier expression was corrected before checking the retained outputs. No production edits, public provider interactions, shared uploads or upgrades.
+
+## Shared registration and outstanding work
+
+The [registration check](probes/w15-registrations-109.py) read the retained post-upgrade database dump and compared its 156 distinct addon rows to live registry filenames for the selected set. All 71 selected registrations agreed. Of these, 68 matched every published file. Preserve the two local variations and the deliberately absent NuSearch indexer. Of 30 unregistered addons, 28 had no payloads and two (Facebook Support and User Mappr) shared some paths. Do not install all 30 based on file counts.
+
+- Keep NuSearch #184/#185 held. Only earlier helper work is cited. No indexer invocation.
+- External Database Login #152 passed guest fallback and simulated-provider checks. The owner deferred configured provider integration. Keep #151 separate.
+- Install Profile Generator #166 produced private archives and parsed hooks. Keep shared exports on hold for #165. No profile application or browser export acceptance.
+- Keep Related Members #81 held. The earlier matching checks did not independently attest the FPM version inside each request. Top Posters #80 remains a functional and fixture follow-up.
+- Keep #277 separate for retained bundled archive inventory. No shared archive refresh. Preserve all 33 pending uploads and earlier fixtures.
+- Before marking W15 passed, resolve the held scope and check any remaining workflow-specific limitations against #36. Do not treat synthetic provider responses, demo coverage or separate functional follow-ups as live integration results.
+
+## Inventory
+
+Same and Changed compare alpha.108 with alpha.109. Exact means every referenced file matched on the shared site. Earlier links include scoped evidence and historical limitations. For older six-package replays see the [alpha.108 handoff](php-w15-resume-2026-12-06.md#signed-hub-alpha108-published-and-replayed---2026-12-13-central). See also [Newsletter fallback](php-newsletter-nojs-2026-12-14.md), [Trickstr and Bantr](php-w15-status-2026-12-13.md) and [the initial profile streams](php-w15-profile-stream-2026-12-14.md).
+
+| Addon | Files | Contents | Shared | Installed evidence | Scope note |
+| --- | ---: | --- | --- | --- | --- |
+| `activity_feed` | 28 | Same | Exact | [alpha.109](#published-replays) |  |
+| `ad_success` | 3 | Same | Exact | [alpha.109](#published-replays) |  |
+| `alternate_emoticons` | 27 | Same | Unregistered | [alpha.109](#published-replays) |  |
+| `amazon_affiliate_sales` | 4 | Same | Exact | [alpha.109](#published-replays) |  |
+| `analysr` | 2 | Same | Exact | [alpha.109](#published-replays) |  |
+| `antispam_question` | 2 | Same | Exact | [alpha.109](#published-replays) |  |
+| `bankr` | 6 | Same | Exact | [Earlier](php-w15-bankr-installed-2026-12-05.json) |  |
+| `banner_click_points` | 2 | Same | Exact | [Earlier](php-w15-banner-click-points-installed-2026-12-06.json) |  |
+| `bantr` | 10 | Same | Exact | [Earlier](php-w15-status-2026-12-13.md) |  |
+| `better_mail` | 229 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
+| `booking` | 43 | Same | Exact | [Earlier](php-w15-booking-installed-2026-12-06.json) | Demo scope |
+| `browser_bookmarks` | 3 | Same | Exact | [Earlier](php-w15-browser-bookmarks-installed-2026-12-06.json) |  |
+| `browser_detect` | 4 | Same | Exact | [Earlier](php-w15-browser-detect-installed-2026-12-06.json) |  |
+| `buildr` | 113 | Same | Exact | [Earlier](php-w15-buildr-installed-2026-12-06.json) |  |
+| `calculatr` | 2 | Same | Exact | [Earlier](php-w15-calculatr-installed-2026-12-06.json) |  |
+| `calendar_from_6am` | 5 | Same | Exact | [Earlier](php-w15-calendar-from-6am-installed-2026-12-06.json) |  |
+| `challengr` | 5 | Same | Exact | [Earlier](php-w15-challengr-installed-2026-12-06.json) |  |
+| `charity_banners` | 24 | Same | Exact | [Earlier](php-w15-charity-banners-installed-2026-12-06.json) |  |
+| `classified_ads` | 17 | Same | Exact | [Earlier](php-w15-classified-ads-installed-2026-12-06.json) | Demo scope |
+| `columns` | 4 | Same | Exact | [Earlier](php-w15-columns-installed-2026-12-06.json) |  |
+| `comcode_flip_tag` | 5 | Same | Exact | [Earlier](php-w15-flip-installed-2026-12-06.json) |  |
+| `comcode_html_whitelist` | 6 | Same | Local | [Earlier](php-w15-whitelist-installed-2026-12-06.json) | Local configuration preserved |
+| `community_billboard` | 20 | Same | Unregistered | [alpha.109](#published-replays) |  |
+| `composer` | 3 | Same | Unregistered | [alpha.109](#published-replays) | Synthetic loader only #254 |
+| `composr_tutorials` | 1454 | Same | Exact | [Earlier](php-w15-tutorials-installed-2026-12-06.json) |  |
+| `content_oop_api` | 2 | Same | Exact | [Earlier](php-content-oop-alpha105-installed-2026-12-10.json) |  |
+| `content_read_tracking` | 3 | Same | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
+| `crosswordr` | 11 | Same | Exact | [Earlier](php-w15-crosswordr-installed-2026-12-07.json) |  |
+| `custom_ratings` | 2 | Same | Exact | [Earlier](php-w15-custom-ratings-installed-2026-12-07.json) | Conditional consumer only |
+| `data_mappr` | 10 | Same | Local | [Earlier](php-data-mappr-alpha105-installed-2026-12-10.json) | Shared override preserved |
+| `directory_protect` | 2 | Same | Exact | [Earlier](php-w15-directory-protect-installed-2026-12-07.json) |  |
+| `disastr` | 15 | Same | Exact | [Earlier](php-w15-status-2026-12-13.md) |  |
+| `downloads_carousel` | 3 | Same | Exact | [Earlier](php-w15-downloads-carousel-installed-2026-12-07.json) |  |
+| `downloads_followup_email` | 6 | Same | Exact | [Earlier](php-w15-downloads-followup-installed-2026-12-07.json) |  |
+| `ebay_store` | 4 | Same | Exact | [Earlier](php-w15-ebay-store-installed-2026-12-07.json) |  |
+| `extended_media_rendering` | 4 | Same | Exact | [Earlier](php-w15-extended-media-installed-2026-12-07.json) |  |
+| `external_db_login` | 8 | Same | Exact | [Earlier](php-w15-guest-provider-2026-12-14.md) | Provider deferred #152 |
+| `facebook_support` | 51 | Same | Unregistered | [alpha.109](#published-replays) | Local SDK and markup only |
+| `free_article_import` | 3 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
+| `gallery_syndication` | 22 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
+| `geshi` | 264 | Same | Unregistered | [alpha.109](#published-replays) |  |
+| `getid3` | 86 | Same | Exact | [Earlier](php-alpha30-acceptance-2026-12-14.md) |  |
+| `giftr` | 42 | Same | Exact | [Earlier](php-w15-giftr-installed-2026-12-07.json) |  |
+| `google_search` | 8 | Same | Exact | [Earlier](php-w15-google-search-installed-2026-12-07.json) | No live service claim |
+| `group_points` | 7 | Same | Exact | [Earlier](php-w15-group-points-installed-2026-12-08.json) |  |
+| `health_check` | 72 | Same | Exact | [Earlier](php-w15-health-check-installed-2026-12-08.json) |  |
+| `idolisr` | 7 | Same | Exact | [Earlier](php-w15-idolisr-installed-2026-12-08.json) |  |
+| `image_slider` | 13 | Same | Unregistered | [alpha.109](#published-replays) |  |
+| `image_syndication` | 39 | Same | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
+| `installprofile_generator` | 3 | Same | Exact | [Earlier](php-w15-native-profile-2026-12-14.md) | Private only #165/#166 |
+| `iotds` | 31 | Same | Exact | [Earlier](php-w15-status-2026-12-13.md) |  |
+| `jestr` | 13 | Same | Exact | [Earlier](php-w15-jestr-installed-2026-12-08.json) |  |
+| `language_ES` | 131 | Same | Exact | [Earlier](php-w15-language-packs-installed-2026-12-08.json) |  |
+| `language_TA` | 115 | Same | Exact | [Earlier](php-w15-language-packs-installed-2026-12-08.json) |  |
+| `less` | 87 | Same | Exact | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
+| `locations_catalogues` | 7 | Same | Unregistered | [alpha.109](#published-replays) |  |
+| `mediaelement` | 15 | Same | Exact | [Earlier](php-w15-mediaelement-installed-2026-12-09.json) |  |
+| `member_comments` | 4 | Same | Exact | [Earlier](php-alpha28-core-installed-2026-12-10.json) |  |
+| `member_filedumps` | 5 | Same | Exact | [Earlier](php-w15-member-filedumps-installed-2026-12-09.json) |  |
+| `mentorr` | 5 | Same | Exact | [Earlier](php-alpha28-chooser-browser-2026-12-10.json) | Chooser retest #265, see also [initial checks](php-w15-mentorr-installed-2026-12-09.json) |
+| `meta_toolkit` | 15 | Same | Exact | [Earlier](php-w15-meta-toolkit-installed-2026-12-09.json) |  |
+| `multi_domain_login` | 3 | Same | Exact | [Earlier](php-w15-multi-domain-login-installed-2026-12-09.json) |  |
+| `newsletter_no_members` | 2 | Same | Exact | [Earlier](php-w15-newsletter-no-members-installed-2026-12-09.json) |  |
+| `nusearch` | 9 | Same | Held | [Earlier](php-nusearch-alpha105-installed-2026-12-10.json) | Held #184/#185, helper only |
+| `openid` | 12 | Same | Exact | [Earlier](php-w15-openid-installed-2026-12-12.json) | Provider-free only |
+| `pagination_protection` | 2 | Same | Exact | [Earlier](php-w15-pagination-protection-installed-2026-12-12.json) |  |
+| `password_censor` | 11 | Same | Exact | [Earlier](php-w15-password-censor-installed-2026-12-12.json) |  |
+| `pdf_viewer` | 403 | Same | Exact | [Earlier](php-w15-pdf-viewer-installed-2026-12-12.json) |  |
+| `pointstore_to_main` | 3 | Same | Exact | [Earlier](php-w15-pointstore-main-installed-2026-12-12.json) |  |
+| `psds` | 16 | Same | Exact | [Earlier](php-w15-psds-installed-2026-12-12.json) |  |
+| `purrrr` | 83 | Same | Exact | [Earlier](php-w15-purrrr-installed-2026-12-12.json) |  |
+| `referrals` | 17 | Same | Exact | [Earlier](php-w15-referrals-installed-2026-12-13.json) |  |
+| `related_members` | 3 | Same | Exact | [Earlier](https://github.com/jlverhagen/composrcms-v10-extended/issues/81) | Profile/cache hold #81 |
+| `remote_content_grabber` | 2 | Same | Exact | [Earlier](php-w15-remote-content-grabber-installed-2026-12-13.json) |  |
+| `reported_content` | 5 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#reported-content---bounded-installed-acceptance-complete-2026-12-13) |  |
+| `shoutr` | 7 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#shoutr---bounded-installed-acceptance-complete-2026-12-13) |  |
+| `show_group_avatars` | 2 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#show-group-avatars---installed-php-checks-complete-2026-12-13) |  |
+| `simplified_emails` | 3 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#simplified-emails---installed-rendering-complete-2026-12-13) |  |
+| `sortable_tables` | 13 | Changed | Exact | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
+| `static_export` | 4 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#static-export---bounded-installed-checks-2026-12-13) |  |
+| `stealr` | 7 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#stealr---isolated-installed-selection-checks-2026-12-13) |  |
+| `tag_cloud` | 3 | Same | Exact | [Earlier](php-w15-blocks-2026-12-14.md) |  |
+| `tester` | 18 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#tester---installed-php-85-fix-and-replay-2026-12-13) |  |
+| `testing_platform` | 463 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#testing-platform---selected-installed-suites-2026-12-13) | Selected suites only |
+| `theme_debug` | 5 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#theme-debug---installed-read-only-css-analysis-2026-12-13) |  |
+| `thumbnail_editor` | 9 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#thumbnail-editor---installed-gd-compatibility-2026-12-13) |  |
+| `top_posters` | 2 | Same | Exact | [Earlier](php-w15-blocks-2026-12-14.md) | Ranking only #80 |
+| `translation` | 5 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#translation---installed-offline-acceptance-2026-12-13) |  |
+| `transliteration` | 179 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#transliteration---installed-icu-and-fallback-acceptance-2026-12-13) |  |
+| `trickstr` | 17 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#trickstr---lazy-mysqli-connection-fix-2026-12-13) |  |
+| `twitter_support` | 10 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#twitter-support---installed-setup-and-tls-verification-2026-12-13) | No live provider claim |
+| `under18s` | 2 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#under18s---installed-conversr-membership-checks-2026-12-13) |  |
+| `unslider` | 17 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#unslider---installed-block-and-comcode-rendering-2026-12-13) |  |
+| `user_mappr` | 10 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#user-mappr---installed-guest-map-and-profile-fields-2026-12-13) | Shared override preserved |
+| `user_simple_csv_sync` | 9 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#user-simple-csv-sync---installed-import-and-export-fixes-2026-12-13) | Private import and export only |
+| `usergroup_field_match` | 2 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#usergroup-field-match---installed-conversr-checks-2026-12-13) |  |
+| `usergroup_intersection` | 2 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#usergroup-intersection---installed-conversr-checks-2026-12-13) |  |
+| `webdav` | 170 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#webdav---installed-root-requests-and-missing-user-agent-2026-12-13) | Root requests only |
+| `wordpress_style_page_children` | 2 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |  |
+| `world_regions` | 9 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |  |
+| `youtube_channel_integration_block` | 12 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |  |
+
+## Reproduction
+
+Run the comparison with the prior cached package directory, new release directory, signed canonical addons.json and an output JSON path. Expected comparison SHA-256 is 1f700fc1bf53c01596159a9406555b08336df4792a09d31b1fa949fe864dc163. Use the registration check only with the corresponding private installed31 backup directory and site root.
+
+Use Python 3.11 with assertions enabled. Run [the generator](probes/w15-coverage-109.py) with the probes directory and an empty private directory. Its root pair is early31. Each subdirectory supplies another fixture and driver. Prepare fresh GROUP-NN-SUFFIX copies from stopped fresh-roles-NN-quick-w16 copies using the [isolation procedure](php-w15-early-2026-12-14.md#private-installs). Supply the alpha.109 release files under signed/ for each driver, the sibling Hub pin 120fdeff and private site/check.php from fixture.php. Use only private sockets and disabled networking, OPcache and mail. No existing Composer manifest, lockfile or vendor directory is permitted in the Composer copy.
+
+The [verifier](probes/w15-verify-109.py) accepts the active workspace and private coverage109 directory. Results per clone are in the workspace under its name. Driver logs are in coverage109 for early31, coverage109/final/pair31 for the standalone emoticons run and coverage109/GROUP otherwise. Suffixes are cpf109 for early31, pub109b for pair31 and pub109 otherwise. Preserve all original and corrected copies.
