@@ -16,6 +16,8 @@ elif sys.argv[2:]==['news']:
     batches=[('newsd',10,234)]
 elif sys.argv[2:]==['languages']:
     batches=[('langb',9,430),('langm',10,430),('langf',10,430)]
+elif sys.argv[2:]==['mixed']:
+    batches=[('mixed',13,32)]
 else:
     assert len(sys.argv)==2
 for suffix,requests,count in batches:

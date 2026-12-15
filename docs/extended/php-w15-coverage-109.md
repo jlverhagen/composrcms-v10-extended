@@ -9,7 +9,26 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md), three in the [usergroups and avatars batch](php-w15-groups-109.md), three in the [referrals and purchases batch](php-w15-shop-109.md), [Shoutr](php-w15-shout-109.md), [Disastr and Stealr](php-w15-rewards-109.md), three in the [pages and regions batch](php-w15-pages-109.md), two more in the [newsletter batch](php-w15-news-109.md) and four in the [language batch](php-w15-languages-109.md), 41 have direct alpha.109 installed evidence. The other 60 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
+All four changed packages passed the initial published replay. Of 101 selected addons, 46 have direct alpha.109 installed evidence and 55 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+
+## Installed batches
+
+Count each addon once, in its first batch. Requests include documented baseline and candidate checks. The newsletter batch also exercised Better Mail, already counted in the first row.
+
+| Evidence | Newly covered addons | Requests |
+| --- | ---: | ---: |
+| [Initial published replay](php-w15-installed-31-2026-12-14.md) | 7 | 108 |
+| [Additional published replays](#published-replays) | 12 | 124 |
+| [Points and profile comments](php-w15-points-comments-109.md) | 4 | 120 |
+| [Usergroups and avatars](php-w15-groups-109.md) | 3 | 44 |
+| [Referrals and purchases](php-w15-shop-109.md) | 3 | 68 |
+| [Shoutr](php-w15-shout-109.md) | 1 | 72 |
+| [Disastr and Stealr](php-w15-rewards-109.md) | 2 | 36 |
+| [Pages and regions](php-w15-pages-109.md) | 3 | 40 |
+| [Newsletter](php-w15-news-109.md) | 2 | 40 |
+| [Languages](php-w15-languages-109.md) | 4 | 116 |
+| [Combined Comcode page](php-w15-mixed-109.md) | 5 | 52 |
+| **Total** | **46** | **820** |
 
 ## Published replays
 
@@ -56,15 +75,15 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `better_mail` | 229 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) | [Newsletter MIME](php-w15-news-109.md) |
 | `booking` | 43 | Same | Exact | [Earlier](php-w15-booking-installed-2026-12-06.json) | Demo scope |
 | `browser_bookmarks` | 3 | Same | Exact | [alpha.109](php-w15-pages-109.md) | Admin Zone attachment, [Earlier](php-w15-browser-bookmarks-installed-2026-12-06.json) |
-| `browser_detect` | 4 | Same | Exact | [Earlier](php-w15-browser-detect-installed-2026-12-06.json) |  |
+| `browser_detect` | 4 | Same | Exact | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-browser-detect-installed-2026-12-06.json) |
 | `buildr` | 113 | Same | Exact | [Earlier](php-w15-buildr-installed-2026-12-06.json) |  |
-| `calculatr` | 2 | Same | Exact | [Earlier](php-w15-calculatr-installed-2026-12-06.json) |  |
+| `calculatr` | 2 | Same | Exact | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-calculatr-installed-2026-12-06.json) |
 | `calendar_from_6am` | 5 | Same | Exact | [Earlier](php-w15-calendar-from-6am-installed-2026-12-06.json) |  |
 | `challengr` | 5 | Same | Exact | [Earlier](php-w15-challengr-installed-2026-12-06.json) |  |
 | `charity_banners` | 24 | Same | Exact | [Earlier](php-w15-charity-banners-installed-2026-12-06.json) |  |
 | `classified_ads` | 17 | Same | Exact | [Earlier](php-w15-classified-ads-installed-2026-12-06.json) | Demo scope |
-| `columns` | 4 | Same | Exact | [Earlier](php-w15-columns-installed-2026-12-06.json) |  |
-| `comcode_flip_tag` | 5 | Same | Exact | [Earlier](php-w15-flip-installed-2026-12-06.json) |  |
+| `columns` | 4 | Same | Exact | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-columns-installed-2026-12-06.json) |
+| `comcode_flip_tag` | 5 | Same | Exact | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-flip-installed-2026-12-06.json) |
 | `comcode_html_whitelist` | 6 | Same | Local | [Earlier](php-w15-whitelist-installed-2026-12-06.json) | Local configuration preserved |
 | `community_billboard` | 20 | Same | Unregistered | [alpha.109](#published-replays) |  |
 | `composer` | 3 | Same | Unregistered | [alpha.109](#published-replays) | Synthetic loader only #254 |
@@ -136,7 +155,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `trickstr` | 17 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#trickstr---lazy-mysqli-connection-fix-2026-12-13) |  |
 | `twitter_support` | 10 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#twitter-support---installed-setup-and-tls-verification-2026-12-13) | No live provider claim |
 | `under18s` | 2 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#under18s---installed-conversr-membership-checks-2026-12-13) |  |
-| `unslider` | 17 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#unslider---installed-block-and-comcode-rendering-2026-12-13) |  |
+| `unslider` | 17 | Same | Unregistered | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-resume-2026-12-06.md#unslider---installed-block-and-comcode-rendering-2026-12-13) |
 | `user_mappr` | 10 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#user-mappr---installed-guest-map-and-profile-fields-2026-12-13) | Shared override preserved |
 | `user_simple_csv_sync` | 9 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#user-simple-csv-sync---installed-import-and-export-fixes-2026-12-13) | Private import and export only |
 | `usergroup_field_match` | 2 | Same | Unregistered | [alpha.109](php-w15-groups-109.md) | #235, [Earlier](php-w15-resume-2026-12-06.md#usergroup-field-match---installed-conversr-checks-2026-12-13) |
