@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 68 have direct alpha.109 installed evidence and 33 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 70 have direct alpha.109 installed evidence and 31 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -36,7 +36,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Quiz and crossword](php-w15-quiz-109.md) | 2 | 32 |
 | [Thumbnail Editor and Image of the Day](php-w15-images-109.md) | 2 | 36 |
 | [Bantr, Jestr and Trickstr](php-w15-community-109.md) | 3 | 36 |
-| **Total** | **68** | **1,176** |
+| [Booking and Calendar from 6am](php-w15-calendar-109.md) | 2 | 48 |
+| **Total** | **70** | **1,224** |
 
 ## Published replays
 
@@ -81,12 +82,12 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `banner_click_points` | 2 | Same | Exact | [alpha.109](php-w15-banner-109.md) | Repeat awards #259, [Earlier](php-w15-banner-click-points-installed-2026-12-06.json) |
 | `bantr` | 10 | Same | Exact | [alpha.109](php-w15-community-109.md) | Private challenge and reward, [Earlier](php-w15-status-2026-12-13.md) |
 | `better_mail` | 229 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) | [Newsletter MIME](php-w15-news-109.md) |
-| `booking` | 43 | Same | Exact | [Earlier](php-w15-booking-installed-2026-12-06.json) | Demo scope |
+| `booking` | 43 | Same | Exact | [alpha.109](php-w15-calendar-109.md) | Demo scope, unpaid only, [Earlier](php-w15-booking-installed-2026-12-06.json) |
 | `browser_bookmarks` | 3 | Same | Exact | [alpha.109](php-w15-pages-109.md) | Admin Zone attachment, [Earlier](php-w15-browser-bookmarks-installed-2026-12-06.json) |
 | `browser_detect` | 4 | Same | Exact | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-browser-detect-installed-2026-12-06.json) |
 | `buildr` | 113 | Same | Exact | [Earlier](php-w15-buildr-installed-2026-12-06.json) |  |
 | `calculatr` | 2 | Same | Exact | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-calculatr-installed-2026-12-06.json) |
-| `calendar_from_6am` | 5 | Same | Exact | [Earlier](php-w15-calendar-from-6am-installed-2026-12-06.json) |  |
+| `calendar_from_6am` | 5 | Same | Exact | [alpha.109](php-w15-calendar-109.md) | Day routes and week helper, [Earlier](php-w15-calendar-from-6am-installed-2026-12-06.json) |
 | `challengr` | 5 | Same | Exact | [alpha.109](php-w15-quiz-109.md) | Module scoring and points, [Earlier](php-w15-challengr-installed-2026-12-06.json) |
 | `charity_banners` | 24 | Same | Exact | [alpha.109](php-w15-banner-109.md) | Seed filename #262 and height #123, [Earlier](php-w15-charity-banners-installed-2026-12-06.json) |
 | `classified_ads` | 17 | Same | Exact | [Earlier](php-w15-classified-ads-installed-2026-12-06.json) | Demo scope |
