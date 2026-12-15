@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 50 have direct alpha.109 installed evidence and 51 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 54 have direct alpha.109 installed evidence and 47 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -29,7 +29,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Languages](php-w15-languages-109.md) | 4 | 116 |
 | [Combined Comcode page](php-w15-mixed-109.md) | 5 | 52 |
 | [Installed media](php-w15-media-109.md) | 4 | 112 |
-| **Total** | **50** | **932** |
+| [Search and community blocks](php-w15-discovery-109.md) | 4 | 44 |
+| **Total** | **54** | **976** |
 
 ## Published replays
 
@@ -107,7 +108,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `geshi` | 264 | Same | Unregistered | [alpha.109](#published-replays) |  |
 | `getid3` | 86 | Same | Exact | [alpha.109](php-w15-media-109.md) | Server rendering, [Earlier](php-alpha30-acceptance-2026-12-14.md) |
 | `giftr` | 42 | Same | Exact | [alpha.109](php-w15-shop-109.md) | #153, [Earlier](php-w15-giftr-installed-2026-12-07.json) |
-| `google_search` | 8 | Same | Exact | [Earlier](php-w15-google-search-installed-2026-12-07.json) | No live service claim |
+| `google_search` | 8 | Same | Exact | [alpha.109](php-w15-discovery-109.md) | No live service claim, [Earlier](php-w15-google-search-installed-2026-12-07.json) |
 | `group_points` | 7 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | #159, [Earlier](php-w15-group-points-installed-2026-12-08.json) |
 | `health_check` | 72 | Same | Exact | [Earlier](php-w15-health-check-installed-2026-12-08.json) |  |
 | `idolisr` | 7 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | Gift and ranking, [Earlier](php-w15-idolisr-installed-2026-12-08.json) |
@@ -145,12 +146,12 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `sortable_tables` | 13 | Changed | Exact | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `static_export` | 4 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#static-export---bounded-installed-checks-2026-12-13) |  |
 | `stealr` | 7 | Same | Unregistered | [alpha.109](php-w15-rewards-109.md) | Private only #212, [Earlier](php-w15-resume-2026-12-06.md#stealr---isolated-installed-selection-checks-2026-12-13) |
-| `tag_cloud` | 3 | Same | Exact | [Earlier](php-w15-blocks-2026-12-14.md) |  |
+| `tag_cloud` | 3 | Same | Exact | [alpha.109](php-w15-discovery-109.md) | Guest and admin tags, [Earlier](php-w15-blocks-2026-12-14.md) |
 | `tester` | 18 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#tester---installed-php-85-fix-and-replay-2026-12-13) |  |
 | `testing_platform` | 463 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#testing-platform---selected-installed-suites-2026-12-13) | Selected suites only |
 | `theme_debug` | 5 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#theme-debug---installed-read-only-css-analysis-2026-12-13) |  |
 | `thumbnail_editor` | 9 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#thumbnail-editor---installed-gd-compatibility-2026-12-13) |  |
-| `top_posters` | 2 | Same | Exact | [Earlier](php-w15-blocks-2026-12-14.md) | Ranking only #80 |
+| `top_posters` | 2 | Same | Exact | [alpha.109](php-w15-discovery-109.md) | Ranking only #80, [Earlier](php-w15-blocks-2026-12-14.md) |
 | `translation` | 5 | Same | Unregistered | [alpha.109](php-w15-languages-109.md) | Offline cache #221, [Earlier](php-w15-resume-2026-12-06.md#translation---installed-offline-acceptance-2026-12-13) |
 | `transliteration` | 179 | Same | Unregistered | [alpha.109](php-w15-languages-109.md) | Private fallback, [Earlier](php-w15-resume-2026-12-06.md#transliteration---installed-icu-and-fallback-acceptance-2026-12-13) |
 | `trickstr` | 17 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#trickstr---lazy-mysqli-connection-fix-2026-12-13) |  |
@@ -164,7 +165,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `webdav` | 170 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#webdav---installed-root-requests-and-missing-user-agent-2026-12-13) | Root requests only |
 | `wordpress_style_page_children` | 2 | Same | Unregistered | [alpha.109](php-w15-pages-109.md) | Reordered previews, [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |
 | `world_regions` | 9 | Same | Unregistered | [alpha.109](php-w15-pages-109.md) | Saved profile fields, [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |
-| `youtube_channel_integration_block` | 12 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |  |
+| `youtube_channel_integration_block` | 12 | Same | Unregistered | [alpha.109](php-w15-discovery-109.md) | Offline empty playlist, [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |
 
 ## Reproduction
 
