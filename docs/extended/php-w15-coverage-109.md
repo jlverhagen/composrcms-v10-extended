@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md), three in the [usergroups and avatars batch](php-w15-groups-109.md), three in the [referrals and purchases batch](php-w15-shop-109.md) and [Shoutr](php-w15-shout-109.md), 30 have direct alpha.109 installed evidence. The other 71 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
+All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md), three in the [usergroups and avatars batch](php-w15-groups-109.md), three in the [referrals and purchases batch](php-w15-shop-109.md), [Shoutr](php-w15-shout-109.md) and [Disastr and Stealr](php-w15-rewards-109.md), 32 have direct alpha.109 installed evidence. The other 69 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
 
 ## Published replays
 
@@ -75,7 +75,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `custom_ratings` | 2 | Same | Exact | [Earlier](php-w15-custom-ratings-installed-2026-12-07.json) | Conditional consumer only |
 | `data_mappr` | 10 | Same | Local | [Earlier](php-data-mappr-alpha105-installed-2026-12-10.json) | Shared override preserved |
 | `directory_protect` | 2 | Same | Exact | [Earlier](php-w15-directory-protect-installed-2026-12-07.json) |  |
-| `disastr` | 15 | Same | Exact | [Earlier](php-w15-status-2026-12-13.md) |  |
+| `disastr` | 15 | Same | Exact | [alpha.109](php-w15-rewards-109.md) | Points Store purchases, [Earlier](php-w15-status-2026-12-13.md) |
 | `downloads_carousel` | 3 | Same | Exact | [Earlier](php-w15-downloads-carousel-installed-2026-12-07.json) |  |
 | `downloads_followup_email` | 6 | Same | Exact | [Earlier](php-w15-downloads-followup-installed-2026-12-07.json) |  |
 | `ebay_store` | 4 | Same | Exact | [Earlier](php-w15-ebay-store-installed-2026-12-07.json) |  |
@@ -124,7 +124,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `simplified_emails` | 3 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#simplified-emails---installed-rendering-complete-2026-12-13) |  |
 | `sortable_tables` | 13 | Changed | Exact | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `static_export` | 4 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#static-export---bounded-installed-checks-2026-12-13) |  |
-| `stealr` | 7 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#stealr---isolated-installed-selection-checks-2026-12-13) |  |
+| `stealr` | 7 | Same | Unregistered | [alpha.109](php-w15-rewards-109.md) | Private only #212, [Earlier](php-w15-resume-2026-12-06.md#stealr---isolated-installed-selection-checks-2026-12-13) |
 | `tag_cloud` | 3 | Same | Exact | [Earlier](php-w15-blocks-2026-12-14.md) |  |
 | `tester` | 18 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#tester---installed-php-85-fix-and-replay-2026-12-13) |  |
 | `testing_platform` | 463 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#testing-platform---selected-installed-suites-2026-12-13) | Selected suites only |
