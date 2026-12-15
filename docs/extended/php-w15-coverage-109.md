@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 61 have direct alpha.109 installed evidence and 40 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 63 have direct alpha.109 installed evidence and 38 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -33,7 +33,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Catalogue and member maps](php-w15-maps-109.md) | 3 | 32 |
 | [Banner workflows](php-w15-banner-109.md) | 2 | 32 |
 | [Downloads](php-w15-downloads-109.md) | 2 | 32 |
-| **Total** | **61** | **1,072** |
+| [Quiz and crossword](php-w15-quiz-109.md) | 2 | 32 |
+| **Total** | **63** | **1,104** |
 
 ## Published replays
 
@@ -84,7 +85,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `buildr` | 113 | Same | Exact | [Earlier](php-w15-buildr-installed-2026-12-06.json) |  |
 | `calculatr` | 2 | Same | Exact | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-calculatr-installed-2026-12-06.json) |
 | `calendar_from_6am` | 5 | Same | Exact | [Earlier](php-w15-calendar-from-6am-installed-2026-12-06.json) |  |
-| `challengr` | 5 | Same | Exact | [Earlier](php-w15-challengr-installed-2026-12-06.json) |  |
+| `challengr` | 5 | Same | Exact | [alpha.109](php-w15-quiz-109.md) | Module scoring and points, [Earlier](php-w15-challengr-installed-2026-12-06.json) |
 | `charity_banners` | 24 | Same | Exact | [alpha.109](php-w15-banner-109.md) | Seed filename #262 and height #123, [Earlier](php-w15-charity-banners-installed-2026-12-06.json) |
 | `classified_ads` | 17 | Same | Exact | [Earlier](php-w15-classified-ads-installed-2026-12-06.json) | Demo scope |
 | `columns` | 4 | Same | Exact | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-columns-installed-2026-12-06.json) |
@@ -95,7 +96,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `composr_tutorials` | 1454 | Same | Exact | [Earlier](php-w15-tutorials-installed-2026-12-06.json) |  |
 | `content_oop_api` | 2 | Same | Exact | [alpha.109](php-w15-maps-109.md) | Catalogue queries, [Earlier](php-content-oop-alpha105-installed-2026-12-10.json) |
 | `content_read_tracking` | 3 | Same | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
-| `crosswordr` | 11 | Same | Exact | [Earlier](php-w15-crosswordr-installed-2026-12-07.json) |  |
+| `crosswordr` | 11 | Same | Exact | [alpha.109](php-w15-quiz-109.md) | One-word grid and cache, [Earlier](php-w15-crosswordr-installed-2026-12-07.json) |
 | `custom_ratings` | 2 | Same | Exact | [Earlier](php-w15-custom-ratings-installed-2026-12-07.json) | Conditional consumer only |
 | `data_mappr` | 10 | Same | Local | [alpha.109](php-w15-maps-109.md) | Shared override preserved, [Earlier](php-data-mappr-alpha105-installed-2026-12-10.json) |
 | `directory_protect` | 2 | Same | Exact | [Earlier](php-w15-directory-protect-installed-2026-12-07.json) |  |
