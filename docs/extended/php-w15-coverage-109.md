@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 54 have direct alpha.109 installed evidence and 47 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 57 have direct alpha.109 installed evidence and 44 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -30,7 +30,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Combined Comcode page](php-w15-mixed-109.md) | 5 | 52 |
 | [Installed media](php-w15-media-109.md) | 4 | 112 |
 | [Search and community blocks](php-w15-discovery-109.md) | 4 | 44 |
-| **Total** | **54** | **976** |
+| [Catalogue and member maps](php-w15-maps-109.md) | 3 | 32 |
+| **Total** | **57** | **1,008** |
 
 ## Published replays
 
@@ -90,11 +91,11 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `community_billboard` | 20 | Same | Unregistered | [alpha.109](#published-replays) |  |
 | `composer` | 3 | Same | Unregistered | [alpha.109](#published-replays) | Synthetic loader only #254 |
 | `composr_tutorials` | 1454 | Same | Exact | [Earlier](php-w15-tutorials-installed-2026-12-06.json) |  |
-| `content_oop_api` | 2 | Same | Exact | [Earlier](php-content-oop-alpha105-installed-2026-12-10.json) |  |
+| `content_oop_api` | 2 | Same | Exact | [alpha.109](php-w15-maps-109.md) | Catalogue queries, [Earlier](php-content-oop-alpha105-installed-2026-12-10.json) |
 | `content_read_tracking` | 3 | Same | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `crosswordr` | 11 | Same | Exact | [Earlier](php-w15-crosswordr-installed-2026-12-07.json) |  |
 | `custom_ratings` | 2 | Same | Exact | [Earlier](php-w15-custom-ratings-installed-2026-12-07.json) | Conditional consumer only |
-| `data_mappr` | 10 | Same | Local | [Earlier](php-data-mappr-alpha105-installed-2026-12-10.json) | Shared override preserved |
+| `data_mappr` | 10 | Same | Local | [alpha.109](php-w15-maps-109.md) | Shared override preserved, [Earlier](php-data-mappr-alpha105-installed-2026-12-10.json) |
 | `directory_protect` | 2 | Same | Exact | [Earlier](php-w15-directory-protect-installed-2026-12-07.json) |  |
 | `disastr` | 15 | Same | Exact | [alpha.109](php-w15-rewards-109.md) | Points Store purchases, [Earlier](php-w15-status-2026-12-13.md) |
 | `downloads_carousel` | 3 | Same | Exact | [Earlier](php-w15-downloads-carousel-installed-2026-12-07.json) |  |
@@ -158,7 +159,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `twitter_support` | 10 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#twitter-support---installed-setup-and-tls-verification-2026-12-13) | No live provider claim |
 | `under18s` | 2 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#under18s---installed-conversr-membership-checks-2026-12-13) |  |
 | `unslider` | 17 | Same | Unregistered | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-resume-2026-12-06.md#unslider---installed-block-and-comcode-rendering-2026-12-13) |
-| `user_mappr` | 10 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#user-mappr---installed-guest-map-and-profile-fields-2026-12-13) | Shared override preserved |
+| `user_mappr` | 10 | Same | Unregistered | [alpha.109](php-w15-maps-109.md) | Shared override preserved, [Earlier](php-w15-resume-2026-12-06.md#user-mappr---installed-guest-map-and-profile-fields-2026-12-13) |
 | `user_simple_csv_sync` | 9 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#user-simple-csv-sync---installed-import-and-export-fixes-2026-12-13) | Private import and export only |
 | `usergroup_field_match` | 2 | Same | Unregistered | [alpha.109](php-w15-groups-109.md) | #235, [Earlier](php-w15-resume-2026-12-06.md#usergroup-field-match---installed-conversr-checks-2026-12-13) |
 | `usergroup_intersection` | 2 | Same | Unregistered | [alpha.109](php-w15-groups-109.md) | #237, [Earlier](php-w15-resume-2026-12-06.md#usergroup-intersection---installed-conversr-checks-2026-12-13) |

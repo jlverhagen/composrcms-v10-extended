@@ -22,6 +22,8 @@ elif sys.argv[2:]==['media']:
     batches=[('mediac',13,508),('mediad',15,508)]
 elif sys.argv[2:]==['discovery']:
     batches=[('discoveryb',11,25)]
+elif sys.argv[2:]==['maps']:
+    batches=[('mapsb',8,19)]
 else:
     assert len(sys.argv)==2
 for suffix,requests,count in batches:
