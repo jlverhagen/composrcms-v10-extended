@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md), three in the [usergroups and avatars batch](php-w15-groups-109.md) and three in the [referrals and purchases batch](php-w15-shop-109.md), 29 have direct alpha.109 installed evidence. The other 72 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
+All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md), three in the [usergroups and avatars batch](php-w15-groups-109.md), three in the [referrals and purchases batch](php-w15-shop-109.md) and [Shoutr](php-w15-shout-109.md), 30 have direct alpha.109 installed evidence. The other 71 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
 
 ## Published replays
 
@@ -119,7 +119,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `related_members` | 3 | Same | Exact | [Earlier](https://github.com/jlverhagen/composrcms-v10-extended/issues/81) | Profile/cache hold #81 |
 | `remote_content_grabber` | 2 | Same | Exact | [Earlier](php-w15-remote-content-grabber-installed-2026-12-13.json) |  |
 | `reported_content` | 5 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#reported-content---bounded-installed-acceptance-complete-2026-12-13) |  |
-| `shoutr` | 7 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#shoutr---bounded-installed-acceptance-complete-2026-12-13) |  |
+| `shoutr` | 7 | Same | Exact | [alpha.109](php-w15-shout-109.md) | Core polling fix pending release, #204, [Earlier](php-w15-resume-2026-12-06.md#shoutr---bounded-installed-acceptance-complete-2026-12-13) |
 | `show_group_avatars` | 2 | Same | Exact | [alpha.109](php-w15-groups-109.md) | #206, [Earlier](php-w15-resume-2026-12-06.md#show-group-avatars---installed-php-checks-complete-2026-12-13) |
 | `simplified_emails` | 3 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#simplified-emails---installed-rendering-complete-2026-12-13) |  |
 | `sortable_tables` | 13 | Changed | Exact | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |

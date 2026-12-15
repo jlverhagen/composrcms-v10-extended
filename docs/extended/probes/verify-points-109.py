@@ -6,6 +6,8 @@ if sys.argv[2:]==['groups']:
     batches=[('groups',11,6)]
 elif sys.argv[2:]==['shop']:
     batches=[('shop2',10,59),('products',7,3)]
+elif sys.argv[2:]==['shout']:
+    batches=[('chatc',9,7),('chatfix',9,7)]
 else:
     assert len(sys.argv)==2
 for suffix,requests,count in batches:
