@@ -15,10 +15,18 @@ Both installers passed ten setup steps and two startup requests on all four runt
 
 Replayed [private FTP extraction](php-upgrade-ftp-2026-12-14.md) with the extraction source taken from the new upgrader and subsets staged from the rebuilt archives. All 64 cases passed, including 32 preserved, 12 initialized and 20 correctly absent logs. Each server confirmed three completed log uploads. This does not constitute a full upgrade.
 
-Verified the retained GitHub alpha.30 release, before30 backups and earlier private alpha.31 sums. Restored each W12 alpha.30 file backup to a new fresh-roles-V-quick-w16 directory. All 6,306 file hashes per copy matched. Both database imports in each new private instance dumped byte-identically to the original locked backup. All four instances stopped. No upgrade has run on these restores. The previous W13 results apply to the earlier artifact only.
+Verified the retained GitHub alpha.30 release, before30 backups and earlier private alpha.31 sums. Restored each W12 alpha.30 file backup to a new fresh-roles-V-quick-w16 directory. All 6,306 file hashes per copy matched. Both database imports in each new private instance dumped byte-identically to the original locked backup. All four instances stopped. These pre-upgrade checks preceded the separate replay below.
 
-## Reproduction and remaining acceptance
+## Approved offline upgrade replay
+
+The four new disposable restores ran the [rebuilt upgrader](php-w16-070461be.sha256) with SHA-256 50531752cf29f7dbdfd7a849530afe7c20216ed14b4bc7f70225dfadf192d6a1. PHP 8.2 passed first, followed by 8.3, 8.4 and 8.5. Each completed 70 HTTP 200 responses through private FastCGI, including 63 extraction batches, database upgrade, cache clear, integrity scan and cold and warm closed-site requests. All 280 responses had empty stderr. No PHP diagnostics, stack traces or verifier exceptions appeared.
+
+File changes totaled 28 on PHP 8.2 and 26 each on PHP 8.3–8.5, including caches. The eight non-cache changes on each copy matched the package, as did all 18 Extended entries. The configuration file, protected log, custom marker and float override were unchanged. The integrity scan retained the baseline unknown files and only the expected override. All 206 table names and engines, 119 addon rows, 119 module rows and 78 existing configuration rows survived. Only tasks_background was added, set to zero. Private services stopped and the independent verifier rehashed all installed files.
+
+To reproduce, use the [W13 procedure](php-w12-w13-2026-12-14.md) with new verified fresh-roles-NN-quick-w16 restores and the original w12c baseline evidence. Run [w16-prepare-upgrade.py](probes/w16-prepare-upgrade.py) with an empty private upgrade31 directory under the candidate root. Use its run.py and verify.py in place of the W13 scripts, with the candidate root as the build argument. This pins the new digest, reads packages from build/NN/release and requires a clean pass even on PHP 8.5. Preserve the original copies and all private logs.
+
+## Remaining acceptance and build reproduction
 
 Use private detached clones named core and hub at the pins above. Run the [Core verifier](probes/consolidated-release-verify.py) with absolute paths and version 2026.12.1-alpha.31. Run the [addon matrix](probes/w16-addon-matrix.py) from their parent with Python 3.11 and jsonschema, then the [stock reader](probes/w16-addon-reader.php) with the Core directory and matching addons/V as arguments. Use the [W01 setup](php-w01-2026-12-14.md) with the new version assertion, run 16 and the new source as candidate. Keep logs and databases private.
 
-W16 remains not_run for final publication. Await approval before the new disposable upgrade replay. Verify exact release bytes, signed catalogues, mirror and GitHub assets, and rollback readiness before marking final acceptance. No publication, signing, shared upgrade or NuSearch run. Keep #36 open.
+W16 remains not_run for final publication. Verify exact release bytes, signed catalogues, mirror and GitHub assets, and rollback readiness before marking final acceptance. No publication, signing, shared upgrade or NuSearch run. Keep #36 open.
