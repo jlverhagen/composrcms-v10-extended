@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md), three in the [usergroups and avatars batch](php-w15-groups-109.md), three in the [referrals and purchases batch](php-w15-shop-109.md), [Shoutr](php-w15-shout-109.md) and [Disastr and Stealr](php-w15-rewards-109.md), 32 have direct alpha.109 installed evidence. The other 69 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
+All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md), three in the [usergroups and avatars batch](php-w15-groups-109.md), three in the [referrals and purchases batch](php-w15-shop-109.md), [Shoutr](php-w15-shout-109.md), [Disastr and Stealr](php-w15-rewards-109.md) and three in the [pages and regions batch](php-w15-pages-109.md), 35 have direct alpha.109 installed evidence. The other 66 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
 
 ## Published replays
 
@@ -55,7 +55,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `bantr` | 10 | Same | Exact | [Earlier](php-w15-status-2026-12-13.md) |  |
 | `better_mail` | 229 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `booking` | 43 | Same | Exact | [Earlier](php-w15-booking-installed-2026-12-06.json) | Demo scope |
-| `browser_bookmarks` | 3 | Same | Exact | [Earlier](php-w15-browser-bookmarks-installed-2026-12-06.json) |  |
+| `browser_bookmarks` | 3 | Same | Exact | [alpha.109](php-w15-pages-109.md) | Admin Zone attachment, [Earlier](php-w15-browser-bookmarks-installed-2026-12-06.json) |
 | `browser_detect` | 4 | Same | Exact | [Earlier](php-w15-browser-detect-installed-2026-12-06.json) |  |
 | `buildr` | 113 | Same | Exact | [Earlier](php-w15-buildr-installed-2026-12-06.json) |  |
 | `calculatr` | 2 | Same | Exact | [Earlier](php-w15-calculatr-installed-2026-12-06.json) |  |
@@ -142,8 +142,8 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `usergroup_field_match` | 2 | Same | Unregistered | [alpha.109](php-w15-groups-109.md) | #235, [Earlier](php-w15-resume-2026-12-06.md#usergroup-field-match---installed-conversr-checks-2026-12-13) |
 | `usergroup_intersection` | 2 | Same | Unregistered | [alpha.109](php-w15-groups-109.md) | #237, [Earlier](php-w15-resume-2026-12-06.md#usergroup-intersection---installed-conversr-checks-2026-12-13) |
 | `webdav` | 170 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#webdav---installed-root-requests-and-missing-user-agent-2026-12-13) | Root requests only |
-| `wordpress_style_page_children` | 2 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |  |
-| `world_regions` | 9 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |  |
+| `wordpress_style_page_children` | 2 | Same | Unregistered | [alpha.109](php-w15-pages-109.md) | Reordered previews, [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |
+| `world_regions` | 9 | Same | Unregistered | [alpha.109](php-w15-pages-109.md) | Saved profile fields, [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |
 | `youtube_channel_integration_block` | 12 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |  |
 
 ## Reproduction
