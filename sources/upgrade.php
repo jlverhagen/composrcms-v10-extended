@@ -389,6 +389,11 @@ function upgrade_script()
                             $file_data = tar_get_file($upgrade_resource, $upgrade_file['path']);
 
                             // Extract file temporarily so we can extract functions from it
+                            // FTP uploads require the registry's parent directory to exist first.
+                            $registry_dir = 'exports/upgrade/' . dirname($upgrade_file['path']);
+                            if (!is_dir(get_file_base() . '/' . $registry_dir)) {
+                                afm_make_directory($registry_dir, false, true);
+                            }
                             afm_make_file('exports/upgrade/' . $upgrade_file['path'], $file_data['data'], ($file_data['mode'] & 0002) != 0);
                             $wanted_functions = extract_module_functions(get_file_base() . '/exports/upgrade/' . $upgrade_file['path'], array('get_dependencies', 'get_min_cms_version', 'get_file_list'));
 
