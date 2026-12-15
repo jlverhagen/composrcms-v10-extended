@@ -144,8 +144,10 @@ function check_ticket_access($id)
 function get_ticket_forum_id($member_id = null, $ticket_type_id = null, $create = false, $silent_error_handling = false)
 {
     static $fid_cache = array();
-    if (isset($fid_cache[$member_id][$ticket_type_id])) {
-        return $fid_cache[$member_id][$ticket_type_id];
+    $member_key = $member_id ?? '';
+    $type_key = $ticket_type_id ?? '';
+    if (isset($fid_cache[$member_key][$type_key])) {
+        return $fid_cache[$member_key][$type_key];
     }
 
     $root_forum = get_option('ticket_forum_name');
@@ -192,7 +194,7 @@ function get_ticket_forum_id($member_id = null, $ticket_type_id = null, $create 
         }
     }
 
-    $fid_cache[$member_id][$ticket_type_id] = $fid;
+    $fid_cache[$member_key][$type_key] = $fid;
 
     return $fid;
 }
@@ -205,14 +207,13 @@ function get_ticket_forum_id($member_id = null, $ticket_type_id = null, $create 
  */
 function is_ticket_forum($forum_id)
 {
+    if (is_null($forum_id)) {
+        return false;
+    }
+
     static $cache = array();
     if (isset($cache[$forum_id])) {
         return $cache[$forum_id];
-    }
-
-    if (is_null($forum_id)) {
-        $cache[$forum_id] = false;
-        return false;
     }
 
     $root_ticket_forum_id = get_ticket_forum_id(null, null, false, true);

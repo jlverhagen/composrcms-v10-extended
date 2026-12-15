@@ -160,32 +160,44 @@
       "caution": "Disposable installation only; legacy helper can generate installer artifacts.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w01-2026-12-14.md",
+          "diagnostics": "Published manual install logged one null preg_match subject. Corrected candidate quick and manual clean.",
+          "fixture_ids": [
+            "fresh-quick-82-3",
+            "fresh-manualextraction-82-3"
+          ],
+          "notes": "Offline candidate on alpha.30 build source with guarded support feed. Fresh schema, startup, version and protected log verified. Repeat final packages under W16."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w01-2026-12-14.md",
+          "diagnostics": "Published manual install logged one null preg_match subject. Corrected candidate quick and manual clean.",
+          "fixture_ids": [
+            "fresh-quick-83-3",
+            "fresh-manualextraction-83-3"
+          ],
+          "notes": "Offline candidate on alpha.30 build source with guarded support feed. Fresh schema, startup, version and protected log verified. Repeat final packages under W16."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w01-2026-12-14.md",
+          "diagnostics": "Published manual install logged one null preg_match subject. Corrected candidate quick and manual clean.",
+          "fixture_ids": [
+            "fresh-quick-84-3",
+            "fresh-manualextraction-84-3"
+          ],
+          "notes": "Offline candidate on alpha.30 build source with guarded support feed. Fresh schema, startup, version and protected log verified. Repeat final packages under W16."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w01-2026-12-14.md",
+          "diagnostics": "Published manual install logged one null preg_match subject. Corrected candidate quick and manual clean.",
+          "fixture_ids": [
+            "fresh-quick-85-3",
+            "fresh-manualextraction-85-3"
+          ],
+          "notes": "Offline candidate on alpha.30 build source with guarded support feed. Fresh schema, startup, version and protected log verified. Repeat final packages under W16."
         }
       }
     },
@@ -197,32 +209,44 @@
       "caution": "Use dedicated test account and retain the administrator recovery session.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w02-2026-12-14.md",
+          "diagnostics": "Corrected private FPM matrix clean. Pre-fix PHP 8.5 null category-cache key reproduced separately.",
+          "fixture_ids": [
+            "session-82-quick-fixed",
+            "session-82-manualextraction-fixed"
+          ],
+          "notes": "Guest, failed login, confirmed login, redirects, logout and expiry verified in both private copies. Only the synthetic session timestamp was aged."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w02-2026-12-14.md",
+          "diagnostics": "Corrected private FPM matrix clean. Pre-fix PHP 8.5 null category-cache key reproduced separately.",
+          "fixture_ids": [
+            "session-83-quick-fixed",
+            "session-83-manualextraction-fixed"
+          ],
+          "notes": "Guest, failed login, confirmed login, redirects, logout and expiry verified in both private copies. Only the synthetic session timestamp was aged."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w02-2026-12-14.md",
+          "diagnostics": "Corrected private FPM matrix clean. Pre-fix PHP 8.5 null category-cache key reproduced separately.",
+          "fixture_ids": [
+            "session-84-quick-fixed",
+            "session-84-manualextraction-fixed"
+          ],
+          "notes": "Guest, failed login, confirmed login, redirects, logout and expiry verified in both private copies. Only the synthetic session timestamp was aged."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w02-2026-12-14.md",
+          "diagnostics": "Corrected private FPM matrix clean. Pre-fix PHP 8.5 null category-cache key reproduced separately.",
+          "fixture_ids": [
+            "session-85-quick-fixed",
+            "session-85-manualextraction-fixed"
+          ],
+          "notes": "Guest, failed login, confirmed login, redirects, logout and expiry verified in both private copies. Only the synthetic session timestamp was aged."
         }
       }
     },
@@ -234,32 +258,44 @@
       "caution": "Existing test checks privilege language strings; it does not establish authorization behavior.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w03-2026-12-14.md",
+          "diagnostics": "Clean private FPM runs. Expected HTTP 401 login responses for disallowed roles.",
+          "fixture_ids": [
+            "fresh-roles-82-quick-4",
+            "fresh-roles-82-manualextraction-4"
+          ],
+          "notes": "Guest, member and administrator read-only page access, identity and permission snapshots verified on both installer families."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w03-2026-12-14.md",
+          "diagnostics": "Clean private FPM runs. Expected HTTP 401 login responses for disallowed roles.",
+          "fixture_ids": [
+            "fresh-roles-83-quick-4",
+            "fresh-roles-83-manualextraction-4"
+          ],
+          "notes": "Guest, member and administrator read-only page access, identity and permission snapshots verified on both installer families."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w03-2026-12-14.md",
+          "diagnostics": "Clean private FPM runs. Expected HTTP 401 login responses for disallowed roles.",
+          "fixture_ids": [
+            "fresh-roles-84-quick-4",
+            "fresh-roles-84-manualextraction-4"
+          ],
+          "notes": "Guest, member and administrator read-only page access, identity and permission snapshots verified on both installer families."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w03-2026-12-14.md",
+          "diagnostics": "Clean private FPM runs. Expected HTTP 401 login responses for disallowed roles.",
+          "fixture_ids": [
+            "fresh-roles-85-quick-4",
+            "fresh-roles-85-manualextraction-4"
+          ],
+          "notes": "Guest, member and administrator read-only page access, identity and permission snapshots verified on both installer families."
         }
       }
     },
@@ -271,32 +307,48 @@
       "caution": "Record browser requests and PHP/webserver diagnostics.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": "php82-web-runtime-review-2026-11-21.json",
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": "Partial execution: dashboard, addon page and authenticated homepage rendered with empty application/PHP-FPM/Apache log deltas. Outbound update request trace and upgrade-link check outstanding; full workflow remains not_run."
+          "status": "pass",
+          "evidence": "php-w04-2026-12-14.md",
+          "diagnostics": "Corrected private runs clean. Original PHP 8.5 ticket cache diagnostics documented separately.",
+          "fixture_ids": [
+            "fresh-roles-82-quick-w04fix-current",
+            "fresh-roles-82-manualextraction-w04fix-newer",
+            "fresh-roles-82-quick-w04fix-offline"
+          ],
+          "notes": "Private FPM dashboard and modules with controlled HTTP responses. Shared browser navigation separately verified. Unrelated legacy requests tracked in #275."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w04-2026-12-14.md",
+          "diagnostics": "Corrected private runs clean. Original PHP 8.5 ticket cache diagnostics documented separately.",
+          "fixture_ids": [
+            "fresh-roles-83-quick-w04fix-current",
+            "fresh-roles-83-manualextraction-w04fix-newer",
+            "fresh-roles-83-quick-w04fix-offline"
+          ],
+          "notes": "Private FPM dashboard and modules with controlled HTTP responses. Shared browser navigation separately verified. Unrelated legacy requests tracked in #275."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w04-2026-12-14.md",
+          "diagnostics": "Corrected private runs clean. Original PHP 8.5 ticket cache diagnostics documented separately.",
+          "fixture_ids": [
+            "fresh-roles-84-quick-w04fix-current",
+            "fresh-roles-84-manualextraction-w04fix-newer",
+            "fresh-roles-84-quick-w04fix-offline"
+          ],
+          "notes": "Private FPM dashboard and modules with controlled HTTP responses. Shared browser navigation separately verified. Unrelated legacy requests tracked in #275."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w04-2026-12-14.md",
+          "diagnostics": "Corrected private runs clean. Original PHP 8.5 ticket cache diagnostics documented separately.",
+          "fixture_ids": [
+            "fresh-roles-85-quick-w04fix-current",
+            "fresh-roles-85-manualextraction-w04fix-newer",
+            "fresh-roles-85-quick-w04fix-offline"
+          ],
+          "notes": "Private FPM dashboard and modules with controlled HTTP responses. Shared browser navigation separately verified. Unrelated legacy requests tracked in #275."
         }
       }
     },
@@ -318,25 +370,34 @@
           "notes": "Administrative Comcode and unvalidated news create/preview/save/edit and Unicode rendering passed, including cold and refreshed rendering after cache clears. Retained fixtures for cross-version checks; publication/notification delivery outside this case."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w05-w06-2026-12-14.md",
+          "diagnostics": "Both private installs clean. Empty FastCGI stderr, protected CMS log header only, no PHP diagnostics.",
+          "fixture_ids": [
+            ":wfive83",
+            "news:1"
+          ],
+          "notes": "Private quick and manual copies. Native create and edit, omitted fields, nested Unicode markup and Tempcode passed with cold and warm page and news reads."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w05-w06-2026-12-14.md",
+          "diagnostics": "Both private installs clean. Empty FastCGI stderr, protected CMS log header only, no PHP diagnostics.",
+          "fixture_ids": [
+            ":wfive84",
+            "news:1"
+          ],
+          "notes": "Private quick and manual copies. Native create and edit, omitted fields, nested Unicode markup and Tempcode passed with cold and warm page and news reads."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w05-w06-2026-12-14.md",
+          "diagnostics": "Both private installs clean. Empty FastCGI stderr, protected CMS log header only, no PHP diagnostics.",
+          "fixture_ids": [
+            ":wfive85",
+            "news:1"
+          ],
+          "notes": "Private quick and manual copies. Native create and edit, omitted fields, nested Unicode markup and Tempcode passed with cold and warm page and news reads."
         }
       }
     },
@@ -359,25 +420,37 @@
           "notes": "Real multipart PNG/JPEG/GIF upload, media thumbnails, web CMS 80x60 resize/80x80 crop, HTTPS original-byte comparisons and downloaded dimension/pixel checks passed. Extension permission blocker resolved by user."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w05-w06-2026-12-14.md",
+          "diagnostics": "Both private installs clean. Empty FastCGI stderr, protected CMS log header only, no PHP diagnostics.",
+          "fixture_ids": [
+            "pattern.png",
+            "pattern.jpg",
+            "pattern.gif"
+          ],
+          "notes": "Private quick and manual copies. Multipart upload and 24 FastCGI downloads passed stored hashes, GD dimensions and colour checks across both installations."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w05-w06-2026-12-14.md",
+          "diagnostics": "Both private installs clean. Empty FastCGI stderr, protected CMS log header only, no PHP diagnostics.",
+          "fixture_ids": [
+            "pattern.png",
+            "pattern.jpg",
+            "pattern.gif"
+          ],
+          "notes": "Private quick and manual copies. Multipart upload and 24 FastCGI downloads passed stored hashes, GD dimensions and colour checks across both installations."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w05-w06-2026-12-14.md",
+          "diagnostics": "Both private installs clean. Empty FastCGI stderr, protected CMS log header only, no PHP diagnostics.",
+          "fixture_ids": [
+            "pattern.png",
+            "pattern.jpg",
+            "pattern.gif"
+          ],
+          "notes": "Private quick and manual copies. Multipart upload and 24 FastCGI downloads passed stored hashes, GD dimensions and colour checks across both installations."
         }
       }
     },
@@ -389,34 +462,48 @@
       "caution": "Legacy search setup can run the full-text indexer; isolate the fixture dataset.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": "php82-search-observations-2026-11-21.json",
-          "diagnostics": null,
+          "status": "pass",
+          "evidence": "php-w07-2026-12-14.md",
+          "diagnostics": "Clean private FPM and CMS logs, empty stderr. All 14 searches returned 200.",
           "fixture_ids": [
-            "news:13"
+            "private news:1",
+            "private controls:2-7",
+            "private entity:8"
           ],
-          "notes": "Exact revised marker found and old marker absent. Ordinary revised returns no UI results; direct MyISAM full-text matches it in boolean mode but not natural-language mode on a two-row table. Rendered café is stored as caf&eacute; and boolean full-text matches eacute rather than café. F16 remains open; full case remains not_run."
+          "notes": "Native MyISAM index and news-only searches verified before and after edit, including literal Unicode and empty input. Entity mismatch reproduced as functional #60. See php82-search-observations-2026-11-21.json for earlier small-table evidence."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w07-2026-12-14.md",
+          "diagnostics": "Clean private FPM and CMS logs, empty stderr. All 14 searches returned 200.",
+          "fixture_ids": [
+            "private news:1",
+            "private controls:2-7",
+            "private entity:8"
+          ],
+          "notes": "Native MyISAM index and news-only searches verified before and after edit, including literal Unicode and empty input. Entity mismatch reproduced as functional #60. See php82-search-observations-2026-11-21.json for earlier small-table evidence."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w07-2026-12-14.md",
+          "diagnostics": "Clean private FPM and CMS logs, empty stderr. All 14 searches returned 200.",
+          "fixture_ids": [
+            "private news:1",
+            "private controls:2-7",
+            "private entity:8"
+          ],
+          "notes": "Native MyISAM index and news-only searches verified before and after edit, including literal Unicode and empty input. Entity mismatch reproduced as functional #60. See php82-search-observations-2026-11-21.json for earlier small-table evidence."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w07-2026-12-14.md",
+          "diagnostics": "Clean private FPM and CMS logs, empty stderr. All 14 searches returned 200.",
+          "fixture_ids": [
+            "private news:1",
+            "private controls:2-7",
+            "private entity:8"
+          ],
+          "notes": "Native MyISAM index and news-only searches verified before and after edit, including literal Unicode and empty input. Entity mismatch reproduced as functional #60. See php82-search-observations-2026-11-21.json for earlier small-table evidence."
         }
       }
     },
@@ -428,32 +515,56 @@
       "caution": "Select a task with bounded effects; do not run every cron hook indiscriminately.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": "Earlier preflight found the cron service active and inferred a five-minute test-site bridge schedule. A 2026-11-24 recheck did not substantiate that attribution; see the correction in php-workflow-acceptance.md. A disposable hook invoked twice via the web bridge with limit_hook recorded two runs; the hook and marker were removed and their absence verified. This confirms the selected web invocation, not the system schedule firing, failure reporting, diagnostics, or the complete W08 case. Admin Zone required session reconfirmation. Follow-up: system journal contains recent entries launching the site cron bridge; these establish launch, not completion. Optional Composr cron log was absent. Failure reporting remains untested. Isolated CLI harness using extracted bridge and stubbed dependencies: an intentionally thrown exception retained the simulated hook lock and skipped the finished marker on PHP 8.2, 8.3 and 8.5. Full CMS reporting and database persistence are unverified. Follow-up issue #61. On 2026-11-24 the site dashboard showed the scheduler setup task; crond was active, but the site's last_cron and start/finish marker timestamps were 2026-11-22 08:50:51 UTC. No explicit test-site document-root or domain bridge entry was found in the inspected system cron files, and recent bridge command log entries matched other paths. Indirect wrappers or systemd timers have not been ruled out. No full cron hook or schedule change was made; W08 remains not_run."
+          "status": "pass",
+          "evidence": "php-w08-2026-12-14.md",
+          "diagnostics": "Private FPM and CMS logs clean. Expected bridge exception caught in fixture. Empty FastCGI stderr.",
+          "fixture_ids": [
+            "W03Member",
+            "cns_members_recache",
+            "w08_reject",
+            "w08_throw",
+            "w08_other"
+          ],
+          "notes": "Queue, run, idle, repeat, failure message and restored baseline passed. Dispatch disabled. Bridge exception retained a lock on retry (#61). See historical scheduler observations in php-workflow-acceptance.md."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w08-2026-12-14.md",
+          "diagnostics": "Private FPM and CMS logs clean. Expected bridge exception caught in fixture. Empty FastCGI stderr.",
+          "fixture_ids": [
+            "W03Member",
+            "cns_members_recache",
+            "w08_reject",
+            "w08_throw",
+            "w08_other"
+          ],
+          "notes": "Queue, run, idle, repeat, failure message and restored baseline passed. Dispatch disabled. Bridge exception retained a lock on retry (#61). See historical scheduler observations in php-workflow-acceptance.md."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w08-2026-12-14.md",
+          "diagnostics": "Private FPM and CMS logs clean. Expected bridge exception caught in fixture. Empty FastCGI stderr.",
+          "fixture_ids": [
+            "W03Member",
+            "cns_members_recache",
+            "w08_reject",
+            "w08_throw",
+            "w08_other"
+          ],
+          "notes": "Queue, run, idle, repeat, failure message and restored baseline passed. Dispatch disabled. Bridge exception retained a lock on retry (#61). See historical scheduler observations in php-workflow-acceptance.md."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w08-2026-12-14.md",
+          "diagnostics": "Private FPM and CMS logs clean. Expected bridge exception caught in fixture. Empty FastCGI stderr.",
+          "fixture_ids": [
+            "W03Member",
+            "cns_members_recache",
+            "w08_reject",
+            "w08_throw",
+            "w08_other"
+          ],
+          "notes": "Queue, run, idle, repeat, failure message and restored baseline passed. Dispatch disabled. Bridge exception retained a lock on retry (#61). See historical scheduler observations in php-workflow-acceptance.md."
         }
       }
     },
@@ -465,32 +576,48 @@
       "caution": "Helper disables email output and is not delivery proof; do not send another external message without a current need.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": "Partial isolated CLI probe only: extracted installed mail_wrap, is_temp_file and attachment-cleanup functions with stubbed environment and no_email_output enabled. Temp and safe-mode-temp fixtures were removed; an ordinary attachment was retained; mail_wrap returned false. Exit 0, no stderr. No message sent. Full CMS web path, notification mode, message composition, queue failure and local MTA handoff remain untested. Isolated CLI probe of installed mail queue hook with stub database and sender: only the simulated successful row was marked sent; a simulated failure and malformed recipient row were not updated. Exit 0 with no stderr. No real queue records or delivery were used. Read-only host preflight found Postfix active and sendmail present; this is not a handoff test."
+          "status": "pass",
+          "evidence": "php-w09-2026-12-14.md",
+          "diagnostics": "No unexpected diagnostics. Empty FastCGI stderr and unchanged CMS error log header.",
+          "fixture_ids": [
+            "W03Member",
+            "recipient@fresh.invalid",
+            "fresh-roles-82-quick-w9c"
+          ],
+          "notes": "Private corrected mail.php. Composition, cleanup, ban filter, failure retention, retry and idle passed. Two captures verified in isolated Postfix maildrop. No external delivery."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": "Partial isolated CLI probe only: extracted installed mail_wrap, is_temp_file and attachment-cleanup functions with stubbed environment and no_email_output enabled. Temp and safe-mode-temp fixtures were removed; an ordinary attachment was retained; mail_wrap returned false. Exit 0, no stderr. No message sent. Full CMS web path, notification mode, message composition, queue failure and local MTA handoff remain untested. Isolated CLI probe of installed mail queue hook with stub database and sender: only the simulated successful row was marked sent; a simulated failure and malformed recipient row were not updated. Exit 0 with no stderr. No real queue records or delivery were used."
+          "status": "pass",
+          "evidence": "php-w09-2026-12-14.md",
+          "diagnostics": "No unexpected diagnostics. Empty FastCGI stderr and unchanged CMS error log header.",
+          "fixture_ids": [
+            "W03Member",
+            "recipient@fresh.invalid",
+            "fresh-roles-83-quick-w9c"
+          ],
+          "notes": "Private corrected mail.php. Composition, cleanup, ban filter, failure retention, retry and idle passed. Two captures verified in isolated Postfix maildrop. No external delivery."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w09-2026-12-14.md",
+          "diagnostics": "No unexpected diagnostics. Empty FastCGI stderr and unchanged CMS error log header.",
+          "fixture_ids": [
+            "W03Member",
+            "recipient@fresh.invalid",
+            "fresh-roles-84-quick-w9c"
+          ],
+          "notes": "Private corrected mail.php. Composition, cleanup, ban filter, failure retention, retry and idle passed. Two captures verified in isolated Postfix maildrop. No external delivery."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": "Partial isolated CLI probe only: extracted installed mail_wrap, is_temp_file and attachment-cleanup functions with stubbed environment and no_email_output enabled. Temp and safe-mode-temp fixtures were removed; an ordinary attachment was retained; mail_wrap returned false. Exit 0, no stderr. No message sent. Full CMS web path, notification mode, message composition, queue failure and local MTA handoff remain untested. Isolated CLI probe of installed mail queue hook with stub database and sender: only the simulated successful row was marked sent; a simulated failure and malformed recipient row were not updated. Exit 0 with no stderr. No real queue records or delivery were used."
+          "status": "pass",
+          "evidence": "php-w09-2026-12-14.md",
+          "diagnostics": "No unexpected diagnostics. Empty FastCGI stderr and unchanged CMS error log header. One expected mail() warning on injected transport exit 1.",
+          "fixture_ids": [
+            "W03Member",
+            "recipient@fresh.invalid",
+            "fresh-roles-85-quick-w9c"
+          ],
+          "notes": "Private corrected mail.php. Composition, cleanup, ban filter, failure retention, retry and idle passed. Two captures verified in isolated Postfix maildrop. No external delivery."
         }
       }
     },
@@ -630,32 +757,48 @@
       "caution": "Record exact unknown/modified paths; do not bulk-delete reported files.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": "php82-integrity-review-2026-11-21.json",
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": "Integrity scan executed without merges or cleanup. No bundled Extended files flagged unknown; existing custom float override retained and bundled debug-exit defect fixed in source for next batch. Complete diagnostics/fixture-preservation evidence pending."
+          "status": "pass",
+          "evidence": "php-w12-w13-2026-12-14.md",
+          "diagnostics": "No PHP diagnostics or FastCGI stderr. Protected CMS log header preserved.",
+          "fixture_ids": [
+            "fresh-roles-82-quick-w12c",
+            "w12-private.txt",
+            "sources_custom/hooks/systems/fields/float.php"
+          ],
+          "notes": "Three non-merging scans including README classification fix. All 18 Extended entries recognized. No cleanup."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w12-w13-2026-12-14.md",
+          "diagnostics": "No PHP diagnostics or FastCGI stderr. Protected CMS log header preserved.",
+          "fixture_ids": [
+            "fresh-roles-83-quick-w12c",
+            "w12-private.txt",
+            "sources_custom/hooks/systems/fields/float.php"
+          ],
+          "notes": "Three non-merging scans including README classification fix. All 18 Extended entries recognized. No cleanup."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w12-w13-2026-12-14.md",
+          "diagnostics": "No PHP diagnostics or FastCGI stderr. Protected CMS log header preserved.",
+          "fixture_ids": [
+            "fresh-roles-84-quick-w12c",
+            "w12-private.txt",
+            "sources_custom/hooks/systems/fields/float.php"
+          ],
+          "notes": "Three non-merging scans including README classification fix. All 18 Extended entries recognized. No cleanup."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w12-w13-2026-12-14.md",
+          "diagnostics": "No PHP diagnostics or FastCGI stderr. Protected CMS log header preserved.",
+          "fixture_ids": [
+            "fresh-roles-85-quick-w12c",
+            "w12-private.txt",
+            "sources_custom/hooks/systems/fields/float.php"
+          ],
+          "notes": "Three non-merging scans including README classification fix. All 18 Extended entries recognized. No cleanup."
         }
       }
     },
@@ -667,32 +810,48 @@
       "caution": "Requires package hash, before/after inventory, database backup and tested restore path.",
       "results": {
         "8.2": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w12-w13-2026-12-14.md",
+          "diagnostics": "No PHP diagnostics or FastCGI stderr. Protected CMS log header preserved.",
+          "fixture_ids": [
+            "fresh-roles-82-quick-w12c",
+            "w12-private.txt",
+            "sources_custom/hooks/systems/fields/float.php"
+          ],
+          "notes": "Recovery rehearsal passed. Full offline alpha.30 to alpha.31 upgrade preserved closure, engines, installed registrations, existing settings and custom files. Only tasks_background=0 added. No publication."
         },
         "8.3": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w12-w13-2026-12-14.md",
+          "diagnostics": "No PHP diagnostics or FastCGI stderr. Protected CMS log header preserved.",
+          "fixture_ids": [
+            "fresh-roles-83-quick-w12c",
+            "w12-private.txt",
+            "sources_custom/hooks/systems/fields/float.php"
+          ],
+          "notes": "Recovery rehearsal passed. Full offline alpha.30 to alpha.31 upgrade preserved closure, engines, installed registrations, existing settings and custom files. Only tasks_background=0 added. No publication."
         },
         "8.4": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w12-w13-2026-12-14.md",
+          "diagnostics": "No PHP diagnostics or FastCGI stderr. Protected CMS log header preserved.",
+          "fixture_ids": [
+            "fresh-roles-84-quick-w12c",
+            "w12-private.txt",
+            "sources_custom/hooks/systems/fields/float.php"
+          ],
+          "notes": "Recovery rehearsal passed. Full offline alpha.30 to alpha.31 upgrade preserved closure, engines, installed registrations, existing settings and custom files. Only tasks_background=0 added. No publication."
         },
         "8.5": {
-          "status": "not_run",
-          "evidence": null,
-          "diagnostics": null,
-          "fixture_ids": [],
-          "notes": null
+          "status": "pass",
+          "evidence": "php-w12-w13-2026-12-14.md",
+          "diagnostics": "No PHP diagnostics or FastCGI stderr. Protected CMS log header preserved.",
+          "fixture_ids": [
+            "fresh-roles-85-quick-w12c",
+            "w12-private.txt",
+            "sources_custom/hooks/systems/fields/float.php"
+          ],
+          "notes": "Recovery rehearsal passed. Full offline alpha.30 to alpha.31 upgrade preserved closure, engines, installed registrations, existing settings and custom files. Only tasks_background=0 added. No publication."
         }
       }
     },
@@ -1441,7 +1600,7 @@
           "issue": 152,
           "security_followup": 151,
           "evidence": "php-w15-external-db-login-2026-11-30.json",
-          "status": "candidate_inactive_provider_php_pass_publication_and_configured_acceptance_pending",
+          "status": "published_private_session_and_controller_pass_browser_provider_pending",
           "runtimes": [
             "8.2.36",
             "8.3.37",
@@ -1450,12 +1609,17 @@
           ],
           "installed": true,
           "source_files_changed": 2,
-          "publication": "Eight published payloads installed, exact originals restored after candidate matrix. New null/empty session-name guard in Core source queued for consolidated Hub build and installed retest. No release/Hub mutation.",
-          "limits": "Published PHP8.5 null-array-offset deprecation reproduced; candidate guard passes132strictnativechecks/516isolatedassertions/224cases/48syntaxpasses. External settings absent; no external auth/session/SQL/credentials/import/sync/password/DOB/redirect acceptance. 151/152 remainopen. Original full-member digest drift after GETs unresolved; revised14identityfields baseline preserved,not historicalfullrowproof. BrowserGET navigation timeouts/DOMforms observed;4candidateloginDOMchecks,no formPOST. Rootrestoreprompt/reportownershipharnessissues corrected/retained. Fivepublisheddeprecationloglines retained. PHP8.2+publishedhelper restored;all8payloadsmatch.",
-          "installed_evidence": "php-w15-external-db-login-installed-2026-12-07.json",
-          "native_CMS_status": "132_candidate_inactive_checks_configured_acceptance_pending",
-          "pending_consolidated_hub_refresh": true,
-          "issue_remains_open": true
+          "publication": "Published guard verified in alpha.105. All eight installed paths match Core.",
+          "limits": "Synthetic provider response and private direct login. No real browser or live provider integration. See #151 separately. Historical full-member digest drift remains documented in the December 7 evidence.",
+          "installed_evidence": "php-w15-provider-2026-12-14.md",
+          "native_CMS_status": "52_private_FPM_requests_pass",
+          "pending_consolidated_hub_refresh": false,
+          "issue_remains_open": true,
+          "prior_installed_evidence": [
+            "php-w15-external-db-login-installed-2026-12-07.json",
+            "php-external-db-login-alpha105-installed-2026-12-10.json",
+            "php-w15-status-2026-12-13.md"
+          ]
         },
         "giftr": {
           "issue": 154,
@@ -1570,9 +1734,10 @@
           "installed": true,
           "source_files_changed": 0,
           "publication": "Three published payloads installed/source-matching; no production source/Hub/release changes.166 remains open for hardened live-export/transport acceptance alongside165.",
-          "limits": "212CMS-dependent owned-data FPMchecks/16privateexports,16realTARs32membersindependentlyverified,1032isolatedassertions/24cases/40syntaxpasses. Installed generator source namespace+exit exception; data/config/hook discovery/page roots/header/TAR path/inert setters are fixture boundaries. ActualCoreescaping/hookextractor/Comcodeparser/TARwriter; generatedprofilescompile/run. No liveexport/HTTPdownload/SetupWizardapplication. FakeAPIkeyincludedin12populatedprivateexports confirms165controlleddata, no live-secret disclosure.166/165/164remainopen. Initialhookformat and24missing-Core-helper CLIharnessfailuresretained;correctedmatrixpasses. SevenwatchedwindowsnoCMS/PHP/Apachegrowth,FPMlifecycleonly. PHP82restored/siteclosed/3cronspaused/timerinactive;data/guards preserved.",
+          "limits": "212CMS-dependent owned-data FPMchecks/16privateexports,16realTARs32membersindependentlyverified,1032isolatedassertions/24cases/40syntaxpasses. Installed generator source namespace+exit exception; data/config/hook discovery/page roots/header/TAR path/inert setters are fixture boundaries. ActualCoreescaping/hookextractor/Comcodeparser/TARwriter; generatedprofilescompile/run. December 8 covered file output. December 14 verified 16 native FastCGI attachments with synthetic data. No live export, browser download or Setup Wizard application. FakeAPIkeyincludedin12populatedprivateexports confirms165controlleddata, no live-secret disclosure.166/165/164remainopen. Initialhookformat and24missing-Core-helper CLIharnessfailuresretained;correctedmatrixpasses. SevenwatchedwindowsnoCMS/PHP/Apachegrowth,FPMlifecycleonly. PHP82restored/siteclosed/3cronspaused/timerinactive;data/guards preserved.",
           "installed_evidence": "php-w15-installprofile-generator-installed-2026-12-08.json",
-          "native_CMS_status": "212_CMS_dependent_owned_data_FPM_checks_not_live_export",
+          "native_CMS_status": "212_prior_checks_plus_16_synthetic_FastCGI_downloads_live_export_pending",
+          "stream_evidence": "php-w15-profile-stream-2026-12-14.md",
           "issue_remains_open": true
         },
         "iotds": {
@@ -2224,6 +2389,7 @@
         "community_billboard": {
           "issue": 253,
           "followup_issue": 252,
+          "installed_evidence": "php-w15-billboard-composer-2026-12-14.md",
           "evidence": "php-w15-community-billboard-2026-12-05.json",
           "status": "bounded_native_sqlite_tempcode_and_package_pass_with_guards",
           "runtimes": [
@@ -2239,6 +2405,7 @@
         "composer": {
           "issue": 255,
           "followup_issue": 254,
+          "installed_evidence": "php-w15-billboard-composer-2026-12-14.md",
           "evidence": "php-w15-composer-2026-12-05.json",
           "status": "bounded_native_synthetic_autoload_package_pass_production_unchanged",
           "runtimes": [
@@ -2255,6 +2422,24 @@
       "next_untested_registry_addon": null,
       "maintenance_decisions_pending": {},
       "owner_exclusions": {
+        "composr_homesite": {
+          "issue": 97,
+          "evidence": "php-w15-homesite-articles-2026-12-14.md",
+          "decision": "Exclude legacy compo.sr operations from future catalogues. Retain source and existing installations.",
+          "source_and_data_retained": true
+        },
+        "cloudinary": {
+          "issue": 90,
+          "evidence": "php-w15-better-mail-cloudinary-2026-12-14.md",
+          "decision": "Exclude from future Extended catalogues. Authenticated upload cannot be verified without an account.",
+          "source_and_data_retained": true
+        },
+        "addon_publish": {
+          "issue": 104,
+          "evidence": "php-w15-pair-2026-12-14.md",
+          "decision": "Exclude from future Extended catalogues. Retain source and published history.",
+          "source_and_data_retained": true
+        },
         "stress_test": {
           "issue": 214,
           "evidence": "php-w15-stress-test-exclusion-2026-12-03.json",
@@ -2309,9 +2494,9 @@
           "compatibility_accepted": false
         }
       },
-      "registry_cursor_status": "118 optional hooks =104 reviewed +13 owner exclusions +1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
+      "registry_cursor_status": "Next selection of 118 hooks = 101 reviewed + 16 owner exclusions + 1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
       "current_evidence": "php-w15-status-2026-12-13.md",
-      "next_audit_step": "Alphabetical pass complete. W10 passed in four private copies. See current_evidence for #113, #168 and partial #152. Queue #76 and #261 for consolidated Core publication and authenticated retests. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
+      "next_audit_step": "Alphabetical pass complete. W10 passed in four private copies. See current_evidence for #113, #168 and partial #152. Alpha.30 authenticated #76 and #261 retests passed. Queue #274 for the next Core batch. Protect 33 pending uploads. See php-w15-blocks-2026-12-14.md for #78–80 acceptance. Retain shared fixtures. #80 remains functional follow-up. #152 private sessions and controllers passed with a simulated endpoint. Configured integration is deferred. #166 passed private FastCGI streaming. Hold live export for #165. Check both quotas before new copies. See php-newsletter-fallback-2026-12-14.md for 220 private #266 checks. Browser results follow below. See php-upgrade-errorlog-2026-12-14.md for 192 private #269 cases. W01 passed on private corrected packages. Queue the version2.php null-feed guard alongside #274. W02 passed in eight copies. Queue the permissions.php category cache fix. W03 passed eight role matrices. W04 passed. Queue tickets.php. Track external lookups in #275. W05 and W06 passed. W07 PHP checks passed. Keep F16 in #60. W08 passed. Keep bridge recovery in #61. W09 passed. Queue mail.php null-member guard. W12 and W13 passed on four disposable copies. Offline alpha.31 includes all six queued changes. Shared alpha.30 unchanged. php-w15-early-2026-12-14.md covers all 104 selections. Five early addons passed private FPM installs and workflow checks on PHP 8.2–8.5. php-w15-pair-2026-12-14.md supersedes the #104/#105 cursor. Published alpha.108 stays at 104 addons. The first exclusion removed addon_publish from the next selection. php-w15-billboard-composer-2026-12-14.md passed scoped installed PHP checks. Composer full install replaces composer.json and uninstall removes edits (#254). Avoid these operations on managed sites. php-w15-better-mail-cloudinary-2026-12-14.md records two tested Better Mail corrections and the Cloudinary exclusion. php-w15-homesite-articles-2026-12-14.md records the owner exclusion of composr_homesite and the corrected importer. Next selection has 101 addons, 4,689 payloads, 16 exclusions and one deferral. php-w15-slider-geshi-2026-12-14.md passed private installed PHP rendering checks on all four versions. Both quotas now 70 GiB. php-w15-syndication-2026-12-14.md covered Photobucket and the corrected gallery lookup offline across PHP 8.2–8.5. Queue the gallery fix for combined Hub publication. php-w15-social-display-2026-12-14.md passed 36 final requests including the Sortable Tables blank-line fix. Queue both addon fixes together. php-w15-native-profile-2026-12-14.md passed eight downloads and four parse-only checks. Keep #166 open pending #165 and browser acceptance. php-newsletter-nojs-2026-12-14.md passed 460 private assertions with has_js false. php-newsletter-original-2026-12-14.md passed 128 checks on PHP 8.2–8.5 with JavaScript blocked, request-local detection enabled and fresh templates. All 33 staging files and seven protected tables matched. PHP 8.2 restored. #266 bounded retest complete. php-w15-guest-provider-2026-12-14.md passed 16 Chrome requests on PHP 8.2–8.5. The owner deferred #152 configured sign-in and persistence because no external provider is available. Keep the addon selected and #151 separate. php-upgrade-ftp-2026-12-14.md passed 64 native FTP and 192 regression cases for #269. Queue the registry directory fix for the next consolidated Core package. php-w16-offline-2026-12-14.md at 070461be passed four builds, eight fresh installs and 64 FTP extraction cases. The new alpha.31 upgrader digest starts 50531752. All four approved disposable alpha.30 upgrades passed 280 requests without PHP diagnostics. The shared site remains on alpha.30. Final artifact acceptance remains open. Hold NuSearch #184/#185. Keep W15/R05/R06/W16 open.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2346,7 +2531,9 @@
         "retained_optional_payloads_matched": 164,
         "full_optional_workflow_acceptance": false
       },
-      "installed_acceptance_next_addon": "member_filedumps"
+      "installed_acceptance_next_addon": null,
+      "deferred_integration": "external_db_login #152 configured browser sign-in and persistence. No provider available. Retain selection.",
+      "installed_evidence_index": "php-w15-early-2026-12-14.md"
     },
     {
       "id": "W16",
@@ -2446,6 +2633,15 @@
     ]
   },
   "installed_candidate": {
+    "version": "2026.12.1-alpha.30",
+    "core_commit": "3470247a729677ced1719811f77f97899f366fed",
+    "upgrader_sha256": "c860a8a6ba7e84b12c9254d2fada33fd11f734d2f5beb55c2debc0beed92d3d8",
+    "evidence": "php-alpha30-acceptance-2026-12-14.md",
+    "post_upgrade_scope": "Authenticated Commandr and gallery WAV uploads on four PHP versions. Shared addons2.php updated beyond alpha.30 with dcfe81ec for #274. Signed getID3 installed.",
+    "runtime_restored": "8.2.36 fpm-fcgi",
+    "site_closed": true
+  },
+  "previous_installed_candidate_alpha27": {
     "version": "2026.12.1-alpha.27",
     "core_commit": "ac04d59b90f10d08468320ab11d02d0a7b150be8",
     "upgrader_sha256": "92954b5d1b47bbedaa9902fee91c45cea97378586b118c132df6fbc44a32ef84",

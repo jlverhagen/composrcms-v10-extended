@@ -425,7 +425,7 @@ function load_up_all_module_category_permissions($member, $module = null)
 
     global $CATEGORY_ACCESS_CACHE, $LOADED_ALL_CATEGORY_PERMISSIONS_FOR_CACHE;
 
-    if (isset($LOADED_ALL_CATEGORY_PERMISSIONS_FOR_CACHE[$module][$member])) {
+    if (isset($LOADED_ALL_CATEGORY_PERMISSIONS_FOR_CACHE[$module ?? ''][$member])) {
         return;
     }
 
@@ -445,7 +445,7 @@ function load_up_all_module_category_permissions($member, $module = null)
     $sql .= 'SELECT ' . $select . ' FROM ' . $db->get_table_prefix() . 'member_category_access WHERE ' . $catclause . 'member_id=' . strval($member) . ' AND (active_until IS NULL OR active_until>' . strval(time()) . ')';
     $perhaps = $db->query($sql, null, null, false, true);
 
-    $LOADED_ALL_CATEGORY_PERMISSIONS_FOR_CACHE[$module][$member] = true;
+    $LOADED_ALL_CATEGORY_PERMISSIONS_FOR_CACHE[$module ?? ''][$member] = true;
 
     $CATEGORY_ACCESS_CACHE[$member] = array();
     foreach ($perhaps as $row) {

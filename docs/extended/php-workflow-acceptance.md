@@ -14,19 +14,19 @@ Prepared 2026-11-19 at source checkpoint `a20c4ed50570477cf8e6aac713a5e69e9fb3f0
 
 | ID | Workflow | PHP 8.2 | PHP 8.3 | PHP 8.4 | PHP 8.5 |
 |---|---|---|---|---|---|
-| W01 | Fresh install | Not run | Not run | Not run | Not run |
-| W02 | Session and authentication | Not run | Not run | Not run | Not run |
-| W03 | Permissions | Not run | Not run | Not run | Not run |
-| W04 | Admin Zone and update check | Not run | Not run | Not run | Not run |
-| W05 | Content and rendering | Pass | Not run | Not run | Not run |
-| W06 | Uploads and GD | Pass | Not run | Not run | Not run |
-| W07 | Search and indexing | Not run | Not run | Not run | Not run |
-| W08 | Scheduled tasks | Not run | Not run | Not run | Not run |
-| W09 | Mail handling | Not run | Not run | Not run | Not run |
+| W01 | [Fresh install](php-w01-2026-12-14.md) | Pass | Pass | Pass | Pass |
+| W02 | [Session and authentication](php-w02-2026-12-14.md) | Pass | Pass | Pass | Pass |
+| W03 | [Permissions](php-w03-2026-12-14.md) | Pass | Pass | Pass | Pass |
+| W04 | [Admin Zone and update check](php-w04-2026-12-14.md) | Pass | Pass | Pass | Pass |
+| W05 | [Content and rendering](php-w05-w06-2026-12-14.md) | Pass | Pass | Pass | Pass |
+| W06 | [Uploads and GD](php-w05-w06-2026-12-14.md) | Pass | Pass | Pass | Pass |
+| W07 | [Search and indexing](php-w07-2026-12-14.md) | Pass | Pass | Pass | Pass |
+| W08 | [Scheduled tasks](php-w08-2026-12-14.md) | Pass | Pass | Pass | Pass |
+| W09 | [Mail handling](php-w09-2026-12-14.md) | Pass | Pass | Pass | Pass |
 | W10 | [Addon lifecycle](php-w10-2026-12-14.md) | Pass (private) | Pass (private) | Pass (private) | Pass (private) |
-| W11 | Themes and caches | Not run | Not run | Not run | Fail |
-| W12 | Integrity inventory | Not run | Not run | Not run | Not run |
-| W13 | Upgrade preservation | Not run | Not run | Not run | Not run |
+| W11 | [Themes and caches](php-w11-less-alpha25-2026-11-28.json) | Pass | Pass | Pass | Pass |
+| W12 | [Integrity inventory](php-w12-w13-2026-12-14.md) | Pass | Pass | Pass | Pass |
+| W13 | [Upgrade preservation](php-w12-w13-2026-12-14.md) | Pass | Pass | Pass | Pass |
 | W14 | Database behavior | Pass (bounded) | Pass (bounded) | Pass (bounded) | Pass (bounded) |
 | W15 | Optional maintained addons | Not run | Not run | Not run | Not run |
 | W16 | Final package acceptance | Not run | Not run | Not run | Not run |

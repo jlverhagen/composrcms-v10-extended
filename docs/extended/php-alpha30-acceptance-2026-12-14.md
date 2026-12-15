@@ -1,0 +1,29 @@
+# Alpha.30 authenticated acceptance - December 14 Central
+
+Owner installed [alpha.30](php-w10-2026-12-14.md) and cleared caches. Dashboard confirmed the closed site. The installed version file, addons2.php, commandr.php and galleries2.php matched the published upgrader before testing. All 147 non-metadata files in the retained Galleries TAR now match Core, including the previously stale galleries2.php. No manual archive rewrite.
+
+## Commandr #261
+
+The real administrator console rendered plain output, native Tempcode with flush, an ordinary exception and a flushed late exception on PHP 8.2.36. The normal error wrapper returned to the prompt. On 8.3.37, 8.4.28 and 8.5.13 the same rendered version and late-error cases passed. Each discarded output marker occurred only in the echoed command. No early headers or buffering workaround. These browser results supplement the [private XML and header matrix](php-w15-status-2026-12-13.md). Raw response headers were checked privately. #108 remains separate.
+
+## Signed addon review #274
+
+On 8.2 the verified GitHub pilot getID3 review showed 86 selections. Two values contained literal &amp;#039; in place of an apostrophe. Strict confirmation rejected them. The CMS log recorded one expected 102-byte selection rejection and no files were installed. Cancelled the second review. This is a functional form bug. The signed package itself was correct.
+
+[Core dcfe81ec](https://github.com/jlverhagen/composrcms-v10-extended/commit/dcfe81ecf800967157d2c2aecb4996f6448de447) passes literal paths to the existing escaping templates as Tempcode. No decoding of POST data or change to signature, selection or destination checks. In a stopped W10 clone named review30, place the [probe](probes/getid3-review-installed.php) at the private parent test.php with getid3.tar alongside it and retain the W10 private bootstrap and w10 confirmation directory. Use each isolated FPM socket with W15_PHASE original then patched, changing only sources/addons2.php between requests. Original failed with two mismatches on all four versions. Patched matched all 86, rejected duplicate and extra paths and confirmed the complete list on each version.
+
+Owner authorized one file on the shared closed site. Saved original cc88ec658a167e57f88e352431a3d12e9fc6aaf400de345b004bed54444a7c8b and atomically applied ab59aa94429f45a9ead65b8fdc56575d49cfba61f2b78e6fa6f1de3e8e22372f retaining owner and mode. Authenticated review now showed both literal apostrophes, 86 unique selections and a successful installation. All 86 files matched Core and alpha.108 getID3 TAR 8a743adaae7befb263a20cbac7794904b7348dca761820eeb4d19c6c978073a5. No collisions or linked destinations. This change is beyond alpha.30. Keep it in the next consolidated Core build and verify the packaged file before closing #274.
+
+## Galleries #76
+
+- Installed getID3 WAV and AIFF CLI regressions passed on all four PHP versions. The standalone exception probe initially ran without getID3 and reached an unstubbed fallback get_mime_type. Exclude that harness failure. The same gallery file in a private installation with the addon and subsequently the shared installation passed all three exception masks per version. The probe now checks its prerequisite. An initial negative control mistakenly reused a directory linked to the installed addon. A separate empty directory produced the intended exit 2 on all four versions, and the installed case still passed.
+- Used real authenticated Add video file choosers with a generated 8 kHz mono 16-bit two-second silent PCM WAV and 168 by 94 PNG. Left duration blank and validation off. Opened each saved edit screen. IDs 1, 2, 3 and 4 correspond to 8.2.36, 8.3.37, 8.4.28 and 8.5.13 respectively. Each showed two seconds. All four WAVs matched 78f82cd49af869013e8ec414a15d71f5f4f2ec8d006b6a0c50527c91eaa7a85f. Independent SQL backup confirmed all four durations and validation zero. Retain entries, media, downloads and installation.
+- Combined with the earlier WebM and Ogg browser matrices and private MP3, WAV, truncated and blank multipart checks, this completes bounded PHP compatibility acceptance. No malformed-file validation guarantee, AIFF browser allowlist change or comprehensive codec claim.
+
+## Preservation and diagnostics
+
+All 761 previous manifest paths are present. 748 match exactly. For the 13 Staff Messaging files the upgrade replaced CRLF with LF. Each now matches the published upgrader and Core, and converting LF back to CRLF in memory reproduces the prior digest. Preserve the original manifest. All 17 shared Trickstr paths still match.
+
+The first upload triggered clear_old_uploads in sources/incoming_uploads.php, which expires records older than two days. Restored all 25 missing incoming .bin files (19,606 bytes) by exclusive creation from the verified pre-upgrade site TAR with original metadata and hashes. After all uploads used the [insert-only recovery](probes/newsletter-multipart-restore-pending.php) in private storage through authenticated Commandr with the exact backup rows. A separate post-test database dump confirmed 25 original rows unchanged and 8 new rows, all 33 files present. Before another upload batch, protect all pending rows and files and verify them afterward. Private evidence under /home/w15-active.s14T1o1w/retest30 and before30 remains outside the webroot.
+
+The initial Commandr window had no growth in seven logs. After the separate review rejection, new baselines covered the successful install, uploads, service switches and recovery. CMS and domain PHP logs had zero growth. Apache recorded two AH02454 and two AH01079 socket messages. Four FPM logs recorded ten NOTICE lines each. No new PHP diagnostics in the final windows. Only the test domain was switched. Virtualmin and authenticated Commandr verified return to PHP 8.2.36 and the recovery timer was stopped. #36, W15 and W16 remain open. Keep NuSearch held.
