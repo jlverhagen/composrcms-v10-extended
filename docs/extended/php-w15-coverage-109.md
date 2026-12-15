@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md) and three in the [usergroups and avatars batch](php-w15-groups-109.md), 26 have direct alpha.109 installed evidence. The other 75 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
+All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md), three in the [usergroups and avatars batch](php-w15-groups-109.md) and three in the [referrals and purchases batch](php-w15-shop-109.md), 29 have direct alpha.109 installed evidence. The other 72 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
 
 ## Published replays
 
@@ -86,7 +86,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `gallery_syndication` | 22 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `geshi` | 264 | Same | Unregistered | [alpha.109](#published-replays) |  |
 | `getid3` | 86 | Same | Exact | [Earlier](php-alpha30-acceptance-2026-12-14.md) |  |
-| `giftr` | 42 | Same | Exact | [Earlier](php-w15-giftr-installed-2026-12-07.json) |  |
+| `giftr` | 42 | Same | Exact | [alpha.109](php-w15-shop-109.md) | #153, [Earlier](php-w15-giftr-installed-2026-12-07.json) |
 | `google_search` | 8 | Same | Exact | [Earlier](php-w15-google-search-installed-2026-12-07.json) | No live service claim |
 | `group_points` | 7 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | #159, [Earlier](php-w15-group-points-installed-2026-12-08.json) |
 | `health_check` | 72 | Same | Exact | [Earlier](php-w15-health-check-installed-2026-12-08.json) |  |
@@ -112,10 +112,10 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `pagination_protection` | 2 | Same | Exact | [Earlier](php-w15-pagination-protection-installed-2026-12-12.json) |  |
 | `password_censor` | 11 | Same | Exact | [Earlier](php-w15-password-censor-installed-2026-12-12.json) |  |
 | `pdf_viewer` | 403 | Same | Exact | [Earlier](php-w15-pdf-viewer-installed-2026-12-12.json) |  |
-| `pointstore_to_main` | 3 | Same | Exact | [Earlier](php-w15-pointstore-main-installed-2026-12-12.json) |  |
+| `pointstore_to_main` | 3 | Same | Exact | [alpha.109](php-w15-shop-109.md) | #193, [Earlier](php-w15-pointstore-main-installed-2026-12-12.json) |
 | `psds` | 16 | Same | Exact | [Earlier](php-w15-psds-installed-2026-12-12.json) |  |
 | `purrrr` | 83 | Same | Exact | [Earlier](php-w15-purrrr-installed-2026-12-12.json) |  |
-| `referrals` | 17 | Same | Exact | [Earlier](php-w15-referrals-installed-2026-12-13.json) |  |
+| `referrals` | 17 | Same | Exact | [alpha.109](php-w15-shop-109.md) | #198, [Earlier](php-w15-referrals-installed-2026-12-13.json) |
 | `related_members` | 3 | Same | Exact | [Earlier](https://github.com/jlverhagen/composrcms-v10-extended/issues/81) | Profile/cache hold #81 |
 | `remote_content_grabber` | 2 | Same | Exact | [Earlier](php-w15-remote-content-grabber-installed-2026-12-13.json) |  |
 | `reported_content` | 5 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#reported-content---bounded-installed-acceptance-complete-2026-12-13) |  |

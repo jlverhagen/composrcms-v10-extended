@@ -4,6 +4,8 @@ w=Path(sys.argv[1])
 batches=[('c',12,19),('profile',5,4),('d',13,19)]
 if sys.argv[2:]==['groups']:
     batches=[('groups',11,6)]
+elif sys.argv[2:]==['shop']:
+    batches=[('shop2',10,59),('products',7,3)]
 else:
     assert len(sys.argv)==2
 for suffix,requests,count in batches:
