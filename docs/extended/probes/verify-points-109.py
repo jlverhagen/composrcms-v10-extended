@@ -24,6 +24,8 @@ elif sys.argv[2:]==['discovery']:
     batches=[('discoveryb',11,25)]
 elif sys.argv[2:]==['maps']:
     batches=[('mapsb',8,19)]
+elif sys.argv[2:]==["banner"]:
+    batches=[("banner",8,26)]
 else:
     assert len(sys.argv)==2
 for suffix,requests,count in batches:
@@ -41,8 +43,12 @@ for suffix,requests,count in batches:
         assert not any(f.stat().st_size for f in r.glob('*.err'))
         for f in list(r.glob('*.out'))+list(r.glob('run8?'))+list(d.glob('*.log')):
             assert not re.search(rb'PHP (?:Deprecated|Warning|Notice|Fatal|Parse)|Stack trace:|ERROR:|WARNING:',f.read_bytes()),f.name
-        redirects=2 if suffix=='mediad' else 0
+        redirects=2 if suffix in ('mediad','banner') else 0
         assert len(re.findall(r'^\w+ 200 \d+$',log,re.M))==requests-redirects
-        if redirects:
+        if suffix=='banner':
+            assert sorted(re.findall(r"^(\w+) 302 0$",log,re.M))==["click","repeat"]
+            for phase,delta in [('view',0),('first',1),('final',2)]:
+                assert f"delta {delta} gifts {delta}\nPASS {phase} " in (r/(phase+'.out')).read_text().replace('\n\nPASS','\nPASS')
+        elif redirects:
             assert sorted(re.findall(r"^(\w+) 301 0$",log,re.M))==["audioredirect","videoredirect"]
         print(n,requests,'clean')
