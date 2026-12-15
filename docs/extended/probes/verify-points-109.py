@@ -32,6 +32,8 @@ elif sys.argv[2:]==['quiz']:
     batches=[('quiz',8,16)]
 elif sys.argv[2:]==['images']:
     batches=[('imagesb',9,40)]
+elif sys.argv[2:]==['community']:
+    batches=[('communityb',9,40)]
 else:
     assert len(sys.argv)==2
 for suffix,requests,count in batches:

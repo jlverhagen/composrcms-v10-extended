@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 65 have direct alpha.109 installed evidence and 36 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 68 have direct alpha.109 installed evidence and 33 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -35,7 +35,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Downloads](php-w15-downloads-109.md) | 2 | 32 |
 | [Quiz and crossword](php-w15-quiz-109.md) | 2 | 32 |
 | [Thumbnail Editor and Image of the Day](php-w15-images-109.md) | 2 | 36 |
-| **Total** | **65** | **1,140** |
+| [Bantr, Jestr and Trickstr](php-w15-community-109.md) | 3 | 36 |
+| **Total** | **68** | **1,176** |
 
 ## Published replays
 
@@ -78,7 +79,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `antispam_question` | 2 | Same | Exact | [alpha.109](#published-replays) |  |
 | `bankr` | 6 | Same | Exact | [Earlier](php-w15-bankr-installed-2026-12-05.json) |  |
 | `banner_click_points` | 2 | Same | Exact | [alpha.109](php-w15-banner-109.md) | Repeat awards #259, [Earlier](php-w15-banner-click-points-installed-2026-12-06.json) |
-| `bantr` | 10 | Same | Exact | [Earlier](php-w15-status-2026-12-13.md) |  |
+| `bantr` | 10 | Same | Exact | [alpha.109](php-w15-community-109.md) | Private challenge and reward, [Earlier](php-w15-status-2026-12-13.md) |
 | `better_mail` | 229 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) | [Newsletter MIME](php-w15-news-109.md) |
 | `booking` | 43 | Same | Exact | [Earlier](php-w15-booking-installed-2026-12-06.json) | Demo scope |
 | `browser_bookmarks` | 3 | Same | Exact | [alpha.109](php-w15-pages-109.md) | Admin Zone attachment, [Earlier](php-w15-browser-bookmarks-installed-2026-12-06.json) |
@@ -121,7 +122,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `image_syndication` | 39 | Same | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `installprofile_generator` | 3 | Same | Exact | [Earlier](php-w15-native-profile-2026-12-14.md) | Private only #165/#166 |
 | `iotds` | 31 | Same | Exact | [alpha.109](php-w15-images-109.md) | Current and random blocks, [Earlier](php-w15-status-2026-12-13.md) |
-| `jestr` | 13 | Same | Exact | [Earlier](php-w15-jestr-installed-2026-12-08.json) |  |
+| `jestr` | 13 | Same | Exact | [alpha.109](php-w15-community-109.md) | Request-local filters, [Earlier](php-w15-jestr-installed-2026-12-08.json) |
 | `language_ES` | 131 | Same | Exact | [alpha.109](php-w15-languages-109.md) | Page cache #170, [Earlier](php-w15-language-packs-installed-2026-12-08.json) |
 | `language_TA` | 115 | Same | Exact | [alpha.109](php-w15-languages-109.md) | Page cache #170, [Earlier](php-w15-language-packs-installed-2026-12-08.json) |
 | `less` | 87 | Same | Exact | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
@@ -159,7 +160,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `top_posters` | 2 | Same | Exact | [alpha.109](php-w15-discovery-109.md) | Ranking only #80, [Earlier](php-w15-blocks-2026-12-14.md) |
 | `translation` | 5 | Same | Unregistered | [alpha.109](php-w15-languages-109.md) | Offline cache #221, [Earlier](php-w15-resume-2026-12-06.md#translation---installed-offline-acceptance-2026-12-13) |
 | `transliteration` | 179 | Same | Unregistered | [alpha.109](php-w15-languages-109.md) | Private fallback, [Earlier](php-w15-resume-2026-12-06.md#transliteration---installed-icu-and-fallback-acceptance-2026-12-13) |
-| `trickstr` | 17 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#trickstr---lazy-mysqli-connection-fix-2026-12-13) |  |
+| `trickstr` | 17 | Same | Exact | [alpha.109](php-w15-community-109.md) | Fresh and repeat replies, [Earlier](php-w15-resume-2026-12-06.md#trickstr---lazy-mysqli-connection-fix-2026-12-13) |
 | `twitter_support` | 10 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#twitter-support---installed-setup-and-tls-verification-2026-12-13) | No live provider claim |
 | `under18s` | 2 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#under18s---installed-conversr-membership-checks-2026-12-13) |  |
 | `unslider` | 17 | Same | Unregistered | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-resume-2026-12-06.md#unslider---installed-block-and-comcode-rendering-2026-12-13) |
