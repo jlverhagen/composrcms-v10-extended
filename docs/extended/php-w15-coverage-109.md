@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md), three in the [usergroups and avatars batch](php-w15-groups-109.md), three in the [referrals and purchases batch](php-w15-shop-109.md), [Shoutr](php-w15-shout-109.md), [Disastr and Stealr](php-w15-rewards-109.md) and three in the [pages and regions batch](php-w15-pages-109.md), 35 have direct alpha.109 installed evidence. The other 66 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
+All four passed the [seven-addon published replay](php-w15-installed-31-2026-12-14.md). With the 12 additional addons below, four in the [points and comments batch](php-w15-points-comments-109.md), three in the [usergroups and avatars batch](php-w15-groups-109.md), three in the [referrals and purchases batch](php-w15-shop-109.md), [Shoutr](php-w15-shout-109.md), [Disastr and Stealr](php-w15-rewards-109.md), three in the [pages and regions batch](php-w15-pages-109.md) and two more in the [newsletter batch](php-w15-news-109.md), 37 have direct alpha.109 installed evidence. The other 64 have earlier records. Identical member bytes alone do not establish a new installed pass on a different Core, or prove the older tests covered every workflow.
 
 ## Published replays
 
@@ -53,7 +53,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `bankr` | 6 | Same | Exact | [Earlier](php-w15-bankr-installed-2026-12-05.json) |  |
 | `banner_click_points` | 2 | Same | Exact | [Earlier](php-w15-banner-click-points-installed-2026-12-06.json) |  |
 | `bantr` | 10 | Same | Exact | [Earlier](php-w15-status-2026-12-13.md) |  |
-| `better_mail` | 229 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
+| `better_mail` | 229 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) | [Newsletter MIME](php-w15-news-109.md) |
 | `booking` | 43 | Same | Exact | [Earlier](php-w15-booking-installed-2026-12-06.json) | Demo scope |
 | `browser_bookmarks` | 3 | Same | Exact | [alpha.109](php-w15-pages-109.md) | Admin Zone attachment, [Earlier](php-w15-browser-bookmarks-installed-2026-12-06.json) |
 | `browser_detect` | 4 | Same | Exact | [Earlier](php-w15-browser-detect-installed-2026-12-06.json) |  |
@@ -106,7 +106,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `mentorr` | 5 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | #178, [Earlier](php-alpha28-chooser-browser-2026-12-10.json), Chooser retest #265, see also [initial checks](php-w15-mentorr-installed-2026-12-09.json) |
 | `meta_toolkit` | 15 | Same | Exact | [Earlier](php-w15-meta-toolkit-installed-2026-12-09.json) |  |
 | `multi_domain_login` | 3 | Same | Exact | [Earlier](php-w15-multi-domain-login-installed-2026-12-09.json) |  |
-| `newsletter_no_members` | 2 | Same | Exact | [Earlier](php-w15-newsletter-no-members-installed-2026-12-09.json) |  |
+| `newsletter_no_members` | 2 | Same | Exact | [alpha.109](php-w15-news-109.md) | Daily and catch-up #182, [Earlier](php-w15-newsletter-no-members-installed-2026-12-09.json) |
 | `nusearch` | 9 | Same | Held | [Earlier](php-nusearch-alpha105-installed-2026-12-10.json) | Held #184/#185, helper only |
 | `openid` | 12 | Same | Exact | [Earlier](php-w15-openid-installed-2026-12-12.json) | Provider-free only |
 | `pagination_protection` | 2 | Same | Exact | [Earlier](php-w15-pagination-protection-installed-2026-12-12.json) |  |
@@ -121,7 +121,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `reported_content` | 5 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#reported-content---bounded-installed-acceptance-complete-2026-12-13) |  |
 | `shoutr` | 7 | Same | Exact | [alpha.109](php-w15-shout-109.md) | Core polling fix pending release, #204, [Earlier](php-w15-resume-2026-12-06.md#shoutr---bounded-installed-acceptance-complete-2026-12-13) |
 | `show_group_avatars` | 2 | Same | Exact | [alpha.109](php-w15-groups-109.md) | #206, [Earlier](php-w15-resume-2026-12-06.md#show-group-avatars---installed-php-checks-complete-2026-12-13) |
-| `simplified_emails` | 3 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#simplified-emails---installed-rendering-complete-2026-12-13) |  |
+| `simplified_emails` | 3 | Same | Exact | [alpha.109](php-w15-news-109.md) | Loopback MIME, [Earlier](php-w15-resume-2026-12-06.md#simplified-emails---installed-rendering-complete-2026-12-13) |
 | `sortable_tables` | 13 | Changed | Exact | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `static_export` | 4 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#static-export---bounded-installed-checks-2026-12-13) |  |
 | `stealr` | 7 | Same | Unregistered | [alpha.109](php-w15-rewards-109.md) | Private only #212, [Earlier](php-w15-resume-2026-12-06.md#stealr---isolated-installed-selection-checks-2026-12-13) |
