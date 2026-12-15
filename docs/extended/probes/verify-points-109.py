@@ -30,6 +30,8 @@ elif sys.argv[2:]==['downloads']:
     batches=[('downloads',8,9)]
 elif sys.argv[2:]==['quiz']:
     batches=[('quiz',8,16)]
+elif sys.argv[2:]==['images']:
+    batches=[('imagesb',9,40)]
 else:
     assert len(sys.argv)==2
 for suffix,requests,count in batches:
@@ -55,4 +57,9 @@ for suffix,requests,count in batches:
                 assert f"delta {delta} gifts {delta}\nPASS {phase} " in (r/(phase+'.out')).read_text().replace('\n\nPASS','\nPASS')
         elif redirects:
             assert sorted(re.findall(r"^(\w+) 301 0$",log,re.M))==["audioredirect","videoredirect"]
+        if suffix=='imagesb':
+            import json
+            files=json.loads((d/'images.json').read_text())
+            assert set(files)=={'png','jpg'}
+            print(n,'sources changed',[k for k,x in files.items() if x['hash']!=x['saved']])
         print(n,requests,'clean')

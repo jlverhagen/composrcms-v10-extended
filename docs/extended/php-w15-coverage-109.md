@@ -1,6 +1,6 @@
 # W15 installed coverage for Hub alpha.109
 
-December 14, 2026 Central. Core audit 45e276b0, shared Core alpha.31, Hub 120fdeff. This index covers all 101 selected addons and 4,689 payload references. The 16 exclusions and deferred mobile SDK remain outside the selection. W15 stays open under #36. The table records evidence scope, not 101 full integration passes.
+Updated December 15, 2026 Central. December 14 baseline from Core audit 45e276b0, shared Core alpha.31, Hub 120fdeff. This index covers all 101 selected addons and 4,689 payload references. The 16 exclusions and deferred mobile SDK remain outside the selection. W15 stays open under #36. The table records evidence scope, not 101 full integration passes.
 
 ## Release comparison
 
@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 63 have direct alpha.109 installed evidence and 38 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 65 have direct alpha.109 installed evidence and 36 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -34,7 +34,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Banner workflows](php-w15-banner-109.md) | 2 | 32 |
 | [Downloads](php-w15-downloads-109.md) | 2 | 32 |
 | [Quiz and crossword](php-w15-quiz-109.md) | 2 | 32 |
-| **Total** | **63** | **1,104** |
+| [Thumbnail Editor and Image of the Day](php-w15-images-109.md) | 2 | 36 |
+| **Total** | **65** | **1,140** |
 
 ## Published replays
 
@@ -119,7 +120,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `image_slider` | 13 | Same | Unregistered | [alpha.109](#published-replays) |  |
 | `image_syndication` | 39 | Same | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `installprofile_generator` | 3 | Same | Exact | [Earlier](php-w15-native-profile-2026-12-14.md) | Private only #165/#166 |
-| `iotds` | 31 | Same | Exact | [Earlier](php-w15-status-2026-12-13.md) |  |
+| `iotds` | 31 | Same | Exact | [alpha.109](php-w15-images-109.md) | Current and random blocks, [Earlier](php-w15-status-2026-12-13.md) |
 | `jestr` | 13 | Same | Exact | [Earlier](php-w15-jestr-installed-2026-12-08.json) |  |
 | `language_ES` | 131 | Same | Exact | [alpha.109](php-w15-languages-109.md) | Page cache #170, [Earlier](php-w15-language-packs-installed-2026-12-08.json) |
 | `language_TA` | 115 | Same | Exact | [alpha.109](php-w15-languages-109.md) | Page cache #170, [Earlier](php-w15-language-packs-installed-2026-12-08.json) |
@@ -154,7 +155,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `tester` | 18 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#tester---installed-php-85-fix-and-replay-2026-12-13) |  |
 | `testing_platform` | 463 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#testing-platform---selected-installed-suites-2026-12-13) | Selected suites only |
 | `theme_debug` | 5 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#theme-debug---installed-read-only-css-analysis-2026-12-13) |  |
-| `thumbnail_editor` | 9 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#thumbnail-editor---installed-gd-compatibility-2026-12-13) |  |
+| `thumbnail_editor` | 9 | Same | Unregistered | [alpha.109](php-w15-images-109.md) | Source changes #217, [Earlier](php-w15-resume-2026-12-06.md#thumbnail-editor---installed-gd-compatibility-2026-12-13) |
 | `top_posters` | 2 | Same | Exact | [alpha.109](php-w15-discovery-109.md) | Ranking only #80, [Earlier](php-w15-blocks-2026-12-14.md) |
 | `translation` | 5 | Same | Unregistered | [alpha.109](php-w15-languages-109.md) | Offline cache #221, [Earlier](php-w15-resume-2026-12-06.md#translation---installed-offline-acceptance-2026-12-13) |
 | `transliteration` | 179 | Same | Unregistered | [alpha.109](php-w15-languages-109.md) | Private fallback, [Earlier](php-w15-resume-2026-12-06.md#transliteration---installed-icu-and-fallback-acceptance-2026-12-13) |
