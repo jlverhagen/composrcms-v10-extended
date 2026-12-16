@@ -34,11 +34,11 @@ for path in re.findall(r'\]\(([^)#]+)', index):
 ledger = json.loads((docs / 'php-workflow-acceptance.json').read_text())
 assert len(ledger['cases']) == 16
 w15, = [case for case in ledger['cases'] if case['id'] == 'W15']
-assert w15['acceptance_gaps'] == {'external_db_login':152}
+assert w15['acceptance_gaps'] == {} and w15['deferred_integration'] is None
 generator = w15['additional_reviewed_addons']['installprofile_generator']
 assert generator['issue'] == 166 and generator['status'] == 'bounded_php_and_browser_delivery_pass'
 assert (docs / generator['browser_evidence']).is_file()
-assert set(w15['acceptance_gaps']) <= ids
+assert {'external_db_login','installprofile_generator'} <= ids
 related, = [r for r in batches if 'php-w15-related-109.md' in r[1]]
 assert int(related[2]) == 0 and int(related[3]) == 52 * len(w15['results'])
 profile, = [r for r in batches if 'php-w15-profile-safe-109.md' in r[1]]
@@ -46,6 +46,10 @@ assert int(profile[2]) == 0 and int(profile[3]) == 13 * len(w15['results'])
 wizard, = [r for r in batches if 'php-w15-profile-wizard-109.md' in r[1]]
 assert int(wizard[2]) == 0 and int(wizard[3]) == 13 * len(w15['results'])
 external = w15['additional_reviewed_addons']['external_db_login']
+assert external['status'] == 'configured_direct_login_pass_chrome_82_pass'
+assert external['issue'] == 152 and not external['issue_remains_open']
+assert 'Closed-site Chrome acceptance' in (docs / external['configured_evidence']).read_text()
+assert hashlib.sha256((docs.parents[1] / 'sources/hooks/systems/sitemap/zone.php').read_bytes()).hexdigest() == '15d30bdc71e84c0b5b4503d1d2e6a0dc81a57d5df7c028e9f44f77d8810d448b'
 login, = [r for r in batches if external['configured_evidence'] in r[1]]
 assert int(login[2]) == 0 and int(login[3]) == 8 * len(w15['results'])
 nu = w15['additional_reviewed_addons']['nusearch']
@@ -67,7 +71,7 @@ for case in ledger['cases']:
     assert set(case['results']) == {'8.2','8.3','8.4','8.5'}
     for result in case['results'].values():
         if case['id'] == 'W15':
-            assert result['status'] == 'blocked' and (docs / result['evidence']).is_file()
+            assert result['status'] == 'pass' and (docs / result['evidence']).is_file()
         else:
             assert result['status'] == 'pass'
-print('118 hooks, 101 selected, 101 direct replays, 2272 requests, 60 passes and 4 blocked')
+print('118 hooks, 101 selected, 101 direct replays, 2272 requests, 64 passes and 0 blocked')

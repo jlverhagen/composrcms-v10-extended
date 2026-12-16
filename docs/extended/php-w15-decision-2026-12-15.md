@@ -1,6 +1,6 @@
 # W15 acceptance decision, December 15, 2026 Central
 
-**Blocked on PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13.** The selected addon replays ran. No unresolved PHP diagnostic was identified in the accepted paths. The [acceptance rules](php-workflow-acceptance.md#recording-a-result) require incomplete integrations to remain unpassed. Keep [#36](https://github.com/jlverhagen/composrcms-v10-extended/issues/36) open. The matrix has 60 passes and four blocked cells. W16 passed for the [published packages](php-w16-published-2026-12-14.md).
+**Bounded pass on PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13.** All 64 workflow cells have recorded passes for their tested scopes. This is cumulative evidence across builds. Keep [#36](https://github.com/jlverhagen/composrcms-v10-extended/issues/36) open for publication and final verification. [W16](php-w16-published-2026-12-14.md) covers the earlier published packages only.
 
 ## Evidence reviewed
 
@@ -9,15 +9,10 @@
 - The [shared inventory](php-w15-installed-31-2026-12-14.md) is the recorded post-upgrade snapshot. The later [#166 browser check](php-w15-profile-browser-109.md) replaced one generator file after this snapshot. Of 71 registered selections, 68 matched exactly. Comcode HTML Whitelist and Data Mappr had local variations. The NuSearch indexer was held. Thirty selections were unregistered. Preserve local files and the 33 pending uploads.
 - The [Shoutr polling response](php-w15-shout-109.md) lacked an author on alpha.31 without PHP diagnostics. The Core candidate passed privately. Include it in the next consolidated Core build and check a populated room on the shared test site. Track #204 separately.
 
-## Remaining W15 acceptance gaps
+## Final integration checks
 
-One deferred workflow affects all four PHP versions. A blocked cell records incomplete coverage. No unresolved PHP diagnostic was found in the paths tested.
-
-| Workflow | Evidence | What remains |
-| --- | --- | --- |
-| External Database Login #152 | [Separate MariaDB provider, real form POST and persistent session](php-w15-external-configured-109.md) | Chrome sign-in with the configured provider remains untested. Keep #151 separate. |
-
-Reassess all four cells against the [recording rules](php-workflow-acceptance.md#recording-a-result) when this gap is resolved or the owner explicitly changes scope. Preserve per-addon limitations. Do not convert unavailable integrations into passes.
+- [Install Profile Generator #166](php-w15-profile-browser-109.md) completed private application and shared Chrome download. No shared profile was applied.
+- [External Database Login #152](php-w15-external-configured-109.md) passed with a real separate MariaDB database and normal login handler across all four runtimes. Chrome confirmed sign-in and session persistence once on the closed PHP 8.2 site. The temporary provider and member were retired. Keep #151 separate.
 
 ## Separate follow-ups
 
