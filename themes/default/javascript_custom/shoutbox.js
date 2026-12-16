@@ -33,6 +33,9 @@ function sb_handle_signals(ajax_result)
 		pending.push({id:id,node:messages[i]});
 	}
 
+	// Once an empty room has loaded, its first live message is not backlog.
+	if ((previous===-1) && !pending.length) window.sb_last_message_id=0;
+
 	pending.sort(function(a,b) { return a.id-b.id; });
 	for (var j=0;j<pending.length;j++)
 	{

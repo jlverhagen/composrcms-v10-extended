@@ -73,5 +73,16 @@ equal(ctx.sb_last_message_id, 12);
 equal(displayed.length, 8);
 equal(children[0].className, 'ghost');
 equal(children[0].style.position, 'absolute');
+// A successful empty initial poll must finish backlog suppression.
+// A failed poll must leave it intact so that old messages are never animated.
+ctx.sb_last_message_id = -1;
+ctx.sb_chat_check_response(null, null);
+equal(ctx.sb_last_message_id, -1);
+ctx.sb_chat_check_response(null, batch());
+equal(ctx.sb_last_message_id, 0);
+ctx.sb_chat_check_response(null, batch(1));
+ctx.sb_chat_check_response(null, batch(1));
+equal(ctx.sb_last_message_id, 1);
+equal(displayed.slice(8), ['msg1']);
 console.log('SHOUTR_NODE_SUMMARY ' + JSON.stringify({node: process.version, assertions, scripts: 3, failures: [],
     known_iframe_counter_bug_reproduced: false, limits: 'Synthetic DOM, timers and AJAX only. Browser and CMS integration pending.'}));
