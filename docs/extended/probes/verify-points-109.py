@@ -36,6 +36,8 @@ elif sys.argv[2:]==['community']:
     batches=[('communityb',9,40)]
 elif sys.argv[2:]==['calendar']:
     batches=[('calendarf',12,48)]
+elif sys.argv[2:]==['seeds']:
+    batches=[('seedsc',7,133)]
 elif sys.argv[2:]==['admin']:
     batches=[('admind',12,95)]
 elif sys.argv[2:]==['world']:
@@ -67,6 +69,9 @@ for suffix,requests,count in batches:
                 assert f"delta {delta} gifts {delta}\nPASS {phase} " in (r/(phase+'.out')).read_text().replace('\n\nPASS','\nPASS')
         elif redirects:
             assert sorted(re.findall(r"^(\w+) 301 0$",log,re.M))==["audioredirect","videoredirect"]
+        if suffix=='seedsc':
+            for phase in ('cold','warm'):
+                assert 'images 15 seeds 40 peer 1 other 0' in (r/(phase+'.out')).read_text()
         if suffix=='imagesb':
             import json
             files=json.loads((d/'images.json').read_text())

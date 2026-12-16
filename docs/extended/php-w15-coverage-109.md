@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 78 have direct alpha.109 installed evidence and 23 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 81 have direct alpha.109 installed evidence and 20 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -40,7 +40,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Classified Ads and Custom Ratings](php-w15-classified-109.md) | 2 | 32 |
 | [Buildr, Comcode HTML Whitelist and Member Filedumps](php-w15-world-109.md) | 3 | 36 |
 | [Health Check, Install Profile Generator and Meta Toolkit](php-w15-admin-109.md) | 3 | 48 |
-| **Total** | **78** | **1,340** |
+| [PSDS, Purrrr and Related Members](php-w15-seeds-109.md) | 3 | 28 |
+| **Total** | **81** | **1,368** |
 
 ## Published replays
 
@@ -144,10 +145,10 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `password_censor` | 11 | Same | Exact | [Earlier](php-w15-password-censor-installed-2026-12-12.json) |  |
 | `pdf_viewer` | 403 | Same | Exact | [alpha.109](php-w15-media-109.md) | Server rendering, [Earlier](php-w15-pdf-viewer-installed-2026-12-12.json) |
 | `pointstore_to_main` | 3 | Same | Exact | [alpha.109](php-w15-shop-109.md) | #193, [Earlier](php-w15-pointstore-main-installed-2026-12-12.json) |
-| `psds` | 16 | Same | Exact | [Earlier](php-w15-psds-installed-2026-12-12.json) |  |
-| `purrrr` | 83 | Same | Exact | [Earlier](php-w15-purrrr-installed-2026-12-12.json) |  |
+| `psds` | 16 | Same | Exact | [alpha.109](php-w15-seeds-109.md) | Image types, [Earlier](php-w15-psds-installed-2026-12-12.json) |
+| `purrrr` | 83 | Same | Exact | [alpha.109](php-w15-seeds-109.md) | 40 seeded boxes, [Earlier](php-w15-purrrr-installed-2026-12-12.json) |
 | `referrals` | 17 | Same | Exact | [alpha.109](php-w15-shop-109.md) | #198, [Earlier](php-w15-referrals-installed-2026-12-13.json) |
-| `related_members` | 3 | Same | Exact | [Earlier](https://github.com/jlverhagen/composrcms-v10-extended/issues/81) | Profile/cache hold #81 |
+| `related_members` | 3 | Same | Exact | [alpha.109](php-w15-seeds-109.md) | Public field as admin, profile/cache hold #81, [Earlier](https://github.com/jlverhagen/composrcms-v10-extended/issues/81) |
 | `remote_content_grabber` | 2 | Same | Exact | [Earlier](php-w15-remote-content-grabber-installed-2026-12-13.json) |  |
 | `reported_content` | 5 | Same | Exact | [Earlier](php-w15-resume-2026-12-06.md#reported-content---bounded-installed-acceptance-complete-2026-12-13) |  |
 | `shoutr` | 7 | Same | Exact | [alpha.109](php-w15-shout-109.md) | Core polling fix pending release, #204, [Earlier](php-w15-resume-2026-12-06.md#shoutr---bounded-installed-acceptance-complete-2026-12-13) |
