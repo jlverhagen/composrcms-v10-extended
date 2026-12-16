@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 75 have direct alpha.109 installed evidence and 26 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 78 have direct alpha.109 installed evidence and 23 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -39,7 +39,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Booking and Calendar from 6am](php-w15-calendar-109.md) | 2 | 48 |
 | [Classified Ads and Custom Ratings](php-w15-classified-109.md) | 2 | 32 |
 | [Buildr, Comcode HTML Whitelist and Member Filedumps](php-w15-world-109.md) | 3 | 36 |
-| **Total** | **75** | **1,292** |
+| [Health Check, Install Profile Generator and Meta Toolkit](php-w15-admin-109.md) | 3 | 48 |
+| **Total** | **78** | **1,340** |
 
 ## Published replays
 
@@ -119,11 +120,11 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `giftr` | 42 | Same | Exact | [alpha.109](php-w15-shop-109.md) | #153, [Earlier](php-w15-giftr-installed-2026-12-07.json) |
 | `google_search` | 8 | Same | Exact | [alpha.109](php-w15-discovery-109.md) | No live service claim, [Earlier](php-w15-google-search-installed-2026-12-07.json) |
 | `group_points` | 7 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | #159, [Earlier](php-w15-group-points-installed-2026-12-08.json) |
-| `health_check` | 72 | Same | Exact | [Earlier](php-w15-health-check-installed-2026-12-08.json) |  |
+| `health_check` | 72 | Same | Exact | [alpha.109](php-w15-admin-109.md) | Four read-only sections #161, [Earlier](php-w15-health-check-installed-2026-12-08.json) |
 | `idolisr` | 7 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | Gift and ranking, [Earlier](php-w15-idolisr-installed-2026-12-08.json) |
 | `image_slider` | 13 | Same | Unregistered | [alpha.109](#published-replays) |  |
 | `image_syndication` | 39 | Same | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
-| `installprofile_generator` | 3 | Same | Exact | [Earlier](php-w15-native-profile-2026-12-14.md) | Private only #165/#166 |
+| `installprofile_generator` | 3 | Same | Exact | [alpha.109](php-w15-admin-109.md) | Private only #165/#166, [Earlier](php-w15-native-profile-2026-12-14.md) |
 | `iotds` | 31 | Same | Exact | [alpha.109](php-w15-images-109.md) | Current and random blocks, [Earlier](php-w15-status-2026-12-13.md) |
 | `jestr` | 13 | Same | Exact | [alpha.109](php-w15-community-109.md) | Request-local filters, [Earlier](php-w15-jestr-installed-2026-12-08.json) |
 | `language_ES` | 131 | Same | Exact | [alpha.109](php-w15-languages-109.md) | Page cache #170, [Earlier](php-w15-language-packs-installed-2026-12-08.json) |
@@ -134,7 +135,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `member_comments` | 4 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | #174, [Earlier](php-alpha28-core-installed-2026-12-10.json) |
 | `member_filedumps` | 5 | Same | Exact | [alpha.109](php-w15-world-109.md) | Synthetic files only #176, [Earlier](php-w15-member-filedumps-installed-2026-12-09.json) |
 | `mentorr` | 5 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | #178, [Earlier](php-alpha28-chooser-browser-2026-12-10.json), Chooser retest #265, see also [initial checks](php-w15-mentorr-installed-2026-12-09.json) |
-| `meta_toolkit` | 15 | Same | Exact | [Earlier](php-w15-meta-toolkit-installed-2026-12-09.json) |  |
+| `meta_toolkit` | 15 | Same | Exact | [alpha.109](php-w15-admin-109.md) | Schema text only, no SQL execution, [Earlier](php-w15-meta-toolkit-installed-2026-12-09.json) |
 | `multi_domain_login` | 3 | Same | Exact | [Earlier](php-w15-multi-domain-login-installed-2026-12-09.json) |  |
 | `newsletter_no_members` | 2 | Same | Exact | [alpha.109](php-w15-news-109.md) | Daily and catch-up #182, [Earlier](php-w15-newsletter-no-members-installed-2026-12-09.json) |
 | `nusearch` | 9 | Same | Held | [Earlier](php-nusearch-alpha105-installed-2026-12-10.json) | Held #184/#185, helper only |
