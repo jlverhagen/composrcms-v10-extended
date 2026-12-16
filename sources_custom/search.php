@@ -640,7 +640,7 @@ class Composr_fulltext_engine
         foreach ($ngrams as $ngram => $count) {
             $crc = $this->crc($ngram);
             if (isset($ngrams_crc[$crc])) {
-                // CRC hash collision. Happens about 1 in 200,000 -- so we can ignore it from a UX perspective but we have to stop key collisions!s
+                // A 24-bit checksum can still collide. Keep one row per key.
                 $ngrams_crc[$crc] += $count;
             } else {
                 $ngrams_crc[$crc] = $count;
@@ -879,31 +879,14 @@ class CRC24
         $buffer = strval($_buffer);
         $buffer_length = strlen($buffer);
 
-        $mask = (((1 << ($this->bitLength - 1)) - 1) << 1) | 1;
-        $high_bit = 1 << ($this->bitLength - 1);
-
+        // CRC-24/OpenPGP. Feed all eight bits, most significant first.
         $crc = 0xb704ce;
-
-        for ($iterator = 0; $iterator < $buffer_length; ++$iterator) {
-            $character = ord($buffer[$iterator]);
-
-            for ($j = 0; $j < 8; $j++) {
-                $_j = 0x80 & (1 << $j);
-
-                $bit = $crc & $high_bit;
-                $crc = $crc << 1;
-
-                if (($character & $_j) > 0) {
-                    $bit = $bit ^ $high_bit;
-                }
-
-                if ($bit > 0) {
-                    $crc = $crc ^ $this->poly;
-                }
-            }
+        for ($i = 0; $i < $buffer_length; ++$i) {
+            $index = ($crc >> 16) ^ ord($buffer[$i]);
+            $crc = (($crc & 0xffff) << 8) ^ $this->lookupTable[$index];
         }
 
-        return $crc & $mask;
+        return $crc;
     }
 
     protected function generateTable($polynomial)

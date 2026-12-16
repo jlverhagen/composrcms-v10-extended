@@ -23,11 +23,11 @@ assert not ids.intersection(excluded | {'composr_mobile_sdk'})
 assert {f.stem for f in registry.glob('*.php')} == ids | excluded | {'composr_mobile_sdk'}
 assert sum(int(row[2]) for row in rows) == 4689
 assert Counter(r[4] for r in rows) == {'Exact':68, 'Local':2, 'Held':1, 'Unregistered':30}
-assert [r[1] for r in rows if not r[5].startswith('[alpha.109]')] == ['`nusearch`']
+assert [r[1] for r in rows if not r[5].startswith('[alpha.109]')] == []
 batches = [line.split('|') for line in index.split('**Total**')[0].splitlines() if line.startswith('| [')]
-assert sum(int(r[2]) for r in batches) == 100
-assert sum(int(r[3].replace(',', '')) for r in batches) == 1696
-assert '| **Total** | **100** | **1,696** |' in index
+assert sum(int(r[2]) for r in batches) == 101
+assert sum(int(r[3].replace(',', '')) for r in batches) == 1712
+assert '| **Total** | **101** | **1,712** |' in index
 for path in re.findall(r'\]\(([^)#]+)', index):
     if not path.startswith('https://'):
         assert (docs / path).is_file(), path
@@ -40,4 +40,4 @@ for case in ledger['cases']:
             assert result['status'] == 'blocked' and (docs / result['evidence']).is_file()
         else:
             assert result['status'] == 'pass'
-print('118 hooks, 101 selected, 100 direct replays, 1696 requests, 60 passes and 4 blocked')
+print('118 hooks, 101 selected, 101 direct replays, 1712 requests, 60 passes and 4 blocked')

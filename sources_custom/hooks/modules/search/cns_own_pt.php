@@ -38,10 +38,10 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
             $member_id = get_member();
         }
 
-        if (!$GLOBALS['FORUM_DB']->table_exists('f_pposts_fulltext_index')) {
-            //$GLOBALS['FORUM_DB']->drop_table_if_exists('f_pposts_fulltext_index');
+        if (!$GLOBALS['FORUM_DB']->table_exists('f_pposts_v2_fulltext_index')) {
+            //$GLOBALS['FORUM_DB']->drop_table_if_exists('f_pposts_v2_fulltext_index');
 
-            $GLOBALS['FORUM_DB']->create_table('f_pposts_fulltext_index', array(
+            $GLOBALS['FORUM_DB']->create_table('f_pposts_v2_fulltext_index', array(
                 'i_post_id' => '*AUTO_LINK',
                 'i_for' => '*MEMBER',
 
@@ -58,14 +58,14 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
                 'i_starter' => 'BINARY',
             ));
 
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_pposts_fulltext_index', 'content_id');
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_pposts_fulltext_index', 'main');
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_pposts_v2_fulltext_index', 'content_id');
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_pposts_v2_fulltext_index', 'main');
 
-            $GLOBALS['FORUM_DB']->create_index('f_pposts_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
+            $GLOBALS['FORUM_DB']->create_index('f_pposts_v2_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
                 'i_post_id',
             ));
 
-            $GLOBALS['FORUM_DB']->create_index('f_pposts_fulltext_index', 'main', array(
+            $GLOBALS['FORUM_DB']->create_index('f_pposts_v2_fulltext_index', 'main', array(
                 'i_lang',
                 'i_ngram',
                 'i_ac',
@@ -132,7 +132,7 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
     {
         $engine = new Composr_fulltext_engine();
 
-        $index_table = 'f_pposts_fulltext_index';
+        $index_table = 'f_pposts_v2_fulltext_index';
         $clean_scan = ($GLOBALS['FORUM_DB']->query_select_value_if_there($index_table, 'i_ngram') === null);
 
         $fields_to_index = array(
@@ -256,7 +256,7 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
             $engine = new Composr_fulltext_engine();
 
             $db = $GLOBALS['FORUM_DB'];
-            $index_table = 'f_pposts_fulltext_index';
+            $index_table = 'f_pposts_v2_fulltext_index';
             $key_transfer_map = array('id' => 'i_post_id');
             $rows = $engine->get_search_rows($db, $index_table, $db->get_table_prefix() . $table, $key_transfer_map, $where_clause, $extra_join_clause, $content, $boolean_search, $only_search_meta, $only_titles, $max, $start, $remapped_orderer, $direction);
         } else {

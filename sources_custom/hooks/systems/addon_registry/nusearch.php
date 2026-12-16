@@ -132,6 +132,8 @@ A default list is provided for English, and can be edited by copying the [tt]tex
 
 [title=\"3\"]Index generation[/title]
 
+The corrected CRC-24 format uses separate v2 index tables and a new scheduler cursor. Legacy rows cannot be converted from their hashes. Plan for a full rebuild from the original content and extra disk space before enabling indexing. Keep the old tables for rollback until the new index is verified.
+
 There's a background task within the system scheduler that populates the indexing tables.
 The first time it runs it:
 1) Indexes all existing data.
@@ -139,10 +141,10 @@ The first time it runs it:
 Subsequently it just adds indexing for new content created/changed since the last indexing run.
 
 If you want to reindex (perhaps you have changed some settings, or changed stop words, or want to regenerate commonality data to reflect the current status of your site), you need to manually wipe out the contents of the following database tables:
- - [tt]<table-prefix>ce_fulltext_index[/tt]
- - [tt]<table-prefix>cpages_fulltext_index[/tt]
- - [tt]<table-prefix>f_posts_fulltext_index[/tt]
- - [tt]<table-prefix>f_pposts_fulltext_index[/tt]
+ - [tt]<table-prefix>ce_v2_fulltext_index[/tt]
+ - [tt]<table-prefix>cpages_v2_fulltext_index[/tt]
+ - [tt]<table-prefix>f_posts_v2_fulltext_index[/tt]
+ - [tt]<table-prefix>f_pposts_v2_fulltext_index[/tt]
 Composr will automatically see this as a signal that they need rebuilding.
 
 [title=\"3\"]Internationalisation[/title]

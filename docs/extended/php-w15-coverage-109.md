@@ -11,7 +11,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 100 have direct alpha.109 installed evidence. NuSearch retains earlier helper evidence under #184/#185. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. All 101 selected addons have direct alpha.109 installed evidence. NuSearch reproduced a wrong result that passed only after a private correction. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -47,7 +47,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Tester, Testing Platform and Theme Debug](php-w15-devtools-109.md) | 3 | 148 |
 | [Twitter Support, Under18s, User Simple CSV Sync and WebDAV](php-w15-syncdav-109.md) | 4 | 56 |
 | [Remaining installed checks and NuSearch comparison](php-w15-lastnine-109.md) | 9 | 72 |
-| **Total** | **100** | **1,696** |
+| [NuSearch baseline and candidate](php-w15-nusearch-109.md) | 1 | 16 |
+| **Total** | **101** | **1,712** |
 
 ## Published replays
 
@@ -69,7 +70,7 @@ The first 8.2 Alternate Emoticons harness relied on implicit registry loading fr
 
 The [registration check](probes/w15-registrations-109.py) read the retained post-upgrade database dump and compared its 156 distinct addon rows to live registry filenames for the selected set. All 71 selected registrations agreed. Of these, 68 matched every published file. Preserve the two local variations and the deliberately absent NuSearch indexer. Of 30 unregistered addons, 28 had no payloads and two (Facebook Support and User Mappr) shared some paths. Do not install all 30 based on file counts.
 
-- Keep NuSearch #184/#185 held. Only earlier helper work is cited. No indexer invocation.
+- Keep NuSearch #184/#185 held. The private engine test used synthetic tables. No scheduler invocation.
 - External Database Login #152 passed guest fallback and simulated-provider checks. The owner deferred configured provider integration. Keep #151 separate.
 - Install Profile Generator #166 produced private archives and parsed hooks. Keep shared exports on hold for #165. No profile application or browser export acceptance.
 - Keep Related Members #81 held. The public-field replay verified each FPM version. Other viewer and cache cases remain held. Top Posters #80 remains a functional and fixture follow-up.
@@ -145,7 +146,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `meta_toolkit` | 15 | Same | Exact | [alpha.109](php-w15-admin-109.md) | Schema text only, no SQL execution, [Earlier](php-w15-meta-toolkit-installed-2026-12-09.json) |
 | `multi_domain_login` | 3 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | URL generation only, [Earlier](php-w15-multi-domain-login-installed-2026-12-09.json) |
 | `newsletter_no_members` | 2 | Same | Exact | [alpha.109](php-w15-news-109.md) | Daily and catch-up #182, [Earlier](php-w15-newsletter-no-members-installed-2026-12-09.json) |
-| `nusearch` | 9 | Same | Held | [Earlier](php-nusearch-alpha105-installed-2026-12-10.json) | Held #184/#185, helper only, [archive comparison](php-w15-lastnine-109.md) |
+| `nusearch` | 9 | Same | Held | [alpha.109](php-w15-nusearch-109.md) | Published CRC defect, candidate passed, indexer held #184/#185, [Earlier](php-nusearch-alpha105-installed-2026-12-10.json), [archive comparison](php-w15-lastnine-109.md) |
 | `openid` | 12 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Provider-free forms, [Earlier](php-w15-openid-installed-2026-12-12.json) |
 | `pagination_protection` | 2 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Parameter cap, [Earlier](php-w15-pagination-protection-installed-2026-12-12.json) |
 | `password_censor` | 11 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Explicit tags, [Earlier](php-w15-password-censor-installed-2026-12-12.json) |

@@ -29,7 +29,7 @@ class Hook_cron_composr_fulltext_indexer
     public function run()
     {
         $time = time();
-        $_last_cron_time = get_value('last_composr_fulltext_indexer_time', null, true);
+        $_last_cron_time = get_value('last_composr_fulltext_indexer_v2_time', null, true);
         $last_cron_time = ($_last_cron_time === null) ? null : intval($_last_cron_time);
 
         if (!$GLOBALS['SITE_DB']->table_exists('ft_index_commonality')) {
@@ -99,6 +99,6 @@ class Hook_cron_composr_fulltext_indexer
             }
         }
 
-        set_value('last_composr_fulltext_indexer_time', strval($time), true);
+        set_value('last_composr_fulltext_indexer_v2_time', strval($time), true);
     }
 }

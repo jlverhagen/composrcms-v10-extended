@@ -38,10 +38,10 @@ class Hook_search_catalogue_entries extends FieldsSearchHook
             $member_id = get_member();
         }
 
-        if (!$GLOBALS['SITE_DB']->table_exists('ce_fulltext_index')) {
-            //$GLOBALS['SITE_DB']->drop_table_if_exists('ce_fulltext_index');
+        if (!$GLOBALS['SITE_DB']->table_exists('ce_v2_fulltext_index')) {
+            //$GLOBALS['SITE_DB']->drop_table_if_exists('ce_v2_fulltext_index');
 
-            $GLOBALS['SITE_DB']->create_table('ce_fulltext_index', array(
+            $GLOBALS['SITE_DB']->create_table('ce_v2_fulltext_index', array(
                 'i_catalogue_entry_id' => '*AUTO_LINK',
 
                 'i_lang' => '*LANGUAGE_NAME',
@@ -58,14 +58,14 @@ class Hook_search_catalogue_entries extends FieldsSearchHook
                 'i_submitter' => 'MEMBER',
             ));
 
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('ce_fulltext_index', 'content_id');
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('ce_fulltext_index', 'main');
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('ce_v2_fulltext_index', 'content_id');
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('ce_v2_fulltext_index', 'main');
 
-            $GLOBALS['SITE_DB']->create_index('ce_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
+            $GLOBALS['SITE_DB']->create_index('ce_v2_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
                 'i_catalogue_entry_id',
             ));
 
-            $GLOBALS['SITE_DB']->create_index('ce_fulltext_index', 'main', array(
+            $GLOBALS['SITE_DB']->create_index('ce_v2_fulltext_index', 'main', array(
                 'i_lang',
                 'i_ngram',
                 'i_ac',
@@ -133,7 +133,7 @@ class Hook_search_catalogue_entries extends FieldsSearchHook
     {
         $engine = new Composr_fulltext_engine();
 
-        $index_table = 'ce_fulltext_index';
+        $index_table = 'ce_v2_fulltext_index';
         $clean_scan = ($GLOBALS['SITE_DB']->query_select_value_if_there($index_table, 'i_ngram') === null);
 
         $fields_to_index = array(
@@ -354,7 +354,7 @@ class Hook_search_catalogue_entries extends FieldsSearchHook
             }
 
             $db = $GLOBALS['SITE_DB'];
-            $index_table = 'ce_fulltext_index';
+            $index_table = 'ce_v2_fulltext_index';
             $key_transfer_map = array('id' => 'i_catalogue_entry_id');
             $rows = $engine->get_search_rows($db, $index_table, $db->get_table_prefix() . $table, $key_transfer_map, $where_clause, $extra_join_clause, $content, $boolean_search, $only_search_meta, $only_titles, $max, $start, $remapped_orderer, $direction);
         } else {
