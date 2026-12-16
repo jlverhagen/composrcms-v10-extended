@@ -1,5 +1,7 @@
 # W15 installed coverage for Hub alpha.109
 
+[December 15 acceptance decision](php-w15-decision-2026-12-15.md) records 60 passes and four blocked W15 cells. See the decision for the remaining holds and release follow-up.
+
 Updated December 15, 2026 Central. December 14 baseline from Core audit 45e276b0, shared Core alpha.31, Hub 120fdeff. This index covers all 101 selected addons and 4,689 payload references. The 16 exclusions and deferred mobile SDK remain outside the selection. W15 stays open under #36. The table records evidence scope, not 101 full integration passes.
 
 ## Release comparison
@@ -70,7 +72,7 @@ The [registration check](probes/w15-registrations-109.py) read the retained post
 - Keep NuSearch #184/#185 held. Only earlier helper work is cited. No indexer invocation.
 - External Database Login #152 passed guest fallback and simulated-provider checks. The owner deferred configured provider integration. Keep #151 separate.
 - Install Profile Generator #166 produced private archives and parsed hooks. Keep shared exports on hold for #165. No profile application or browser export acceptance.
-- Keep Related Members #81 held. The earlier matching checks did not independently attest the FPM version inside each request. Top Posters #80 remains a functional and fixture follow-up.
+- Keep Related Members #81 held. The public-field replay verified each FPM version. Other viewer and cache cases remain held. Top Posters #80 remains a functional and fixture follow-up.
 - Keep #277 separate for retained bundled archive inventory. No shared archive refresh. Preserve all 33 pending uploads and earlier fixtures.
 - Before marking W15 passed, resolve the held scope and check any remaining workflow-specific limitations against #36. Do not treat synthetic provider responses, demo coverage or separate functional follow-ups as live integration results.
 
