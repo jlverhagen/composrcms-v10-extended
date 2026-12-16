@@ -29,7 +29,7 @@ Prepared 2026-11-19 at source checkpoint `a20c4ed50570477cf8e6aac713a5e69e9fb3f0
 | W13 | [Upgrade preservation](php-w12-w13-2026-12-14.md) | Pass | Pass | Pass | Pass |
 | W14 | Database behavior | Pass (bounded) | Pass (bounded) | Pass (bounded) | Pass (bounded) |
 | W15 | [Optional maintained addons](php-w15-decision-2026-12-15.md) | Pass (bounded) | Pass (bounded) | Pass (bounded) | Pass (bounded) |
-| W16 | [W16 publication](php-w16-published-2026-12-14.md) | Pass | Pass | Pass | Pass |
+| W16 | [W16 publication](php-w16-published-2026-12-15.md) | Pass | Pass | Pass | Pass |
 
 ## Procedures and test scope
 

@@ -2,7 +2,7 @@
 
 [December 15 acceptance decision](php-w15-decision-2026-12-15.md) records 64 bounded workflow passes. See the decision for the remaining holds and release follow-up.
 
-Updated December 15, 2026 Central. December 14 baseline from Core audit 45e276b0, shared Core alpha.31, Hub 120fdeff. This index covers all 101 selected addons and 4,689 payload references. The 16 exclusions and deferred mobile SDK remain outside the selection. W15 stays open under #36. The table records evidence scope, not 101 full integration passes.
+See [W16](php-w16-published-2026-12-15.md) for the subsequent alpha.32 and alpha.111 releases. This table preserves the earlier alpha.109 comparison. Updated December 15, 2026 Central. December 14 baseline from Core audit 45e276b0, shared Core alpha.31, Hub 120fdeff. This index covers all 101 selected addons and 4,689 payload references. The 16 exclusions and deferred mobile SDK remain outside the selection. W15 stays open under #36. The table records evidence scope, not 101 full integration passes.
 
 ## Release comparison
 
@@ -162,7 +162,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `related_members` | 3 | Same | Exact | [alpha.109](php-w15-seeds-109.md) | [Viewer and cache candidate](php-w15-related-109.md), #81, [Earlier](https://github.com/jlverhagen/composrcms-v10-extended/issues/81) |
 | `remote_content_grabber` | 2 | Same | Exact | [alpha.109](php-w15-reports-109.md) | Offline saved rewrites #200, [Earlier](php-w15-remote-content-grabber-installed-2026-12-13.json) |
 | `reported_content` | 5 | Same | Exact | [alpha.109](php-w15-reports-109.md) | Synthetic report threshold #202, [Earlier](php-w15-resume-2026-12-06.md#reported-content---bounded-installed-acceptance-complete-2026-12-13) |
-| `shoutr` | 7 | Same | Exact | [alpha.109](php-w15-shout-109.md) | Core polling fix pending release, #204, [Earlier](php-w15-resume-2026-12-06.md#shoutr---bounded-installed-acceptance-complete-2026-12-13) |
+| `shoutr` | 7 | Same | Exact | [alpha.109](php-w15-shout-109.md) | Core polling fix in alpha.32, #204, [Earlier](php-w15-resume-2026-12-06.md#shoutr---bounded-installed-acceptance-complete-2026-12-13) |
 | `show_group_avatars` | 2 | Same | Exact | [alpha.109](php-w15-groups-109.md) | #206, [Earlier](php-w15-resume-2026-12-06.md#show-group-avatars---installed-php-checks-complete-2026-12-13) |
 | `simplified_emails` | 3 | Same | Exact | [alpha.109](php-w15-news-109.md) | Loopback MIME, [Earlier](php-w15-resume-2026-12-06.md#simplified-emails---installed-rendering-complete-2026-12-13) |
 | `sortable_tables` | 13 | Changed | Exact | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
