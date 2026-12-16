@@ -10,59 +10,42 @@ function sb_chat_check(last_message_id,last_event_id)
 
 function sb_chat_check_response(ajax_result_frame,ajax_result)
 {
-	if (!ajax_result) return; // Some server side glitch. As this polls, lets ignore it
+	if (window.sb_cc_timer!==null) window.clearTimeout(window.sb_cc_timer);
+	window.sb_cc_timer=window.setTimeout(function() {
+		sb_chat_check(window.sb_last_message_id,-1);
+	},10000);
 
-	sb_handle_signals(ajax_result);
-
-	// Schedule the next check
-	if (window.sb_cc_timer) {	window.clearTimeout(window.sb_cc_timer); window.sb_cc_timer=null; }
-	window.sb_cc_timer=window.setTimeout("sb_chat_check("+window.sb_last_message_id+",-1);",10000);
+	if (ajax_result) sb_handle_signals(ajax_result);
 }
-
 
 function sb_handle_signals(ajax_result)
 {
-	var messages=ajax_result.childNodes;
-
-	var _sb_last_message_id=window.sb_last_message_id;
-
-	// Look through our messages
+	var messages=ajax_result.childNodes,previous=window.sb_last_message_id;
+	var pending=[],seen={};
 	for (var i=0;i<messages.length;i++)
 	{
-		if (messages[i].nodeName=='div')
-		{
-			var id=messages[i].getAttribute("id");
-			if (!id) id=messages[i].id; // Weird fix for Opera
-			if (id>window.sb_last_message_id) {
-				window.sb_last_message_id=window.parseInt(id);
-				if (_sb_last_message_id!=-1)
-				{
-					if (typeof window.console!='undefined')
-						console.log('Incoming shoutbox message');
+		if (messages[i].nodeName!='div') continue;
+		var raw=messages[i].getAttribute('id') || messages[i].id;
+		if (!/^[0-9]+$/.test(raw)) continue;
+		var id=parseInt(raw,10);
+		if ((id<=previous) || seen[id]) continue;
+		seen[id]=true;
+		pending.push({id:id,node:messages[i]});
+	}
 
-					if (get_inner_html(messages[i]).indexOf('((SHAKE))')!=-1)
-					{
-						do_shake();
-					} else
-					{
-						show_ghost(get_inner_html(messages[i]));
-					}
+	pending.sort(function(a,b) { return a.id-b.id; });
+	for (var j=0;j<pending.length;j++)
+	{
+		window.sb_last_message_id=pending[j].id;
+		if (previous==-1) continue;
+		var html=get_inner_html(pending[j].node);
+		if (html.indexOf('((SHAKE))')!=-1) do_shake();
+		else show_ghost(html);
+	}
 
-					var frames=window.parent.document.getElementsByTagName('iframe');
-					for (var i=0;i<frames.length;i++)
-					{
-						if (frames[i]) // If test needed for opera, as window.frames can get out-of-date
-						{
-							if ((frames[i].src==window.location.href) || (frames[i].contentWindow==window) || ((typeof window.parent.frames[frames[i].id]!="undefined") && (window.parent.frames[frames[i].id]==window)))
-							{
-								var sb=frames[i];
-								if (sb.contentWindow.location.href.indexOf('posted')==-1)
-									sb.contentWindow.location.reload();
-							}
-						}
-					}
-				}
-			}
-		}
+	// Refresh only our own frame, once per batch. Parent DOM access is unnecessary.
+	if (pending.length && (previous!=-1) && (window.parent!==window) && (window.location.href.indexOf('posted')==-1))
+	{
+		window.location.reload();
 	}
 }
