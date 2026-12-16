@@ -1,5 +1,8 @@
 // Run from the Core checkout with node docs/extended/probes/shoutr-client.cjs
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
+const root = process.argv[2] || require('node:path').resolve(__dirname, '../../..');
+let assertions = 0;
+function equal(actual, expected) { assertions++; assert.deepEqual(actual, expected); }
 const timers = new Map(), displayed = [], children = [];
 let serial = 0, reloads = 0, requests = 0, reduced = false, animation, effects = 0;
 const body = {
@@ -21,44 +24,54 @@ const ctx = vm.createContext({
 });
 ctx.window = ctx;
 for (const file of ['shake', 'text_ghosts', 'shoutbox']) {
-    vm.runInContext(fs.readFileSync('themes/default/javascript_custom/' + file + '.js','utf8'), ctx);
+    vm.runInContext(fs.readFileSync(root + '/themes/default/javascript_custom/' + file + '.js','utf8'), ctx);
 }
 const batch = (...ids) => ({childNodes: ids.map(id => ({nodeName:'div',getAttribute:()=>String(id),html:'msg'+id}))});
 ctx.sb_last_message_id = 1;
 ctx.sb_handle_signals(batch(2,3,4));
-assert.equal(ctx.sb_last_message_id, 4);
-assert.deepEqual(displayed, ['msg2','msg3','msg4']);
-assert.equal(reloads, 1);
+equal(ctx.sb_last_message_id, 4);
+equal(displayed, ['msg2','msg3','msg4']);
+equal(reloads, 1);
 Object.defineProperty(ctx.parent, 'document', {get() { throw Error('unexpected parent access'); }});
 ctx.sb_chat_check_response(null, batch(7,5,6,6,4,'8x'));
-assert.deepEqual(displayed.slice(3), ['msg5','msg6','msg7']);
-assert.equal(reloads, 2);
+equal(displayed.slice(3), ['msg5','msg6','msg7']);
+equal(reloads, 2);
 ctx.sb_chat_check_response(null, null);
 const polls = [...timers.values()].filter(t => t.ms === 10000);
-assert.equal(polls.length, 1);
+equal(polls.length, 1);
 polls[0].fn();
-assert.equal(requests, 1);
+equal(requests, 1);
 ctx.sb_last_message_id = -1;
 ctx.sb_handle_signals(batch(10,9));
-assert.equal(ctx.sb_last_message_id, 10);
-assert.equal(displayed.length, 6);
+equal(ctx.sb_last_message_id, 10);
+equal(displayed.length, 6);
 body.removeChild(children[0]);
 for (const t of timers.values()) if (t.ms < 10000) t.fn();
-assert.equal(children.length, 0);
+equal(children.length, 0);
 ctx.do_shake();
 ctx.do_shake();
-assert.equal(effects, 1);
+equal(effects, 1);
 animation.oncancel();
 ctx.do_shake();
-assert.equal(effects, 2);
+equal(effects, 2);
 animation.onfinish();
 reduced = true;
 ctx.do_shake();
-assert.equal(effects, 2);
+equal(effects, 2);
 timers.clear();
 ctx.show_ghost('still');
-assert.deepEqual([...timers.values()].map(t=>t.ms),[0,3600]);
+equal([...timers.values()].map(t=>t.ms),[0,3600]);
 ctx.location.href = 'about:blank?posted';
 ctx.sb_handle_signals(batch(11));
-assert.equal(reloads, 2);
-console.log('Shoutr client checks passed');
+equal(reloads, 2);
+const shake = batch(12);
+shake.childNodes[0].html = '((SHAKE))';
+reduced = false;
+ctx.sb_handle_signals(shake);
+equal(effects, 3);
+equal(ctx.sb_last_message_id, 12);
+equal(displayed.length, 8);
+equal(children[0].className, 'ghost');
+equal(children[0].style.position, 'absolute');
+console.log('SHOUTR_NODE_SUMMARY ' + JSON.stringify({node: process.version, assertions, scripts: 3, failures: [],
+    known_iframe_counter_bug_reproduced: false, limits: 'Synthetic DOM, timers and AJAX only. Browser and CMS integration pending.'}));
