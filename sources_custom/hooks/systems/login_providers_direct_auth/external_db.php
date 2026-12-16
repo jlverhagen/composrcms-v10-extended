@@ -34,7 +34,8 @@ class Hook_login_providers_direct_auth_external_db
     {
         require_code('external_db');
 
-        if ($cookie_login || $password_raw == '') {
+        // This example has no external mapping for a local numeric member ID.
+        if ($cookie_login || ($username === null) || ($username === '') || ($password_raw == '')) {
             return null;
         }
 
@@ -70,7 +71,7 @@ class Hook_login_providers_direct_auth_external_db
         }
         $query .= ' AND ' . $db->static_ob->db_string_equal_to($password_field, $password_raw);
         $records = $db->query($query);
-        if (isset($records[0])) {
+        if (isset($records[0]) && (count($records) === 1)) {
             // Create new member
             return array('id' => external_db_user_add($records[0]));
         }

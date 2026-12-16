@@ -19,9 +19,15 @@
  * @param  ID_TEXT $purchase_id The purchase ID.
  * @param  array $details Details of the product.
  * @param  ID_TEXT $type_code The product codename.
+ * @param  ID_TEXT $payment_status Payment state supplied by the dispatcher
+ * @param  ID_TEXT $txn_id Transaction identifier
  */
-function handle_custom_purchase($purchase_id, $details, $type_code)
+function handle_custom_purchase($purchase_id, $details, $type_code, $payment_status, $txn_id)
 {
+    if ($payment_status !== 'Completed') {
+        return;
+    }
+
     $id = intval(substr($type_code, strlen('CUSTOM_')));
 
     $rows = $GLOBALS['SITE_DB']->query_select('pstore_customs', array('id', 'c_title', 'c_cost', 'c_mail_subject', 'c_mail_body'), array('id' => $id));

@@ -19,9 +19,15 @@
  * @param  ID_TEXT $purchase_id The purchase ID.
  * @param  array $details Details of the product.
  * @param  ID_TEXT $type_code The product codename.
+ * @param  ID_TEXT $payment_status Payment state supplied by the dispatcher
+ * @param  ID_TEXT $txn_id Transaction identifier
  */
-function handle_permission_purchase($purchase_id, $details, $type_code)
+function handle_permission_purchase($purchase_id, $details, $type_code, $payment_status, $txn_id)
 {
+    if ($payment_status !== 'Completed') {
+        return;
+    }
+
     $id = intval(substr($type_code, strlen('PERMISSION_')));
 
     $rows = $GLOBALS['SITE_DB']->query_select('pstore_permissions', array('*'), array('id' => $id), '', 1);
@@ -77,6 +83,8 @@ function get_sales_permission_map($row, $member)
         case 'member_zone_access':
             $map['zone_name'] = $row['p_zone'];
             break;
+        default:
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
     }
     return $map;
 }
@@ -102,7 +110,7 @@ class Hook_ecommerce_permission
 
         $products = array();
         foreach ($rows as $row) {
-            if ($row['p_cost'] != 0) {
+            if (($row['p_cost'] != 0) && in_array($row['p_type'], array('member_privileges', 'member_category_access', 'member_page_access', 'member_zone_access'), true)) {
                 $cost = floatval($row['p_cost']) / $ppc;
                 $products['PERMISSION_' . strval($row['id'])] = array(
                     PRODUCT_PURCHASE_WIZARD,
