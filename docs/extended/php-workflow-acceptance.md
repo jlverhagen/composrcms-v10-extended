@@ -1,5 +1,9 @@
 # PHP 8.2–8.5 CMS workflow acceptance
 
+## December 16, 2026 decision
+
+[Audit #36 passed for the tested scope](php-audit-decision-2026-12-16.md). All 64 workflow cells have recorded passes. See [shared Core alpha.32](php-w15-installed-32-2026-12-16.md) and [Hub alpha.111](php-w15-hub-111-installed-2026-12-16.md) for the final installed checks. Earlier checkpoints below retain their historical limits and pending items.
+
 Prepared 2026-11-19 at source checkpoint `a20c4ed50570477cf8e6aac713a5e69e9fb3f078`. Tracks R05/R06 in issue #36. This is an execution ledger, not evidence that the CMS workflows have passed. At that initial checkpoint, W05 and W06 on PHP 8.2.36 passed, W10 on PHP 8.2 failed, and the other 61 cells had not run. See the current matrix and later entries for subsequent results. Partial procedure evidence is recorded separately. Earlier syntax scans, library loading and focused probes remain useful separate evidence.
 
 ## Execution order

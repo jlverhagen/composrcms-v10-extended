@@ -3,7 +3,7 @@
   "prepared_date": "2026-11-19",
   "source_checkpoint": "a20c4ed50570477cf8e6aac713a5e69e9fb3f078",
   "audit_issue": 36,
-  "status": "in_progress",
+  "status": "bounded_pass",
   "candidate": {
     "source_commit": "6d50a93adb288b0839df05b46f6b28733b08afc8",
     "core_package_sha256": "358a8812dfd1c1d76ef177fa11ac43a3f6aa164c99f33366c79f8f7fe8fb5901",
@@ -147,8 +147,8 @@
   "scope_gates": {
     "F03": "Approved temporary deprecation exception for remaining locale/platform/custom-format strftime fallback. Preserve legacy output; track full replacement in php-date-fallback-replacement.md. Not a universal deprecation-free claim.",
     "F04": "Approved deprecation exception for legacy assertion registration; normal logging/CMS acceptance remains required.",
-    "F13_R04": "Tracker/support-credits excluded from maintained publication by approved policy; source retained. Candidate inventories verified for core and 21 addons; final signed/catalogue acceptance remains under R06.",
-    "R02_R03": "Broader runtime reachability and input review remain open.",
+    "F13_R04": "Excluded from maintained publication. Signed selection and shared inventory checked under R06.",
+    "R02_R03": "Passed for the reviewed paths. See the final decision for limits and dated exceptions.",
     "EXCEL_SUPPORT": "As of 2026-11-26, excel_support is excluded from Extended release builds pending a secure, tested rewrite tracked in #72. Retained source and historical alpha.22 package inventory are reference evidence; existing installations and user data are not removed."
   },
   "cases": [
@@ -2566,7 +2566,7 @@
       "registry_cursor_status": "Next selection of 118 hooks = 101 reviewed + 16 owner exclusions + 1 deferred mobile SDK (#129); no uncovered registry hooks. Bounded PHP scope passed. Preserve per-addon and publication limitations.",
       "current_evidence": "php-w15-decision-2026-12-15.md",
       "acceptance_gaps": {},
-      "next_audit_step": "Core alpha.32 and Hub alpha.111 published. Plan a backed-up shared upgrade and targeted refresh. Preserve both local overrides, 33 pending uploads and other site-specific files. Keep shared NuSearch indexing paused under #184.",
+      "next_audit_step": "Bounded acceptance complete. Preserve the shared NuSearch hold and separately tracked follow-ups.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2603,7 +2603,8 @@
       },
       "installed_acceptance_next_addon": null,
       "deferred_integration": null,
-      "installed_evidence_index": "php-w15-coverage-109.md"
+      "installed_evidence_index": "php-w15-coverage-109.md",
+      "final_installed_review": "php-audit-decision-2026-12-16.md"
     },
     {
       "id": "W16",
@@ -2689,7 +2690,7 @@
         "database_restore_tested": false,
         "bounded_installed_smoke_pass": true
       },
-      "post_upgrade_smoke_evidence": "php-alpha27-postupgrade-2026-12-05.json"
+      "post_upgrade_smoke_evidence": "php-w15-installed-32-2026-12-16.md"
     }
   ],
   "preflight": {
@@ -2743,11 +2744,12 @@
     ]
   },
   "installed_candidate": {
-    "version": "2026.12.1-alpha.30",
-    "core_commit": "3470247a729677ced1719811f77f97899f366fed",
-    "upgrader_sha256": "c860a8a6ba7e84b12c9254d2fada33fd11f734d2f5beb55c2debc0beed92d3d8",
-    "evidence": "php-alpha30-acceptance-2026-12-14.md",
-    "post_upgrade_scope": "Authenticated Commandr and gallery WAV uploads on four PHP versions. Shared addons2.php updated beyond alpha.30 with dcfe81ec for #274. Signed getID3 installed.",
+    "version": "2026.12.1-alpha.32",
+    "core_commit": "ac063cc667fefa046680510539c724ff6de7bb45",
+    "upgrader_sha256": "4a5e7aa171703ed78160f98cf21ad8dabf3404df327b44c7c5e48ff37211f303",
+    "evidence": "php-w15-installed-32-2026-12-16.md",
+    "hub": "addons-2026.12.1-alpha.111",
+    "hub_evidence": "php-w15-hub-111-installed-2026-12-16.md",
     "runtime_restored": "8.2.36 fpm-fcgi",
     "site_closed": true
   },
@@ -2759,5 +2761,16 @@
     "post_upgrade_scope": "Four live FPM runtimes:32 page-load/refresh checks plus24 installed read-only rating-cache/version/closed-site checks. Installed Core identity and164 retained optional payloads match reviewed source. Existing authenticated session only, no fresh credential-login or new addon workflow acceptance.",
     "runtime_restored": "8.2.36 fpm-fcgi",
     "site_closed": true
-  }
+  },
+  "final_decision": "php-audit-decision-2026-12-16.md",
+  "previous_installed_candidate_alpha30": {
+    "version": "2026.12.1-alpha.30",
+    "core_commit": "3470247a729677ced1719811f77f97899f366fed",
+    "upgrader_sha256": "c860a8a6ba7e84b12c9254d2fada33fd11f734d2f5beb55c2debc0beed92d3d8",
+    "evidence": "php-alpha30-acceptance-2026-12-14.md",
+    "post_upgrade_scope": "Authenticated Commandr and gallery WAV uploads on four PHP versions. Shared addons2.php updated beyond alpha.30 with dcfe81ec for #274. Signed getID3 installed.",
+    "runtime_restored": "8.2.36 fpm-fcgi",
+    "site_closed": true
+  },
+  "historical_context": "candidate, environment, preflight and next_candidate_preparation describe earlier checkpoints. Use installed_candidate and final_decision for final scope."
 }
