@@ -6,19 +6,18 @@
 
 - Core audit 98891d84, Core alpha.31, Hub alpha.109 at 120fdeff. The canonical manifest SHA-256 is `3324479ba4aec40f133d4e8b0f4689674f9584d8a8229b778b116c8324280e4f`. All 101 IDs match the [coverage index](php-w15-coverage-109.md). The other 17 Core registry hooks comprise 16 exclusions and the deferred mobile SDK (#129).
 - The index totals 4,689 payload references and 2,240 recorded requests. It includes baseline and corrected runs. Direct alpha.109 installed evidence covers 101 addons. The [NuSearch replay](php-w15-nusearch-109.md) reproduced the published defect and verified the private correction.
-- The [shared inventory](php-w15-installed-31-2026-12-14.md) is the recorded post-upgrade snapshot. No new VPS inspection was performed for this decision. Of 71 registered selections, 68 matched exactly. Comcode HTML Whitelist and Data Mappr had local variations. The NuSearch indexer was held. Thirty selections were unregistered. Preserve local files and the 33 pending uploads.
+- The [shared inventory](php-w15-installed-31-2026-12-14.md) is the recorded post-upgrade snapshot. The later [#166 browser check](php-w15-profile-browser-109.md) replaced one generator file after this snapshot. Of 71 registered selections, 68 matched exactly. Comcode HTML Whitelist and Data Mappr had local variations. The NuSearch indexer was held. Thirty selections were unregistered. Preserve local files and the 33 pending uploads.
 - The [Shoutr polling response](php-w15-shout-109.md) lacked an author on alpha.31 without PHP diagnostics. The Core candidate passed privately. Include it in the next consolidated Core build and check a populated room on the shared test site. Track #204 separately.
 
 ## Remaining W15 acceptance gaps
 
-The same two workflows affect all four PHP versions. A blocked cell records incomplete coverage. No unresolved PHP diagnostic was found in the paths tested.
+One deferred workflow affects all four PHP versions. A blocked cell records incomplete coverage. No unresolved PHP diagnostic was found in the paths tested.
 
 | Workflow | Evidence | What remains |
 | --- | --- | --- |
-| Install Profile Generator #166 | [Hardened candidate](php-w15-profile-safe-109.md) and [Wizard completion on four separate destinations](php-w15-profile-wizard-109.md) | Verify browser download from a private synthetic installation. Keep shared exports paused. |
 | External Database Login #152 | [Guest fallback and simulated integration](php-w15-guest-provider-2026-12-14.md) | Owner deferred configured sign-in and session persistence until a provider is available. Retain the addon and record this path as untested. Keep #151 separate. |
 
-Reassess all four cells against the [recording rules](php-workflow-acceptance.md#recording-a-result) when these gaps are resolved or the owner explicitly changes scope. Preserve per-addon limitations. Do not convert unavailable integrations into passes.
+Reassess all four cells against the [recording rules](php-workflow-acceptance.md#recording-a-result) when this gap is resolved or the owner explicitly changes scope. Preserve per-addon limitations. Do not convert unavailable integrations into passes.
 
 ## Separate follow-ups
 

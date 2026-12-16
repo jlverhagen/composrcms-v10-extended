@@ -75,7 +75,7 @@ The [registration check](probes/w15-registrations-109.py) read the retained post
 
 - NuSearch #185 is complete for the tested PHP scope. The shared indexer remains paused under #184. The corrected candidate ran only in disposable copies.
 - External Database Login #152 passed guest fallback and simulated-provider checks. The owner deferred configured provider integration. Keep #151 separate.
-- Install Profile Generator #166 passed private review, TAR import, [Wizard completion](php-w15-profile-wizard-109.md) and persisted state checks. Browser download remains open. Keep shared exports paused.
+- Install Profile Generator #166 passed private review, TAR import, [Wizard completion](php-w15-profile-wizard-109.md) and persisted state checks. [Browser delivery passed](php-w15-profile-browser-109.md) after a single-file update. The Exact classification below describes the earlier inventory.
 - Related Members passed private viewer and cache checks. Keep #81 for package and performance follow-up. Top Posters #80 remains a functional and fixture follow-up.
 - Keep #277 separate for retained bundled archive inventory. No shared archive refresh. Preserve all 33 pending uploads and earlier fixtures.
 - Before marking W15 passed, resolve the held scope and check any remaining workflow-specific limitations against #36. Do not treat synthetic provider responses, demo coverage or separate functional follow-ups as live integration results.

@@ -34,7 +34,10 @@ for path in re.findall(r'\]\(([^)#]+)', index):
 ledger = json.loads((docs / 'php-workflow-acceptance.json').read_text())
 assert len(ledger['cases']) == 16
 w15, = [case for case in ledger['cases'] if case['id'] == 'W15']
-assert w15['acceptance_gaps'] == {'installprofile_generator':166, 'external_db_login':152}
+assert w15['acceptance_gaps'] == {'external_db_login':152}
+generator = w15['additional_reviewed_addons']['installprofile_generator']
+assert generator['issue'] == 166 and generator['status'] == 'bounded_php_and_browser_delivery_pass'
+assert (docs / generator['browser_evidence']).is_file()
 assert set(w15['acceptance_gaps']) <= ids
 related, = [r for r in batches if 'php-w15-related-109.md' in r[1]]
 assert int(related[2]) == 0 and int(related[3]) == 52 * len(w15['results'])

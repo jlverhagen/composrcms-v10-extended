@@ -15,4 +15,4 @@ The completion screen and setupwizard_completed flag agreed. The forum preferenc
 
 Run [verify-points-109.py](probes/verify-points-109.py) with the workspace root and wizard. All 52 responses were HTTP 200. The verifier compared each imported archive with the source response and checked PHP diagnostics, empty FastCGI stderr, CMS logs, database shutdown and socket removal. Only the final batch counts. The initial 8.2 harness expected an internal page identifier in the translated finish page. The final check uses the visible success message and persisted state.
 
-Browser download remains outstanding under #166. These sockets have no browser-facing URL. This evidence covers the Core candidate only. Hub alpha.109 still serves the original generator. Keep shared exports paused.
+[Browser delivery subsequently passed on the closed shared installation](php-w15-profile-browser-109.md). These sockets have no browser-facing URL. This evidence covers the Core candidate only. Hub alpha.109 still serves the original generator. The shared test used a single-file override.
