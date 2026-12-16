@@ -36,6 +36,8 @@ elif sys.argv[2:]==['community']:
     batches=[('communityb',9,40)]
 elif sys.argv[2:]==['calendar']:
     batches=[('calendarf',12,48)]
+elif sys.argv[2:]==['reports']:
+    batches=[('reports',13,11)]
 elif sys.argv[2:]==['seeds']:
     batches=[('seedsc',7,133)]
 elif sys.argv[2:]==['admin']:
@@ -69,6 +71,13 @@ for suffix,requests,count in batches:
                 assert f"delta {delta} gifts {delta}\nPASS {phase} " in (r/(phase+'.out')).read_text().replace('\n\nPASS','\nPASS')
         elif redirects:
             assert sorted(re.findall(r"^(\w+) 301 0$",log,re.M))==["audioredirect","videoredirect"]
+        if suffix=='reports':
+            for i in range(3):
+                assert f'reports {i+1}\nPASS report ' in (r/f'report{i}.out').read_text()
+            assert 'reports 3\nPASS verify ' in (r/'verify.out').read_text()
+            for phase in ('files','repeat'):
+                body=(r/(phase+'.out')).read_text()
+                assert body.count('Already downloaded URL ')==4 and body.count('Done ')==4
         if suffix=='seedsc':
             for phase in ('cold','warm'):
                 assert 'images 15 seeds 40 peer 1 other 0' in (r/(phase+'.out')).read_text()
