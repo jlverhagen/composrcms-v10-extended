@@ -76,7 +76,7 @@ function shoutbox_script($ret = false, $room_id = null, $num_messages = null)
         if ((strpos($evaluated, '[private') === false) || (($shoutbox_message != '') && (strpos($evaluated, '[private="' . $GLOBALS['FORUM_DRIVER']->get_username(get_member()) . '"]') !== false))) {
             $member_id = $GLOBALS['FORUM_DRIVER']->get_member_from_username($_message['username']);
             $member = $GLOBALS['FORUM_DRIVER']->member_profile_hyperlink($member_id, true, $_message['username']);
-            $_tpl[] = do_template('BLOCK_SIDE_SHOUTBOX_MESSAGE', array('_GUID' => 'd02eb210dc97f5337880f6767163c72e', 'USER' => $member, 'MESSAGE' => $_message['the_message'], 'TIME_RAW' => strval($_message['date_and_time']), 'TIME' => $_message['date_and_time_nice']));
+            $_tpl[] = do_template('BLOCK_SIDE_SHOUTBOX_MESSAGE', array('_GUID' => 'd02eb210dc97f5337880f6767163c72e', 'USER' => $member, 'MEMBER' => $member, 'MESSAGE' => $_message['the_message'], 'TIME_RAW' => strval($_message['date_and_time']), 'TIME' => $_message['date_and_time_nice']));
         }
     }
 
@@ -98,7 +98,15 @@ function shoutbox_script($ret = false, $room_id = null, $num_messages = null)
     } else {
         $url = get_self_url(false, (array_keys($_POST) != array('shoutbox_message')), array('room_id' => $room_id));
     }
-    $tpl = do_template('BLOCK_SIDE_SHOUTBOX', array('_GUID' => '080880eb9ebdb7fcdca1ebdae6b1b9aa', 'MESSAGES' => $tpl, 'URL' => $url));
+    $tpl = do_template('BLOCK_SIDE_SHOUTBOX', array(
+        '_GUID' => '080880eb9ebdb7fcdca1ebdae6b1b9aa',
+        'MESSAGES' => $tpl,
+        'URL' => $url,
+        'CHATROOM_ID' => strval($room_id),
+        'NUM_MESSAGES' => strval($num_messages),
+        'LAST_MESSAGE_ID' => '',
+        'BLOCK_PARAMS' => '',
+    ));
 
     if ($ret) {
         return $tpl;

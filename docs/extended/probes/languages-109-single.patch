@@ -1,0 +1,30 @@
+--- languages-109-installed.php
++++ languages-109-installed.php
+@@ -7 +7 @@
+-    $_SERVER['HTTP_HOST'] !== 'fresh.invalid' || !in_array($phase,['language_ES','language_TA','translation','transliteration','convert','seed','es','ta','es2','ta2'],true)) exit('isolation');
++    $_SERVER['HTTP_HOST'] !== 'fresh.invalid' || !in_array($phase,['language_ES','language_TA','translation','transliteration','seed','es','ta','es2','ta2'],true)) exit('isolation');
+@@ -41 +41 @@
+-    if (!in_array($phase,['convert','seed','es','ta','es2','ta2'])) {
++    if (!in_array($phase,['seed','es','ta','es2','ta2'])) {
+@@ -57,7 +57,2 @@
+-        if ($phase==='convert') {
+-            early(!multi_lang_content() && realpath(__DIR__.'/_config.php')===$dir.'/site/_config.php','disposable');
+-            require_code('database_multi_lang_conv');
+-            enable_content_translation();
+-            early(multi_lang_content(),'converted');
+-        } elseif ($phase==='seed') {
+-            early(multi_lang_content(),'initial mode');
++        if ($phase==='seed') {
++            early(!multi_lang_content(),'initial mode');
+@@ -100,2 +95,2 @@
+-            early(str_contains($body,'W15Body'.$lang),'translated page');
+-            early(!str_contains($body,'W15Body'.($lang==='ES'?'TA':'ES')),'distinct');
++            early(str_contains($body,'W15BodyES'),'shared cache');
++            early(!str_contains($body,'W15BodyTA'),'one body');
+--- languages-109-installed.py
++++ languages-109-installed.py
+@@ -62,2 +62,2 @@
+-for phase in ['convert','seed','es','ta','es2','ta2']:
+-    lang='EN' if phase in ('seed','convert') else phase[:2].upper()
++for phase in ['seed','es','ta','es2','ta2']:
++    lang='EN' if phase=='seed' else phase[:2].upper()

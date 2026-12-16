@@ -29,7 +29,32 @@ class Hook_profiles_tabs_related
     {
         require_lang('related');
 
-        return (get_cms_cpf(do_lang('RELATED_CPF'), $member_id_of) != '');
+        return $this->visible_group($member_id_of, $member_id_viewing) !== null;
+    }
+
+    /**
+     * Apply the same owner, viewer and per-member field rules as the About tab.
+     *
+     * @param  MEMBER $member Profile to check
+     * @param  MEMBER $viewer Current viewer
+     * @return ?array Visible grouping field (null: hidden or empty)
+     */
+    protected function visible_group($member, $viewer)
+    {
+        if ((get_forum_type() != 'cns') || ($viewer != get_member())) {
+            return null;
+        }
+        require_code('cns_members');
+        $privileged = has_privilege($viewer, 'view_any_profile_field');
+        $fields = cns_get_all_custom_fields_match_member($member,
+            (!$privileged && ($viewer != $member)) ? 1 : null,
+            (!$privileged && ($viewer == $member)) ? 1 : null
+        );
+        $name = do_lang('RELATED_CPF');
+        if (!isset($fields[$name]['RAW']) || ($fields[$name]['RAW'] === '')) {
+            return null;
+        }
+        return $fields[$name];
     }
 
     /**
@@ -54,9 +79,35 @@ class Hook_profiles_tabs_related
 
         require_css('cns_member_directory');
 
-        $cpf_value = get_cms_cpf(do_lang('RELATED_CPF'), $member_id_of);
-        $filter = do_lang('RELATED_CPF') . '=' . $cpf_value . ',id<>' . strval($GLOBALS['FORUM_DRIVER']->get_guest_id()) . ',id<>' . strval($member_id_of);
-        $content = do_block('main_multi_content', array('param' => 'member', 'filter' => $filter, 'no_links' => '1', 'guid' => 'module'));
+        $group = $this->visible_group($member_id_of, $member_id_viewing);
+        $content = new Tempcode();
+        if ($group !== null) {
+            $field = 'field_' . strval(intval($group['FIELD_ID']));
+            $db = $GLOBALS['FORUM_DB'];
+            if (multi_lang_content()) {
+                $type = get_fields_hook($group['TYPE']);
+                list(, , $storage) = $type->get_field_value_row_bits(array('id' => intval($group['FIELD_ID']), 'cf_default' => '', 'cf_type' => $group['TYPE']));
+                if (strpos($storage, '_trans') !== false) {
+                    $field = $db->translate_field_ref($field);
+                }
+            }
+            $matches = $db->query_select('f_member_custom_fields', array('mf_member_id'), array($field => $group['RAW']));
+            $ids = array();
+            foreach ($matches as $match) {
+                $peer = $match['mf_member_id'];
+                if (($peer == $member_id_of) || is_guest($peer)) {
+                    continue;
+                }
+                $other = $this->visible_group($peer, $member_id_viewing);
+                if (($other !== null) && ($other['FIELD_ID'] === $group['FIELD_ID']) && ($other['RAW'] === $group['RAW'])) {
+                    $ids[] = strval($peer);
+                }
+            }
+
+            // Only pass visible numeric IDs. A shared block cache cannot track changes to peer visibility.
+            $select = empty($ids) ? '-1' : implode(',', $ids);
+            $content = do_block('main_multi_content', array('param' => 'member', 'select' => $select, 'no_links' => '1', 'guid' => 'module', 'cache' => '0'));
+        }
 
         return array($title, $content, $order, '');
     }

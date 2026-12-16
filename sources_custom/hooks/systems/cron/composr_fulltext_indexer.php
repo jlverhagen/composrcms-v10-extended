@@ -29,7 +29,7 @@ class Hook_cron_composr_fulltext_indexer
     public function run()
     {
         $time = time();
-        $_last_cron_time = get_value('last_composr_fulltext_indexer_time', null, true);
+        $_last_cron_time = get_value('last_composr_fulltext_indexer_v2_time', null, true);
         $last_cron_time = ($_last_cron_time === null) ? null : intval($_last_cron_time);
 
         if (!$GLOBALS['SITE_DB']->table_exists('ft_index_commonality')) {
@@ -58,9 +58,9 @@ class Hook_cron_composr_fulltext_indexer
 
         require_code('search');
 
+        $subhook = get_param_string('limit_subhook', null);
         $hooks = find_all_hooks('modules', 'search'); // TODO: Change in v11
         foreach (array_keys($hooks) as $hook) {
-            $subhook = get_param_string('limit_subhook', null);
             if (($subhook !== null) && ($subhook !== $hook)) {
                 continue;
             }
@@ -72,8 +72,24 @@ class Hook_cron_composr_fulltext_indexer
                 $info = $ob->info(false);
                 if ($info !== null) {
                     $ob->index_for_search($last_cron_time, $total_singular_ngram_tokens, $statistics_map);
+                    if ($hook === 'cns_own_pt') {
+                        $this->prune_deleted_content($GLOBALS['FORUM_DB'], 'f_posts', 'i_post_id', 'f_pt_v2_fulltext_index');
+                    } elseif ($hook === 'cns_posts') {
+                        $this->prune_deleted_content($GLOBALS['FORUM_DB'], 'f_posts', 'i_post_id', 'f_p_v2_fulltext_index');
+                    } elseif ($hook === 'comcode_pages') {
+                        $this->prune_deleted_pages();
+                    }
+                }
+                // An empty catalogue disables search, but the last deletion still needs cleanup.
+                if (($hook === 'catalogue_entries') && $GLOBALS['SITE_DB']->table_exists('ce_v2_fulltext_index') && $GLOBALS['SITE_DB']->table_exists('catalogue_entries')) {
+                    $this->prune_deleted_content($GLOBALS['SITE_DB'], 'catalogue_entries', 'i_catalogue_entry_id', 'ce_v2_fulltext_index');
                 }
             }
+        }
+
+        // Partial runs must not advance other hooks or replace global statistics.
+        if ($subhook !== null) {
+            return;
         }
 
         // Log all ngram commonality to the database, used as part of the search ranking algorithm, and useful for manually gauging which stop words to add
@@ -99,6 +115,49 @@ class Hook_cron_composr_fulltext_indexer
             }
         }
 
-        set_value('last_composr_fulltext_indexer_time', strval($time), true);
+        set_value('last_composr_fulltext_indexer_v2_time', strval($time), true);
+    }
+
+    /**
+     * Check a bounded batch of content IDs, including deletions without edit timestamps.
+     *
+     * @param  object $db Database connection
+     * @param  ID_TEXT $source Source table
+     * @param  ID_TEXT $column Indexed content ID field
+     * @param  ID_TEXT $table Index table
+     */
+    protected function prune_deleted_content($db, $source, $column, $table)
+    {
+        $prefix = $db->get_table_prefix();
+        $key = 'nusearch_prune_' . $table;
+        $after = intval(get_value($key, '0', true));
+        $batch = $db->query('SELECT DISTINCT ' . $column . ' FROM ' . $prefix . $table . ' WHERE ' . $column . '>' . strval($after) . ' ORDER BY ' . $column, 100);
+        if (!empty($batch)) {
+            $ids = implode(',', array_map('intval', array_column($batch, $column)));
+            // Recheck existence at deletion time. Only remove derived data.
+            $db->query('DELETE FROM ' . $prefix . $table . ' WHERE ' . $column . ' IN (' . $ids . ') AND ' . $column . ' NOT IN (SELECT id FROM ' . $prefix . $source . ' WHERE id IN (' . $ids . '))');
+        }
+        set_value($key, (count($batch) == 100) ? strval($batch[99][$column]) : '0', true);
+    }
+
+    /**
+     * Keep pages with source files even when their database metadata is absent.
+     */
+    protected function prune_deleted_pages()
+    {
+        $db = $GLOBALS['SITE_DB'];
+        $table = 'cpages_v2_fulltext_index';
+        $key = 'nusearch_prune_pages';
+        $offset = intval(get_value($key, '0', true));
+        $batch = $db->query('SELECT DISTINCT i_zone_name,i_page_name,i_lang FROM ' . $db->get_table_prefix() . $table . ' ORDER BY i_zone_name,i_page_name,i_lang', 100, $offset);
+        foreach ($batch as $row) {
+            list($base, $path) = find_comcode_page($row['i_lang'], $row['i_page_name'], $row['i_zone_name']);
+            if (($path == '') || (!is_file($base . '/' . $path))) {
+                $db->query_delete($table, $row);
+            } else {
+                $offset++;
+            }
+        }
+        set_value($key, (count($batch) == 100) ? strval($offset) : '0', true);
     }
 }

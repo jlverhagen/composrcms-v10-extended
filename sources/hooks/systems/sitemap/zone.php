@@ -196,6 +196,7 @@ class Hook_sitemap_zone extends Hook_sitemap_base
         $children_orphaned = array();
 
         // Get more details from default page? (which isn't linked as a child)
+        require_code('site');
         $page_details = _request_page($zone_default_page, $zone);
         if ($page_details !== false) {
             $page_type = $page_details[0];

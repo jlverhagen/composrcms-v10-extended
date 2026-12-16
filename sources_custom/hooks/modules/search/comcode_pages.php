@@ -34,10 +34,10 @@ class Hook_search_comcode_pages extends FieldsSearchHook
             $member_id = get_member();
         }
 
-        if (!$GLOBALS['SITE_DB']->table_exists('cpages_fulltext_index')) {
-            //$GLOBALS['SITE_DB']->drop_table_if_exists('cpages_fulltext_index');
+        if (!$GLOBALS['SITE_DB']->table_exists('cpages_v2_fulltext_index')) {
+            //$GLOBALS['SITE_DB']->drop_table_if_exists('cpages_v2_fulltext_index');
 
-            $GLOBALS['SITE_DB']->create_table('cpages_fulltext_index', array(
+            $GLOBALS['SITE_DB']->create_table('cpages_v2_fulltext_index', array(
                 'i_zone_name' => '*ID_TEXT',
                 'i_page_name' => '*ID_TEXT',
 
@@ -48,15 +48,15 @@ class Hook_search_comcode_pages extends FieldsSearchHook
                 'i_occurrence_rate' => 'REAL',
             ));
 
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('cpages_fulltext_index', 'content_id');
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('cpages_fulltext_index', 'main');
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('cpages_v2_fulltext_index', 'content_id');
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('cpages_v2_fulltext_index', 'main');
 
-            $GLOBALS['SITE_DB']->create_index('cpages_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
+            $GLOBALS['SITE_DB']->create_index('cpages_v2_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
                 'i_zone_name',
                 'i_page_name',
             ));
 
-            $GLOBALS['SITE_DB']->create_index('cpages_fulltext_index', 'main', array(
+            $GLOBALS['SITE_DB']->create_index('cpages_v2_fulltext_index', 'main', array(
                 'i_lang',
                 'i_ngram',
                 'i_ac',
@@ -89,7 +89,7 @@ class Hook_search_comcode_pages extends FieldsSearchHook
     {
         $engine = new Composr_fulltext_engine();
 
-        $index_table = 'cpages_fulltext_index';
+        $index_table = 'cpages_v2_fulltext_index';
         $clean_scan = ($GLOBALS['SITE_DB']->query_select_value_if_there($index_table, 'i_ngram') === null);
 
         $has_custom_fields = ($GLOBALS['FORUM_DB']->query_select_value_if_there('catalogue_fields', 'id', array('c_name' => '_comcode_page')) !== null);
@@ -265,7 +265,7 @@ class Hook_search_comcode_pages extends FieldsSearchHook
             }
 
             $db = $GLOBALS['SITE_DB'];
-            $index_table = 'cpages_fulltext_index';
+            $index_table = 'cpages_v2_fulltext_index';
             $key_transfer_map = array('the_zone' => 'i_zone_name', 'the_page' => 'i_page_name');
             $rows = $engine->get_search_rows($db, $index_table, $db->get_table_prefix() . $table, $key_transfer_map, $where_clause, $extra_join_clause, $content, $boolean_search, $only_search_meta, $only_titles, $max, $start, $remapped_orderer, $direction);
         } else {
@@ -339,8 +339,7 @@ class Hook_search_comcode_pages extends FieldsSearchHook
                 $out[$out_i]['restricted'] = true;
             }
 
-            $out_i++;
-            $GLOBALS['TOTAL_SEARCH_RESULTS']++;
+            $out_i++; // The database search already counted these matches.
         }
 
         if (($author == '') && (!$composr_fulltext_engine)) {

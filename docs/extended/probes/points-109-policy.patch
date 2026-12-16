@@ -1,0 +1,40 @@
+--- points-109-installed.php
++++ points-109-installed.php
+@@ -7 +7 @@
+-    $_SERVER['HTTP_HOST'] !== 'fresh.invalid' || !in_array($phase,['group_points','idolisr','mentorr','register','reward','transfer','read','repeat','seed','offday','monthly','again'],true)) exit('isolation');
++    $_SERVER['HTTP_HOST'] !== 'fresh.invalid' || !in_array($phase,['group_points','idolisr','mentorr','register','reward','later','transfer','read','repeat','seed','offday','monthly','again'],true)) exit('isolation');
+@@ -41 +41 @@
+-    if (!in_array($phase,['register','reward','transfer','read','repeat','seed','offday','monthly','again'])) {
++    if (!in_array($phase,['register','reward','later','transfer','read','repeat','seed','offday','monthly','again'])) {
+@@ -78,0 +79,19 @@
++                early(!$db->table_exists('credit_purchases') && has_privilege($admin,'use_points'),'stock baseline');
++                early(in_array($group,$GLOBALS['FORUM_DRIVER']->get_members_groups($admin),true),'group member');
++                require_code('hooks/systems/symbols/POINTS_FROM_USERGROUPS');
++                $symbol=new Hook_symbol_POINTS_FROM_USERGROUPS();
++                $totals=[];
++                foreach ([13,0,13] as $value) {
++                    $db->query_update('group_points',['p_points_one_off'=>$value],['p_group_id'=>$group]);
++                    early(get_group_points()[$group]['p_points_one_off']===$value,'one off');
++                    unset($GLOBALS['TOTAL_POINTS_CACHE'][$admin]);
++                    $stock=non_overridden__total_points($admin);
++                    unset($GLOBALS['TOTAL_POINTS_CACHE'][$admin]);
++                    $totals[]=total_points($admin);
++                    early(end($totals)===$stock && $symbol->run([strval($admin)])==='0','group delta #159');
++                }
++                early(count(array_unique($totals))===1,'one off unchanged');
++                $db->query_update('f_members',['m_join_time'=>time()-8*86400],['id'=>$member]);
++            }
++            if ($phase==='later') {
++                early($GLOBALS['FORUM_DRIVER']->get_member_join_timestamp($member)<time()-7*86400,'aged account');
+@@ -80,0 +100 @@
++            if ($phase!=='reward') {
+@@ -86 +106 @@
+-            $gift=$phase==='reward'?0:3;
++            $gift=$phase==='later'?0:3;
+@@ -141,0 +162 @@
++            }
+--- points-109-installed.py
++++ points-109-installed.py
+@@ -68 +68 @@
+-for phase in ['register','reward','transfer','read','repeat','seed','offday','monthly','again']: request(phase,phase=phase)
++for phase in ['register','reward','later','transfer','read','repeat','seed','offday','monthly','again']: request(phase,phase=phase)

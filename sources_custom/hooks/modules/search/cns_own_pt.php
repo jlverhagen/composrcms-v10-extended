@@ -38,10 +38,10 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
             $member_id = get_member();
         }
 
-        if (!$GLOBALS['FORUM_DB']->table_exists('f_pposts_fulltext_index')) {
-            //$GLOBALS['FORUM_DB']->drop_table_if_exists('f_pposts_fulltext_index');
+        if (!$GLOBALS['FORUM_DB']->table_exists('f_pt_v2_fulltext_index')) {
+            //$GLOBALS['FORUM_DB']->drop_table_if_exists('f_pt_v2_fulltext_index');
 
-            $GLOBALS['FORUM_DB']->create_table('f_pposts_fulltext_index', array(
+            $GLOBALS['FORUM_DB']->create_table('f_pt_v2_fulltext_index', array(
                 'i_post_id' => '*AUTO_LINK',
                 'i_for' => '*MEMBER',
 
@@ -58,14 +58,14 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
                 'i_starter' => 'BINARY',
             ));
 
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_pposts_fulltext_index', 'content_id');
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_pposts_fulltext_index', 'main');
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_pt_v2_fulltext_index', 'content_id');
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_pt_v2_fulltext_index', 'main');
 
-            $GLOBALS['FORUM_DB']->create_index('f_pposts_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
+            $GLOBALS['FORUM_DB']->create_index('f_pt_v2_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
                 'i_post_id',
             ));
 
-            $GLOBALS['FORUM_DB']->create_index('f_pposts_fulltext_index', 'main', array(
+            $GLOBALS['FORUM_DB']->create_index('f_pt_v2_fulltext_index', 'main', array(
                 'i_lang',
                 'i_ngram',
                 'i_ac',
@@ -132,7 +132,7 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
     {
         $engine = new Composr_fulltext_engine();
 
-        $index_table = 'f_pposts_fulltext_index';
+        $index_table = 'f_pt_v2_fulltext_index';
         $clean_scan = ($GLOBALS['FORUM_DB']->query_select_value_if_there($index_table, 'i_ngram') === null);
 
         $fields_to_index = array(
@@ -161,10 +161,13 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
             foreach ($rows as $row) {
                 $content_fields = $row + array('i_starter' => ($row['t_cache_first_post_id'] == $row['id']) ? 1 : 0);
 
+                if (!$clean_scan) {
+                    $engine->delete_from_index($db, $index_table, array('i_post_id' => $row['id']));
+                }
                 foreach (($row['t_pt_from'] == $row['t_pt_to']) ? array('t_pt_from') : array('t_pt_from', 't_pt_to') as $for_field) {
                     $key_transfer_map['i_for'] = 'i_for';
                     $content_fields['i_for'] = $row[$for_field];
-                    $engine->index_for_search($db, $index_table, $content_fields, $fields_to_index, $key_transfer_map, $filter_field_transfer_map, $total_singular_ngram_tokens, $statistics_map, null, $clean_scan);
+                    $engine->index_for_search($db, $index_table, $content_fields, $fields_to_index, $key_transfer_map, $filter_field_transfer_map, $total_singular_ngram_tokens, $statistics_map, null, true);
                 }
 
                 $start_id = $row['id'];
@@ -224,7 +227,7 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
         if (can_use_composr_fulltext_engine('cns_own_pt', $content, $cutoff !== null || $author != '' || ($search_under != '-1' && $search_under != '!') || get_param_integer('option_cns_own_pt_starter', 0) == 1)) {
             // This search hook implements the Composr fast custom index, which we use where possible...
 
-            $table = 'f_posts r';
+            $table = 'f_posts r JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_topics s ON s.id=r.p_topic_id';
 
             // Calculate our where clause (search)
             $where_clause = '';
@@ -241,7 +244,9 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
                 $extra_join_clause .= 'ixxx.i_starter=1';
             }
 
-            $extra_join_clause .= ' AND ixxx.i_for=' . strval(get_member());
+            // Current participants determine access. Use just one copy of the indexed terms.
+            $where_clause .= ' AND s.t_forum_id IS NULL AND (s.t_pt_from=' . strval(get_member()) . ' OR s.t_pt_to=' . strval(get_member()) . ')';
+            $extra_join_clause .= ' AND ixxx.i_for=(SELECT MIN(pt.i_for) FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_pt_v2_fulltext_index pt WHERE pt.i_post_id=r.id)';
             $where_clause .= ' AND ';
             $where_clause .= '(p_intended_solely_for IS NULL';
             if (!is_guest()) {
@@ -256,7 +261,7 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
             $engine = new Composr_fulltext_engine();
 
             $db = $GLOBALS['FORUM_DB'];
-            $index_table = 'f_pposts_fulltext_index';
+            $index_table = 'f_pt_v2_fulltext_index';
             $key_transfer_map = array('id' => 'i_post_id');
             $rows = $engine->get_search_rows($db, $index_table, $db->get_table_prefix() . $table, $key_transfer_map, $where_clause, $extra_join_clause, $content, $boolean_search, $only_search_meta, $only_titles, $max, $start, $remapped_orderer, $direction);
         } else {

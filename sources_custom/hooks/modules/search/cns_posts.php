@@ -38,10 +38,10 @@ class Hook_search_cns_posts extends FieldsSearchHook
             $member_id = get_member();
         }
 
-        if (!$GLOBALS['FORUM_DB']->table_exists('f_posts_fulltext_index')) {
-            //$GLOBALS['FORUM_DB']->drop_table_if_exists('f_posts_fulltext_index');
+        if (!$GLOBALS['FORUM_DB']->table_exists('f_p_v2_fulltext_index')) {
+            //$GLOBALS['FORUM_DB']->drop_table_if_exists('f_p_v2_fulltext_index');
 
-            $GLOBALS['FORUM_DB']->create_table('f_posts_fulltext_index', array(
+            $GLOBALS['FORUM_DB']->create_table('f_p_v2_fulltext_index', array(
                 'i_post_id' => '*AUTO_LINK',
 
                 'i_lang' => '*LANGUAGE_NAME',
@@ -60,14 +60,14 @@ class Hook_search_cns_posts extends FieldsSearchHook
                 'i_starter' => 'BINARY',
             ));
 
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_posts_fulltext_index', 'content_id');
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_posts_fulltext_index', 'main');
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_p_v2_fulltext_index', 'content_id');
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_p_v2_fulltext_index', 'main');
 
-            $GLOBALS['FORUM_DB']->create_index('f_posts_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
+            $GLOBALS['FORUM_DB']->create_index('f_p_v2_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
                 'i_post_id',
             ));
 
-            $GLOBALS['FORUM_DB']->create_index('f_posts_fulltext_index', 'main', array(
+            $GLOBALS['FORUM_DB']->create_index('f_p_v2_fulltext_index', 'main', array(
                 'i_lang',
                 'i_ngram',
                 'i_ac',
@@ -140,7 +140,7 @@ class Hook_search_cns_posts extends FieldsSearchHook
     {
         $engine = new Composr_fulltext_engine();
 
-        $index_table = 'f_posts_fulltext_index';
+        $index_table = 'f_p_v2_fulltext_index';
         $clean_scan = ($GLOBALS['FORUM_DB']->query_select_value_if_there($index_table, 'i_ngram') === null);
 
         $has_custom_fields = ($GLOBALS['FORUM_DB']->query_select_value_if_there('catalogue_fields', 'id', array('c_name' => '_post')) !== null);
@@ -165,7 +165,7 @@ class Hook_search_cns_posts extends FieldsSearchHook
 
         // A way to force-resume where we left off, if we're debugging our way through
         if (get_value('fulltext_startup_hack', '0', true) == '1') {
-            $last_post_id = $db->query_select_value_if_there('f_posts_fulltext_index', 'MAX(i_post_id)');
+            $last_post_id = $db->query_select_value_if_there('f_p_v2_fulltext_index', 'MAX(i_post_id)');
             if ($last_post_id !== null) {
                 $_since = $db->query_select_value_if_there('f_posts', 'p_time', array('id' => $last_post_id));
                 if ($_since !== null) {
@@ -288,10 +288,10 @@ class Hook_search_cns_posts extends FieldsSearchHook
         if (can_use_composr_fulltext_engine('cns_posts', $content, $cutoff !== null || $author != '' || ($search_under != '-1' && $search_under != '!') || get_param_integer('option_cns_posts_starter', 0) == 1)) {
             // This search hook implements the Composr fast custom index, which we use where possible...
 
-            $table = 'f_posts r';
+            $table = 'f_posts r JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_topics s ON s.id=r.p_topic_id';
 
             // Calculate our where clause (search)
-            $where_clause = '';
+            $where_clause = ' AND s.t_forum_id IS NOT NULL';
             $extra_join_clause = '';
             $sq = build_search_submitter_clauses('ixxx.i_poster_id', $author_id, $author);
             if ($sq === null) {
@@ -333,7 +333,7 @@ class Hook_search_cns_posts extends FieldsSearchHook
                     if ($i != 0) {
                         $extra_join_clause .= ' OR ';
                     }
-                    $extra_join_clause .= 'ixxx.i_forum_id=' . strval(intval($cat));
+                    $extra_join_clause .= 's.t_forum_id=' . strval(intval($cat));
                 }
                 $extra_join_clause .= ')';
             }
@@ -359,9 +359,9 @@ class Hook_search_cns_posts extends FieldsSearchHook
             }
 
             $db = $GLOBALS['FORUM_DB'];
-            $index_table = 'f_posts_fulltext_index';
+            $index_table = 'f_p_v2_fulltext_index';
             $key_transfer_map = array('id' => 'i_post_id');
-            $index_permissions_field = 'i_forum_id';
+            $index_permissions_field = 's.t_forum_id';
             $rows = $engine->get_search_rows($db, $index_table, $db->get_table_prefix() . $table, $key_transfer_map, $where_clause, $extra_join_clause, $content, $boolean_search, $only_search_meta, $only_titles, $max, $start, $remapped_orderer, $direction, $permissions_module, $index_permissions_field);
         } else {
             $table = 'f_posts r JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_topics s ON r.p_topic_id=s.id';
