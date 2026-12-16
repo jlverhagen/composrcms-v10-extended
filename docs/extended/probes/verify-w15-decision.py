@@ -26,8 +26,8 @@ assert Counter(r[4] for r in rows) == {'Exact':68, 'Local':2, 'Held':1, 'Unregis
 assert [r[1] for r in rows if not r[5].startswith('[alpha.109]')] == []
 batches = [line.split('|') for line in index.split('**Total**')[0].splitlines() if line.startswith('| [')]
 assert sum(int(r[2]) for r in batches) == 101
-assert sum(int(r[3].replace(',', '')) for r in batches) == 2136
-assert '| **Total** | **101** | **2,136** |' in index
+assert sum(int(r[3].replace(',', '')) for r in batches) == 2188
+assert '| **Total** | **101** | **2,188** |' in index
 for path in re.findall(r'\]\(([^)#]+)', index):
     if not path.startswith('https://'):
         assert (docs / path).is_file(), path
@@ -38,6 +38,8 @@ assert w15['acceptance_gaps'] == {'installprofile_generator':166, 'external_db_l
 assert set(w15['acceptance_gaps']) <= ids
 related, = [r for r in batches if 'php-w15-related-109.md' in r[1]]
 assert int(related[2]) == 0 and int(related[3]) == 52 * len(w15['results'])
+profile, = [r for r in batches if 'php-w15-profile-safe-109.md' in r[1]]
+assert int(profile[2]) == 0 and int(profile[3]) == 13 * len(w15['results'])
 nu = w15['additional_reviewed_addons']['nusearch']
 assert nu['issue'] == 185 and nu['functional_followup'] == 184
 replay = nu['installed_replay']
@@ -48,6 +50,7 @@ nu_batch, = [r for r in batches if replay['evidence'] in r[1]]
 assert len(w15['results']) * sum(runs.values()) == replay['requests_including_baselines'] == int(nu_batch[3])
 for version, result in w15['results'].items():
     prefix = 'points31-' + version.replace('.', '') + '-'
+    assert prefix + 'safeprof4' in result['fixture_ids']
     assert prefix + 'rel5' in result['fixture_ids']
     assert all(prefix + suffix in result['fixture_ids'] for suffix in runs)
 for case in ledger['cases']:
@@ -57,4 +60,4 @@ for case in ledger['cases']:
             assert result['status'] == 'blocked' and (docs / result['evidence']).is_file()
         else:
             assert result['status'] == 'pass'
-print('118 hooks, 101 selected, 101 direct replays, 2136 requests, 60 passes and 4 blocked')
+print('118 hooks, 101 selected, 101 direct replays, 2188 requests, 60 passes and 4 blocked')

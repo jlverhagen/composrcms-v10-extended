@@ -49,7 +49,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Remaining installed checks and NuSearch comparison](php-w15-lastnine-109.md) | 9 | 72 |
 | [NuSearch baseline and candidate](php-w15-nusearch-109.md) | 1 | 232 |
 | [Related Members candidate replay](php-w15-related-109.md) | 0 | 208 |
-| **Total** | **101** | **2,136** |
+| [Install Profile Generator candidate](php-w15-profile-safe-109.md) | 0 | 52 |
+| **Total** | **101** | **2,188** |
 
 ## Published replays
 
@@ -73,7 +74,7 @@ The [registration check](probes/w15-registrations-109.py) read the retained post
 
 - NuSearch #185 is complete for the tested PHP scope. The shared indexer remains paused under #184. The corrected candidate ran only in disposable copies.
 - External Database Login #152 passed guest fallback and simulated-provider checks. The owner deferred configured provider integration. Keep #151 separate.
-- Install Profile Generator #166 produced private archives and parsed hooks. Keep shared exports on hold for #165. No profile application or browser export acceptance.
+- Install Profile Generator #166 passed private review, TAR import, Wizard selection and direct hook application. Browser download and full Wizard completion remain open. Keep shared exports paused.
 - Related Members passed private viewer and cache checks. Keep #81 for package and performance follow-up. Top Posters #80 remains a functional and fixture follow-up.
 - Keep #277 separate for retained bundled archive inventory. No shared archive refresh. Preserve all 33 pending uploads and earlier fixtures.
 - Before marking W15 passed, resolve the held scope and check any remaining workflow-specific limitations against #36. Do not treat synthetic provider responses, demo coverage or separate functional follow-ups as live integration results.
@@ -133,7 +134,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `idolisr` | 7 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | Gift and ranking, [Earlier](php-w15-idolisr-installed-2026-12-08.json) |
 | `image_slider` | 13 | Same | Unregistered | [alpha.109](#published-replays) |  |
 | `image_syndication` | 39 | Same | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
-| `installprofile_generator` | 3 | Same | Exact | [alpha.109](php-w15-admin-109.md) | Private only #165/#166, [Earlier](php-w15-native-profile-2026-12-14.md) |
+| `installprofile_generator` | 3 | Same | Exact | [alpha.109](php-w15-admin-109.md) | [Private candidate #165/#166](php-w15-profile-safe-109.md), [Earlier](php-w15-native-profile-2026-12-14.md) |
 | `iotds` | 31 | Same | Exact | [alpha.109](php-w15-images-109.md) | Current and random blocks, [Earlier](php-w15-status-2026-12-13.md) |
 | `jestr` | 13 | Same | Exact | [alpha.109](php-w15-community-109.md) | Request-local filters, [Earlier](php-w15-jestr-installed-2026-12-08.json) |
 | `language_ES` | 131 | Same | Exact | [alpha.109](php-w15-languages-109.md) | Page cache #170, [Earlier](php-w15-language-packs-installed-2026-12-08.json) |
