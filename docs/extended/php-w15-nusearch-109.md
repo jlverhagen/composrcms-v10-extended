@@ -53,3 +53,13 @@ Four fresh copies passed eight requests each (32 additional requests, excluding 
 These 96 result checks used direct hook calls, fixture database writes and simulated viewer IDs. They do not cover signed-in browser sessions, participant reassignment, large installations or other content types. The shared indexer stays paused. Next check public forum, catalogue and page results and content updates.
 
 Run `sh nusearch-viewer-fixture.sh NEW_PRIVATE_DIRECTORY` from the probes directory with the same isolated setup and suffix `nuview4`. After shutdown run `python3.11 verify-points-109.py "$W" nuviews`.
+
+## Forum, catalogue and Comcode page results
+
+The PHP 8.2 pilot counted one page twice, returned the same catalogue entry twice and left derived rows after deleting pages and entries. The page hook now uses the database total. The engine stores one checksum per resource, language and viewer key, with context 4 for terms shared by title and metadata. Rebuild any earlier experimental v2 indexes before use. Catalogue cleanup checks up to 100 IDs per run even after the last entry disappears. Page cleanup checks up to 100 indexed zone, page and language combinations against their source files.
+
+Four disposable copies each passed seven requests. Each exercised two terms across creation, editing and deletion with synthetic administrator, guest and member identities. The guest catalogue hook was unavailable on this profile. The administrator saw one match per item. The member gained forum and catalogue matches after group grants. All three saw the public page. Exact IDs and totals passed, including separate title and metadata filters on the catalogue. All three deleted items had zero remaining index rows. Deleting the final catalogue control also emptied its index.
+
+The final private-topic regression added eight requests per version. These two batches contribute 60 requests excluding pilots. They use direct calls and synthetic records. Still test revocation, moved content and participant changes before any shared replay. No browser, production migration or load acceptance is claimed.
+
+From the probes directory generate separate private fixtures using `sh nusearch-public-fixture.sh NEW_DIRECTORY` for suffix `nupublic4` and `sh nusearch-viewer-fixture.sh SECOND_DIRECTORY` for `nuregress4`. Use the isolated setup above. After shutdown run `python3.11 verify-points-109.py "$W" nupublic`.

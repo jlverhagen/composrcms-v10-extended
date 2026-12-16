@@ -339,8 +339,7 @@ class Hook_search_comcode_pages extends FieldsSearchHook
                 $out[$out_i]['restricted'] = true;
             }
 
-            $out_i++;
-            $GLOBALS['TOTAL_SEARCH_RESULTS']++;
+            $out_i++; // The database search already counted these matches.
         }
 
         if (($author == '') && (!$composr_fulltext_engine)) {

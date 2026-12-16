@@ -76,6 +76,7 @@ function init__search()
 
     define('APPEARANCE_CONTEXT_title', 1);
     define('APPEARANCE_CONTEXT_meta', 2);
+    define('APPEARANCE_CONTEXT_title_meta', 4);
     define('APPEARANCE_CONTEXT_body', 3); // Nothing will be indexed in here that is indexed in one of the above, to avoid duplicated content records when doing non-appearance-filtered searches
 }
 
@@ -328,7 +329,7 @@ class Composr_fulltext_engine
                 $join_condition .= str_replace('ixxx.', 'i' . strval($i) . '.', $extra_join_clause);
                 $join_condition .= ' AND ' . db_string_equal_to('i' . strval($i) . '.i_lang', $lang);
                 if ($appearance_context !== null) {
-                    $join_condition .= ' AND i_ac=' . strval($appearance_context);
+                    $join_condition .= ' AND (i' . strval($i) . '.i_ac=' . strval($appearance_context) . ' OR i' . strval($i) . '.i_ac=' . strval(APPEARANCE_CONTEXT_title_meta) . ')';
                 }
 
                 if (($i == 0) || (!$use_imprecise_ordering) || ($set_type == 'fuzzy_and')) {
@@ -580,6 +581,7 @@ class Composr_fulltext_engine
             }
 
             $ngrams_for = array();
+            $pending = array();
             foreach (array(APPEARANCE_CONTEXT_title, APPEARANCE_CONTEXT_meta, APPEARANCE_CONTEXT_body) as $appearance_context) {
                 $_fields_to_index = array();
                 foreach ($fields_to_index as $field => $_appearance_context) {
@@ -594,7 +596,14 @@ class Composr_fulltext_engine
                     $ngrams_exclude = array();
                 }
 
-                $ngrams_for[$appearance_context] = $this->index_for_search__lang__appearance_context($db, $lang, $index_table, $content_fields, $appearance_context, $_fields_to_index, $key_map, $filter_field_transfer_map, $ngrams_exclude, $total_singular_ngram_tokens, $statistics_map);
+                $ngrams_for[$appearance_context] = $this->index_for_search__lang__appearance_context($db, $lang, $index_table, $content_fields, $appearance_context, $_fields_to_index, $key_map, $filter_field_transfer_map, $ngrams_exclude, $pending, $total_singular_ngram_tokens, $statistics_map);
+            }
+            if (!empty($pending)) {
+                $insert = array();
+                foreach (reset($pending) as $field => $value) {
+                    $insert[$field] = array_column($pending, $field);
+                }
+                $db->query_insert($index_table, $insert);
             }
         }
     }
@@ -611,11 +620,12 @@ class Composr_fulltext_engine
      * @param  array $key_map A map of keys for the index
      * @param  array $filter_field_transfer_map A map between content field keys to index field keys, so we can fill out some of the filtering that goes inside the index
      * @param  ?array $ngrams_exclude A list of ngrams to explicitly exclude (used internally to stop repetitions across multiple APPEARANCE_CONTEXTs, ultimately required to stop row repetition in output) (null: none)
+     * @param  array $pending Rows by checksum for this resource and language
      * @param  ?integer $total_singular_ngram_tokens Maintain a count of singular ngrams (typically words) in here (null: do not maintain)
      * @param  ?array $statistics_map Write into this map of singular ngram (typically, words) to number of occurrences (null: do not maintain a map)
      * @return array Map between ngrams and number of occurrences
      */
-    protected function index_for_search__lang__appearance_context($db, $lang, $index_table, $content_fields, $appearance_context, $fields_to_index, $key_map, $filter_field_transfer_map, $ngrams_exclude, &$total_singular_ngram_tokens = null, &$statistics_map = null)
+    protected function index_for_search__lang__appearance_context($db, $lang, $index_table, $content_fields, $appearance_context, $fields_to_index, $key_map, $filter_field_transfer_map, $ngrams_exclude, &$pending, &$total_singular_ngram_tokens = null, &$statistics_map = null)
     {
         $combined_text = '';
         foreach ($fields_to_index as $field) {
@@ -635,7 +645,6 @@ class Composr_fulltext_engine
         foreach ($filter_field_transfer_map as $content_table_field => $index_table_field) {
             $fields[$index_table_field] = $content_fields[$content_table_field];
         }
-        $insert_arr = array();
         $ngrams_crc = array();
         foreach ($ngrams as $ngram => $count) {
             $crc = $this->crc($ngram);
@@ -654,19 +663,12 @@ class Composr_fulltext_engine
                 'i_occurrence_rate' => floatval($count) / floatval($count_for_occurrence),
             ) + $fields;
 
-            // We are bulk-inserting, for speed
-            if (empty($insert_arr)) {
-                foreach ($fields_for_ngram as $key => $val) {
-                    $insert_arr[$key] = array();
-                }
+            // Process title before metadata and body. Preserve both filters without duplicate joins.
+            if (!isset($pending[$crc])) {
+                $pending[$crc] = $fields_for_ngram;
+            } elseif ($appearance_context == APPEARANCE_CONTEXT_meta) {
+                $pending[$crc]['i_ac'] = APPEARANCE_CONTEXT_title_meta;
             }
-            foreach ($fields_for_ngram as $key => $val) {
-                $insert_arr[$key][] = $val;
-            }
-        }
-
-        if (!empty($insert_arr)) {
-            $db->query_insert($index_table, $insert_arr);
         }
 
         return $ngrams;

@@ -73,10 +73,16 @@ class Hook_cron_composr_fulltext_indexer
                 if ($info !== null) {
                     $ob->index_for_search($last_cron_time, $total_singular_ngram_tokens, $statistics_map);
                     if ($hook === 'cns_own_pt') {
-                        $this->prune_deleted_posts('f_pt_v2_fulltext_index');
+                        $this->prune_deleted_content($GLOBALS['FORUM_DB'], 'f_posts', 'i_post_id', 'f_pt_v2_fulltext_index');
                     } elseif ($hook === 'cns_posts') {
-                        $this->prune_deleted_posts('f_p_v2_fulltext_index');
+                        $this->prune_deleted_content($GLOBALS['FORUM_DB'], 'f_posts', 'i_post_id', 'f_p_v2_fulltext_index');
+                    } elseif ($hook === 'comcode_pages') {
+                        $this->prune_deleted_pages();
                     }
+                }
+                // An empty catalogue disables search, but the last deletion still needs cleanup.
+                if (($hook === 'catalogue_entries') && $GLOBALS['SITE_DB']->table_exists('ce_v2_fulltext_index') && $GLOBALS['SITE_DB']->table_exists('catalogue_entries')) {
+                    $this->prune_deleted_content($GLOBALS['SITE_DB'], 'catalogue_entries', 'i_catalogue_entry_id', 'ce_v2_fulltext_index');
                 }
             }
         }
@@ -113,22 +119,45 @@ class Hook_cron_composr_fulltext_indexer
     }
 
     /**
-     * Check a bounded batch of indexed posts, including deletions without edit timestamps.
+     * Check a bounded batch of content IDs, including deletions without edit timestamps.
      *
-     * @param  ID_TEXT $table Post index table
+     * @param  object $db Database connection
+     * @param  ID_TEXT $source Source table
+     * @param  ID_TEXT $column Indexed content ID field
+     * @param  ID_TEXT $table Index table
      */
-    protected function prune_deleted_posts($table)
+    protected function prune_deleted_content($db, $source, $column, $table)
     {
-        $db = $GLOBALS['FORUM_DB'];
         $prefix = $db->get_table_prefix();
         $key = 'nusearch_prune_' . $table;
         $after = intval(get_value($key, '0', true));
-        $batch = $db->query('SELECT DISTINCT i_post_id FROM ' . $prefix . $table . ' WHERE i_post_id>' . strval($after) . ' ORDER BY i_post_id', 100);
+        $batch = $db->query('SELECT DISTINCT ' . $column . ' FROM ' . $prefix . $table . ' WHERE ' . $column . '>' . strval($after) . ' ORDER BY ' . $column, 100);
         if (!empty($batch)) {
-            $ids = implode(',', array_map('intval', array_column($batch, 'i_post_id')));
+            $ids = implode(',', array_map('intval', array_column($batch, $column)));
             // Recheck existence at deletion time. Only remove derived data.
-            $db->query('DELETE FROM ' . $prefix . $table . ' WHERE i_post_id IN (' . $ids . ') AND i_post_id NOT IN (SELECT id FROM ' . $prefix . 'f_posts WHERE id IN (' . $ids . '))');
+            $db->query('DELETE FROM ' . $prefix . $table . ' WHERE ' . $column . ' IN (' . $ids . ') AND ' . $column . ' NOT IN (SELECT id FROM ' . $prefix . $source . ' WHERE id IN (' . $ids . '))');
         }
-        set_value($key, (count($batch) == 100) ? strval($batch[99]['i_post_id']) : '0', true);
+        set_value($key, (count($batch) == 100) ? strval($batch[99][$column]) : '0', true);
+    }
+
+    /**
+     * Keep pages with source files even when their database metadata is absent.
+     */
+    protected function prune_deleted_pages()
+    {
+        $db = $GLOBALS['SITE_DB'];
+        $table = 'cpages_v2_fulltext_index';
+        $key = 'nusearch_prune_pages';
+        $offset = intval(get_value($key, '0', true));
+        $batch = $db->query('SELECT DISTINCT i_zone_name,i_page_name,i_lang FROM ' . $db->get_table_prefix() . $table . ' ORDER BY i_zone_name,i_page_name,i_lang', 100, $offset);
+        foreach ($batch as $row) {
+            list($base, $path) = find_comcode_page($row['i_lang'], $row['i_page_name'], $row['i_zone_name']);
+            if (($path == '') || (!is_file($base . '/' . $path))) {
+                $db->query_delete($table, $row);
+            } else {
+                $offset++;
+            }
+        }
+        set_value($key, (count($batch) == 100) ? strval($offset) : '0', true);
     }
 }

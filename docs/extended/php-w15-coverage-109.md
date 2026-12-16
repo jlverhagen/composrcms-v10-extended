@@ -47,8 +47,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Tester, Testing Platform and Theme Debug](php-w15-devtools-109.md) | 3 | 148 |
 | [Twitter Support, Under18s, User Simple CSV Sync and WebDAV](php-w15-syncdav-109.md) | 4 | 56 |
 | [Remaining installed checks and NuSearch comparison](php-w15-lastnine-109.md) | 9 | 72 |
-| [NuSearch baseline and candidate](php-w15-nusearch-109.md) | 1 | 68 |
-| **Total** | **101** | **1,764** |
+| [NuSearch baseline and candidate](php-w15-nusearch-109.md) | 1 | 128 |
+| **Total** | **101** | **1,824** |
 
 ## Published replays
 
