@@ -805,8 +805,60 @@ function upgrade_script()
 }
 
 /**
+ * Identify historical bundled files that may predate the installed integrity list.
+ * Hashes are from tag 10.0.52, normalizing CRLF only.
+ *
+ * @param  PATH $registry Incoming bundled registry
+ * @param  PATH $path Archived member
+ * @param  string $bytes Archived contents
+ * @return boolean Whether this is a known original
+ */
+function upgrade_is_legacy_member($registry, $path, $bytes)
+{
+    static $originals = array(
+        'tickets' => array('sources/tickets.php' => 'b54df538df647797892b857b299242aca02ab25053bd316176bb6583b0f1770b'),
+        'recommend' => array('pages/modules/recommend.php' => '5ed22daf748baee89fa34b30348c10233ae5cd7df5c9c9bc9c2c81ad80ccb540'),
+        'failover' => array('data/failover_script.php' => '81674d8a552f252a57d1bd03ea9e680d08af9103178aa59c5f37c6a12e0c2f29'),
+        'installer' => array('themes/default/templates/INSTALLER_STEP_2.tpl' => 'dc14687aad92289f7aaaeca596131eda993714ef0f90714ca0088799ee6147ef'),
+    );
+    $expected = $originals[basename($registry, '.php')][$path] ?? null;
+    return ($expected !== null) && (hash('sha256', str_replace("\r\n", "\n", $bytes)) === $expected);
+}
+
+/**
+ * Match only the incomplete 10.0.52 Supermember Directory payload observed in #277.
+ * Do not infer other missing files from a new registry.
+ *
+ * @param  array $old Open retained archive
+ * @param  array $paths Original member names
+ * @return boolean Whether the eight surviving members match the known stock set
+ */
+function upgrade_is_incomplete_supermember_archive(&$old, $paths)
+{
+    if (count($paths) !== 9) { // Eight files plus addon.inf
+        return false;
+    }
+    sort($paths, SORT_STRING);
+    $fingerprint = hash_init('sha256');
+    foreach ($paths as $path) {
+        $member = tar_get_file($old, $path, true);
+        if (($member === null) || (strlen($member['data']) !== $member['size'])) {
+            return false;
+        }
+        if ($path === 'addon.inf') {
+            if (!preg_match('#^name="supermember_directory"\r?$#m', $member['data'])) {
+                return false;
+            }
+            continue;
+        }
+        hash_update($fingerprint, $path . "\0" . hash('sha256', str_replace("\r\n", "\n", $member['data']), true));
+    }
+    return hash_final($fingerprint) === '2e3957eb87184063af14036f23e574a9ca6f1b0371918e5ecfdfc496a80ddbc8';
+}
+
+/**
  * Refresh existing stock members of a bundled, uninstalled addon without scheduling live extraction.
- * Preserve the original member set, including addon.inf and any extra local files.
+ * Preserve metadata and extra files. Only restore the known incomplete Supermembers payload.
  *
  * @param  array $upgrade_resource Open upgrade TAR
  * @param  PATH $archive Local addon TAR
@@ -848,17 +900,28 @@ function upgrade_retained_addon(&$upgrade_resource, $archive, $registry, $files,
                 continue;
             }
 
-            // Match the pre-upgrade CMS inventory. Tickets may already be several upgrades behind (#277).
             $crc = sprintf('%u', crc32(preg_replace('#[\r\n\t ]#', '', $bytes)));
-            $known_tickets = ($registry === 'sources/hooks/systems/addon_registry/tickets.php') && ($path === 'sources/tickets.php') && (hash('sha256', str_replace("\r\n", "\n", $bytes)) === 'b54df538df647797892b857b299242aca02ab25053bd316176bb6583b0f1770b');
-            if (!$known_tickets && ($crc !== ($inventory[$path][0] ?? null))) {
+            if (($crc !== ($inventory[$path][0] ?? null)) && !upgrade_is_legacy_member($registry, $path, $bytes)) {
                 continue;
             }
             // Keep offsets from the old archive; incoming member order may be different.
             $changes[$offset] = $incoming;
             echo do_lang('U_PACKING_MESSAGE', escape_html($path)) . '<br />';
         }
-        if ($dry_run || empty($changes)) {
+        $missing = 'collaboration/pages/modules/supermembers.php';
+        $addition = null;
+        if (($registry === 'sources/hooks/systems/addon_registry/supermember_directory.php') &&
+            in_array($missing, $files, true) && !in_array($missing, $paths, true) &&
+            upgrade_is_incomplete_supermember_archive($old, $paths)) {
+            $addition = tar_get_file($upgrade_resource, $missing);
+            if ($addition !== null) {
+                if (strlen($addition['data']) !== $addition['size']) {
+                    return;
+                }
+                echo do_lang('U_PACKING_MESSAGE', escape_html($missing)) . '<br />';
+            }
+        }
+        if ($dry_run || (empty($changes) && ($addition === null))) {
             return;
         }
 
@@ -871,13 +934,26 @@ function upgrade_retained_addon(&$upgrade_resource, $archive, $registry, $files,
         if (($temp === false) || (dirname($temp) !== realpath(dirname($archive)))) {
             intelligent_write_error($archive);
         }
-        $out = fopen($temp, 'wb');
+        if ($addition !== null) {
+            // Write the new member first, then copy the old stream at its exact end.
+            $prefix = tar_open($temp, 'wb');
+            try {
+                tar_add_file($prefix, $missing, $addition['data'], $addition['mode'], $addition['mtime']);
+            } finally {
+                tar_close($prefix);
+            }
+            array_unshift($paths, $missing);
+        }
+        $out = fopen($temp, 'r+b');
         if ($out === false) {
             intelligent_write_error($temp);
         }
         $in = $old['myfile'];
         rewind($in);
         try {
+            if (($addition !== null) && (fseek($out, $prefix['end']) !== 0)) {
+                intelligent_write_error($temp);
+            }
             foreach ($changes as $offset => $incoming) {
                 $length = $offset - ftell($in);
                 if (($length < 0) || (stream_copy_to_stream($in, $out, $length) !== $length)) {
@@ -907,6 +983,9 @@ function upgrade_retained_addon(&$upgrade_resource, $archive, $registry, $files,
         try {
             $directory = tar_get_directory($check, true);
             if (($directory === null) || (array_column($directory, 'path') !== $paths)) {
+                intelligent_write_error($temp);
+            }
+            if (($addition !== null) && (tar_get_file($check, $missing, true)['data'] !== $addition['data'])) {
                 intelligent_write_error($temp);
             }
             foreach ($changes as $offset => $incoming) {
