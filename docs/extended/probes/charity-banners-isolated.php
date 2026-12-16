@@ -19,7 +19,17 @@ function show_banner(...$args){$GLOBALS['shown'][]=$args;return new Tempcode('Ba
 function do_template($name,$params){$GLOBALS['templates'][]=array($name,$params);return new Tempcode($name);}
 class Tempcode{public $text;public function __construct($text=''){$this->text=$text;}public function attach($tpl){$this->text.=$tpl->text;}}
 class CharityFixtureForum{public function get_guest_id(){return 1;}}
+function get_custom_file_base(){return $GLOBALS['root'];}
+function get_translated_text($value){return $value;}
 class CharityFixtureDatabase{
+ public function query_select($table,$fields,$where,$order,$max){return array($this->rows[$table][$where['name']]);}
+ public function query_update($table,$set,$where){
+    $row=$this->rows[$table][$where['name']];
+    ksort($row); ksort($where);
+    check(array_intersect_key($row,$where)===$where && array_keys($set)===array('img_url'),'guarded image-only update');
+    $this->rows[$table][$where['name']]=$set+$row;
+    $this->writes[]=array($table,$set);
+ }
  public $rows=array();public $writes=array();public $selected=array();
  public function query_select_value_if_there($table,$field,$where){$key=$where['id']??$where['name'];return isset($this->rows[$table][$key])?$key:null;}
  public function query_insert($table,$row){$key=$row['id']??$row['name'];$this->rows[$table][$key]=$row;$this->writes[]=array($table,$row);}
@@ -35,14 +45,31 @@ check(count($files)===24,'24 payloads');
 foreach($files as $file){check(is_file($root.'/'.$file),'payload exists');}
 check($r->get_version()===10.0 && $r->get_chmod_array()===array(),'registry metadata');
 check($r->get_dependencies()['requires']===array('Conversr','banners'),'dependencies');
-$b=new Block_main_buttons();check($b->info()['parameters']===array('param','extra','max'),'block metadata');
+$b=new Block_main_buttons();check($b->info()['parameters']===array('param','extra','max','height','title'),'block metadata');
 check($b->caching_environment()['ttl']===60*24*7,'default cache TTL as implemented');
 $GLOBALS['long_cache']=true;check($b->caching_environment()['ttl']===60*60*24*365*5,'configured cache TTL');$GLOBALS['long_cache']=false;
 $b->install();check(count($db->rows['banner_types'])===1 && count($db->rows['banners'])===17,'seed type and17 banners');
 check($db->rows['banner_types']['buttons']['t_image_width']===120 && $db->rows['banner_types']['buttons']['t_image_height']===60,'seed dimensions');
 check(count($db->writes)===18 && count($GLOBALS['logs'])===18 && count($GLOBALS['decaches'])===34,'captured seed effects');
 $b->install();check(count($db->writes)===18 && count($GLOBALS['logs'])===18,'repeat install unchanged');
-foreach($db->rows['banners'] as $row){check($row['validated']===1 && $row['submitter']===1 && is_int($row['add_date']),'seed defaults');if(!is_file($root.'/'.$row['img_url'])){check($row['img_url']==='data_custom/images/causes/gnu.gif' && is_file($root.'/data_custom/images/causes/GNU.gif'),'known GNU asset case mismatch');$known_missing_seed_images[]=$row['img_url'];}else{check(true,'seed image exists');}}
+foreach($db->rows['banners'] as $row){
+    check($row['validated']===1 && $row['submitter']===1 && is_int($row['add_date']),'seed defaults');
+    check(is_file($root.'/'.$row['img_url']),'seed file exists');
+}
+$fresh=$db->rows['banners']['gnu'];
+$old=$fresh;
+$old['img_url']='data_custom/images/causes/gnu.gif';
+$old['hits_to']=17;
+foreach(array('site_url'=>'custom','caption'=>'Different','img_url'=>'mine.gif','submitter'=>3,'validated'=>0,'edit_date'=>123,'b_type'=>'other','b_title_text'=>'Custom') as $key=>$value){
+    $custom=array($key=>$value)+$old;
+    $db->rows['banners']['gnu']=$custom;
+    $b->install(2);
+    check($db->rows['banners']['gnu']===$custom,'custom '.$key);
+}
+$db->rows['banners']['gnu']=$old;
+$b->install(2);
+$b->install(2);
+check(count($db->writes)===19 && $db->rows['banners']['gnu']==(array('hits_to'=>17)+$fresh),'repair once');
 foreach(array(false,true) as $unvalidated){
  $GLOBALS['unvalidated']=$unvalidated;$name=$unvalidated?'fixture-validated-policy':'fixture-forced-validation';
  add_banner_quiet($name,'fixture.gif','Fixture','Fixture', 'nonnumeric','https://example.invalid','nonnumeric','',0,null,null,0,'buttons',123);
@@ -64,6 +91,11 @@ foreach(array(0,1,3) as $count){foreach(array('','side') as $extra){foreach(arra
 }}}
 $db->selected=array();$GLOBALS['shown']=array();$GLOBALS['templates']=array();$b->run(array());
 $last=end($GLOBALS['templates']);check($last[1]['TITLE']==='I support' && $last[1]['SET_HEIGHT']==='' && $last[1]['TYPE']==='','missing options defaults');
+foreach(array('1.5rem'=>true,'50%'=>true,'auto'=>true,'100%'=>false,'no units'=>false,'100px;'=>false,'12px"'=>false) as $height=>$valid){
+    $b->run(array('height'=>$height));
+    $last=end($GLOBALS['templates']);
+    check(($last[1]['SET_HEIGHT']!=='')===$valid,'dimension '.$height);
+}
 $images=0;
 foreach($files as $file){if(substr(strtolower($file),-4)!=='.gif'){continue;}
  $bytes=file_get_contents($root.'/'.$file);$size=getimagesizefromstring($bytes);check($size!==false && $size[2]===IMAGETYPE_GIF,'GIF metadata');

@@ -30,9 +30,9 @@ class Block_main_buttons
         $info['organisation'] = 'ocProducts';
         $info['hacked_by'] = null;
         $info['hack_version'] = null;
-        $info['version'] = 2;
+        $info['version'] = 3;
         $info['locked'] = false;
-        $info['parameters'] = array('param', 'extra', 'max');
+        $info['parameters'] = array('param', 'extra', 'max', 'height', 'title');
         return $info;
     }
 
@@ -44,7 +44,7 @@ class Block_main_buttons
     public function caching_environment()
     {
         $info = array();
-        $info['cache_on'] = 'array(array_key_exists(\'param\',$map)?$map[\'param\']:\'\',array_key_exists(\'extra\',$map)?$map[\'extra\']:\'\',array_key_exists(\'max\',$map)?intval($map[\'max\']):100)';
+        $info['cache_on'] = 'array(array_key_exists(\'param\',$map)?$map[\'param\']:\'\',array_key_exists(\'extra\',$map)?$map[\'extra\']:\'\',array_key_exists(\'max\',$map)?intval($map[\'max\']):100,isset($map[\'height\'])?$map[\'height\']:\'100%\',isset($map[\'title\'])?$map[\'title\']:\'I support\')';
         $info['ttl'] = (get_value('no_block_timeout') === '1') ? 60 * 60 * 24 * 365 * 5/*5 year timeout*/ : 60 * 24 * 7;
         return $info;
     }
@@ -57,6 +57,37 @@ class Block_main_buttons
      */
     public function install($upgrade_from = null, $upgrade_from_hack = null)
     {
+        if (($upgrade_from !== null) && ($upgrade_from >= 2)) {
+            // Only correct the unedited stock seed. Leave a local lowercase asset alone.
+            $old_path = 'data_custom/images/causes/gnu.gif';
+            $new_path = 'data_custom/images/causes/GNU.gif';
+            $base = get_custom_file_base() . '/';
+            if (!is_file($base . $old_path) && is_file($base . $new_path)) {
+                $db = $GLOBALS['SITE_DB'];
+                $rows = $db->query_select('banners', array('*'), array('name' => 'gnu'), '', 1);
+                if (isset($rows[0])) {
+                    $row = $rows[0];
+                    $stock = array(
+                        'name' => 'gnu', 'b_type' => 'buttons', 'img_url' => $old_path,
+                        'site_url' => 'http://www.gnu.org/', 'b_title_text' => 'GNU',
+                        'submitter' => $GLOBALS['FORUM_DRIVER']->get_guest_id(),
+                        'validated' => 1, 'edit_date' => null, 'expiry_date' => null,
+                        'b_direct_code' => '', 'notes' => '', 'the_type' => 0,
+                        'importance_modulus' => 3, 'campaign_remaining' => 0,
+                    );
+                    foreach ($stock as $key => $value) {
+                        if (!array_key_exists($key, $row) || ($row[$key] !== $value)) {
+                            return;
+                        }
+                    }
+                    if (get_translated_text($row['caption']) === 'GNU') {
+                        $db->query_update('banners', array('img_url' => $new_path), $stock + array('caption' => $row['caption']));
+                    }
+                }
+            }
+            return;
+        }
+
         // first ensure there is 'buttons' banners category, and if it doesn't exist create it
         $id = 'buttons';
         $is_textual = 0;
@@ -101,7 +132,7 @@ class Block_main_buttons
         add_banner_quiet('cnd', 'data_custom/images/causes/cnd.gif', 'CND', 'CND', 0, 'http://www.cnduk.org/', 3, '', 0, null, $submitter, 1, 'buttons', null, 0, 0, 0, 0, null);
         add_banner_quiet('amnestyinternational', 'data_custom/images/causes/amnestyinternational.gif', 'Amnesty International', 'Amnesty International', 0, 'http://www.amnesty.org/', 3, '', 0, null, $submitter, 1, 'buttons', null, 0, 0, 0, 0, null);
         add_banner_quiet('bhf', 'data_custom/images/causes/bhf.gif', 'British Heart Foundation', 'British Heart Foundation', 0, 'http://www.bhf.org.uk/', 3, '', 0, null, $submitter, 1, 'buttons', null, 0, 0, 0, 0, null);
-        add_banner_quiet('gnu', 'data_custom/images/causes/gnu.gif', 'GNU', 'GNU', 0, 'http://www.gnu.org/', 3, '', 0, null, $submitter, 1, 'buttons', null, 0, 0, 0, 0, null);
+        add_banner_quiet('gnu', 'data_custom/images/causes/GNU.gif', 'GNU', 'GNU', 0, 'http://www.gnu.org/', 3, '', 0, null, $submitter, 1, 'buttons', null, 0, 0, 0, 0, null);
     }
 
     /**
@@ -129,7 +160,8 @@ class Block_main_buttons
         $height = (!empty($map['height'])) ? $map['height'] : '100%';//default: 100%
 
         $set_height = '';
-        if ($height != '100%') {
+        // SET_HEIGHT is a complete attribute. Accept a single CSS dimension only.
+        if (is_string($height) && ($height !== '100%') && preg_match('/^(?:auto|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|%|em|rem|vh|vw|vmin|vmax|pt|cm|mm|in|ex|ch))$/iD', $height)) {
             $set_height = ' style="overflow: auto; width: 100%!important; height: ' . $height . '!important;" ';
         }
 
