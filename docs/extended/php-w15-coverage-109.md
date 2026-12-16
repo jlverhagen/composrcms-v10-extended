@@ -48,7 +48,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Twitter Support, Under18s, User Simple CSV Sync and WebDAV](php-w15-syncdav-109.md) | 4 | 56 |
 | [Remaining installed checks and NuSearch comparison](php-w15-lastnine-109.md) | 9 | 72 |
 | [NuSearch baseline and candidate](php-w15-nusearch-109.md) | 1 | 232 |
-| **Total** | **101** | **1,928** |
+| [Related Members candidate replay](php-w15-related-109.md) | 0 | 208 |
+| **Total** | **101** | **2,136** |
 
 ## Published replays
 
@@ -73,7 +74,7 @@ The [registration check](probes/w15-registrations-109.py) read the retained post
 - NuSearch #185 is complete for the tested PHP scope. The shared indexer remains paused under #184. The corrected candidate ran only in disposable copies.
 - External Database Login #152 passed guest fallback and simulated-provider checks. The owner deferred configured provider integration. Keep #151 separate.
 - Install Profile Generator #166 produced private archives and parsed hooks. Keep shared exports on hold for #165. No profile application or browser export acceptance.
-- Keep Related Members #81 held. The public-field replay verified each FPM version. Other viewer and cache cases remain held. Top Posters #80 remains a functional and fixture follow-up.
+- Related Members passed private viewer and cache checks. Keep #81 for package and performance follow-up. Top Posters #80 remains a functional and fixture follow-up.
 - Keep #277 separate for retained bundled archive inventory. No shared archive refresh. Preserve all 33 pending uploads and earlier fixtures.
 - Before marking W15 passed, resolve the held scope and check any remaining workflow-specific limitations against #36. Do not treat synthetic provider responses, demo coverage or separate functional follow-ups as live integration results.
 
@@ -155,7 +156,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `psds` | 16 | Same | Exact | [alpha.109](php-w15-seeds-109.md) | Image types, [Earlier](php-w15-psds-installed-2026-12-12.json) |
 | `purrrr` | 83 | Same | Exact | [alpha.109](php-w15-seeds-109.md) | 40 seeded boxes, [Earlier](php-w15-purrrr-installed-2026-12-12.json) |
 | `referrals` | 17 | Same | Exact | [alpha.109](php-w15-shop-109.md) | #198, [Earlier](php-w15-referrals-installed-2026-12-13.json) |
-| `related_members` | 3 | Same | Exact | [alpha.109](php-w15-seeds-109.md) | Public field as admin, profile/cache hold #81, [Earlier](https://github.com/jlverhagen/composrcms-v10-extended/issues/81) |
+| `related_members` | 3 | Same | Exact | [alpha.109](php-w15-seeds-109.md) | [Viewer and cache candidate](php-w15-related-109.md), #81, [Earlier](https://github.com/jlverhagen/composrcms-v10-extended/issues/81) |
 | `remote_content_grabber` | 2 | Same | Exact | [alpha.109](php-w15-reports-109.md) | Offline saved rewrites #200, [Earlier](php-w15-remote-content-grabber-installed-2026-12-13.json) |
 | `reported_content` | 5 | Same | Exact | [alpha.109](php-w15-reports-109.md) | Synthetic report threshold #202, [Earlier](php-w15-resume-2026-12-06.md#reported-content---bounded-installed-acceptance-complete-2026-12-13) |
 | `shoutr` | 7 | Same | Exact | [alpha.109](php-w15-shout-109.md) | Core polling fix pending release, #204, [Earlier](php-w15-resume-2026-12-06.md#shoutr---bounded-installed-acceptance-complete-2026-12-13) |

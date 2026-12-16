@@ -54,6 +54,8 @@ elif sys.argv[2:]==['nusearch']:
     batches=[('nuvtwo',4,9)]
 elif sys.argv[2:]==['reports']:
     batches=[('reports',13,11)]
+elif sys.argv[2:]==['related']:
+    batches=[('rel5',52,3)]
 elif sys.argv[2:]==['seeds']:
     batches=[('seedsc',7,133)]
 elif sys.argv[2:]==['admin']:
@@ -151,6 +153,13 @@ for suffix,requests,count in batches:
             for phase in ('files','repeat'):
                 body=(r/(phase+'.out')).read_text()
                 assert body.count('Already downloaded URL ')==4 and body.count('Done ')==4
+        if suffix=='rel5':
+            for label in ['related_members','setup']+['step'+str(i) for i in range(45)]:
+                body=(r/(label+'.out')).read_text()
+                assert 'PASS ' in body and 'FAIL ' not in body and '8.'+v[1]+'.' in body
+            for i in (0,1,6,9,19):
+                body=(r/('ajax'+str(i)+'.out')).read_text().split('\n\n',1)[1]
+                assert ('SeedBravo' in body)==(i in (0,1,9)) and 'SeedCharlie' not in body
         if suffix=='seedsc':
             for phase in ('cold','warm'):
                 assert 'images 15 seeds 40 peer 1 other 0' in (r/(phase+'.out')).read_text()
