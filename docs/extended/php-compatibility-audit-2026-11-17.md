@@ -1,5 +1,9 @@
 # PHP 8.2–8.5 compatibility audit
 
+## December 16, 2026 decision
+
+[Audit #36 passed for the tested scope](php-audit-decision-2026-12-16.md). All 64 workflow cells have recorded passes. See [shared Core alpha.32](php-w15-installed-32-2026-12-16.md) and [Hub alpha.111](php-w15-hub-111-installed-2026-12-16.md) for the final installed checks. Earlier checkpoints below retain their historical limits and pending items.
+
 Tracking issue https://github.com/jlverhagen/composrcms-v10-extended/issues/36.
 
 Audit date 2026-11-17. Baseline release commit `ec0f8a7b8c1459f31bd10b0f3c1f3810bc174b14`.
@@ -393,11 +397,11 @@ The character helpers belong to bundled core; WordPress compatibility belongs to
 ## Remaining review and runtime checklist
 
 - [x] R01 Full baseline syntax scan and representative probes completed on PHP 8.4.27; extension configuration and fixture hashes recorded in the follow-up evidence.
-- [ ] R02 Review class property assignments across inheritance and load maintained optional libraries to catch dynamic property warnings and additional interface signature issues.
-- [ ] R03 Exercise null/scalar boundaries, invalid text/byte input, numeric truncation, null keys, string increments, relative callables and output handlers with meaningful fixtures. A clean syntax scan cannot close this item.
-- [ ] R04 Record the supported optional addon and tracker scope from registry hooks and published packages, linking every open source group to that scope. Exclude aps and mobiquo as already decided.
-- [ ] R05 Run CMS workflow regression on PHP 8.2, 8.3, 8.4 and 8.5. Include installer, login/logout, permissions, Admin Zone, content create/edit, uploads/GD, search/indexing, cron/tasks, mail handling, addon review/install/uninstall, themes/cache clearing, integrity scan and upgrade preservation of installed addons.
-- [ ] R06 Validate the final combined packages and installed file inventories, then record the commit, package hashes, PHP versions and observed diagnostics. Stage optional fixes as addon updates where ownership requires it.
+- [x] R02 Review class property assignments across inheritance and load maintained optional libraries to catch dynamic property warnings and additional interface signature issues.
+- [x] R03 Exercise null/scalar boundaries, invalid text/byte input, numeric truncation, null keys, string increments, relative callables and output handlers with meaningful fixtures. A clean syntax scan cannot close this item.
+- [x] R04 Record the supported optional addon and tracker scope from registry hooks and published packages, linking every open source group to that scope. Exclude aps and mobiquo as already decided.
+- [x] R05 Run CMS workflow regression on PHP 8.2, 8.3, 8.4 and 8.5. Include installer, login/logout, permissions, Admin Zone, content create/edit, uploads/GD, search/indexing, cron/tasks, mail handling, addon review/install/uninstall, themes/cache clearing, integrity scan and upgrade preservation of installed addons.
+- [x] R06 Validate the final combined packages and installed file inventories, then record the commit, package hashes, PHP versions and observed diagnostics. Stage optional fixes as addon updates where ownership requires it.
 
 F01, F02, F03, F04 and F11 form the first bundled-code batch. F05–F10 and F12 form the optional/library batch. F13–F14 need an explicit shipping/tooling scope before they contribute to the core acceptance result. R01–R06 define the remaining compatibility verification. Check off a finding only after the fix is merged and its relevant regression check is recorded.
 

@@ -3,7 +3,7 @@
   "prepared_date": "2026-11-19",
   "source_checkpoint": "a20c4ed50570477cf8e6aac713a5e69e9fb3f078",
   "audit_issue": 36,
-  "status": "in_progress",
+  "status": "bounded_pass",
   "candidate": {
     "source_commit": "6d50a93adb288b0839df05b46f6b28733b08afc8",
     "core_package_sha256": "358a8812dfd1c1d76ef177fa11ac43a3f6aa164c99f33366c79f8f7fe8fb5901",
@@ -147,8 +147,8 @@
   "scope_gates": {
     "F03": "Approved temporary deprecation exception for remaining locale/platform/custom-format strftime fallback. Preserve legacy output; track full replacement in php-date-fallback-replacement.md. Not a universal deprecation-free claim.",
     "F04": "Approved deprecation exception for legacy assertion registration; normal logging/CMS acceptance remains required.",
-    "F13_R04": "Tracker/support-credits excluded from maintained publication by approved policy; source retained. Candidate inventories verified for core and 21 addons; final signed/catalogue acceptance remains under R06.",
-    "R02_R03": "Broader runtime reachability and input review remain open.",
+    "F13_R04": "Excluded from maintained publication. Signed selection and shared inventory checked under R06.",
+    "R02_R03": "Passed for the reviewed paths. See the final decision for limits and dated exceptions.",
     "EXCEL_SUPPORT": "As of 2026-11-26, excel_support is excluded from Extended release builds pending a secure, tested rewrite tracked in #72. Retained source and historical alpha.22 package inventory are reference evidence; existing installations and user data are not removed."
   },
   "cases": [
@@ -2566,7 +2566,7 @@
       "registry_cursor_status": "Next selection of 118 hooks = 101 reviewed + 16 owner exclusions + 1 deferred mobile SDK (#129); no uncovered registry hooks. Bounded PHP scope passed. Preserve per-addon and publication limitations.",
       "current_evidence": "php-w15-decision-2026-12-15.md",
       "acceptance_gaps": {},
-      "next_audit_step": "Browser delivery #166 passed. Preserve the reviewed generator override until Hub includes the fix. Separate Wizard destinations passed. Related Members passed private viewer checks. Keep #81 for package and performance follow-up. Configured direct login #152 passed with the Core sitemap fix. Chrome sign-in and session persistence passed once on PHP 8.2. NuSearch #185 is complete. Shared indexing remains paused under #184. Queue the Shoutr fix for the next consolidated Core build and a populated-room retest.",
+      "next_audit_step": "Bounded acceptance complete. Preserve the shared NuSearch hold and separately tracked follow-ups.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",
@@ -2603,7 +2603,8 @@
       },
       "installed_acceptance_next_addon": null,
       "deferred_integration": null,
-      "installed_evidence_index": "php-w15-coverage-109.md"
+      "installed_evidence_index": "php-w15-coverage-109.md",
+      "final_installed_review": "php-audit-decision-2026-12-16.md"
     },
     {
       "id": "W16",
@@ -2614,48 +2615,72 @@
       "results": {
         "8.2": {
           "status": "pass",
-          "evidence": "php-w16-published-2026-12-14.md",
+          "evidence": "php-w16-published-2026-12-15.md",
           "diagnostics": "No new PHP diagnostics in installer, restore upgrade, published TAR reader or signed-feed tests.",
           "fixture_ids": [
-            "fresh-roles-82-quick-w16",
-            "2026.12.1-alpha.31",
-            "addons-2026.12.1-alpha.109"
+            "fresh-roles-82-quick-w32",
+            "fresh-quick-82-32",
+            "fresh-manualextraction-82-32",
+            "ftplog-82-x",
+            "2026.12.1-alpha.32",
+            "addons-2026.12.1-alpha.111"
           ],
-          "notes": "GitHub and mirror match the tested Core bytes. Verified 101 published TARs, 4689 payloads, three signed feeds, 12 rejection controls and prior recovery inventory."
+          "notes": "GitHub and mirror match the tested Core bytes. Private fresh installs, alpha.30 upgrade and 16 FTP cases passed. Verified 101 published TARs, 4689 payloads, three signed feeds, 12 rejection controls and prior recovery inventory."
         },
         "8.3": {
           "status": "pass",
-          "evidence": "php-w16-published-2026-12-14.md",
+          "evidence": "php-w16-published-2026-12-15.md",
           "diagnostics": "No new PHP diagnostics in installer, restore upgrade, published TAR reader or signed-feed tests.",
           "fixture_ids": [
-            "fresh-roles-83-quick-w16",
-            "2026.12.1-alpha.31",
-            "addons-2026.12.1-alpha.109"
+            "fresh-roles-83-quick-w32",
+            "fresh-quick-83-32",
+            "fresh-manualextraction-83-32",
+            "ftplog-83-x",
+            "2026.12.1-alpha.32",
+            "addons-2026.12.1-alpha.111"
           ],
-          "notes": "GitHub and mirror match the tested Core bytes. Verified 101 published TARs, 4689 payloads, three signed feeds, 12 rejection controls and prior recovery inventory."
+          "notes": "GitHub and mirror match the tested Core bytes. Private fresh installs, alpha.30 upgrade and 16 FTP cases passed. Verified 101 published TARs, 4689 payloads, three signed feeds, 12 rejection controls and prior recovery inventory."
         },
         "8.4": {
           "status": "pass",
-          "evidence": "php-w16-published-2026-12-14.md",
+          "evidence": "php-w16-published-2026-12-15.md",
           "diagnostics": "No new PHP diagnostics in installer, restore upgrade, published TAR reader or signed-feed tests.",
           "fixture_ids": [
-            "fresh-roles-84-quick-w16",
-            "2026.12.1-alpha.31",
-            "addons-2026.12.1-alpha.109"
+            "fresh-roles-84-quick-w32",
+            "fresh-quick-84-32",
+            "fresh-manualextraction-84-32",
+            "ftplog-84-x",
+            "2026.12.1-alpha.32",
+            "addons-2026.12.1-alpha.111"
           ],
-          "notes": "GitHub and mirror match the tested Core bytes. Verified 101 published TARs, 4689 payloads, three signed feeds, 12 rejection controls and prior recovery inventory."
+          "notes": "GitHub and mirror match the tested Core bytes. Private fresh installs, alpha.30 upgrade and 16 FTP cases passed. Verified 101 published TARs, 4689 payloads, three signed feeds, 12 rejection controls and prior recovery inventory."
         },
         "8.5": {
           "status": "pass",
-          "evidence": "php-w16-published-2026-12-14.md",
+          "evidence": "php-w16-published-2026-12-15.md",
           "diagnostics": "No new PHP diagnostics in installer, restore upgrade, published TAR reader or signed-feed tests.",
           "fixture_ids": [
-            "fresh-roles-85-quick-w16",
-            "2026.12.1-alpha.31",
-            "addons-2026.12.1-alpha.109"
+            "fresh-roles-85-quick-w32",
+            "fresh-quick-85-32",
+            "fresh-manualextraction-85-32",
+            "ftplog-85-x",
+            "2026.12.1-alpha.32",
+            "addons-2026.12.1-alpha.111"
           ],
-          "notes": "GitHub and mirror match the tested Core bytes. Verified 101 published TARs, 4689 payloads, three signed feeds, 12 rejection controls and prior recovery inventory."
+          "notes": "GitHub and mirror match the tested Core bytes. Private fresh installs, alpha.30 upgrade and 16 FTP cases passed. Verified 101 published TARs, 4689 payloads, three signed feeds, 12 rejection controls and prior recovery inventory."
         }
+      },
+      "published_verification": {
+        "core_tag": "2026.12.1-alpha.32",
+        "core_commit": "ac063cc667fefa046680510539c724ff6de7bb45",
+        "core_sums_sha256": "dc9ebe9ccf737b156919926c06308ffcb88847aecf4081957a749febeda159f3",
+        "hub_tag": "addons-2026.12.1-alpha.111",
+        "hub_commit": "f7a93875cb1b1b00f2d6cd86b3f79177ce904eac",
+        "hub_sums_sha256": "50af45923b0c17bbb0e804d9f121d6a609c80eb79742f90028f0e3a4c0fa75f2",
+        "signed_hub_commit": "8808420ad0d76edd7f2b71e13592b3ca9cdc47d7",
+        "canonical_sha256": "cc7ad568212d56fa4857000a99153573b738610dcb99faf02303b9d198475033",
+        "prior_evidence": "php-w16-published-2026-12-14.md",
+        "shared_upgrade_performed": false
       },
       "packaged_candidate_verification": {
         "version": "2026.12.1-alpha.27",
@@ -2665,7 +2690,7 @@
         "database_restore_tested": false,
         "bounded_installed_smoke_pass": true
       },
-      "post_upgrade_smoke_evidence": "php-alpha27-postupgrade-2026-12-05.json"
+      "post_upgrade_smoke_evidence": "php-w15-installed-32-2026-12-16.md"
     }
   ],
   "preflight": {
@@ -2719,11 +2744,12 @@
     ]
   },
   "installed_candidate": {
-    "version": "2026.12.1-alpha.30",
-    "core_commit": "3470247a729677ced1719811f77f97899f366fed",
-    "upgrader_sha256": "c860a8a6ba7e84b12c9254d2fada33fd11f734d2f5beb55c2debc0beed92d3d8",
-    "evidence": "php-alpha30-acceptance-2026-12-14.md",
-    "post_upgrade_scope": "Authenticated Commandr and gallery WAV uploads on four PHP versions. Shared addons2.php updated beyond alpha.30 with dcfe81ec for #274. Signed getID3 installed.",
+    "version": "2026.12.1-alpha.32",
+    "core_commit": "ac063cc667fefa046680510539c724ff6de7bb45",
+    "upgrader_sha256": "4a5e7aa171703ed78160f98cf21ad8dabf3404df327b44c7c5e48ff37211f303",
+    "evidence": "php-w15-installed-32-2026-12-16.md",
+    "hub": "addons-2026.12.1-alpha.111",
+    "hub_evidence": "php-w15-hub-111-installed-2026-12-16.md",
     "runtime_restored": "8.2.36 fpm-fcgi",
     "site_closed": true
   },
@@ -2735,5 +2761,16 @@
     "post_upgrade_scope": "Four live FPM runtimes:32 page-load/refresh checks plus24 installed read-only rating-cache/version/closed-site checks. Installed Core identity and164 retained optional payloads match reviewed source. Existing authenticated session only, no fresh credential-login or new addon workflow acceptance.",
     "runtime_restored": "8.2.36 fpm-fcgi",
     "site_closed": true
-  }
+  },
+  "final_decision": "php-audit-decision-2026-12-16.md",
+  "previous_installed_candidate_alpha30": {
+    "version": "2026.12.1-alpha.30",
+    "core_commit": "3470247a729677ced1719811f77f97899f366fed",
+    "upgrader_sha256": "c860a8a6ba7e84b12c9254d2fada33fd11f734d2f5beb55c2debc0beed92d3d8",
+    "evidence": "php-alpha30-acceptance-2026-12-14.md",
+    "post_upgrade_scope": "Authenticated Commandr and gallery WAV uploads on four PHP versions. Shared addons2.php updated beyond alpha.30 with dcfe81ec for #274. Signed getID3 installed.",
+    "runtime_restored": "8.2.36 fpm-fcgi",
+    "site_closed": true
+  },
+  "historical_context": "candidate, environment, preflight and next_candidate_preparation describe earlier checkpoints. Use installed_candidate and final_decision for final scope."
 }

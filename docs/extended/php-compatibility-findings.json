@@ -1160,7 +1160,6 @@
       "policy_implementation": "https://github.com/jlverhagen/composrcms-v10-extended-hub/pull/8"
     },
     "R04": {
-      "status": "policy_approved_package_acceptance_pending",
       "registry_hooks": {
         "bundled": 119,
         "optional": 118
@@ -1173,12 +1172,14 @@
         "8.5.12"
       ],
       "evidence": "php-addon-scope-2026-11-18.json",
-      "remaining": "Local core and 20 audit-owned addon package inventories verified; final signed/published catalogue and candidate acceptance remain under R06.",
       "decision_date": "2026-11-20",
-      "policy_implementation": "https://github.com/jlverhagen/composrcms-v10-extended-hub/pull/8"
+      "policy_implementation": "https://github.com/jlverhagen/composrcms-v10-extended-hub/pull/8",
+      "earlier_status": "policy_approved_package_acceptance_pending",
+      "earlier_remaining": "Local core and 20 audit-owned addon package inventories verified; final signed/published catalogue and candidate acceptance remain under R06.",
+      "status": "bounded_pass",
+      "decision_evidence": "php-audit-decision-2026-12-16.md"
     },
     "R02": {
-      "status": "partially_resolved",
       "date": "2026-11-18",
       "candidate_classes_reviewed": 6,
       "dynamic_properties_fixed": 2,
@@ -1194,7 +1195,6 @@
         "8.5.12"
       ],
       "assertions_per_runtime": 36,
-      "remaining": "Broader class loading, anonymous classes, external-object and computed-write paths, runtime reachability",
       "followup_property_graph": {
         "date": "2026-11-18",
         "multi_class_files_lexed": 24,
@@ -1265,10 +1265,13 @@
         "observations_match": true,
         "production_changes": false,
         "evidence": "php-computed-write-review-2026-11-21.json"
-      }
+      },
+      "earlier_status": "partially_resolved",
+      "earlier_remaining": "Broader class loading, anonymous classes, external-object and computed-write paths, runtime reachability",
+      "status": "bounded_pass",
+      "decision_evidence": "php-audit-decision-2026-12-16.md"
     },
     "R03": {
-      "status": "partially_resolved",
       "date": "2026-11-18",
       "nullable_calls_fixed": [
         "ILess default exception message",
@@ -1277,7 +1280,6 @@
         "ILess default combinator trim"
       ],
       "evidence": "php-inheritance-review-2026-11-18.json",
-      "remaining": "Other null/scalar/numeric/key/string-increment boundaries, computed/generated callbacks and broader output-handler/workflow coverage",
       "followup_evidence": "php-property-graph-review-2026-11-18.json",
       "followup_input_boundaries": {
         "date": "2026-11-18",
@@ -1407,10 +1409,13 @@
         "production_changes": false,
         "evidence": "php-increment-shortlist-review-2026-11-21.json",
         "limitation": "Inventory is not a type proof for every token; only the selected initialization shortlist is dispositioned."
-      }
+      },
+      "earlier_status": "partially_resolved",
+      "earlier_remaining": "Other null/scalar/numeric/key/string-increment boundaries, computed/generated callbacks and broader output-handler/workflow coverage",
+      "status": "bounded_pass",
+      "decision_evidence": "php-audit-decision-2026-12-16.md"
     },
     "R05": {
-      "status": "in_progress",
       "date": "2026-11-19",
       "ledger": "php-workflow-acceptance.json",
       "procedures": "php-workflow-acceptance.md",
@@ -1422,9 +1427,6 @@
         "8.5"
       ],
       "result_cells": 64,
-      "completed_result_cells": 2,
-      "candidate_package": "2026.11.1-alpha.22",
-      "remaining": "Complete 62 remaining workflow/version cells; W05/W06 PHP 8.2 passed. Extension file-selection blocker resolved.",
       "preflight": {
         "date": "2026-11-21",
         "installed_version": "2026.11.1-alpha.20",
@@ -1433,11 +1435,19 @@
         "evidence": "php-cms-preflight-2026-11-21.json",
         "workflow_cells_executed": 0
       },
-      "latest_workflow_evidence": "php82-image-workflow-2026-11-21.json",
-      "blocked_result_cells": 0
+      "blocked_result_cells": 0,
+      "earlier_status": "in_progress",
+      "earlier_remaining": "Complete 62 remaining workflow/version cells; W05/W06 PHP 8.2 passed. Extension file-selection blocker resolved.",
+      "earlier_latest_workflow_evidence": "php82-image-workflow-2026-11-21.json",
+      "earlier_completed_result_cells": 2,
+      "earlier_candidate_package": "2026.11.1-alpha.22",
+      "status": "bounded_pass",
+      "decision_evidence": "php-audit-decision-2026-12-16.md",
+      "completed_result_cells": 64,
+      "candidate_package": "2026.12.1-alpha.32",
+      "latest_workflow_evidence": "php-audit-decision-2026-12-16.md"
     },
     "R06": {
-      "status": "local_package_inventory_verified_final_acceptance_pending",
       "date": "2026-11-20",
       "evidence": "php-package-inventory-review-2026-11-20.json",
       "runtime": "8.4.27",
@@ -1447,7 +1457,6 @@
       "audit_owned_addons_built": 20,
       "addon_payloads_compared": 1382,
       "reproducible_core_builds": true,
-      "remaining": "Freeze final release candidate; signed/published catalogue inventory, CMS installation/upgrade/restore workflows and final package acceptance remain open.",
       "post_fix_combined_verification": {
         "date": "2026-11-21",
         "source_commit": "1227b4b59ea839076706dd9877680c61889843cb",
@@ -1458,15 +1467,23 @@
         "all_source_bytes_match": true,
         "evidence": "php-combined-package-review-2026-11-21.json",
         "final_acceptance": "pending"
-      }
+      },
+      "earlier_status": "local_package_inventory_verified_final_acceptance_pending",
+      "earlier_remaining": "Freeze final release candidate; signed/published catalogue inventory, CMS installation/upgrade/restore workflows and final package acceptance remain open.",
+      "status": "bounded_pass",
+      "decision_evidence": "php-audit-decision-2026-12-16.md"
     },
     "F15": {
-      "status": "fixed_in_source_pending_consolidated_candidate",
-      "summary": "Existing site override avoids unconditional float field fatal_exit; remove bundled debug exit. Local isolated 13-case probe and lint passed PHP 8.4.27; CMS/cross-version acceptance pending."
+      "earlier_status": "fixed_in_source_pending_consolidated_candidate",
+      "earlier_summary": "Existing site override avoids unconditional float field fatal_exit; remove bundled debug exit. Local isolated 13-case probe and lint passed PHP 8.4.27; CMS/cross-version acceptance pending.",
+      "status": "shipped_and_privately_exercised",
+      "decision_evidence": "php-audit-decision-2026-12-16.md"
     },
     "F16": {
       "status": "confirmed_fixture_specific_needs_design",
-      "summary": "News search misses ordinary revised and rendered caf\u00e9. An isolated MyISAM test confirms the natural-language 50% threshold excludes revised when it appears in one of two rows; adding a third unrelated row restores its match. Stored caf&eacute; matches eacute but not caf\u00e9 in boolean full-text. Scope, legacy baseline and safe design remain to investigate; no PHP regression established."
+      "summary": "News search misses ordinary revised and rendered caf\u00e9. An isolated MyISAM test confirms the natural-language 50% threshold excludes revised when it appears in one of two rows; adding a third unrelated row restores its match. Stored caf&eacute; matches eacute but not caf\u00e9 in boolean full-text. Scope, legacy baseline and safe design remain to investigate; no PHP regression established.",
+      "follow_up_issue": 60
     }
-  }
+  },
+  "final_decision": "php-audit-decision-2026-12-16.md"
 }
