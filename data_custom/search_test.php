@@ -36,6 +36,11 @@ if (!file_exists($FILE_BASE . '/sources/global.php')) {
 }
 require($FILE_BASE . '/sources/global.php');
 
+// The diagnostic exposes generated SQL and may run many searches.
+if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+    access_denied('ADMIN_ONLY');
+}
+
 @ini_set('ocproducts.xss_detect', '0');
 
 search_test_script();
@@ -54,7 +59,7 @@ function search_test_script()
     $filter_searches = get_param_string('filter_searches', '');
     $delays = (get_param_integer('delays', 1) == 1);
     $warmup = (get_param_integer('warmup', 1) == 1);
-    $iterations = get_param_integer('iterations', 1);
+    $iterations = max(1, min(10, get_param_integer('iterations', 1)));
     $problematic_only = (get_param_integer('problematic_only', 0) == 1);
 
     $test_searches = array(
