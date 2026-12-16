@@ -516,9 +516,9 @@ class Composr_fulltext_engine
             if ($test !== null) {
                 foreach ($since_index_fields as $field => $may_be_null) {
                     if ($may_be_null) {
-                        $where_clause = $field . ' IS NOT NULL AND ' . $field . '>' . strval($since);
+                        $where_clause = $field . ' IS NOT NULL AND ' . $field . '>=' . strval($since);
                     } else {
-                        $where_clause = $field . '>' . strval($since);
+                        $where_clause = $field . '>=' . strval($since);
                     }
                     $where_clauses[] = $where_clause;
                 }

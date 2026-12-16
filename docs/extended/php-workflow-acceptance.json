@@ -2512,7 +2512,7 @@
       },
       "registry_cursor_status": "Next selection of 118 hooks = 101 reviewed + 16 owner exclusions + 1 deferred mobile SDK (#129); no uncovered registry hooks. Membership/fixture scope only; W15 live acceptance incomplete.",
       "current_evidence": "php-w15-decision-2026-12-15.md",
-      "next_audit_step": "See php-w15-nusearch-109.md. Verify viewer-specific results and automatic content updates privately. Keep the shared indexer held. Retain the holds in php-w15-decision-2026-12-15.md. Include the Shoutr polling fix in the next consolidated Core release and retest the shared populated room. Revisit affected workflows when prerequisites change.",
+      "next_audit_step": "See php-w15-nusearch-109.md. Verify public forum, catalogue and page results and content changes privately. Keep the shared indexer held. Retain the holds in php-w15-decision-2026-12-15.md. Include the Shoutr polling fix in the next consolidated Core release and retest the shared populated room. Revisit affected workflows when prerequisites change.",
       "inventory_reconciliation_evidence": "docs/extended/php-w15-inventory-reconciliation-2026-12-05.json",
       "pilot_catalogue_publication": {
         "date": "2026-12-05",

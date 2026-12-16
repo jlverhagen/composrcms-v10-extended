@@ -5,7 +5,7 @@
 ## Evidence reviewed
 
 - Core audit 98891d84, Core alpha.31, Hub alpha.109 at 120fdeff. The canonical manifest SHA-256 is `3324479ba4aec40f133d4e8b0f4689674f9584d8a8229b778b116c8324280e4f`. All 101 IDs match the [coverage index](php-w15-coverage-109.md). The other 17 Core registry hooks comprise 16 exclusions and the deferred mobile SDK (#129).
-- The index totals 4,689 payload references and 1,732 recorded requests. It includes baseline and corrected runs. Direct alpha.109 installed evidence covers 101 addons. The [NuSearch replay](php-w15-nusearch-109.md) reproduced the published defect and verified the private correction.
+- The index totals 4,689 payload references and 1,764 recorded requests. It includes baseline and corrected runs. Direct alpha.109 installed evidence covers 101 addons. The [NuSearch replay](php-w15-nusearch-109.md) reproduced the published defect and verified the private correction.
 - The [shared inventory](php-w15-installed-31-2026-12-14.md) is the recorded post-upgrade snapshot. No new VPS inspection was performed for this decision. Of 71 registered selections, 68 matched exactly. Comcode HTML Whitelist and Data Mappr had local variations. The NuSearch indexer was held. Thirty selections were unregistered. Preserve local files and the 33 pending uploads.
 - The [Shoutr polling response](php-w15-shout-109.md) lacked an author on alpha.31 without PHP diagnostics. The Core candidate passed privately. Include it in the next consolidated Core build and check a populated room on the shared test site. Track #204 separately.
 
@@ -13,7 +13,7 @@
 
 | Scope | Evidence and remaining action |
 | --- | --- |
-| NuSearch #184 and #185 | Earlier helper evidence covers 284 checks. Keep full indexing paused. The CRC correction passed isolated SQL checks. The isolated scheduler passed full, incremental and limited runs. Verify viewer-specific results and content lifecycle before any shared replay. |
+| NuSearch #184 and #185 | Earlier helper evidence covers 284 checks. Keep full indexing paused. The CRC correction passed isolated SQL checks. The isolated scheduler passed full, incremental and limited runs. Private-topic viewer and lifecycle tests passed with synthetic data. Verify public forum, catalogue and page workflows before shared replay. |
 | External Database Login #152 | Guest fallback and simulated sessions ran. Configured browser sign-in and persistence remain deferred until a provider is available. |
 | Install Profile Generator #165 and #166 | Private downloads and parsing passed. Keep shared exports paused until the export review is resolved. Browser acceptance remains outstanding. |
 | Related Members #81 | The [public field test](php-w15-seeds-109.md) verified direct and deferred tab rendering as a synthetic administrator. Other viewers, privacy and cache behavior remain on hold. |

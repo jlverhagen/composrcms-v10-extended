@@ -42,6 +42,8 @@ elif sys.argv[2:]==['syncdav']:
     batches=[('syncdavc',14,191)]
 elif sys.argv[2:]==['lastnine']:
     batches=[('lastnineb',18,1502)]
+elif sys.argv[2:]==['nuviews']:
+    batches=[('nuview4',8,9)]
 elif sys.argv[2:]==['nuhooks']:
     batches=[('nuhook7',5,9)]
 elif sys.argv[2:]==['nusearch']:
@@ -109,6 +111,12 @@ for suffix,requests,count in batches:
                 assert 'PASS stats ' in (r/(mode+'_stats.out')).read_text()
             for f in r.glob('*.out'):
                 assert b'FAIL ' not in f.read_bytes()
+        if suffix=='nuview4':
+            for phase in ('nusearch','original','full','view','edit','remove','batch','resume'):
+                body=(r/(phase+'.out')).read_text()
+                assert 'PASS '+phase+' 8.'+v[1]+'.' in body and 'FAIL ' not in body
+                if phase in ('view','edit','remove'):
+                    assert 'indexed='+('0' if phase=='remove' else '58')+' viewer checks 8' in body
         if suffix=='nuhook7':
             for phase in ('nusearch','original','full','incremental','limited'):
                 body=(r/(phase+'.out')).read_text()

@@ -72,6 +72,11 @@ class Hook_cron_composr_fulltext_indexer
                 $info = $ob->info(false);
                 if ($info !== null) {
                     $ob->index_for_search($last_cron_time, $total_singular_ngram_tokens, $statistics_map);
+                    if ($hook === 'cns_own_pt') {
+                        $this->prune_deleted_posts('f_pt_v2_fulltext_index');
+                    } elseif ($hook === 'cns_posts') {
+                        $this->prune_deleted_posts('f_p_v2_fulltext_index');
+                    }
                 }
             }
         }
@@ -105,5 +110,25 @@ class Hook_cron_composr_fulltext_indexer
         }
 
         set_value('last_composr_fulltext_indexer_v2_time', strval($time), true);
+    }
+
+    /**
+     * Check a bounded batch of indexed posts, including deletions without edit timestamps.
+     *
+     * @param  ID_TEXT $table Post index table
+     */
+    protected function prune_deleted_posts($table)
+    {
+        $db = $GLOBALS['FORUM_DB'];
+        $prefix = $db->get_table_prefix();
+        $key = 'nusearch_prune_' . $table;
+        $after = intval(get_value($key, '0', true));
+        $batch = $db->query('SELECT DISTINCT i_post_id FROM ' . $prefix . $table . ' WHERE i_post_id>' . strval($after) . ' ORDER BY i_post_id', 100);
+        if (!empty($batch)) {
+            $ids = implode(',', array_map('intval', array_column($batch, 'i_post_id')));
+            // Recheck existence at deletion time. Only remove derived data.
+            $db->query('DELETE FROM ' . $prefix . $table . ' WHERE i_post_id IN (' . $ids . ') AND i_post_id NOT IN (SELECT id FROM ' . $prefix . 'f_posts WHERE id IN (' . $ids . '))');
+        }
+        set_value($key, (count($batch) == 100) ? strval($batch[99]['i_post_id']) : '0', true);
     }
 }

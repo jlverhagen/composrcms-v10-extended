@@ -43,3 +43,13 @@ The final four fresh W16 copies each passed five requests (20 total, excluding p
 The private-topic index contained exactly participant IDs 2 and 3. Participant 2 could access the hook. The four legacy marker tables and legacy cursor survived. The limited run preserved the seeded global cursor and the digest of all 50 commonality rows. No PHP diagnostics, stderr or shutdown failures were detected. The checks used synthetic markers and a fresh schema. They do not establish migration of populated production tables, result-level permissions, automatic content edits or deletion, ranking or scale.
 
 From the probes directory run `sh nusearch-hook-fixture.sh NEW_PRIVATE_DIRECTORY` to generate the fixture and driver. Use the private setup above with suffix `nuhook7` and a fresh copy per PHP version. Run `python3.11 verify-points-109.py "$W" nuhooks` after shutdown. Keep the shared indexer paused pending viewer-specific searches and content lifecycle checks.
+
+## Private-topic results and post cleanup
+
+A PHP 8.2 pilot returned the old title after an edit dated at the exact scheduler cursor. The SQL timestamp test now includes that second. Reprocessing boundary records is intentional. A second pilot correctly hid a deleted post but retained its 58 index rows. The active forum and private-topic hooks now check up to 100 distinct indexed post IDs each per scheduler run, resuming from separate cursors. Only derived rows whose source post is absent are removed. Cleanup is eventual and depends on the hook running.
+
+Four fresh copies passed eight requests each (32 additional requests, excluding pilots). The private-topic hook searched two titles under four synthetic viewer IDs after creation, editing and deletion. Both participants received the correct post and total. The guest and unrelated viewer received no results. Both creation and editing used the exact previous cursor. The post had 58 index rows after creation, 58 after editing and zero after deletion. A separate control post stayed indexed. Each index then received 101 synthetic orphan IDs. Two remained after the first pass and zero after the second on PHP 8.2. The verifier required progress and final removal on all four versions.
+
+These 96 result checks used direct hook calls, fixture database writes and simulated viewer IDs. They do not cover signed-in browser sessions, participant reassignment, large installations or other content types. The shared indexer stays paused. Next check public forum, catalogue and page results and content updates.
+
+Run `sh nusearch-viewer-fixture.sh NEW_PRIVATE_DIRECTORY` from the probes directory with the same isolated setup and suffix `nuview4`. After shutdown run `python3.11 verify-points-109.py "$W" nuviews`.
