@@ -4,6 +4,8 @@ w=Path(sys.argv[1])
 batches=[('c',12,19),('profile',5,4),('d',13,19)]
 if sys.argv[2:]==['safeprofile']:
     batches=[('safeprof4',13,3)]
+elif sys.argv[2:]==['wizard']:
+    batches=[('wiz2',13,2)]
 elif sys.argv[2:]==['groups']:
     batches=[('groups',11,6)]
 elif sys.argv[2:]==['shop']:
@@ -148,6 +150,17 @@ for suffix,requests,count in batches:
             for phase,values in [('original','10730490 10730490'),('corrected','7358204 14756845'),('repeat','7358204 14756845')]:
                 body=(r/(phase+'.out')).read_text()
                 assert 'hashes '+values in body and 'PASS '+phase+' 8.'+v[1]+'.' in body and 'FAIL ' not in body
+        if suffix=='wiz2':
+            import hashlib
+            source=w/('points31-'+v+'-safeprof4')
+            body=(source/'cold.out').read_bytes().split(b'\r\n\r\n',1)[1]
+            assert (d/'profile.tar').read_bytes()==body
+            assert hashlib.sha256(body).hexdigest()==(w/'points109-wiz2'/('sha'+v)).read_text().strip()
+            assert 'PASS import 8.'+v[1]+'.' in (r/'imported.out').read_text()
+            for step in range(1,11):
+                assert 'step'+str(step+1) in (r/f'step{step}.out').read_text()
+            assert 'Congratulations, the Setup Wizard has now completed!' in (r/'step11.out').read_text()
+            assert 'PASS verify 8.'+v[1]+'.' in (r/'verify.out').read_text()
         if suffix=='safeprof4':
             select=(r/'layout.out').read_text().split('name="block_SITE_main_news">',1)[1].split('</select>',1)[0]
             assert '<option selected="selected" value="YES">' in select
