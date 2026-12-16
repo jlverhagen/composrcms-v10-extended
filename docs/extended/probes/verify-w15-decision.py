@@ -26,8 +26,8 @@ assert Counter(r[4] for r in rows) == {'Exact':68, 'Local':2, 'Held':1, 'Unregis
 assert [r[1] for r in rows if not r[5].startswith('[alpha.109]')] == []
 batches = [line.split('|') for line in index.split('**Total**')[0].splitlines() if line.startswith('| [')]
 assert sum(int(r[2]) for r in batches) == 101
-assert sum(int(r[3].replace(',', '')) for r in batches) == 1824
-assert '| **Total** | **101** | **1,824** |' in index
+assert sum(int(r[3].replace(',', '')) for r in batches) == 1928
+assert '| **Total** | **101** | **1,928** |' in index
 for path in re.findall(r'\]\(([^)#]+)', index):
     if not path.startswith('https://'):
         assert (docs / path).is_file(), path
@@ -40,4 +40,4 @@ for case in ledger['cases']:
             assert result['status'] == 'blocked' and (docs / result['evidence']).is_file()
         else:
             assert result['status'] == 'pass'
-print('118 hooks, 101 selected, 101 direct replays, 1824 requests, 60 passes and 4 blocked')
+print('118 hooks, 101 selected, 101 direct replays, 1928 requests, 60 passes and 4 blocked')

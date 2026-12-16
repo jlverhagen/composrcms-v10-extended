@@ -63,3 +63,25 @@ Four disposable copies each passed seven requests. Each exercised two terms acro
 The final private-topic regression added eight requests per version. These two batches contribute 60 requests excluding pilots. They use direct calls and synthetic records. Still test revocation, moved content and participant changes before any shared replay. No browser, production migration or load acceptance is claimed.
 
 From the probes directory generate separate private fixtures using `sh nusearch-public-fixture.sh NEW_DIRECTORY` for suffix `nupublic4` and `sh nusearch-viewer-fixture.sh SECOND_DIRECTORY` for `nuregress4`. Use the isolated setup above. After shutdown run `python3.11 verify-points-109.py "$W" nupublic`.
+
+## Access changes and moved content
+
+A PHP 8.2 pilot missed a forum post when scoped to its destination after a move. NuSearch now checks forum membership of the topic and the current catalogue entry location at query time. Private-topic searches check the current participants and use one copy of the indexed terms. Reindexing a private post replaces all its old participant rows.
+
+The final fixture tested six phases on PHP 8.2 through 8.5. Each phase checked 16 result sets and totals, including exact post and entry IDs for matches. The 384 checks passed.
+
+- Revoking and restoring the synthetic member's group grants changed forum and catalogue results immediately.
+- After a move, the administrator found the content under the destination and no longer under its original location. The member needed a destination grant. The fixture verified that the index still held the earlier locations.
+- Replacing participant 3 with 4 changed private results before indexing and after an incremental pass. The guest remained excluded and participant 2 retained access. The fixture verified stored participants 2 and 3 before a post refresh and 2 and 4 afterwards.
+
+These are direct hook calls with synthetic records and viewer IDs on isolated W16 copies. They cover moves within a catalogue and between public forums. They do not establish browser session behavior, public-to-private conversion, multilingual operation, production migration, ranking or large-index performance. Keep the shared indexer paused and retain #184.
+
+Run the following generators from the probes directory with separate new private directories and the restore procedure above. Verify after shutdown with `python3.11 verify-points-109.py "$W" numoves`.
+
+| Generator | Suffix | Requests across four runtimes |
+| --- | --- | ---: |
+| nusearch-move-fixture.sh | numove3 | 44 |
+| nusearch-viewer-fixture.sh | numoveviewer | 32 |
+| nusearch-public-fixture.sh | numovepublic | 28 |
+
+All 104 requests passed with clean logs and shutdowns. The CLI fixture passed 81 cases and 279 checks per runtime. Pilots are excluded.

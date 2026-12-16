@@ -275,7 +275,9 @@ class Composr_fulltext_engine
                 return array();
             }
 
-            $extra_join_clause .= ' AND ixxx.' . $index_permissions_field . ' IN (';
+            // Qualified fields can refer to the current content location instead of an indexed snapshot.
+            $permission_field = (strpos($index_permissions_field, '.') === false) ? ('ixxx.' . $index_permissions_field) : $index_permissions_field;
+            $extra_join_clause .= ' AND ' . $permission_field . ' IN (';
             foreach ($cat_access as $i => $cat) {
                 if ($i != 0) {
                     $extra_join_clause .= ',';

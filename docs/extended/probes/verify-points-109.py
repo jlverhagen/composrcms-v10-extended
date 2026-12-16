@@ -42,6 +42,8 @@ elif sys.argv[2:]==['syncdav']:
     batches=[('syncdavc',14,191)]
 elif sys.argv[2:]==['lastnine']:
     batches=[('lastnineb',18,1502)]
+elif sys.argv[2:]==['numoves']:
+    batches=[('numove3',11,9),('numoveviewer',8,9),('numovepublic',7,9)]
 elif sys.argv[2:]==['nupublic']:
     batches=[('nupublic4',7,9),('nuregress4',8,9)]
 elif sys.argv[2:]==['nuviews']:
@@ -113,13 +115,20 @@ for suffix,requests,count in batches:
                 assert 'PASS stats ' in (r/(mode+'_stats.out')).read_text()
             for f in r.glob('*.out'):
                 assert b'FAIL ' not in f.read_bytes()
-        if suffix=='nupublic4':
+        if suffix=='numove3':
+            changes=('revoke','restore','move','tick','grant','refresh')
+            for phase in ('nusearch','original','full','create','edit')+changes:
+                body=(r/(phase+'.out')).read_text()
+                assert 'PASS '+phase+' 8.'+v[1]+'.' in body and 'FAIL ' not in body
+                if phase in changes:
+                    assert 'checks 16' in body
+        if suffix in ('nupublic4','numovepublic'):
             for phase in ('nusearch','original','full','create','edit','remove','empty'):
                 body=(r/(phase+'.out')).read_text()
                 assert 'PASS '+phase+' 8.'+v[1]+'.' in body and 'FAIL ' not in body
                 if phase in ('create','edit','remove'):
                     assert body.count('indexed ')==3
-        if suffix in ('nuview4','nuregress4'):
+        if suffix in ('nuview4','nuregress4','numoveviewer'):
             for phase in ('nusearch','original','full','view','edit','remove','batch','resume'):
                 body=(r/(phase+'.out')).read_text()
                 assert 'PASS '+phase+' 8.'+v[1]+'.' in body and 'FAIL ' not in body

@@ -288,10 +288,10 @@ class Hook_search_cns_posts extends FieldsSearchHook
         if (can_use_composr_fulltext_engine('cns_posts', $content, $cutoff !== null || $author != '' || ($search_under != '-1' && $search_under != '!') || get_param_integer('option_cns_posts_starter', 0) == 1)) {
             // This search hook implements the Composr fast custom index, which we use where possible...
 
-            $table = 'f_posts r';
+            $table = 'f_posts r JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_topics s ON s.id=r.p_topic_id';
 
             // Calculate our where clause (search)
-            $where_clause = '';
+            $where_clause = ' AND s.t_forum_id IS NOT NULL';
             $extra_join_clause = '';
             $sq = build_search_submitter_clauses('ixxx.i_poster_id', $author_id, $author);
             if ($sq === null) {
@@ -333,7 +333,7 @@ class Hook_search_cns_posts extends FieldsSearchHook
                     if ($i != 0) {
                         $extra_join_clause .= ' OR ';
                     }
-                    $extra_join_clause .= 'ixxx.i_forum_id=' . strval(intval($cat));
+                    $extra_join_clause .= 's.t_forum_id=' . strval(intval($cat));
                 }
                 $extra_join_clause .= ')';
             }
@@ -361,7 +361,7 @@ class Hook_search_cns_posts extends FieldsSearchHook
             $db = $GLOBALS['FORUM_DB'];
             $index_table = 'f_p_v2_fulltext_index';
             $key_transfer_map = array('id' => 'i_post_id');
-            $index_permissions_field = 'i_forum_id';
+            $index_permissions_field = 's.t_forum_id';
             $rows = $engine->get_search_rows($db, $index_table, $db->get_table_prefix() . $table, $key_transfer_map, $where_clause, $extra_join_clause, $content, $boolean_search, $only_search_meta, $only_titles, $max, $start, $remapped_orderer, $direction, $permissions_module, $index_permissions_field);
         } else {
             $table = 'f_posts r JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_topics s ON r.p_topic_id=s.id';
