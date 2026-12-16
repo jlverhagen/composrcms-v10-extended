@@ -446,6 +446,28 @@ function upgrade_script()
                     }
                     afm_delete_directory('exports/upgrade/', true);
 
+                    // Read the installed integrity inventory before direct extraction can overwrite it.
+                    $installed_inventory = null;
+                    foreach ($addon_contents as $addon_name => $addon_files) {
+                        if (in_array($addon_name, $addons_wanted, true)) {
+                            continue;
+                        }
+                        $archive = get_file_base() . '/imports/addons/' . $addon_name . '.tar';
+                        $registry = 'sources/hooks/systems/addon_registry/' . $addon_name . '.php';
+                        if (!is_file($archive) || is_link($archive) || !in_array($registry, $addon_files, true)) {
+                            continue;
+                        }
+                        if ($installed_inventory === null) {
+                            $inventory_bytes = @file_get_contents(get_file_base() . '/data/files.bin');
+                            $installed_inventory = ($inventory_bytes === false) ? array() : @unserialize($inventory_bytes, array('allowed_classes' => false));
+                            unset($inventory_bytes);
+                            if (!is_array($installed_inventory)) {
+                                $installed_inventory = array();
+                            }
+                        }
+                        upgrade_retained_addon($upgrade_resource, $archive, $registry, $addon_files, $installed_inventory, $dry_run);
+                    }
+
                     $files_for_tar_updating = array();
 
                     // Process files
@@ -780,6 +802,153 @@ function upgrade_script()
     }
 
     up_do_footer();
+}
+
+/**
+ * Refresh existing stock members of a bundled, uninstalled addon without scheduling live extraction.
+ * Preserve the original member set, including addon.inf and any extra local files.
+ *
+ * @param  array $upgrade_resource Open upgrade TAR
+ * @param  PATH $archive Local addon TAR
+ * @param  PATH $registry Expected bundled registry path
+ * @param  array $files Files owned by the incoming registry
+ * @param  array $inventory Installed integrity inventory
+ * @param  boolean $dry_run Only report planned changes
+ */
+function upgrade_retained_addon(&$upgrade_resource, $archive, $registry, $files, $inventory, $dry_run)
+{
+    $old = tar_open($archive, 'rb');
+    $temp = null;
+    try {
+        $entries = tar_get_directory($old, true);
+        if ($entries === null) {
+            return;
+        }
+        $paths = array_column($entries, 'path');
+        if (!in_array($registry, $paths, true) || !in_array('addon.inf', $paths, true) || (count(array_unique($paths)) != count($paths))) {
+            return;
+        }
+
+        $changes = array();
+        foreach ($entries as $offset => $entry) {
+            $path = $entry['path'];
+            if (($path === 'addon.inf') || !in_array($path, $files, true) || (substr($path, -1) === '/')) {
+                continue;
+            }
+            $incoming = tar_get_file($upgrade_resource, $path);
+            if (($incoming === null) || (strlen($incoming['data']) !== $incoming['size'])) {
+                continue;
+            }
+            $current = tar_get_file($old, $path, true);
+            if (($current === null) || (strlen($current['data']) !== $entry['size'])) {
+                return;
+            }
+            $bytes = $current['data'];
+            if (($bytes === $incoming['data']) || (str_replace("\r\n", "\n", $bytes) === str_replace("\r\n", "\n", $incoming['data']))) {
+                continue;
+            }
+
+            // Match the pre-upgrade CMS inventory. Tickets may already be several upgrades behind (#277).
+            $crc = sprintf('%u', crc32(preg_replace('#[\r\n\t ]#', '', $bytes)));
+            $known_tickets = ($registry === 'sources/hooks/systems/addon_registry/tickets.php') && ($path === 'sources/tickets.php') && (hash('sha256', str_replace("\r\n", "\n", $bytes)) === 'b54df538df647797892b857b299242aca02ab25053bd316176bb6583b0f1770b');
+            if (!$known_tickets && ($crc !== ($inventory[$path][0] ?? null))) {
+                continue;
+            }
+            // Keep offsets from the old archive; incoming member order may be different.
+            $changes[$offset] = $incoming;
+            echo do_lang('U_PACKING_MESSAGE', escape_html($path)) . '<br />';
+        }
+        if ($dry_run || empty($changes)) {
+            return;
+        }
+
+        // Copy untouched spans verbatim, including metadata, directory and long-name records.
+        $digest = hash_file('sha256', $archive);
+        if ($digest === false) {
+            intelligent_write_error($archive);
+        }
+        $temp = tempnam(dirname($archive), 'upgrade-');
+        if (($temp === false) || (dirname($temp) !== realpath(dirname($archive)))) {
+            intelligent_write_error($archive);
+        }
+        $out = fopen($temp, 'wb');
+        if ($out === false) {
+            intelligent_write_error($temp);
+        }
+        $in = $old['myfile'];
+        rewind($in);
+        try {
+            foreach ($changes as $offset => $incoming) {
+                $length = $offset - ftell($in);
+                if (($length < 0) || (stream_copy_to_stream($in, $out, $length) !== $length)) {
+                    intelligent_write_error($temp);
+                }
+                $header = fread($in, 512);
+                if ((strlen($header) !== 512) || !in_array($header[156], array("0", "\0"), true)) {
+                    return;
+                }
+                $header = substr_replace($header, sprintf("%011o\0", $incoming['size']), 124, 12);
+                $header = substr_replace($header, '        ', 148, 8);
+                $header = substr_replace($header, sprintf("%06o\0 ", tar_crc($header)), 148, 8);
+                $body = str_pad($incoming['data'], file_size_to_tar_block_size($incoming['size']), "\0");
+                if ((fwrite($out, $header) !== 512) || (fwrite($out, $body) !== strlen($body)) || (fseek($in, file_size_to_tar_block_size($entries[$offset]['size']), SEEK_CUR) !== 0)) {
+                    intelligent_write_error($temp);
+                }
+            }
+            $remaining = fstat($in)['size'] - ftell($in);
+            if (($remaining < 512) || (stream_copy_to_stream($in, $out) !== $remaining) || !fflush($out)) {
+                intelligent_write_error($temp);
+            }
+        } finally {
+            fclose($out);
+        }
+
+        $check = tar_open($temp, 'rb');
+        try {
+            $directory = tar_get_directory($check, true);
+            if (($directory === null) || (array_column($directory, 'path') !== $paths)) {
+                intelligent_write_error($temp);
+            }
+            foreach ($changes as $offset => $incoming) {
+                $written = tar_get_file($check, $entries[$offset]['path'], true);
+                if (($written === null) || ($written['data'] !== $incoming['data'])) {
+                    intelligent_write_error($temp);
+                }
+            }
+        } finally {
+            tar_close($check);
+        }
+
+        // Keep a byte-identical rollback copy outside the *.tar catalogue. Never unlink the live TAR first.
+        $backup = $archive . '.' . $digest . '.bak';
+        if (!file_exists($backup) && !is_link($backup)) {
+            $rollback = fopen($backup, 'xb');
+            if ($rollback === false) {
+                intelligent_write_error($backup);
+            }
+            try {
+                rewind($in);
+                if (!chmod($backup, fileperms($archive) & 0777) || (stream_copy_to_stream($in, $rollback) !== fstat($in)['size']) || !fflush($rollback)) {
+                    intelligent_write_error($backup);
+                }
+            } finally {
+                fclose($rollback);
+            }
+        }
+        if (is_link($backup) || !is_file($backup) || (hash_file('sha256', $backup) !== $digest) || (hash_file('sha256', $archive) !== $digest)) {
+            intelligent_write_error($backup);
+        }
+        if (!chmod($temp, fileperms($archive) & 0777) || !rename($temp, $archive)) {
+            intelligent_write_error($archive);
+        }
+        $temp = null;
+        sync_file($archive);
+    } finally {
+        tar_close($old);
+        if (is_string($temp) && is_file($temp)) {
+            unlink($temp);
+        }
+    }
 }
 
 /**
