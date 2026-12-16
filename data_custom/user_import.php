@@ -57,16 +57,89 @@ if (!USER_IMPORT_ENABLED) {
     access_denied('ADMIN_ONLY');
 }
 
-if (PHP_SAPI !== 'cli') {
-    if (($_SERVER['REQUEST_METHOD'] !== 'POST') || !$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
-        access_denied('ADMIN_ONLY');
-    }
-    require_code('csrf_filter');
-    $token = post_param_string('csrf_token', null);
-    if (!csrf_filter_active() || ($token === null) || ($token === '')) {
-        access_denied('ADMIN_ONLY');
-    }
-    check_csrf_token($token);
+if (PHP_SAPI === 'cli') {
+    do_user_import();
+    return;
 }
 
-do_user_import();
+if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+    access_denied('ADMIN_ONLY');
+}
+require_code('csrf_filter');
+if (!csrf_filter_active()) {
+    access_denied('ADMIN_ONLY');
+}
+
+header('Cache-Control: private, no-store');
+header('Referrer-Policy: no-referrer');
+header('X-Frame-Options: DENY');
+header("Content-Security-Policy: frame-ancestors 'none'; form-action 'self'; base-uri 'none'");
+
+$method = $_SERVER['REQUEST_METHOD'];
+if ($method === 'GET') {
+    $token = escape_html(generate_csrf_token());
+    $source = user_import_is_remote() ? 'Configured remote CSV' : 'Local CSV on this server';
+    $column = escape_html($GLOBALS['USER_IMPORT_WANTED'][USER_IMPORT_MATCH_KEY]);
+    $content = <<<HTML
+<h1>Confirm member import</h1>
+<p>This import can create accounts and update existing members. Changes take effect immediately.</p>
+<dl><dt>Source</dt><dd>{$source}</dd><dt>Match members by</dt><dd>{$column}</dd></dl>
+<p>Check the source file before continuing. The importer reads the current file when you confirm.</p>
+<form action="user_import.php" method="post">
+    <input type="hidden" name="csrf_token" value="{$token}">
+    <label><input type="checkbox" name="confirm_import" value="1" required> I have reviewed the CSV and want to apply these changes.</label>
+    <p><button type="submit">Import members</button> <a href="../adminzone/">Cancel</a></p>
+</form>
+HTML;
+} elseif ($method === 'POST') {
+    $token = post_param_string('csrf_token', '');
+    if (($token === '') || (post_param_string('confirm_import', '') !== '1')) {
+        access_denied('ADMIN_ONLY');
+    }
+    $owner = array('token' => $token, 'member_id' => get_member(), 'session_id' => get_session_id());
+    $db = $GLOBALS['SITE_DB'];
+    $issued = $db->query_select_value_if_there('post_tokens', 'generation_time', $owner);
+    $claimed = 0;
+    if (($issued !== null) && ($issued > 0)) {
+        check_csrf_token($token);
+        // Only one simultaneous request can consume this form, even before the
+        // first request finishes reading the CSV. Never accept a session ID alone.
+        $owner['generation_time'] = $issued;
+        $claimed = $db->query_update('post_tokens', array('generation_time' => 0), $owner, '', null, null, true);
+    }
+    if ($claimed !== 1) {
+        http_response_code(409);
+        $content = '<h1>Confirmation unavailable</h1><p>This form is no longer valid. No import was started by this request.</p>'
+            . '<p><a href="user_import.php">Review a new import</a></p>';
+    } else {
+        $counts = do_user_import();
+        if ($counts === null) {
+            $content = '<h1>Import could not start</h1><p>Check that the CSV is readable and contains a header row.</p>';
+        } else {
+            $content = '<h1>Member import complete</h1><dl><dt>Rows creating accounts</dt><dd>' . $counts['created']
+                . '</dd><dt>Rows updating accounts</dt><dd>' . $counts['updated']
+                . '</dd><dt>Rows skipped</dt><dd>' . $counts['skipped'] . '</dd></dl>';
+        }
+    }
+    $content .= '<p><a href="../adminzone/">Return to Admin Zone</a></p>';
+} else {
+    access_denied('ADMIN_ONLY');
+}
+?>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Member CSV import</title>
+    <style>
+        body { margin: 0; background: #eef3f7; color: #18354a; font: 1rem/1.55 system-ui, sans-serif; }
+        main { max-width: 37rem; margin: 6vh auto; padding: clamp(1rem, 5vw, 2.5rem); background: white; border-top: .3rem solid #146b71; }
+        h1 { font-size: 1.6rem; line-height: 1.2; margin-top: 0; }
+        dl { background: #f2f7f8; padding: 1rem; overflow-wrap: anywhere; }
+        dt { font-weight: 600; } dd { margin: 0; } dd + dt { margin-top: .75rem; }
+        button { color: white; background: #146b71; font: inherit; border: none; padding: .65rem 1rem; cursor: pointer; margin-right: 1rem; }
+        a { color: #135884; }
+    </style>
+</head>
+<body><main><?php echo $content; ?></main></body>
+</html>

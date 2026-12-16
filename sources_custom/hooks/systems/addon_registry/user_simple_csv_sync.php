@@ -86,7 +86,7 @@ class Hook_addon_registry_user_simple_csv_sync
      */
     public function get_description()
     {
-        return 'A simple system for importing and exporting member CSV files automatically, on a scheduler. This is intended as a base for programmers seeking to integrate simple user synching, and requires custom programming to customise it. The [tt]data_custom/modules/user_export[/tt] directory contains private data. Confirm that your server denies HTTP access before enabling imports or exports. Apache must honour the bundled [tt].htaccess[/tt]. Configure equivalent protection on other servers. Back up local files and access rules before an addon refresh. Imports default to disabled and read local [tt]in.csv[/tt] directly. Configure a trusted HTTPS URL only for remote imports.';
+        return 'A simple system for importing and exporting member CSV files automatically, on a scheduler. This is intended as a base for programmers seeking to integrate simple user synching, and requires custom programming to customise it. The [tt]data_custom/modules/user_export[/tt] directory contains private data. Confirm that your server denies HTTP access before enabling imports or exports. Apache must honour the bundled [tt].htaccess[/tt]. Configure equivalent protection on other servers. Back up local files and access rules before an addon refresh. Imports default to disabled and read local [tt]in.csv[/tt] directly. Configure a trusted HTTPS URL only for remote imports. When imports are enabled, a signed-in super-admin can open [tt]data_custom/user_import.php[/tt] to confirm a manual import. The form reads the configured CSV only on confirmation. CLI and scheduled imports run without a form.';
     }
 
     /**
