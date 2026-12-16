@@ -40,6 +40,8 @@ elif sys.argv[2:]==['devtools']:
     batches=[('devtools',37,501)]
 elif sys.argv[2:]==['syncdav']:
     batches=[('syncdavc',14,191)]
+elif sys.argv[2:]==['lastnine']:
+    batches=[('lastnineb',18,1502)]
 elif sys.argv[2:]==['reports']:
     batches=[('reports',13,11)]
 elif sys.argv[2:]==['seeds']:
@@ -68,7 +70,14 @@ for suffix,requests,count in batches:
         for f in list(r.glob('*.out'))+list(r.glob('run8?'))+list(d.glob('*.log')):
             assert not re.search(rb'PHP (?:Deprecated|Warning|Notice|Fatal|Parse)|Stack trace:|ERROR:|WARNING:',f.read_bytes()),f.name
         redirects=2 if suffix in ('mediad','banner') else 0
-        other=4 if suffix=='syncdavc' else 0
+        other=4 if suffix=='syncdavc' else int(suffix=='lastnineb')
+        if suffix=='lastnineb':
+            assert re.findall(r'^(\w+) 206 \d+$',log,re.M)==['partial']
+            for name,value in [('full',b'private fixture data'),('partial',b'vate f')]:
+                assert (r/(name+'.out')).read_bytes().split(b'\r\n\r\n',1)[1]==value
+            for phase in ('guest','setup','providers','display','repeat','points','finish'):
+                body=(r/(phase+'.out')).read_text()
+                assert 'FAIL ' not in body and 'PASS '+phase+' 8.'+v[1]+'.' in body
         assert len(re.findall(r'^\w+ 200 \d+$',log,re.M))==requests-redirects-other
         if suffix=='syncdavc':
             from xml.etree import ElementTree as ET

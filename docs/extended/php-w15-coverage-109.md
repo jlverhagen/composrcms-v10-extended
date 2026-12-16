@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 91 have direct alpha.109 installed evidence and 10 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 100 have direct alpha.109 installed evidence. NuSearch retains earlier helper evidence under #184/#185. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -44,7 +44,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Remote Content Grabber, Reported Content and Static Export](php-w15-reports-109.md) | 3 | 52 |
 | [Tester, Testing Platform and Theme Debug](php-w15-devtools-109.md) | 3 | 148 |
 | [Twitter Support, Under18s, User Simple CSV Sync and WebDAV](php-w15-syncdav-109.md) | 4 | 56 |
-| **Total** | **91** | **1,624** |
+| [Remaining installed checks and NuSearch comparison](php-w15-lastnine-109.md) | 9 | 72 |
+| **Total** | **100** | **1,696** |
 
 ## Published replays
 
@@ -85,7 +86,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `amazon_affiliate_sales` | 4 | Same | Exact | [alpha.109](#published-replays) |  |
 | `analysr` | 2 | Same | Exact | [alpha.109](#published-replays) |  |
 | `antispam_question` | 2 | Same | Exact | [alpha.109](#published-replays) |  |
-| `bankr` | 6 | Same | Exact | [Earlier](php-w15-bankr-installed-2026-12-05.json) |  |
+| `bankr` | 6 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Synthetic points, [Earlier](php-w15-bankr-installed-2026-12-05.json) |
 | `banner_click_points` | 2 | Same | Exact | [alpha.109](php-w15-banner-109.md) | Repeat awards #259, [Earlier](php-w15-banner-click-points-installed-2026-12-06.json) |
 | `bantr` | 10 | Same | Exact | [alpha.109](php-w15-community-109.md) | Private challenge and reward, [Earlier](php-w15-status-2026-12-13.md) |
 | `better_mail` | 229 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) | [Newsletter MIME](php-w15-news-109.md) |
@@ -103,19 +104,19 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `comcode_html_whitelist` | 6 | Same | Local | [alpha.109](php-w15-world-109.md) | Local configuration preserved, [Earlier](php-w15-whitelist-installed-2026-12-06.json) |
 | `community_billboard` | 20 | Same | Unregistered | [alpha.109](#published-replays) |  |
 | `composer` | 3 | Same | Unregistered | [alpha.109](#published-replays) | Synthetic loader only #254 |
-| `composr_tutorials` | 1454 | Same | Exact | [Earlier](php-w15-tutorials-installed-2026-12-06.json) |  |
+| `composr_tutorials` | 1454 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Cache and carousel, [Earlier](php-w15-tutorials-installed-2026-12-06.json) |
 | `content_oop_api` | 2 | Same | Exact | [alpha.109](php-w15-maps-109.md) | Catalogue queries, [Earlier](php-content-oop-alpha105-installed-2026-12-10.json) |
 | `content_read_tracking` | 3 | Same | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `crosswordr` | 11 | Same | Exact | [alpha.109](php-w15-quiz-109.md) | One-word grid and cache, [Earlier](php-w15-crosswordr-installed-2026-12-07.json) |
 | `custom_ratings` | 2 | Same | Exact | [alpha.109](php-w15-classified-109.md) | Conditional consumer only #140, [Earlier](php-w15-custom-ratings-installed-2026-12-07.json) |
 | `data_mappr` | 10 | Same | Local | [alpha.109](php-w15-maps-109.md) | Shared override preserved, [Earlier](php-data-mappr-alpha105-installed-2026-12-10.json) |
-| `directory_protect` | 2 | Same | Exact | [Earlier](php-w15-directory-protect-installed-2026-12-07.json) |  |
+| `directory_protect` | 2 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Full and partial text, [Earlier](php-w15-directory-protect-installed-2026-12-07.json) |
 | `disastr` | 15 | Same | Exact | [alpha.109](php-w15-rewards-109.md) | Points Store purchases, [Earlier](php-w15-status-2026-12-13.md) |
 | `downloads_carousel` | 3 | Same | Exact | [alpha.109](php-w15-downloads-109.md) | Visibility review #145, [Earlier](php-w15-downloads-carousel-installed-2026-12-07.json) |
 | `downloads_followup_email` | 6 | Same | Exact | [alpha.109](php-w15-downloads-109.md) | Delivery disabled, [Earlier](php-w15-downloads-followup-installed-2026-12-07.json) |
-| `ebay_store` | 4 | Same | Exact | [Earlier](php-w15-ebay-store-installed-2026-12-07.json) |  |
+| `ebay_store` | 4 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Inert widget, [Earlier](php-w15-ebay-store-installed-2026-12-07.json) |
 | `extended_media_rendering` | 4 | Same | Exact | [alpha.109](php-w15-media-109.md) | Server rendering, [Earlier](php-w15-extended-media-installed-2026-12-07.json) |
-| `external_db_login` | 8 | Same | Exact | [Earlier](php-w15-guest-provider-2026-12-14.md) | Provider deferred #152 |
+| `external_db_login` | 8 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Fallback only #152, [Earlier](php-w15-guest-provider-2026-12-14.md) |
 | `facebook_support` | 51 | Same | Unregistered | [alpha.109](#published-replays) | Local SDK and markup only |
 | `free_article_import` | 3 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
 | `gallery_syndication` | 22 | Changed | Unregistered | [alpha.109](php-w15-installed-31-2026-12-14.md) |  |
@@ -140,12 +141,12 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `member_filedumps` | 5 | Same | Exact | [alpha.109](php-w15-world-109.md) | Synthetic files only #176, [Earlier](php-w15-member-filedumps-installed-2026-12-09.json) |
 | `mentorr` | 5 | Same | Exact | [alpha.109](php-w15-points-comments-109.md) | #178, [Earlier](php-alpha28-chooser-browser-2026-12-10.json), Chooser retest #265, see also [initial checks](php-w15-mentorr-installed-2026-12-09.json) |
 | `meta_toolkit` | 15 | Same | Exact | [alpha.109](php-w15-admin-109.md) | Schema text only, no SQL execution, [Earlier](php-w15-meta-toolkit-installed-2026-12-09.json) |
-| `multi_domain_login` | 3 | Same | Exact | [Earlier](php-w15-multi-domain-login-installed-2026-12-09.json) |  |
+| `multi_domain_login` | 3 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | URL generation only, [Earlier](php-w15-multi-domain-login-installed-2026-12-09.json) |
 | `newsletter_no_members` | 2 | Same | Exact | [alpha.109](php-w15-news-109.md) | Daily and catch-up #182, [Earlier](php-w15-newsletter-no-members-installed-2026-12-09.json) |
-| `nusearch` | 9 | Same | Held | [Earlier](php-nusearch-alpha105-installed-2026-12-10.json) | Held #184/#185, helper only |
-| `openid` | 12 | Same | Exact | [Earlier](php-w15-openid-installed-2026-12-12.json) | Provider-free only |
-| `pagination_protection` | 2 | Same | Exact | [Earlier](php-w15-pagination-protection-installed-2026-12-12.json) |  |
-| `password_censor` | 11 | Same | Exact | [Earlier](php-w15-password-censor-installed-2026-12-12.json) |  |
+| `nusearch` | 9 | Same | Held | [Earlier](php-nusearch-alpha105-installed-2026-12-10.json) | Held #184/#185, helper only, [archive comparison](php-w15-lastnine-109.md) |
+| `openid` | 12 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Provider-free forms, [Earlier](php-w15-openid-installed-2026-12-12.json) |
+| `pagination_protection` | 2 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Parameter cap, [Earlier](php-w15-pagination-protection-installed-2026-12-12.json) |
+| `password_censor` | 11 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Explicit tags, [Earlier](php-w15-password-censor-installed-2026-12-12.json) |
 | `pdf_viewer` | 403 | Same | Exact | [alpha.109](php-w15-media-109.md) | Server rendering, [Earlier](php-w15-pdf-viewer-installed-2026-12-12.json) |
 | `pointstore_to_main` | 3 | Same | Exact | [alpha.109](php-w15-shop-109.md) | #193, [Earlier](php-w15-pointstore-main-installed-2026-12-12.json) |
 | `psds` | 16 | Same | Exact | [alpha.109](php-w15-seeds-109.md) | Image types, [Earlier](php-w15-psds-installed-2026-12-12.json) |
