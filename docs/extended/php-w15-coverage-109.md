@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 84 have direct alpha.109 installed evidence and 17 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 87 have direct alpha.109 installed evidence and 14 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -42,7 +42,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Health Check, Install Profile Generator and Meta Toolkit](php-w15-admin-109.md) | 3 | 48 |
 | [PSDS, Purrrr and Related Members](php-w15-seeds-109.md) | 3 | 28 |
 | [Remote Content Grabber, Reported Content and Static Export](php-w15-reports-109.md) | 3 | 52 |
-| **Total** | **84** | **1,420** |
+| [Tester, Testing Platform and Theme Debug](php-w15-devtools-109.md) | 3 | 148 |
+| **Total** | **87** | **1,568** |
 
 ## Published replays
 
@@ -159,9 +160,9 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `static_export` | 4 | Same | Exact | [alpha.109](php-w15-reports-109.md) | Two-file archives #210, [Earlier](php-w15-resume-2026-12-06.md#static-export---bounded-installed-checks-2026-12-13) |
 | `stealr` | 7 | Same | Unregistered | [alpha.109](php-w15-rewards-109.md) | Private only #212, [Earlier](php-w15-resume-2026-12-06.md#stealr---isolated-installed-selection-checks-2026-12-13) |
 | `tag_cloud` | 3 | Same | Exact | [alpha.109](php-w15-discovery-109.md) | Guest and admin tags, [Earlier](php-w15-blocks-2026-12-14.md) |
-| `tester` | 18 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#tester---installed-php-85-fix-and-replay-2026-12-13) |  |
-| `testing_platform` | 463 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#testing-platform---selected-installed-suites-2026-12-13) | Selected suites only |
-| `theme_debug` | 5 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#theme-debug---installed-read-only-css-analysis-2026-12-13) |  |
+| `tester` | 18 | Same | Unregistered | [alpha.109](php-w15-devtools-109.md) | Null assignments #215, [Earlier](php-w15-resume-2026-12-06.md#tester---installed-php-85-fix-and-replay-2026-12-13) |
+| `testing_platform` | 463 | Same | Unregistered | [alpha.109](php-w15-devtools-109.md) | Four selected suites, [Earlier](php-w15-resume-2026-12-06.md#testing-platform---selected-installed-suites-2026-12-13) |
+| `theme_debug` | 5 | Same | Unregistered | [alpha.109](php-w15-devtools-109.md) | CSS analysis and picker #75, [Earlier](php-w15-resume-2026-12-06.md#theme-debug---installed-read-only-css-analysis-2026-12-13) |
 | `thumbnail_editor` | 9 | Same | Unregistered | [alpha.109](php-w15-images-109.md) | Source changes #217, [Earlier](php-w15-resume-2026-12-06.md#thumbnail-editor---installed-gd-compatibility-2026-12-13) |
 | `top_posters` | 2 | Same | Exact | [alpha.109](php-w15-discovery-109.md) | Ranking only #80, [Earlier](php-w15-blocks-2026-12-14.md) |
 | `translation` | 5 | Same | Unregistered | [alpha.109](php-w15-languages-109.md) | Offline cache #221, [Earlier](php-w15-resume-2026-12-06.md#translation---installed-offline-acceptance-2026-12-13) |
