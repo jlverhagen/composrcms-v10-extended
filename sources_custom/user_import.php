@@ -24,7 +24,7 @@ function init__user_import()
 
     define('USER_IMPORT_MATCH_KEY', 'id'); // defined in terms of the local key
 
-    define('USER_IMPORT_URL', get_base_url() . '/data_custom/modules/user_export/in.csv'); // Can be remote, we do an HTTP download to the path below (even if local)...
+    define('USER_IMPORT_URL', null); // Read the local CSV directly unless a remote source is configured
     define('USER_IMPORT_TEMP_PATH', 'data_custom/modules/user_export/in.csv');
 
     global $USER_IMPORT_WANTED;
@@ -42,19 +42,23 @@ function do_user_import()
         @set_time_limit(0);
     }
 
-    if (!USER_IMPORT_TEST_MODE) {
+    if (!USER_IMPORT_TEST_MODE && (USER_IMPORT_URL !== null) && (USER_IMPORT_URL !== '')) {
         require_code('files');
-        safe_ini_set('auto_detect_line_endings', '1');
-        $infile = fopen(get_custom_file_base() . '/' . USER_IMPORT_TEMP_PATH, 'wb');
-        $test = http_download_file(USER_IMPORT_URL, null, false, false, 'Composr', null, null, null, null, null, $infile);
-        fclose($infile);
-        if (is_null($test)) {
+        // A failed transfer must never truncate the site's local CSV.
+        $infile = tmpfile();
+        if ($infile === false) {
             return;
         }
-        $infile = fopen(get_custom_file_base() . '/' . USER_IMPORT_TEMP_PATH, 'rb');
+        $test = http_download_file(USER_IMPORT_URL, null, false, false, 'Composr', null, null, null, null, null, $infile);
+        if (is_null($test) || ($test === false) || !rewind($infile)) {
+            fclose($infile);
+            return;
+        }
     } else {
-        safe_ini_set('auto_detect_line_endings', '1');
-        $infile = fopen(get_custom_file_base() . '/' . USER_IMPORT_TEMP_PATH, 'rt');
+        $infile = fopen(get_custom_file_base() . '/' . USER_IMPORT_TEMP_PATH, 'rb');
+        if ($infile === false) {
+            return;
+        }
     }
 
     require_code('cns_members_action');

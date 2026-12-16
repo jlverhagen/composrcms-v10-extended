@@ -49,4 +49,24 @@ require($FILE_BASE . '/sources/global.php');
 
 require_code('user_import');
 
+if (!USER_IMPORT_ENABLED) {
+    if (PHP_SAPI === 'cli') {
+        fwrite(STDERR, "CSV imports are disabled.\n");
+        exit(1);
+    }
+    access_denied('ADMIN_ONLY');
+}
+
+if (PHP_SAPI !== 'cli') {
+    if (($_SERVER['REQUEST_METHOD'] !== 'POST') || !$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+        access_denied('ADMIN_ONLY');
+    }
+    require_code('csrf_filter');
+    $token = post_param_string('csrf_token', null);
+    if (!csrf_filter_active() || ($token === null) || ($token === '')) {
+        access_denied('ADMIN_ONLY');
+    }
+    check_csrf_token($token);
+}
+
 do_user_import();
