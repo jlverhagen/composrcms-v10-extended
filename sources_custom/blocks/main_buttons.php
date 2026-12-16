@@ -31,6 +31,7 @@ class Block_main_buttons
         $info['hacked_by'] = null;
         $info['hack_version'] = null;
         $info['version'] = 3;
+        $info['update_require_upgrade'] = true;
         $info['locked'] = false;
         $info['parameters'] = array('param', 'extra', 'max', 'height', 'title');
         return $info;
