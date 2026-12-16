@@ -33,6 +33,20 @@ for path in re.findall(r'\]\(([^)#]+)', index):
         assert (docs / path).is_file(), path
 ledger = json.loads((docs / 'php-workflow-acceptance.json').read_text())
 assert len(ledger['cases']) == 16
+w15, = [case for case in ledger['cases'] if case['id'] == 'W15']
+assert w15['acceptance_gaps'] == {'related_members':81, 'installprofile_generator':166, 'external_db_login':152}
+assert set(w15['acceptance_gaps']) <= ids
+nu = w15['additional_reviewed_addons']['nusearch']
+assert nu['issue'] == 185 and nu['functional_followup'] == 184
+replay = nu['installed_replay']
+assert replay['status'] == 'bounded_php_complete' and replay['shared_indexer'] == 'held'
+assert (docs / replay['evidence']).is_file()
+runs = {'nuvtwo':4, 'nuhook7':5, 'nuview4':8, 'nupublic4':7, 'nuregress4':8, 'numove3':11, 'numoveviewer':8, 'numovepublic':7}
+nu_batch, = [r for r in batches if replay['evidence'] in r[1]]
+assert len(w15['results']) * sum(runs.values()) == replay['requests_including_baselines'] == int(nu_batch[3])
+for version, result in w15['results'].items():
+    prefix = 'points31-' + version.replace('.', '') + '-'
+    assert all(prefix + suffix in result['fixture_ids'] for suffix in runs)
 for case in ledger['cases']:
     assert set(case['results']) == {'8.2','8.3','8.4','8.5'}
     for result in case['results'].values():

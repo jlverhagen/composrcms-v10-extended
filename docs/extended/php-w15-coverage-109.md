@@ -70,7 +70,7 @@ The first 8.2 Alternate Emoticons harness relied on implicit registry loading fr
 
 The [registration check](probes/w15-registrations-109.py) read the retained post-upgrade database dump and compared its 156 distinct addon rows to live registry filenames for the selected set. All 71 selected registrations agreed. Of these, 68 matched every published file. Preserve the two local variations and the deliberately absent NuSearch indexer. Of 30 unregistered addons, 28 had no payloads and two (Facebook Support and User Mappr) shared some paths. Do not install all 30 based on file counts.
 
-- Keep NuSearch #184/#185 held. The private engine test used synthetic tables. Private scheduler tested on synthetic content only.
+- NuSearch #185 is complete for the tested PHP scope. The shared indexer remains paused under #184. The corrected candidate ran only in disposable copies.
 - External Database Login #152 passed guest fallback and simulated-provider checks. The owner deferred configured provider integration. Keep #151 separate.
 - Install Profile Generator #166 produced private archives and parsed hooks. Keep shared exports on hold for #165. No profile application or browser export acceptance.
 - Keep Related Members #81 held. The public-field replay verified each FPM version. Other viewer and cache cases remain held. Top Posters #80 remains a functional and fixture follow-up.
@@ -146,7 +146,7 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `meta_toolkit` | 15 | Same | Exact | [alpha.109](php-w15-admin-109.md) | Schema text only, no SQL execution, [Earlier](php-w15-meta-toolkit-installed-2026-12-09.json) |
 | `multi_domain_login` | 3 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | URL generation only, [Earlier](php-w15-multi-domain-login-installed-2026-12-09.json) |
 | `newsletter_no_members` | 2 | Same | Exact | [alpha.109](php-w15-news-109.md) | Daily and catch-up #182, [Earlier](php-w15-newsletter-no-members-installed-2026-12-09.json) |
-| `nusearch` | 9 | Same | Held | [alpha.109](php-w15-nusearch-109.md) | Published CRC defect, candidate passed, indexer held #184/#185, [Earlier](php-nusearch-alpha105-installed-2026-12-10.json), [archive comparison](php-w15-lastnine-109.md) |
+| `nusearch` | 9 | Same | Held | [alpha.109](php-w15-nusearch-109.md) | Published CRC defect, candidate passed, PHP #185 complete, shared indexer held #184, [Earlier](php-nusearch-alpha105-installed-2026-12-10.json), [archive comparison](php-w15-lastnine-109.md) |
 | `openid` | 12 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Provider-free forms, [Earlier](php-w15-openid-installed-2026-12-12.json) |
 | `pagination_protection` | 2 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Parameter cap, [Earlier](php-w15-pagination-protection-installed-2026-12-12.json) |
 | `password_censor` | 11 | Same | Exact | [alpha.109](php-w15-lastnine-109.md) | Explicit tags, [Earlier](php-w15-password-censor-installed-2026-12-12.json) |

@@ -1,6 +1,10 @@
 # NuSearch CRC correction and installed replay, December 15, 2026 Central
 
-The published alpha.109 package reproduced #184 in each of four private Core alpha.31 installations. The corrected source passed the same SQL case on PHP-FPM 8.2.36, 8.3.37, 8.4.28 and 8.5.13. Keep #184 and #185 open for integration. The shared site and its held cron hook were untouched.
+The published alpha.109 package reproduced #184 in each of four private Core alpha.31 installations. The corrected source passed the same SQL case on PHP-FPM 8.2.36, 8.3.37, 8.4.28 and 8.5.13. The PHP compatibility audit #185 is complete. Keep #184 open for functional and operational follow-ups. The shared site and its held cron hook were untouched.
+
+## PHP compatibility conclusion
+
+[Core 7331921](https://github.com/jlverhagen/composrcms-v10-extended/commit/733192117a2df63f069b06836f93ef9391f5992c) completes the tested scope across four PHP versions. The five batches recorded 16 + 20 + 32 + 60 + 104 = 232 requests, including the original wrong answer. The final 104 passed. No unresolved PHP diagnostic was found in the tested paths. Hub alpha.109 still has the original implementation. Keep shared indexing paused pending #184. Rebuild indexes and verify the replacement package separately before enabling it.
 
 ## Results
 
