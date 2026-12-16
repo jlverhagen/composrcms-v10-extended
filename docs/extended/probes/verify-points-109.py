@@ -38,6 +38,8 @@ elif sys.argv[2:]==['calendar']:
     batches=[('calendarf',12,48)]
 elif sys.argv[2:]==['devtools']:
     batches=[('devtools',37,501)]
+elif sys.argv[2:]==['syncdav']:
+    batches=[('syncdavc',14,191)]
 elif sys.argv[2:]==['reports']:
     batches=[('reports',13,11)]
 elif sys.argv[2:]==['seeds']:
@@ -66,7 +68,19 @@ for suffix,requests,count in batches:
         for f in list(r.glob('*.out'))+list(r.glob('run8?'))+list(d.glob('*.log')):
             assert not re.search(rb'PHP (?:Deprecated|Warning|Notice|Fatal|Parse)|Stack trace:|ERROR:|WARNING:',f.read_bytes()),f.name
         redirects=2 if suffix in ('mediad','banner') else 0
-        assert len(re.findall(r'^\w+ 200 \d+$',log,re.M))==requests-redirects
+        other=4 if suffix=='syncdavc' else 0
+        assert len(re.findall(r'^\w+ 200 \d+$',log,re.M))==requests-redirects-other
+        if suffix=='syncdavc':
+            from xml.etree import ElementTree as ET
+            assert sorted(re.findall(r'^(\w+) 401 \d+$',log,re.M))==['absent','present']
+            assert sorted(re.findall(r'^(\w+) 207 \d+$',log,re.M))==['prop0','prop1']
+            for phase,checks in [('age',27),('twitter',8),('csv',15)]:
+                body=(r/(phase+'.out')).read_bytes().split(b'\r\n\r\n',1)[1]
+                assert body.count(b'PASS ')==checks+1 and b'FAIL ' not in body
+            def paths(version):
+                data=(w/('points31-'+version+'-syncdavc')/'prop1.out').read_bytes()
+                return sorted(node.text for node in ET.fromstring(data.split(b'\r\n\r\n',1)[1]).findall('{DAV:}response/{DAV:}href'))
+            assert 'collections 9\n' in log and paths(v)==paths('82')
         if suffix=='banner':
             assert sorted(re.findall(r"^(\w+) 302 0$",log,re.M))==["click","repeat"]
             for phase,delta in [('view',0),('first',1),('final',2)]:

@@ -9,7 +9,7 @@ The [comparison](probes/w15-compare-109.py) verified both sets of package digest
 - Better Mail changed mail.php and SwiftMailer Base64ContentEncoder.php.
 - Free Article Import, Gallery Syndication and Sortable Tables each changed one PHP file.
 
-All four changed packages passed the initial published replay. Of 101 selected addons, 87 have direct alpha.109 installed evidence and 14 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
+All four changed packages passed the initial published replay. Of 101 selected addons, 91 have direct alpha.109 installed evidence and 10 retain earlier evidence with its original limits. Matching bytes alone cannot establish workflow coverage.
 
 ## Installed batches
 
@@ -43,7 +43,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [PSDS, Purrrr and Related Members](php-w15-seeds-109.md) | 3 | 28 |
 | [Remote Content Grabber, Reported Content and Static Export](php-w15-reports-109.md) | 3 | 52 |
 | [Tester, Testing Platform and Theme Debug](php-w15-devtools-109.md) | 3 | 148 |
-| **Total** | **87** | **1,568** |
+| [Twitter Support, Under18s, User Simple CSV Sync and WebDAV](php-w15-syncdav-109.md) | 4 | 56 |
+| **Total** | **91** | **1,624** |
 
 ## Published replays
 
@@ -168,14 +169,14 @@ Same and Changed compare alpha.108 with alpha.109. Exact means every referenced 
 | `translation` | 5 | Same | Unregistered | [alpha.109](php-w15-languages-109.md) | Offline cache #221, [Earlier](php-w15-resume-2026-12-06.md#translation---installed-offline-acceptance-2026-12-13) |
 | `transliteration` | 179 | Same | Unregistered | [alpha.109](php-w15-languages-109.md) | Private fallback, [Earlier](php-w15-resume-2026-12-06.md#transliteration---installed-icu-and-fallback-acceptance-2026-12-13) |
 | `trickstr` | 17 | Same | Exact | [alpha.109](php-w15-community-109.md) | Fresh and repeat replies, [Earlier](php-w15-resume-2026-12-06.md#trickstr---lazy-mysqli-connection-fix-2026-12-13) |
-| `twitter_support` | 10 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#twitter-support---installed-setup-and-tls-verification-2026-12-13) | No live provider claim |
-| `under18s` | 2 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#under18s---installed-conversr-membership-checks-2026-12-13) |  |
+| `twitter_support` | 10 | Same | Unregistered | [alpha.109](php-w15-syncdav-109.md) | Offline setup only, [Earlier](php-w15-resume-2026-12-06.md#twitter-support---installed-setup-and-tls-verification-2026-12-13) |
+| `under18s` | 2 | Same | Unregistered | [alpha.109](php-w15-syncdav-109.md) | Synthetic membership #227, [Earlier](php-w15-resume-2026-12-06.md#under18s---installed-conversr-membership-checks-2026-12-13) |
 | `unslider` | 17 | Same | Unregistered | [alpha.109](php-w15-mixed-109.md) | Combined page, [Earlier](php-w15-resume-2026-12-06.md#unslider---installed-block-and-comcode-rendering-2026-12-13) |
 | `user_mappr` | 10 | Same | Unregistered | [alpha.109](php-w15-maps-109.md) | Shared override preserved, [Earlier](php-w15-resume-2026-12-06.md#user-mappr---installed-guest-map-and-profile-fields-2026-12-13) |
-| `user_simple_csv_sync` | 9 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#user-simple-csv-sync---installed-import-and-export-fixes-2026-12-13) | Private import and export only |
+| `user_simple_csv_sync` | 9 | Same | Unregistered | [alpha.109](php-w15-syncdav-109.md) | Private import and export #84, [Earlier](php-w15-resume-2026-12-06.md#user-simple-csv-sync---installed-import-and-export-fixes-2026-12-13) |
 | `usergroup_field_match` | 2 | Same | Unregistered | [alpha.109](php-w15-groups-109.md) | #235, [Earlier](php-w15-resume-2026-12-06.md#usergroup-field-match---installed-conversr-checks-2026-12-13) |
 | `usergroup_intersection` | 2 | Same | Unregistered | [alpha.109](php-w15-groups-109.md) | #237, [Earlier](php-w15-resume-2026-12-06.md#usergroup-intersection---installed-conversr-checks-2026-12-13) |
-| `webdav` | 170 | Same | Unregistered | [Earlier](php-w15-resume-2026-12-06.md#webdav---installed-root-requests-and-missing-user-agent-2026-12-13) | Root requests only |
+| `webdav` | 170 | Same | Unregistered | [alpha.109](php-w15-syncdav-109.md) | Read-only root requests, [Earlier](php-w15-resume-2026-12-06.md#webdav---installed-root-requests-and-missing-user-agent-2026-12-13) |
 | `wordpress_style_page_children` | 2 | Same | Unregistered | [alpha.109](php-w15-pages-109.md) | Reordered previews, [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |
 | `world_regions` | 9 | Same | Unregistered | [alpha.109](php-w15-pages-109.md) | Saved profile fields, [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |
 | `youtube_channel_integration_block` | 12 | Same | Unregistered | [alpha.109](php-w15-discovery-109.md) | Offline empty playlist, [Earlier](php-w15-resume-2026-12-06.md#wordpress-style-page-children-world-regions-and-youtube-channel---2026-12-13) |
