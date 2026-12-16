@@ -47,8 +47,8 @@ Count each addon once, in its first batch. Requests include documented baseline 
 | [Tester, Testing Platform and Theme Debug](php-w15-devtools-109.md) | 3 | 148 |
 | [Twitter Support, Under18s, User Simple CSV Sync and WebDAV](php-w15-syncdav-109.md) | 4 | 56 |
 | [Remaining installed checks and NuSearch comparison](php-w15-lastnine-109.md) | 9 | 72 |
-| [NuSearch baseline and candidate](php-w15-nusearch-109.md) | 1 | 16 |
-| **Total** | **101** | **1,712** |
+| [NuSearch baseline and candidate](php-w15-nusearch-109.md) | 1 | 36 |
+| **Total** | **101** | **1,732** |
 
 ## Published replays
 
@@ -70,7 +70,7 @@ The first 8.2 Alternate Emoticons harness relied on implicit registry loading fr
 
 The [registration check](probes/w15-registrations-109.py) read the retained post-upgrade database dump and compared its 156 distinct addon rows to live registry filenames for the selected set. All 71 selected registrations agreed. Of these, 68 matched every published file. Preserve the two local variations and the deliberately absent NuSearch indexer. Of 30 unregistered addons, 28 had no payloads and two (Facebook Support and User Mappr) shared some paths. Do not install all 30 based on file counts.
 
-- Keep NuSearch #184/#185 held. The private engine test used synthetic tables. No scheduler invocation.
+- Keep NuSearch #184/#185 held. The private engine test used synthetic tables. Private scheduler tested on synthetic content only.
 - External Database Login #152 passed guest fallback and simulated-provider checks. The owner deferred configured provider integration. Keep #151 separate.
 - Install Profile Generator #166 produced private archives and parsed hooks. Keep shared exports on hold for #165. No profile application or browser export acceptance.
 - Keep Related Members #81 held. The public-field replay verified each FPM version. Other viewer and cache cases remain held. Top Posters #80 remains a functional and fixture follow-up.

@@ -65,7 +65,7 @@ function search_test_script()
 
     // Warm up database
     if ($warmup) {
-        $GLOBALS['FORUM_DB']->query_select_value('f_posts_v2_fulltext_index', 'COUNT(*)', array('i_lang' => fallback_lang()));
+        $GLOBALS['FORUM_DB']->query_select_value('f_p_v2_fulltext_index', 'COUNT(*)', array('i_lang' => fallback_lang()));
         $GLOBALS['FORUM_DB']->query_select_value('f_posts', 'COUNT(*)', array('p_cache_forum_id' => 6));
         $GLOBALS['FORUM_DB']->query_value_if_there('SELECT COUNT(*) FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . "f_posts WHERE MATCH (p_post) AGAINST ('yohoho')");
     }

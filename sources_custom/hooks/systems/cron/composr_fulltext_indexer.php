@@ -58,9 +58,9 @@ class Hook_cron_composr_fulltext_indexer
 
         require_code('search');
 
+        $subhook = get_param_string('limit_subhook', null);
         $hooks = find_all_hooks('modules', 'search'); // TODO: Change in v11
         foreach (array_keys($hooks) as $hook) {
-            $subhook = get_param_string('limit_subhook', null);
             if (($subhook !== null) && ($subhook !== $hook)) {
                 continue;
             }
@@ -74,6 +74,11 @@ class Hook_cron_composr_fulltext_indexer
                     $ob->index_for_search($last_cron_time, $total_singular_ngram_tokens, $statistics_map);
                 }
             }
+        }
+
+        // Partial runs must not advance other hooks or replace global statistics.
+        if ($subhook !== null) {
+            return;
         }
 
         // Log all ngram commonality to the database, used as part of the search ranking algorithm, and useful for manually gauging which stop words to add

@@ -17,12 +17,29 @@ Each restore ran four requests. The first installed the signed package and the s
 
 The two synthetic rows contained the same title and different bodies. The checks exercised repeat indexing, exact IDs and counts, title and category filtering, pagination, editing and deletion. The empty string and 123456789 matched CRC-24/OpenPGP vectors and all 256 single bytes produced distinct values. The isolated CLI fixture passed 80 cases and 277 checks per runtime. All nine PHP files passed lint on each runtime.
 
-## Index compatibility and release limits
+## Original engine test and index compatibility and release limits
 
 All four bundled NuSearch content hooks use separate v2 tables, including the forum resume lookup. The scheduler uses a new v2 cursor. Legacy hash values cannot be converted without the original terms. Do not mix old and new files or reuse old hash rows. Preserve the old tables and cursor for rollback. The commonality table stores text and remains shared. Back it up before testing a rebuild. Plan for additional storage and a full rebuild before enabling the new index. The candidate is on the audit branch only.
 
-A 24-bit checksum can still collide. This fixes the systematic ASCII defect only. The temporary tables exercised the engine directly. No production hook schema creation, real scheduler, automatic lifecycle integration, access-control matrix, ranking, browser or load test was performed. Keep the shared indexer held. Next exercise the four hooks and rebuild lifecycle on isolated synthetic copies, including legacy data preservation and the commonality table, before considering publication.
+A 24-bit checksum can still collide. This fixes the systematic ASCII defect only. The temporary tables exercised the engine directly. That initial test covered no production hook schema creation, real scheduler, automatic lifecycle integration, access-control matrix, ranking, browser or load test was performed. Keep the shared indexer held. See the subsequent scheduler checks below.
 
 ## Reproduction
 
 Follow the [isolated restore setup](php-w15-points-comments-109.md#reproduction-and-limits) with suffix `nuvtwo`, the [fixture](probes/nusearch-109-installed.php) and [driver](probes/nusearch-109-installed.py). Use a candidate checkout beside the Hub pin, the signed alpha.109 archive and no external scheduler, mail, OPcache or networking. The driver checks all nine installed files against the package before substituting the candidate in the private copy. Run [the CLI probe](probes/nusearch-isolated.php) with the Core path on each runtime. After shutdown run `python3.11 probes/verify-points-109.py "$W" nusearch`. An initial baseline-only pilot is excluded.
+
+## Scheduler and permission checks
+
+The first private scheduler run rejected the private-topic table identifier as too long. Both forum table names now use shorter prefixes. A limited run also used to save the global cursor and could replace ranking statistics. It now returns after the selected hook, before either global write.
+
+The final four fresh W16 copies each passed five requests (20 total, excluding pilots). Installation and the published CRC baseline preceded a full candidate run, an incremental run and a page-only rebuild after clearing the private page index. All four versions returned the following counts in all three scheduler phases.
+
+| Index | Rows | Guest hook availability |
+| --- | ---: | --- |
+| Forum | 30 | Available |
+| Private topics | 58 | Unavailable |
+| Catalogue | 2 | Denied on this profile |
+| Comcode pages | 2 | Available |
+
+The private-topic index contained exactly participant IDs 2 and 3. Participant 2 could access the hook. The four legacy marker tables and legacy cursor survived. The limited run preserved the seeded global cursor and the digest of all 50 commonality rows. No PHP diagnostics, stderr or shutdown failures were detected. The checks used synthetic markers and a fresh schema. They do not establish migration of populated production tables, result-level permissions, automatic content edits or deletion, ranking or scale.
+
+From the probes directory run `sh nusearch-hook-fixture.sh NEW_PRIVATE_DIRECTORY` to generate the fixture and driver. Use the private setup above with suffix `nuhook7` and a fresh copy per PHP version. Run `python3.11 verify-points-109.py "$W" nuhooks` after shutdown. Keep the shared indexer paused pending viewer-specific searches and content lifecycle checks.

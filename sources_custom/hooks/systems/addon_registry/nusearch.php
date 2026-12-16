@@ -143,8 +143,8 @@ Subsequently it just adds indexing for new content created/changed since the las
 If you want to reindex (perhaps you have changed some settings, or changed stop words, or want to regenerate commonality data to reflect the current status of your site), you need to manually wipe out the contents of the following database tables:
  - [tt]<table-prefix>ce_v2_fulltext_index[/tt]
  - [tt]<table-prefix>cpages_v2_fulltext_index[/tt]
- - [tt]<table-prefix>f_posts_v2_fulltext_index[/tt]
- - [tt]<table-prefix>f_pposts_v2_fulltext_index[/tt]
+ - [tt]<table-prefix>f_p_v2_fulltext_index[/tt]
+ - [tt]<table-prefix>f_pt_v2_fulltext_index[/tt]
 Composr will automatically see this as a signal that they need rebuilding.
 
 [title=\"3\"]Internationalisation[/title]
