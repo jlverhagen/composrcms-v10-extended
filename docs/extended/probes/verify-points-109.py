@@ -6,6 +6,8 @@ if sys.argv[2:]==['safeprofile']:
     batches=[('safeprof4',13,3)]
 elif sys.argv[2:]==['wizard']:
     batches=[('wiz2',13,2)]
+elif sys.argv[2:]==['external']:
+    batches=[('extdb5',8,8)]
 elif sys.argv[2:]==['groups']:
     batches=[('groups',11,6)]
 elif sys.argv[2:]==['shop']:
@@ -85,7 +87,7 @@ for suffix,requests,count in batches:
         assert not any(f.stat().st_size for f in r.glob('*.err'))
         for f in list(r.glob('*.out'))+list(r.glob('run8?'))+list(d.glob('*.log')):
             assert not re.search(rb'PHP (?:Deprecated|Warning|Notice|Fatal|Parse)|Stack trace:|ERROR:|WARNING:',f.read_bytes()),f.name
-        redirects=2 if suffix in ('mediad','banner') else 0
+        redirects=2 if suffix in ('mediad','banner') else int(suffix=='extdb5')
         other=4 if suffix=='syncdavc' else int(suffix=='lastnineb')
         if suffix=='lastnineb':
             assert re.findall(r'^(\w+) 206 \d+$',log,re.M)==['partial']
@@ -110,7 +112,7 @@ for suffix,requests,count in batches:
             assert sorted(re.findall(r"^(\w+) 302 0$",log,re.M))==["click","repeat"]
             for phase,delta in [('view',0),('first',1),('final',2)]:
                 assert f"delta {delta} gifts {delta}\nPASS {phase} " in (r/(phase+'.out')).read_text().replace('\n\nPASS','\nPASS')
-        elif redirects:
+        elif suffix=='mediad':
             assert sorted(re.findall(r"^(\w+) 301 0$",log,re.M))==["audioredirect","videoredirect"]
         if suffix=='devtools':
             assert 'theme files 2741' in log
@@ -150,6 +152,16 @@ for suffix,requests,count in batches:
             for phase,values in [('original','10730490 10730490'),('corrected','7358204 14756845'),('repeat','7358204 14756845')]:
                 body=(r/(phase+'.out')).read_text()
                 assert 'hashes '+values in body and 'PASS '+phase+' 8.'+v[1]+'.' in body and 'FAIL ' not in body
+        if suffix=='extdb5':
+            import hashlib
+            zone=d/'site/sources/hooks/systems/sitemap/zone.php'
+            assert hashlib.sha256(zone.read_bytes()).hexdigest()=='15d30bdc71e84c0b5b4503d1d2e6a0dc81a57d5df7c028e9f44f77d8810d448b'
+            assert re.findall(r'^(\w+) 302 \d+$',log,re.M)==['submit']
+            assert 'Location: http://fresh.invalid/index.php' in (r/'submit.out').read_text()
+            home=(r/'home.out').read_text()
+            assert 'W15Sample' in home and 'Log out' in home
+            for phase in ('external_db_login','before','first','again','fresh'):
+                assert 'PASS '+phase+' 8.'+v[1]+'.' in (r/(phase+'.out')).read_text()
         if suffix=='wiz2':
             import hashlib
             source=w/('points31-'+v+'-safeprof4')
