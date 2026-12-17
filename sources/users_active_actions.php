@@ -221,6 +221,13 @@ function handle_active_logout()
     }
     cms_eatcookie($base);
     unset($_COOKIE[$base]);
+    if (get_forum_type() == 'cns') {
+        $pass_cookie = explode(':', get_pass_cookie(), 2)[0];
+        if (($pass_cookie != '') && ($pass_cookie != $base)) {
+            cms_eatcookie($pass_cookie);
+            unset($_COOKIE[$pass_cookie]);
+        }
+    }
 
     // Kill session
     $session = get_session_id();
