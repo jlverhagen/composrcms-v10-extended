@@ -88,11 +88,16 @@ foreach (array('missing_chat', 'no_room', 'missing_room', 'denied') as $mode) { 
     ck($out->evaluate() === ($mode === 'missing_chat' ? 'paragraph:The chat addon must be installed' : ''), 'gate response');
     if ($mode === 'missing_chat') { ck($db->calls === array() && $GLOBALS['effects']['js'] === array(), 'dependency short circuit'); }
 }); }
-tc('multiple blocks and repeated room', function () {
+tc('multiple blocks and repeated room', function () use ($baseline) {
     reset_fixture();
     $GLOBALS['posted'] = 'Synthetic shout';
     foreach (array(8, 12, 12, 9) as $room) {
         (new Block_side_shoutbox())->run(array('param' => $room));
+    }
+    if ($baseline) {
+        // Historical blocks submitted once per render, regardless of the form action.
+        ck(array_column($GLOBALS['effects']['posts'], 0) === array(8, 12, 12, 9), 'historical post fan-out');
+        return;
     }
     ck(array_column($GLOBALS['effects']['posts'], 0) === array(12), 'exactly one destination');
     ck(array_column($GLOBALS['effects']['content'], 11) === array(false, true, false, false), 'only sender requests post feedback');
@@ -108,7 +113,7 @@ $limits = array(null, '', '0', 0, 1, 2, '2.8', 5, 'junk', -1, -100);
 foreach ($limits as $limit) {
     if ($baseline && (int)$limit < 0) { continue; }
     foreach (array(false, true) as $explicit) { foreach (array('', 'Synthetic shout', '((SHAKE))') as $post) { foreach (array(true, false) as $success) {
-        tc('limits/post ' . json_encode(array($limit, $explicit, $post, $success)), function () use ($limit, $explicit, $post, $success) {
+        tc('limits/post ' . json_encode(array($limit, $explicit, $post, $success)), function () use ($limit, $explicit, $post, $success, $baseline) {
             reset_fixture(); $GLOBALS['posted'] = $post; $GLOBALS['post_success'] = $success; for ($i = 0; $i < 6; ++$i) { $GLOBALS['messages'][] = message('message' . $i); }
             $map = array('max' => $limit); if ($explicit) { $map['param'] = '12'; }
             $num = max(0, (int)$limit); $out = (new Block_side_shoutbox())->run($map);
@@ -120,7 +125,7 @@ foreach ($limits as $limit) {
             $call = $GLOBALS['effects']['content'][0]; ck(count($call) === 12 && $call[0] === 12 && $call[2] === $num * 3 && $call[7] === -1 && $call[8] === 'site' && $call[10] === true && $call[11] === ($post !== ''), 'content adapter contract');
             $keep = min(6, $num); $expected = ''; for ($i = 6 - $keep; $i < 6; ++$i) { $expected .= 'message' . $i; }
             ck($out->params['MESSAGES']->evaluate() === $expected, 'newest messages bounded');
-            ck(count($GLOBALS['SITE_DB']->calls) === ($explicit ? 1 : 2), 'explicit/default room queries');
+            ck(count($GLOBALS['SITE_DB']->calls) === ($explicit ? 1 : 2) + ($baseline ? 1 : 0), 'explicit/default room queries');
             ck(count($GLOBALS['FORUM_DRIVER']->profiles) === 6, 'profile services called for rendered candidates');
         });
     } } }
