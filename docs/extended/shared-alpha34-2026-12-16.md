@@ -21,3 +21,11 @@ The dashboard and both verified repository views loaded without new entries in t
 The shared upgrade did not update separately installed Hub payloads. All seven Shoutr files matched the previous stock alpha.33 source. The [alpha.116 package](shoutr-alpha34-hub116-2026-12-16.md) has six changed files. The installed CSS matches both.
 
 Six other registered addons retained seven earlier stock files across charity_banners, external_db_login, nusearch, pointstore_to_main, related_members and top_posters. The NuSearch full-text cron hook was absent, consistent with the [earlier pause](php-w15-hub-111-installed-2026-12-16.md). Preserve that state when evaluating addon updates. No shared addon, scheduler, archive or chat data changes were made during these checks.
+
+## Subsequent Shoutr update (#204)
+
+The shared site stayed closed throughout the separately approved Shoutr update. The pre-update backup includes the installed files, chat state directory, seven chat tables and Shoutr registry records. All backup checksums passed after installation.
+
+The Extended installer applied the signed Hub alpha.116 package and cleared the affected caches. All seven installed files matched the package byte for byte. PHP syntax checks passed on 8.2, 8.3, 8.4 and 8.5. The addon version remains 10. The installer retained the previous registry description, so we verified it against the archived stock hook and updated only that field. Its final hash matches the signed description.
+
+The post-update chat dump and state files matched the backup. No test messages were posted on the shared site. The inspected error logs showed no new entries. A signed-out request returned the upgrade closure notice. See the [private acceptance results](shoutr-alpha34-hub116-2026-12-16.md) for interactive coverage.
