@@ -43,7 +43,7 @@ const ctx = vm.createContext({
     setTimeout(fn, ms) { timers.set(++serial, {fn, ms}); return serial; },
     clearTimeout(id) { timers.delete(id); },
     matchMedia: () => ({matches: reduced}),
-    keep_stub: () => '', do_ajax_request(url, callback) { requests.push({url, callback}); },
+    keep_stub: () => '', do_ajax_request(url, callback) { const xhr={url, callback, status:200}; requests.push(xhr); return xhr; },
     set_opacity() {}, get_window_width: () => 640, get_window_height: () => 480,
     find_width: () => 50, find_height: () => 30, get_window_scroll_x: () => 0, get_window_scroll_y: () => 0
 });
@@ -255,6 +255,42 @@ tick(15); respond(batch(10));
 equal(statusRoles(views),[null]);
 equal(displayed.length,oldCount+3);
 equal(views[0].textContent,'msg10');
+// A signed-out tab must stop polling the affected room without losing a draft.
+const duplicateViews = fields.shoutr_live_12;
+draft.value = 'unsent';
+const beforeDenied = displayed.length;
+const previousCursor = room.cursor;
+tick(12);
+const denied = requests.at(-1);
+denied.status = 401;
+ctx.call_ajax_method(denied.callback,denied,null);
+equal(room.busy,false);
+equal(room.timer,null);
+equal(room.cursor,previousCursor);
+equal(draft.value,'unsent');
+equal(displayed.length,beforeDenied+1);
+equal(duplicateViews[0].textContent,duplicateViews[1].textContent);
+equal(duplicateViews[0].textContent.includes('Live updates paused'),true);
+const countAfterDenied = requests.length;
+start(12);
+equal(requests.length,countAfterDenied);
+tick(13);
+requests.at(-1).status=0;
+respond(null);
+equal(timers.get(second.timer).ms,10000);
+tick(13);
+requests.at(-1).status=503;
+respond(null);
+equal(timers.get(second.timer).ms,10000);
+tick(13);
+respond(batch(21));
+equal(second.cursor,21);
+tick(13);
+requests.at(-1).status=403;
+respond(null);
+equal(second.timer,null);
+equal(second.cursor,21);
+equal(displayed.at(-1),duplicateViews[0].textContent);
 const tpl = fs.readFileSync(root + '/themes/default/templates_custom/BLOCK_SIDE_SHOUTBOX.tpl','utf8');
 equal(tpl.includes('window.top'),false);
 equal(tpl.includes('id="shoutbox_message"'),false);

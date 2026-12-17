@@ -62,11 +62,22 @@ function sb_chat_check(last_message_id,last_event_id,room_id)
 		sb_bind_motion(room);
 		sb_live_views(room);
 	}
-	if (room.busy || (room.timer!==null)) return;
+	if (room.stopped || room.busy || (room.timer!==null)) return;
 	room.busy=true;
 	var url="{$FIND_SCRIPT*,messages}?action=new&no_reenter_message=1&room_id="+room_id+"&message_id="+room.cursor+"&event_id="+last_event_id;
 	var complete=function(ajax_result_frame,ajax_result) {
 		room.busy=false;
+		// The CMS passes XML or a null frame for some errors. Check the request itself.
+		var status=request && request.status;
+		request=null;
+		if ((status===401) || (status===403))
+		{
+			room.timer=null;
+			room.stopped=true;
+			var views=sb_live_views(room);
+			for (var i=0;i<views.length;i++) views[i].textContent='Live updates paused. Reload this page to check your access.';
+			return;
+		}
 		room.timer=window.setTimeout(function() {
 			room.timer=null;
 			sb_chat_check(room.cursor,-1,room_id);
@@ -74,7 +85,7 @@ function sb_chat_check(last_message_id,last_event_id,room_id)
 		if (ajax_result) sb_handle_signals(ajax_result,room);
 	};
 	// Composr only invokes the second callback on a transport failure.
-	do_ajax_request(url+keep_stub(false),[complete,complete]);
+	var request=do_ajax_request(url+keep_stub(false),[complete,complete]);
 }
 
 function sb_handle_signals(ajax_result,room)
