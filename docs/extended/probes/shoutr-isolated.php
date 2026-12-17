@@ -25,7 +25,7 @@ class DatabaseFixture {
 }
 class ForumFixture {
     public $profiles = array();
-    public function get_username($id) { return $GLOBALS['current_name']; }
+    public function get_username($id) { return $id === 999 ? null : $GLOBALS['current_name']; }
     public function get_member_from_username($s) { return $s === 'deleted' ? null : ($s === 'guest' ? 0 : 42); }
     public function member_profile_hyperlink($id, $profile, $name) { $this->profiles[] = array($id, $profile, $name); return new Tempcode('member:' . ($id ?? 'missing') . ':' . $name); }
 }
@@ -59,7 +59,9 @@ function reset_fixture() {
     $GLOBALS['effects'] = array_fill_keys(array('langs', 'css', 'requires', 'js', 'paragraphs', 'access', 'posts', 'content', 'templates'), array());
     $GLOBALS['chat_installed'] = true; $GLOBALS['allowed'] = true; $GLOBALS['posted'] = ''; $GLOBALS['post_success'] = true; $GLOBALS['messages'] = array(); $GLOBALS['current_name'] = 'Current'; $GLOBALS['flood_translation'] = 'Wait {1} seconds';
 }
-function message($text, $system = 0, $name = 'member', $time = 1700000000) { return array('the_message' => new Tempcode($text), 'system_message' => $system, 'username' => $name, 'date_and_time' => $time, 'date_and_time_nice' => new Tempcode('nice-time')); }
+function make_string_tempcode($text) { return new Tempcode($text); }
+function escape_html($text) { return htmlspecialchars($text, ENT_QUOTES, 'UTF-8'); }
+function message($text, $system = 0, $name = 'member', $time = 1700000000) { return array('the_message' => new Tempcode($text), 'system_message' => $system, 'username' => $name, 'member_id' => $name === 'deleted' ? 999 : ($name === 'guest' ? 0 : 42), 'date_and_time' => $time, 'date_and_time_nice' => new Tempcode('nice-time')); }
 if ($negative_only) {
     reset_fixture(); $out = (new Block_side_shoutbox())->run(array('max' => -1));
     ck($out->params['NUM_MESSAGES'] === '0' && $out->params['MESSAGES']->evaluate() === '', 'negative limit terminates with zero messages');
@@ -109,6 +111,20 @@ tc('multiple blocks and repeated room', function () use ($baseline) {
         ck(empty($GLOBALS['effects']['posts']), 'no matching room');
     }
 });
+if (!$baseline) {
+    tc('stable author ID and missing profile', function () {
+        reset_fixture();
+        $row = message('first', 0, 'renamed');
+        $row['member_id'] = 73;
+        $missing = message('second', 0, 'unknown & unavailable');
+        $missing['missing_author'] = true;
+        $GLOBALS['messages'] = array($row, $missing);
+        (new Block_side_shoutbox())->run(array('max' => 2));
+        ck($GLOBALS['FORUM_DRIVER']->profiles === array(array(73, true, 'renamed')), 'use stored ID without a reverse username lookup');
+        $templates = $GLOBALS['effects']['templates'];
+        ck($templates[1][1]['MEMBER']->evaluate() === 'unknown &amp; unavailable', 'missing author is escaped plain text');
+    });
+}
 $limits = array(null, '', '0', 0, 1, 2, '2.8', 5, 'junk', -1, -100);
 foreach ($limits as $limit) {
     if ($baseline && (int)$limit < 0) { continue; }
@@ -131,14 +147,14 @@ foreach ($limits as $limit) {
     } } }
 }
 foreach (array('Wait {1} seconds', 'Wait {1} #seconds', 'Attendez ({1}) # unités') as $translation) { foreach (array('', 'Synthetic shout') as $post) {
-    tc('message filtering ' . json_encode(array($translation, $post)), function () use ($translation, $post) {
+    tc('message filtering ' . json_encode(array($translation, $post)), function () use ($translation, $post, $baseline) {
         reset_fixture(); $GLOBALS['flood_translation'] = $translation; $GLOBALS['posted'] = $post;
         $flood = str_replace('{1}', '12', $translation);
         $GLOBALS['messages'] = array(message('public'), message('entered room', 1), message($flood, 1), message('[private="Other"]hidden[/private]', 1), message('[private="Current"]own[/private]', 1), message('deleted-public', 0, 'deleted'), message('guest-public', 0, 'guest', null));
         $out = (new Block_side_shoutbox())->run(array('max' => 20)); $expected = 'public' . $flood . ($post === '' ? '' : '[private="Current"]own[/private]') . 'deleted-publicguest-public';
         ck($out->params['MESSAGES']->evaluate() === $expected, 'current private/system/flood filtering preserved');
         $tpl = $GLOBALS['effects']['templates']; $last = $tpl[count($tpl) - 2][1]; ck($last['TIME_RAW'] === '' && $last['TIME'] instanceof Tempcode, 'nullable timestamp strval/Tempcode');
-        ck(in_array(array(null, true, 'deleted'), $GLOBALS['FORUM_DRIVER']->profiles, true) && in_array(array(0, true, 'guest'), $GLOBALS['FORUM_DRIVER']->profiles, true), 'deleted/guest identities captured');
+        ck(in_array(array(null, true, 'deleted'), $GLOBALS['FORUM_DRIVER']->profiles, true) === $baseline && in_array(array(0, true, 'guest'), $GLOBALS['FORUM_DRIVER']->profiles, true), 'deleted/guest identities captured');
     });
 } }
 tc('default max and explicit zero room', function () {

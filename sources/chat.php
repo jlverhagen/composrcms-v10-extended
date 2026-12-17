@@ -486,7 +486,9 @@ function _chat_messages_script_ajax($room_id, $backlog = false, $message_id = nu
         }
 
         $avatar_url = $GLOBALS['FORUM_DRIVER']->get_member_avatar_url($_message['member_id']);
-        if (!is_guest($_message['member_id'])) {
+        if ($_message['missing_author']) {
+            $user = make_string_tempcode(escape_html($_message['username']));
+        } elseif (!is_guest($_message['member_id'])) {
             $user = $GLOBALS['FORUM_DRIVER']->member_profile_hyperlink($_message['member_id'], true, $_message['username'], false);
         } else {
             if (preg_match('#[:\.]#', $_message['ip_address']) != 0) {
@@ -1222,7 +1224,8 @@ function chat_get_room_content($room_id, $_rooms, $max_messages = null, $derefer
     foreach (array_keys($rows) as $i) {
         // Compose what we ultimately need to know about our message
         $rows[$i]['username'] = $GLOBALS['FORUM_DRIVER']->get_username($rows[$i]['member_id']);
-        if (is_null($rows[$i]['username'])) {
+        $rows[$i]['missing_author'] = is_null($rows[$i]['username']);
+        if ($rows[$i]['missing_author']) {
             $rows[$i]['username'] = do_lang('UNKNOWN');
         }
         $rows[$i]['date_and_time_nice'] = get_timezoned_date($rows[$i]['date_and_time']);
