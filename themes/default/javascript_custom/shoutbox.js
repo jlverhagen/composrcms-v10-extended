@@ -104,6 +104,12 @@ function sb_handle_signals(ajax_result,room)
 	// Refresh only our own frame, once per batch. Parent DOM access is unnecessary.
 	if (pending.length && (previous!=-1) && (window.parent!==window) && (!/[?&]posted=1(&|#|$)/.test(window.location.href)))
 	{
+		// Reloading the frame would discard drafts in any block, including other rooms.
+		var inputs=document.getElementsByName('shoutbox_message');
+		for (var n=0;n<inputs.length;n++)
+		{
+			if ((inputs[n]===document.activeElement) || inputs[n].value) return;
+		}
 		window.location.reload();
 	}
 }
