@@ -13,11 +13,25 @@
 
         $max = array_key_exists('max', $map) ? intval($map['max']) : 10;
 
-        if (multi_lang_content()) {
-            $sql = 'SELECT m.id,AVG(' . db_function('LENGTH', array('text_original')) . ') AS avg,COUNT(*) AS cnt FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m INNER JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_posts p ON p.p_poster=m.id LEFT JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'translate t ON t.id=p.p_post WHERE p.p_validated=1 AND m.id<>' . strval($GLOBALS['FORUM_DRIVER']->get_guest_id()) . ' GROUP BY m.id ORDER BY avg DESC';
-        } else {
-            $sql = 'SELECT m.id,AVG(' . db_function('LENGTH', array('p_post')) . ') AS avg,COUNT(*) AS cnt FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m INNER JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_posts p ON p.p_poster=m.id WHERE p.p_validated=1 AND m.id<>' . strval($GLOBALS['FORUM_DRIVER']->get_guest_id()) . ' GROUP BY m.id ORDER BY avg DESC';
+        require_code('cns_forums');
+        $prefix = $GLOBALS['FORUM_DB']->get_table_prefix();
+        $translated = multi_lang_content();
+        $length = db_function('LENGTH', array($translated ? 'tr.text_original' : 'p.p_post'));
+
+        // Rank ordinary posts in forums the viewer can read. Personal topics
+        // and messages addressed to a single reader never enter the ranking.
+        $sql = 'SELECT m.id,AVG(' . $length . ') AS avg,COUNT(*) AS cnt'
+            . ' FROM ' . $prefix . 'f_members m'
+            . ' INNER JOIN ' . $prefix . 'f_posts p ON p.p_poster=m.id'
+            . ' INNER JOIN ' . $prefix . 'f_topics t ON t.id=p.p_topic_id'
+            . ' INNER JOIN ' . $prefix . 'f_forums f ON f.id=t.t_forum_id';
+        if ($translated) {
+            $sql .= ' LEFT JOIN ' . $prefix . 'translate tr ON tr.id=p.p_post';
         }
+        $sql .= ' WHERE p.p_validated=1 AND t.t_validated=1 AND p.p_intended_solely_for IS NULL'
+            . ' AND (' . get_forum_access_sql('f.id') . ')'
+            . ' AND m.id<>' . strval($GLOBALS['FORUM_DRIVER']->get_guest_id())
+            . ' GROUP BY m.id ORDER BY avg DESC, m.id ASC';
         $members = $GLOBALS['FORUM_DB']->query($sql, $max);
 
         foreach ($members as $_member) {

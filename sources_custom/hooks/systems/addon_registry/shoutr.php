@@ -86,9 +86,7 @@ class Hook_addon_registry_shoutr
      */
     public function get_description()
     {
-        return 'Two new features to your shout box. Shake makes all the current visitors to your website\'s browser screen shake. The second makes any new messages within the shout box appear like an apparition and fly towards the current users of the site.
-
-After installing this addon your shout box will essentially be treated as an embedded copy of the chatroom linked to it. Enter/leave room messages will be saved into the room when a member goes somewhere it is shown. For that reason you may want to associate it to a chatroom that isn\'t used independently to avoid that room being cluttered with these messages (the messages don\'t show in the shout box itself, as they are filtered out there). Alternatively you can blank out the language strings that provide the enter/leave room messages - Composr will recognise this and turn the feature off.';
+        return 'Shoutr displays the latest live messages in each shout box. Visitors can enable flying messages and screen shakes for a room in their browser tab. Reduced motion takes priority. A shake affects only opted-in visitors and is limited to once every 30 seconds per page. Polling updates chat room presence. Use a dedicated room if you want to keep shout box activity separate from regular chat.';
     }
 
     /**

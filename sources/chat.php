@@ -486,7 +486,9 @@ function _chat_messages_script_ajax($room_id, $backlog = false, $message_id = nu
         }
 
         $avatar_url = $GLOBALS['FORUM_DRIVER']->get_member_avatar_url($_message['member_id']);
-        if (!is_guest($_message['member_id'])) {
+        if ($_message['missing_author']) {
+            $user = make_string_tempcode(escape_html($_message['username']));
+        } elseif (!is_guest($_message['member_id'])) {
             $user = $GLOBALS['FORUM_DRIVER']->member_profile_hyperlink($_message['member_id'], true, $_message['username'], false);
         } else {
             if (preg_match('#[:\.]#', $_message['ip_address']) != 0) {
@@ -1105,9 +1107,10 @@ function chat_get_all_rooms()
  * @param  ?AUTO_LINK $entering_room The language string ID for the "entering room" message (null: not entering the room)
  * @param  boolean $return_my_messages Return the current user's messages?
  * @param  boolean $return_system_messages Return system messages
+ * @param  ?array $history_cursor Shoutbox history only. Pass an empty array to start, null disables paging (returned on exhaustion).
  * @return array An array of all the messages collected according to the search criteria
  */
-function chat_get_room_content($room_id, $_rooms, $max_messages = null, $dereference = false, $downloading = false, $start = null, $finish = null, $uptoid = null, $zone = null, $entering_room = null, $return_my_messages = true, $return_system_messages = true)
+function chat_get_room_content($room_id, $_rooms, $max_messages = null, $dereference = false, $downloading = false, $start = null, $finish = null, $uptoid = null, $zone = null, $entering_room = null, $return_my_messages = true, $return_system_messages = true, &$history_cursor = null)
 {
     if (is_null($zone)) {
         $zone = get_module_zone('chat');
@@ -1177,6 +1180,12 @@ function chat_get_room_content($room_id, $_rooms, $max_messages = null, $derefer
             }
             $where .= 'date_and_time>=' . strval($start) . ' AND date_and_time<=' . strval($finish);
         }
+        if (!empty($history_cursor)) {
+            // Page before the oldest raw row, including rows hidden from this reader.
+            $time = strval(intval($history_cursor['date_and_time']));
+            $id = strval(intval($history_cursor['id']));
+            $where .= (($where == '') ? '' : ' AND ') . '(main.date_and_time<' . $time . ' OR (main.date_and_time=' . $time . ' AND main.id<' . $id . '))';
+        }
         if ((!is_null($uptoid)) && ($uptoid != -1)) {
             if (get_db_type() == 'xml') {
                 $timestamp = $GLOBALS['SITE_DB']->query_select_value_if_there('chat_messages', 'date_and_time', array('id' => $uptoid));
@@ -1216,13 +1225,21 @@ function chat_get_room_content($room_id, $_rooms, $max_messages = null, $derefer
         }
         $rows = $GLOBALS['SITE_DB']->query_select('chat_messages', array('*'), $where_array, 'ORDER BY date_and_time DESC,id DESC', $max_messages);
     }
+    if ($history_cursor !== null) {
+        $history_cursor = null;
+        if (!empty($rows) && (count($rows) == $max_messages)) {
+            $oldest = end($rows);
+            $history_cursor = array('date_and_time' => $oldest['date_and_time'], 'id' => $oldest['id']);
+        }
+    }
     $rows = array_reverse($rows);
 
     $deleted_message_list = array();
     foreach (array_keys($rows) as $i) {
         // Compose what we ultimately need to know about our message
         $rows[$i]['username'] = $GLOBALS['FORUM_DRIVER']->get_username($rows[$i]['member_id']);
-        if (is_null($rows[$i]['username'])) {
+        $rows[$i]['missing_author'] = is_null($rows[$i]['username']);
+        if ($rows[$i]['missing_author']) {
             $rows[$i]['username'] = do_lang('UNKNOWN');
         }
         $rows[$i]['date_and_time_nice'] = get_timezoned_date($rows[$i]['date_and_time']);
@@ -1272,6 +1289,36 @@ function chat_get_room_content($room_id, $_rooms, $max_messages = null, $derefer
     $rows = _remove_empty_messages($rows, $deleted_message_list);
 
     return $rows;
+}
+
+/**
+ * Read recent shoutbox history through the normal room filters, newest page first.
+ *
+ * @param  AUTO_LINK $room_id The checked room
+ * @param  array $room_check Room rows
+ * @param  integer $limit Requested display count
+ * @param  ID_TEXT $zone Chat zone
+ * @param  boolean $feedback Include system replies after submission
+ * @return array Visible messages in chronological order
+ */
+function chat_get_shoutbox_history($room_id, $room_check, $limit, $zone, $feedback)
+{
+    if ($limit <= 0) {
+        return array();
+    }
+
+    $cursor = array();
+    $messages = array();
+    // Keep the usual first query. Bound extra work even in a room full of private messages.
+    for ($page = 0; $page < 4; $page++) {
+        $size = ($page == 0) ? ($limit * 3) : 50;
+        $batch = chat_get_room_content($room_id, $room_check, $size, false, false, null, null, -1, $zone, null, true, $feedback, $cursor);
+        $messages = array_merge($batch, $messages);
+        if (($cursor === null) || (count($messages) >= $limit)) {
+            break;
+        }
+    }
+    return $messages;
 }
 
 /**

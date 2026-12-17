@@ -1,83 +1,196 @@
-'use strict';
-// Actual bundled scripts in a VM with inert DOM/timer/AJAX services, no browser or network.
-const fs = require('node:fs');
-const vm = require('node:vm');
-const assert = require('node:assert/strict');
-const root = process.argv[2];
+// Run from the Core checkout with node docs/extended/probes/shoutr-client.cjs
+const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
+const root = process.argv[2] || require('node:path').resolve(__dirname, '../../..');
 let assertions = 0;
-function ck(value, message) { assertions++; assert.ok(value, message); }
-let timers = [], cleared = [], ajax = [], shakes = [], ghosts = [], frames = [];
-const children = [];
-const divs = [{style: {position: 'static'}}, {style: {position: 'absolute'}}];
-const body = {style: {overflow: 'auto'}, appendChild(n) { children.push(n); }, removeChild(n) { children.splice(children.indexOf(n), 1); }};
-const ctx = {
-  console: {log() {}},
-  document: {body, createElement() { return {style: {}, html: ''}; }, getElementsByTagName(name) { assert.equal(name, 'div'); return divs; }},
-  parent: {document: {getElementsByTagName() { return frames; }}, frames: {}},
-  location: {href: 'https://fixture.invalid/frame'},
-  setTimeout(fn, ms) { timers.push({fn, ms}); return timers.length; },
-  clearTimeout(id) { cleared.push(id); },
-  keep_stub() { return '&fixture=1'; },
-  do_ajax_request(url, fn) { ajax.push({url, fn}); },
-  get_inner_html(n) { return n.html; },
-  set_inner_html(n, html) { n.html = html; },
-  abstract_get_computed_style(n, prop) { return n.style[prop] || ''; },
-  set_opacity(n, opacity) { n.opacity = opacity; },
-  get_window_width() { return 1000; }, get_window_height() { return 800; },
-  get_window_scroll_x() { return 10; }, get_window_scroll_y() { return 20; },
-  find_width() { return 100; }, find_height() { return 40; }
+function equal(actual, expected) { assertions++; assert.deepEqual(actual, expected); }
+const timers = new Map(), displayed = [], children = [];
+let serial = 0, reloads = 0, requests = [], reduced = false, animation, effects = 0;
+const body = {
+    appendChild(node) { children.push(node); node.parentNode = this; },
+    removeChild(node) { children.splice(children.indexOf(node), 1); node.parentNode = null; },
+    animate() { effects++; return animation = {}; }
 };
-ctx.window = ctx;
-vm.createContext(ctx);
-for (const name of ['shake', 'text_ghosts', 'shoutbox']) {
-  vm.runInContext(fs.readFileSync(`${root}/themes/default/javascript_custom/${name}.js`, 'utf8'), ctx, {filename: name + '.js', timeout: 1000});
-  ck(typeof ctx[{shake: 'do_shake', text_ghosts: 'show_ghost', shoutbox: 'sb_chat_check'}[name]] === 'function', 'script declarations');
+const storage = new Map(), fields = {};
+let now = 100000;
+for (const id of [12,13,14,15]) {
+    fields['shoutr_motion_'+id] = [{},{}];
+    fields['shoutr_live_'+id] = [{set textContent(value) { displayed.push(...value.split(' • ')); }},{}];
 }
-const originalShake = ctx.do_shake, originalGhost = ctx.show_ghost;
-ctx.do_shake = () => shakes.push(true);
-ctx.show_ghost = html => ghosts.push(html);
-function message(id, html, name = 'div') { return {nodeName: name, html, getAttribute(n) { return n === 'id' ? id : null; }}; }
-ctx.sb_room_id = 12;
-ctx.sb_chat_check(null, -1);
-ck(ajax.length === 1 && ajax[0].url.includes('room_id=12&message_id=-1&event_id=-1') && ajax[0].url.endsWith('&fixture=1'), 'captured poll URL');
-ck(ajax[0].fn === ctx.sb_chat_check_response, 'poll callback');
-ctx.sb_last_message_id = -1;
-ctx.sb_handle_signals({childNodes: [message('5', 'bootstrap')]});
-ck(ctx.sb_last_message_id === 5 && ghosts.length === 0 && shakes.length === 0, 'bootstrap suppresses history effects');
-ctx.sb_handle_signals({childNodes: [message('5', 'duplicate'), message('6', 'new benign message')]});
-ck(ctx.sb_last_message_id === 6 && ghosts.length === 1 && ghosts[0] === 'new benign message', 'new/duplicate signals');
-ctx.sb_handle_signals({childNodes: [message('7', '((SHAKE))')]});
-ck(ctx.sb_last_message_id === 7 && shakes.length === 1, 'shake signal captured');
-ctx.sb_handle_signals({childNodes: [message('99', 'not a div', 'span')]});
-ck(ctx.sb_last_message_id === 7, 'non-message nodes ignored');
-ctx.sb_chat_check_response(null, null);
-ck(timers.length === 0, 'null response returns without scheduling');
-ctx.sb_cc_timer = 91;
-ctx.sb_chat_check_response(null, {childNodes: []});
-ck(cleared[0] === 91 && timers.length === 1 && timers[0].ms === 10000 && typeof timers[0].fn === 'string', 'timer replacement captured; string callback not executed');
-// Reproduce existing var-i iframe interference, recorded in #204, not accepted as correct.
-frames = [{src: 'different', contentWindow: {}}, {src: 'different2', contentWindow: {}}];
-ctx.sb_last_message_id = 0;
-ctx.sb_handle_signals({childNodes: [message('1', 'first'), message('2', 'second'), message('3', 'third')]});
-ck(ctx.sb_last_message_id === 1, 'known nested-counter defect reproduced in synthetic frame inventory');
-frames = [];
-ctx.do_shake = originalShake;
-timers = [];
+const ctx = vm.createContext({
+    Date:{now:()=>now},
+    sessionStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)},
+    document: {body, getElementsByClassName:key=>fields[key] || [],
+        createElement: () => ({style: {},setAttribute(k,v) { this[k]=v; }})},
+    parent: {document: {getElementsByTagName: () => [{}, {}]}, frames: {}},
+    location: {href: 'about:blank', reload() { reloads++; }},
+    setTimeout(fn, ms) { timers.set(++serial, {fn, ms}); return serial; },
+    clearTimeout(id) { timers.delete(id); },
+    matchMedia: () => ({matches: reduced}),
+    keep_stub: () => '', do_ajax_request(url, callback) { requests.push({url, callback}); },
+    set_opacity() {}, get_window_width: () => 640, get_window_height: () => 480,
+    find_width: () => 50, find_height: () => 30, get_window_scroll_x: () => 0, get_window_scroll_y: () => 0
+});
+ctx.window = ctx;
+for (const file of ['shake', 'text_ghosts', 'shoutbox']) {
+    vm.runInContext(fs.readFileSync(root + '/themes/default/javascript_custom/' + file + '.js','utf8'), ctx);
+}
+const batch = (...ids) => ({childNodes: ids.map(id => ({nodeName:'div',getAttribute:key=>key==='id'?String(id):null,
+    getElementsByTagName:()=>[],getElementsByClassName:()=>[],textContent:'msg'+id}))});
+const start = id => ctx.sb_chat_check(-1,-1,id);
+// Exercise the CMS success/failure selector in the same VM as the client.
+const ajax = fs.readFileSync(root + '/themes/default/javascript/ajax.js','utf8');
+vm.runInContext(ajax.match(/function call_ajax_method\([\s\S]*?\n\}/)[0],ctx);
+const respond = data => ctx.call_ajax_method(requests.at(-1).callback,data ? {} : null,data);
+function tick(room) {
+    const id = ctx.sb_rooms[room].timer;
+    const timer = timers.get(id);
+    timers.delete(id);
+    timer.fn();
+}
+ctx.sb_chat_check(1,-1,12);
+const room = ctx.sb_rooms[12];
+start(12);
+equal(requests.length, 1);
+respond(batch(2,3,4));
+equal(room.cursor, 4);
+equal(displayed, ['msg2','msg3','msg4']);
+equal(reloads, 1);
+equal(children.length,0);
+equal(fields.shoutr_live_12[1].textContent,'msg2 • msg3 • msg4');
+function motion(id,enabled) {
+    const box=fields['shoutr_motion_'+id][0];
+    box.checked=enabled;
+    box.onchange();
+}
+motion(12,true);
+equal(fields.shoutr_motion_12[1].checked,true);
+equal(storage.get('shoutr.motion.12'),'1');
+Object.defineProperty(ctx.parent, 'document', {get() { throw Error('unexpected parent access'); }});
+start(12);
+equal(requests.length, 1);
+tick(12);
+respond(batch(7,5,6,6,4,'8x'));
+equal(displayed.slice(3), ['msg5','msg6','msg7']);
+equal(reloads, 2);
+tick(12);
+respond(null);
+equal([...timers.values()].filter(t => t.ms === 10000).length, 1);
+tick(12);
+equal(requests.length, 4);
+equal(requests.at(-1).url.includes('room_id=12&message_id=7&'),true);
+respond(batch());
+start(13);
+respond(batch(10,9));
+const second = ctx.sb_rooms[13];
+equal(second.cursor, 10);
+equal(displayed.length, 6);
+equal(children.length,1);
+equal(children[0].textContent,'msg7');
+equal(children[0]['aria-hidden'],'true');
+equal(children[0].style.pointerEvents,'none');
+body.removeChild(children[0]);
+for (const t of timers.values()) if (t.ms < 10000) t.fn();
+equal(children.length, 0);
 ctx.do_shake();
-ck(timers.length === 20 && body.style.overflow === 'hidden' && divs[0].style.position === 'relative', 'shake scheduling/state');
-ck(typeof divs[0].vector_speed === 'number' && typeof divs[1].vector_speed === 'undefined', 'only static divs selected');
-timers[5].fn();
-ck(divs[0].style.left.endsWith('px') && divs[0].style.top.endsWith('px'), 'shake callback coordinates');
-timers[19].fn();
-ck(body.style.overflow === 'auto' && divs[0].style.position === 'static' && divs[1].style.position === 'absolute', 'current cleanup contract');
-ctx.show_ghost = originalGhost;
-timers = [];
-ctx.show_ghost('benign fixture text');
-ck(children.length === 1 && children[0].html === 'benign fixture text' && timers.length === 37, 'ghost DOM/timer capture');
-ck(children[0].className === 'ghost' && children[0].style.position === 'absolute', 'ghost class and position');
-timers[18].fn();
-ck(children[0].style.fontSize === '1.9em' && children[0].style.left === '460px' && children[0].style.top === '380px', 'ghost callback geometry');
-ck(children[0].opacity < 1 && children[0].opacity > 0, 'ghost opacity');
-timers[36].fn();
-ck(children.length === 0, 'ghost cleanup capture');
-console.log('SHOUTR_NODE_SUMMARY ' + JSON.stringify({node: process.version, assertions, scripts: 3, failures: [], known_iframe_counter_bug_reproduced: true, limits: 'Actual unmodified bundled scripts with synthetic DOM/timer/AJAX/parent services only; no real browser/Tempcode/HTTP/animation/layout/accessibility/privacy/security acceptance. Existing iframe counter defect and string timer callback preserved; #204.'}));
+ctx.do_shake();
+equal(effects, 1);
+animation.oncancel();
+ctx.do_shake();
+equal(effects, 2);
+animation.onfinish();
+reduced = true;
+ctx.do_shake();
+equal(effects, 2);
+for (const [id,t] of timers) if (t.ms < 10000) timers.delete(id);
+ctx.show_ghost('still');
+equal([...timers.values()].filter(t=>t.ms<10000).map(t=>t.ms),[0,3600]);
+ctx.location.href = 'about:blank?posted=1';
+tick(13); respond(batch(11));
+equal(reloads, 2);
+const shake = batch(12);
+shake.childNodes[0].textContent = '((SHAKE))';
+reduced = false;
+equal(second.motion,false);
+motion(13,true);
+tick(13); respond(shake);
+equal(effects, 3);
+equal(second.cursor, 12);
+equal(displayed.length, 7);
+equal(children[0].className, 'ghost');
+equal(children[0].style.position, 'absolute');
+// A successful empty initial poll must finish backlog suppression.
+// A failed poll must leave it intact so that old messages are never animated.
+start(14);
+const empty = ctx.sb_rooms[14];
+respond(null);
+equal(empty.cursor, -1);
+tick(14); respond(batch());
+equal(empty.cursor, 0);
+tick(14); respond(batch(1));
+tick(14); respond(batch(1));
+equal(empty.cursor, 1);
+equal(displayed.slice(7), ['msg1']);
+tick(12);
+const firstReply = requests.at(-1);
+tick(13);
+equal(requests.at(-1).url.includes('room_id=13&message_id=12&'), true);
+respond(batch(13));
+ctx.call_ajax_method(firstReply.callback,{},batch(8));
+equal(displayed.slice(8), ['msg13','msg8']);
+equal([room.cursor,second.cursor,empty.cursor], [8,13,1]);
+equal([...timers.values()].filter(t=>t.ms===10000).length,3);
+animation.onfinish();
+function signal(id) {
+    const data=batch(id);
+    data.childNodes[0].getElementsByTagName=()=>[{textContent:' ((SHAKE)) '}];
+    return data;
+}
+tick(12); respond(signal(9));
+equal(effects,3);
+now+=30000;
+tick(12); respond(signal(10));
+equal(effects,4);
+animation.onfinish();
+now+=30000;
+reduced=true;
+const before=children.length;
+tick(12); respond(batch(11));
+equal(children.length,before);
+equal(displayed.at(-1),'msg11');
+tick(12); respond(signal(12));
+equal(effects,4);
+reduced=false;
+motion(12,false);
+tick(12); respond(signal(13));
+equal(effects,4);
+equal(storage.get('shoutr.motion.12'),'0');
+const plain=batch(14);
+plain.childNodes[0].textContent='test ((SHAKE)) phrase';
+tick(12); respond(plain);
+equal(displayed.at(-1),'test ((SHAKE)) phrase');
+equal(room.cursor,14);
+const foreign=batch(15);
+foreign.childNodes[0].getAttribute=k=>k==='room_id'?'13':'15';
+tick(12); respond(foreign);
+equal(room.cursor,14);
+const restored={id:13};
+ctx.sb_bind_motion(restored);
+equal(restored.motion,true);
+Object.defineProperty(ctx,'sessionStorage',{get(){throw Error('storage unavailable');}});
+start(15); respond(batch());
+equal(ctx.sb_rooms[15].motion,false);
+motion(15,true);
+equal(ctx.sb_rooms[15].motion,true);
+const formatted=batch(1);
+formatted.childNodes[0].getElementsByTagName=()=>[{textContent:'Hello <world>'}];
+formatted.childNodes[0].getElementsByClassName=()=>[{textContent:'By Sam'}];
+tick(15); respond(formatted);
+equal(fields.shoutr_live_15[1].textContent,'By Sam - Hello <world>');
+equal(children.at(-1).textContent,'By Sam - Hello <world>');
+equal(children.at(-1).innerHTML,undefined);
+const tpl = fs.readFileSync(root + '/themes/default/templates_custom/BLOCK_SIDE_SHOUTBOX.tpl','utf8');
+equal(tpl.includes('window.top'),false);
+equal(tpl.includes('id="shoutbox_message"'),false);
+equal(tpl.includes('sb_chat_check({LAST_MESSAGE_ID%},-1,sb_room_id)'),true);
+console.log('SHOUTR_NODE_SUMMARY ' + JSON.stringify({node: process.version, assertions, scripts: 4, failures: [],
+    known_iframe_counter_bug_reproduced: false, limits: 'Synthetic DOM, timers and AJAX only. Browser and CMS integration pending.'}));

@@ -63,7 +63,8 @@ function shoutbox_script($ret = false, $room_id = null, $num_messages = null)
         }
     }
 
-    $messages = chat_get_room_content($room_id, $room_check, $num_messages * 3, false, false, null, null, -1, $zone, null, true, $shoutbox_message != '');
+    $num_messages = min(500, max(0, $num_messages));
+    $messages = chat_get_shoutbox_history($room_id, $room_check, $num_messages, $zone, $shoutbox_message != '');
     $_tpl = array();
     foreach ($messages as $_message) {
         $evaluated = $_message['the_message']->evaluate();
@@ -74,8 +75,11 @@ function shoutbox_script($ret = false, $room_id = null, $num_messages = null)
         }
 
         if ((strpos($evaluated, '[private') === false) || (($shoutbox_message != '') && (strpos($evaluated, '[private="' . $GLOBALS['FORUM_DRIVER']->get_username(get_member()) . '"]') !== false))) {
-            $member_id = $GLOBALS['FORUM_DRIVER']->get_member_from_username($_message['username']);
-            $member = $GLOBALS['FORUM_DRIVER']->member_profile_hyperlink($member_id, true, $_message['username']);
+            $member_id = $_message['member_id'];
+            $missing_author = $_message['missing_author'];
+            $member = $missing_author
+                ? make_string_tempcode(escape_html($_message['username']))
+                : $GLOBALS['FORUM_DRIVER']->member_profile_hyperlink($member_id, true, $_message['username']);
             $_tpl[] = do_template('BLOCK_SIDE_SHOUTBOX_MESSAGE', array('_GUID' => 'd02eb210dc97f5337880f6767163c72e', 'USER' => $member, 'MEMBER' => $member, 'MESSAGE' => $_message['the_message'], 'TIME_RAW' => strval($_message['date_and_time']), 'TIME' => $_message['date_and_time_nice']));
         }
     }

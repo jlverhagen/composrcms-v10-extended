@@ -60,7 +60,7 @@ class Block_side_shoutbox
         require_javascript('ajax');
 
         $room_id = array_key_exists('param', $map) ? intval($map['param']) : null;
-        $num_messages = array_key_exists('max', $map) ? max(0, intval($map['max'])) : 5;
+        $num_messages = array_key_exists('max', $map) ? min(500, max(0, intval($map['max']))) : 5;
 
         if (is_null($room_id)) {
             $room_id = $GLOBALS['SITE_DB']->query_select_value_if_there('chat_rooms', 'MIN(id)', array('is_im' => 0/*, 'room_language' => user_lang()*/));
@@ -73,7 +73,6 @@ class Block_side_shoutbox
         if (!array_key_exists(0, $room_check)) {
             return new Tempcode();
         }
-        require_code('chat');
         if (!check_chatroom_access($room_check[0], true)) {
             global $DO_NOT_CACHE_THIS; // We don't cache against access, so we have a problem and can't cache
             $DO_NOT_CACHE_THIS = true;
@@ -85,30 +84,26 @@ class Block_side_shoutbox
 
         $zone = get_module_zone('chat');
 
-        if (is_null($room_id)) {
-            $room_id = $GLOBALS['SITE_DB']->query_select_value_if_there('chat_rooms', 'MIN(id)', array('is_im' => 0, 'room_language' => user_lang()));
-            if (is_null($room_id)) {
-                $room_id = $GLOBALS['SITE_DB']->query_select_value_if_there('chat_rooms', 'MIN(id)', array('is_im' => 0));
-            }
-            if (is_null($room_id)) {
-                return paragraph(do_lang_tempcode('NONE_EM'), '', 'nothing_here');
-            }
+        // Each form action identifies its room. Repeated blocks share one submission.
+        global $SHOUTR_POST_HANDLED;
+        $shoutbox_message = '';
+        if (empty($SHOUTR_POST_HANDLED) && (get_param_integer('room_id', null) === $room_id)) {
+            $shoutbox_message = post_param_string('shoutbox_message', '');
         }
-
-        $room_check = $GLOBALS['SITE_DB']->query_select('chat_rooms', array('*'), array('id' => $room_id), '', 1);
-        if (!array_key_exists(0, $room_check)) {
-            return paragraph(do_lang_tempcode('MISSING_RESOURCE', 'chat'), '', 'red_alert');
-        }
-
-        // Did a message get sent last time?
-        $shoutbox_message = post_param_string('shoutbox_message', '');
         if ($shoutbox_message != '') {
+            $SHOUTR_POST_HANDLED = true;
             if (!chat_post_message($room_id, $shoutbox_message, get_option('chat_default_post_font'), get_option('chat_default_post_colour'), 15)) {
                 // Error. But actually we'll get it from below
             }
         }
 
-        $messages = chat_get_room_content($room_id, $room_check, $num_messages * 3, false, false, null, null, -1, $zone, null, true, $shoutbox_message != '');
+        if (function_exists('chat_get_shoutbox_history')) {
+            $messages = chat_get_shoutbox_history($room_id, $room_check, $num_messages, $zone, $shoutbox_message != '');
+        } else {
+            // Older Core has no cursor. Use one bounded window to avoid replaying chat hooks.
+            $window = ($num_messages == 0) ? 0 : max(50, $num_messages * 3);
+            $messages = chat_get_room_content($room_id, $room_check, $window, false, false, null, null, -1, $zone, null, true, $shoutbox_message != '');
+        }
         $_tpl = array();
         foreach ($messages as $_message) {
             $evaluated = $_message['the_message']->evaluate();
@@ -119,8 +114,11 @@ class Block_side_shoutbox
             }
 
             if ((strpos($evaluated, '[private') === false) || (($shoutbox_message != '') && (strpos($evaluated, '[private="' . $GLOBALS['FORUM_DRIVER']->get_username(get_member()) . '"]') !== false))) {
-                $member_id = $GLOBALS['FORUM_DRIVER']->get_member_from_username($_message['username']);
-                $member = $GLOBALS['FORUM_DRIVER']->member_profile_hyperlink($member_id, true, $_message['username']);
+                $member_id = $_message['member_id'];
+                $missing_author = $_message['missing_author'] ?? is_null($GLOBALS['FORUM_DRIVER']->get_username($member_id));
+                $member = $missing_author
+                    ? make_string_tempcode(escape_html($_message['username']))
+                    : $GLOBALS['FORUM_DRIVER']->member_profile_hyperlink($member_id, true, $_message['username']);
                 $_tpl[] = do_template('BLOCK_SIDE_SHOUTBOX_MESSAGE', array('_GUID' => 'c23088a9cfcf733e3cacd64d35c0a0d2', 'MEMBER' => $member, 'MESSAGE' => $_message['the_message'], 'TIME_RAW' => strval($_message['date_and_time']), 'TIME' => $_message['date_and_time_nice']));
             }
         }

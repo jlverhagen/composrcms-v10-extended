@@ -112,9 +112,29 @@ foreach (array('member_privileges', 'member_category_access', 'member_page_acces
         if ($subject !== '') { ck($GLOBALS['mails'][0][1] === 'Permission body', 'permission body'); }
     });
 } } }
+foreach (array('Pending', 'Cancelled', 'SCancelled', 'Refunded', 'Failed', '') as $status) {
+    tc('skip ' . $status, function () use ($status) {
+        reset_fixture();
+        handle_custom_purchase(42, array(), 'CUSTOM_7', $status, 'synthetic-txn');
+        handle_permission_purchase(42, array(), 'PERMISSION_9', $status, 'synthetic-txn');
+        ck(!$GLOBALS['SITE_DB']->writes && !$GLOBALS['mails'] && !$GLOBALS['notifications'], 'non-completion has no effects');
+    });
+}
+tc('unknown permission type', function () {
+    reset_fixture();
+    $GLOBALS['SITE_DB']->tables['pstore_permissions'][0]['p_type'] = 'unknown_fixture';
+    ck(!(new Hook_ecommerce_permission())->get_products(), 'unsupported product hidden');
+    try {
+        handle_permission_purchase(42, array(), 'PERMISSION_9', 'Completed', 'synthetic-txn');
+        ck(false, 'unsupported type must stop');
+    } catch (RuntimeException $e) {
+        ck($e->getMessage() === 'warn:MISSING_RESOURCE', 'unsupported permission warning');
+    }
+    ck(!$GLOBALS['SITE_DB']->writes && !$GLOBALS['mails'], 'unsupported permission has no effects');
+});
 foreach (array('custom', 'permission') as $type) { tc('missing fulfillment ' . $type, function () use ($type) {
     reset_fixture(); $GLOBALS['SITE_DB']->tables = array(); $callback = 'handle_' . $type . '_purchase';
-    try { $callback(42, array(), $type === 'custom' ? 'CUSTOM_7' : 'PERMISSION_9'); ck(false, 'missing must warn'); } catch (RuntimeException $e) { ck($e->getMessage() === 'warn:MISSING_RESOURCE', 'missing warning'); }
+    try { $callback(42, array(), $type === 'custom' ? 'CUSTOM_7' : 'PERMISSION_9', 'Completed', 'synthetic-txn'); ck(false, 'missing must warn'); } catch (RuntimeException $e) { ck($e->getMessage() === 'warn:MISSING_RESOURCE', 'missing warning'); }
     ck($GLOBALS['SITE_DB']->writes === array() && $GLOBALS['mails'] === array() && $GLOBALS['notifications'] === array(), 'missing no effects');
 }); }
 echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual three addon payloads and Core ecommerce constants/find_product_row dispatcher, with named in-memory projection-aware DB/forum/config/translation/formatting/Tempcode/mail/notification/require services. Native scalar conversions, time and callback invocation only. No actual SQL/CMS bootstrap/override discovery/Tempcode/real payments/providers/permission grants/mail/notifications/installation/FPM/browser/security/payment lifecycle acceptance. Completed callback shape exercised with synthetic transaction; cancellation/replay/expiry policy remains #193.')) . "\n";

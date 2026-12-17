@@ -49,6 +49,14 @@ reset_fixture(array('session_records'=>array()));check(external_db_user_from_ses
 reset_fixture();check(external_db_user_from_session()===record(),'bridge row');check($GLOBALS['xf']['http'][0][0]==='https://fixture.invalid/DumpSession.aspx'&&strpos($GLOBALS['xf']['http'][0][1]['http']['header'],'fixture-cookie-not-real')!==false,'captured bridge request');++$cases;
 foreach(array('0','1','2') as $policy){foreach(array(false,true) as $found){reset_fixture(array('email_mode'=>$policy,'direct_records'=>$found?array(record()):array()));$result=$direct->try_login('Fixture member',null,'fixture-hash','fixture-password-not-real');check($result===($found?array('id'=>77):null),'direct hook result');$fields=array_column($GLOBALS['xf']['comparisons'],0);check(in_array('password',$fields,true)&&in_array($policy==='2'?'email':'username',$fields,true),'direct query mapping');check(count($GLOBALS['xf']['linked'])===($found?1:0),'direct import adapter');++$cases;}}
 foreach(array(array(true,'fixture-password'),array(false,'')) as $guard){reset_fixture();check($direct->try_login('fixture',null,'fixture-hash',$guard[1],$guard[0])===null&&$GLOBALS['xf']['connections']===0,'cookie/empty password guards');++$cases;}
+foreach (array(null, '') as $missing) {
+    reset_fixture();
+    check($direct->try_login($missing, 42, 'fixture-hash', 'fixture-password') === null && $GLOBALS['xf']['connections'] === 0, 'no external numeric mapping');
+    ++$cases;
+}
+reset_fixture(array('direct_records' => array(record(), record())));
+check($direct->try_login('Fixture member', null, 'fixture-hash', 'fixture-password') === null && !$GLOBALS['xf']['linked'], 'ambiguous identity');
+++$cases;
 reset_fixture();$GLOBALS['xf']['values']['external_db_login__db_type']=null;check($direct->try_login('fixture',null,'fixture-hash','fixture-password')===null&&$GLOBALS['xf']['connections']===0,'disabled external DB');check(external_db_user_from_session()===null&&$GLOBALS['xf']['http']===array(),'disabled bridge guard');++$cases;
 foreach(array(array(false,42),array(true,null),array(true,1)) as $guard){reset_fixture();$upon->run($guard[0],'Fixture member',$guard[1]);check($GLOBALS['xf']['updates']===array()&&$GLOBALS['xf']['connections']===0,'upon-login guards');++$cases;}
 foreach(array('0','1','2') as $policy){foreach(array(false,true) as $found){reset_fixture(array('email_mode'=>$policy,'direct_records'=>$found?array(record()):array()));$upon->run(true,'Fixture member',42);check(count($GLOBALS['xf']['updates'])===($found?1:0),'upon-login sync');if($found){check($GLOBALS['xf']['updates'][0][2]===array('id'=>42),'upon-login member identity');}++$cases;}}

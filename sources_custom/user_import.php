@@ -24,7 +24,7 @@ function init__user_import()
 
     define('USER_IMPORT_MATCH_KEY', 'id'); // defined in terms of the local key
 
-    define('USER_IMPORT_URL', get_base_url() . '/data_custom/modules/user_export/in.csv'); // Can be remote, we do an HTTP download to the path below (even if local)...
+    define('USER_IMPORT_URL', null); // Read the local CSV directly unless a remote source is configured
     define('USER_IMPORT_TEMP_PATH', 'data_custom/modules/user_export/in.csv');
 
     global $USER_IMPORT_WANTED;
@@ -36,25 +36,37 @@ function init__user_import()
     );
 }
 
+function user_import_is_remote()
+{
+    return !USER_IMPORT_TEST_MODE && (USER_IMPORT_URL !== null) && (USER_IMPORT_URL !== '');
+}
+
+/**
+ * @return ?array Row counts, or null if the source could not be opened or had no header
+ */
 function do_user_import()
 {
     if (php_function_allowed('set_time_limit')) {
         @set_time_limit(0);
     }
 
-    if (!USER_IMPORT_TEST_MODE) {
+    if (user_import_is_remote()) {
         require_code('files');
-        safe_ini_set('auto_detect_line_endings', '1');
-        $infile = fopen(get_custom_file_base() . '/' . USER_IMPORT_TEMP_PATH, 'wb');
-        $test = http_download_file(USER_IMPORT_URL, null, false, false, 'Composr', null, null, null, null, null, $infile);
-        fclose($infile);
-        if (is_null($test)) {
-            return;
+        // A failed transfer must never truncate the site's local CSV.
+        $infile = tmpfile();
+        if ($infile === false) {
+            return null;
         }
-        $infile = fopen(get_custom_file_base() . '/' . USER_IMPORT_TEMP_PATH, 'rb');
+        $test = http_download_file(USER_IMPORT_URL, null, false, false, 'Composr', null, null, null, null, null, $infile);
+        if (is_null($test) || ($test === false) || !rewind($infile)) {
+            fclose($infile);
+            return null;
+        }
     } else {
-        safe_ini_set('auto_detect_line_endings', '1');
-        $infile = fopen(get_custom_file_base() . '/' . USER_IMPORT_TEMP_PATH, 'rt');
+        $infile = fopen(get_custom_file_base() . '/' . USER_IMPORT_TEMP_PATH, 'rb');
+        if ($infile === false) {
+            return null;
+        }
     }
 
     require_code('cns_members_action');
@@ -66,7 +78,7 @@ function do_user_import()
     $header_row = fgetcsv($infile, 0, USER_IMPORT_DELIM, escape: '\\');
     if (($header_row === false) || ($header_row === array(null))) {
         fclose($infile);
-        return;
+        return null;
     }
     $required_columns = 0;
     foreach ($USER_IMPORT_WANTED as $local_key => $remote_key) {
@@ -85,9 +97,11 @@ function do_user_import()
         $cpf_ids[$field_to_show['trans_name']] = $field_to_show['id'];
     }
 
+    $counts = array('created' => 0, 'updated' => 0, 'skipped' => 0);
     do {
         $row = fgetcsv($infile, 0, USER_IMPORT_DELIM, escape: '\\');
         if ($row !== false) {
+            $counts['skipped']++;
             if (count($row) < $required_columns) {
                 continue; // Never apply a partial member record
             }
@@ -129,10 +143,14 @@ function do_user_import()
                         $password = produce_salt();
                     }
                     cns_make_member($username, $password, $email_address, $groups, $dob_day, $dob_month, $dob_year, $custom_fields, $timezone, $primary_group, 1, null, null, '', null, '', 0, 0, 1, '', $photo_url ?? '', '', 1, null, null, 1, 1, null, '', false, 'plain');
+                    $counts['created']++;
+                    $counts['skipped']--;
                 }
             } else {
                 // Edit
                 cns_edit_member($member_id, $email_address, null, $dob_day, $dob_month, $dob_year, $timezone, $primary_group, $custom_fields, null, null, null, null, null, null, null, null, $username, $password, null, null, null, null, null, null, null, null, null, $photo_url, null, null, null, true);
+                $counts['updated']++;
+                $counts['skipped']--;
                 require_code('cns_groups_action2');
                 if (!is_null($groups)) {
                     $members_groups = $GLOBALS['CNS_DRIVER']->get_members_groups($member_id);
@@ -152,4 +170,5 @@ function do_user_import()
     } while ($row !== false);
 
     fclose($infile);
+    return $counts;
 }

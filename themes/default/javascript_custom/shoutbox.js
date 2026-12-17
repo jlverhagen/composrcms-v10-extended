@@ -1,68 +1,109 @@
-var sb_cc_timer=null;
-var sb_last_message_id=null;
+var sb_rooms={};
+var sb_next_shake=0;
 
-function sb_chat_check(last_message_id,last_event_id)
+function sb_motion(room,enabled)
 {
-	sb_last_message_id=last_message_id;
-	var url="{$FIND_SCRIPT*,messages}?action=new&no_reenter_message=1&room_id="+window.sb_room_id+"&message_id="+((last_message_id===null)?-1:last_message_id)+"&event_id="+last_event_id;
-	do_ajax_request(url+keep_stub(false),sb_chat_check_response);
+	room.motion=enabled;
+	var controls=document.getElementsByClassName('shoutr_motion_'+room.id);
+	for (var i=0;i<controls.length;i++) controls[i].checked=enabled;
 }
 
-function sb_chat_check_response(ajax_result_frame,ajax_result)
+function sb_bind_motion(room)
 {
-	if (!ajax_result) return; // Some server side glitch. As this polls, lets ignore it
-
-	sb_handle_signals(ajax_result);
-
-	// Schedule the next check
-	if (window.sb_cc_timer) {	window.clearTimeout(window.sb_cc_timer); window.sb_cc_timer=null; }
-	window.sb_cc_timer=window.setTimeout("sb_chat_check("+window.sb_last_message_id+",-1);",10000);
+	var key='shoutr.motion.'+room.id;
+	var enabled=false;
+	try { enabled=window.sessionStorage.getItem(key)==='1'; } catch (e) {}
+	sb_motion(room,enabled);
+	var controls=document.getElementsByClassName('shoutr_motion_'+room.id);
+	for (var i=0;i<controls.length;i++)
+	{
+		controls[i].onchange=function() {
+			sb_motion(room,this.checked);
+			try { window.sessionStorage.setItem(key,this.checked?'1':'0'); } catch (e) {}
+		};
+	}
 }
 
-
-function sb_handle_signals(ajax_result)
+function sb_chat_check(last_message_id,last_event_id,room_id)
 {
-	var messages=ajax_result.childNodes;
+	// Older single-room templates supply the room as a global.
+	if (typeof room_id=='undefined') room_id=window.sb_room_id;
+	if (typeof room_id!='number') return;
+	var room=sb_rooms[room_id];
+	if (!room)
+	{
+		room=sb_rooms[room_id]={id:room_id,cursor:(last_message_id===null)?-1:last_message_id,timer:null,busy:false};
+		sb_bind_motion(room);
+	}
+	if (room.busy || (room.timer!==null)) return;
+	room.busy=true;
+	var url="{$FIND_SCRIPT*,messages}?action=new&no_reenter_message=1&room_id="+room_id+"&message_id="+room.cursor+"&event_id="+last_event_id;
+	var complete=function(ajax_result_frame,ajax_result) {
+		room.busy=false;
+		room.timer=window.setTimeout(function() {
+			room.timer=null;
+			sb_chat_check(room.cursor,-1,room_id);
+		},10000);
+		if (ajax_result) sb_handle_signals(ajax_result,room);
+	};
+	// Composr only invokes the second callback on a transport failure.
+	do_ajax_request(url+keep_stub(false),[complete,complete]);
+}
 
-	var _sb_last_message_id=window.sb_last_message_id;
-
-	// Look through our messages
+function sb_handle_signals(ajax_result,room)
+{
+	var messages=ajax_result.childNodes,previous=room.cursor;
+	var pending=[],seen={};
 	for (var i=0;i<messages.length;i++)
 	{
-		if (messages[i].nodeName=='div')
+		if (messages[i].nodeName!='div') continue;
+		var source=messages[i].getAttribute('room_id');
+		if (source && source!==String(room.id)) continue;
+		var raw=messages[i].getAttribute('id') || messages[i].id;
+		if (!/^[0-9]+$/.test(raw)) continue;
+		var id=parseInt(raw,10);
+		if ((id<=previous) || seen[id]) continue;
+		seen[id]=true;
+		pending.push({id:id,node:messages[i]});
+	}
+
+	// Once an empty room has loaded, its first live message is not backlog.
+	if ((previous===-1) && !pending.length) room.cursor=0;
+
+	pending.sort(function(a,b) { return a.id-b.id; });
+	var lines=[],shake=false;
+	for (var j=0;j<pending.length;j++)
+	{
+		room.cursor=pending[j].id;
+		if (previous==-1) continue;
+		var node=pending[j].node;
+		var quote=node.getElementsByTagName('blockquote')[0];
+		var message=(quote || node).textContent.trim();
+		if (message==='((SHAKE))') shake=true;
+		else if (message)
 		{
-			var id=messages[i].getAttribute("id");
-			if (!id) id=messages[i].id; // Weird fix for Opera
-			if (id>window.sb_last_message_id) {
-				window.sb_last_message_id=window.parseInt(id);
-				if (_sb_last_message_id!=-1)
-				{
-					if (typeof window.console!='undefined')
-						console.log('Incoming shoutbox message');
-
-					if (get_inner_html(messages[i]).indexOf('((SHAKE))')!=-1)
-					{
-						do_shake();
-					} else
-					{
-						show_ghost(get_inner_html(messages[i]));
-					}
-
-					var frames=window.parent.document.getElementsByTagName('iframe');
-					for (var i=0;i<frames.length;i++)
-					{
-						if (frames[i]) // If test needed for opera, as window.frames can get out-of-date
-						{
-							if ((frames[i].src==window.location.href) || (frames[i].contentWindow==window) || ((typeof window.parent.frames[frames[i].id]!="undefined") && (window.parent.frames[frames[i].id]==window)))
-							{
-								var sb=frames[i];
-								if (sb.contentWindow.location.href.indexOf('posted')==-1)
-									sb.contentWindow.location.reload();
-							}
-						}
-					}
-				}
-			}
+			var author=node.getElementsByClassName('chat_message_by')[0];
+			lines.push((author?author.textContent.trim()+' - ':'')+message);
 		}
+	}
+
+	// Keep the latest batch readable without replaying chat markup or moving the page.
+	var motion=room.motion && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+	if (lines.length)
+	{
+		var live=document.getElementsByClassName('shoutr_live_'+room.id);
+		for (var k=0;k<live.length;k++) live[k].textContent=lines.join(' • ');
+		if (motion) show_ghost(lines[lines.length-1]);
+	}
+	if (motion && shake && Date.now()>=sb_next_shake)
+	{
+		sb_next_shake=Date.now()+30000;
+		do_shake();
+	}
+
+	// Refresh only our own frame, once per batch. Parent DOM access is unnecessary.
+	if (pending.length && (previous!=-1) && (window.parent!==window) && (!/[?&]posted=1(&|#|$)/.test(window.location.href)))
+	{
+		window.location.reload();
 	}
 }
