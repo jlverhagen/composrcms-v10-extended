@@ -1,9 +1,11 @@
-function show_ghost(html_message)
+function show_ghost(message)
 {
 	var div=document.createElement('div');
 	div.style.position='absolute';
 	div.className='ghost';
-	set_inner_html(div,html_message);
+	div.textContent=message;
+	div.setAttribute('aria-hidden','true');
+	div.style.pointerEvents='none';
 	var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var limit=reduced?1:36;
 	for (var counter=0;counter<limit;counter++)

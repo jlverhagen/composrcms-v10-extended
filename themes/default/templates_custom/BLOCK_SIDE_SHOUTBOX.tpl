@@ -1,10 +1,15 @@
 {+START,IF,{$HAS_ACTUAL_PAGE_ACCESS,chat}}
 	{$REQUIRE_CSS,shoutbox}
 
-	<section class="box box___block_side_shoutbox" role="marquee"><div class="box_inner">
+	<section class="box box___block_side_shoutbox"><div class="box_inner">
 		<h3>{!SHOUTBOX}</h3>
 
 		{MESSAGES}
+
+		{+START,IF_NON_EMPTY,{LAST_MESSAGE_ID}}
+			<p class="shoutr_live_{CHATROOM_ID%}" role="status" aria-atomic="true"></p>
+			<label><input type="checkbox" autocomplete="off" class="shoutr_motion_{CHATROOM_ID%}" /> Allow flying messages and screen shakes in this room for this tab</label>
+		{+END}
 
 		<form target="_self" action="{$EXTEND_URL*,{URL},posted=1}" method="post" title="{!SHOUTBOX}" autocomplete="off">
 			{$INSERT_SPAMMER_BLACKHOLE}

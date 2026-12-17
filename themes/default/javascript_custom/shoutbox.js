@@ -1,4 +1,28 @@
 var sb_rooms={};
+var sb_next_shake=0;
+
+function sb_motion(room,enabled)
+{
+	room.motion=enabled;
+	var controls=document.getElementsByClassName('shoutr_motion_'+room.id);
+	for (var i=0;i<controls.length;i++) controls[i].checked=enabled;
+}
+
+function sb_bind_motion(room)
+{
+	var key='shoutr.motion.'+room.id;
+	var enabled=false;
+	try { enabled=window.sessionStorage.getItem(key)==='1'; } catch (e) {}
+	sb_motion(room,enabled);
+	var controls=document.getElementsByClassName('shoutr_motion_'+room.id);
+	for (var i=0;i<controls.length;i++)
+	{
+		controls[i].onchange=function() {
+			sb_motion(room,this.checked);
+			try { window.sessionStorage.setItem(key,this.checked?'1':'0'); } catch (e) {}
+		};
+	}
+}
 
 function sb_chat_check(last_message_id,last_event_id,room_id)
 {
@@ -8,7 +32,8 @@ function sb_chat_check(last_message_id,last_event_id,room_id)
 	var room=sb_rooms[room_id];
 	if (!room)
 	{
-		room=sb_rooms[room_id]={cursor:(last_message_id===null)?-1:last_message_id,timer:null,busy:false};
+		room=sb_rooms[room_id]={id:room_id,cursor:(last_message_id===null)?-1:last_message_id,timer:null,busy:false};
+		sb_bind_motion(room);
 	}
 	if (room.busy || (room.timer!==null)) return;
 	room.busy=true;
@@ -32,6 +57,8 @@ function sb_handle_signals(ajax_result,room)
 	for (var i=0;i<messages.length;i++)
 	{
 		if (messages[i].nodeName!='div') continue;
+		var source=messages[i].getAttribute('room_id');
+		if (source && source!==String(room.id)) continue;
 		var raw=messages[i].getAttribute('id') || messages[i].id;
 		if (!/^[0-9]+$/.test(raw)) continue;
 		var id=parseInt(raw,10);
@@ -44,13 +71,34 @@ function sb_handle_signals(ajax_result,room)
 	if ((previous===-1) && !pending.length) room.cursor=0;
 
 	pending.sort(function(a,b) { return a.id-b.id; });
+	var lines=[],shake=false;
 	for (var j=0;j<pending.length;j++)
 	{
 		room.cursor=pending[j].id;
 		if (previous==-1) continue;
-		var html=get_inner_html(pending[j].node);
-		if (html.indexOf('((SHAKE))')!=-1) do_shake();
-		else show_ghost(html);
+		var node=pending[j].node;
+		var quote=node.getElementsByTagName('blockquote')[0];
+		var message=(quote || node).textContent.trim();
+		if (message==='((SHAKE))') shake=true;
+		else if (message)
+		{
+			var author=node.getElementsByClassName('chat_message_by')[0];
+			lines.push((author?author.textContent.trim()+' - ':'')+message);
+		}
+	}
+
+	// Keep the latest batch readable without replaying chat markup or moving the page.
+	var motion=room.motion && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+	if (lines.length)
+	{
+		var live=document.getElementsByClassName('shoutr_live_'+room.id);
+		for (var k=0;k<live.length;k++) live[k].textContent=lines.join(' • ');
+		if (motion) show_ghost(lines[lines.length-1]);
+	}
+	if (motion && shake && Date.now()>=sb_next_shake)
+	{
+		sb_next_shake=Date.now()+30000;
+		do_shake();
 	}
 
 	// Refresh only our own frame, once per batch. Parent DOM access is unnecessary.
