@@ -1188,7 +1188,7 @@ class Forum_driver_phpbb2 extends Forum_driver_base
         $groups = collapse_1d_complexity('group_id', $this->connection->query_select('user_group', array('group_id'), array('user_pending' => 0, 'user_id' => $member)));
         if (count($groups) <= 1) {
             $all_groups = $this->get_usergroup_list();
-            if (!array_key_exists($groups[0], $all_groups)) {
+            if (!isset($groups[0]) || !array_key_exists($groups[0], $all_groups)) {
                 $groups[] = 1;
             }
         }
