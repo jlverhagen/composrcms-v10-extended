@@ -73,7 +73,6 @@ class Block_side_shoutbox
         if (!array_key_exists(0, $room_check)) {
             return new Tempcode();
         }
-        require_code('chat');
         if (!check_chatroom_access($room_check[0], true)) {
             global $DO_NOT_CACHE_THIS; // We don't cache against access, so we have a problem and can't cache
             $DO_NOT_CACHE_THIS = true;
@@ -85,24 +84,14 @@ class Block_side_shoutbox
 
         $zone = get_module_zone('chat');
 
-        if (is_null($room_id)) {
-            $room_id = $GLOBALS['SITE_DB']->query_select_value_if_there('chat_rooms', 'MIN(id)', array('is_im' => 0, 'room_language' => user_lang()));
-            if (is_null($room_id)) {
-                $room_id = $GLOBALS['SITE_DB']->query_select_value_if_there('chat_rooms', 'MIN(id)', array('is_im' => 0));
-            }
-            if (is_null($room_id)) {
-                return paragraph(do_lang_tempcode('NONE_EM'), '', 'nothing_here');
-            }
+        // Each form action identifies its room. Repeated blocks share one submission.
+        global $SHOUTR_POST_HANDLED;
+        $shoutbox_message = '';
+        if (empty($SHOUTR_POST_HANDLED) && (get_param_integer('room_id', null) === $room_id)) {
+            $shoutbox_message = post_param_string('shoutbox_message', '');
         }
-
-        $room_check = $GLOBALS['SITE_DB']->query_select('chat_rooms', array('*'), array('id' => $room_id), '', 1);
-        if (!array_key_exists(0, $room_check)) {
-            return paragraph(do_lang_tempcode('MISSING_RESOURCE', 'chat'), '', 'red_alert');
-        }
-
-        // Did a message get sent last time?
-        $shoutbox_message = post_param_string('shoutbox_message', '');
         if ($shoutbox_message != '') {
+            $SHOUTR_POST_HANDLED = true;
             if (!chat_post_message($room_id, $shoutbox_message, get_option('chat_default_post_font'), get_option('chat_default_post_colour'), 15)) {
                 // Error. But actually we'll get it from below
             }

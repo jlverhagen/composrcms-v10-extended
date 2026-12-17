@@ -14,12 +14,12 @@ class Tempcode {
     public function evaluate() { return $this->text; }
 }
 class DatabaseFixture {
-    public $calls = array(); public $minimum = 12; public $missing_first = false; public $missing_second = false; public $selects = 0;
+    public $calls = array(); public $minimum = 12; public $missing_first = false;
     public function query_select_value_if_there($table, $field, $where) { $this->calls[] = array('minimum', $table, $field, $where); return $this->minimum; }
     public function query_select($table, $fields, $where, $extra, $max) {
-        $this->calls[] = array('select', $table, $fields, $where, $extra, $max); ++$this->selects;
+        $this->calls[] = array('select', $table, $fields, $where, $extra, $max);
         ck($table === 'chat_rooms' && $fields === array('*') && $max === 1, 'room query');
-        if (($this->selects === 1 && $this->missing_first) || ($this->selects === 2 && $this->missing_second)) { return array(); }
+        if ($this->missing_first) { return array(); }
         return array(array('id' => $where['id'], 'is_im' => 0));
     }
 }
@@ -40,6 +40,7 @@ function paragraph($s, $id = '', $class = '') { $GLOBALS['effects']['paragraphs'
 function check_chatroom_access($row, $soft) { $GLOBALS['effects']['access'][] = array($row, $soft); return $GLOBALS['allowed']; }
 function get_module_zone($name) { ck($name === 'chat', 'chat zone'); return 'site'; }
 function user_lang() { return 'EN'; }
+function get_param_integer($key, $default = null) { ck($key === 'room_id', 'room key'); return $GLOBALS['target_room'] ?? $default; }
 function post_param_string($name, $default = '') { ck($name === 'shoutbox_message', 'post key'); return $GLOBALS['posted']; }
 function get_option($name) { ck(in_array($name, array('chat_default_post_font', 'chat_default_post_colour'), true), 'post option'); return $name === 'chat_default_post_font' ? 'Arial' : '#123456'; }
 function chat_post_message(...$args) { $GLOBALS['effects']['posts'][] = $args; return $GLOBALS['post_success']; }
@@ -53,6 +54,7 @@ define('I_UNDERSTAND_SQL_INJECTION', 1); define('I_UNDERSTAND_XSS', 2); define('
 require $root . '/sources_custom/hooks/systems/addon_registry/shoutr.php';
 require $root . '/sources_custom/blocks/side_shoutbox.php';
 function reset_fixture() {
+    $GLOBALS['target_room'] = 12; $GLOBALS['SHOUTR_POST_HANDLED'] = false;
     $GLOBALS['SITE_DB'] = new DatabaseFixture(); $GLOBALS['FORUM_DRIVER'] = new ForumFixture(); $GLOBALS['DO_NOT_CACHE_THIS'] = false;
     $GLOBALS['effects'] = array_fill_keys(array('langs', 'css', 'requires', 'js', 'paragraphs', 'access', 'posts', 'content', 'templates'), array());
     $GLOBALS['chat_installed'] = true; $GLOBALS['allowed'] = true; $GLOBALS['posted'] = ''; $GLOBALS['post_success'] = true; $GLOBALS['messages'] = array(); $GLOBALS['current_name'] = 'Current'; $GLOBALS['flood_translation'] = 'Wait {1} seconds';
@@ -74,19 +76,34 @@ tc('registry/template/CSS', function () use ($root) {
     foreach (array('{$HAS_ACTUAL_PAGE_ACCESS,chat}', '{$REQUIRE_CSS,shoutbox}', '{MESSAGES}', '{URL}', '{CHATROOM_ID%}', '{LAST_MESSAGE_ID%}', '((SHAKE))', '{$INSERT_SPAMMER_BLACKHOLE}') as $t) { ck(strpos($tpl, $t) !== false, 'static template marker ' . $t); }
     $css = file_get_contents($root . '/themes/default/css_custom/shoutbox.css'); ck(strpos($css, 'icons/24x24/menu/_generic_spare/8') !== false && strpos($css, 'icons/48x48/menu/_generic_spare/8') !== false, 'CSS asset references');
 });
-foreach (array('missing_chat', 'no_room', 'missing_room', 'denied', 'vanished_room') as $mode) { tc('gate ' . $mode, function () use ($mode) {
+foreach (array('missing_chat', 'no_room', 'missing_room', 'denied') as $mode) { tc('gate ' . $mode, function () use ($mode) {
     reset_fixture(); $db = $GLOBALS['SITE_DB'];
     if ($mode === 'missing_chat') { $GLOBALS['chat_installed'] = false; }
     if ($mode === 'no_room') { $db->minimum = null; }
     if ($mode === 'missing_room') { $db->missing_first = true; }
     if ($mode === 'denied') { $GLOBALS['allowed'] = false; }
-    if ($mode === 'vanished_room') { $db->missing_second = true; }
     $out = (new Block_side_shoutbox())->run(array());
     ck($GLOBALS['effects']['posts'] === array() && $GLOBALS['effects']['content'] === array(), 'gate before chat effects');
     ck($GLOBALS['DO_NOT_CACHE_THIS'] === ($mode === 'denied'), 'access cache flag');
-    ck($out->evaluate() === (in_array($mode, array('missing_chat', 'vanished_room'), true) ? ($mode === 'missing_chat' ? 'paragraph:The chat addon must be installed' : 'paragraph:MISSING_RESOURCE:chat') : ''), 'gate response');
+    ck($out->evaluate() === ($mode === 'missing_chat' ? 'paragraph:The chat addon must be installed' : ''), 'gate response');
     if ($mode === 'missing_chat') { ck($db->calls === array() && $GLOBALS['effects']['js'] === array(), 'dependency short circuit'); }
 }); }
+tc('multiple blocks and repeated room', function () {
+    reset_fixture();
+    $GLOBALS['posted'] = 'Synthetic shout';
+    foreach (array(8, 12, 12, 9) as $room) {
+        (new Block_side_shoutbox())->run(array('param' => $room));
+    }
+    ck(array_column($GLOBALS['effects']['posts'], 0) === array(12), 'exactly one destination');
+    ck(array_column($GLOBALS['effects']['content'], 11) === array(false, true, false, false), 'only sender requests post feedback');
+    foreach (array(null, 9) as $target) {
+        reset_fixture();
+        $GLOBALS['posted'] = '((SHAKE))';
+        $GLOBALS['target_room'] = $target;
+        (new Block_side_shoutbox())->run(array('param' => 12));
+        ck(empty($GLOBALS['effects']['posts']), 'no matching room');
+    }
+});
 $limits = array(null, '', '0', 0, 1, 2, '2.8', 5, 'junk', -1, -100);
 foreach ($limits as $limit) {
     if ($baseline && (int)$limit < 0) { continue; }
@@ -103,7 +120,7 @@ foreach ($limits as $limit) {
             $call = $GLOBALS['effects']['content'][0]; ck(count($call) === 12 && $call[0] === 12 && $call[2] === $num * 3 && $call[7] === -1 && $call[8] === 'site' && $call[10] === true && $call[11] === ($post !== ''), 'content adapter contract');
             $keep = min(6, $num); $expected = ''; for ($i = 6 - $keep; $i < 6; ++$i) { $expected .= 'message' . $i; }
             ck($out->params['MESSAGES']->evaluate() === $expected, 'newest messages bounded');
-            ck(count($GLOBALS['SITE_DB']->calls) === ($explicit ? 2 : 3), 'explicit/default room queries');
+            ck(count($GLOBALS['SITE_DB']->calls) === ($explicit ? 1 : 2), 'explicit/default room queries');
             ck(count($GLOBALS['FORUM_DRIVER']->profiles) === 6, 'profile services called for rendered candidates');
         });
     } } }
