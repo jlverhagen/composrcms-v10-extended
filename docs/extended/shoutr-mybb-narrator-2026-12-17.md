@@ -14,7 +14,7 @@ The test called the driver and selected each viewer in the private CMS process. 
 
 ## Windows Narrator with Chrome
 
-The private page contained two same-room blocks with the published alpha.117 client and the Core denial fix. The first pass was inconclusive. On repeat Chrome exposed one live status and one regular paragraph per update. The listener reported neither the incoming message nor the pause notice was spoken automatically. Keep #204 open.
+The private page contained two same-room blocks with the published alpha.117 client and the Core denial fix. The first pass was inconclusive. On repeat Chrome exposed one live status and one regular paragraph per update. The listener reported neither the incoming message nor the pause notice was spoken automatically.
 
 For a diagnostic repeat, the private relay added explicit aria-live="polite" to the first Shoutr status and provided two independent controls. A button scheduled the polite text "Blue sky", an independent room message "Green river", removal of room access, and a final "Test complete" alert. Chrome showed the first three updates. The server returned 403 with an empty body after revocation and the page reloaded without either message form. The final alert could not be verified from the browser snapshot. The additional markup was temporary. No change was deployed.
 
@@ -26,4 +26,10 @@ The relay rejected seven requests to Composr's /data/sheet.php endpoint. Allowin
 
 Repeated with the published Shoutr status markup and separate test controls. The server accepted the synthetic message and the poll cursor advanced from 14 to 16. Chrome showed "Blue sky" and exposed the pause notice as one status and one ordinary paragraph. After the empty HTTP 403 a fresh page request returned neither form. The denial handler stops polling and returns. The cause of the subsequent navigation is unknown. The final alert was not verified. Automatic speech counts remain unconfirmed. Both private copies were stopped and removed. The shared installation was unchanged.
 
-For future runs, leave Chrome in the foreground, activate the control once, keep focus stationary and record each phrase heard automatically and its count. Distinguish speech from focus navigation. A single status in the accessibility tree is insufficient to establish speech.
+## Acceptance decision, December 17
+
+The maintainer excluded spoken screen-reader testing from release acceptance. The earlier speech observations remain inconclusive. Retain existing live regions, keyboard controls and reduced-motion behavior. No further Narrator run is planned.
+
+On audit revision def61d27, PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 each passed 182 isolated cases (3,028 assertions), the chat history and simulated forum driver probes, and 48 synthetic CGI cookie checks. The local Node client replay passed 95 assertions. See [installed alpha.117 acceptance](shoutr-installed117-browser-2026-12-17.md) for the two-tab Chrome checks. SMF name handling remains separate in [#280](https://github.com/jlverhagen/composrcms-v10-extended/issues/280).
+
+Keep #204 open for the next consolidated Core prerelease. The [alpha.35 build](shoutr-alpha35-hub117-2026-12-17.md) predates the [cookie fix](https://github.com/jlverhagen/composrcms-v10-extended/commit/c7a525709a3dd86e45be8d7ecfa3b3c6d575d5b1) and [revoked-room response](https://github.com/jlverhagen/composrcms-v10-extended/commit/5bfb2ea0b3defdee2a69089b6d3d421045e67d1a). Verify both from the packaged upgrade on private copies. Exercise HTTPS browser login, posting and logout, then revoke access during an active session and check for one empty 403, stopped polling for that room and an intact draft. CGI header checks alone cannot establish browser cookie behavior. No new Shoutr payload is required for these Core changes.
