@@ -24,6 +24,32 @@ function sb_bind_motion(room)
 	}
 }
 
+// Repeated blocks share a poll. Keep every copy readable, with one live status per room.
+function sb_live_views(room)
+{
+	var views=document.getElementsByClassName('shoutr_live_'+room.id);
+	var primary=null;
+	for (var i=0;i<views.length;i++)
+	{
+		var view=views[i];
+		if (!primary && view.getClientRects().length && !view.closest('[aria-hidden="true"],[inert]') && window.getComputedStyle(view).visibility==='visible')
+		{
+			primary=view;
+			if (view.getAttribute('role')!=='status')
+			{
+				view.setAttribute('role','status');
+				view.setAttribute('aria-atomic','true');
+			}
+		}
+		else if (view.getAttribute('role')==='status')
+		{
+			view.removeAttribute('role');
+			view.removeAttribute('aria-atomic');
+		}
+	}
+	return views;
+}
+
 function sb_chat_check(last_message_id,last_event_id,room_id)
 {
 	// Older single-room templates supply the room as a global.
@@ -34,6 +60,7 @@ function sb_chat_check(last_message_id,last_event_id,room_id)
 	{
 		room=sb_rooms[room_id]={id:room_id,cursor:(last_message_id===null)?-1:last_message_id,timer:null,busy:false};
 		sb_bind_motion(room);
+		sb_live_views(room);
 	}
 	if (room.busy || (room.timer!==null)) return;
 	room.busy=true;
@@ -91,7 +118,7 @@ function sb_handle_signals(ajax_result,room)
 	var motion=room.motion && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 	if (lines.length)
 	{
-		var live=document.getElementsByClassName('shoutr_live_'+room.id);
+		var live=sb_live_views(room);
 		for (var k=0;k<live.length;k++) live[k].textContent=lines.join(' • ');
 		if (motion) show_ghost(lines[lines.length-1]);
 	}

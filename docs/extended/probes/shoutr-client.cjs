@@ -12,11 +12,28 @@ const body = {
 };
 const storage = new Map(), fields = {};
 let now = 100000;
+function liveRegion() {
+    const attributes = {role:'status','aria-atomic':'true'};
+    return {
+        visible:true,
+        getClientRects() { return this.visible ? [{}] : []; },
+        closest() { return this.excluded ? this : null; },
+        getAttribute(name) { return attributes[name] ?? null; },
+        setAttribute(name,value) { attributes[name]=value; },
+        removeAttribute(name) { delete attributes[name]; },
+        set textContent(value) {
+            this.text=value;
+            if (this.getAttribute('role')==='status') displayed.push(...value.split(' • '));
+        },
+        get textContent() { return this.text; }
+    };
+}
 for (const id of [12,13,14,15]) {
     fields['shoutr_motion_'+id] = [{},{}];
-    fields['shoutr_live_'+id] = [{set textContent(value) { displayed.push(...value.split(' • ')); }},{}];
+    fields['shoutr_live_'+id] = [liveRegion(),liveRegion()];
 }
 const ctx = vm.createContext({
+    getComputedStyle:node=>({visibility:node.visibility || "visible"}),
     Date:{now:()=>now},
     sessionStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)},
     document: {body, getElementsByName:()=>[], getElementsByClassName:key=>fields[key] || [],
@@ -204,6 +221,40 @@ equal(reloads,beforeDraft);
 ctx.document.activeElement = null;
 tick(15); respond(batch(4));
 equal(reloads,beforeDraft+1);
+// Duplicate views remain readable, but only a rendered copy announces each batch.
+const views=fields.shoutr_live_15;
+const statusRoles=nodes=>nodes.map(n=>n.getAttribute('role'));
+equal(statusRoles(views),['status',null]);
+equal(statusRoles(fields.shoutr_live_12),['status',null]);
+views[0].visible=false;
+tick(15); respond(batch(5,6));
+equal(statusRoles(views),[null,'status']);
+equal(views[1].getAttribute('aria-atomic'),'true');
+equal(views[0].textContent,views[1].textContent);
+equal(displayed.slice(-2),['msg5','msg6']);
+views[0].visible=true;
+views[1].excluded=true;
+views.push(liveRegion());
+const oldCount=displayed.length;
+tick(15); respond(batch(7,7));
+equal(statusRoles(views),['status',null,null]);
+equal(views.map(v=>v.textContent),['msg7','msg7','msg7']);
+equal(displayed.length,oldCount+1);
+views.shift();
+tick(15); respond(batch(8));
+equal(statusRoles(views),[null,'status']);
+equal(displayed.length,oldCount+2);
+views.shift();
+tick(15); respond(batch(9));
+equal(statusRoles(views),['status']);
+equal(displayed.at(-1),'msg9');
+tick(15); respond(batch(9));
+equal(displayed.length,oldCount+3);
+views[0].visibility='hidden';
+tick(15); respond(batch(10));
+equal(statusRoles(views),[null]);
+equal(displayed.length,oldCount+3);
+equal(views[0].textContent,'msg10');
 const tpl = fs.readFileSync(root + '/themes/default/templates_custom/BLOCK_SIDE_SHOUTBOX.tpl','utf8');
 equal(tpl.includes('window.top'),false);
 equal(tpl.includes('id="shoutbox_message"'),false);
