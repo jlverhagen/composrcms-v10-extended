@@ -381,20 +381,18 @@ function cms_setcookie($name, $value, $session = false, $http_only = false, $day
         }
     }
 
-    $time = $session ? null : (time() + (is_null($days) ? get_cookie_days() : $days) * 24 * 60 * 60);
-    if ($cookie_domain == '') {
-        $output = @setcookie($name, $value, $time, $path);
+    $time = $session ? 0 : (time() + (is_null($days) ? get_cookie_days() : $days) * 24 * 60 * 60);
+    if ($http_only) {
+        $output = @setcookie($name, $value, [
+            'expires' => $time,
+            'path' => $path,
+            'domain' => $cookie_domain,
+            'secure' => tacit_https(),
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
     } else {
-        if (!$http_only) {
-            $output = @setcookie($name, $value, $time, $path, $cookie_domain);
-        } else {
-            if (PHP_VERSION < 5.2) {
-                $output = @setcookie($name, $value, $time, $path, $cookie_domain . '; HttpOnly');
-            } else {
-                $output = @call_user_func_array('setcookie', array($name, $value, $time, $path, $cookie_domain, substr(get_base_url(null), 0, 7) == 'http://', true)); // For Phalanger
-                //$output = @setcookie($name, $value, $time, $path, $cookie_domain, 0, true);
-            }
-        }
+        $output = @setcookie($name, $value, $time, $path, $cookie_domain);
     }
     if ($name != 'has_cookies') {
         $_COOKIE[$name] = @get_magic_quotes_gpc() ? addslashes($value) : $value;
