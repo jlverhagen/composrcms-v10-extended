@@ -21,6 +21,14 @@ On PHP 8.2 through 8.4 an absent author produced an empty profile ID in the orig
 
 Across twelve restores, 190 rendered responses met their version-specific expectations and two unpatched PHP 8.5 cases reproduced the expected exception. All 72 combined candidate responses passed, including the bundled renderer. No fixture workers remained. The Hub package audit passed 146 cases and 2,416 assertions on each runtime, including the new stable-ID and escaped-label checks. Historical tests still exercise the original lookup.
 
+## Additional checks on commit 6cad7707
+
+Eight further private restores covered two scenarios on PHP 8.2 through 8.5. All returned to closed state. No workers or nonempty PHP diagnostic logs remained.
+
+- Recipient rename. An ordinary recipient saw the original private marker before changing the account name. After the rename, the same signed-in member saw the public tail but no original private marker in Shoutr, the native shoutbox or polling (12 of 12 responses). The provider resolves the recipient from the stored name. Treat this as an unresolved history issue. A durable solution needs stable recipient IDs and a policy for legacy names. Do not infer historical ownership solely from a current name.
+- History underfill. Append seven ordinary rows private to another account after the visible tail. The same reader saw four messages with max 20 and zero with max 2 on every runtime. Neither view exposed the filtered marker. The query selects three times the requested count before filtering. A bounded search for older visible rows needs a separate decision about the read budget and block maximum. The existing chat backlog setting describes opening a room.
+- The repository client probe passed 59 assertions on Node 24.24.0. This checks a synthetic DOM, timers and AJAX. See [the earlier Chrome pass](shoutr-signed-browser-2026-12-16.md) for actual browser coverage on alpha.114.
+
 ## Boundaries
 
-No shared CMS or public catalogue update. Keep #204 open for release replay, recipient rename semantics, provider-specific behavior and outstanding accessibility coverage. The current threefold history query may underfill the block when many rows are filtered. The CMS chat backlog setting governs room opening, so this patch leaves the separate block max policy unchanged. No invalid-token or assistive technology claim is made.
+No shared CMS or public catalogue update. Keep #204 open for the history findings, a consolidated release replay, other providers and outstanding accessibility coverage. No invalid-token or assistive technology claim is made.
