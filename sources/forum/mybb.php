@@ -1205,7 +1205,7 @@ class Forum_driver_mybb extends Forum_driver_base
         }
 
         $groups = array();
-        $additional_groups = explode(',', $this->get_member_row_field($member, 'additionalgroups'));
+        $additional_groups = explode(',', $this->get_member_row_field($member, 'additionalgroups') ?? '');
         foreach ($additional_groups as $key => $value) {
             if (!empty($value)) {
                 $groups[] = $value;

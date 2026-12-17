@@ -132,7 +132,7 @@ class Forum_driver_ipb_shared extends Forum_driver_base
      */
     public function ipb_unescape($val)
     {
-        $val = @html_entity_decode($val, ENT_QUOTES, get_charset());
+        $val = @html_entity_decode($val ?? '', ENT_QUOTES, get_charset());
 
         $val = preg_replace_callback('/&#x([0-9a-f]+);/i', array($this, 'unentity_1'), $val);
         $val = preg_replace_callback('/&#([0-9]+);/', array($this, 'unentity_2'), $val);

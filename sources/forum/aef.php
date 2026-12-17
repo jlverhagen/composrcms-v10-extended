@@ -1252,7 +1252,7 @@ class Forum_driver_aef extends Forum_driver_base
         if (count($groups) <= 1) {
             $all_groups = $this->get_usergroup_list();
 
-            $group = (!empty($groups[0]) || $groups[0] == 0) ? $groups[0] : '';
+            $group = $groups[0] ?? '';
 
             if (!array_key_exists($group, $all_groups)) {
                 $groups[] = -1;
