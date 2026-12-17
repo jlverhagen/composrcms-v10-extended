@@ -63,7 +63,8 @@ function shoutbox_script($ret = false, $room_id = null, $num_messages = null)
         }
     }
 
-    $messages = chat_get_room_content($room_id, $room_check, $num_messages * 3, false, false, null, null, -1, $zone, null, true, $shoutbox_message != '');
+    $num_messages = min(500, max(0, $num_messages));
+    $messages = chat_get_shoutbox_history($room_id, $room_check, $num_messages, $zone, $shoutbox_message != '');
     $_tpl = array();
     foreach ($messages as $_message) {
         $evaluated = $_message['the_message']->evaluate();

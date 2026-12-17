@@ -60,7 +60,7 @@ class Block_side_shoutbox
         require_javascript('ajax');
 
         $room_id = array_key_exists('param', $map) ? intval($map['param']) : null;
-        $num_messages = array_key_exists('max', $map) ? max(0, intval($map['max'])) : 5;
+        $num_messages = array_key_exists('max', $map) ? min(500, max(0, intval($map['max']))) : 5;
 
         if (is_null($room_id)) {
             $room_id = $GLOBALS['SITE_DB']->query_select_value_if_there('chat_rooms', 'MIN(id)', array('is_im' => 0/*, 'room_language' => user_lang()*/));
@@ -97,7 +97,13 @@ class Block_side_shoutbox
             }
         }
 
-        $messages = chat_get_room_content($room_id, $room_check, $num_messages * 3, false, false, null, null, -1, $zone, null, true, $shoutbox_message != '');
+        if (function_exists('chat_get_shoutbox_history')) {
+            $messages = chat_get_shoutbox_history($room_id, $room_check, $num_messages, $zone, $shoutbox_message != '');
+        } else {
+            // Older Core has no cursor. Use one bounded window to avoid replaying chat hooks.
+            $window = ($num_messages == 0) ? 0 : max(50, $num_messages * 3);
+            $messages = chat_get_room_content($room_id, $room_check, $window, false, false, null, null, -1, $zone, null, true, $shoutbox_message != '');
+        }
         $_tpl = array();
         foreach ($messages as $_message) {
             $evaluated = $_message['the_message']->evaluate();

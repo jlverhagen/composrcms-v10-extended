@@ -126,19 +126,22 @@ if (!$baseline) {
     });
 }
 $limits = array(null, '', '0', 0, 1, 2, '2.8', 5, 'junk', -1, -100);
+if (!$baseline) {
+    $limits = array_merge($limits, array(500, 501, PHP_INT_MAX));
+}
 foreach ($limits as $limit) {
     if ($baseline && (int)$limit < 0) { continue; }
     foreach (array(false, true) as $explicit) { foreach (array('', 'Synthetic shout', '((SHAKE))') as $post) { foreach (array(true, false) as $success) {
         tc('limits/post ' . json_encode(array($limit, $explicit, $post, $success)), function () use ($limit, $explicit, $post, $success, $baseline) {
             reset_fixture(); $GLOBALS['posted'] = $post; $GLOBALS['post_success'] = $success; for ($i = 0; $i < 6; ++$i) { $GLOBALS['messages'][] = message('message' . $i); }
             $map = array('max' => $limit); if ($explicit) { $map['param'] = '12'; }
-            $num = max(0, (int)$limit); $out = (new Block_side_shoutbox())->run($map);
+            $num = min(500, max(0, (int)$limit)); $out = (new Block_side_shoutbox())->run($map);
             ck($out->name === 'BLOCK_SIDE_SHOUTBOX' && $out->params['NUM_MESSAGES'] === (string)$num && $out->params['CHATROOM_ID'] === '12', 'block output');
             ck($out->params['LAST_MESSAGE_ID'] === '-1' && $out->params['BLOCK_PARAMS'] === '', 'legacy polling cursor/empty params retained');
             ck($GLOBALS['effects']['js'] === array('text_ghosts', 'shake', 'shoutbox', 'ajax') && $GLOBALS['effects']['css'] === array('chat'), 'asset requests');
             ck(count($GLOBALS['effects']['posts']) === ($post === '' ? 0 : 1), 'post gate');
             if ($post !== '') { ck($GLOBALS['effects']['posts'][0] === array(12, $post, 'Arial', '#123456', 15), 'actual post callback shape'); }
-            $call = $GLOBALS['effects']['content'][0]; ck(count($call) === 12 && $call[0] === 12 && $call[2] === $num * 3 && $call[7] === -1 && $call[8] === 'site' && $call[10] === true && $call[11] === ($post !== ''), 'content adapter contract');
+            $call = $GLOBALS['effects']['content'][0]; ck(count($call) === 12 && $call[0] === 12 && $call[2] === (($baseline || $num === 0) ? $num * 3 : max(50, $num * 3)) && $call[7] === -1 && $call[8] === 'site' && $call[10] === true && $call[11] === ($post !== ''), 'content adapter contract');
             $keep = min(6, $num); $expected = ''; for ($i = 6 - $keep; $i < 6; ++$i) { $expected .= 'message' . $i; }
             ck($out->params['MESSAGES']->evaluate() === $expected, 'newest messages bounded');
             ck(count($GLOBALS['SITE_DB']->calls) === ($explicit ? 1 : 2) + ($baseline ? 1 : 0), 'explicit/default room queries');
@@ -157,8 +160,8 @@ foreach (array('Wait {1} seconds', 'Wait {1} #seconds', 'Attendez ({1}) # unité
         ck(in_array(array(null, true, 'deleted'), $GLOBALS['FORUM_DRIVER']->profiles, true) === $baseline && in_array(array(0, true, 'guest'), $GLOBALS['FORUM_DRIVER']->profiles, true), 'deleted/guest identities captured');
     });
 } }
-tc('default max and explicit zero room', function () {
-    reset_fixture(); $out = (new Block_side_shoutbox())->run(array('param' => 0)); ck($out->params['NUM_MESSAGES'] === '5' && $out->params['CHATROOM_ID'] === '0', 'default max/room zero conversion'); ck($GLOBALS['effects']['content'][0][2] === 15, 'default overfetch');
+tc('default max and explicit zero room', function () use ($baseline) {
+    reset_fixture(); $out = (new Block_side_shoutbox())->run(array('param' => 0)); ck($out->params['NUM_MESSAGES'] === '5' && $out->params['CHATROOM_ID'] === '0', 'default max/room zero conversion'); ck($GLOBALS['effects']['content'][0][2] === ($baseline ? 15 : 50), 'default overfetch');
 });
 echo json_encode(array('php' => PHP_VERSION, 'assertions' => $checks, 'cases' => $cases, 'failures' => $failures, 'baseline' => $baseline, 'limits' => 'Actual registry/block source with captured database/chat/forum/access/language/Tempcode/post/asset services. Static template/CSS contracts only. No actual SQL/messages/posts/presence/privacy/permissions/CMS/Tempcode compilation/FPM/browser/security or full polling/animation acceptance. Existing integration behavior preserved; #204.'), JSON_PRETTY_PRINT) . "\n";
 exit(count($failures) === 0 ? 0 : 1);
