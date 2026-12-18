@@ -52,53 +52,24 @@ class Hook_pointstore_disastr
     {
         require_code('form_templates');
 
-        $class = str_replace('hook_pointstore_', '', strtolower(get_class($this)));
-
         $title = get_screen_title('DISEASES_CURES_IMMUNIZATIONS_TITLE');
 
         $fields = '<div class="wide_table_wrap"><table class="columned_table wide_table results_table"><thead><tr><th colspan="2">Disease</th><th width="33%">Cure</th><th width="33%">Immunisation</th></tr></thead><tbody>';
 
         $cnt = 0;
 
-        $member_id = get_member();
-        $rows = $GLOBALS['SITE_DB']->query_select('diseases', array('*'), null, 'ORDER BY name');
+        $rows = $GLOBALS['SITE_DB']->query_select('diseases', array('*'), array('enabled' => 1), 'ORDER BY name');
         foreach ($rows as $disease) {
-            $_cure_url = build_url(array('page' => 'pointstore', 'type' => 'action_done', 'id' => 'disastr', 'disease' => $disease['id'], 'cure' => 1), '_SEARCH');
-            $cure_url = $_cure_url->evaluate();
-
-            $_immunization_url = build_url(array('page' => 'pointstore', 'type' => 'action_done', 'id' => 'disastr', 'disease' => $disease['id'], 'immunization' => 1), '_SEARCH');
-            $immunization_url = $_immunization_url->evaluate();
-
-            $member_rows = $GLOBALS['SITE_DB']->query_select('members_diseases', array('*'), array('member_id' => $member_id, 'disease_id' => $disease['id']), '', 1);
-
-            $get_cure = true;
-            $get_immunization = true;
-
-            if (isset($member_rows[0]['sick']) && $member_rows[0]['sick'] == 1 && $member_rows[0]['cure'] == 0) {
-                //member already infected
-                $get_cure = true;
-                $get_immunization = false;
-            } elseif (isset($member_rows[0]['sick']) && $member_rows[0]['sick'] == 0 && $member_rows[0]['immunisation'] == 0) {
-                //member listed but not infected and not immunised
-                $get_cure = false;
-                $get_immunization = true;
-            } elseif (!isset($member_rows[0])) {
-                //member not listed (so not infected and not immunised)
-                $get_cure = false;
-                $get_immunization = true;
-            } elseif (isset($member_rows[0]['sick']) && ($member_rows[0]['cure'] == 1 || $member_rows[0]['immunisation'] == 1)) {
-                //skip this disease - because user has been immunised or has been cured
-                $get_cure = false;
-                $get_immunization = false;
-            }
-
-            if ($get_immunization || $get_cure) {
+            list($kind) = disastr_offer($disease);
+            if ($kind !== null) {
+                $get_cure = ($kind === 'cure');
+                $url = build_url(array('page' => 'pointstore', 'type' => 'confirm', 'id' => 'disastr', 'disease' => $disease['id']), '_SEARCH')->evaluate();
                 $fields .= '
                 <tr style="border: 1px solid #ccc; background-color: #D4E0F1;">
                     <td width="45"><img width="45" src="' . escape_html(get_custom_base_url() . '/' . $disease['image']) . '" /></td>
                     <td>' . escape_html($disease['name']) . '</td>
-                    <td width="33%">' . ($get_cure ? ('<a href="' . escape_html($cure_url) . '">' . escape_html($disease['cure']) . '</a> costs ' . escape_html(integer_format($disease['cure_price'])) . ' points') : (do_lang('NA_EM') . ' (you\'re not infected)')) . '</td>
-                    <td width="33%">' . (!$get_cure ? ('<a href="' . escape_html($immunization_url) . '">' . escape_html($disease['immunisation']) . '</a> costs ' . escape_html(integer_format($disease['immunisation_price'])) . ' points') : (do_lang('NA_EM') . ' (you\'re already infected)')) . '</td>
+                    <td width="33%">' . ($get_cure ? ('<a href="' . escape_html($url) . '">' . escape_html($disease['cure']) . '</a> costs ' . escape_html(integer_format($disease['cure_price'])) . ' points') : (do_lang('NA_EM') . ' (you\'re not infected)')) . '</td>
+                    <td width="33%">' . (!$get_cure ? ('<a href="' . escape_html($url) . '">' . escape_html($disease['immunisation']) . '</a> costs ' . escape_html(integer_format($disease['immunisation_price'])) . ' points') : (do_lang('NA_EM') . ' (you\'re already infected)')) . '</td>
                 </tr>';
 
                 $cnt++;
@@ -113,65 +84,100 @@ class Hook_pointstore_disastr
         return do_template('POINTSTORE_DISASTR_DISEASES', array('_GUID' => 'fbbe019ec60abf82b585618ec7f1453c', 'TITLE' => $title, 'FIELDS' => $fields));
     }
 
-    /**
-     * Standard actualisation stage of pointstore item purchase.
-     *
-     * @return Tempcode The UI
-     */
+    /** Show the current offer without changing points or disease state. */
+    public function confirm()
+    {
+        require_code('form_templates');
+        list($disease, $kind, $amount, $state) = disastr_purchase_details(get_param_integer('disease', 0));
+        $title = get_screen_title('DISEASES_CURES_IMMUNIZATIONS_TITLE');
+        $balance = available_points(get_member());
+        if (($balance < $amount) && !has_privilege(get_member(), 'give_points_self')) {
+            return warn_screen($title, do_lang_tempcode('_CANT_AFFORD_THIS'));
+        }
+
+        // POINTSTORE_CONFIRM_SCREEN emits this same per-screen token on its POST forms.
+        $keep = new Tempcode();
+        $keep->attach(form_input_hidden('disease', strval($disease['id'])));
+        $keep->attach(form_input_hidden('disastr_quote', disastr_quote($disease, $kind, $amount, $state, generate_csrf_token())));
+        return do_template('POINTSTORE_CONFIRM_SCREEN', array(
+            'TITLE' => $title,
+            'ACTION' => escape_html($disease['name'] . ' - ' . $disease[$kind]),
+            'COST' => integer_format($amount),
+            'POINTS_AFTER' => integer_format($balance - $amount),
+            'CANCEL_URL' => build_url(array('page' => 'pointstore', 'type' => 'action', 'id' => 'disastr'), '_SEARCH'),
+            'PROCEED_URL' => build_url(array('page' => 'pointstore', 'type' => 'action_done', 'id' => 'disastr'), '_SEARCH'),
+            'KEEP' => $keep,
+        ));
+    }
+
+    /** Finalise only the exact offer shown to this member. */
     public function action_done()
     {
-        $class = str_replace('hook_pointstore_', '', strtolower(get_class($this)));
-
-        $disease_id = get_param_string('disease', 0);
-        $member_id = get_member();
-
-        $get_cure = get_param_integer('cure', 0);
-        $get_immunization = get_param_integer('immunization', 0);
-
-        $member_rows = $GLOBALS['SITE_DB']->query_select('members_diseases', array('*'), array('member_id' => $member_id, 'disease_id' => $disease_id), '', 1);
-
-        $rows = $GLOBALS['SITE_DB']->query_select('diseases', array('*'), array('id' => $disease_id), '', 1);
-        if (!array_key_exists(0, $rows)) {
+        $token = post_param_string('csrf_token', '');
+        if ((cms_srv('REQUEST_METHOD') !== 'POST') || ($token === '')) {
+            warn_exit(do_lang_tempcode('EVIL_POSTED_FORM_NO_TOKEN_HACK'));
+        }
+        list($disease, $kind, $amount, $state) = disastr_purchase_details(post_param_integer('disease', 0));
+        if (!hash_equals(disastr_quote($disease, $kind, $amount, $state, $token), post_param_string('disastr_quote', ''))) {
             warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
         }
 
-        $cure_price = $rows[0]['cure_price'];
-        $immunization_price = $rows[0]['immunisation_price'];
-        $amount = ($get_immunization == 1) ? $immunization_price : $cure_price;
-
+        $member_id = get_member();
         $title = get_screen_title('DISEASES_CURES_IMMUNIZATIONS_TITLE');
-
-        // Check points
-        $points_left = available_points(get_member());
-        if (!has_privilege(get_member(), 'give_points_self')) {
-            if ($points_left < $amount) {
-                return warn_screen($title, do_lang_tempcode('_CANT_AFFORD_THIS'));
-            }
+        if ((available_points($member_id) < $amount) && !has_privilege($member_id, 'give_points_self')) {
+            return warn_screen($title, do_lang_tempcode('_CANT_AFFORD_THIS'));
         }
 
-        // Actuate
+        // Claim the transition before charging. The composite key protects first purchases.
         require_code('points2');
-        if ($get_immunization == 1) {
-            charge_member(get_member(), $amount, do_lang('IMMUNIZATION_PURCHASED'));
-        } else {
-            charge_member(get_member(), $amount, do_lang('CURE_PURCHASED'));
+        $key = array('member_id' => $member_id, 'disease_id' => $disease['id']);
+        $cure = ($kind === 'cure');
+        $new = array('sick' => 0, 'cure' => $cure ? 1 : 0, 'immunisation' => $cure ? 0 : 1);
+        if ($state === null) {
+            $GLOBALS['SITE_DB']->query_insert('members_diseases', $key + $new);
+        } elseif ($GLOBALS['SITE_DB']->query_update('members_diseases', $new, $key + $state, '', 1, null, true) !== 1) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
         }
-
-        if (!array_key_exists(0, $member_rows)) {
-            $GLOBALS['SITE_DB']->query_insert('members_diseases', array('member_id' => $member_id, 'disease_id' => $disease_id, 'sick' => 0, 'cure' => $get_cure, 'immunisation' => $get_immunization));
-        } else {
-            $GLOBALS['SITE_DB']->query_update('members_diseases', array('member_id' => $member_id, 'disease_id' => $disease_id, 'sick' => 0, 'cure' => $get_cure, 'immunisation' => $get_immunization), array('member_id' => $member_id, 'disease_id' => $disease_id), '', 1);
-        }
-
-        if ($get_immunization == 1) {
-            // Show message
-            $result = do_lang_tempcode('IMMUNIZATION_CONGRATULATIONS');
-        } else {
-            // Show message
-            $result = do_lang_tempcode('CURE_CONGRATULATIONS');
-        }
-
-        $url = build_url(array('page' => '_SELF', 'type' => 'browse'), '_SELF');
-        return redirect_screen($title, $url, $result);
+        charge_member($member_id, $amount, do_lang($cure ? 'CURE_PURCHASED' : 'IMMUNIZATION_PURCHASED'));
+        $result = do_lang_tempcode($cure ? 'CURE_CONGRATULATIONS' : 'IMMUNIZATION_CONGRATULATIONS');
+        return redirect_screen($title, build_url(array('page' => '_SELF', 'type' => 'browse'), '_SELF'), $result);
     }
+}
+
+// Keep helpers outside the hook because Point Store dispatches methods by request type.
+function disastr_offer($disease)
+{
+    $rows = $GLOBALS['SITE_DB']->query_select('members_diseases', array('sick', 'cure', 'immunisation'), array('member_id' => get_member(), 'disease_id' => $disease['id']), '', 1);
+    $state = isset($rows[0]) ? $rows[0] : null;
+    if (($state !== null) && (($state['immunisation'] != 0) || (($state['sick'] != 0) && ($state['cure'] != 0)))) {
+        return array(null, $state);
+    }
+    $kind = empty($state['sick']) ? 'immunisation' : 'cure';
+    return array(($disease[$kind . '_price'] < 0) ? null : $kind, $state);
+}
+
+function disastr_purchase_details($id)
+{
+    // Normal site bootstrap validates non-empty POSTs. Refuse exempt pages or contexts.
+    require_code('csrf_filter');
+    if (is_guest() || empty($GLOBALS['CSRF_TOKENS']) || !csrf_filter_active() || ($id <= 0)) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+    $rows = $GLOBALS['SITE_DB']->query_select('diseases', array('*'), array('id' => $id, 'enabled' => 1), '', 1);
+    if (!isset($rows[0])) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+    $disease = $rows[0];
+    list($kind, $state) = disastr_offer($disease);
+    if ($kind === null) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+    return array($disease, $kind, $disease[$kind . '_price'], $state);
+}
+
+function disastr_quote($disease, $kind, $amount, $state, $token)
+{
+    require_code('crypt');
+    $data = array('disastr', get_member(), get_session_id(), $disease['id'], $disease['name'], $kind, $disease[$kind], $amount, $state, $token);
+    return hash_hmac('sha256', serialize($data), get_site_salt());
 }
