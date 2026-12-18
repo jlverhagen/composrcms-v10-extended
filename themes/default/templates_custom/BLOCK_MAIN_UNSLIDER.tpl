@@ -1,8 +1,8 @@
 {$REQUIRE_JAVASCRIPT,jquery}
 {$REQUIRE_JAVASCRIPT,unslider}
 
-{+START,IF_NON_EMPTY,{WIDTH}}<div style="width: {WIDTH*}">{+END}
-	<div id="{SLIDER_ID*}" class="unslider{+START,IF_EMPTY,{WIDTH}{HEIGHT}} responsive{+END}"{+START,IF_NON_EMPTY,{HEIGHT}} style="height: {HEIGHT*}"{+END}>
+{+START,IF_NON_EMPTY,{WIDTH}}<div style="width: {WIDTH*}; max-width: 100%">{+END}
+	<div id="{SLIDER_ID*}" data-slide-label="{!UNSLIDER_SLIDE}" data-pause-label="{!UNSLIDER_PAUSE}" data-play-label="{!UNSLIDER_PLAY}" class="unslider{+START,IF_EMPTY,{WIDTH}{HEIGHT}} responsive{+END}"{+START,IF_NON_EMPTY,{HEIGHT}} style="height: {HEIGHT*}"{+END}>
 		<ul>
 			{+START,LOOP,SLIDES}
 				<li{+START,IF_NON_EMPTY,{SLIDE_COLOR}} style="background-color: #{SLIDE_COLOR%}"{+END}>

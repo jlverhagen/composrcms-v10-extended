@@ -71,49 +71,56 @@
 	color: {$GET,box_title_text};
 }
 
-.unslider .dots {
+.unslider > .dots {
 	position: absolute;
 	left: 0;
 	right: 0;
-	bottom: 20px;
-
-	list-style-type: none;
-	text-align: center;
-
+	bottom: 4px;
 	margin: 0;
-	padding: 0;
-
-	-webkit-touch-callout: none;
-	-webkit-user-select: none;
-	-khtml-user-select: none;
-	-moz-user-select: moz-none;
-	-ms-user-select: none;
-	user-select: none;
-
+	padding: 5px;
+	list-style: none;
+	text-align: center;
+	white-space: nowrap;
+	overflow-x: auto;
 	z-index: 10;
 }
-.unslider .dots li {
-	list-style-type: none;
+
+.unslider > .dots li {
 	display: inline-block;
-	width: 10px;
-	height: 10px;
-	margin: 0 4px;
+	margin: 0 2px;
 	padding: 0;
-	line-height: 0;
-	font-size: 0;
-
-	border: 2px solid #fff;
-	border-radius: 6px;
-	background: #fff;
-
-	cursor: pointer;
-	opacity: 0.4;
-
-	{$BETA_CSS_PROPERTY,transition: background 0.5s\, opacity 0.5s;}
-	{$BETA_CSS_PROPERTY,filter: drop-shadow(0 1px 2px rgba(0\,0\,0\,0.3));}
 }
-.unslider .dots li.active {
-	opacity: 1;
+
+.unslider > .dots button, .unslider > .unslider-toggle {
+	cursor: pointer;
+	min-width: 32px;
+	min-height: 32px;
+	padding: 3px 6px;
+	border: 2px solid white;
+	border-radius: 18px;
+	background: #172337;
+	color: white;
+	font: bold 14px/1.2 sans-serif;
+}
+
+.unslider > .dots button[aria-current="true"] {
+	background: white;
+	color: #172337;
+	border-color: #172337;
+	text-decoration: underline;
+}
+
+.unslider > .unslider-toggle {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	z-index: 11;
+}
+
+.unslider > .dots button:focus, .unslider > .unslider-toggle:focus {
+	outline: 3px solid #ffcc33;
+	outline-offset: 1px;
+	box-shadow: 0 0 0 5px #172337;
 }
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 480px), (max-width: 900px) {

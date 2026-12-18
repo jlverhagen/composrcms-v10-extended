@@ -20,7 +20,8 @@ try {
     foreach (['sunset','wood','shop','subway'] as $image) {
         slider_check(str_contains($html, 'unslider_backgrounds/'.$image.'.jpg'), $image);
     }
-    slider_check(str_contains($html, 'youtube.com/embed/I14b-C67EXY') && str_contains($html, '4553277701_32fefab169_b_d.jpg'), 'media markup');
+    slider_check(!preg_match('~youtube|staticflickr|<iframe~i', $html), 'no remote sample embeds');
+    slider_check(str_contains($html, 'Choose your own media') && str_contains($html, 'A local background'), 'local examples');
     slider_check(isset($GLOBALS['CSSS']['unslider'], $GLOBALS['JAVASCRIPTS']['jquery'], $GLOBALS['JAVASCRIPTS']['unslider']), 'assets');
     foreach (['class="unslider responsive"', 'fluid: true', 'dots: true', 'keys: false', 'delay: 3000', 'speed: 500'] as $token) {
         slider_check(str_contains($html, $token), $token);

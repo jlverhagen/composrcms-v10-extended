@@ -97,7 +97,7 @@ Here is an example of the block Comcode:
 
 The [tt]pages[/tt] parameter refers to suffixes on a standard naming scheme. [tt]slide1[/tt] is the page [tt]_unslider_slide1[/tt].
 
-These six example slides/pages are bundled with the addon. 1-4 use background images and simple Comcode, 5 uses a YouTube video (but any video code should work), 6 uses an image. The slider stylesheet sizes these media elements to their container. The last two examples load third-party content.
+The six sample pages use only text and backgrounds bundled with the addon. Earlier versions embedded a YouTube player on slide 5 and a Flickr image on slide 6. Review existing custom pages separately. Remote embeds can send visitor information to the provider when a slide loads, even before it becomes visible.
 
 If the [tt]delay[/tt] is set to blank or 0, it will disable automatic (timed) transition between slides. You may wish to do this if you include a video slide, although if the user hovers the mouse over the slider it will block automatic transitions also.';
     }
