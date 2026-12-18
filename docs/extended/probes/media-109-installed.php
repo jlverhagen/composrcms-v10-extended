@@ -80,15 +80,8 @@ try {
                 require_code('comcode');
                 $pdf=comcode_to_tempcode('[media type="pdf" mime_type="application/pdf" width="700" height="600" description="W15 PDF"]'.$url.'owned-two-pages.pdf[/media]')->evaluate();
                 early(substr_count($pdf,'<iframe ')===1 && str_contains($pdf,'gallery_pdf') && str_contains($pdf,'owned-two-pages.pdf'),'pdf');
-                $cnn='https://edition.cnn.com/2026/video/w15-owned-fixture.html';
-                $attrs=['mime_type'=>'video/mp4','width'=>'416','height'=>'234','thumb'=>'0','filename'=>'w15-owned-fixture.html','description'=>'W15 CNN','filesize'=>'0','framed'=>'0'];
-                push_media_mode(MEDIA_LOWFI);
-                try {
-                    $low=render_media_url($cnn,$cnn,$attrs,false,$admin,MEDIA_TYPE_VIDEO,'video_cnn')->evaluate();
-                    early(str_contains($low,'w15-owned-fixture.214x122.jpg') && !str_contains($low,'.swf'),'fallback');
-                } finally {
-                    pop_media_mode();
-                }
+                $hooks=find_all_hooks('systems','media_rendering');
+                early(!isset($hooks['video_cnn']) && isset($hooks['video_websafe']),'retired renderer absent');
             }
         }
     }

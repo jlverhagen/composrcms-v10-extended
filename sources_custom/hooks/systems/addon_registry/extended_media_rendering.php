@@ -86,7 +86,7 @@ class Hook_addon_registry_extended_media_rendering
      */
     public function get_description()
     {
-        return 'A collection of additional media renderers. Currently, this only includes CNN video -- however, further renderers that don\'t belong in the Composr core will be added to this addon as they are developed.';
+        return 'Reserved for optional media renderers. This version contains no additional players. Existing media tags use the standard Composr renderer selection.';
     }
 
     /**
@@ -132,9 +132,6 @@ class Hook_addon_registry_extended_media_rendering
     {
         return array(
             'sources_custom/hooks/systems/addon_registry/extended_media_rendering.php',
-            'sources_custom/hooks/systems/media_rendering/video_cnn.php',
-            'lang_custom/EN/video_cnn.ini',
-            'themes/default/templates_custom/MEDIA_VIDEO_CNN.tpl',
         );
     }
 }
