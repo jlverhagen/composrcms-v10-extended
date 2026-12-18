@@ -71,7 +71,7 @@ COMCODE;
             early($staff?get_member()===$admin:is_guest(),'actor');
             early(!multi_lang_content() && has_caching_for('block'),'cache');
             $html=request_page($page,true,'',null,true)->evaluate();
-            foreach (['W15Engine','cse-search-form','gcse:searchresults-only','no_search_entered'] as $m) early(str_contains($html,$m),$m);
+            foreach (['W15Engine','cse-search-form','gcse-searchresults-only','no_search_entered'] as $m) early(str_contains($html,$m),$m);
             $alt=do_block('side_google_search',['param'=>'W15Second'])->evaluate();
             early(str_contains($alt,'W15Second') && !str_contains($alt,'W15Engine'),'engine');
             $db->query('CREATE TEMPORARY TABLE cms_f_posts (p_poster INT,p_validated INT,p_post TEXT)');
