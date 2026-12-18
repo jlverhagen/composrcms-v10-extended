@@ -40,4 +40,14 @@ Tested native CNS remember-me login against a certificate-verified loopback HTTP
 
 The corrected driver requests protected cookies and CNS logout expires a separate hash cookie. The updated CGI probe exercises the driver method and checks logout with separate and shared cookie names. PHP 8.2 through 8.5 each passed 48 cookie checks and both logout cases.
 
-On four fresh private CMS copies with Shoutr alpha.117 and the candidate Core files, each version passed native login, two-block rendering, posting and polling (200 with the synthetic text), room revocation (empty 403), logout (both persistent cookies removed) and guest polling (401 without the posted text). This checks HTTP behavior. Desktop Chrome draft preservation and poll scheduling with the next packaged Core upgrade remain pending. No shared install or release changed.
+On four fresh private CMS copies with Shoutr alpha.117 and the candidate Core files, each version passed native login, two-block rendering, posting and polling (200 with the synthetic text), room revocation (empty 403), logout (both persistent cookies removed) and guest polling (401 without the posted text). This checks HTTP behavior. The private Chrome follow-up is below. No shared install or release changed.
+
+## Private alpha.36 package and Chrome replay
+
+Built the unpublished 2026.12.1-alpha.36 candidate from 8dfa15b8236aefaaf0165011a9f0dd99cb299e75. Verified installer packages and applied the CMS upgrader to separate alpha.35 copies on PHP 8.2, 8.3, 8.4 and 8.5. The installed cookie, logout, history and provider probes passed on each. Both upgrade archives contained 6,265 files. Only chat.php, forum/cns.php, users_active_actions.php, users_inactive_occasionals.php, the generated version and the integrity manifest differed. Candidate upgrader SHA-256 was `ce7065010b23459e0a949c338aefe8db3894271d6ff5d0f735e0718a888a1a32`.
+
+Desktop Chrome used a separate private PHP 8.2 fixture over HTTP loopback with the six changed archive members and signed Shoutr alpha.117. The relay accepted the synthetic login with Remember me and blocked repeat submissions. The signed-in page contained two blocks per tab. Submitting from the second form reached the receiving tab. A separate sender then reached both tabs. Each showed one live status and one ordinary paragraph. Revoking room access paused both tabs. The second field retained the unsent draft and focus and accepted another keystroke.
+
+The relay recorded two empty 403 responses across the two tabs and no further room polls in 35 seconds. A reload of the POST page hit the relay's duplicate submission guard. A fresh GET showed neither message field. Logout redirected to the start page and the other tab showed guest login controls on a fresh GET. The relay excluded unrelated notifications. The private workers stopped and the copies were retired.
+
+The HTTPS client replay and desktop HTTP Chrome run were separate. A combined HTTPS browser test on the released package is still outstanding. Keep #204 open for the consolidated release check. No shared changes or publication.
