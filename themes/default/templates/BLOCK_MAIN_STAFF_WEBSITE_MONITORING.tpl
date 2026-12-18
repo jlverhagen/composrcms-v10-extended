@@ -15,8 +15,6 @@
 				<thead>
 					<tr>
 						<th>{!config:SITE_NAME}</th>
-						<th>Alexa Rank</th>
-						<th>Alexa Traffic</th>
 						<th>archive.org</th>
 						<th>{!LINKS}</th>
 					</tr>
@@ -25,9 +23,7 @@
 					{+START,LOOP,GRID_DATA}
 						<tr>
 							<td>{SITE_NAME*}</td>
-							<td>{ALEXA_RANKING`}</td>
-							<td>{ALEXA_TRAFFIC`}</td>
-							<td><a class="suggested_link" href="http://web.archive.org/web/*/{URL*}">{!VIEW}</a></td>
+							<td><a class="suggested_link" href="https://web.archive.org/web/*/{URL*}">{!VIEW}</a></td>
 							<td><a class="suggested_link" href="{URL*}">{!VIEW}</a></td>
 						</tr>
 					{+END}
