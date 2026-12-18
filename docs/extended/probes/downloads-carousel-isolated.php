@@ -14,11 +14,18 @@ function require_javascript($name) { $GLOBALS['cf']['js'][] = $name; }
 function get_table_prefix() { return 'fixture_'; }
 function get_module_zone($name) { return 'site'; }
 function selectcode_to_sqlfragment(...$args) { $GLOBALS['cf']['select'][] = $args; return 'fixture_filter=1'; }
-function addon_installed($name) { return $name === 'galleries' && $GLOBALS['cf']['galleries']; }
+function addon_installed($name) { return $GLOBALS['cf'][$name]??false; }
 function get_custom_base_url() { return 'https://fixture.invalid'; }
 function url_is_local($url) { return strpos($url,'://') === false; }
 function get_option($name) { return '100'; }
 function do_lang($name, ...$args) { return $name; }
+function has_actual_page_access(...$args){return $GLOBALS['cf']['page']??true;}
+function has_category_access(...$args){return $GLOBALS['cf']['category']??true;}
+function _get_where_clause_groups($viewer){return 'group_id=3';}
+function db_string_equal_to($field,$value){return $field."='".$value."'";}
+function db_cast($field,$type){return 'CAST('.$field.' AS '.$type.')';}
+function get_privacy_where_clause($type,$alias,$viewer){return array(' LEFT JOIN fixture_privacy priv ON priv.content_id=d.id',' AND priv.visible=1');}
+function has_privacy_access($type,$id,$viewer){return $GLOBALS['cf']['image_access']??true;}
 function get_member() { return 42; }
 function has_privilege(...$args) { return $GLOBALS['cf']['may_download']; }
 function db_map_restrict($map,$keys) { return array_intersect_key($map,array_flip($keys)); }
@@ -60,7 +67,7 @@ class CarouselDB {
     public function query(...$args) { $GLOBALS['cf']['queries'][]=$args; return $GLOBALS['cf']['rows']; }
     public function query_select($table,$fields,$where,$order,$limit,$offset) {
         $GLOBALS['cf']['images'][]=array($table,$fields,$where,$order,$limit,$offset);
-        return $GLOBALS['cf']['image'] ? array(array('id'=>101,'url'=>'uploads/fixture.png','thumb_url'=>'uploads/fixture-thumb.png')) : array();
+        return $GLOBALS['cf']['image'] ? array(array('id'=>101,'validated'=>$GLOBALS['cf']['image_valid']??1,'url'=>'uploads/fixture.png','thumb_url'=>'uploads/fixture-thumb.png')) : array();
     }
     public function query_select_value_if_there(...$args) { return $GLOBALS['cf']['licence_title']; }
 }
@@ -89,8 +96,13 @@ foreach(array(false,true) as $helpers) { foreach(array(array(),array('id'=>null)
     $populated=$galleries && $image && count($rows)>0;
     cc_check(strpos($html,'RANDOM_20_DOWNLOADS')!==false,'box title');
     cc_check((strpos($html,'NO_ENTRIES')===false)===$populated,'empty/populated result');
-    cc_check($GLOBALS['cf']['queries'][0][1]===20,'query bound');
-    cc_check($GLOBALS['cf']['select'][0]===array(($params['id']??'0').'*','id','download_categories','parent_id','category_id','id'),'filter arguments');
+    if ($galleries) {
+        cc_check($GLOBALS['cf']['queries'][0][1]===20,'query bound');
+        cc_check($GLOBALS['cf']['select'][0]===array(($params['id']??'0').'*','d.id','download_categories','parent_id','d.category_id','id'),'filter arguments');
+        cc_check(strpos($GLOBALS['cf']['queries'][0][0],'d.validated=1')===false,'validation addon absent');
+    } else {
+        cc_check(empty($GLOBALS['cf']['queries']),'no image service, no query');
+    }
     cc_check(in_array('dyn_comcode',$GLOBALS['cf']['js'],true) && in_array('carousels',$GLOBALS['cf']['css'],true),'asset registration');
     cc_check(count($GLOBALS['cf']['images'])===($galleries?count($rows):0),'gallery lookups');
     cc_check(count($GLOBALS['cf']['render'])===($populated?count($rows):0),'rendered image captions');
@@ -104,6 +116,18 @@ foreach(array(false,true) as $helpers) { foreach(array(array(),array('id'=>null)
     }
     ++$cases;
 }}}}}
+foreach (array('page'=>false,'category'=>false,'image_valid'=>0,'image_access'=>false) as $key=>$value) {
+    cc_reset(array($key=>$value,'unvalidated'=>true,'content_privacy'=>true,'rows'=>array(cc_row(11))));
+    $map=array(); ob_start(); try { include $root.'/sources_custom/miniblocks/main_downloads_carousel.php'; $html=ob_get_contents(); } finally { ob_end_clean(); }
+    cc_check(strpos($html,'NO_ENTRIES')!==false && !$GLOBALS['cf']['ensure'] && !$GLOBALS['cf']['render'],'no hidden thumbnails or captions '.$key);
+    if ($key==='page') {
+        cc_check(!$GLOBALS['cf']['queries'],'no query for denied page');
+    } else {
+        $sql=$GLOBALS['cf']['queries'][0][0];
+        foreach(array('d.validated=1','group_category_access','member_category_access','active_until','priv.visible=1') as $clause) cc_check(strpos($sql,$clause)!==false,'query filter '.$clause);
+    }
+    ++$cases;
+}
 foreach(array('Fixture name',17) as $name) { foreach(array(null,5) as $licence) { foreach(array(null,new Tempcode(''),new Tempcode('Rating')) as $rating) {
     cc_reset(array('helpers'=>true,'rating'=>$rating,'licence_title'=>$licence===null?null:'Fixture licence','may_download'=>false));
     $row=cc_row(11); $row['name']=$name; $row['description']=19; $row['allow_rating']=1; $row['download_licence']=$licence; $row['file_size']=0;
