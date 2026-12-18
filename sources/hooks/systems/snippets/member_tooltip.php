@@ -30,6 +30,16 @@ class Hook_snippet_member_tooltip
      */
     public function run()
     {
+        // The snippet is requested separately from the page that linked to it.
+        $viewer = get_member();
+        if ((get_forum_type() != 'cns') || !has_privilege($viewer, 'view_profiles') || !has_actual_page_access($viewer, 'members', get_module_zone('members'))) {
+            return new Tempcode();
+        }
+        $member_id = get_param_integer('member_id');
+        if ($GLOBALS['FORUM_DRIVER']->get_username($member_id) === null) {
+            return new Tempcode();
+        }
+
         require_lang('cns');
         require_code('cns_members2');
 
@@ -44,7 +54,7 @@ class Hook_snippet_member_tooltip
             $sga_hook_objects[$hook] = $object;
         }
 
-        return render_member_box(get_param_integer('member_id'), true, $hooks, $sga_hook_objects, false);
+        return render_member_box($member_id, true, $hooks, $sga_hook_objects, false);
     }
 }
 

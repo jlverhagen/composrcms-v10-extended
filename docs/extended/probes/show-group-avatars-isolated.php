@@ -43,6 +43,8 @@ function db_string_equal_to($key, $value) { ck($key === 'm_validated_email_confi
 function addon_installed($name) { ck($name === 'unvalidated', 'optional member validation addon'); return $GLOBALS['unvalidated']; }
 function paragraph($s, $id, $class) { ck($id === '' && $class === 'nothing_here', 'missing group presentation'); return new Tempcode('paragraph:' . $s->evaluate()); }
 function do_lang_tempcode($name) { return new Tempcode($name); }
+function require_javascript($name) { $GLOBALS['effects']['requires'][] = 'js:' . $name; }
+function require_css($name) { $GLOBALS['effects']['requires'][] = 'css:' . $name; }
 function require_code($name) { $GLOBALS['effects']['requires'][] = $name; }
 function find_all_hooks($module, $type) { ck($module === 'modules' && $type === 'topicview', 'hook discovery'); return $GLOBALS['hooks']; }
 function filter_naughty_harsh($name) { ck(preg_match('/^[a-z]+$/D', $name) === 1, 'only named safe hook fixtures'); return $name; }
@@ -96,20 +98,20 @@ foreach (array(null, 'date', 'random', 'username', 'unknown') as $order) { forea
     tc('query options ' . json_encode(array($order, $group, $limit, $unvalidated)), function () use ($order, $group, $limit, $unvalidated) {
         reset_fixture(); $GLOBALS['unvalidated'] = $unvalidated; $map = array(); if ($order !== null) { $map['order'] = $order; } if ($group !== null) { $map['param'] = $group; } if ($limit !== null) { $map['limit'] = $limit; }
         $html = run_miniblock($map); $q = query_call();
-        ck(str_starts_with($q[1], 'SELECT m.id,m.m_avatar_url FROM '), 'minimal projection'); ck($html === '<div class="float_surrounder"></div>', 'empty rows wrapper');
+        ck(str_starts_with($q[1], 'SELECT m.id,m.m_username,m.m_avatar_url FROM '), 'minimal projection'); ck($html === '<div class="float_surrounder"></div>', 'empty rows wrapper');
         ck(strpos($q[1], "m_avatar_url<>'' AND m_validated_email_confirm_code=''") !== false, 'avatar/email predicates');
         ck((strpos($q[1], ' AND m_validated=1') !== false) === $unvalidated, 'optional validation predicate');
         $expected_order = $order === 'random' ? 'FIXTURE_RANDOM()' : ($order === 'username' ? 'm_username' : 'm_join_time DESC'); ck(substr($q[1], -strlen($expected_order)) === $expected_order, 'order whitelist');
         ck($q[2] === min(200, $limit ?? 200), 'limit forwarded, SQL not executed');
         if ($group === null) { ck(strpos($q[1], 'm_primary_group=') === false && count($GLOBALS['FORUM_DB']->calls) === 1, 'all groups no lookup'); }
         else { $id = is_numeric($group) ? (int)$group : 9; ck(strpos($q[1], 'm_primary_group=' . $id . ' OR EXISTS(SELECT gm_member_id FROM fixture_f_group_members x WHERE x.gm_member_id=m.id AND gm_validated=1 AND gm_group_id=' . $id . ')') !== false, 'primary/validated-secondary group query'); ck(count($GLOBALS['FORUM_DB']->calls) === 2, 'ID/name lookup gate'); }
-        ck($GLOBALS['effects']['requires'] === array('cns_members2') && $GLOBALS['SITE_DB']->calls === array(), 'forum DB service only');
+        ck($GLOBALS['effects']['requires'] === array('js:ajax', 'css:cns') && $GLOBALS['SITE_DB']->calls === array(), 'forum DB service only');
     });
 } } } }
 tc('missing named group', function () { reset_fixture(); $GLOBALS['FORUM_DB']->group = null; $out = run_miniblock(array('param' => 'Missing')); ck($out === 'paragraph:MISSING_RESOURCE', 'controlled missing group'); ck(count($GLOBALS['FORUM_DB']->calls) === 1 && $GLOBALS['effects']['factories'] === array(), 'no rows/hooks after missing group'); });
 foreach (array('uploads/a.png', 'themes/a.png', 'https://external.invalid/a.png?x=1&y=2', 'http://external.invalid/a.png', 'relative/a.png', 'data:image/png;base64,AA==', '//external.invalid/a.png') as $avatar) { foreach (array('Alice', 'Zoë & <Bob> "Q"', '', null) as $name) { foreach (array(array(), array('alpha' => 'sources_custom', 'missing' => 'sources_custom', 'beta' => 'sources')) as $hooks) {
     tc('render ' . json_encode(array($avatar, $name, array_keys($hooks))), function () use ($avatar, $name, $hooks) {
-        reset_fixture(); $GLOBALS['hooks'] = $hooks; $GLOBALS['FORUM_DRIVER']->username = $name; $GLOBALS['FORUM_DB']->rows = array(array('id' => 42, 'm_avatar_url' => $avatar));
+        reset_fixture(); $GLOBALS['hooks'] = $hooks; $GLOBALS['FORUM_DRIVER']->username = $name; $GLOBALS['FORUM_DB']->rows = array(array('id' => 42, 'm_username' => $name, 'm_avatar_url' => $avatar));
         $html = run_miniblock(array('param' => 4)); $local = url_is_local($avatar); $expected_avatar = ($local ? 'https://fixture.invalid/base/' : '') . $avatar;
         if ($name === null || $name === '') {
             ck(!str_contains($html, '<img') && empty($GLOBALS['effects']['boxes']), 'missing name skipped');
@@ -117,16 +119,16 @@ foreach (array('uploads/a.png', 'themes/a.png', 'https://external.invalid/a.png?
         }
         ck(str_contains($html, 'alt="' . escape_html($name) . '"') && str_contains($html, 'referrerpolicy="no-referrer"'), 'avatar label and referrer policy');
         ck(preg_match('/<img src="([^"]*)"/', $html, $m) === 1 && html_entity_decode($m[1], ENT_QUOTES, 'UTF-8') === $expected_avatar, 'native Core relative/avatar attribute roundtrip');
-        ck(preg_match('/<a href="([^"]*)" onblur=/', $html, $m) === 1 && html_entity_decode($m[1], ENT_QUOTES, 'UTF-8') === 'https://fixture.invalid/member?id=42&source=avatar', 'profile attribute roundtrip');
+        ck(preg_match('/<a href="([^"]*)" data-avatar-member=/', $html, $m) === 1 && html_entity_decode($m[1], ENT_QUOTES, 'UTF-8') === 'https://fixture.invalid/member?id=42&source=avatar', 'profile attribute roundtrip');
         ck(strpos($html, '>' . escape_html($name) . '</a><br />') !== false, 'native Core escaped username, label');
-        ck(strpos($html, '&lt;strong&gt;') !== false && strpos($html, '<strong>') === false && strpos($html, '\\nSecond') !== false, 'tooltip markup encoded/newline literal');
-        ck(count($GLOBALS['effects']['boxes']) === 1 && $GLOBALS['effects']['boxes'][0] === array(42, true, $hooks, $hooks ? array('alpha', 'beta') : array(), false), 'member box service/optional hook objects');
-        ck(count($GLOBALS['effects']['factories']) === count($hooks) && count($GLOBALS['effects']['requires']) === 1 + count($hooks), 'hook loading captured');
-        ck($GLOBALS['FORUM_DRIVER']->calls === array(array('name', 42), array('url', 42)), 'profile/name service order');
+        ck(str_contains($html, 'data-avatar-member="42"') && str_contains($html, 'member_tooltip&member_id=') && str_contains($html, 'Escape'), 'on-demand card and dismissal');
+        ck(empty($GLOBALS['effects']['boxes']) && !str_contains($html, '&lt;strong&gt;'), 'no eager member boxes');
+        ck(empty($GLOBALS['effects']['factories']) && $GLOBALS['effects']['requires'] === array('js:ajax', 'css:cns'), 'only frontend dependencies');
+        ck($GLOBALS['FORUM_DRIVER']->calls === array(array('url', 42)), 'no per-member username lookup');
         query_call();
     });
 } } }
-tc('multiple rows and legacy numeric limits', function () { reset_fixture(); $GLOBALS['FORUM_DB']->rows = array(array('id' => 41, 'm_avatar_url' => 'uploads/a.png'), array('id' => 42, 'm_avatar_url' => 'https://external.invalid/b.png')); $out = run_miniblock(array('limit' => '-2')); ck(substr_count($out, 'class="box left float_separation"') === 2 && query_call()[2] === 1, 'negative limit normalized before query'); });
+tc('multiple rows and legacy numeric limits', function () { reset_fixture(); $GLOBALS['FORUM_DB']->rows = array(array('id' => 41, 'm_username' => 'Test41', 'm_avatar_url' => 'uploads/a.png'), array('id' => 42, 'm_username' => 'Test42', 'm_avatar_url' => 'https://external.invalid/b.png')); $out = run_miniblock(array('limit' => '-2')); ck(substr_count($out, 'class="box left float_separation"') === 2 && query_call()[2] === 1, 'negative limit normalized before query'); });
 foreach (array(9, 'Team & Crew') as $param) {
     foreach (array('outside', 'inside', 'privileged', 'missing') as $mode) {
         tc('visibility ' . $mode . ' ' . $param, function () use ($mode, $param) {
@@ -156,5 +158,5 @@ foreach (array('page', 'privilege', 'zero') as $mode) {
     });
 }
 tc('native Core null escaping contract', function () { reset_fixture(); ck(escape_html(null) === '' && escape_html('a"<&') === 'a&quot;&lt;&amp;', 'Core suppression and escaped scalar behavior preserved'); });
-echo json_encode(array('php' => PHP_VERSION, 'assertions' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual registry/miniblock and token-extracted Core escape_html/url_is_local/static_evaluate_tempcode. DB/forum/language/charset/hook factory/member-box services are fixtures; SQL not executed, tooltip Tempcode is synthetic. No actual users/groups/privacy/access/profile/member-box hook/native CMS/Tempcode compiler/install/FPM/browser/JavaScript/security/performance acceptance. URL classification unchanged; #206.'), JSON_PRETTY_PRINT) . "\n";
+echo json_encode(array('php' => PHP_VERSION, 'assertions' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual registry/miniblock and token-extracted Core escape_html/url_is_local/static_evaluate_tempcode. DB/forum/language/charset/hook factory/member-box services are fixtures; SQL not executed, tooltip loading checked by markup only. No actual users/groups/privacy/access/profile/member-box hook/native CMS/Tempcode compiler/install/FPM/browser/JavaScript/security/performance acceptance. URL classification unchanged; #206.'), JSON_PRETTY_PRINT) . "\n";
 exit(count($failures) === 0 ? 0 : 1);

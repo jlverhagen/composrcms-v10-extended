@@ -27,7 +27,7 @@ if ((get_forum_type() != 'cns') || (!isset($GLOBALS['FORUM_DB']))) {
     return;
 }
 
-// The block reveals directory entries and renders profile details inline.
+// The block reveals directory entries and links to profile details.
 $viewer = get_member();
 if (!has_privilege($viewer, 'view_profiles') || !has_actual_page_access($viewer, 'members', get_module_zone('members'))) {
     return;
@@ -70,51 +70,79 @@ if ($limit === 0) {
     return;
 }
 
-require_code('cns_members2');
-
-$hooks = null;
-if (is_null($hooks)) {
-    $hooks = find_all_hooks('modules', 'topicview');
-}
-$hook_objects = null;
-if (is_null($hook_objects)) {
-    $hook_objects = array();
-    foreach (array_keys($hooks) as $hook) {
-        require_code('hooks/modules/topicview/' . filter_naughty_harsh($hook));
-        $object = object_factory('Hook_topicview_' . filter_naughty_harsh($hook), true);
-        if (is_null($object)) {
-            continue;
-        }
-        $hook_objects[$hook] = $object;
-    }
-}
+require_javascript('ajax');
+require_css('cns');
 
 echo '<div class="float_surrounder">';
 
-$query = 'SELECT m.id,m.m_avatar_url FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m WHERE ' . $where . ' ORDER BY ' . $order;
+$query = 'SELECT m.id,m.m_username,m.m_avatar_url FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m WHERE ' . $where . ' ORDER BY ' . $order;
 $rows = $GLOBALS['FORUM_DB']->query($query, $limit);
 foreach ($rows as $row) {
-    $username = $GLOBALS['FORUM_DRIVER']->get_username($row['id']);
+    $username = $row['m_username'];
     if (($username === null) || ($username === '')) {
         continue;
     }
-    $url = $GLOBALS['FORUM_DRIVER']->member_profile_url($row['id']);
+    $url = $GLOBALS['FORUM_DRIVER']->member_profile_url($row['id'], false, false, $username);
 
     $avatar_url = $row['m_avatar_url'];
     if (url_is_local($avatar_url)) {
         $avatar_url = get_custom_base_url() . '/' . $avatar_url;
     }
 
-    $tooltip = static_evaluate_tempcode(render_member_box($row['id'], true, $hooks, $hook_objects, false));
-
-    $tooltip = str_replace(array("\r\n", "\r"), "\n", $tooltip);
     echo '
         <div class="box left float_separation"><div class="box_inner">
             <a href="' . escape_html($url) . '"><img src="' . escape_html($avatar_url) . '" alt="' . escape_html($username) . '" loading="lazy" referrerpolicy="no-referrer" /></a><br />
 
-            <a href="' . escape_html($url) . '" onblur="if (this.onmouseout) this.onmouseout(event);" onfocus="this.onmouseover(event);" onmouseover="if (typeof window.activate_tooltip!=\'undefined\') activate_tooltip(this,event,\'' . escape_html(str_replace("\n", '\n', addslashes($tooltip))) . '\',\'auto\');">' . escape_html($username) . '</a><br />
+            <a href="' . escape_html($url) . '" data-avatar-member="' . strval(intval($row['id'])) . '">' . escape_html($username) . '</a><br />
         </div></div>
     ';
 }
 
 echo '</div>';
+
+if (!empty($rows)) {
+    // Use the Core member snippet. Only the active link may display a reply.
+    echo <<<'HTML'
+<script>
+(function (directory) {
+    if (!directory) return;
+    var active = null;
+    function dismiss() {
+        if (!active) return;
+        clearTimeout(active.timer);
+        if (window.deactivate_tooltip) window.deactivate_tooltip(active.link);
+        active = null;
+        document.removeEventListener('keydown', escapeCard);
+    }
+    function escapeCard(event) {
+        if (event.key === 'Escape' || event.keyCode === 27) dismiss();
+    }
+    function show(event) {
+        var link = this;
+        if (active && active.link === link) return;
+        dismiss();
+        if (!window.load_snippet || !window.do_ajax_request || !window.activate_tooltip) return;
+        var request = active = {link: link};
+        document.addEventListener('keydown', escapeCard);
+        request.timer = setTimeout(function () {
+            if (active !== request) return;
+            load_snippet('member_tooltip&member_id=' + link.getAttribute('data-avatar-member'), null, function (result) {
+                if (active !== request || result.status !== 200 || !result.responseText) return;
+                activate_tooltip(link, event, result.responseText, 'auto', null, null, false, true);
+            });
+        }, 180);
+    }
+    function leave() {
+        if (active && active.link === this) dismiss();
+    }
+    var links = directory.querySelectorAll('a[data-avatar-member]');
+    for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener('focus', show);
+        links[i].addEventListener('mouseenter', show);
+        links[i].addEventListener('blur', leave);
+        links[i].addEventListener('mouseleave', leave);
+    }
+})(document.currentScript && document.currentScript.previousElementSibling);
+</script>
+HTML;
+}
