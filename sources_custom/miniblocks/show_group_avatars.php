@@ -18,12 +18,18 @@
 
     order=date|random|username
     param (group ID or name)
-    limit
+    limit (default and maximum 200)
 */
 
 i_solemnly_declare(I_UNDERSTAND_SQL_INJECTION | I_UNDERSTAND_XSS | I_UNDERSTAND_PATH_INJECTION);
 
 if ((get_forum_type() != 'cns') || (!isset($GLOBALS['FORUM_DB']))) {
+    return;
+}
+
+// The block reveals directory entries and renders profile details inline.
+$viewer = get_member();
+if (!has_privilege($viewer, 'view_profiles') || !has_actual_page_access($viewer, 'members', get_module_zone('members'))) {
     return;
 }
 
@@ -42,20 +48,27 @@ if (addon_installed('unvalidated')) {
     $where .= ' AND m_validated=1';
 }
 if (isset($map['param'])) {
-    if (is_numeric($map['param'])) {
-        $group_id = intval($map['param']);
-    } else {
-        $group_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_groups', 'id', array($GLOBALS['FORUM_DB']->translate_field_ref('g_name') => $map['param']));
-        if (is_null($group_id)) {
-            $ret = paragraph(do_lang_tempcode('MISSING_RESOURCE'), '', 'nothing_here');
-            $ret->evaluate_echo();
-            return;
-        }
+    $filter = is_numeric($map['param']) ? array('id' => intval($map['param'])) : array($GLOBALS['FORUM_DB']->translate_field_ref('g_name') => $map['param']);
+    $groups = $GLOBALS['FORUM_DB']->query_select('f_groups', array('id', 'g_hidden'), $filter, '', 1);
+    // Match the groups module. Hidden and missing groups must look alike.
+    if (empty($groups) || (($groups[0]['g_hidden'] == 1) && !has_privilege($viewer, 'see_hidden_groups') && !in_array($groups[0]['id'], $GLOBALS['CNS_DRIVER']->get_members_groups($viewer)))) {
+        $ret = paragraph(do_lang_tempcode('MISSING_RESOURCE'), '', 'nothing_here');
+        $ret->evaluate_echo();
+        return;
     }
+    $group_id = $groups[0]['id'];
     $where .= ' AND (m_primary_group=' . strval($group_id) . ' OR EXISTS(SELECT gm_member_id FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_group_members x WHERE x.gm_member_id=m.id AND gm_validated=1 AND gm_group_id=' . strval($group_id) . '))';
 }
 
-$limit = isset($map['limit']) ? intval($map['limit']) : 200;
+$limit = isset($map['limit']) ? min(200, intval($map['limit'])) : 200;
+
+if ($limit < 0) {
+    $limit = 1; // Same normalization as Core's database driver.
+}
+if ($limit === 0) {
+    echo '<div class="float_surrounder"></div>';
+    return;
+}
 
 require_code('cns_members2');
 
@@ -78,9 +91,13 @@ if (is_null($hook_objects)) {
 
 echo '<div class="float_surrounder">';
 
-$query = 'SELECT m.* FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m WHERE ' . $where . ' ORDER BY ' . $order;
+$query = 'SELECT m.id,m.m_avatar_url FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m WHERE ' . $where . ' ORDER BY ' . $order;
 $rows = $GLOBALS['FORUM_DB']->query($query, $limit);
 foreach ($rows as $row) {
+    $username = $GLOBALS['FORUM_DRIVER']->get_username($row['id']);
+    if (($username === null) || ($username === '')) {
+        continue;
+    }
     $url = $GLOBALS['FORUM_DRIVER']->member_profile_url($row['id']);
 
     $avatar_url = $row['m_avatar_url'];
@@ -88,15 +105,14 @@ foreach ($rows as $row) {
         $avatar_url = get_custom_base_url() . '/' . $avatar_url;
     }
 
-    $username = $GLOBALS['FORUM_DRIVER']->get_username($row['id']);
-
     $tooltip = static_evaluate_tempcode(render_member_box($row['id'], true, $hooks, $hook_objects, false));
 
+    $tooltip = str_replace(array("\r\n", "\r"), "\n", $tooltip);
     echo '
         <div class="box left float_separation"><div class="box_inner">
-            <a href="' . escape_html($url) . '"><img src="' . escape_html($avatar_url) . '" /></a><br />
+            <a href="' . escape_html($url) . '"><img src="' . escape_html($avatar_url) . '" alt="' . escape_html($username) . '" loading="lazy" referrerpolicy="no-referrer" /></a><br />
 
-            <a href="' . escape_html($url) . '" onblur="this.onmouseout(event);" onfocus="this.onmouseover(event);" onmouseover="if (typeof window.activate_tooltip!=\'undefined\') activate_tooltip(this,event,\'' . escape_html(str_replace("\n", '\n', addslashes($tooltip))) . '\',\'auto\');">' . escape_html($username) . '</a><br />
+            <a href="' . escape_html($url) . '" onblur="if (this.onmouseout) this.onmouseout(event);" onfocus="this.onmouseover(event);" onmouseover="if (typeof window.activate_tooltip!=\'undefined\') activate_tooltip(this,event,\'' . escape_html(str_replace("\n", '\n', addslashes($tooltip))) . '\',\'auto\');">' . escape_html($username) . '</a><br />
         </div></div>
     ';
 }
