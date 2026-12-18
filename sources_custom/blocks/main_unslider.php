@@ -43,10 +43,8 @@ class Block_main_unslider
      */
     public function caching_environment()
     {
-        $info = array();
-        $info['cache_on'] = 'array($map)';
-        $info['ttl'] = 1000; /* Page include is going to happen within Tempcode, so caching won't affect that */
-        return $info;
+        // A null identifier also prevents quick_cache from caching a viewer's slide list.
+        return array('cache_on' => 'null', 'ttl' => 0);
     }
 
     /**
@@ -59,24 +57,16 @@ class Block_main_unslider
     {
         i_solemnly_declare(I_UNDERSTAND_SQL_INJECTION | I_UNDERSTAND_XSS | I_UNDERSTAND_PATH_INJECTION);
 
+        require_code('site');
         require_lang('unslider');
         require_css('unslider');
 
         $pages = explode(',', isset($map['pages']) ? $map['pages'] : 'slide1,slide2,slide3,slide4,slide5,slide6');
-        $width = isset($map['width']) ? $map['width'] : '';
-        if (($width == '100%') || ($width == 'auto')) {
+        $width = $this->dimension($map['width'] ?? '');
+        if ($width === '100%') {
             $width = '';
         }
-        $height = isset($map['height']) ? $map['height'] : '';
-        if ($height == 'auto') {
-            $height = '';
-        }
-        if (is_numeric($width)) {
-            $width .= 'px';
-        }
-        if (is_numeric($height)) {
-            $height .= 'px';
-        }
+        $height = $this->dimension($map['height'] ?? '');
         $buttons = ((isset($map['buttons']) ? $map['buttons'] : '1') == '1');
         $delay = strval(intval(isset($map['delay']) ? $map['delay'] : '3000'));
         if ($delay == '0') {
@@ -86,23 +76,37 @@ class Block_main_unslider
         $keypresses = ((isset($map['keypresses']) ? $map['keypresses'] : '0') == '1');
         $slider_id = isset($map['slider_id']) ? $map['slider_id'] : 'unslider';
 
-        $bgcolor = isset($map['bgcolor']) ? str_replace('#', '', $map['bgcolor']) : '';
+        $bgcolor = $map['bgcolor'] ?? '';
         $colors = explode(',', $bgcolor);
         $slides = array();
         $bgcolors = array(); // Preserve the original map for existing theme overrides.
+        $viewer = get_member();
+        $zones = array();
         foreach ($pages as $i => $page) {
             $page = trim($page);
-            if ($page === '') {
+            if (!preg_match('/^[a-zA-Z0-9_-]+$/D', $page)) {
+                continue;
+            }
+            $name = '_unslider_' . $page;
+            if (!array_key_exists($name, $zones)) {
+                $zones[$name] = $this->slide_zone($name, $viewer);
+            }
+            if ($zones[$name] === null) {
                 continue;
             }
             $color = trim((count($colors) === 1) ? $bgcolor : ($colors[$i] ?? ''));
-            $slides[] = array('SLIDE_PAGE' => $page, 'SLIDE_COLOR' => $color);
+            $color = preg_match('/^#?([a-fA-F0-9]{3,4}|[a-fA-F0-9]{6}|[a-fA-F0-9]{8})$/D', $color, $matches) ? $matches[1] : '';
+            $slides[] = array('SLIDE_PAGE' => $page, 'SLIDE_ZONE' => $zones[$name], 'SLIDE_COLOR' => $color);
             $bgcolors[$page] = $color;
+        }
+
+        if (empty($slides)) {
+            return new Tempcode();
         }
 
         return do_template('BLOCK_MAIN_UNSLIDER', array(
             '_GUID' => 'ae60f714ef84227c0cb958b65f7a253c',
-            'PAGES' => $pages,
+            'PAGES' => array_column($slides, 'SLIDE_PAGE'),
             'SLIDES' => $slides,
             'WIDTH' => $width,
             'HEIGHT' => $height,
@@ -114,5 +118,47 @@ class Block_main_unslider
             'SLIDER_ID' => $slider_id,
             'BGCOLORS' => $bgcolors,
         ));
+    }
+
+    /** Accept a single non-negative length or percentage. Empty means automatic sizing. */
+    private function dimension($value)
+    {
+        $value = trim($value);
+        if (!preg_match('/^(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(px|%|em|rem|ch|ex|vw|vh|vmin|vmax|cm|mm|in|pt|pc)?$/iD', $value, $matches)) {
+            return '';
+        }
+        return isset($matches[1]) ? $value : $value . 'px';
+    }
+
+    /** Resolve once per suffix. Only pass readable Comcode pages to LOAD_PAGE. */
+    private function slide_zone($name, $viewer)
+    {
+        $zone = get_comcode_zone($name, false);
+        if ($zone === null) {
+            return null;
+        }
+        if (($zone === 'site') && (get_option('collapse_user_zones') === '1')) {
+            $zone = '';
+        }
+        if (!has_zone_access($viewer, $zone) || !has_page_access($viewer, $name, $zone, true)) {
+            return null;
+        }
+
+        $details = _request_page($name, $zone);
+        if (!$details || !in_array($details[0], array('COMCODE', 'COMCODE_CUSTOM', 'COMCODE_CUSTOM_PURE'), true) || ($details[1] !== $zone)) {
+            return null;
+        }
+        // A theme-specific page can have its own permissions and validation status.
+        $resolved = $details[2];
+        if (($resolved !== $name) && !has_page_access($viewer, $resolved, $zone, true)) {
+            return null;
+        }
+        if (addon_installed('unvalidated') && !has_privilege($viewer, 'jump_to_unvalidated')) {
+            $validated = $GLOBALS['SITE_DB']->query_select_value_if_there('comcode_pages', 'p_validated', array('the_zone' => $zone, 'the_page' => $resolved));
+            if (($validated !== null) && ($validated == 0)) {
+                return null;
+            }
+        }
+        return $zone;
     }
 }

@@ -6,7 +6,7 @@
 		<ul>
 			{+START,LOOP,SLIDES}
 				<li{+START,IF_NON_EMPTY,{SLIDE_COLOR}} style="background-color: #{SLIDE_COLOR%}"{+END}>
-					{$TRIM,{$LOAD_PAGE,_unslider_{SLIDE_PAGE}}}
+					{$TRIM,{$LOAD_PAGE,_unslider_{SLIDE_PAGE},{SLIDE_ZONE}}}
 				</li>
 			{+END}
 		</ul>
