@@ -67,7 +67,9 @@
 	    	textarea: true,
 	    	input: true,
 	    	select: true,
-	    	button: true
+		button: true,
+		video: true,
+		audio: true
 	    },
 	    
 	    mouseevents = {
@@ -197,7 +199,7 @@
 	function mousedown(e){
 		var data;
 
-		if (!isLeftButton(e)) { return; }
+		if (!isLeftButton(e) || ignoreTags[e.target.tagName.toLowerCase()]) { return; }
 
 		data = {
 			target: e.target,
@@ -248,6 +250,7 @@
 		// Use the touch identifier as a namespace, so that we can later
 		// remove handlers pertaining only to this touch.
 		add(document, touchevents.move + '.' + touch.identifier, touchmove, template);
+		add(document, 'touchcancel.' + touch.identifier, touchend, template);
 		add(document, touchevents.cancel + '.' + touch.identifier, touchend, template);
 	}
 
@@ -390,7 +393,7 @@
 		if (!touch) { return; }
 
 		removeActiveTouch(event);
-		endEvent(event, timer);
+		if (e.type !== 'touchcancel') endEvent(event, timer);
 	}
 
 	function removeActiveTouch(event) {
@@ -529,6 +532,7 @@
 				// anything defaulty.
 				e._preventTouchmoveDefault();
 				add(document, touchevents.move + '.' + e.identifier, activeTouchmove, data);
+				add(document, 'touchcancel.' + e.identifier, activeTouchend, data);
 				add(document, touchevents.end + '.' + e.identifier, activeTouchend, data);
 			}
 		}
@@ -812,6 +816,14 @@
 			}
 			if (len < 2) return _;
 
+			// Native play events do not bubble. Catch dynamically inserted players too.
+			_.onMediaPlay = function(e) {
+				if (!/^(VIDEO|AUDIO)$/.test(e.target.tagName)) return;
+				if (_.li.eq(_.selected).has(e.target).length) _.stop();
+				else e.target.pause();
+			};
+			el[0].addEventListener('play', _.onMediaPlay, true);
+
 			// Pause while hovered. Keyboard focus or manual navigation stops autoplay.
 			if (o.delay > 0) {
 				if (o.pause) {
@@ -856,6 +868,9 @@
 			o.arrows && nav('arrow');
 
 			selectSlide(0);
+			li.eq(0).find('video,audio').each(function() {
+				if (!this.paused) _.stop();
+			});
 
 			//  Swipe support
 			if ($.event.special['swipe'] || $.Event('swipe')) {
@@ -935,7 +950,15 @@
 			_.toggle.attr('aria-label', label).text(_.stopped ? '▶' : 'Ⅱ');
 		}
 
+		function pauseMedia(slides) {
+			slides.find('video,audio').each(function() {
+				if (!this.paused) this.pause();
+			});
+		}
+
 		function selectSlide(index) {
+			_.selected = index;
+			pauseMedia(_.li.not(_.li.eq(index)));
 			_.li.each(function(i) {
 				if (i === index) $(this).removeAttr('inert aria-hidden');
 				else $(this).attr({'inert': '', 'aria-hidden': 'true'});
@@ -949,6 +972,8 @@
 		_.destroy = function() {
 			if (_.destroyed) return;
 			_.destroyed = true;
+			if (_.onMediaPlay) _.el[0].removeEventListener('play', _.onMediaPlay, true);
+			pauseMedia(_.li);
 			_.stop();
 			if (_.observer) _.observer.disconnect();
 			else if (_.resize) $(window).off('resize.unslider', _.resize);

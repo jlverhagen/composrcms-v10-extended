@@ -71,6 +71,11 @@
 	color: {$GET,box_title_text};
 }
 
+/* Keep the pagination strip clear of native controls and embedded players. */
+.unslider.has-dots > ul > li:has(video, audio, iframe, embed, object) {
+	padding-bottom: 54px;
+}
+
 .unslider > .dots {
 	position: absolute;
 	left: 0;
