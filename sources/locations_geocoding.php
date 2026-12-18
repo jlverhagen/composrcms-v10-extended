@@ -139,9 +139,13 @@ function _google_geocode($url_params, &$error_msg = null)
         return null;
     }
     
-    $key = get_option('google_geocode_api_key');
-    if ($key == '') {
+    $key = trim(strval(get_option('google_geocode_api_key')));
+    if ($key === '') {
         $error_msg = do_lang_tempcode('GOOGLE_GEOCODE_API_NOT_CONFIGURED');
+        return null;
+    }
+    if (get_value('disable_ssl_for__maps.googleapis.com') === '1') {
+        $error_msg = do_lang_tempcode('GOOGLE_GEOCODE_COULD_NOT_CONNECT');
         return null;
     }
 
@@ -149,12 +153,10 @@ function _google_geocode($url_params, &$error_msg = null)
 
     $url = 'https://maps.googleapis.com/maps/api/geocode/json';
     $url .= '?language=' . urlencode(strtolower(get_site_default_lang()));
-    if ($key != '') {
-        $url .= '&key=' . urlencode($key);
-    }
+    $url .= '&key=' . urlencode($key);
     $url .= $url_params;
 
-    $_result = http_download_file($url, null, false);
+    $_result = http_download_file($url, null, false, true);
 
     if (empty($_result)) {
         $error_msg = do_lang_tempcode('GOOGLE_GEOCODE_COULD_NOT_CONNECT');

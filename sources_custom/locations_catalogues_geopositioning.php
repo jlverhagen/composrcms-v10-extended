@@ -25,34 +25,34 @@ function init__locations_catalogues_geopositioning()
     define('GEO_SEARCH_EXPANSION_FACTOR', 1.3);
 }
 
+/**
+ * Send an address or coordinate pair only to Google's HTTPS XML endpoint.
+ * Return null if disabled and an empty string on transport failure.
+ */
+function locations_catalogues_geocode_xml($query, $region = null)
+{
+    $key = trim(strval(get_option('google_geocode_api_key')));
+    if ($key === '' || get_value('disable_ssl_for__maps.googleapis.com') === '1') {
+        return null;
+    }
+
+    if (is_string($region) && $region !== '') {
+        $query['region'] = $region;
+    }
+    $query['language'] = strtolower(get_site_default_lang());
+    $query['key'] = $key;
+    $url = 'https://maps.googleapis.com/maps/api/geocode/xml?' . http_build_query($query, '', '&');
+
+    // Suppress URL-bearing download errors and refuse redirects, including downgrades.
+    return strval(http_download_file($url, null, false, true));
+}
+
 function fix_geoposition($lstring, $category_id)
 {
-    $type = 'google'; // Other values not supported
-
-    $lstring = preg_replace('#, (Africa|Americas|Asia|Europe|Oceania)$#', '', $lstring); // Confuses Bing
-
-    // Web service to get remaining latitude/longitude
-    if ($type == 'bing') {
-        $url = 'http://dev.virtualearth.net/REST/v1/Locations?query=' . urlencode($lstring) . '&o=xml&key=AvmgsVWtIoJeCnZXdDnu3dQ7izV9oOowHCNDwbN4R1RPA9OXjfsQX1Cr9HSrsY4j';
-    } elseif ($type == 'yahoo') {
-        $url = 'http://where.yahooapis.com/geocode?q=' . urlencode($lstring) . '&appid=dj0yJmk9N0x3TTdPaDNvdElCJmQ9WVdrOWFGWjVOa3hzTldFbWNHbzlNVFU0TXpBMU9EWTJNZy0tJnM9Y29uc3VtZXJzZWNyZXQmeD1mNg--';
-    } elseif ($type == 'google') {
-        $url = 'http://maps.googleapis.com/maps/api/geocode/xml?address=' . urlencode($lstring);
-        $key = get_option('google_geocode_api_key');
-        /*if ($key == '') { Actually, does work
-            $error_msg = do_lang_tempcode('GOOGLE_GEOCODE_API_NOT_CONFIGURED');
-            return null;
-        }*/
-        $url .= '&language=' . urlencode(strtolower(get_site_default_lang()));
-        if ($key != '') {
-            $url .= '&key=' . urlencode($key);
-        }
-    } else {
-        exit('unknown type');
-    }
-    $result = http_download_file($url);
+    $lstring = preg_replace('#, (Africa|Americas|Asia|Europe|Oceania)$#', '', $lstring);
+    $result = locations_catalogues_geocode_xml(array('address' => $lstring));
     $matches = array();
-    if ((($type == 'bing') && (preg_match('#<Latitude>([\-\d\.]+)</Latitude>\s*<Longitude>([\-\d\.]+)</Longitude>#', $result, $matches) != 0)) || (($type == 'google') && (preg_match('#<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>#', $result, $matches) != 0)) || (($type == 'yahoo') && (preg_match('#<latitude>([\-\d\.]+)</latitude>\s*<longitude>([\-\d\.]+)</longitude>#', $result, $matches) != 0))) {
+    if ($result !== null && preg_match('#<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>#', $result, $matches) != 0) {
         $latitude = floatval($matches[1]);
         $longitude = floatval($matches[2]);
 
