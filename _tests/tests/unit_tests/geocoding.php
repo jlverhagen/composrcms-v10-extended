@@ -18,12 +18,10 @@
  */
 class geocoding_test_set extends cms_test_case
 {
-    public function setUp()
+    // Never replace the site's key or use its quota without opting in.
+    private function google_tests_enabled()
     {
-        parent::setUp();
-
-        // Please don't use this on a live site, we just need these to test against
-        set_option('google_geocode_api_key', 'AIzaSyABpmhwlC5gw4W3tEUEQb8JoSczd1K7CJ4');
+        return getenv('COMPOSR_TEST_GOOGLE_GEOCODING') === '1' && trim(strval(get_option('google_geocode_api_key'))) !== '';
     }
 
     public function testIPGeocode()
@@ -42,6 +40,10 @@ class geocoding_test_set extends cms_test_case
 
     public function testGeocodeGoogle()
     {
+        if (!$this->google_tests_enabled()) {
+            $this->skipIf(true, 'Live Google geocoding requires COMPOSR_TEST_GOOGLE_GEOCODING=1 and a configured test key.');
+            return;
+        }
         require_code('locations_geocoding');
 
         $result = geocode('Berlin, DE');
@@ -56,6 +58,10 @@ class geocoding_test_set extends cms_test_case
 
     public function testReverseGeocodeGoogle()
     {
+        if (!$this->google_tests_enabled()) {
+            $this->skipIf(true, 'Live Google geocoding requires COMPOSR_TEST_GOOGLE_GEOCODING=1 and a configured test key.');
+            return;
+        }
         require_code('locations_geocoding');
 
         $errormsg = new Tempcode();

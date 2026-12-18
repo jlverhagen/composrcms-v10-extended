@@ -330,7 +330,7 @@ class Module_admin_giftr extends Standard_crud_module
     {
         $name = post_param_string('name');
         $category = post_param_string('category');
-        $price = post_param_integer('price');
+        $price = giftr_admin_price();
         $enabled = post_param_integer('enabled', 0);
 
         require_code('themes2');
@@ -351,7 +351,7 @@ class Module_admin_giftr extends Standard_crud_module
     {
         $name = post_param_string('name');
         $category = post_param_string('category');
-        $price = post_param_integer('price');
+        $price = giftr_admin_price();
         $enabled = post_param_integer('enabled', 0);
 
         require_code('themes2');
@@ -381,4 +381,14 @@ class Module_admin_giftr extends Standard_crud_module
 
         $GLOBALS['SITE_DB']->query_delete('giftr', array('id' => intval($id)), '', 1);
     }
+}
+
+/** Validate before any image upload, removal or database change. */
+function giftr_admin_price()
+{
+    $price = trim(strval(post_param_string('price')));
+    if (!preg_match('/^[0-9]+$/D', $price) || intval($price) > 2147483647) {
+        warn_exit(do_lang_tempcode('GIFTR_INVALID_PRICE'));
+    }
+    return intval($price);
 }

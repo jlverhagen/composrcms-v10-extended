@@ -86,17 +86,14 @@ class Hook_addon_registry_google_search
      */
     public function get_description()
     {
-        return 'Embed Google site search onto your site.
+        return 'Add Google Programmable Search to your site.
 
-This addon consists of two blocks: a side block with the google search form and a main block, where google results are displayed. When you install this addon it will create a standard results page called [tt]_google_search[/tt]; this page can be edited or customised in the same way as any other page.
+Replace [tt]xxx[/tt] with the search engine ID from the Google control panel (the [tt]cx[/tt] value in the embed code).
+[code=\'Comcode\'][block="xxx"]side_google_search[/block][/code]
 
-In addition you can create your own page or put a [tt]main_google_results[/tt] block on an existing page. When you add the [tt]side_google_search[/tt] block you can choose a page_name parameter, but it is only needed if you are sending the results to a non-default page you have added the google results block on.
+The addon creates [tt]_google_search[/tt] with the [tt]main_google_results[/tt] block. To use another page, put that block on the page and set [tt]page_name[/tt] on the side block to its codename.
 
-Example:
-[code=\'Comcode\'][block id="xxx"]side_google_search[/block][/code]
-The [tt]xxx[/tt] is from [tt]var cx = \'xxx\';[/tt] in the code [url="Google provides"]https://cse.google.com/cse/[/url]. We use our own customised JavaScript rather than Google\'s, but we need the ID they embed in it.
-
-Note that it is a requirement that your [tt]_google_search[/tt] page is in a zone where the side search block displays, as these two interface together once a search is initiated.';
+Keep [tt]side_google_search[/tt] visible on the results page. It loads the Google script for both blocks.';
     }
 
     /**

@@ -62,7 +62,7 @@ for name in ('tag_cloud','top_posters','google_search','youtube_channel_integrat
 for phase in ['seed','cold','warm','session','staff']: request(phase,phase=phase)
 for label in ('route','repeat'):
     page=request(label,query='page=w15discovery')
-    for marker in ['W15Engine','gcse:searchbox-only','gcse:searchresults-only','no_search_entered']:
+    for marker in ['W15Engine','gcse-searchbox-only','gcse-searchresults-only','no_search_entered']:
         assert marker in page,marker
 for path,data in payload.items(): assert path.read_bytes()==data,path.name
 print('verified',len(payload))

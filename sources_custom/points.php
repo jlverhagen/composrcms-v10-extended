@@ -23,14 +23,8 @@
  */
 function total_points($member, $timestamp = null)
 {
-    global $TOTAL_POINTS_CACHE;
-
-    if (is_null($timestamp)) {
-        if (array_key_exists($member, $TOTAL_POINTS_CACHE)) {
-            return $TOTAL_POINTS_CACHE[$member];
-        }
-    }
-
+    // Stock caches gross earnings including system gifts. Keep the credit
+    // adjustment outside that cache even when the stock function runs first.
     $points = non_overridden__total_points($member, $timestamp);
 
     if ($GLOBALS['SITE_DB']->table_exists('credit_purchases')) {
@@ -43,20 +37,39 @@ function total_points($member, $timestamp = null)
         $points += $credits * 50;
     }
 
-    if (is_null($timestamp)) {
-        $TOTAL_POINTS_CACHE[$member] = $points;
-    }
-
     return $points;
 }
 
-function get_group_points()
+// Do not silently choose one of two conflicting rows on a damaged installation.
+function get_group_points(&$invalid = null)
 {
-    $_group_points = $GLOBALS['SITE_DB']->query_select('group_points', array('*'), null, '', null, null, true);
-    if (is_null($_group_points)) {
-        $group_points = array();
-    } else {
-        $group_points = list_to_map('p_group_id', $_group_points);
+    $invalid = array();
+    $rows = $GLOBALS['SITE_DB']->query_select('group_points', array('*'), null, '', null, null, true);
+    if ($rows === null) {
+        $invalid[] = 'table';
+        return array();
     }
-    return $group_points;
+
+    $result = array();
+    $seen = array();
+    foreach ($rows as $row) {
+        $id = $row['p_group_id'] ?? null;
+        if (!is_int($id) || $id < 0) {
+            $invalid[] = 'id';
+            continue;
+        }
+        if (isset($seen[$id]) || !group_points_valid_amount($row['p_points_one_off'] ?? null) || !group_points_valid_amount($row['p_points_per_month'] ?? null)) {
+            unset($result[$id]);
+            $invalid[] = $id;
+        } else {
+            $result[$id] = $row;
+        }
+        $seen[$id] = true;
+    }
+    return $result;
+}
+
+function group_points_valid_amount($value)
+{
+    return is_int($value) && $value >= 0 && $value <= 2147483647;
 }

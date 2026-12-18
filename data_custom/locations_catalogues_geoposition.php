@@ -59,23 +59,9 @@ safe_ini_set('ocproducts.xss_detect', '0');
 
 $lstring = get_param_string('lstring', null);
 if (!is_null($lstring)) {
-
-    $url = 'http://maps.googleapis.com/maps/api/geocode/xml?address=' . urlencode($lstring);
-    if (isset($_COOKIE['google_bias'])) {
-        $url .= '&region=' . urlencode($_COOKIE['google_bias']);
-    }
-    $key = get_option('google_geocode_api_key');
-    /*if ($key == '') { Actually, does work
-        $error_msg = do_lang_tempcode('GOOGLE_GEOCODE_API_NOT_CONFIGURED');
-        return null;
-    }*/
-    $url .= '&language=' . urlencode(strtolower(get_site_default_lang()));
-    if ($key != '') {
-        $url .= '&key=' . urlencode($key);
-    }
-    $result = http_download_file($url);
+    $result = locations_catalogues_geocode_xml(array('address' => $lstring), $_COOKIE['google_bias'] ?? null);
     $matches = array();
-    if (preg_match('#<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>.*<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>.*<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>#s', $result, $matches) != 0) {
+    if ($result !== null && preg_match('#<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>.*<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>.*<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>#s', $result, $matches) != 0) {
         echo '[';
 
         echo 'null';
@@ -92,22 +78,10 @@ if (!is_null($lstring)) {
 } else {
 
     if (get_param_integer('use_google', 0) == 1) {
-        $url = 'http://maps.googleapis.com/maps/api/geocode/xml?latlng=' . urlencode(get_param_string('latitude')) . ',' . urlencode(get_param_string('longitude'));
-        if (isset($_COOKIE['google_bias'])) {
-            $url .= '&region=' . urlencode($_COOKIE['google_bias']);
-        }
-        $key = get_option('google_geocode_api_key');
-        /*if ($key == '') { Actually, does work
-            $error_msg = do_lang_tempcode('GOOGLE_GEOCODE_API_NOT_CONFIGURED');
-            return null;
-        }*/
-        $url .= '&language=' . urlencode(strtolower(get_site_default_lang()));
-        if ($key != '') {
-            $url .= '&key=' . urlencode($key);
-        }
-        $result = http_download_file($url);
+        $latlng = get_param_string('latitude') . ',' . get_param_string('longitude');
+        $result = locations_catalogues_geocode_xml(array('latlng' => $latlng), $_COOKIE['google_bias'] ?? null);
         $matches = array();
-        if (preg_match('#<formatted_address>([^<>]*)</formatted_address>.*<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>.*<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>.*<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>#Us', $result, $matches) != 0) {
+        if ($result !== null && preg_match('#<formatted_address>([^<>]*)</formatted_address>.*<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>.*<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>.*<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>#Us', $result, $matches) != 0) {
             echo '[';
 
             echo 'null';

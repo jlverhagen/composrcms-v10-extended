@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unslider local media regression</title>
+<link rel="stylesheet" href="/slider.css">
+<style>
+body {font:16px system-ui;max-width:410px;margin:24px auto}
+video,audio {display:block; width:100%}
+video {height:155px;background:#235}
+#results {white-space:pre-wrap}
+</style>
+<script src="/jquery.js"></script>
+<script src="/slider.js"></script>
+<button id="start">Run media and touch checks</button>
+<div class="unslider">
+<ul>
+<li><p>Swipe here</p><video muted playsinline controls></video><audio controls muted></audio></li>
+<li><p style="height:130px">Second slide</p></li>
+</ul>
+</div>
+<pre id="results"></pre>
+<script>
+// Optional fixture-only motion override. Normal checks honor the browser preference.
+if (location.hash==='#motion') {
+    const original=window.matchMedia.bind(window);
+    window.matchMedia=query=>query==='(prefers-reduced-motion: reduce)' ? {matches:false} : original(query);
+}
+const el=document.querySelector('.unslider'), video=el.querySelector('video'), audio=el.querySelector('audio');
+const log=msg=>document.querySelector('#results').textContent+=msg+'\n';
+const check=(ok,msg)=>log((ok?'PASS ':'FAIL ')+msg);
+const wait=ms=>new Promise(done=>setTimeout(done,ms));
+const active=()=>el.querySelector('[aria-current]').textContent;
+function swipe(node,cancel=false) {
+    const rect=node.getBoundingClientRect();
+    for (const [type,x] of [['touchstart',.9],['touchmove',.65],['touchmove',.1],[cancel?'touchcancel':'touchend',0]]) {
+        const touch=new Touch({identifier:31,target:node,pageX:rect.left+rect.width*x,pageY:rect.top+12,clientX:rect.left+rect.width*x,clientY:rect.top+12,screenX:rect.left+rect.width*x,screenY:rect.top+12});
+        node.dispatchEvent(new TouchEvent(type,{bubbles:true,cancelable:true,changedTouches:[touch],touches:x?[touch]:[],targetTouches:x?[touch]:[]}));
+    }
+}
+async function test() {
+    const canvas=document.createElement('canvas'), brush=canvas.getContext('2d');
+    video.srcObject=canvas.captureStream(10);
+    const frame=setInterval(()=>{brush.fillStyle='#12465b';brush.fillRect(0,0,300,150);brush.fillStyle='white';brush.font='20px sans-serif';brush.fillText('Local video '+Date.now()%10000,45,80);},80);
+    const context=new AudioContext(), dest=context.createMediaStreamDestination(), tone=context.createOscillator();
+    tone.connect(dest);tone.start();audio.srcObject=dest.stream;
+    $(el).unslider({delay:1100,speed:0,keys:true,dots:true,pause:false});
+    const dots=el.querySelectorAll('.dots button');
+    await Promise.all([video.play(),audio.play()]);
+    await wait(150);
+    check(!video.paused && !audio.paused,'native audio and video playing');
+    check(audio.getBoundingClientRect().bottom<=el.querySelector('.dots').getBoundingClientRect().top+1,'pagination clears media controls');
+    await wait(1250);
+    check(active()==='1','playback holds the slide');
+    log(el.querySelector('.unslider-toggle')?.getAttribute('aria-label') || 'Reduced motion');
+    dots[1].click();await wait(100);
+    check(video.paused && audio.paused,'hidden media paused');
+    dots[0].click();await wait(100);
+    check(video.paused && audio.paused,'no unexpected restart');
+    video.pause();audio.pause();
+    swipe(video);await wait(120);
+    check(active()==='1','video seek gesture stays on slide');
+    dots[0].click();await wait(100);
+    swipe(el.querySelector('p'),true);await wait(120);
+    check(active()==='1','cancelled touch stays on slide');
+    const advanced=new Promise(resolve=>$(el).one('swipeleft',resolve));
+    swipe(el.querySelector('p'));
+    await Promise.race([advanced,wait(3500)]);
+    check(active()==='2','single horizontal touch advances once');
+    await wait(100);
+    dots[0].click();await wait(100);
+    await video.play();$(el).unslider('destroy');
+    check(video.paused && !el.querySelector('.dots'),'destroy stops playback and removes controls');
+    clearInterval(frame);tone.stop();await context.close();
+    video.srcObject.getTracks().forEach(t=>t.stop());
+    log('Finished');
+}
+document.getElementById('start').onclick=function(){this.disabled=true;test().catch(e=>log('ERROR '+e.message));};
+</script>

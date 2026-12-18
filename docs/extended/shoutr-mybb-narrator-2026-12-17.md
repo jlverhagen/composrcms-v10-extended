@@ -51,3 +51,21 @@ Desktop Chrome used a separate private PHP 8.2 fixture over HTTP loopback with t
 The relay recorded two empty 403 responses across the two tabs and no further room polls in 35 seconds. A reload of the POST page hit the relay's duplicate submission guard. A fresh GET showed neither message field. Logout redirected to the start page and the other tab showed guest login controls on a fresh GET. The relay excluded unrelated notifications. The private workers stopped and the copies were retired.
 
 The HTTPS client replay and desktop HTTP Chrome run were separate. A combined HTTPS browser test on the released package is still outstanding. Keep #204 open for the consolidated release check. No shared changes or publication.
+
+## Core alpha.36 publication
+
+[PR #283](https://github.com/jlverhagen/composrcms-v10-extended/pull/283) merged to release as 88dcfd64ca0f9814b762dd91238abf500e6ef95d. Its tree matched the reviewed audit head b44f8c6f. [Workflow 50189753428](https://github.com/jlverhagen/composrcms-v10-extended/actions/runs/50189753428) built and published [2026.12.1-alpha.36](https://github.com/jlverhagen/composrcms-v10-extended/releases/tag/2026.12.1-alpha.36) as a prerelease. Verified the tag, all six GitHub assets and all six mirror copies against the private build. The initial mirror 404 resolved after running the existing mirror service.
+
+The downloaded Core upgrader passed private alpha.35 extraction on PHP 8.2, 8.3, 8.4 and 8.5. All four changed runtime files matched the reviewed sources on each copy. The installed cookie probe passed 48 checks and both logout cases per runtime. All four disposable restores were retired. The shared CMS was left closed and unchanged. Hub alpha.117 remains the Shoutr package.
+
+## Published alpha.36 HTTPS browser acceptance
+
+Desktop Chrome used the tunneled HTTPS relay on a private PHP 8.2 CNS fixture with the six changed files from the verified public alpha.36 upgrader and signed Shoutr alpha.117. The maintainer confirmed the short-lived certificate fingerprint. The relay logged browser TLS trust alerts during testing. This exercise covers application behavior on the private origin. Public certificate trust and persistence across a Chrome restart were outside scope.
+
+- The first Remember me POST reached the CMS. The relay rejected a repeat submission with 403. A direct HTTPS GET in a new tab confirmed the original sign-in was active. Both tabs showed two message forms for the same room.
+- Sending from the second form delivered the post to the receiving tab. A separate sender's update appeared as one status and one ordinary paragraph per tab. The focused second input retained the unsent draft.
+- Removing room access produced two empty 403 responses in total across both tabs. Both displayed the pause notice. The request count stayed unchanged for another 35 seconds. The draft kept focus and accepted a further keystroke.
+- A fresh GET showed no posting fields. Logout redirected to the start page and a new GET in the other tab returned guest login controls.
+- No PHP errors were logged. The private database was restored, the workers and listener stopped, and the disposable site, certificate and key were removed. The shared installation remained closed and unchanged.
+
+This completes the planned HTTPS browser checks for #204. The SMF identity follow-up remains separate in #280.

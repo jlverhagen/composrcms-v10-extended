@@ -314,60 +314,125 @@ function cron_bridge_script($caller)
     // Call the hooks which do the real work
     set_value('last_cron', strval(time()));
     set_value('last_cron_started', '-', true);
-    foreach (array_keys($cron_hooks) as $hook) {
-        if (($limit_hook != '') && ($limit_hook != $hook)) {
-            continue;
-        }
-
-        require_code('hooks/systems/cron/' . $hook);
-        $object = object_factory('Hook_cron_' . $hook, true);
-        if (is_null($object)) {
-            continue;
-        }
-
-        // Run, with basic locking support
-        if ($GLOBALS['DEV_MODE'] || get_value_newer_than('cron_currently_running__' . $hook, time() - 60 * 60 * 5, true) !== '1' || get_param_integer('force', 0) == 1) {
-            if (!is_null($log_file)) {
-                flock($log_file, LOCK_EX);
-                fseek($log_file, 0, SEEK_END);
-                fwrite($log_file, date('Y-m-d H:i:s') . '  STARTING ' . $hook . "\n");
-                flock($log_file, LOCK_UN);
+    $first_failure = null;
+    $skipped = false;
+    $override = $GLOBALS['DEV_MODE'] || (get_param_integer('force', 0) == 1);
+    try {
+        foreach (array_keys($cron_hooks) as $hook) {
+            if (($limit_hook != '') && ($limit_hook != $hook)) {
+                continue;
             }
 
-            set_value('cron_currently_running__' . $hook, '1', true);
+            $name = 'cron_currently_running__' . $hook;
+            $owner = null;
+            try {
+                $owner = cron_claim_hook($name, $override);
+                if ($owner === null) {
+                    $skipped = true;
+                    cron_log_event($log_file, 'WAS LOCKED ' . $hook);
+                    continue;
+                }
 
-            $object->run();
-
-            delete_value('cron_currently_running__' . $hook, true);
-
-            if (!is_null($log_file)) {
-                flock($log_file, LOCK_EX);
-                fseek($log_file, 0, SEEK_END);
-                fwrite($log_file, date('Y-m-d H:i:s') . '  FINISHED ' . $hook . "\n");
-                flock($log_file, LOCK_UN);
-            }
-        } else {
-            if (!is_null($log_file)) {
-                flock($log_file, LOCK_EX);
-                fseek($log_file, 0, SEEK_END);
-                fwrite($log_file, date('Y-m-d H:i:s') . '  WAS LOCKED ' . $hook . "\n");
-                flock($log_file, LOCK_UN);
+                cron_log_event($log_file, 'STARTING ' . $hook);
+                require_code('hooks/systems/cron/' . $hook);
+                $object = object_factory('Hook_cron_' . $hook, true);
+                if ($object !== null) {
+                    $object->run();
+                }
+                if ($owner !== '') {
+                    $GLOBALS['SITE_DB']->query_delete('values_elective', array('the_name' => $name, 'the_value' => $owner));
+                }
+                cron_log_event($log_file, 'FINISHED ' . $hook);
+            } catch (Throwable $failure) {
+                // A hook may have committed partial work. Do not retry it in this pass.
+                if ($first_failure === null) {
+                    $first_failure = $failure;
+                }
+                if (($owner !== null) && ($owner !== '')) {
+                    try {
+                        $GLOBALS['SITE_DB']->query_update('values_elective', array('the_value' => 'failed:' . $owner, 'date_and_time' => time()), array('the_name' => $name, 'the_value' => $owner));
+                    } catch (Throwable $cleanup_failure) {
+                        // Leave an interrupted lease to expire if the database is unavailable.
+                        error_log('Cron lock cleanup failed for ' . $hook . ' (' . get_class($cleanup_failure) . ')');
+                    }
+                }
+                $event = 'FAILED ' . $hook . ' (' . get_class($failure) . ')';
+                error_log('Cron ' . $event);
+                cron_log_event($log_file, $event);
             }
         }
-    }
-    set_value('last_cron_finished', '-', true);
 
-    if (!is_null($log_file)) {
-        flock($log_file, LOCK_EX);
-        fseek($log_file, 0, SEEK_END);
-        fwrite($log_file, date('Y-m-d H:i:s') . '  (CRON ENDING)' . "\n");
-        flock($log_file, LOCK_UN);
-
-        fclose($log_file);
+        if ($first_failure !== null) {
+            cron_log_event($log_file, '(CRON FAILED)');
+            throw $first_failure; // Preserve CMS handling and the original failure trace.
+        }
+        if (!$skipped) {
+            set_value('last_cron_finished', '-', true);
+        }
+        cron_log_event($log_file, $skipped ? '(CRON INCOMPLETE)' : '(CRON ENDING)');
+    } finally {
+        if (is_resource($log_file)) {
+            fclose($log_file);
+        }
     }
 
     if (!headers_sent()) {
         header('Content-type: text/plain; charset=' . get_charset());
+    }
+}
+
+/**
+ * Claim a unique values_elective row or conditionally replace its expired owner.
+ *
+ * @param  ID_TEXT $name Hook lock key
+ * @param  boolean $override Allow explicit recursive calls without displacing the parent
+ * @return ?string Owner token (null: skip, empty: forced nested invocation)
+ */
+function cron_claim_hook($name, $override)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $key = array('the_name' => $name);
+    $rows = $db->query_select('values_elective', array('the_value', 'date_and_time'), $key, '', 1);
+    $now = time();
+    $owner = bin2hex(random_bytes(16));
+    $claim = array('the_value' => $owner, 'date_and_time' => $now);
+    if (empty($rows)) {
+        // The primary key decides concurrent inserts. Verify ownership below.
+        $db->query_insert('values_elective', $key + $claim, false, true);
+    } else {
+        $row = $rows[0];
+        $failed = (strpos($row['the_value'], 'failed:') === 0);
+        // Legacy "1" and abrupt termination both retain the five-hour lease.
+        $ttl = $failed ? 300 : 18000;
+        if ($row['date_and_time'] > $now - $ttl) {
+            if (!$override) {
+                return null;
+            }
+            if (!$failed) {
+                return ''; // The block caching hook deliberately recurses with force=1.
+            }
+        }
+        $db->query_update('values_elective', $claim, $key + $row);
+    }
+    $current = $db->query_select_value_if_there('values_elective', 'the_value', $key);
+    return ($current === $owner) ? $owner : null;
+}
+
+/**
+ * Append a single event to the optional cron log.
+ *
+ * @param  ?resource $file Open log (null: disabled)
+ * @param  string $event Event description
+ */
+function cron_log_event($file, $event)
+{
+    if (is_resource($file)) {
+        flock($file, LOCK_EX);
+        try {
+            fwrite($file, date('Y-m-d H:i:s') . '  ' . $event . "\n");
+        } finally {
+            flock($file, LOCK_UN);
+        }
     }
 }
 

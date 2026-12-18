@@ -44,6 +44,14 @@ function do_next_manager(...$args) { return new Tempcode('manager'); }
 function do_image_thumb($image, $name) { return new Tempcode('image'); }
 function map_table_screen($title, $values) { return $values; }
 function get_member() { return 42; }
+function is_guest() { return !empty($GLOBALS['df']['guest']); }
+function get_session_id() { return $GLOBALS['df']['session'] ?? 'test'; }
+function get_site_salt() { return 'fixture'; }
+function generate_csrf_token() { return 'synthetic'; }
+function csrf_filter_active() { return empty($GLOBALS['df']['exempt']); }
+function cms_srv($key) { return $GLOBALS['df']['method'] ?? 'GET'; }
+function form_input_hidden($key, $value) { $GLOBALS['df']['hidden'][$key] = $value; return new Tempcode(); }
+$GLOBALS['CSRF_TOKENS'] = true;
 function get_param_string($name, $default = false) { return $GLOBALS['df']['get'][$name] ?? $default; }
 function get_param_integer($name, $default = false) { return $GLOBALS['df']['get'][$name] ?? $default; }
 function post_param_string($name, $default = '') { return $GLOBALS['df']['post'][$name] ?? $default; }
@@ -78,13 +86,13 @@ class DisastrDB {
         return $GLOBALS['df']['diseases'];
     }
     public function query_select($table, $fields, $where, ...$args) {
-        if ($table === 'diseases') { return $GLOBALS['df']['selected']; }
+        if ($table === 'diseases') { return array_values(array_filter($GLOBALS['df']['selected'], function ($row) use ($where) { return !array_diff_assoc($where ?? array(), $row); })); }
         if (isset($where['sick'])) { return $GLOBALS['df']['sick']; }
         if (isset($where['immunisation'])) { return $GLOBALS['df']['immunised']; }
         return $GLOBALS['df']['member_rows'];
     }
     public function query_insert($table, $values, ...$args) { $GLOBALS['df']['inserts'][] = array($table,$values); return 77; }
-    public function query_update($table, $values, $where, ...$args) { $GLOBALS['df']['updates'][] = array($table,$values,$where); }
+    public function query_update($table, $values, $where, ...$args) { $GLOBALS['df']['updates'][] = array($table,$values,$where); return 1; }
     public function query_delete($table, $where, ...$args) { $GLOBALS['df']['deletes'][] = array($table,$where); }
     public function create_table($name, $fields) { $GLOBALS['df']['schemas'][$name] = $fields; }
     public function drop_table_if_exists($name) { $GLOBALS['df']['drops'][] = $name; }
@@ -136,17 +144,48 @@ reset_fixture(array('tables'=>false)); check($shop->info() === array(), 'absent 
 foreach (array(array(),array(array('sick'=>1,'cure'=>0,'immunisation'=>0)),array(array('sick'=>0,'cure'=>0,'immunisation'=>0)),array(array('sick'=>0,'cure'=>1,'immunisation'=>0)),array(array('sick'=>0,'cure'=>0,'immunisation'=>1))) as $rows) {
     reset_fixture(array('member_rows'=>$rows)); $result = $shop->action(); $html = $result->params['FIELDS'];
     check(strpos($html,'<ill>') === false, 'escaped disease name');
-    check(strpos($html,'cure=1') !== false ? isset($rows[0]) && $rows[0]['sick'] === 1 : true, 'cure presentation');
+    check(strpos($html,'action_done') === false && (strpos($html,'type=confirm') !== false) === empty($rows[0]['immunisation']), 'read-only offers');
     check($result->evaluate() === 'POINTSTORE_DISASTR_DISEASES', 'shop template'); ++$cases;
 }
 reset_fixture(array('selected'=>array())); check(strpos($shop->action()->params['FIELDS'],'NO_DISASTR_ENTRIES_TO_DISPLAY') !== false,'empty shop'); ++$cases;
-foreach (array(false,true) as $existing) { foreach (array(false,true) as $immune) { foreach (array(false,true) as $privileged) {
-    reset_fixture(array('get'=>array('disease'=>'9','cure'=>$immune ? 0 : 1,'immunization'=>$immune ? 1 : 0),'member_rows'=>$existing ? array(array('sick'=>1)) : array(),'privilege'=>$privileged));
-    $ret = $shop->action_done(); check($ret->evaluate() === 'redirect','purchase return'); check($GLOBALS['df']['charges'][0][1] === ($immune ? 50 : 100),'purchase price');
-    $write = $existing ? $GLOBALS['df']['updates'][0] : $GLOBALS['df']['inserts'][0]; check($write[1]['sick'] === 0 && $write[1]['member_id'] === 42 && $write[1]['immunisation'] === ($immune ? 1 : 0),'purchase state'); ++$cases;
-}}}
-reset_fixture(array('points'=>0)); check($shop->action_done()->evaluate() === 'cannot-afford' && $GLOBALS['df']['charges'] === array(),'insufficient points'); ++$cases;
-reset_fixture(array('selected'=>array())); try { $shop->action_done(); throw new RuntimeException('missing purchase accepted'); } catch (DomainException $e) { check($e->getMessage() === 'MISSING_RESOURCE','missing disease'); } ++$cases;
+function offer_fixture($shop, $rows = array(), $privileged = false) {
+    reset_fixture(array('get'=>array('disease'=>9),'member_rows'=>$rows,'privilege'=>$privileged));
+    $form = $shop->confirm();
+    check($form->evaluate() === 'POINTSTORE_CONFIRM_SCREEN' && strpos($form->params['ACTION'], '<ill>') === false, 'escaped confirmation');
+    $GLOBALS['df']['post'] = $GLOBALS['df']['hidden'] + array('csrf_token'=>generate_csrf_token());
+    $GLOBALS['df']['method'] = 'POST';
+}
+$infected = array(array('sick'=>1,'cure'=>0,'immunisation'=>0));
+$cured = array(array('sick'=>0,'cure'=>1,'immunisation'=>0));
+$immune = array(array('sick'=>0,'cure'=>0,'immunisation'=>1));
+foreach (array(array(),$infected,$cured) as $rows) { foreach (array(false,true) as $privileged) {
+    offer_fixture($shop,$rows,$privileged);
+    if ($privileged) { $GLOBALS['df']['points'] = 0; }
+    check($shop->action_done()->evaluate() === 'redirect','purchase return');
+    $df = $GLOBALS['df'];
+    check(count($df['charges']) === 1 && $df['charges'][0][1] === ($rows === $infected ? 100 : 50),'purchase price');
+    $write = $rows ? $df['updates'][0] : $df['inserts'][0];
+    check(($rows ? $write[2] : $write[1])['member_id'] === 42 && !array_diff_assoc(($rows === $infected ? $cured : $immune)[0],$write[1]),'purchase state'); ++$cases;
+}}
+foreach (array('method'=>'GET','guest'=>true,'exempt'=>true,'session'=>'changed','selected'=>array(),'member_rows'=>$immune,
+               'stale'=>$infected,'enabled'=>0,'immunisation_price'=>51,'negative'=>-1,'csrf_token'=>'','wrong'=>'other','disastr_quote'=>'','disease'=>8,'points'=>0) as $field=>$value) {
+    offer_fixture($shop);
+    $df = &$GLOBALS['df'];
+    switch ($field) {
+        case 'stale': $df['member_rows'] = $value; break;
+        case 'negative': $df['selected'][0]['immunisation_price'] = $value; break;
+        case 'enabled': case 'immunisation_price': $df['selected'][0][$field] = $value; break;
+        case 'wrong': $df['post']['csrf_token'] = $value; break;
+        case 'csrf_token': case 'disastr_quote': case 'disease': $df['post'][$field] = $value; break;
+        default: $df[$field] = $value;
+    }
+    try {
+        $ret = $shop->action_done();
+        check($field === 'points' && $ret->evaluate() === 'cannot-afford', 'accepted ' . $field);
+    } catch (DomainException $e) { check($field !== 'points','unexpected denial'); }
+    check(!$df['charges'] && !$df['updates'] && !$df['inserts'], 'no side effects ' . $field);
+    unset($df); ++$cases;
+}
 $module = new Module_admin_disastr(); reset_fixture(); $module->install(); check(count($GLOBALS['df']['schemas']) === 2 && count($GLOBALS['df']['inserts']) === 7,'install schema and seeds'); ++$cases;
 reset_fixture(); $module->install(2); check(count($GLOBALS['df']['alters']) === 2 && $GLOBALS['df']['inserts'] === array(),'upgrade'); ++$cases;
 reset_fixture(); $module->install(3); check($GLOBALS['df']['alters'] === array(),'current upgrade'); ++$cases;

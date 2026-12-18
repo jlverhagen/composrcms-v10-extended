@@ -67,7 +67,9 @@
 	    	textarea: true,
 	    	input: true,
 	    	select: true,
-	    	button: true
+		button: true,
+		video: true,
+		audio: true
 	    },
 	    
 	    mouseevents = {
@@ -197,7 +199,7 @@
 	function mousedown(e){
 		var data;
 
-		if (!isLeftButton(e)) { return; }
+		if (!isLeftButton(e) || ignoreTags[e.target.tagName.toLowerCase()]) { return; }
 
 		data = {
 			target: e.target,
@@ -248,6 +250,7 @@
 		// Use the touch identifier as a namespace, so that we can later
 		// remove handlers pertaining only to this touch.
 		add(document, touchevents.move + '.' + touch.identifier, touchmove, template);
+		add(document, 'touchcancel.' + touch.identifier, touchend, template);
 		add(document, touchevents.cancel + '.' + touch.identifier, touchend, template);
 	}
 
@@ -390,7 +393,7 @@
 		if (!touch) { return; }
 
 		removeActiveTouch(event);
-		endEvent(event, timer);
+		if (e.type !== 'touchcancel') endEvent(event, timer);
 	}
 
 	function removeActiveTouch(event) {
@@ -529,6 +532,7 @@
 				// anything defaulty.
 				e._preventTouchmoveDefault();
 				add(document, touchevents.move + '.' + e.identifier, activeTouchmove, data);
+				add(document, 'touchcancel.' + e.identifier, activeTouchend, data);
 				add(document, touchevents.end + '.' + e.identifier, activeTouchend, data);
 			}
 		}
@@ -715,6 +719,24 @@
  */
 
 (function($, f) {
+	var instances = [], removalObserver;
+	function watchRemoval(instance) {
+		if (!window.MutationObserver) return;
+		if (!removalObserver) {
+			removalObserver = new MutationObserver(function(records) {
+				for (var i = 0; i < records.length; i++) {
+					if (!records[i].removedNodes.length) continue;
+					instances.slice().forEach(function(item) {
+						if (!document.documentElement.contains(item.el[0])) item.destroy();
+					});
+					break;
+				}
+			});
+			removalObserver.observe(document.documentElement, {childList: true, subtree: true});
+		}
+		instances.push(instance);
+	}
+
 	var Unslider = function() {
 		//  Object clone
 		var _ = this;
@@ -744,17 +766,19 @@
 
 			_.el = el;
 			_.ul = el.find(_.o.items);
-			_.max = [el.outerWidth() | 0, el.outerHeight() | 0];
-			_.li = _.ul.find(_.o.item).each(function(index) {
-				var me = $(this),
-					width = me.outerWidth(),
-					height = me.outerHeight();
-
-				//  Set the max values
-				if (width > _.max[0]) _.max[0] = width;
-				if (height > _.max[1]) _.max[1] = height;
+			_.li = _.ul.find(_.o.item);
+			var nodes = el.add(_.ul).add(_.li);
+			_.restore = [];
+			nodes.each(function() {
+				var node = this;
+				$.each(['style', 'tabindex', 'inert', 'aria-hidden'], function(i, name) {
+					var original = node.getAttribute(name);
+					_.restore.push(function() {
+						if (original === null) node.removeAttribute(name);
+						else node.setAttribute(name, original);
+					});
+				});
 			});
-
 
 			//  Cached vars
 			var o = _.o,
@@ -765,42 +789,77 @@
 			//  Current indeed
 			_.i = 0;
 
-			//  Set the main element
-			var cssob = {width: _.max[0], overflow: 'hidden'};
-			if (o.balanceheight) cssob.height = li.first().outerHeight();
-			el.css(cssob);
+			if (!len) return _;
+			if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				o.speed = 0;
+				o.delay = false;
+			}
 
-			//  Set the relative widths
+			// The wrapper sets the requested width. Never freeze a measured pixel width.
+			el.css({width: '100%', overflow: 'hidden'});
 			ul.css({position: 'relative', left: 0, width: (len * 100) + '%'});
 			li.css({'float': 'left', width: (100 / len) + '%'});
-
-			//  Autoslide
-			setTimeout(function() {
-				if (o.delay | 0) {
-					_.play();
-
-					if (o.pause) {
-						el.on('mouseover mouseout', function(e) {
-							_.stop();
-							e.type == 'mouseout' && _.play();
-						});
-					};
+			watchRemoval(_);
+			if (o.balanceheight) {
+				ul.add(li).css('height', 'auto');
+				_.resize = function() {
+					if (_.destroyed || !el[0].offsetWidth) return;
+					el.height(li.eq(_.i).outerHeight());
 				};
-			}, o.init | 0);
+				_.resize();
+				if (window.ResizeObserver) {
+					_.observer = new ResizeObserver(_.resize);
+					li.each(function() { _.observer.observe(this); });
+				} else {
+					$(window).on('resize.unslider', _.resize);
+				}
+			}
+			if (len < 2) return _;
 
-			//  Keypresses
-			if (o.keys) {
-				$(document).keydown(function(e) {
-					var key = e.which;
-
-					if (key == 37)
-						_.prev(); // Left
-					else if (key == 39)
-						_.next(); // Right
-					else if (key == 27)
-						_.stop(); // Esc
-				});
+			// Native play events do not bubble. Catch dynamically inserted players too.
+			_.onMediaPlay = function(e) {
+				if (!/^(VIDEO|AUDIO)$/.test(e.target.tagName)) return;
+				if (_.li.eq(_.selected).has(e.target).length) _.stop();
+				else e.target.pause();
 			};
+			el[0].addEventListener('play', _.onMediaPlay, true);
+
+			// Pause while hovered. Keyboard focus or manual navigation stops autoplay.
+			if (o.delay > 0) {
+				if (o.pause) {
+					el.on('mouseenter.unslider', function() {
+						_.hovered = true;
+						clearInterval(_.t);
+					}).on('mouseleave.unslider', function() {
+						_.hovered = false;
+						if (!_.stopped) _.play();
+					});
+				}
+				_.toggle = $('<button type="button" class="unslider-toggle"></button>').prependTo(el);
+				_.toggle.on('click', function() {
+					if (_.stopped) _.play();
+					else _.stop();
+				});
+				updateToggle();
+				el.on('focusin.unslider', function(e) {
+					if (e.target !== _.toggle[0]) _.stop();
+				});
+				_.startTimer = setTimeout(function() {
+					if (!_.stopped) _.play();
+				}, o.init | 0);
+			}
+
+			// Do not intercept keys from forms, media, links or other sliders.
+			if (o.keys) {
+				el.attr('tabindex', '0').on('keydown.unslider', function(e) {
+					if (e.target !== this || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+					if (e.which == 37) _.prev();
+					else if (e.which == 39) _.next();
+					else if (e.which == 27) _.stop();
+					else return;
+					e.preventDefault();
+				});
+			}
 
 			//  Dot pagination
 			o.dots && nav('dot');
@@ -808,25 +867,14 @@
 			//  Arrows support
 			o.arrows && nav('arrow');
 
-			//  Patch for fluid-width sliders.
-			if (o.fluid) {
-				$(window).resize(function() {
-					_.r && clearTimeout(_.r);
-
-					_.r = setTimeout(function() {
-						var styl = {}, width = el.outerWidth();
-						if (o.balanceheight) styl.height = li.eq(_.i).outerHeight();
-
-						ul.css(styl);
-						styl['width'] = Math.min(Math.round((width / el.parent().width()) * 100), 100) + '%';
-						el.css(styl);
-					}, 50);
-				}).resize();
-			};
+			selectSlide(0);
+			li.eq(0).find('video,audio').each(function() {
+				if (!this.paused) _.stop();
+			});
 
 			//  Swipe support
 			if ($.event.special['swipe'] || $.Event('swipe')) {
-				el.on('swipeleft swiperight swipeLeft swipeRight', function(e) {
+				el.on('swipeleft.unslider swiperight.unslider swipeLeft.unslider swipeRight.unslider', function(e) {
 					e.type.toLowerCase() == 'swipeleft' ? _.next() : _.prev();
 				});
 			};
@@ -836,11 +884,11 @@
 
 		//  Move Unslider to a slide index
 		_.to = function(index, callback) {
+			if (_.destroyed || _.li.length < 2) return;
 			var o = _.o,
 				el = _.el,
 				ul = _.ul,
 				li = _.li,
-				current = _.i,
 				target = li.eq(index);
 
 			//  To slide or not to slide
@@ -855,11 +903,10 @@
 			if (o.balanceheight) obj.height = target.outerHeight();
 
 			if (!ul.queue('fx').length) {
-				//  Handle those pesky dots
-				el.find('.dot').eq(index).addClass('active').siblings().removeClass('active');
-
+				selectSlide(index);
 				el.animate(obj, speed) && ul.animate($.extend({left: '-' + index + '00%'}, obj), speed, function(data) {
 					_.i = index;
+				if (_.resize) _.resize();
 
 					$.isFunction(o.complete) && !callback && o.complete(el);
 				});
@@ -868,13 +915,22 @@
 
 		//  Autoplay functionality
 		_.play = function() {
+			clearInterval(_.t);
+			if (_.destroyed) return;
+			_.stopped = false;
+			updateToggle();
+			if (_.hovered || _.li.length < 2 || !(_.o.delay > 0)) return;
 			_.t = setInterval(function() {
+				if (!document.documentElement.contains(_.el[0])) return _.destroy();
 				_.to(_.i + 1);
 			}, _.o.delay | 0);
 		};
 
 		//  Stop autoplay
 		_.stop = function() {
+			_.stopped = true;
+			updateToggle();
+			clearTimeout(_.startTimer);
 			_.t = clearInterval(_.t);
 			return _;
 		};
@@ -888,24 +944,70 @@
 			return _.stop().to(_.i - 1);
 		};
 
-		//  Create dots and arrows
-		function nav(name, html) {
-			if (name == 'dot') {
-				html = '<ol class="dots">';
-					$.each(_.li, function(index) {
-						html += '<li class="' + (index == _.i ? name + ' active' : name) + '">' + (++index) + '</li>';
-					});
-				html += '</ol>';
-			} else {
-				html = '<div class="';
-				html = html + name + 's">' + html + name + ' prev">' + _.o.prev + '</div>' + html + name + ' next">' + _.o.next + '</div></div>';
-			};
+		function updateToggle() {
+			if (!_.toggle) return;
+			var label = _.stopped ? (_.el.attr('data-play-label') || 'Play slideshow') : (_.el.attr('data-pause-label') || 'Pause slideshow');
+			_.toggle.attr('aria-label', label).text(_.stopped ? '▶' : 'Ⅱ');
+		}
 
-			_.el.addClass('has-' + name + 's').append(html).find('.' + name).click(function() {
-				var me = $(this);
-				me.hasClass('dot') ? _.stop().to(me.index()) : me.hasClass('prev') ? _.prev() : _.next();
+		function pauseMedia(slides) {
+			slides.find('video,audio').each(function() {
+				if (!this.paused) this.pause();
 			});
+		}
+
+		function selectSlide(index) {
+			_.selected = index;
+			pauseMedia(_.li.not(_.li.eq(index)));
+			_.li.each(function(i) {
+				if (i === index) $(this).removeAttr('inert aria-hidden');
+				else $(this).attr({'inert': '', 'aria-hidden': 'true'});
+			});
+			if (_.dots) {
+				_.dots.find('li').removeClass('active').eq(index).addClass('active');
+				_.dots.find('button').removeAttr('aria-current').eq(index).attr('aria-current', 'true');
+			}
+		}
+
+		_.destroy = function() {
+			if (_.destroyed) return;
+			_.destroyed = true;
+			if (_.onMediaPlay) _.el[0].removeEventListener('play', _.onMediaPlay, true);
+			pauseMedia(_.li);
+			_.stop();
+			if (_.observer) _.observer.disconnect();
+			else if (_.resize) $(window).off('resize.unslider', _.resize);
+			_.el.off('.unslider').stop(true, false);
+			_.ul.stop(true, false);
+			if (_.toggle) _.toggle.remove();
+			if (_.dots) _.dots.remove();
+			if (_.arrows) _.arrows.remove();
+			_.el.removeClass('has-dots has-arrows').removeData(_.key).removeData('key');
+			$.each(_.restore, function(i, restore) { restore(); });
+			var pos = instances.indexOf(_);
+			if (pos !== -1) instances.splice(pos, 1);
+			if (!instances.length && removalObserver) {
+				removalObserver.disconnect();
+				removalObserver = null;
+			}
 		};
+
+		function nav(name) {
+			if (name == 'dot') {
+				var label = _.el.attr('data-slide-label') || 'Slide';
+				_.dots = $('<ol class="dots"></ol>').appendTo(_.el.addClass('has-dots'));
+				_.li.each(function(index) {
+					var item = $('<li class="dot"></li>').appendTo(_.dots);
+					$('<button type="button"></button>').text(index + 1)
+						.attr('aria-label', label + ' ' + (index + 1))
+						.on('click', function() { _.stop().to(index); }).appendTo(item);
+				});
+			} else {
+				_.arrows = $('<div class="arrows"></div>').appendTo(_.el.addClass('has-arrows'));
+				$('<button type="button" class="arrow prev"></button>').html(_.o.prev).on('click', _.prev).appendTo(_.arrows);
+				$('<button type="button" class="arrow next"></button>').html(_.o.next).on('click', _.next).appendTo(_.arrows);
+			}
+		}
 	};
 
 	//  Create a jQuery plugin
@@ -914,12 +1016,14 @@
 
 		//  Enable multiple-slider support
 		return this.each(function(index) {
-			//  Cache a copy of $(this), so it
-			var me = $(this),
-				key = 'unslider' + (len > 1 ? '-' + (++index) : ''),
-				instance = (new Unslider).init(me, o);
-
-			//  Invoke an Unslider instance
+			var me = $(this), previousKey = me.data('key');
+			var previous = previousKey && me.data(previousKey);
+			if (previous && previous.el && previous.el[0] === this && previous.destroy) previous.destroy();
+			if (o === 'destroy') return;
+			var key = 'unslider' + (len > 1 ? '-' + (++index) : '');
+			var instance = new Unslider();
+			instance.key = key;
+			instance.init(me, o);
 			me.data(key, instance).data('key', key);
 		});
 	};

@@ -88,48 +88,6 @@ class Block_main_staff_website_monitoring
     }
 
     /**
-     * Function to find Alexa details of the site.
-     *
-     * @param  string $url The URL of the site which you want to find out information on.)
-     * @return array Returns a triple array with the rank, the amount of links, and the speed of the site.
-     */
-    public function getAlexaRank($url)
-    {
-        require_lang('staff_checklist');
-
-        require_code('files');
-        $p = array();
-        $_url = 'https://www.alexa.com/minisiteinfo/' . urlencode($url);
-        $result = http_download_file($_url, null, false, false, 'Composr', null, null, null, null, null, null, null, null, 1.0);
-        if ($result !== null) {
-            if (preg_match('#([\d,]+)\s*</a>\s*</div>\s*<div class="label">Alexa Traffic Rank#s', $result, $p) != 0) {
-                $rank = integer_format(intval($p[1]));
-            } else {
-                $rank = do_lang('NA');
-            }
-            if (preg_match('#([\d,]+)\s*</a>\s*</div>\s*<div class="label">Sites Linking In#s', $result, $p) != 0) {
-                $links = integer_format(intval($p[1]));
-            } else {
-                $links = '0';
-            }
-        } else {
-            $rank = do_lang('NA');
-            $links = '0';
-        }
-        $speed = '?';
-
-        // we would like, but cannot get (without an API key)...
-        /*
-            time on site
-            reach (as a percentage)
-            page views
-            audience (i.e. what country views the site most)
-         */
-
-        return array($rank, $links, $speed);
-    }
-
-    /**
      * Execute the block.
      *
      * @param  array $map A map of parameters.
@@ -153,12 +111,8 @@ class Block_main_staff_website_monitoring
                     } else {
                         $link = $q;
 
-                        require_code('files2');
-                        $meta_details = get_webpage_meta_details($link);
-                        $site_name = $meta_details['t_title'];
-                        if ($site_name == '') {
-                            $site_name = $link;
-                        }
+                        // A bare URL is its own label. Saving a list must not fetch it.
+                        $site_name = $link;
                     }
                     $GLOBALS['SITE_DB']->query_insert('staff_website_monitoring', array('site_name' => $site_name, 'site_url' => fixup_protocolless_urls($link)));
                 }
@@ -175,15 +129,10 @@ class Block_main_staff_website_monitoring
         $grid_data = array();
         if (count($rows) > 0) {
             foreach ($rows as $r) {
-                $alex = $this->getAlexaRank(($r['site_url']));
                 $sites_being_watched[$r['site_url']] = $r['site_name'];
-                $alexa_ranking = $alex[0];
-                $alexa_traffic = $alex[1];
 
                 $grid_data[] = array(
                     'URL' => $r['site_url'],
-                    'ALEXA_RANKING' => $alexa_ranking,
-                    'ALEXA_TRAFFIC' => $alexa_traffic,
                     'SITE_NAME' => $r['site_name'],
                 );
             }

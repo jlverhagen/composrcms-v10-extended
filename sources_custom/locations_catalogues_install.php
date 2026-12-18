@@ -283,82 +283,29 @@ function transcode_remaining_locations()
 {
     //if (file_exists(get_file_base().'/data_custom/locations/worldcitiespop.csv')) _worldcities_remaining_locations();
 
+    require_code('locations_catalogues_geopositioning');
     $errored = 0;
-
-    $type = 'google'; // Either google or yahoo or bing or mapquest
-
     $from = 0;
     do {
         $unknown = $GLOBALS['SITE_DB']->query('SELECT * FROM ' . get_table_prefix() . 'locations WHERE l_latitude IS NULL AND id>' . strval($from) . ' ORDER BY id', 100);
-
-        if ($type == 'mapquest') {
-            $url = 'http://www.mapquestapi.com/geocoding/v1/batch?key=Fmjtd%7Cluu22h0t2d%2C8l%3Do5-h0r2q&callback=renderBatch&outFormat=xml';
-            foreach ($unknown as $i => $location) {
-                $lstring = '{city="' . remove_accents($location['l_place']) . '", country="' . $location['l_country'] . '"}';
-                $url .= '&location=' . urlencode($lstring);
-
-                $unknown[$i]['l_string'] = $lstring;
-
-                $from = $location['id'];
+        foreach ($unknown as $location) {
+            $lstring = $location['l_place'] . ', ' . $location['l_parent_3'] . ', ' . $location['l_parent_2'] . ', ' . $location['l_parent_1'] . ', ' . $location['l_country'];
+            $result = locations_catalogues_geocode_xml(array('address' => $lstring));
+            if ($result === null) {
+                return;
             }
-
-            $result = http_download_file($url);
-
             $matches = array();
-            if (strpos($result, '<lat>') !== false) {
-                foreach ($unknown as $i => $location) {
-                    $matches = array();
-                    if (preg_match('#<location>' . preg_quote($location['l_string'], '#')/*<<< xmlentities doesn't work around this for some reason*/ . '</location>.*<geocodeQualityCode>(.*)</geocodeQualityCode>.*<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>#sU', $result, $matches) != 0) {
-                        if (($matches[1] == 'A5XAX') || ($matches[1] == 'A5XBX')) {
-                            $GLOBALS['SITE_DB']->query_update('locations', array('l_latitude' => floatval($matches[2]), 'l_longitude' => floatval($matches[3])), array('id' => $location['id']), '', 1);
-                        }
-                    }
-                }
+            if (preg_match('#<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>#', $result, $matches) != 0) {
+                $GLOBALS['SITE_DB']->query_update('locations', array('l_latitude' => floatval($matches[1]), 'l_longitude' => floatval($matches[2])), array('id' => $location['id']), '', 1);
                 $errored = 0;
-            } else {
+            } elseif (strpos($result, 'ZERO_RESULTS') === false) {
                 $errored++;
-            }
-
-            if ($errored == 10) {
-                exit($result);
-            }
-        } else {
-            foreach ($unknown as $location) {
-                // Web service to get remaining latitude/longitude
-                $lstring = $location['l_place'] . ', ' . $location['l_parent_3'] . ', ' . $location['l_parent_2'] . ', ' . $location['l_parent_1'] . ', ' . $location['l_country'];
-                if ($type == 'bing') {
-                    $url = 'http://dev.virtualearth.net/REST/v1/Locations?query=' . urlencode($lstring) . '&o=xml&key=AvmgsVWtIoJeCnZXdDnu3dQ7izV9oOowHCNDwbN4R1RPA9OXjfsQX1Cr9HSrsY4j';
-                } elseif ($type == 'yahoo') {
-                    $url = 'http://where.yahooapis.com/geocode?q=' . urlencode($lstring) . '&appid=dj0yJmk9N0x3TTdPaDNvdElCJmQ9WVdrOWFGWjVOa3hzTldFbWNHbzlNVFU0TXpBMU9EWTJNZy0tJnM9Y29uc3VtZXJzZWNyZXQmeD1mNg--';
-                } elseif ($type == 'google') {
-                    $url = 'http://maps.googleapis.com/maps/api/geocode/xml?address=' . urlencode($lstring);
-                    $key = get_option('google_geocode_api_key');
-                    /*if ($key == '') { Actually, does work
-                        $error_msg = do_lang_tempcode('GOOGLE_GEOCODE_API_NOT_CONFIGURED');
-                        return null;
-                    }*/
-                    $url .= '&language=' . urlencode(strtolower(get_site_default_lang()));
-                    if ($key != '') {
-                        $url .= '&key=' . urlencode($key);
-                    }
-                } else {
-                    exit('unknown type');
+                if ($errored >= 10) {
+                    // Do not echo provider responses, which may contain request details.
+                    return;
                 }
-                $result = http_download_file($url);
-                $matches = array();
-                if ((($type == 'bing') && (preg_match('#<Latitude>([\-\d\.]+)</Latitude>\s*<Longitude>([\-\d\.]+)</Longitude>#', $result, $matches) != 0)) || (($type == 'google') && (preg_match('#<lat>([\-\d\.]+)</lat>\s*<lng>([\-\d\.]+)</lng>#', $result, $matches) != 0)) || (($type == 'yahoo') && (preg_match('#<latitude>([\-\d\.]+)</latitude>\s*<longitude>([\-\d\.]+)</longitude>#', $result, $matches) != 0))) {
-                    $GLOBALS['SITE_DB']->query_update('locations', array('l_latitude' => floatval($matches[1]), 'l_longitude' => floatval($matches[2])), array('id' => $location['id']), '', 1);
-                    $errored = 0;
-                } elseif (preg_match('#(ZERO_RESULTS|<StatusCode>200</StatusCode>)#', $result) == 0) {/*probably hit an API limit, or connection problem*/
-                    $errored++;
-                }
-
-                if ($errored == 10) {
-                    exit($result);
-                }
-
-                $from = $location['id'];
             }
+            $from = $location['id'];
         }
     } while (count($unknown) != 0);
 }

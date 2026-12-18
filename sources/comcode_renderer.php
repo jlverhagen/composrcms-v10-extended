@@ -502,6 +502,11 @@ function absoluteise_and_test_comcode_url($given_url, $source_member, $as_admin,
  */
 function test_url($url_full, $tag_type, $given_url, $source_member)
 {
+    // Dashboard menus and checklist descriptions are display content. Checking
+    // links here makes server-side requests before an administrator follows one.
+    if ((get_zone_name() == 'adminzone') && (get_page_name() == 'start')) {
+        return new Tempcode();
+    }
     if (get_option('check_broken_urls') == '0') {
         return new Tempcode();
     }

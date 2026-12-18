@@ -93,9 +93,6 @@ class Block_main_staff_checklist
                 '[page="adminzone:admin_themes:_edit_templates:theme=default:f0file=templates/MAIL.tpl"]' . do_lang('CHECKLIST_INITIAL_TASK_MAIL') . '[/page]',
                 '[url="' . do_lang('CHECKLIST_INITIAL_TASK_GOOGLE_SEARCH_CONSOLE') . '"]https://search.google.com/search-console/welcome[/url]',
                 '[url="' . do_lang('CHECKLIST_INITIAL_TASK_UPTIME_MONITOR') . '"]https://uptimerobot.com/[/url]',
-                // NB: Google and Bing submission is automatic, via Sitemaps feature
-                '[html]<p style="margin: 0">Facebook user? Like Composr on Facebook:</p><iframe src="https://compo.sr/uploads/website_specific/compo.sr/facebook.html" scrolling="no" frameborder="0" style="border:none; overflow:hidden; width:430px; height:20px;" allowTransparency="true"></iframe>[/html]',
-                '[url="Consider helping out with the Composr project"]' . get_brand_page_url(array('page' => 'contributions'), 'site') . '[/url]',
             );
             foreach ($tasks as $task) {
                 $GLOBALS['SITE_DB']->query_insert('staff_checklist_cus_tasks', array(
@@ -133,6 +130,11 @@ class Block_main_staff_checklist
         $custom_tasks = new Tempcode();
         $rows = $GLOBALS['SITE_DB']->query_select('staff_checklist_cus_tasks', array('*'));
         foreach ($rows as $r) {
+            // Do not embed the retired remote widget from existing installations.
+            // Keep the stored row and its completion state available to the editor.
+            if ($r['task_title'] === '[html]<p style="margin: 0">Facebook user? Like Composr on Facebook:</p><iframe src="https://compo.sr/uploads/website_specific/compo.sr/facebook.html" scrolling="no" frameborder="0" style="border:none; overflow:hidden; width:430px; height:20px;" allowTransparency="true"></iframe>[/html]') {
+                $r['task_title'] = 'Composr on Facebook';
+            }
             $recur_every = '';
             switch ($r['recur_every']) {
                 case 'mins':

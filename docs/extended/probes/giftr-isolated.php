@@ -26,11 +26,23 @@ class FixtureDB {
         $this->calls[] = array('select', $table, $map, $args);
         if ($table === 'giftr g') { return $this->rows['shop'] ?? array(); }
         if ($fields === array('DISTINCT category')) { return array(array('category' => 'Fixture')); }
+        if ($table === 'giftr' && isset($map['enabled'])) {
+            return array_values(array_filter($this->rows[$table] ?? array(), function ($r) use ($map) { return !array_diff_assoc($map, $r); }));
+        }
         return $this->rows[$table] ?? array();
     }
-    public function query_select_value($table, $field, $map) { return count($this->rows['shop'] ?? array()); }
-    public function query_insert($t, $m, ...$args) { $this->calls[] = array('insert', $t, $m); return 501; }
-    public function query_update($t, $m, $where, ...$args) { $this->calls[] = array('update', $t, $m, $where); }
+    public function query_select_value($table, $field, $map) { if ($table === 'values_elective') { return $this->rows[$table][0]['the_value']; } return count($this->rows['shop'] ?? array()); }
+    public function query_insert($t, $m, ...$args) {
+        if ($t === 'values_elective') { $this->rows[$t] = array($m); return; }
+        if (!empty($GLOBALS['fail_insert'])) { throw new RuntimeException('fixture insert'); }
+        $this->calls[] = array('insert', $t, $m); return 501; }
+    public function query_update($t, $m, $where, ...$args) {
+        if ($t === 'values_elective') {
+            if (array_diff_assoc($where,$this->rows[$t][0])) { return 0; }
+            $this->rows[$t][0] = $m + $this->rows[$t][0];
+            return 1;
+        }
+        $this->calls[] = array('update', $t, $m, $where); }
     public function query_delete($t, $where, ...$args) { $this->calls[] = array('delete', $t, $where); }
     public function create_table(...$a) { $this->calls[] = array('create', ...$a); }
     public function drop_table_if_exists(...$a) { $this->calls[] = array('drop', ...$a); }
@@ -70,7 +82,14 @@ function collapse_1d_complexity($k, $rows) { return array_column($rows, $k); }
 function get_custom_file_base() { global $root; return $root; }
 function get_custom_base_url() { return 'https://fixture.invalid'; }
 function get_member() { return 10; }
-function is_guest() { return $GLOBALS['guest']; }
+function is_guest($id = null) { return $id === 1 || $GLOBALS['guest']; }
+function cms_srv($key) { return $GLOBALS['params']['method'] ?? 'POST'; }
+function csrf_filter_active() { return true; }
+function get_session_id() { return 'session'; }
+function get_site_salt() { return 'fixture'; }
+function generate_csrf_token() { return 'token'; }
+function form_input_hidden($name,$value) { $GLOBALS['params'][$name]=$value; return new Tempcode($name); }
+$GLOBALS['CSRF_TOKENS'] = true;
 function has_actual_page_access(...$a) { return $GLOBALS['access']; }
 function get_module_zone($n) { return 'site'; }
 function get_page_zone(...$a) { return 'adminzone'; }
@@ -91,7 +110,7 @@ function form_input_line(...$a) { return new Tempcode('line', $a); }
 function form_input_upload_multi_source(...$a) { return new Tempcode('upload', $a); }
 function form_input_integer(...$a) { return new Tempcode('integer', $a); }
 function form_input_list_entry(...$a) { return new Tempcode('entry', $a); }
-function post_param_image(...$a) { return $GLOBALS['upload']; }
+function post_param_image(...$a) { $GLOBALS['effects'][] = array('upload'); return $GLOBALS['upload']; }
 function delete_upload(...$a) { $GLOBALS['effects'][] = array('delete_upload', $a); }
 function map_table_screen($t, $p) { return new Tempcode('map', $p); }
 function do_next_manager(...$a) { return new Tempcode('manager', $a); }
@@ -120,13 +139,54 @@ foreach (array('', 'Fixture') as $category) { foreach (array(false, true) as $po
     if ($populated) { ck($t->params['GIFTS'][0]['IMAGE_URL'] !== '', 'existing image'); ck($t->params['GIFTS'][1]['IMAGE_URL'] === '', 'missing image'); ck($t->params['GIFTS'][0]['PRICE'] === '10', 'price'); }
     ck(calls('select')[0][2] === ($category === '' ? array('enabled'=>1) : array('enabled'=>1,'category'=>$category)), 'enabled/category selection');
 } }
-reset_fixture(); $GLOBALS['params']=array('gift'=>'7','username'=>'Fixture User'); $t=$shop->action_done(); ck($t->name==='FORM_SCREEN','form'); ck(count($t->params['FIELDS']->parts)===3,'three fields'); ck($t->params['URL']->params['gift']==='7','gift in post URL');
+reset_fixture(); $GLOBALS['params']=array('gift'=>'7','username'=>'Fixture User'); $GLOBALS['SITE_DB']->rows['giftr']=array(gift()); $t=$shop->action_done(); ck($t->name==='FORM_SCREEN','form'); ck(count($t->params['FIELDS']->parts)===3,'three fields'); ck(!isset($t->params['URL']->params['gift']) && count($t->params['HIDDEN']->parts)===2,'gift and quote in POST');
 foreach (array(0,1) as $anon) { foreach (array(0,10,11) as $balance) {
     reset_fixture(); $GLOBALS['params']=array('gift'=>7,'username'=>'Recipient','gift_message'=>'Fixture message','anonymous'=>$anon); $GLOBALS['points']=$balance; $GLOBALS['FORUM_DB']->rows['f_members']=array(array('id'=>11)); $GLOBALS['SITE_DB']->rows['giftr']=array(gift());
+    $shop->action_done(); $GLOBALS['params']['csrf_token']='token';
     if ($balance<10) { try {$shop->action_done2(); throw new RuntimeException('expected unaffordable');} catch(StopFixture $e) {ck($e->getMessage()==='CANT_AFFORD','unaffordable');} ck(effects('charge')===array(),'no charge'); ck(calls('insert')===array(),'no gift'); ck(effects('notify')===array(),'no notification'); }
     else { $t=$shop->action_done2(); ck($t->name==='redirect','purchase redirect'); ck(count(effects('charge'))===1,'charge count'); ck(effects('charge')[0][1][1]===10,'charge amount'); $row=calls('insert')[0][2]; ck($row['to_member_id']===11 && $row['from_member_id']===10,'member mapping'); ck($row['gift_message']==='Fixture message' && $row['is_anonymous']===$anon,'message/anonymous'); $n=effects('notify')[0][1]; ck($n[0]==='gift' && $n[4]===array(11),'recipient'); ck($n[5]===($anon===0 ? 10 : A_FROM_SYSTEM_UNPRIVILEGED),'notification sender'); ck(effects('message')[0][1]===($anon===0 ? 'GIFT_EXPLANATION_MAIL':'GIFT_EXPLANATION_ANONYMOUS_MAIL'),'notification wording'); }
 } }
-foreach (array(false,true) as $has_member) { reset_fixture(); $GLOBALS['params']['gift']=999; if($has_member){$GLOBALS['FORUM_DB']->rows['f_members']=array(array('id'=>11));} try{$shop->action_done2();throw new RuntimeException('expected missing');}catch(StopFixture $e){ck($e->getMessage()===($has_member?'MISSING_RESOURCE':'MEMBER_NO_EXIST'),'missing resource');} ck(effects('charge')===array() && effects('notify')===array() && calls('insert')===array(),'missing no effects'); }
+foreach (array(false,true) as $has_member) { reset_fixture(); $GLOBALS['params']=array('gift'=>999,'csrf_token'=>'token'); if($has_member){$GLOBALS['FORUM_DB']->rows['f_members']=array(array('id'=>11));} try{$shop->action_done2();throw new RuntimeException('expected missing');}catch(StopFixture $e){ck($e->getMessage()===($has_member?'MISSING_RESOURCE':'MEMBER_NO_EXIST'),'missing resource');} ck(effects('charge')===array() && effects('notify')===array() && calls('insert')===array(),'missing no effects'); }
+foreach (array('enabled'=>0,'price'=>-10,'repriced'=>11,'gift'=>9,'method'=>'GET','csrf_token'=>'','giftr_quote'=>'bad','anonymous'=>2,'recipient'=>1,'busy'=>1) as $field=>$value) {
+    reset_fixture();
+    $db=$GLOBALS['SITE_DB'];
+    $db->rows['giftr']=array(gift());
+    $GLOBALS['FORUM_DB']->rows['f_members']=array(array('id'=>11));
+    $GLOBALS['params']=array('gift'=>7,'csrf_token'=>'token','username'=>'Recipient');
+    $shop->action_done();
+    switch ($field) {
+        case 'price': case 'enabled': $db->rows['giftr'][0][$field]=$value; break;
+        case 'repriced': $db->rows['giftr'][0]['price']=$value; break;
+        case 'recipient': $GLOBALS['FORUM_DB']->rows['f_members'][0]['id']=1; break;
+        case 'busy': $db->rows['values_elective']=array(array('the_name'=>'giftr_sender_10','the_value'=>'busy_other','date_and_time'=>time())); break;
+        default: $GLOBALS['params'][$field]=$value;
+    }
+    try { $shop->action_done2(); throw new RuntimeException('accepted '.$field); } catch (StopFixture $e) {}
+    ck(!effects('charge') && !effects('notify') && !calls('insert'), 'no side effects '.$field);
+}
+foreach (array(false,true) as $fail) {
+    reset_fixture();
+    $GLOBALS['fail_insert']=$fail;
+    $GLOBALS['SITE_DB']->rows['giftr']=array(array('price'=>0)+gift());
+    $GLOBALS['FORUM_DB']->rows['f_members']=array(array('id'=>11));
+    $GLOBALS['params']=array('gift'=>7,'csrf_token'=>'token','username'=>'Recipient');
+    $shop->action_done();
+    try { $shop->action_done2(); ck(!$fail,'gift insert'); }
+    catch (RuntimeException $e) { ck($fail && $e->getMessage()==='fixture insert','simulated failure'); }
+    try { $shop->action_done2(); throw new RuntimeException('replay'); } catch (StopFixture $e) {}
+    ck(count(effects('charge'))===($fail?0:1) && count(effects('notify'))===($fail?0:1),'free gift or failed insert');
+    ck(strpos($GLOBALS['SITE_DB']->rows['values_elective'][0]['the_value'],'busy_')!==0,'claim released');
+    $GLOBALS['fail_insert']=false;
+}
+foreach (array('-1','1.5','1e3','','2147483648') as $invalid) {
+    foreach (array('add_actualisation','edit_actualisation') as $method) {
+        reset_fixture();
+        $GLOBALS['params']=array('name'=>'Fixture','category'=>'Test','price'=>$invalid);
+        try { $admin->$method('7'); throw new RuntimeException('accepted invalid price'); }
+        catch (StopFixture $e) { ck($e->getMessage()==='GIFTR_INVALID_PRICE','price warning'); }
+        ck(!effects('upload') && !effects('delete_upload') && !calls('insert') && !calls('update'),'reject before upload and write');
+    }
+}
 foreach (array('guest','denied','self','other') as $mode) { reset_fixture(); $GLOBALS['guest']=$mode==='guest'; $GLOBALS['access']=$mode!=='denied'; ck(count($member->run($mode==='self'?10:11))===($mode==='other'?1:0),'profile link '.$mode); }
 reset_fixture(); ck(count($member->get_sections(11))===1,'empty profile wrapper');
 foreach(array(0,1) as $anon){reset_fixture();$GLOBALS['SITE_DB']->rows['members_gifts']=array(array('gift_id'=>7,'is_anonymous'=>$anon,'from_member_id'=>10),array('gift_id'=>999,'is_anonymous'=>0,'from_member_id'=>10));$GLOBALS['SITE_DB']->rows['giftr']=array(gift());$t=$member->get_sections(11)[0];ck(count($t->params['GIFTS'])===2,'profile rows');ck($t->params['GIFTS'][0]['GIFT_EXPLANATION']->name===($anon===0?'GIFT_EXPLANATION':'GIFT_EXPLANATION_ANONYMOUS'),'profile explanation');ck($t->params['GIFTS'][0]['IMAGE_URL']!=='','profile image');}
