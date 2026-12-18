@@ -39,6 +39,7 @@ return (function () {
             array('message' => '', 'equation' => '', 'Value' => ''),
             array('message' => 'Result xxx', 'equation' => 'this.Value/2', 'Value' => 'Value', 'cache' => '0'),
             array('message' => 'Result xxx', 'equation' => 'this.Value/2', 'Value' => 'Value', 'CACHE' => '0'),
+            array('message' => "Owner's \"total\" & <label> xxx\nCafé \\ &lt; </script>", 'equation' => "Math.pow(this.Value,2)\n / 2 /* 'quoted' \"text\" & </script> */", 'Value' => 'Value'),
         );
         $ids = array();
         foreach ($cases as $i => $map) {
@@ -49,12 +50,13 @@ return (function () {
             $check($normalise($strict_html) === $normalise($html), 'strict_direct_native_match_' . $i);
             $check(strpos($html, '<form ') === 0 && substr($html, -8) === "</form>\n", 'form_' . $i);
             $equation = str_replace('math.', 'Math.', strtolower($map['equation']));
-            $check(strpos($html, "var equation='" . $equation . "';") !== false, 'equation_' . $i);
+            $check(strpos($html, 'data-equation="' . escape_html($equation) . '"') !== false, 'equation_' . $i);
+            $check(strpos($html, 'data-message="' . escape_html($map['message']) . '"') !== false, 'message_' . $i);
             $check(strpos($html, 'value="Calculate"') !== false && strpos($html, 'check_form(this.form)') !== false, 'validation_button_' . $i);
-            preg_match('/function calculate_sum_([a-z0-9_]+)\(elements\)/', $html, $m);
+            preg_match('/function calculate_sum_([a-z0-9_]+)\(elements, equation\)/', $html, $m);
             $check(isset($m[1]), 'function_' . $i);
             $ids[] = $m[1];
-            $check(strpos($html, 'calculate_sum_' . $m[1] . '(this.form.elements)') !== false, 'onclick_function_' . $i);
+            $check(strpos($html, 'calculate_sum_' . $m[1] . "(this.form.elements, this.getAttribute('data-equation'))") !== false, 'onclick_function_' . $i);
             $fields = 0;
             foreach ($map as $key => $label) {
                 $key = strtolower($key);

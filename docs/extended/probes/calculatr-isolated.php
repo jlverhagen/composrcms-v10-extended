@@ -31,15 +31,26 @@ $cases=array(
  array('message'=>'Result xxx','equation'=>'this.Value/2','Value'=>'Value','block'=>'main_calculator','cache'=>'1'),
  array('message'=>'Result xxx','equation'=>'this.Value/2','Value'=>'Value','BLOCK'=>'main_calculator','CACHE'=>'1'),
 );
+if($mode!=='baseline'){
+ $cases[]=array('message' => "Owner's \"total\" & <label> xxx\nCafé \\ &lt; </script>", 'equation' => "Math.pow(this.Value,2)\n / 2 /* 'quoted' \"text\" & </script> */", 'Value' => 'Value');
+}
 $ids=array();
 foreach($cases as $index=>$map){
  $html=render_calculator($root,$map);
  check(strpos($html,'<form ')===0 && substr($html,-8)==="</form>\n",'form wrapper');
- check(strpos($html,"var equation='".str_replace('math.','Math.',strtolower($map['equation']))."';")!==false,'equation casing');
+ if($mode==='baseline'){
+  check(strpos($html,"var equation='".str_replace('math.','Math.',strtolower($map['equation']))."';")!==false,'equation casing');
+ }else{
+  $equation=str_replace('math.','Math.',strtolower($map['equation']));
+  check(strpos($html,'data-equation="'.escape_html($equation).'"')!==false,'escaped equation');
+  check(strpos($html,'data-message="'.escape_html($map['message']).'"')!==false,'escaped message');
+  check(substr_count($html,'</script>')===1,'one script boundary');
+  check(strpos($html,"this.getAttribute('data-message').replace(")!==false,'message read as data');
+ }
  check(strpos($html,'value="Calculate"')!==false && strpos($html,'check_form(this.form)')!==false,'button validation');
- preg_match('/function calculate_sum_([a-z0-9_]+)\\(elements\\)/',$html,$match);
+ preg_match('/function calculate_sum_([a-z0-9_]+)\\(elements(?:, equation)?\\)/',$html,$match);
  check(isset($match[1]),'unique function name');$ids[]=$match[1];
- check(strpos($html,"calculate_sum_".$match[1]."(this.form.elements)")!==false,'matching onclick function');
+ check(strpos($html,"calculate_sum_".$match[1].($mode==='baseline'?"(this.form.elements)":"(this.form.elements, this.getAttribute('data-equation'))"))!==false,'matching onclick function');
  $fields=0;
  foreach($map as $key=>$value){
   $key=strtolower($key);if(in_array($key,array('message','equation','block','cache'))){continue;}$fields++;

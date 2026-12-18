@@ -38,20 +38,22 @@ foreach ($map as $key => $val) {
 $uniqid = str_replace('.', '_', uniqid('', true));
 echo '
     <script>
-        function calculate_sum_' . $uniqid . '(elements)
+        function calculate_sum_' . $uniqid . '(elements, equation)
         {
-            var equation=\'' . $equation . '\';
             for (var i=0;i<elements.length;i++)
             {
                 if (elements[i].name!=\'\')
                     this[elements[i].name]=elements[i].value;
             }
+            // Equations remain executable JavaScript supplied by trusted block authors.
             window.eval(\'var ret=\'+equation);
             return Math.round(ret);
         }
     </script>
     <p class="proceed_button">
-        <input onclick="if (check_form(this.form)) window.fauxmodal_alert(\'' . $message . '\'.replace(\'xxx\',calculate_sum_' . $uniqid . '(this.form.elements))); return false;" class="buttons__calculate button_screen_item" type="submit" value="Calculate" />
+        <input data-message="' . escape_html($message) . '" data-equation="' . escape_html($equation) . '"
+            onclick="if (check_form(this.form)) window.fauxmodal_alert(this.getAttribute(\'data-message\').replace(\'xxx\',calculate_sum_' . $uniqid . '(this.form.elements, this.getAttribute(\'data-equation\')))); return false;"
+            class="buttons__calculate button_screen_item" type="submit" value="Calculate" />
     </p>
 </form>
 ';
