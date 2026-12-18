@@ -425,10 +425,17 @@ class Browser
      */
     public function __toString()
     {
-        return "<strong>Browser Name:</strong>{$this->getBrowser()}<br/>\n" .
-               "<strong>Browser Version:</strong>{$this->getVersion()}<br/>\n" .
-               "<strong>Browser User Agent String:</strong>{$this->getUserAgent()}<br/>\n" .
-               "<strong>Platform:</strong>{$this->getPlatform()}<br/>";
+        // Only the labels and line breaks are markup. Keep the parser's raw values intact.
+        $charset = function_exists('get_charset') ? get_charset() : 'UTF-8';
+        $name = htmlspecialchars((string) $this->getBrowser(), ENT_QUOTES | ENT_SUBSTITUTE, $charset);
+        $version = htmlspecialchars((string) $this->getVersion(), ENT_QUOTES | ENT_SUBSTITUTE, $charset);
+        $agent = htmlspecialchars((string) $this->getUserAgent(), ENT_QUOTES | ENT_SUBSTITUTE, $charset);
+        $platform = htmlspecialchars((string) $this->getPlatform(), ENT_QUOTES | ENT_SUBSTITUTE, $charset);
+
+        return "<strong>Browser Name:</strong>{$name}<br/>\n" .
+               "<strong>Browser Version:</strong>{$version}<br/>\n" .
+               "<strong>Browser User Agent String:</strong>{$agent}<br/>\n" .
+               "<strong>Platform:</strong>{$platform}<br/>";
     }
 
     /**

@@ -58,6 +58,30 @@ $b->setAol(true);$b->setAolVersion('9.0!');check($b->isAol() && $b->getAolVersio
 $b->setPlatform('Linux');$b->setBrowser('Fixture');check($b->getPlatform()==='Linux' && $b->getBrowser()==='Fixture','metadata setters');
 $b->reset();check(!$b->isAol() && $b->getBrowser()==='unknown','reset state');
 $b->setUserAgent('Chrome/15.0 chromeframe');check($b->isChromeFrame(),'chrome frame');
+// Exercise the HTML-only boundary with inert text, including entity-like input.
+if ($mode !== 'baseline') {
+    $agent = "Fixture <sample> & \"quoted\" 'single' &lt; Café";
+    $_SERVER['HTTP_USER_AGENT'] = $agent;
+    $summary = new Browser();
+    $summary->setBrowser('Example & Co');
+    $summary->setVersion('12.3');
+    $summary->setPlatform('<Example>');
+    $expected = "<strong>Browser Name:</strong>Example &amp; Co<br/>\n" .
+                "<strong>Browser Version:</strong>12.3<br/>\n" .
+                "<strong>Browser User Agent String:</strong>Fixture &lt;sample&gt; &amp; &quot;quoted&quot; &#039;single&#039; &amp;lt; Café<br/>\n" .
+                "<strong>Platform:</strong>&lt;Example&gt;<br/>";
+    check((string)$summary === $expected, 'summary markup and escaped request header');
+    check((string)$summary === $expected, 'repeat rendering is stable');
+    check($summary->getUserAgent() === $agent && $summary->getBrowser() === 'Example & Co' &&
+          $summary->getPlatform() === '<Example>' && $summary->getVersion() === '12.3', 'unchanged parser fields');
+    $custom = new class('Fixture') extends Browser {
+        public function getVersion() { return 'version <one> & two'; }
+    };
+    check(strpos((string)$custom, 'version &lt;one&gt; &amp; two') !== false, 'custom version escaped');
+    $summary->setUserAgent("before\xFF<after>");
+    check(strpos((string)$summary, "before\xEF\xBF\xBD&lt;after&gt;") !== false, 'malformed UTF-8 substitution');
+    unset($_SERVER['HTTP_USER_AGENT']);
+}
 $boundaries=array('BlackBerry','Googlebot','msnbot','Slurp','W3C-checklink','W3C_Validator','MSIE','MSPIE','Pocket','Chrome','WebTV','NetPositive','Galeon','Konqueror','iCab','Phoenix','Firebird','Amaya','Mozilla/4.0 AOL','Microsoft Internet Explorer','Safari','iPhone','iPad','iPod','Android','Firefox','Opera');
 foreach($boundaries as $ua) {
  try { $b=new Browser($ua); check(is_string($b->getBrowser()) && is_string($b->getVersion()),'partial agent '.$ua); }
