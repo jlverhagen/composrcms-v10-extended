@@ -765,6 +765,12 @@
 			//  Current indeed
 			_.i = 0;
 
+			if (!len) return _;
+			if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				o.speed = 0;
+				o.delay = false;
+			}
+
 			//  Set the main element
 			var cssob = {width: _.max[0], overflow: 'hidden'};
 			if (o.balanceheight) cssob.height = li.first().outerHeight();
@@ -774,33 +780,39 @@
 			ul.css({position: 'relative', left: 0, width: (len * 100) + '%'});
 			li.css({'float': 'left', width: (100 / len) + '%'});
 
-			//  Autoslide
-			setTimeout(function() {
-				if (o.delay | 0) {
-					_.play();
+			if (len < 2) {
+				if (o.fluid) el.css('width', '100%');
+				return _;
+			}
 
-					if (o.pause) {
-						el.on('mouseover mouseout', function(e) {
-							_.stop();
-							e.type == 'mouseout' && _.play();
-						});
-					};
-				};
-			}, o.init | 0);
+			// Pause while hovered. Keyboard focus or manual navigation stops autoplay.
+			if (o.delay > 0) {
+				if (o.pause) {
+					el.on('mouseenter', function() {
+						_.hovered = true;
+						clearInterval(_.t);
+					}).on('mouseleave', function() {
+						_.hovered = false;
+						if (!_.stopped) _.play();
+					});
+				}
+				el.on('focusin', _.stop);
+				_.startTimer = setTimeout(function() {
+					if (!_.stopped) _.play();
+				}, o.init | 0);
+			}
 
-			//  Keypresses
+			// Do not intercept keys from forms, media, links or other sliders.
 			if (o.keys) {
-				$(document).keydown(function(e) {
-					var key = e.which;
-
-					if (key == 37)
-						_.prev(); // Left
-					else if (key == 39)
-						_.next(); // Right
-					else if (key == 27)
-						_.stop(); // Esc
+				el.attr('tabindex', '0').on('keydown', function(e) {
+					if (e.target !== this || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+					if (e.which == 37) _.prev();
+					else if (e.which == 39) _.next();
+					else if (e.which == 27) _.stop();
+					else return;
+					e.preventDefault();
 				});
-			};
+			}
 
 			//  Dot pagination
 			o.dots && nav('dot');
@@ -868,6 +880,9 @@
 
 		//  Autoplay functionality
 		_.play = function() {
+			clearInterval(_.t);
+			_.stopped = false;
+			if (_.hovered || _.li.length < 2 || !(_.o.delay > 0)) return;
 			_.t = setInterval(function() {
 				_.to(_.i + 1);
 			}, _.o.delay | 0);
@@ -875,6 +890,8 @@
 
 		//  Stop autoplay
 		_.stop = function() {
+			_.stopped = true;
+			clearTimeout(_.startTimer);
 			_.t = clearInterval(_.t);
 			return _;
 		};

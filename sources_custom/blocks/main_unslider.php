@@ -87,21 +87,23 @@ class Block_main_unslider
         $slider_id = isset($map['slider_id']) ? $map['slider_id'] : 'unslider';
 
         $bgcolor = isset($map['bgcolor']) ? str_replace('#', '', $map['bgcolor']) : '';
-        $bgcolors = array();
-        if (strpos($bgcolor, ',') === false) {
-            for ($i = 0; $i < count($pages); $i++) {
-                $bgcolors[$pages[$i]] = $bgcolor;
+        $colors = explode(',', $bgcolor);
+        $slides = array();
+        $bgcolors = array(); // Preserve the original map for existing theme overrides.
+        foreach ($pages as $i => $page) {
+            $page = trim($page);
+            if ($page === '') {
+                continue;
             }
-        } else {
-            $_bgcolors = explode(',', $bgcolor);
-            for ($i = 0; $i < count($pages); $i++) {
-                $bgcolors[$pages[$i]] = isset($_bgcolors[$i]) ? $_bgcolors[$i] : '';
-            }
+            $color = trim((count($colors) === 1) ? $bgcolor : ($colors[$i] ?? ''));
+            $slides[] = array('SLIDE_PAGE' => $page, 'SLIDE_COLOR' => $color);
+            $bgcolors[$page] = $color;
         }
 
         return do_template('BLOCK_MAIN_UNSLIDER', array(
             '_GUID' => 'ae60f714ef84227c0cb958b65f7a253c',
             'PAGES' => $pages,
+            'SLIDES' => $slides,
             'WIDTH' => $width,
             'HEIGHT' => $height,
             'FLUID' => (substr($width, -1) == '%') || ($width == ''),

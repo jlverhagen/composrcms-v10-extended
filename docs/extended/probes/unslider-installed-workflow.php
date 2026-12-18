@@ -22,12 +22,12 @@ try {
     }
     slider_check(str_contains($html, 'youtube.com/embed/I14b-C67EXY') && str_contains($html, '4553277701_32fefab169_b_d.jpg'), 'media markup');
     slider_check(isset($GLOBALS['CSSS']['unslider'], $GLOBALS['JAVASCRIPTS']['jquery'], $GLOBALS['JAVASCRIPTS']['unslider']), 'assets');
-    foreach (['class="unslider responsive"', 'fluid: true', 'dots: true', 'delay: 3000', 'speed: 500'] as $token) {
+    foreach (['class="unslider responsive"', 'fluid: true', 'dots: true', 'keys: false', 'delay: 3000', 'speed: 500'] as $token) {
         slider_check(str_contains($html, $token), $token);
     }
     $fixed = slider_render(['pages'=>'slide3,slide1', 'width'=>'640', 'height'=>'240',
-        'bgcolor'=>'#123456,#654321', 'buttons'=>'0', 'delay'=>'0', 'speed'=>'210', 'slider_id'=>'sample_two']);
-    foreach (['width: 640px','height: 240px','id="sample_two"','#123456','#654321','fluid: false','dots: false','delay: false','speed: 210','balanceheight: false'] as $token) {
+        'bgcolor'=>'#123456,#654321', 'buttons'=>'0','keypresses'=>'1', 'delay'=>'0', 'speed'=>'210', 'slider_id'=>'sample_two']);
+    foreach (['width: 640px','height: 240px','id="sample_two"','#123456','#654321','fluid: false','dots: false','keys: true','delay: false','speed: 210','balanceheight: false'] as $token) {
         slider_check(str_contains($fixed, $token), $token);
     }
     slider_check(substr_count($fixed, '<li ') === 2 && strpos($fixed, 'shop.jpg') !== false &&

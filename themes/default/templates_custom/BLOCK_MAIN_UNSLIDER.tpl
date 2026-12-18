@@ -4,9 +4,9 @@
 {+START,IF_NON_EMPTY,{WIDTH}}<div style="width: {WIDTH*}">{+END}
 	<div id="{SLIDER_ID*}" class="unslider{+START,IF_EMPTY,{WIDTH}{HEIGHT}} responsive{+END}"{+START,IF_NON_EMPTY,{HEIGHT}} style="height: {HEIGHT*}"{+END}>
 		<ul>
-			{+START,LOOP,BGCOLORS}
-				<li{+START,IF_NON_EMPTY,{_loop_var}} style="background-color: #{_loop_var%}"{+END}>
-					{$TRIM,{$LOAD_PAGE,_unslider_{_loop_key}}}
+			{+START,LOOP,SLIDES}
+				<li{+START,IF_NON_EMPTY,{SLIDE_COLOR}} style="background-color: #{SLIDE_COLOR%}"{+END}>
+					{$TRIM,{$LOAD_PAGE,_unslider_{SLIDE_PAGE}}}
 				</li>
 			{+END}
 		</ul>
@@ -14,19 +14,25 @@
 {+START,IF_NON_EMPTY,{WIDTH}}</div>{+END}
 
 <script>// <![CDATA[
-	add_event_listener_abstract(window,'load',function() {
-		var sliders=$('#{SLIDER_ID;/}');
-		sliders.unslider({
-			fluid: {$?,{FLUID},true,false},
-			dots: {$?,{BUTTONS},true,false},
-			delay: {$?,{$IS_EMPTY,{DELAY}},false,{DELAY%}},
-			{+START,IF_NON_EMPTY,{HEIGHT}}balanceheight: false,{+END}
-			speed: {SPEED%}
+	(function (script) {
+		var container=script && script.previousElementSibling;
+		if (!container) return;
+		var slider={+START,IF_NON_EMPTY,{WIDTH}}container.firstElementChild{+END}{+START,IF_EMPTY,{WIDTH}}container{+END};
+		if (!slider) return;
+		add_event_listener_abstract(window,'load',function() {
+			var base=slider.id || 'unslider', suffix=2;
+			if (!slider.id) slider.id=base;
+			while (document.getElementById(slider.id) && document.getElementById(slider.id)!==slider) {
+				slider.id=base+'-'+suffix++;
+			}
+			$(slider).unslider({
+				fluid: {$?,{FLUID},true,false},
+				dots: {$?,{BUTTONS},true,false},
+				keys: {$?,{KEYPRESSES},true,false},
+				delay: {$?,{$IS_EMPTY,{DELAY}},false,{DELAY%}},
+				{+START,IF_NON_EMPTY,{HEIGHT}}balanceheight: false,{+END}
+				speed: {SPEED%}
+			});
 		});
-		sliders.on('swipeleft', function(e) {
-		    sliders.prev();
-		}).on('swiperight', function(e) {
-		    sliders.next();
-		});
-	});
+	})(document.currentScript);
 //]]></script>
