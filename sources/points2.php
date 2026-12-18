@@ -66,12 +66,8 @@ function system_gift_transfer($reason, $amount, $member_id, $include_in_log = tr
     $GLOBALS['FORUM_DRIVER']->set_custom_field($member_id, 'points_gained_given', $new);
 
     global $TOTAL_POINTS_CACHE, $POINT_INFO_CACHE;
-    if (array_key_exists($member_id, $TOTAL_POINTS_CACHE)) {
-        $TOTAL_POINTS_CACHE[$member_id] += $amount;
-    }
-    if ((array_key_exists($member_id, $POINT_INFO_CACHE)) && (array_key_exists('points_gained_given', $POINT_INFO_CACHE[$member_id]))) {
-        $POINT_INFO_CACHE[$member_id]['points_gained_given'] += $amount;
-    }
+    unset($TOTAL_POINTS_CACHE[$member_id]);
+    $POINT_INFO_CACHE[$member_id]['points_gained_given'] = intval($new);
 
     if (get_forum_type() == 'cns') {
         require_code('cns_posts_action');
@@ -141,15 +137,10 @@ function give_points($amount, $recipient_id, $sender_id, $reason, $anonymous = f
     }
 
     global $TOTAL_POINTS_CACHE, $POINT_INFO_CACHE;
-    if (array_key_exists($recipient_id, $TOTAL_POINTS_CACHE)) {
-        $TOTAL_POINTS_CACHE[$recipient_id] = $recipient_points_given_new;
-    }
-    if ((array_key_exists($recipient_id, $POINT_INFO_CACHE)) && (array_key_exists('points_gained_given', $POINT_INFO_CACHE[$recipient_id]))) {
-        $POINT_INFO_CACHE[$recipient_id]['points_gained_given'] = $recipient_points_given_new;
-    }
-    if ((array_key_exists($sender_id, $POINT_INFO_CACHE)) && (array_key_exists('gift_points_used', $POINT_INFO_CACHE[$sender_id]))) {
-        $POINT_INFO_CACHE[$sender_id]['gift_points_used'] = $sender_gift_points_used_new;
-    }
+    // A gift changes only one component of the recipient's total.
+    unset($TOTAL_POINTS_CACHE[$recipient_id]);
+    $POINT_INFO_CACHE[$recipient_id]['points_gained_given'] = $recipient_points_given_new;
+    $POINT_INFO_CACHE[$sender_id]['gift_points_used'] = $sender_gift_points_used_new;
 
     if (get_forum_type() == 'cns') {
         require_code('cns_posts_action');
@@ -184,13 +175,10 @@ function charge_member($member_id, $amount, $reason)
     $GLOBALS['FORUM_DRIVER']->set_custom_field($member_id, 'points_used', strval($new));
     add_to_charge_log($member_id, $amount, $reason);
 
-    global $TOTAL_POINTS_CACHE, $POINT_INFO_CACHE;
-    if (array_key_exists($member_id, $TOTAL_POINTS_CACHE)) {
-        $TOTAL_POINTS_CACHE[$member_id] -= $amount;
-    }
-    if ((array_key_exists($member_id, $POINT_INFO_CACHE)) && (array_key_exists('points_used', $POINT_INFO_CACHE[$member_id]))) {
-        $POINT_INFO_CACHE[$member_id]['points_used'] += $amount;
-    }
+    // available_points subtracts spending from gross earnings exactly once.
+    global $POINTS_USED_CACHE, $POINT_INFO_CACHE;
+    $POINTS_USED_CACHE[$member_id] = $new;
+    $POINT_INFO_CACHE[$member_id]['points_used'] = $new;
 }
 
 /**
@@ -232,11 +220,16 @@ function reverse_point_gift_transaction($id)
     $recipient_id = $myrow['gift_to'];
 
     $GLOBALS['SITE_DB']->query_delete('gifts', array('id' => $id), '', 1);
+    global $TOTAL_POINTS_CACHE, $POINT_INFO_CACHE;
     if (!is_guest($sender_id)) {
         $_sender_gift_points_used = point_info($sender_id);
         $sender_gift_points_used = array_key_exists('gift_points_used', $_sender_gift_points_used) ? $_sender_gift_points_used['gift_points_used'] : 0;
         $GLOBALS['FORUM_DRIVER']->set_custom_field($sender_id, 'gift_points_used', strval($sender_gift_points_used - $amount));
+        $POINT_INFO_CACHE[$sender_id]['gift_points_used'] = $sender_gift_points_used - $amount;
     }
     $recipient_point_info = point_info($recipient_id);
-    $GLOBALS['FORUM_DRIVER']->set_custom_field($recipient_id, 'points_gained_given', strval((array_key_exists('points_gained_given', $recipient_point_info) ? $recipient_point_info['points_gained_given'] : 0) - $amount));
+    $new = (isset($recipient_point_info['points_gained_given']) ? $recipient_point_info['points_gained_given'] : 0) - $amount;
+    $GLOBALS['FORUM_DRIVER']->set_custom_field($recipient_id, 'points_gained_given', strval($new));
+    $POINT_INFO_CACHE[$recipient_id]['points_gained_given'] = $new;
+    unset($TOTAL_POINTS_CACHE[$recipient_id]);
 }
