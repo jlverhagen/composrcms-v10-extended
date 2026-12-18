@@ -1,0 +1,40 @@
+# Consolidated signed package replay
+
+December 18, 2026 (Central)
+
+[Core alpha.37](https://github.com/jlverhagen/composrcms-v10-extended/releases/tag/2026.12.1-alpha.37) was built from [2d3426e1](https://github.com/jlverhagen/composrcms-v10-extended/commit/2d3426e1aa2cb05af26c46728b271183cb908d56). All five SHA256SUMS entries passed. The package verifier passed with PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13. It found 6,266 Core payload files and 6,265 upgrader and integrity entries.
+
+The [Hub build](https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/50408345905) targets [857b41a0](https://github.com/jlverhagen/composrcms-v10-extended/commit/857b41a0e953bdaaf9ef6d0a1a1114a5399a3315). Its only changes from the Core release tree are the non-bundled Mentorr override and its regression probe. The first review run exposed stale cached totals. The override now invalidates both recipients' totals and caches the field actually written. The unchanged Core parity test and updated cache checks passed 1,176 assertions per PHP version. The Hub tests retain the original nine historical avatar failures with the previous probe and exercise 60 current Unslider initializers. Six combinations with empty page lists produce no script.
+
+Use Core alpha.37 before the updated Group Avatars addon for the tooltip permission check. Review Group Points one-off amounts before the first daily run. Each eligible existing member can receive the configured permanent gift once per group.
+
+## Signed distribution
+
+The first publication attempt hit an intermittent PHP 8.3 Password Censor round-trip failure and two stalled GitHub checkouts. The full retry passed on the same commit without changes to those tests. The [alpha.128 prerelease](https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/tag/addons-2026.12.1-alpha.128) contains 101 reviewed TARs. All 104 SHA256SUMS entries matched. Comparing member files other than addon.inf with alpha.117 identified 14 changed addons and 87 unchanged ones. The release catalogue.json remains an unsigned build candidate.
+
+The GitHub and mirror pilots both approved 101 entries. The released Core verifier checked both signatures with the pre-existing public key on all four PHP versions. Both maps of addon IDs to SHA-256 matched the downloaded archives. Installation used these verified GitHub pilot archives.
+
+Two canonical downloads timed out on separate attempts (Related Members and User Simple CSV Sync). Both individual retries matched their archived bytes. The same locked publisher with temporary curl stall retries completed. A normal service rerun succeeded with both pilots and the canonical snapshot unchanged. [GitHub renewal](https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/50410877055) advanced both Hub branches to [f720a54f](https://github.com/jlverhagen/composrcms-v10-extended-hub/commit/f720a54fcf7d2c184dbcedb2580d5755e7131604). Core verified the published canonical signature on all four PHP versions. The canonical selection, release pin and all 101 digests matched. All eight installation TARs matched the final canonical archives byte for byte.
+
+| File | SHA-256 |
+|---|---|
+| addons.json | `a28fbf4bf2e4660ebdb5f8018bef1d2f12451ce59d7a4c322e84f7eea8912209` |
+| show_group_avatars-10.x.tar | `0f18db1c6a7387d06d6b2772cf7c0f1a0d66b00cf940287c6a8d01c3459a89aa` |
+| unslider-10.x.tar | `04d7d5e41cde25bcb485aa6809d847caab4fdfd98b4fe3802e06b02c0478ed3f` |
+
+## Private installation
+
+Eight disposable copies used the full alpha.37 upgrader file payload over stopped alpha.30 role fixtures. This exercises released runtime files and installed addons. It does not test interactive upgrades or database migrations. Each site used a private MariaDB socket, network-isolated FPM and database processes, disabled mail and disabled cron. The [avatar driver](probes/avatars-206-installed.py) compared the shipped member_tooltip.php with the reviewed source instead of overwriting it. The [Unslider driver](probes/unslider-package.py) and role checks used the installed assets. No shared CMS installation, account or scheduler changes.
+
+| PHP | Avatar requests | 200-row render | Unslider install and stock | Unslider access and cache |
+|---|---:|---:|---:|---:|
+| 8.2.36 | 16 | 15.07 ms | 2 | 9 |
+| 8.3.37 | 16 | 14.53 ms | 2 | 9 |
+| 8.4.28 | 16 | 14.47 ms | 2 | 9 |
+| 8.5.13 | 16 | 13.19 ms | 2 | 9 |
+
+[Group Avatars](group-avatars-acceptance-206.md) matched both installed files. Each single timing covers a requested limit of 500 with 205 synthetic members. The page and live dispatcher returned the two expected members, denied access after revocation and restored both cards when allowed. Chrome on the PHP 8.5 bridge showed the correct member on hover, keyboard focus and target switching. Escape, blur and pointer departure left no stale card.
+
+[Unslider](unslider-229.md) matched all 17 installed files per copy. All six stock slides rendered. Role, zone, draft, grant, revocation and cache checks passed. The local browser fixture used the installed JS and CSS with the fixture's CSS substitutions. Chrome passed nine synthetic media and gesture checks with reduced motion and nine with motion enabled. Physical touchscreen testing remains open for #229. No remote media or external avatar requests were needed.
+
+Both browser bridges exited successfully. All eight CMS error logs retained their 17-byte headers and no test sockets, PID files or port 18884 listener remained. The stopped copies were retained.
