@@ -38,3 +38,22 @@ Eight disposable copies used the full alpha.37 upgrader file payload over stoppe
 [Unslider](unslider-229.md) matched all 17 installed files per copy. All six stock slides rendered. Role, zone, draft, grant, revocation and cache checks passed. The local browser fixture used the installed JS and CSS with the fixture's CSS substitutions. Chrome passed nine synthetic media and gesture checks with reduced motion and nine with motion enabled. Physical touchscreen testing remains open for #229. No remote media or external avatar requests were needed.
 
 Both browser bridges exited successfully. All eight CMS error logs retained their 17-byte headers and no test sockets, PID files or port 18884 listener remained. The stopped copies were retained.
+
+## Shared site after the operator upgrade
+
+December 18, 2026 Central. The operator installed alpha.37 and cleared caches. The dashboard showed alpha.37 and no newer release. The signed-in homepage showed the special access notice. The anonymous homepage returned HTTP 200 with the maintenance notice and the closure setting was enabled. The read-only Extended repositories page verified 101 entries for each pilot. CMS, PHP and web error logs showed no new entries during the upgrade and checks.
+
+The 6,265 upgrader paths reconcile to 5,468 exact matches, seven .htaccess files differing only in line endings and 790 absent files listed by omitted optional addons. None of those omitted registries was registered in the site's addon table. The Core tooltip hook matched alpha.37.
+
+The following comparison covers payload files other than addon.inf for addon IDs in the reviewed catalogue. It does not use the generic version 10 label as proof of an update.
+
+| Installed state | Count | Details |
+|---|---:|---|
+| Matches alpha.128 | 53 | All expected payload files matched |
+| Matches alpha.117 with changes available | 10 | browser_detect, calculatr, disastr, downloads_carousel, extended_media_rendering, giftr, google_search, group_points, mentorr, show_group_avatars |
+| Differs from both sets | 6 | charity_banners, comcode_html_whitelist, data_mappr, external_db_login, nusearch, pointstore_to_main |
+| Unregistered | 32 | Includes unslider |
+
+Preserve differing files and disabled hooks pending review. The older Extended Media Rendering installation still has the CNN renderer. Plan explicit retirement of obsolete files when updating. The two configured one-off groups had no current qualifying memberships at inspection. One group had no primary or secondary membership rows and the other group no longer existed. No awards were run. Recheck before enabling updated Group Points because membership may change.
+
+No shared addon installation, edits, scheduler changes or cleanup were performed. Signed #206 and #229 acceptance above remains specific to the disposable installations.
