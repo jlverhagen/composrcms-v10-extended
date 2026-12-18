@@ -30,3 +30,24 @@ Use a fresh, isolated installation with outbound connections, mail and cron disa
 5. Check that `6.5rem`, `12em` and `#fa09` survive. A second declaration after a dimension should cause that dimension to fall back to automatic sizing. Invalid colours should leave that slide's background unspecified.
 
 On December 17, 2026, the isolated and Tempcode probes passed 457 and 666 assertions respectively on each of PHP 8.2–8.5. The separate synthetic installation matrix passed nine requests per version. The updated addon files were staged directly on the test copies. This did not exercise signed-package installation or a reverse proxy cache.
+
+## December 18, 2026 - native playback and packaged installation
+
+Core ba6c43a9e963b042149667a0df1fffe35353b4f1. The December 17 changes above were retested from local addon packages. No release, shared scheduler, live page or user content changed.
+
+### Native players
+
+Starting native audio or video in the visible slide stops automatic progression. Use Play to restart the slideshow explicitly. Inactive slides and destruction pause native players. Returning to a slide does not restart its player. Player controls are excluded from the gesture recognizer and cancelled touches release tracking. In browsers supporting CSS :has(), slides with players reserve 54 pixels for the pagination row when dots are enabled. Cross-origin iframe playback is outside this control. Site-authored embeds are preserved.
+
+Chrome on the private loopback fixture reproduced hidden playback and pagination overlap before the fix. The final fixture passed all nine checks in both the browser's reduced-motion setting and a test-only motion-enabled mode. It uses a canvas video stream, muted Web Audio and synthetic DOM touch events. It checks control clearance, playback, slide retention, hidden and returning media, a seek gesture, cancellation, horizontal navigation and destruction. A preliminary fixed-delay check observed the swipe before the animation frame delivered the event. The final test waits for the event with a timeout. This is not physical touchscreen evidence.
+
+To replay, run [the loopback server](probes/unslider-loopback.py) with Python 3.11, the staged Core root and an unused stop-file path. Open the root on localhost port 18884, run the checks, then reload with #motion and repeat. The [fixture](probes/unslider-media.html) uses the bundled jQuery, plugin and a local CSS adaptation for box sizing and direction. The server allows four fixed paths, has no external media dependencies, and stops on creation of the stop file or after ten minutes.
+
+### Installation and CMS
+
+- PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 each passed 457 isolated and 666 Tempcode assertions (4,492 total). Feed the isolated render_cases array to the Tempcode probe.
+- Four local Hub TAR builds matched SHA-256 `02da1fee85217837ca4735f76c5cd98d4b2e055eef58b57afd328d4ab5429c2b`. Four fresh private installations compared all 17 payload files byte for byte. Each installation rendered all six stock Comcode slides with the bundled backgrounds and no remote embeds. A pilot counted nested list items. The final check counts the direct slide children with XPath.
+- Use [the package driver](probes/unslider-package.py) and [its fixture](probes/unslider-package.php) only on disposable FPM copies matching the guards. Stage out82 through out85 under the build directory. Supply the copy directory, two-digit PHP version and Core root. Keep networking, outbound mail and scheduler disabled and use a private database socket.
+- Eight install and sample requests plus the 36 role, zone, draft, permission change and cache requests above passed on those same installed copies. The role runner copied only its test entry point. No addon overlay. FPM logs were empty, CMS logs retained their 17-byte headers and the private databases shut down cleanly.
+
+Remaining acceptance requires physical touch hardware and the next signed catalogue. Verify the published signature, package digest and installed files, then repeat the stock slide and permission checks. On a touchscreen check vertical scrolling, a horizontal swipe in both directions, cancellation, native seeking and independent instances. No remote player API was exercised.
