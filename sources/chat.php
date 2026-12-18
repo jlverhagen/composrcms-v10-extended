@@ -418,7 +418,12 @@ function _chat_messages_script_ajax($room_id, $backlog = false, $message_id = nu
         }
         $room_row = $room_check[0];
         if (!check_chatroom_access($room_row, true)) {
-            return; // Possibly the room was closed already
+            // An empty success makes live clients keep polling after room access ends.
+            if ((!$backlog) && (get_param_string('action', 'new') == 'new')) {
+                require_code('global3');
+                set_http_status_code(403);
+            }
+            return;
         }
         $welcome = ((array_key_exists(get_member(), get_chatters_in_room($room_id))) || (!$backlog) || (get_param_integer('no_reenter_message', 0) == 1)) ? null : $room_row['c_welcome'];
     } else {
