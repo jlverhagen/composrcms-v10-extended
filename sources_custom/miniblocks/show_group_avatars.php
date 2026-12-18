@@ -17,7 +17,7 @@
     Parameters:
 
     order=date|random|username
-    param (group ID or name)
+    param (decimal group ID or unique translated name, prefer ID across languages)
     limit (default and maximum 200)
 */
 
@@ -48,10 +48,11 @@ if (addon_installed('unvalidated')) {
     $where .= ' AND m_validated=1';
 }
 if (isset($map['param'])) {
-    $filter = is_numeric($map['param']) ? array('id' => intval($map['param'])) : array($GLOBALS['FORUM_DB']->translate_field_ref('g_name') => $map['param']);
-    $groups = $GLOBALS['FORUM_DB']->query_select('f_groups', array('id', 'g_hidden'), $filter, '', 1);
-    // Match the groups module. Hidden and missing groups must look alike.
-    if (empty($groups) || (($groups[0]['g_hidden'] == 1) && !has_privilege($viewer, 'see_hidden_groups') && !in_array($groups[0]['id'], $GLOBALS['CNS_DRIVER']->get_members_groups($viewer)))) {
+    $by_id = preg_match('/^[0-9]+$/D', strval($map['param'])) === 1;
+    $filter = $by_id ? array('id' => intval($map['param'])) : array($GLOBALS['FORUM_DB']->translate_field_ref('g_name') => $map['param']);
+    $groups = $GLOBALS['FORUM_DB']->query_select('f_groups', array('id', 'g_hidden'), $filter, '', $by_id ? 1 : 2);
+    // Match the groups module. Ambiguous, hidden and missing groups must look alike.
+    if ((count($groups) !== 1) || (($groups[0]['g_hidden'] == 1) && !has_privilege($viewer, 'see_hidden_groups') && !in_array($groups[0]['id'], $GLOBALS['CNS_DRIVER']->get_members_groups($viewer)))) {
         $ret = paragraph(do_lang_tempcode('MISSING_RESOURCE'), '', 'nothing_here');
         $ret->evaluate_echo();
         return;
@@ -75,7 +76,7 @@ require_css('cns');
 
 echo '<div class="float_surrounder">';
 
-$query = 'SELECT m.id,m.m_username,m.m_avatar_url FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m WHERE ' . $where . ' ORDER BY ' . $order;
+$query = 'SELECT m.id,m.m_username,m.m_avatar_url FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m WHERE ' . $where . ' ORDER BY ' . $order . ',m.id';
 $rows = $GLOBALS['FORUM_DB']->query($query, $limit);
 foreach ($rows as $row) {
     $username = $row['m_username'];
@@ -85,7 +86,19 @@ foreach ($rows as $row) {
     $url = $GLOBALS['FORUM_DRIVER']->member_profile_url($row['id'], false, false, $username);
 
     $avatar_url = $row['m_avatar_url'];
-    if (url_is_local($avatar_url)) {
+    // Keep valid remote HTTP(S) avatars. Never hand other schemes, control
+    // characters, or ambiguous network paths to the browser.
+    if (preg_match('#[\x00-\x1f\x7f\\\\]#', $avatar_url) || (substr($avatar_url, 0, 2) === '//')) {
+        continue;
+    }
+    if (preg_match('#^https?://#i', $avatar_url)) {
+        $parts = parse_url($avatar_url);
+        if (empty($parts['host']) || isset($parts['user']) || preg_match('/\s/', $parts['host'])) {
+            continue;
+        }
+    } elseif (preg_match('#^[a-z][a-z0-9+.\-]*:#i', ltrim($avatar_url)) || !url_is_local($avatar_url)) {
+        continue;
+    } else {
         $avatar_url = get_custom_base_url() . '/' . $avatar_url;
     }
 
@@ -107,6 +120,11 @@ if (!empty($rows)) {
 (function (directory) {
     if (!directory) return;
     var active = null;
+    var touchUntil = 0;
+    function touch() {
+        touchUntil = Date.now() + 800;
+        dismiss();
+    }
     function dismiss() {
         if (!active) return;
         clearTimeout(active.timer);
@@ -118,6 +136,8 @@ if (!empty($rows)) {
         if (event.key === 'Escape' || event.keyCode === 27) dismiss();
     }
     function show(event) {
+        // A tap follows the ordinary link without a synthetic hover request.
+        if (Date.now() < touchUntil || document.body.classList.contains('touch_enabled')) return;
         var link = this;
         if (active && active.link === link) return;
         dismiss();
@@ -127,7 +147,7 @@ if (!empty($rows)) {
         request.timer = setTimeout(function () {
             if (active !== request) return;
             load_snippet('member_tooltip&member_id=' + link.getAttribute('data-avatar-member'), null, function (result) {
-                if (active !== request || result.status !== 200 || !result.responseText) return;
+                if (active !== request || !document.documentElement.contains(link) || !result || result.status !== 200 || !result.responseText) return;
                 activate_tooltip(link, event, result.responseText, 'auto', null, null, false, true);
             });
         }, 180);
@@ -137,6 +157,7 @@ if (!empty($rows)) {
     }
     var links = directory.querySelectorAll('a[data-avatar-member]');
     for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener('touchstart', touch, {passive: true});
         links[i].addEventListener('focus', show);
         links[i].addEventListener('mouseenter', show);
         links[i].addEventListener('blur', leave);

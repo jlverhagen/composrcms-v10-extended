@@ -17,8 +17,9 @@ class DatabaseFixture {
     public function translate_field_ref($f) { ck($f === 'g_name', 'translated group field'); return 'translated_g_name'; }
     public $hidden = 0;
     public function query_select($table, $fields, $where, $order, $limit) {
-        ck($table === 'f_groups' && $fields === array('id', 'g_hidden') && $limit === 1, 'bounded group lookup');
+        ck($table === 'f_groups' && $fields === array('id', 'g_hidden') && $limit === (isset($where['id']) ? 1 : 2), 'bounded group lookup');
         $this->calls[] = array('group', $where);
+        if ($this->group === 'duplicate') return [['id'=>7,'g_hidden'=>0],['id'=>8,'g_hidden'=>1]];
         return is_null($this->group) ? array() : array(array('id' => $where['id'] ?? $this->group, 'g_hidden' => $this->hidden));
     }
     public function get_table_prefix() { return 'fixture_'; }
@@ -101,20 +102,30 @@ foreach (array(null, 'date', 'random', 'username', 'unknown') as $order) { forea
         ck(str_starts_with($q[1], 'SELECT m.id,m.m_username,m.m_avatar_url FROM '), 'minimal projection'); ck($html === '<div class="float_surrounder"></div>', 'empty rows wrapper');
         ck(strpos($q[1], "m_avatar_url<>'' AND m_validated_email_confirm_code=''") !== false, 'avatar/email predicates');
         ck((strpos($q[1], ' AND m_validated=1') !== false) === $unvalidated, 'optional validation predicate');
-        $expected_order = $order === 'random' ? 'FIXTURE_RANDOM()' : ($order === 'username' ? 'm_username' : 'm_join_time DESC'); ck(substr($q[1], -strlen($expected_order)) === $expected_order, 'order whitelist');
+        $expected_order = $order === 'random' ? 'FIXTURE_RANDOM()' : ($order === 'username' ? 'm_username' : 'm_join_time DESC'); $expected_order .= ',m.id'; ck(substr($q[1], -strlen($expected_order)) === $expected_order, 'order whitelist');
         ck($q[2] === min(200, $limit ?? 200), 'limit forwarded, SQL not executed');
         if ($group === null) { ck(strpos($q[1], 'm_primary_group=') === false && count($GLOBALS['FORUM_DB']->calls) === 1, 'all groups no lookup'); }
-        else { $id = is_numeric($group) ? (int)$group : 9; ck(strpos($q[1], 'm_primary_group=' . $id . ' OR EXISTS(SELECT gm_member_id FROM fixture_f_group_members x WHERE x.gm_member_id=m.id AND gm_validated=1 AND gm_group_id=' . $id . ')') !== false, 'primary/validated-secondary group query'); ck(count($GLOBALS['FORUM_DB']->calls) === 2, 'ID/name lookup gate'); }
+        else { $id = preg_match('/^[0-9]+$/D', strval($group)) ? (int)$group : 9; ck(strpos($q[1], 'm_primary_group=' . $id . ' OR EXISTS(SELECT gm_member_id FROM fixture_f_group_members x WHERE x.gm_member_id=m.id AND gm_validated=1 AND gm_group_id=' . $id . ')') !== false, 'primary/validated-secondary group query'); ck(count($GLOBALS['FORUM_DB']->calls) === 2, 'ID/name lookup gate'); }
         ck($GLOBALS['effects']['requires'] === array('js:ajax', 'css:cns') && $GLOBALS['SITE_DB']->calls === array(), 'forum DB service only');
     });
 } } } }
+tc('duplicate translated name', function () {
+    reset_fixture();
+    $GLOBALS['FORUM_DB']->group = 'duplicate';
+    ck(run_miniblock(array('param'=>'Équipe')) === 'paragraph:MISSING_RESOURCE', 'no arbitrary first match');
+    ck(count($GLOBALS['FORUM_DB']->calls) === 1, 'no directory query for ambiguous names');
+});
 tc('missing named group', function () { reset_fixture(); $GLOBALS['FORUM_DB']->group = null; $out = run_miniblock(array('param' => 'Missing')); ck($out === 'paragraph:MISSING_RESOURCE', 'controlled missing group'); ck(count($GLOBALS['FORUM_DB']->calls) === 1 && $GLOBALS['effects']['factories'] === array(), 'no rows/hooks after missing group'); });
-foreach (array('uploads/a.png', 'themes/a.png', 'https://external.invalid/a.png?x=1&y=2', 'http://external.invalid/a.png', 'relative/a.png', 'data:image/png;base64,AA==', '//external.invalid/a.png') as $avatar) { foreach (array('Alice', 'Zoë & <Bob> "Q"', '', null) as $name) { foreach (array(array(), array('alpha' => 'sources_custom', 'missing' => 'sources_custom', 'beta' => 'sources')) as $hooks) {
+foreach (array('uploads/a.png', 'themes/a.png', 'https://external.invalid/a.png?x=1&y=2', 'http://external.invalid/a.png', 'relative/a.png', 'data:image/png;base64,AA==', '//external.invalid/a.png', "uploads/a\r.png", "uploads/a\n.png", 'https://', 'https://user@external.invalid/1', 'https://bad host/x', 'uploads/a\\b.png') as $avatar) { foreach (array('Alice', 'Zoë & <Bob> "Q"', '', null) as $name) { foreach (array(array(), array('alpha' => 'sources_custom', 'missing' => 'sources_custom', 'beta' => 'sources')) as $hooks) {
     tc('render ' . json_encode(array($avatar, $name, array_keys($hooks))), function () use ($avatar, $name, $hooks) {
         reset_fixture(); $GLOBALS['hooks'] = $hooks; $GLOBALS['FORUM_DRIVER']->username = $name; $GLOBALS['FORUM_DB']->rows = array(array('id' => 42, 'm_username' => $name, 'm_avatar_url' => $avatar));
         $html = run_miniblock(array('param' => 4)); $local = url_is_local($avatar); $expected_avatar = ($local ? 'https://fixture.invalid/base/' : '') . $avatar;
         if ($name === null || $name === '') {
             ck(!str_contains($html, '<img') && empty($GLOBALS['effects']['boxes']), 'missing name skipped');
+            return;
+        }
+        if (!in_array($avatar, ['uploads/a.png','themes/a.png','https://external.invalid/a.png?x=1&y=2','http://external.invalid/a.png','relative/a.png'], true)) {
+            ck(!str_contains($html, '<img ') && !str_contains($html, 'data-avatar-member="42"'), 'invalid avatar omitted');
             return;
         }
         ck(str_contains($html, 'alt="' . escape_html($name) . '"') && str_contains($html, 'referrerpolicy="no-referrer"'), 'avatar label and referrer policy');
