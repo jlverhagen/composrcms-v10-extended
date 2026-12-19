@@ -78,3 +78,23 @@ PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 each passed the following checks using syn
 Run the PHP probes from the checkout root with the absolute checkout path as first argument. Also run checkout with missing-price as second argument and Downloads with gateway and direct separately as second arguments for the closed-site checks. Run the Python 3.11 oracle with the PHP executable path.
 
 No live payments, external exchange requests, real mail or shared-site changes. Installed CMS and signed-package acceptance, persistent caches, provider identity and charge reconciliation, historical replay and refunds remain open under #193.
+
+## Provider callbacks, replay and refunds (2026-12-18)
+
+[Verified revision](https://github.com/jlverhagen/composrcms-v10-extended/commit/93c5db3272643ca751a18904f3591b03380df264). This supersedes the earlier description of Core recording all callbacks before checking claims. Deploy the matching Core and Pointstore addon together.
+
+- New PayPal Pointstore buttons send the product code. The adapter checks the receiver, requires production verification even for administrators, leaves Pending pending and treats Created on web_accept as pending. The PayPal changes to verification, fractional tax handling and pending states also affect other PayPal products.
+- For Pointstore, compare prior transaction ID, provider, member, product, amount and currency before inserting a completion. Preserve Pending and Completed separately on a same-second transition. An exact completed replay with a matching completed claim has no further effects. A prior completion without proof of delivery, conflicting history or an interrupted claim stops for reconciliation. Do not clear claims, replay historical orders or assume that a missing claim means delivery failed. No backfill or historical data migration.
+- A verified PayPal full refund or reversal can expire a new finite permission grant. Its proof in values_elective binds the charge to the provider, member, product, permission target, expiry, price and currency. Require one matching completion, a completed claim and a single adjustment. Lock the member and table, compare the active deadline and full target again in the update, then clear the runtime permission cache. Preserve sales and charge history. This expires direct access only. Other independent permissions still apply.
+
+### Reviewing adjustments
+
+Use Admin Zone transaction logs with **pointstore_review=1** added to the logs URL. The pending reason shows **Pointstore review required** until a confirmed automatic expiry changes it to **Pointstore grant expired**. The review marker is written before attempting expiry. The filter is read-only. Adjustment rows have no manual purchase trigger.
+
+Compare the provider record and linked original ID with the transaction, claim, sale, current grant and any later terms. Conflicting adjustment IDs use a separate review ID with the reported ID in the memo. Preserve the original records. Resolve access separately and document the decision in the operator's reconciliation records. A cancellation of a reversal never automatically restores a grant. Partial or multiple adjustments, historical or unlimited access, renewals, changed or missing grants, and custom products require review. Only notices identifiable by a Pointstore parent or explicit product code can enter this queue. Unidentified notices require provider-side reconciliation. No money is moved by this handler.
+
+### Private evidence
+
+- PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 each passed syntax and 5,529 checks in 292 [isolated cases](probes/pointstore-to-main-isolated.php). The real PayPal parser used simulated postback responses and synthetic checkout data.
+- [Refund SQL probe](probes/pointstore-193-refund.php) takes the same arguments and socket-only setup as the renewal probe. Across four PHP versions and MariaDB 10.5.29 MyISAM and InnoDB, all 192 cases passed. These use real transaction, sale, claim and permission writes. The matrix also passed 256 renewal cases and 56 distinct-ID pairs. Empty stderr and clean database shutdown.
+- No live provider calls, shared changes, real refunds or indexing. Signed installed acceptance, persistent caches, Admin Zone filter UI and live provider interoperability remain open under #193. Other providers require separate verification before enabling automatic expiry.
