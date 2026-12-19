@@ -131,7 +131,7 @@ function ecv($lang, $escaped, $type, $name, $param)
                         }
                         if (!running_script('install')) {
                             require_code('site');
-                            attach_message(do_lang_tempcode('MISSING_SYMBOL', escape_html($name)), 'warn');
+                            attach_admin_warning('MISSING_SYMBOL', escape_html($name));
 
                             persistent_cache_delete('HOOKS'); // May be a cache issue, find it on refresh
                         }
@@ -503,7 +503,7 @@ function ecv($lang, $escaped, $type, $name, $param)
 
             default:
                 require_code('site');
-                attach_message(do_lang_tempcode('UNKNOWN_DIRECTIVE', escape_html($name)), 'warn');
+                attach_admin_warning('UNKNOWN_DIRECTIVE', escape_html($name));
         }
 
         if ($escaped !== array()) {
@@ -532,7 +532,7 @@ function ecv($lang, $escaped, $type, $name, $param)
     $value = $dle ? do_lang($name, $a, $b, $c, $lang, false) : escape_html($name . ':' . (($a !== null) ? $a : '') . ',' . (($b !== null) ? $b : ''));
     if ($value === null) {
         require_code('site');
-        attach_message(do_lang_tempcode('MISSING_LANG_STRING', escape_html($name)), 'warn');
+        attach_admin_warning('MISSING_LANG_STRING', escape_html($name));
 
         $value = '';
         if ($GLOBALS['XSS_DETECT']) {

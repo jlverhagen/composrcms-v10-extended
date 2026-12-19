@@ -780,7 +780,7 @@ function _do_lang($codename, $parameter1 = null, $parameter2 = null, $parameter3
                 }
 
                 require_code('site');
-                attach_message(do_lang_tempcode('MISSING_LANG_STRING', escape_html($codename)), 'warn');
+                attach_admin_warning('MISSING_LANG_STRING', escape_html($codename));
                 return '';
             } else {
                 if ($SMART_CACHE !== null) {

@@ -274,7 +274,7 @@ function find_theme_image($id, $silent_fail = false, $leave_local = false, $them
         // Missing
         if (!$silent_fail) {
             require_code('site');
-            attach_message(do_lang_tempcode('NO_SUCH_THEME_IMAGE', escape_html($id)), 'warn');
+            attach_admin_warning('NO_SUCH_THEME_IMAGE', escape_html($id));
         }
     }
 

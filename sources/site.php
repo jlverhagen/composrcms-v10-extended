@@ -2179,3 +2179,31 @@ function log_stats($string, $pg_time)
 {
     return preg_replace(array('#>[ \t]+#', '#[ \t]+<#', '#\n[ \t]+\r?\n#', '#\n+#'), array('> ', ' <', "\n", "\n"), $data);
 }*/
+
+/**
+ * Show a recoverable configuration or rendering diagnostic to the effective administrator.
+ * Keep user-facing validation and permission messages on the normal attach_message path.
+ *
+ * @param  ID_TEXT $code Language string
+ * @param  ?string $param1 First substitution (null: none)
+ * @param  ?string $param2 Second substitution (null: none)
+ */
+function attach_admin_warning($code, $param1 = null, $param2 = null)
+{
+    static $busy = false;
+    if ($busy || (error_reporting() == 0) || !isset($GLOBALS['ATTACH_MESSAGE_CALLED'], $GLOBALS['MEMBER_CACHED'], $GLOBALS['FORUM_DRIVER']) || !empty($GLOBALS['GETTING_MEMBER'])) {
+        return;
+    }
+
+    $busy = true;
+    try {
+        $member = get_member();
+        if (!is_guest($member) && $GLOBALS['FORUM_DRIVER']->is_super_admin($member)) {
+            // attach_message de-duplicates the notice and repeated diagnostics.
+            attach_message(do_lang_tempcode('ADMIN_DIAGNOSTIC_NOTICE'), 'warn');
+            attach_message(do_lang_tempcode($code, $param1, $param2), 'warn');
+        }
+    } finally {
+        $busy = false;
+    }
+}

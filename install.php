@@ -1052,6 +1052,9 @@ function step_4()
     } else {
         $hidden->attach(form_input_hidden('table_prefix', $table_prefix));
     }
+    if (in_array(post_param_string('db_type'), array('mysqli', 'mysql_pdo')) && ($use_msn == 0) && (post_param_integer('use_multi_db', 0) == 0) && !file_exists(get_file_base() . '/_config.php')) {
+        $options->attach(make_tick(do_lang_tempcode('INSTALL_INNODB'), example('', 'INSTALL_INNODB_TEXT'), 'install_innodb', 0));
+    }
     /*if (!GOOGLE_APPENGINE) {   Excessive, let user tune later
         $options->attach(make_tick(do_lang_tempcode('USE_PERSISTENT'), example('', 'USE_PERSISTENT_TEXT'), 'use_persistent', $use_persistent ? 1 : 0));
     }*/
@@ -1278,6 +1281,24 @@ function step_5()
         $SITE_INFO[$key] = trim($val);
     }
 
+    // The experimental path must never enter the reinstall / table removal flow.
+    $engine_choice = post_param_string('install_innodb', '0');
+    if (!in_array($engine_choice, array('0', '1'), true)) {
+        warn_exit(do_lang_tempcode('INSTALL_INNODB_UNAVAILABLE'));
+    }
+    if ($engine_choice === '1') {
+        if (!in_array(post_param_string('db_type'), array('mysqli', 'mysql_pdo'), true) || (post_param_integer('use_msn', 0) != 0) || (post_param_integer('use_multi_db', 0) != 0) || file_exists(get_file_base() . '/_config.php')) {
+            warn_exit(do_lang_tempcode('INSTALL_INNODB_UNAVAILABLE'));
+        }
+        require_code('database');
+        $probe = new DatabaseConnector(trim(post_param_string('db_site')), trim(post_param_string('db_site_host')), trim(post_param_string('db_site_user')), trim(post_param_string('db_site_password')), $table_prefix);
+        $support = $probe->query("SELECT ENGINE FROM information_schema.ENGINES WHERE ENGINE='InnoDB' AND SUPPORT IN ('YES','DEFAULT')", null, null, true);
+        if (empty($support) || ($probe->query('SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() LIMIT 1', null, null, true) !== array())) {
+            warn_exit(do_lang_tempcode('INSTALL_INNODB_UNAVAILABLE'));
+        }
+        unset($probe);
+    }
+
     // Give warning if database contains data
     require_code('database');
     if (post_param_integer('confirm', 0) == 0) {
@@ -1337,7 +1358,9 @@ function step_5()
         $log->attach(step_5_checks_a());
         $log->attach(step_5_write_config());
         $log->attach(step_5_checks_b());
-        $log->attach(step_5_uninstall());
+        if ($engine_choice === '0') {
+            $log->attach(step_5_uninstall());
+        }
         $log->attach(step_5_core());
         include_cns();
         $log->attach(step_5_core_2());
@@ -2504,6 +2527,25 @@ function step_10()
     $log = new Tempcode();
     $log->attach(step_10_populate_database());
     $log->attach(step_10_forum_stuff());
+
+    if (!empty($GLOBALS['SITE_INFO']['install_innodb'])) {
+        // Catch silent server engine substitution before enabling future addon tables.
+        $db = $GLOBALS['SITE_DB'];
+        $tables = $db->query("SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_TYPE='BASE TABLE'", null, null, true);
+        if (empty($tables)) {
+            warn_exit(do_lang_tempcode('INSTALL_INNODB_FAILED'));
+        }
+        foreach ($tables as $table) {
+            if (strcasecmp($table['ENGINE'], 'InnoDB') != 0) {
+                warn_exit(do_lang_tempcode('INSTALL_INNODB_FAILED'));
+            }
+        }
+        require_code('config');
+        set_value('innodb', '1');
+        if ($db->query_select_value_if_there('values', 'the_value', array('the_name' => 'innodb')) !== '1') {
+            warn_exit(do_lang_tempcode('INSTALL_INNODB_FAILED'));
+        }
+    }
 
     $final = do_lang_tempcode('FINAL_INSTRUCTIONS_A');
     global $FILE_ARRAY;

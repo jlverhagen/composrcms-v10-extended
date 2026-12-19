@@ -269,7 +269,8 @@ class Database_super_mysql
             $_fields .= ' ' . $perhaps_null . ',' . "\n";
         }
 
-        $innodb = ((function_exists('get_value')) && (get_value('innodb') == '1'));
+        // Early installer tables predate the values table. Normal requests use only the stored setting.
+        $innodb = ((!empty($GLOBALS['SITE_INFO']['install_innodb'])) && running_script('install')) || ((function_exists('get_value')) && (get_value('innodb') == '1'));
         $table_type = ($innodb ? 'INNODB' : 'MyISAM');
         $type_key = 'engine';
         /*if ($raw_table_name == 'sessions') {

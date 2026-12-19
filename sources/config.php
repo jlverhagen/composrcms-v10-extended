@@ -216,7 +216,7 @@ function get_option($name, $missing_ok = false)
         if ($value === null) {
             if (!$missing_ok) {
                 if (function_exists('attach_message')) {
-                    attach_message(do_lang_tempcode('MISSING_OPTION', escape_html($name)), 'warn');
+                    attach_admin_warning('MISSING_OPTION', escape_html($name));
                 } else {
                     critical_error('PASSON', 'Missing option: ' . $name);
                 }

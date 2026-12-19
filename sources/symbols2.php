@@ -3432,7 +3432,7 @@ function ecv2_LOOP(&$value, $lang, $escaped, $param)
     if (isset($param[0])) {
         if (!array_key_exists($param[0]->evaluate(), $param['vars'])) {
             require_code('site');
-            attach_message(do_lang_tempcode('MISSING_TEMPLATE_PARAMETER', $param[0]->evaluate(), '???'), 'warn');
+            attach_admin_warning('MISSING_TEMPLATE_PARAMETER', $param[0]->evaluate(), '???');
             return;
         }
 
