@@ -32,6 +32,76 @@ function init__commandr()
 }
 
 /**
+ * Check the projected Cookie field before sending any part of the PHP shell state.
+ * Keep the original 4 KiB safety margin, including unrelated cookies and separators.
+ *
+ * @param  array $state Replacement cookie values, before PHP setcookie encoding
+ * @return boolean Whether all three values fit
+ */
+function commandr_state_fits($state)
+{
+    $pairs = array();
+    $incoming = $_SERVER['HTTP_COOKIE'] ?? '';
+    foreach (explode(';', $incoming) as $pair) {
+        $pair = ltrim($pair);
+        if ($pair === '') {
+            continue;
+        }
+        $name = explode('=', $pair, 2)[0];
+        if (!isset($state[$name])) {
+            $pairs[] = $pair;
+        }
+    }
+
+    // Other cookies queued by this request may also be sent on the next request.
+    // Charge them conservatively, as their paths may differ from incoming cookies.
+    foreach (headers_list() as $header) {
+        if (stripos($header, 'Set-Cookie:') === 0) {
+            $pair = trim(explode(';', substr($header, 11), 2)[0]);
+            if (!isset($state[explode('=', $pair, 2)[0]])) {
+                $pairs[] = $pair;
+            }
+        }
+    }
+    foreach ($state as $name => $value) {
+        $pairs[] = $name . '=' . rawurlencode($value);
+    }
+
+    return strlen('Cookie: ' . implode('; ', $pairs)) <= 4096;
+}
+
+/**
+ * Persist one complete snapshot or discard all three related cookies together.
+ *
+ * @param  array $variables Scalar shell variables
+ * @param  array $code Required code names
+ * @param  array $languages Requested language files
+ */
+function commandr_save_state($variables, $code, $languages)
+{
+    if (headers_sent()) {
+        return;
+    }
+    $state = array('commandr_state' => $variables, 'commandr_state_code' => $code, 'commandr_state_lang' => $languages);
+    // Retain the existing base64 wire format. Never truncate a serialized list.
+    foreach ($state as $name => $values) {
+        $state[$name] = base64_encode(serialize($values));
+    }
+    if (!commandr_state_fits($state)) {
+        foreach (array_keys($state) as $name) {
+            if (isset($_COOKIE[$name])) {
+                cms_eatcookie($name);
+                unset($_COOKIE[$name]);
+            }
+        }
+        return;
+    }
+    foreach ($state as $name => $value) {
+        cms_setcookie($name, $value, true);
+    }
+}
+
+/**
  * Prepare the XML response before a command can flush the FPM headers.
  * Reapply the policy at serialization if headers are still mutable.
  */
@@ -1279,21 +1349,16 @@ class Virtual_shell
             }
 
             $already_required = array_keys($GLOBALS['REQUIRED_CODE']);
+            // Restore scalar variables directly. Never interpret cookie data as PHP source.
+            $commandr_env_neglect = array('SITE_DB', 'FORUM_DB', 'FORUM_DRIVER', 'GLOBALS', '_SERVER', '_COOKIE', '_GET', '_POST', '_ENV', '_FILES', '_REQUEST', '_SESSION', 'this', 'php_errormsg', 'already_required', 'cookie_size', '_commandr_state_diff', '_commandr_state_code_diff', '_commandr_state_lang_diff');
             foreach ($commandr_state_diff as $commandr_key => $commandr_val) {
-                if (!is_scalar($commandr_val)) {
+                if (!is_scalar($commandr_val) || !is_string($commandr_key) || !preg_match('#^[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff]*$#D', $commandr_key)) {
                     continue;
                 }
-                if (preg_match('#^\w+$#', $commandr_key) != 0) {
+                if ((substr($commandr_key, 0, 9) === 'commandr_') || in_array($commandr_key, $commandr_env_neglect, true)) {
                     continue;
                 }
-
-                if (is_bool($commandr_val)) {
-                    eval('$' . $commandr_key . '=' . ($commandr_val ? 'true' : 'false') . ';');
-                } elseif ((!is_integer($commandr_val)) && (!is_float($commandr_val))) {
-                    eval('$' . $commandr_key . '=\'' . addslashes($commandr_val) . '\';');
-                } else {
-                    eval('$' . $commandr_key . '=' . strval($commandr_val) . ';');
-                }
+                ${$commandr_key} = $commandr_val;
             }
             foreach ($commandr_state_code_diff as $commandr_code) {
                 if ((file_exists(get_file_base() . '/sources_custom/' . $commandr_code . '.php')) && (!in_safe_mode()) || (file_exists(get_file_base() . '/sources/' . $commandr_code . '.php'))) {
@@ -1324,40 +1389,21 @@ class Virtual_shell
 
             // Save settings...
 
-            $cookie_size = strlen(serialize($_COOKIE));
-            if ((!headers_sent()) && ($cookie_size < 4096)) { // Be careful, large cookies can block Apache requests
+            if (!headers_sent()) {
                 // Variables
-                $commandr_env_neglect = array('SITE_DB', 'FORUM_DB', 'FORUM_DRIVER', 'GLOBALS', '_SERVER', '_COOKIE', '_GET', '_POST', '_ENV', '_FILES', '_REQUEST', '_SESSION', 'this', 'php_errormsg');
                 $commandr_env_after = get_defined_vars();
                 $commandr_env_changes = array_diff(array_keys($commandr_env_after), $commandr_env_neglect);
                 $commandr_state_diff = array();
                 foreach ($commandr_env_changes as $commandr_change) {
-                    if ((substr($commandr_change, 0, 6) != 'commandr_') && (is_scalar($commandr_env_after[$commandr_change]))) {
+                    if ((substr($commandr_change, 0, 9) != 'commandr_') && (is_scalar($commandr_env_after[$commandr_change]))) {
                         $commandr_state_diff[$commandr_change] = $commandr_env_after[$commandr_change];
                     }
                 }
-                $data = base64_encode(serialize($commandr_state_diff));
-                if (strlen($data) < 4096) {
-                    cms_setcookie('commandr_state', $data, true);
-                }
-
-                // Code includes
-                $newly_required = array_diff(array_keys($GLOBALS['REQUIRED_CODE']), $already_required);
-                $data = base64_encode(serialize($newly_required));
-                if (strlen($data) < 4096) {
-                    cms_setcookie('commandr_state_code', $data, true);
-                }
-
-                // Lang file includes
-                $data = base64_encode(serialize(array_keys($GLOBALS['LANGS_REQUESTED'])));
-                if (strlen($data) < 4096) {
-                    cms_setcookie('commandr_state_lang', $data, true);
-                }
-
-
-                // ^ We use base64 encoding to work around inane modsecurity restrictions. We can't always work around modsecurity (GET/POST encoding would be too messy), but for cookies it is an easy win
-            } elseif (!headers_sent()) {
-                cms_eatcookie('commandr_state');
+                commandr_save_state(
+                    $commandr_state_diff,
+                    array_diff(array_keys($GLOBALS['REQUIRED_CODE']), $already_required),
+                    array_keys($GLOBALS['LANGS_REQUESTED'])
+                );
             }
         } else {
             // Fake the PHP evaluation, because it's prohibited by a shared install
