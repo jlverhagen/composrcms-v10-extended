@@ -6,7 +6,7 @@ December 18, 2026. The two callbacks still require Completed. They now recheck t
 
 The three-file addon uses the existing values_elective primary key. The permission hook loads the custom hook for the shared claim functions. The name is pstore_tx_ followed by the lowercase SHA-256 hex digest of the exact transaction ID. An insert-only pending claim records the product, member and worker token. Only its owner may deliver and mark completion. The same completed ID and identity return without a second sale, grant, notification or mail. Pending, mismatched and unconfirmed claims stop for reconciliation.
 
-This is an at-most-once guard for new claims, including on non-transactional tables. Keep claim records with the site database. Before handling an interruption, compare the Core transaction, claim, sale or permission and delivery records. A pending claim may already have produced effects. Do not blindly clear it or resend. No historical backfill or automatic retry is performed. The callback receives no gateway namespace. Transaction IDs must be stable and unique across providers. The guard does not prevent two different IDs racing for a single-purchase item. Core records the transaction before callback dispatch and may separately reject the same ID and timestamp. No Core accounting or provider behavior changed.
+This is an at-most-once guard for new claims, including on non-transactional tables. Keep claim records with the site database. Before handling an interruption, compare the Core transaction, claim, sale or permission and delivery records. A pending claim may already have produced effects. Do not blindly clear it or resend. No historical backfill or automatic retry is performed. The callback receives no gateway namespace. Transaction IDs must be stable and unique across providers. The transaction guard alone covers one ID. The entitlement lock described below handles different IDs. Core records the transaction before callback dispatch and may separately reject the same ID and timestamp. No Core accounting or provider behavior changed.
 
 ## Private evidence
 
@@ -16,7 +16,7 @@ Tested [a866fbe2](https://github.com/jlverhagen/composrcms-v10-extended/commit/a
 - [Race probe](probes/pointstore-193-race.php) used a dedicated socket-only MariaDB 10.5.29 instance. Two workers had to read an absent claim before either inserted. Both product types on both MyISAM and InnoDB across four runtimes yielded 16 pairs, 16 completed claims and exactly one captured fulfilment per pair. Only claim and synchronization SQL used MariaDB through a mysqli adapter. Transactions, sales, grants and messages stayed captured.
 - To reproduce, use an isolated checkout with a private server as described in the probe. In fixture193 create waiting(k VARCHAR(80)) and claims(the_name VARCHAR(80) PRIMARY KEY, the_value LONGTEXT, date_and_time INT). Run two CLI processes per fresh ID with identical arguments (checkout root, socket user, CUSTOM_7 or PERMISSION_9, fresh ID). Expect one 0 and one 1 and successful exits. Stop the private server afterward.
 
-No shared-site changes, real payments, mail, permission grants, scheduler actions or releases. Installed CMS database-driver and gateway tests, historical replay handling, cross-provider identity, different-ID concurrency, refunds, permission accounting, expiry and renewal, cache invalidation, pricing and download policy remain open. The signed catalogue still describes the previous published packages.
+No shared-site changes, real payments, mail, permission grants, scheduler actions or releases. At that checkpoint, installed CMS database-driver and gateway tests, historical replay handling, cross-provider identity, different-ID concurrency, refunds, permission accounting, expiry and renewal, cache invalidation, pricing and download policy remained open. The signed catalogue still describes the previous published packages.
 
 ## Permission expiry and renewal follow-up, December 18, 2026
 
@@ -33,4 +33,29 @@ A completed payment starts the new term at fulfilment time. Null and the legacy 
 - Run from the private checkout described above with an empty fixture193 database. Pass the absolute checkout root, socket user and MyISAM or InnoDB to the renewal SQL probe. It requires the Core database, shared MySQL, MySQLi, permissions and eCommerce sources alongside the addon and probes.
 - The original same-ID race probe passed again with one delivery per pair for all 16 pairs. This covers claim contention separately from the deterministic renewal interleavings. The private server was shut down.
 
-Installed and signed-package verification, gateway behavior, concurrent different-ID purchases, permission sales accounting, persistent cache behavior, refunds and download authorization remain open under #193. No shared site, indexing, scheduler or release changes.
+At the renewal checkpoint, installed and signed-package verification, gateway behavior, concurrent different-ID purchases, permission sales accounting, persistent cache behavior, refunds and download authorization remained open under #193. No shared site, indexing, scheduler or release changes.
+
+## Permission sales and competing payments, December 18, 2026
+
+Successful permission grants and renewals now write one native Point Store sales row before confirmation mail. The row contains the sale time, member ID, PURCHASE_PERMISSION_PRODUCT, translated title and decimal product ID in details2. There is no additional points charge, schema change or historical backfill. The existing custom sale uses the same checked insert helper. A missing positive sale ID stops delivery before messages. Core's payment transactions and the points-only checkout are unchanged.
+
+The transaction claim remains the replay guard. A second insert-only lock in values_elective serializes the ownership check and writes across different transaction IDs. One-per-member custom items use the member and product. Repeatable custom products bypass this lock. Permission purchases use the member and target table to cover equivalent grants sold under different products or SQL collation aliases. The callback tests availability again while holding the lock. An unrelated purchase in the same scope can wait up to 20 sleeps of 10 milliseconds plus database time. Only the worker holding the matching token releases its lock, before notifications and mail.
+
+### Operator recovery
+
+A completed payment that finds an owned entitlement or cannot secure the lock stays pending in the addon ledger. Review both provider payments, Core transactions, claims, sales, grant deadlines and any messages before deciding on a refund or manual fulfilment. The callback cannot prevent a second gateway charge or issue refunds. A grant can exist before a failed sales insert, especially on MyISAM. Reconcile that grant and any missing sale before further action. Retrying a pending transaction cannot silently grant access after expiry.
+
+A process killed inside the critical section can leave a pstore_lock_ record. It has the same pending token as the owner's pstore_tx_ claim. Never expire locks by age or delete transaction history to force a retry. Verify the worker has stopped and reconcile its effects before removing only the matching stale lock. All writers must share a consistent database view. Other checkout paths and direct administrative writes do not participate in this lock.
+
+### Private evidence
+
+[Tested tree](https://github.com/jlverhagen/composrcms-v10-extended/commit/5e8a9ac957d60073bd5be5eba26a332cab8fe426) on PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 with MariaDB 10.5.29 on a private socket. All 12 files matched Git objects. PHP syntax passed and stderr stayed empty.
+
+- [Captured dispatch](probes/pointstore-to-main-isolated.php) passed 1,350 checks in 152 cases per runtime including failed sale confirmation, retained claims, lock release, suppressed mail and replay.
+- [SQL accounting](probes/pointstore-193-renewal.php) passed 523 checks in 32 cases per engine and runtime. All 256 cases across MyISAM and InnoDB checked sale counts, with row identity verified for successful purchases.
+- [Different IDs](probes/pointstore-193-distinct.php) passed 56 pairs. The barrier let both workers pass initial eligibility before either could deliver. Fresh grants, renewals, two products for one grant and single-purchase custom items yielded one completed claim, one pending claim and one sale per pair. Repeatable items, independent grants and separate members each yielded two successful deliveries. Workers replayed both IDs. No lock remained in the test tables.
+- [Same ID](probes/pointstore-193-race.php) passed all 16 pairs with one delivery each.
+
+Run the distinct-ID probe with the same three arguments and isolated setup as the renewal probe. It starts two PHP processes per scenario and creates uniquely prefixed tables in fixture193 so both workers can share them. Product definitions, transaction capture, members and messages are synthetic. Claims, permissions and sales use the Core SQL builders and MySQLi driver. No real payments or shared-site changes. The private server was stopped after verification.
+
+Installed CMS and signed-package acceptance, provider identity and charge reconciliation, historical replay, refunds, persistent cache behavior, price rounding and download authorization still need review under #193.
