@@ -10,7 +10,7 @@ On a separate unserved copy the signed alpha.136 addon installed through the nat
 
 ## #9 File upgrade
 
-The authenticated menu showed Close the site disabled. Transfer across new/updated files opened the installed File upgrade screen with URL, dry-run and Proceed controls, no closure warning or checkbox. No extraction or dry run was submitted. Direct entry with the encoded alpha.39 URL requested a separate master login. Post-login prefill confirmation is pending. Open-site behavior and extraction were exercised privately only.
+The authenticated menu showed Close the site disabled. Transfer across new/updated files opened the installed File upgrade screen with URL, dry-run and Proceed controls, no closure warning or checkbox. No extraction or dry run was submitted. Direct entry with the encoded alpha.39 URL requested a separate master login. After authentication the URL field matched the full GitHub alpha.39 .cms asset URL exactly. The only checkbox was the unchecked dry-run option. Proceed was left untouched. Open-site behavior and extraction were exercised privately only.
 
 ## #65 Search
 
