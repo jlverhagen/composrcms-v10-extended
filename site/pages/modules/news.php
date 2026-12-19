@@ -35,7 +35,7 @@ class Module_news
         $info['organisation'] = 'ocProducts';
         $info['hacked_by'] = null;
         $info['hack_version'] = null;
-        $info['version'] = 7;
+        $info['version'] = 8;
         $info['update_require_upgrade'] = true;
         $info['locked'] = false;
         return $info;
@@ -47,6 +47,7 @@ class Module_news
     public function uninstall()
     {
         $GLOBALS['SITE_DB']->drop_table_if_exists('news');
+        $GLOBALS['SITE_DB']->drop_table_if_exists('news_search_text');
         $GLOBALS['SITE_DB']->drop_table_if_exists('news_categories');
         $GLOBALS['SITE_DB']->drop_table_if_exists('news_rss_cloud');
         $GLOBALS['SITE_DB']->drop_table_if_exists('news_category_entries');
@@ -155,6 +156,24 @@ class Module_news
 
         if ((!is_null($upgrade_from)) && ($upgrade_from < 7)) {
             $GLOBALS['SITE_DB']->alter_table_field('news_categories', 'nc_img', 'URLPATH');
+        }
+
+        if (((is_null($upgrade_from)) || ($upgrade_from < 8)) && (strpos(get_db_type(), 'mysql') !== false)) {
+            $db = $GLOBALS['SITE_DB'];
+            $db->drop_table_if_exists('news_search_text');
+            $db->create_table('news_search_text', array(
+                's_id' => '*AUTO_LINK',
+                's_lang' => '*LANGUAGE_NAME',
+                's_title' => 'LONG_TEXT',
+                's_news' => 'LONG_TEXT',
+                's_news_article' => 'LONG_TEXT',
+            ));
+            require_code('news2');
+            refresh_news_search_text();
+            foreach (array('s_title', 's_news', 's_news_article') as $field) {
+                $db->create_index('news_search_text', '#ns_' . $field, array($field));
+            }
+            $db->create_index('news_search_text', '#ns_combined', array('s_title', 's_news', 's_news_article'));
         }
     }
 

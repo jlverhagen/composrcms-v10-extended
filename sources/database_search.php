@@ -1247,6 +1247,13 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
 
     // Main content search
     if (!$only_search_meta) {
+        // Only redirect searchable expressions. Keep r.* and access constraints on the originals.
+        $indexed_news = $news_search && (array_keys($fields) === array('r.title', 'r.news', 'r.news_article')) && empty($raw_fields) && (strpos(get_db_type(), 'mysql') !== false) && $db->table_exists('news_search_text');
+        if ($indexed_news) {
+            $table_clause .= ' JOIN ' . $db->get_table_prefix() . 'news_search_text ns ON ns.s_id=r.id AND ' . db_string_equal_to('ns.s_lang', multi_lang_content() ? user_lang() : '');
+            $orig_table_clause = $table_clause;
+        }
+
         if (multi_lang_content()) {
             $where_alternative_matches = array();
 
@@ -1275,14 +1282,15 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
                     }
 
                     if ((!$only_titles) || ($i == 0)) {
-                        $where_clause_2 = preg_replace('#\?#', 't' . strval($i) . '.text_original', $content_where);
+                        $search_field = $indexed_news ? ('ns.s_' . substr($field, 2)) : ('t' . strval($i) . '.text_original');
+                        $where_clause_2 = preg_replace('#\?#', $search_field, $content_where);
                         $where_clause_3 = $where_clause;
                         if (($table == 'f_members') && (substr($field, 0, 6) == 'field_') && (db_has_subqueries($db->connection_read))) { // HACKHACK
                             $where_clause_3 .= (($where_clause == '') ? '' : ' AND ') . 'NOT EXISTS (SELECT * FROM ' . $db->get_table_prefix() . 'f_cpf_perms cpfp WHERE cpfp.member_id=r.id AND cpfp.field_id=' . substr($field, 6) . ' AND cpfp.guest_view=0)';
                         }
 
                         if (($order == '') && (db_has_expression_ordering($db->connection_read)) && ($content_where != '')) {
-                            $_select = preg_replace('#\?#', 't' . strval($i) . '.text_original', $content_where) . ' AS contextual_relevance';
+                            $_select = preg_replace('#\?#', $search_field, $content_where) . ' AS contextual_relevance';
                         } else {
                             $_select = '1';
                         }
@@ -1452,6 +1460,9 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
             $news_natural_relevance = '';
             if (($table === 'news r') && (array_keys($fields) === array('r.title', 'r.news', 'r.news_article')) && (count($raw_fields) === 0) && (!$boolean_search) && (!$only_search_meta) && (strpos(get_db_type(), 'mysql') !== false) && (count($body_where) === 1) && (strpos($body_where[0], 'MATCH (') === 0) && (preg_match('/^[\p{L}\p{N}\s]+$/u', $content) === 1)) {
                 $news_search_fields = $only_titles ? 'r.title' : 'r.title,r.news,r.news_article';
+                if ($indexed_news) {
+                    $news_search_fields = str_replace('r.', 'ns.s_', $news_search_fields);
+                }
                 $news_natural_relevance = preg_replace('#\?#', $news_search_fields, $body_where[0]);
                 $body_where[0] = db_full_text_assemble($content, true);
                 $news_boolean_relevance = preg_replace('#\?#', $news_search_fields, $body_where[0]);
@@ -1507,6 +1518,9 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
                             break;
                         }
 
+                        if ($indexed_news) {
+                            $field = 'ns.s_' . substr($field, 2);
+                        }
                         if (($table == 'f_members') && (substr($field, 0, 6) == 'field_') && (db_has_subqueries($db->connection_read))) {
                             if ($where_clause_or != '') {
                                 $where_clause_or .= ' OR ';
@@ -1557,7 +1571,7 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
                     if ($where_clause != '') {
                         $where_clause .= ' AND ';
                     }
-                    $where_clause .= preg_replace('#\?#', $field, $disclude_where);
+                    $where_clause .= preg_replace('#\?#', $indexed_news ? ('ns.s_' . substr($field, 2)) : $field, $disclude_where);
                 }
             }
 

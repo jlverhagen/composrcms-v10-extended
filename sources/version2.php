@@ -40,15 +40,17 @@ PHP: 10.3.0.beta4         (only used when interfacing with PHP, not our standard
  * Get information about new versions of Composr (or more accurately, what's wrong with this version).
  *
  * @param  ?array $extended_release The selected Extended release, if any (passed by reference)
+ * @param  boolean $refresh Use the shorter manual check interval
+ * @param  ?TIME $checked_at Time of the release request, if known (passed by reference)
  * @return Tempcode Information about the installed Composr version
  */
-function get_future_version_information(&$extended_release = null)
+function get_future_version_information(&$extended_release = null, $refresh = false, &$checked_at = null)
 {
     $extended_release = null;
     require_lang('version');
     require_code('extended_version', true);
     if (function_exists('extended_distribution_version')) {
-        $extended_release = get_extended_release_update();
+        $extended_release = get_extended_release_update(false, $refresh, $checked_at);
         if ($extended_release === null) {
             return paragraph(do_lang_tempcode('EXTENDED_RELEASE_CHECK_UNAVAILABLE'));
         }
@@ -91,12 +93,15 @@ function get_future_version_information(&$extended_release = null)
  * Look for a published Extended update. Stable sites receive stable releases.
  *
  * @param  boolean $cache_only Read only the existing dashboard cache, without refreshing it
+ * @param  boolean $refresh Use the shorter manual check interval
+ * @param  ?TIME $checked_at Time of the release request, if known (passed by reference)
  * @return ?array The selected release, an empty array if none is newer, or null if the check failed
  */
-function get_extended_release_update($cache_only = false)
+function get_extended_release_update($cache_only = false, $refresh = false, &$checked_at = null)
 {
     global $SITE_INFO;
 
+    $checked_at = null;
     $repository = $SITE_INFO['extended_release_repository'] ?? 'jlverhagen/composrcms-v10-extended';
     if (!is_string($repository) || !preg_match('#^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*$#D', $repository)) {
         return null;
@@ -105,9 +110,8 @@ function get_extended_release_update($cache_only = false)
     require_code('files2');
     $url = 'https://api.github.com/repos/' . $repository . '/releases?per_page=30';
     $args = array($url, 2 * 1024 * 1024, false, true, 'ComposrCMS-Extended', null, null, 'application/vnd.github+json');
+    $path = get_custom_file_base() . '/safe_mode_temp/' . md5(serialize($args)) . '.bin';
     if ($cache_only) {
-        // Use the cache_and_carry key and freshness limit without its fetch/write fallback.
-        $path = get_custom_file_base() . '/safe_mode_temp/' . md5(serialize($args)) . '.bin';
         if (is_link($path) || !is_file($path) || @filemtime($path) <= time() - 900) {
             return null;
         }
@@ -118,7 +122,11 @@ function get_extended_release_update($cache_only = false)
         $cached = @unserialize($bytes, array('allowed_classes' => false, 'max_depth' => 8));
         $data = is_array($cached) ? ($cached[0] ?? null) : null;
     } else {
-        list($data) = cache_and_carry('http_download_file', $args, 15);
+        // Reuse a very recent response for repeat clicks. A render is not a new check.
+        $minutes = $refresh ? 1 : 15;
+        $mtime = is_file($path) ? @filemtime($path) : false;
+        $checked_at = ($mtime !== false && $mtime > time() - $minutes * 60) ? $mtime : time();
+        list($data) = cache_and_carry('http_download_file', $args, $minutes);
     }
     if (!is_string($data)) {
         return null;
