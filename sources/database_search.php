@@ -960,7 +960,7 @@ function nl_delim_match_sql($field, $i, $type = 'short', $param = null, $table_a
  *
  * @param  string $where_clause Existing condition
  * @param  array $cat_access Category IDs keyed by their string representation
- * @return string Condition, unchanged if an unexpected category ID is encountered
+ * @return string Condition restricted to valid numeric category grants
  */
 function search_news_category_access_where($where_clause, $cat_access)
 {
@@ -968,12 +968,84 @@ function search_news_category_access_where($where_clause, $cat_access)
     foreach (array_keys($cat_access) as $category_id) {
         $category_id = strval($category_id);
         if (preg_match('#^(0|[1-9][0-9]*)$#D', $category_id) !== 1) {
-            return $where_clause;
+            continue; // Non-numeric grants cannot identify a news category.
         }
         $allowed_categories[] = $category_id;
     }
     $access_where = (count($allowed_categories) == 0) ? '1=0' : ('r.news_category IN (' . implode(',', $allowed_categories) . ')');
     return ($where_clause == '') ? $access_where : ('(' . $where_clause . ') AND ' . $access_where);
+}
+
+/**
+ * Merge news keywords and searchable fields without counting a news item twice.
+ * A full window needs only a bounded ID projection to count the remaining hits.
+ *
+ * @param object $db Site database
+ * @param array $sources Tuples of result SQL, FROM/WHERE SQL and duplicate risk
+ * @param integer $window Requested prefix length
+ * @param string $order Sort column
+ * @param string $direction Sort direction
+ * @param ?array $access Permitted categories (null: unrestricted)
+ * @return array News rows
+ */
+function search_news_rows($db, $sources, $window, $order, $direction, $access)
+{
+    $limit = max(1, MAXIMUM_RESULT_COUNT_POINT);
+    $ids = array();
+    $rows = array();
+    $old_mode = $db->dedupe_mode;
+    $db->dedupe_mode = true;
+    try {
+        foreach ($sources as list($sql, $from, $distinct)) {
+            // A repeated keyword must not consume another slot in the result window.
+            if ($distinct) {
+                $sql = 'SELECT DISTINCT ' . substr($sql, 7);
+            }
+            if ($order === 'date_and_time') {
+                $sql .= ', r.id ASC';
+            } elseif (strpos($sql, ' ORDER BY ') === false) {
+                $sql .= ' ORDER BY r.id ASC';
+            }
+            $page = $db->query($sql, $window);
+            if ($page === null) {
+                warn_exit(do_lang_tempcode('SEARCH_QUERY_TOO_SLOW'));
+            }
+            $matches = $page;
+            if ((count($page) >= $window) && ($window < $limit) && (count($ids) < $limit)) {
+                $matches = $db->query('SELECT ' . ($distinct ? 'DISTINCT ' : '') . 'r.id,r.news_category' . $from, $limit);
+                if ($matches === null) {
+                    warn_exit(do_lang_tempcode('SEARCH_QUERY_TOO_SLOW'));
+                }
+            }
+            foreach ($matches as $row) {
+                if (count($ids) >= $limit) {
+                    break;
+                }
+                if (($access === null) || isset($access[$row['news_category']])) {
+                    $ids[$row['id']] = true;
+                }
+            }
+            foreach ($page as $row) {
+                if (($access === null) || isset($access[$row['news_category']])) {
+                    if (!isset($rows[$row['id']])) {
+                        $rows[$row['id']] = $row;
+                    }
+                }
+            }
+        }
+    } finally {
+        $db->dedupe_mode = $old_mode;
+    }
+
+    // Preserve keyword priority for relevance. Date windows need a global merge.
+    if ($order === 'date_and_time') {
+        usort($rows, function ($a, $b) use ($direction) {
+            $cmp = $a['date_and_time'] <=> $b['date_and_time'];
+            return ($cmp === 0) ? ($a['id'] <=> $b['id']) : (($direction === 'DESC') ? -$cmp : $cmp);
+        });
+    }
+    $GLOBALS['TOTAL_SEARCH_RESULTS'] += count($ids);
+    return array_slice(array_values($rows), 0, $window);
 }
 
 /**
@@ -1016,7 +1088,8 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
     }
 
     $db = (substr($table, 0, 2) != 'f_') ? $GLOBALS['SITE_DB'] : $GLOBALS['FORUM_DB'];
-    $news_access_sql_applied = false;
+    $news_search = ($meta_type === 'news') && ($meta_id_field === 'id') && (preg_match('#^news r( |$)#', $table) === 1) && ($permissions_module === 'news') && ($permissions_field === 'news_category') && (!$permissions_field_is_string);
+    $news_sources = array();
 
     if ((!is_null($permissions_module)) && (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member()))) {
         $g_or = _get_where_clause_groups(get_member());
@@ -1035,10 +1108,8 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
         // News category IDs are numeric. Apply the already-resolved access list
         // before limiting either query, so inaccessible news cannot consume the
         // entire result window. Retain the PHP check below as a second guard.
-        if (($permissions_module === 'news') && ($permissions_field === 'news_category') && (!$permissions_field_is_string) && (strpos(get_db_type(), 'mysql') !== false)) {
-            $filtered_where_clause = search_news_category_access_where($where_clause, $cat_access);
-            $news_access_sql_applied = ($filtered_where_clause !== $where_clause);
-            $where_clause = $filtered_where_clause;
+        if ($news_search) {
+            $where_clause = search_news_category_access_where($where_clause, $cat_access);
         }
     }
 
@@ -1057,7 +1128,7 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
     }
 
     $group_by_ok = (can_arbitrary_groupby() && $meta_id_field === 'id');
-    if (strpos($table, ' LEFT JOIN') === false) {
+    if ($news_search || (strpos($table, ' LEFT JOIN') === false)) {
         $group_by_ok = false; // Don't actually need to do a group by, as no duplication possible. We want to avoid GROUP BY as it forces MySQL to create a temporary table, slowing things down a lot.
     }
 
@@ -1125,15 +1196,6 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
             }
 
             $keywords_query = 'SELECT ' . $select . ' FROM ' . $_keywords_query;
-            if (!db_has_subqueries($db->connection_read)) {
-                $_count_query_keywords_search = 'SELECT COUNT(*) FROM ' . $_keywords_query;
-            } else {
-                $tmp_subquery = 'SELECT 1 AS x FROM ' . $_keywords_query;
-                $GLOBALS['SITE_DB']->static_ob->apply_sql_limit_clause($tmp_subquery, MAXIMUM_RESULT_COUNT_POINT);
-
-                $_count_query_keywords_search = '(SELECT COUNT(*) FROM (' . $tmp_subquery . ') counter)';
-            }
-
             if (($order != '') && ($order . ' ' . $direction != 'contextual_relevance DESC')) {
                 $keywords_query .= ' ORDER BY ' . $order;
                 if ($direction == 'DESC') {
@@ -1141,25 +1203,37 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
                 }
             }
 
-            $db->dedupe_mode = true;
+            if ($news_search) {
+                $news_sources[] = array($keywords_query, ' FROM ' . $_keywords_query, true);
+            } else {
+                if (!db_has_subqueries($db->connection_read)) {
+                    $_count_query_keywords_search = 'SELECT COUNT(*) FROM ' . $_keywords_query;
+                } else {
+                    $tmp_subquery = 'SELECT 1 AS x FROM ' . $_keywords_query;
+                    $GLOBALS['SITE_DB']->static_ob->apply_sql_limit_clause($tmp_subquery, MAXIMUM_RESULT_COUNT_POINT);
 
-            cms_profile_start_for('SEARCH:t_keyword_search_rows_count');
-            $t_keyword_search_rows_count = $db->query_value_if_there(remove_unneeded_joins_rough($_count_query_keywords_search), true);
-            cms_profile_end_for('SEARCH:t_keyword_search_rows_count', $_count_query_keywords_search);
-            if (is_null($t_keyword_search_rows_count)) {
-                $t_keyword_search_rows_count = MAXIMUM_RESULT_COUNT_POINT; // Too slow, so just put in a maximum
+                    $_count_query_keywords_search = '(SELECT COUNT(*) FROM (' . $tmp_subquery . ') counter)';
+                }
+                $db->dedupe_mode = true;
+
+                cms_profile_start_for('SEARCH:t_keyword_search_rows_count');
+                $t_keyword_search_rows_count = $db->query_value_if_there(remove_unneeded_joins_rough($_count_query_keywords_search), true);
+                cms_profile_end_for('SEARCH:t_keyword_search_rows_count', $_count_query_keywords_search);
+                if (is_null($t_keyword_search_rows_count)) {
+                    $t_keyword_search_rows_count = MAXIMUM_RESULT_COUNT_POINT; // Too slow, so just put in a maximum
+                }
+                $t_count += $t_keyword_search_rows_count;
+
+                cms_profile_start_for('SEARCH:t_keyword_search_rows');
+                $t_keyword_search_rows = $db->query(remove_unneeded_joins_rough($keywords_query), $max + $start);
+                cms_profile_end_for('SEARCH:t_keyword_search_rows', $keywords_query);
+                if (is_null($t_keyword_search_rows)) {
+                    warn_exit(do_lang_tempcode('SEARCH_QUERY_TOO_SLOW'));
+                }
+                $t_rows = array_merge($t_rows, $t_keyword_search_rows);
+
+                $db->dedupe_mode = false;
             }
-            $t_count += $t_keyword_search_rows_count;
-
-            cms_profile_start_for('SEARCH:t_keyword_search_rows');
-            $t_keyword_search_rows = $db->query(remove_unneeded_joins_rough($keywords_query), $max + $start);
-            cms_profile_end_for('SEARCH:t_keyword_search_rows', $keywords_query);
-            if (is_null($t_keyword_search_rows)) {
-                warn_exit(do_lang_tempcode('SEARCH_QUERY_TOO_SLOW'));
-            }
-            $t_rows = array_merge($t_rows, $t_keyword_search_rows);
-
-            $db->dedupe_mode = false;
         } else {
             $_count_query_keywords_search = null;
             $t_keyword_search_rows = array();
@@ -1281,8 +1355,15 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
                     }
                 }
 
+                if ($news_search) {
+                    $news_sources[] = array($main_query_part, ' FROM ' . $_table_clause . (($where_clause_3 == '') ? '' : ' WHERE ' . $where_clause_3), $table !== 'news r');
+                    continue;
+                }
                 $GLOBALS['SITE_DB']->static_ob->apply_sql_limit_clause($main_query_part, $max + $start);
                 $main_query_parts[] = remove_unneeded_joins_rough($main_query_part);
+            }
+            if ($news_search) {
+                return search_news_rows($db, $news_sources, $max + $start, $order, $direction, $cat_access ?? null);
             }
             foreach ($main_query_parts as $part_i => $main_query_part) {
                 if ($part_i != 0) {
@@ -1486,25 +1567,7 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
                 $query .= (($where_clause == '') ? ' WHERE ' : ' AND ') . '(' . $where_clause_and . ')';
             }
             $query .= ($group_by_ok ? ' GROUP BY r.id' : '');
-            $news_keyword_only_count_query = null;
-            if (($table === 'news r') && ($meta_type === 'news') && ($_count_query_keywords_search !== null) && (strpos(get_db_type(), 'mysql') !== false) && (db_has_subqueries($db->connection_read)) && ((!isset($cat_access)) || ($news_access_sql_applied))) {
-                // Both source sets are bounded. Count distinct keyword IDs not
-                // already in the content set, then add the content count below.
-                // This avoids a UNION query, which the database safety check rejects.
-                $content_ids = 'SELECT r.id' . $query;
-                $GLOBALS['SITE_DB']->static_ob->apply_sql_limit_clause($content_ids, MAXIMUM_RESULT_COUNT_POINT);
-                $keyword_only_ids = 'SELECT DISTINCT r.id FROM ' . $_keywords_query . ' AND NOT EXISTS (SELECT 1 FROM (' . $content_ids . ') search_content_ids WHERE search_content_ids.id=r.id)';
-                $GLOBALS['SITE_DB']->static_ob->apply_sql_limit_clause($keyword_only_ids, MAXIMUM_RESULT_COUNT_POINT);
-                $news_keyword_only_count_query = 'SELECT COUNT(*) FROM (' . $keyword_only_ids . ') search_keyword_only_ids';
-            }
-            if (!db_has_subqueries($db->connection_read)) {
-                $_count_query_main_search = 'SELECT COUNT(*) ' . $query;
-            } else { // Has to do a nested subquery to reduce scope of COUNT(*), because the unbounded full-text's binary tree descendance can be extremely slow on physical disks if common words exist that aren't defined as MySQL stop words
-                $tmp_subquery = 'SELECT 1 AS x' . $query;
-                $GLOBALS['SITE_DB']->static_ob->apply_sql_limit_clause($tmp_subquery, MAXIMUM_RESULT_COUNT_POINT);
-
-                $_count_query_main_search = '(SELECT COUNT(*) FROM (' . $tmp_subquery . ') counter)';
-            }
+            $search_from = $query;
             $query = 'SELECT ' . $select . $query;
             if (($news_natural_relevance !== '') && ($order === '')) {
                 $query .= ' ORDER BY ' . $news_natural_relevance . ' DESC, ' . $news_boolean_relevance . ' DESC, r.id ASC';
@@ -1525,20 +1588,24 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
                 exit($query);
             }
 
+            if ($news_search) {
+                $news_sources[] = array($query, $search_from, $table !== 'news r');
+                return search_news_rows($db, $news_sources, $max + $start, $order, $direction, $cat_access ?? null);
+            }
+            if (!db_has_subqueries($db->connection_read)) {
+                $_count_query_main_search = 'SELECT COUNT(*) ' . $search_from;
+            } else { // Has to do a nested subquery to reduce scope of COUNT(*), because the unbounded full-text's binary tree descendance can be extremely slow on physical disks if common words exist that aren't defined as MySQL stop words
+                $tmp_subquery = 'SELECT 1 AS x' . $search_from;
+                $GLOBALS['SITE_DB']->static_ob->apply_sql_limit_clause($tmp_subquery, MAXIMUM_RESULT_COUNT_POINT);
+
+                $_count_query_main_search = '(SELECT COUNT(*) FROM (' . $tmp_subquery . ') counter)';
+            }
             $db->dedupe_mode = true;
 
             cms_profile_start_for('SEARCH:t_main_search_rows_count');
             $t_main_search_rows_count = $db->query_value_if_there(remove_unneeded_joins_rough($_count_query_main_search));
             cms_profile_end_for('SEARCH:t_main_search_rows_count', $_count_query_main_search);
             $t_count += $t_main_search_rows_count;
-            $news_unique_count = null;
-            if (($news_keyword_only_count_query !== null) && ($t_main_search_rows_count !== null)) {
-                $keyword_only_count = $db->query_value_if_there($news_keyword_only_count_query, true);
-                if ($keyword_only_count !== null) {
-                    $news_unique_count = intval($t_main_search_rows_count) + intval($keyword_only_count);
-                }
-            }
-
             cms_profile_start_for('SEARCH:t_main_search_rows');
             $t_main_search_rows = $db->query(remove_unneeded_joins_rough($query), $max + $start, null, false, true/*, $fields Actually will hurt performance - we usually won't show text_parsed fields as we re-parse Comcode with syntax highlighting*/);
             cms_profile_end_for('SEARCH:t_main_search_rows', $query);
@@ -1550,6 +1617,10 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
         }
     } else {
         $t_main_search_rows = array();
+    }
+
+    if ($news_search) {
+        return search_news_rows($db, $news_sources, $max + $start, $order, $direction, $cat_access ?? null);
     }
 
     // Clean results and return
@@ -1608,9 +1679,6 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
         attach_message(do_lang('COUNT_RESULTS') . ': ' . $results, 'inform');
     }
 
-    if (isset($news_unique_count)) {
-        $t_count = $news_unique_count;
-    }
     if (isset($cat_access)) {
         $before = count($t_rows);
         foreach ($t_rows as $i => $row) {
