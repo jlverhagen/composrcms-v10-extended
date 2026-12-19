@@ -81,6 +81,7 @@ function upgrade_script()
                         $b = float_to_raw_string(floatval($b), 10, true); // Normalise decimal places
                     }
                     $l_up_info = do_lang('FU_UP_INFO' . (($a == $b) ? '_1' : '_2'), $a, $b);
+                    $l_up_info .= '<br />' . upgrade_pending_components();
                     $l_fu_closedness = do_lang('FU_CLOSENESS', $oc);
                     $l_maintenance = do_lang('FU_MAINTENANCE');
                     $l_upgrading = do_lang('FU_UPGRADING');
@@ -178,7 +179,7 @@ function upgrade_script()
             <tr><th>2</th><td>{$l_close_site}  {$l_fu_closedness}<br /><q style=\"font-style: italic\">" . $closed->evaluate() . "</q> <span class=\"associated_link\"><a href=\"" . escape_html($closed_url->evaluate()) . "\" title=\"(this link will open in a new window)\" target=\"_blank\">" . do_lang('CHANGE') . "</a></span></td><td>" . escape_html(display_time_period(60)) . "</td></tr>
             <tr><th>3</th><td>{$l_download}</td><td>" . escape_html(display_time_period(60 * 5)) . "</td></tr>
             <tr><th>4</th><td>{$l_not_for_patch} {$l_integrity_scan_no_merging}<!-- " . do_lang('OR') . " {$l_integrity_scan}--></td><td>" . str_replace(' ', '&nbsp;', escape_html(display_time_period(60 * 10))) . "&nbsp;&dagger;</td></tr>
-            <tr><th>5</th><td>{$l_not_for_patch} {$l_database_upgrade}<br />{$l_up_info}</td><td>" . escape_html(display_time_period(60 * 5)) . "</td></tr>
+            <tr><th>5</th><td>{$l_database_upgrade}<br />{$l_up_info}</td><td>" . escape_html(display_time_period(60 * 5)) . "</td></tr>
             <tr><th>6</th><td>{$l_not_for_patch} {$l_theme_upgrade}</td><td>" . escape_html(display_time_period(60 * 5)) . "</td></tr>
             <tr><th>7</th><td>{$l_clear_caches}</td><td>1 minute</td></tr>
             <tr><th>8</th><td>{$l_open_site}  {$l_fu_closedness}</td><td>1 minute</td></tr>
@@ -3194,4 +3195,138 @@ function automate_upgrade()
         $to = cms_version_number();
         upgrade_theme($theme, $from, $to, false);
     }
+}
+
+/**
+ * Report installed module and block migrations without loading addon PHP or
+ * invoking install(). Only conventional, literal v10 info() declarations are checked
+ * here. Leave dynamic metadata to the normal database upgrade action.
+ *
+ * @return string HTML for the authenticated upgrader
+ */
+function upgrade_pending_components()
+{
+    require_code('zones2');
+    require_code('zones3');
+    $db = $GLOBALS['SITE_DB'];
+    $pending = array();
+    $unknown = array();
+    $owners = array();
+    $files = $db->query_select('addons_files', array('filename', 'addon_name'), null, '', null, 0, true);
+    if (is_array($files)) {
+        foreach ($files as $file) {
+            if (preg_match('#(^|/)(modules|blocks)(_custom)?/[^/]+\.php$#', $file['filename'])) {
+                $owners[$file['filename']][] = $file['addon_name'];
+            }
+        }
+    }
+
+    unset($files);
+    $paths = array('module' => array(), 'block' => array());
+    foreach (array_unique(array_merge(find_all_zones(), array('adminzone', 'cms', 'site'))) as $zone) {
+        foreach (find_all_modules($zone) as $name => $type) {
+            $paths['module'][$name][] = get_file_base() . '/' . _get_module_path($zone, $name);
+        }
+    }
+    foreach (find_all_blocks() as $name => $type) {
+        $paths['block'][$name][] = _get_block_path($name);
+    }
+
+    foreach (array('module' => 'module_the_name', 'block' => 'block_name') as $kind => $field) {
+        $rows = $db->query_select($kind . 's', array('*'), null, '', null, 0, true);
+        if (!is_array($rows)) {
+            return do_lang('FU_COMPONENT_SCAN_UNAVAILABLE');
+        }
+        foreach ($rows as $row) {
+            $name = $row[$field];
+            $label = $kind . ' ' . $name;
+            if (empty($paths[$kind][$name])) {
+                $unknown[] = $label;
+                continue;
+            }
+            foreach ($paths[$kind][$name] as $path) {
+                $relative = ltrim(substr($path, strlen(get_file_base())), '/');
+                $owner = isset($owners[$relative]) ? implode(', ', array_unique($owners[$relative])) . ' / ' : '';
+                $info = upgrade_static_component_info($path);
+                if ($info === null) {
+                    $unknown[] = $owner . $label;
+                    continue;
+                }
+                // Match the flag semantics of upgrade_module and upgrade_block.
+                $flag = ($kind == 'module') ? !empty($info['update_require_upgrade']) : isset($info['update_require_upgrade']);
+                if (!$flag) {
+                    continue;
+                }
+                foreach (array('version' => true, 'hack_version' => ($kind == 'module') ? !empty($info['hack_require_upgrade']) : isset($info['hack_require_upgrade'])) as $key => $enabled) {
+                    $old = $row[$kind . '_' . $key];
+                    if ($enabled && isset($info[$key]) && ($old < $info[$key])) {
+                        $pending[] = $owner . $label . (($key == 'version') ? '' : ' (hack)') . ' ' . intval($old) . ' → ' . $info[$key];
+                    }
+                }
+            }
+        }
+    }
+    sort($pending);
+    $html = empty($pending) ? do_lang('FU_COMPONENT_NONE') : '<strong>' . do_lang('FU_COMPONENT_PENDING') . '</strong><ul><li>' . implode('</li><li>', array_map('escape_html', $pending)) . '</li></ul>';
+    if (!empty($unknown)) {
+        $html .= '<br />' . do_lang('FU_COMPONENT_UNKNOWN') . ' ' . escape_html(implode(', ', array_unique($unknown)));
+    }
+    return $html;
+}
+
+/**
+ * Read conventional literal metadata only. Strip comments and ignore strings
+ * containing PHP fragments. Never evaluate a module during the status check.
+ *
+ * @param  PATH $path Component source
+ * @return ?array Declared migration fields (null: manual review needed)
+ */
+function upgrade_static_component_info($path)
+{
+    if ((!function_exists('token_get_all')) || (!is_file($path)) || (!is_readable($path))) {
+        return null;
+    }
+    $source = file_get_contents($path);
+    if ($source === false) {
+        return null;
+    }
+    $tokens = array();
+    foreach (token_get_all($source) as $token) {
+        if (is_array($token) && in_array($token[0], array(T_WHITESPACE, T_COMMENT, T_DOC_COMMENT, T_ENCAPSED_AND_WHITESPACE))) {
+            continue;
+        }
+        $tokens[] = is_array($token) ? $token[1] : $token;
+    }
+    $info = array();
+    $install = false;
+    $inside = false;
+    foreach ($tokens as $i => $token) {
+        if ($token === 'function') {
+            $method = strtolower($tokens[$i + 1] ?? '');
+            $inside = ($method === 'info');
+            $install = $install || ($method === 'install');
+        }
+        if (!$inside || ($token !== '$info') || (($tokens[$i + 1] ?? '') !== '[')) {
+            continue;
+        }
+        $key = trim($tokens[$i + 2] ?? '', "'\"");
+        if (!in_array($key, array('version', 'hack_version', 'update_require_upgrade', 'hack_require_upgrade'))) {
+            continue;
+        }
+        $value = strtolower($tokens[$i + 5] ?? '');
+        if ((($tokens[$i + 3] ?? '') !== ']') || (($tokens[$i + 4] ?? '') !== '=') || (($tokens[$i + 6] ?? '') !== ';') || array_key_exists($key, $info)) {
+            return null;
+        }
+        if (preg_match('#^[0-9]+$#D', $value) != 0) {
+            $info[$key] = intval($value);
+        } elseif (in_array($value, array('true', 'false', 'null'))) {
+            $info[$key] = ($value === 'null') ? null : ($value === 'true');
+        } else {
+            return null;
+        }
+    }
+    if (!$install && empty($info['update_require_upgrade'])) {
+        return array();
+    }
+    return ($install && isset($info['version'])) ? $info : null;
 }

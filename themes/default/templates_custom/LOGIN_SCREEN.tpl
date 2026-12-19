@@ -3,7 +3,7 @@
 {$SET,login_screen,1}
 
 <div class="login_page">
-	{+START,IF_NON_EMPTY,{$CONFIG_OPTION,facebook_appid}}{+START,IF,{$CONFIG_OPTION,facebook_allow_signups}}
+	{+START,IF_NON_EMPTY,{$CONFIG_OPTION,facebook_appid,1}}{+START,IF,{$CONFIG_OPTION,facebook_allow_signups,1}}
 		{+START,IF_EMPTY,{$FB_CONNECT_UID}}
 			<h2>{!facebook:LOGIN_FACEBOOK_HEADER}</h2>
 
