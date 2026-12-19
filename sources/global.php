@@ -49,6 +49,18 @@ if ((strpos($script_name, '/sources/') !== false) || (strpos($script_name, '/sou
 function require_code($codename, $light_exit = false, $has_custom = null)
 {
     global $REQUIRED_CODE, $FILE_BASE, $SITE_INFO;
+    // The host guard may quarantine the signed catalogue after a partial upgrade.
+    // Check the resolved module here too, including internal page requests.
+    if (defined('EXTENDED_CATALOGUE_UNAVAILABLE') && EXTENDED_CATALOGUE_UNAVAILABLE) {
+        $catalogue_code = basename($codename, '.php');
+        if (in_array($catalogue_code, array('admin_extended_addons', 'extended_addon_browser', 'extended_addon_install_controller', 'extended_registry_admin_review', 'extended_registry_trust', 'extended_manifest_verify', 'extended_catalogue_high_water', 'extended_addon_catalogue'), true)) {
+            if ($light_exit) {
+                return;
+            }
+            warn_exit('Extended addon catalogues are unavailable. Ask the server administrator to verify the installed catalogue files against the approved release.');
+        }
+    }
+
     if (isset($REQUIRED_CODE[$codename])) {
         return;
     }
