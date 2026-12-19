@@ -523,37 +523,42 @@ function insert_lang_comcode_attachments($field_name, $level, $text, $type = 'nu
     $lang_id = null;
     $lock = false;
     table_id_locking_start($connection, $lang_id, $lock);
+    try {
+        if (user_lang() == 'Gibb') { // Debug code to help us spot language layer bugs. We expect &keep_lang=EN to show EnglishEnglish content, but otherwise no EnglishEnglish content.
+            $map = array(
+                'source_user' => $source_user,
+                'broken' => 0,
+                'importance_level' => $level,
+                'text_original' => 'EnglishEnglishWarningWrongLanguageWantGibberishLang',
+                'text_parsed' => '',
+                'language' => 'EN',
+            );
+            if ($lang_id === null) {
+                $lang_id = $connection->query_insert('translate', $map, true);
+            } else {
+                $connection->query_insert('translate', array('id' => $lang_id) + $map);
+            }
+        }
 
-    if (user_lang() == 'Gibb') { // Debug code to help us spot language layer bugs. We expect &keep_lang=EN to show EnglishEnglish content, but otherwise no EnglishEnglish content.
         $map = array(
             'source_user' => $source_user,
             'broken' => 0,
             'importance_level' => $level,
-            'text_original' => 'EnglishEnglishWarningWrongLanguageWantGibberishLang',
-            'text_parsed' => '',
-            'language' => 'EN',
+            'text_original' => $_info['comcode'],
+            'text_parsed' => $text_parsed,
+            'language' => user_lang(),
         );
         if ($lang_id === null) {
             $lang_id = $connection->query_insert('translate', $map, true);
         } else {
             $connection->query_insert('translate', array('id' => $lang_id) + $map);
         }
+    } catch (Throwable $error) {
+        if ($lock && (strpos(get_db_type(), 'mysql') !== false)) {
+            table_id_locking_end($connection, $lang_id, $lock);
+        }
+        throw $error;
     }
-
-    $map = array(
-        'source_user' => $source_user,
-        'broken' => 0,
-        'importance_level' => $level,
-        'text_original' => $_info['comcode'],
-        'text_parsed' => $text_parsed,
-        'language' => user_lang(),
-    );
-    if ($lang_id === null) {
-        $lang_id = $connection->query_insert('translate', $map, true);
-    } else {
-        $connection->query_insert('translate', array('id' => $lang_id) + $map);
-    }
-
     table_id_locking_end($connection, $lang_id, $lock);
 
     final_attachments_from_preview($id, $connection);

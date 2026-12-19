@@ -1090,13 +1090,23 @@ function remap_portable_as_trans($portable_data, $field, $connection)
         }
     }
 
-    $connection->query('LOCK TABLES ' . get_table_prefix() . 'translate', null, null, true);
-    $id = $connection->query_select_value('translate', 'MAX(id)');
-    $id = ($id === null) ? null : ($id + 1);
+    $lock = false;
+    $id = null;
+    if (strpos(get_db_type(), 'mysql') !== false) {
+        mysql_translation_id_start($connection, $id, $lock, 'translate', 'id');
+        if ($id === null) {
+            $id = db_get_first_id();
+        }
+    } else {
+        $id = $connection->query_select_value('translate', 'MAX(id)');
+        $id = ($id === null) ? null : ($id + 1);
+    }
 
-    table_from_portable_rows('translate', $portable_data, array('id' => $id, 'text_parsed' => ''), TABLE_REPLACE_MODE_NONE, $connection);
-
-    $connection->query('UNLOCK TABLES', null, null, true);
+    try {
+        table_from_portable_rows('translate', $portable_data, array('id' => $id, 'text_parsed' => ''), TABLE_REPLACE_MODE_NONE, $connection);
+    } finally {
+        table_id_locking_end($connection, $id, $lock);
+    }
 
     return array($field => $id);
 }

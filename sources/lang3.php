@@ -326,23 +326,28 @@ function _insert_lang($field_name, $text, $level, $connection = null, $comcode =
 
     $lock = false;
     table_id_locking_start($connection, $id, $lock);
+    try {
+        if ($lang == 'Gibb') { // Debug code to help us spot language layer bugs. We expect &keep_lang=EN to show EnglishEnglish content, but otherwise no EnglishEnglish content.
+            $map = array('source_user' => $source_user, 'broken' => 0, 'importance_level' => $level, 'text_original' => 'EnglishEnglishWarningWrongLanguageWantGibberishLang', 'text_parsed' => '', 'language' => 'EN');
+            if ($id === null) {
+                $id = $connection->query_insert('translate', $map, true, false, $save_as_volatile);
+            } else {
+                $connection->query_insert('translate', array('id' => $id) + $map, false, false, $save_as_volatile);
+            }
+        }
 
-    if ($lang == 'Gibb') { // Debug code to help us spot language layer bugs. We expect &keep_lang=EN to show EnglishEnglish content, but otherwise no EnglishEnglish content.
-        $map = array('source_user' => $source_user, 'broken' => 0, 'importance_level' => $level, 'text_original' => 'EnglishEnglishWarningWrongLanguageWantGibberishLang', 'text_parsed' => '', 'language' => 'EN');
-        if ($id === null) {
+        $map = array('source_user' => $source_user, 'broken' => 0, 'importance_level' => $level, 'text_original' => $text, 'text_parsed' => $text_parsed, 'language' => $lang);
+        if (($id === null) || ($id === 0)) { //==0 because unless MySQL NO_AUTO_VALUE_ON_ZERO is on, 0 insertion is same as null is same as "use autoincrement"
             $id = $connection->query_insert('translate', $map, true, false, $save_as_volatile);
         } else {
             $connection->query_insert('translate', array('id' => $id) + $map, false, false, $save_as_volatile);
         }
+    } catch (Throwable $error) {
+        if ($lock && (strpos(get_db_type(), 'mysql') !== false)) {
+            table_id_locking_end($connection, $id, $lock);
+        }
+        throw $error;
     }
-
-    $map = array('source_user' => $source_user, 'broken' => 0, 'importance_level' => $level, 'text_original' => $text, 'text_parsed' => $text_parsed, 'language' => $lang);
-    if (($id === null) || ($id === 0)) { //==0 because unless MySQL NO_AUTO_VALUE_ON_ZERO is on, 0 insertion is same as null is same as "use autoincrement"
-        $id = $connection->query_insert('translate', $map, true, false, $save_as_volatile);
-    } else {
-        $connection->query_insert('translate', array('id' => $id) + $map, false, false, $save_as_volatile);
-    }
-
     table_id_locking_end($connection, $id, $lock);
 
     if (count($connection->text_lookup_cache) < 5000) {

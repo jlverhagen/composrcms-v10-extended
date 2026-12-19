@@ -410,14 +410,19 @@ function _load_comcode_page_not_cached($string, $zone, $codename, $file_base, $c
             $map['string_index'] = null;
             $lock = false;
             table_id_locking_start($GLOBALS['SITE_DB'], $map['string_index'], $lock);
-
-            $trans_map = array('source_user' => $page_submitter, 'broken' => 0, 'importance_level' => 1, 'text_original' => $comcode, 'text_parsed' => $text_parsed, 'language' => $lang);
-            if ($map['string_index'] === null) {
-                $map['string_index'] = $GLOBALS['SITE_DB']->query_insert('translate', $trans_map, true, true, true);
-            } else {
-                $GLOBALS['SITE_DB']->query_insert('translate', array('id' => $map['string_index']) + $trans_map, false, true, true);
+            try {
+                $trans_map = array('source_user' => $page_submitter, 'broken' => 0, 'importance_level' => 1, 'text_original' => $comcode, 'text_parsed' => $text_parsed, 'language' => $lang);
+                if ($map['string_index'] === null) {
+                    $map['string_index'] = $GLOBALS['SITE_DB']->query_insert('translate', $trans_map, true, true, true);
+                } else {
+                    $GLOBALS['SITE_DB']->query_insert('translate', array('id' => $map['string_index']) + $trans_map, false, true, true);
+                }
+            } catch (Throwable $error) {
+                if ($lock && (strpos(get_db_type(), 'mysql') !== false)) {
+                    table_id_locking_end($GLOBALS['SITE_DB'], $map['string_index'], $lock);
+                }
+                throw $error;
             }
-
             table_id_locking_end($GLOBALS['SITE_DB'], $map['string_index'], $lock);
         } else {
             $map['string_index'] = $comcode;
