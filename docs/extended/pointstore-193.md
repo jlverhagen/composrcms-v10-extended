@@ -58,4 +58,23 @@ A process killed inside the critical section can leave a pstore_lock_ record. It
 
 Run the distinct-ID probe with the same three arguments and isolated setup as the renewal probe. It starts two PHP processes per scenario and creates uniquely prefixed tables in fixture193 so both workers can share them. Product definitions, transaction capture, members and messages are synthetic. Claims, permissions and sales use the Core SQL builders and MySQLi driver. No real payments or shared-site changes. The private server was stopped after verification.
 
-Installed CMS and signed-package acceptance, provider identity and charge reconciliation, historical replay, refunds, persistent cache behavior, price rounding and download authorization still need review under #193.
+## Pricing, conversion and Downloads policy (2026-12-18)
+
+Both Pointstore hooks divide positive whole points by the configured positive decimal points per currency unit. Round half up once to Core's two checkout decimals. One point at 200 per unit costs 0.01. At 201 it costs 0.00 and deliberately uses free checkout. Invalid rates, unsupported amounts and unknown store currencies do not produce offers. This policy uses two decimals for every Core currency.
+
+The free wizard identifies the selected code even when titles coincide, generates a fresh transaction ID and rechecks the free price and currency. Fulfilment requires matching Core amount and currency details. Reconcile pending claims manually when details are missing or stale. Display conversion caches rates for one day and retains the original currency and amount if conversion fails or would erase a positive price. Settlement stays in the store currency.
+
+Deploy matching Core and addon revisions. Core changes also affect other users of the purchase wizard, display conversion and Downloads. A custom product sends instructions and grants no file entitlement. Permission products use existing CMS access rules. Gateway and direct delivery check site, zone, page, category, download privilege, privacy and validation rules. Separate download point costs still apply. Core cannot retract delivered files or control independently public URLs.
+
+### Private regression results
+
+PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 each passed the following checks using synthetic services and local files.
+
+- [Checkout](probes/pointstore-to-main-isolated.php) passed 2,668 checks in 201 cases per runtime. Coverage included duplicate titles, repeated free checkout, changed prices, gross and currency mismatches, rate cache age and invalid conversion. A separate missing-price run returned the normal missing-product error without a PHP diagnostic.
+- [Decimal oracle](probes/pointstore-193-decimals.py) matched Python Decimal ROUND_HALF_UP in 5,000 cases per runtime, 20,000 total.
+- [Downloads](probes/pointstore-193-downloads.php) passed 887 checks in 32 cases per runtime plus separate closed-site checks for both paths. A current authorized member received local file bytes. Expired, revoked or unrelated grants and custom sales alone did not deliver the file. The probe models request caches and privacy decisions.
+- Private MariaDB 10.5.29 with MyISAM and InnoDB passed 256 renewal/accounting cases and 56 different-ID pairs across the matrix. All 16 same-ID pairs delivered exactly once. The isolated server was shut down.
+
+Run the PHP probes from the checkout root with the absolute checkout path as first argument. Also run checkout with missing-price as second argument and Downloads with gateway and direct separately as second arguments for the closed-site checks. Run the Python 3.11 oracle with the PHP executable path.
+
+No live payments, external exchange requests, real mail or shared-site changes. Installed CMS and signed-package acceptance, persistent caches, provider identity and charge reconciliation, historical replay and refunds remain open under #193.

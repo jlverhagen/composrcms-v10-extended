@@ -450,11 +450,12 @@ function handle_transaction_script()
  * @param  SHORT_TEXT $parent_txn_id The ID of the parent transaction
  * @param  string $period The subscription period (blank: N/A / unknown: trust is correct on the gateway)
  * @param  ID_TEXT $via The payment gateway
+ * @param  ?ID_TEXT $free_type_code Selected free wizard product (null: normal gateway lookup)
  * @return ?ID_TEXT The product purchased (null: error)
  */
-function handle_confirmed_transaction($purchase_id, $item_name, $payment_status, $reason_code, $pending_reason, $memo, $mc_gross, $mc_currency, $txn_id, $parent_txn_id, $period, $via)
+function handle_confirmed_transaction($purchase_id, $item_name, $payment_status, $reason_code, $pending_reason, $memo, $mc_gross, $mc_currency, $txn_id, $parent_txn_id, $period, $via, $free_type_code = null)
 {
-    $is_subscription = ($item_name == '');
+    $is_subscription = (($free_type_code === null) && ($item_name == ''));
 
     // Try and locate the product
     if ($is_subscription) { // Subscription
@@ -480,9 +481,17 @@ function handle_confirmed_transaction($purchase_id, $item_name, $payment_status,
         }
     } else {
         // Find what we sold
-        list($found, $type_code) = find_product_row($item_name, true, true);
+        if ($free_type_code !== null) {
+            // Titles can collide. Recheck the exact free wizard product before recording payment.
+            list($found, $type_code) = find_product_row($free_type_code, true, false);
+            if (($found === null) || ($via !== 'manual') || ($type_code !== $free_type_code) || ($found[0] != PRODUCT_PURCHASE_WIZARD) || !is_numeric($found[1]) || ($found[1] != '0') || ($mc_currency !== ($found[5] ?? get_option('currency')))) {
+                warn_exit(do_lang_tempcode('ECOMMERCE_PRODUCT_MISSING'));
+            }
+        } else {
+            list($found, $type_code) = find_product_row($item_name, true, true);
+        }
 
-        if ($found[0] == PRODUCT_SUBSCRIPTION) {
+        if (($found !== null) && ($found[0] == PRODUCT_SUBSCRIPTION)) {
             exit(); // We ignore separate payment signal for subscriptions (for Paypal it is web_accept)
         }
     }

@@ -13,6 +13,66 @@
  * @package    pointstore_to_main
  */
 
+// Use the same two decimal places as Core checkout. Divide the decimal
+// configuration as integers so a half-cent is rounded exactly once.
+function pointstore_money_quote($points)
+{
+    $rate = get_option('points_per_currency_unit');
+    $currency = get_option('currency');
+    if (!is_numeric($points) || !is_numeric($rate) || !is_string($currency)) {
+        return null;
+    }
+    $points = strval($points);
+    $rate = trim(strval($rate));
+    if (!preg_match('/^[1-9][0-9]*$/D', $points) || !preg_match('/^([0-9]+)(?:\.([0-9]+))?$/D', $rate, $parts)) {
+        return null;
+    }
+    $fraction = rtrim($parts[2] ?? '', '0');
+    $digits = ltrim($parts[1] . $fraction, '0');
+    $divisor = intval($digits);
+    if (($divisor < 1) || ($divisor > intdiv(PHP_INT_MAX, 10))) {
+        return null;
+    }
+
+    $currency = strtoupper(trim($currency));
+    require_code('currency');
+    static $currencies = null;
+    if ($currencies === null) {
+        $currencies = get_currency_map();
+    }
+    if (!isset($currencies[$currency])) {
+        return null;
+    }
+
+    $numerator = $points . str_repeat('0', strlen($fraction) + 2);
+    $remainder = 0;
+    $cents = '';
+    for ($i = 0; $i < strlen($numerator); $i++) {
+        $partial = $remainder * 10 + intval($numerator[$i]);
+        $cents .= strval(intdiv($partial, $divisor));
+        $remainder = $partial % $divisor;
+    }
+    $cents = ltrim($cents, '0');
+    if (intval($cents) >= PHP_INT_MAX) {
+        return null;
+    }
+    $minor = intval($cents) + (($remainder * 2 >= $divisor) ? 1 : 0);
+    // A valid positive points price may round to a free wizard purchase.
+    $price = strval(intdiv($minor, 100)) . '.' . str_pad(strval($minor % 100), 2, '0', STR_PAD_LEFT);
+    if (float_to_raw_string(floatval($price)) !== $price) {
+        return null;
+    }
+    return array($price, $currency);
+}
+
+function pointstore_confirm_quote($points, $details)
+{
+    $quote = pointstore_money_quote($points);
+    if (($quote === null) || !isset($details[1], $details[5]) || ($quote !== array($details[1], $details[5]))) {
+        throw new RuntimeException('Pointstore price or currency changed. Reconcile the pending payment.');
+    }
+}
+
 // Both Pointstore hooks ship together. Core records transactions by ID and
 // timestamp, so a later delivery can still reach the same callback.
 function pointstore_begin_fulfilment($hook, $member, $type_code, $txn_id)
@@ -132,6 +192,7 @@ function handle_custom_purchase($purchase_id, $details, $type_code, $payment_sta
     }
     $row = $rows[0];
 
+    pointstore_confirm_quote($row['c_cost'], $details);
     $c_title = get_translated_text($row['c_title']);
 
     $lock = null;
@@ -181,24 +242,19 @@ class Hook_ecommerce_custom
      */
     public function get_products()
     {
-        $ppc = floatval(get_option('points_per_currency_unit'));
-        if ($ppc <= 0.0) {
-            return array();
-        }
-
         $rows = $GLOBALS['SITE_DB']->query_select('pstore_customs', array('*'), array('c_enabled' => 1));
 
         $products = array();
         foreach ($rows as $row) {
-            if ($row['c_cost'] > 0) {
-                $cost = floatval($row['c_cost']) / $ppc;
+            $quote = pointstore_money_quote($row['c_cost']);
+            if ($quote !== null) {
                 $products['CUSTOM_' . strval($row['id'])] = array(
                     PRODUCT_PURCHASE_WIZARD,
-                    float_to_raw_string($cost),
+                    $quote[0],
                     'handle_custom_purchase',
                     array(),
                     get_translated_text($row['c_title']),
-                    get_option('currency'),
+                    $quote[1],
                 );
             }
         }
@@ -223,7 +279,7 @@ class Hook_ecommerce_custom
         if (array_key_exists(0, $rows)) {
             $row = $rows[0];
 
-            if (($row['c_enabled'] != 1) || ($row['c_cost'] <= 0) || (floatval(get_option('points_per_currency_unit')) <= 0.0)) {
+            if (($row['c_enabled'] != 1) || (pointstore_money_quote($row['c_cost']) === null)) {
                 return ECOMMERCE_PRODUCT_DISABLED;
             }
 

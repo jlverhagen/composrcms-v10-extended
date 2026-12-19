@@ -7,10 +7,15 @@ set_error_handler(function ($n, $s, $f, $l) { if (error_reporting() & $n) { thro
 function ck($v, $s) { ++$GLOBALS['checks']; if (!$v) { throw new RuntimeException($s); } }
 function tc($s, $f) { ++$GLOBALS['cases']; try { $f(); } catch (Throwable $e) { $GLOBALS['failures'][] = array('case' => $s, 'error' => get_class($e) . ': ' . $e->getMessage()); } }
 function cms_version_number() { return 10.0; }
-function require_lang($n) { ck(in_array($n, array('ecommerce', 'pointstore'), true), 'language dependency'); }
-function require_code($n) { ck(in_array($n, array('permissions', 'database/shared/mysql', 'notifications', 'mail', 'hooks/systems/ecommerce/custom', 'hooks/systems/ecommerce/permission'), true), 'named dependency: ' . $n); }
-function get_option($n) { return $n === 'currency' ? 'USD' : $GLOBALS['rate']; }
-function float_to_raw_string($n) { return (string)$n; } // Explicit formatting adapter; no Core rounding acceptance.
+function require_lang($n) { ck(in_array($n, array('ecommerce', 'pointstore', 'downloads'), true), 'language dependency'); }
+function require_code($n) { ck(in_array($n, array('hooks/systems/ecommerce_via/fixture', 'downloads', 'failure', 'content_privacy', 'files', 'files2', 'mime_types', 'points2', 'currency', 'json', 'permissions', 'database/shared/mysql', 'notifications', 'mail', 'hooks/systems/ecommerce/custom', 'hooks/systems/ecommerce/permission'), true), 'named dependency: ' . $n); }
+function get_option($n) { if (isset($GLOBALS['fixture_options'][$n])) { return $GLOBALS['fixture_options'][$n]; } if ($n === 'currency_api_key') { return 'fixture'; } return $n === 'currency' ? ($GLOBALS['currency'] ?? 'USD') : $GLOBALS['rate']; }
+// Use the released formatter without bootstrapping the shared site.
+$formatter = file_get_contents($root . '/sources/global3.php');
+$start = strpos($formatter, 'function float_to_raw_string(');
+$end = strpos($formatter, "\n}", $start);
+eval(substr($formatter, $start, $end + 2 - $start));
+require $root . '/sources/currency.php';
 function get_translated_text($id) { return (string)$id; }
 function get_translated_tempcode($table, $row, $field) { return new Tempcode($table . ':' . $row[$field]); }
 function get_site_default_lang() { return 'EN'; }
@@ -22,7 +27,7 @@ function dispatch_notification(...$args) { $GLOBALS['notifications'][] = $args; 
 function mail_wrap(...$args) { $GLOBALS['mails'][] = $args; }
 function warn_exit($message) { throw new RuntimeException('warn:' . $message); }
 function filter_naughty_harsh($s) { return preg_replace('#[^a-zA-Z0-9_]#', '', $s); }
-function is_guest($id) { return $id === 0; }
+function is_guest($id = null) { return ($id ?? get_member()) === 0; }
 function find_all_hooks($system, $type) { ck($system === 'systems' && $type === 'ecommerce', 'Core discovery service'); return array('custom' => 'sources_custom', 'permission' => 'sources_custom'); }
 function object_factory($class, $allow = false) { return new $class(); }
 function mixed() { return null; }
@@ -84,6 +89,7 @@ class DatabaseFixture {
         $this->writes[] = array($table, $map, $id); return $id ? 71 : null; }
 }
 function reset_fixture() {
+    $GLOBALS['currency'] = 'USD';
     $GLOBALS['SITE_DB'] = new DatabaseFixture(); $GLOBALS['FORUM_DRIVER'] = new ForumFixture();
     $GLOBALS['notifications'] = array(); $GLOBALS['mails'] = array(); $GLOBALS['rate'] = '10';
     $GLOBALS['SITE_DB']->tables = array('pstore_customs' => array(array('id' => 7, 'c_title' => 'Custom & title', 'c_cost' => 50, 'c_enabled' => 1, 'c_one_per_member' => 0, 'c_description' => 'custom description', 'c_mail_subject' => 'Subject', 'c_mail_body' => 'Actual custom body')), 'pstore_permissions' => array(array('id' => 9, 'p_title' => 'Permission title', 'p_cost' => 100, 'p_enabled' => 1, 'p_description' => 'permission description', 'p_type' => 'member_zone_access', 'p_zone' => 'site', 'p_page' => 'downloads', 'p_module' => 'downloads', 'p_category' => '1', 'p_privilege' => 'view_private_content', 'p_hours' => null, 'p_mail_subject' => 'Permission subject', 'p_mail_body' => 'Permission body')));
@@ -95,6 +101,12 @@ require $root . '/sources_custom/hooks/systems/ecommerce/custom.php';
 require $root . '/sources_custom/hooks/systems/ecommerce/permission.php';
 if (defined('POINTSTORE_RACE_FIXTURE')) {
     return;
+}
+if (isset($argv[2]) && ($argv[2] === 'missing-price')) {
+    reset_fixture();
+    $GLOBALS['rate'] = '0';
+    dispatch_fixture('CUSTOM_7', 'removed');
+    exit(1);
 }
 tc('registry', function () use ($root) {
     $r = new Hook_addon_registry_pointstore_to_main(); $files = $r->get_file_list();
@@ -135,7 +147,7 @@ foreach (array('custom', 'permission') as $type) {
 foreach (array('', 'Subject') as $subject) {
     tc('custom fulfillment mail ' . json_encode($subject), function () use ($subject) {
         reset_fixture(); $GLOBALS['SITE_DB']->tables['pstore_customs'][0]['c_mail_subject'] = $subject;
-        call_user_func_array('handle_custom_purchase', array(42, array(), 'CUSTOM_7', 'Completed', 'synthetic-txn'));
+        call_user_func_array('handle_custom_purchase', array(42, array(1 => '5.00', 5 => 'USD'), 'CUSTOM_7', 'Completed', 'synthetic-txn'));
         $writes = $GLOBALS['SITE_DB']->writes; ck(count($writes) === 1 && $writes[0][0] === 'sales', 'one captured sale'); ck($writes[0][1]['memberid'] === 42 && $writes[0][1]['details2'] === '7', 'sale identity');
         ck(count($GLOBALS['notifications']) === 1 && $GLOBALS['notifications'][0][1] === 'custom7_71', 'notification identity');
         ck(count($GLOBALS['mails']) === ($subject === '' ? 0 : 1), 'optional mail');
@@ -151,7 +163,7 @@ foreach (array('member_privileges', 'member_category_access', 'member_page_acces
         elseif ($kind === 'member_page_access') { $expected += array('zone_name' => 'site', 'page_name' => 'downloads'); }
         else { $expected += array('zone_name' => 'site'); }
         ck(get_sales_permission_map($row, 42) === $expected, 'permission schema map');
-        $before = time(); call_user_func_array('handle_permission_purchase', array(42, array(), 'PERMISSION_9', 'Completed', 'synthetic-txn')); $after = time();
+        $before = time(); call_user_func_array('handle_permission_purchase', array(42, array(1 => '10.00', 5 => 'USD'), 'PERMISSION_9', 'Completed', 'synthetic-txn')); $after = time();
         $writes = $GLOBALS['SITE_DB']->writes; ck(count($writes) === 2 && $writes[0][0] === $kind, 'single captured grant'); $map = $writes[0][1]; $expiry = $map['active_until']; unset($map['active_until']); ck($map === $expected, 'grant row');
         ck($writes[1][0] === 'sales' && $writes[1][1] === array('date_and_time' => $writes[1][1]['date_and_time'], 'memberid' => 42, 'purchasetype' => 'PURCHASE_PERMISSION_PRODUCT', 'details' => 'Permission title', 'details2' => '9'), 'permission sale');
         ck($writes[1][1]['date_and_time'] >= $before && $writes[1][1]['date_and_time'] <= $after, 'sale timestamp');
@@ -185,7 +197,7 @@ foreach (array('custom', 'permission') as $type) { tc('missing fulfillment ' . $
     try { $callback(42, array(), $type === 'custom' ? 'CUSTOM_7' : 'PERMISSION_9', 'Completed', 'synthetic-txn'); ck(false, 'missing must warn'); } catch (RuntimeException $e) { ck($e->getMessage() === 'warn:MISSING_RESOURCE', 'missing warning'); }
     ck($GLOBALS['SITE_DB']->writes === array() && $GLOBALS['mails'] === array() && $GLOBALS['notifications'] === array(), 'missing no effects');
 }); }
-function addon_installed($addon) { return false; }
+function addon_installed($addon) { return !empty($GLOBALS['fixture_addons'][$addon]); }
 function get_page_name() { return 'purchase'; }
 function dispatch_fixture($code, $txn, $status = 'Completed', $member = '42') {
     $amount = ($code === 'CUSTOM_7') ? '5' : '10';
@@ -334,5 +346,144 @@ foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
         ck(count($db->writes) === ($code === 'CUSTOM_7' ? 0 : 1) && !$GLOBALS['mails'] && !$GLOBALS['notifications'], 'no success message or repeat grant');
     });
 }
-echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual three addon payloads and Core ecommerce constants/find_product_row dispatcher, with named in-memory projection-aware DB/forum/config/translation/formatting/Tempcode/mail/notification/require services. Native scalar conversions, time and callback invocation only. No actual SQL/CMS bootstrap/override discovery/Tempcode/real payments/providers/permission grants/mail/notifications/installation/FPM/browser/security/payment lifecycle acceptance. Synthetic handle_confirmed_transaction events exercise callbacks. SQL concurrency is tested separately. No gateway retry acceptance.')) . "\n";
+// No external requests. Capture the FX cache and provide synthetic rates.
+function get_value_newer_than($key, $cutoff, $elective) {
+    ck($key === 'currency_USD_EUR' && $elective && abs(time() - 86400 - $cutoff) <= 2, 'one-day rate cutoff');
+    return ($GLOBALS['fx_date'] > $cutoff) ? $GLOBALS['fx_rate'] : null;
+}
+function set_value($key, $value, $elective) {
+    ck($key === 'currency_USD_EUR' && $elective, 'rate-only cache');
+    $GLOBALS['fx_date'] = time();
+    $GLOBALS['fx_rate'] = $value;
+}
+function http_download_file(...$args) { ++$GLOBALS['fx_requests']; return $GLOBALS['fx_response']; }
+function escape_html($text) { return $text; }
+function float_format($amount) { return float_to_raw_string($amount); }
+
+tc('display exchange rates', function () {
+    reset_fixture();
+    $GLOBALS['fx_requests'] = 0;
+    $GLOBALS['fx_rate'] = '2';
+    $GLOBALS['fx_date'] = time() - 90000;
+    $GLOBALS['fx_response'] = '{"USD_EUR":{"val":0.875}}';
+    ck(currency_convert(2.00, 'USD', 'EUR', true) === '&euro;1.75', 'replace stale rate');
+    ck(currency_convert(1.00, 'USD', 'eur') === 0.88 && $GLOBALS['fx_requests'] === 1, 'reuse rate and round');
+    ck(currency_convert(1.00, 'USD', 'USD') === 1.0 && $GLOBALS['fx_requests'] === 1, 'same currency');
+    ck(currency_convert(0.001, 'USD', 'EUR', true) === '$0.00', 'sub-cent display fallback');
+    ck(currency_convert(2.00, 'USD', 'ZZZ', true) === '$2.00' && $GLOBALS['fx_requests'] === 1, 'unknown destination');
+    ck(currency_convert(2.00, 'ZZZ', 'USD') === null, 'unknown source');
+    foreach (array(false, 'bad', '{"USD_EUR":{"val":-2}}', '{"USD_EUR":{"val":"0"}}', '{"USD_EUR":{"val":[]}}') as $response) {
+        $GLOBALS['fx_rate'] = 'invalid';
+        $GLOBALS['fx_response'] = $response;
+        ck(currency_convert(2.00, 'USD', 'EUR', true) === '$2.00', 'retain original currency');
+    }
+    ck(pointstore_money_quote(20) === array('2.00', 'USD'), 'display currency never changes settlement');
+});
+foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
+    foreach (array(
+        array(1, '200', '0.01'), array(1, '201', '0.00'), array(1, '199', '0.01'),
+        array(201, '200.0', '1.01'), array(1, '3', '0.33'), array(2, '3', '0.67'),
+        array(1, '0.125', '8.00'), array(1, '100.0', '0.01'), array(50, '2.5', '20.00'),
+        array(2147483647, '100', '21474836.47'), array(1, '0.00000000000000001', null),
+        array(1, '10oops', null), array(1, '1e999', null), array(1, '0.0', null),
+        array(-1, '1', null), array(1.5, '1', null),
+    ) as list($points, $rate, $expected)) {
+        tc('price ' . $code . '-' . $points . '/' . $rate, function () use ($code, $points, $rate, $expected) {
+            reset_fixture();
+            $custom = ($code === 'CUSTOM_7');
+            $GLOBALS['rate'] = $rate;
+            $GLOBALS['currency'] = 'eur';
+            $db = $GLOBALS['SITE_DB'];
+            $db->tables[$custom ? 'pstore_customs' : 'pstore_permissions'][0][$custom ? 'c_cost' : 'p_cost'] = $points;
+            $hook = $custom ? new Hook_ecommerce_custom() : new Hook_ecommerce_permission();
+            $products = $hook->get_products();
+            $available = $hook->is_available($code, 42);
+            if ($expected === null) {
+                ck(!$products && $available === ECOMMERCE_PRODUCT_DISABLED, 'not for sale');
+                $callback = $custom ? 'handle_custom_purchase' : 'handle_permission_purchase';
+                try { $callback('42', array(1 => '0.00', 5 => 'EUR'), $code, 'Completed', 'unpriced'); ck(false, 'must block'); }
+                catch (RuntimeException $e) { ck($e->getMessage() === 'warn:MISSING_RESOURCE', 'invalid completion'); }
+                ck(!$db->writes && !$db->ledger && !$GLOBALS['mails'], 'no free sale');
+                return;
+            }
+            ck($products[$code][1] === $expected && $products[$code][5] === 'EUR' && $available === ECOMMERCE_PRODUCT_AVAILABLE, 'exact quote');
+            handle_confirmed_transaction('42', '_' . $code, 'Completed', '', '', '', $expected, 'EUR', 'paid', '', '', 'fixture');
+            ck(count($db->writes) === ($custom ? 1 : 2), 'settled quote');
+        });
+    }
+    foreach (array(array(1 => '9.99', 5 => 'USD'), array(1 => ($code === 'CUSTOM_7') ? '5.00' : '10.00', 5 => 'EUR'), array()) as $details) {
+        tc('stale quote ' . $code . json_encode($details), function () use ($code, $details) {
+            reset_fixture();
+            $callback = ($code === 'CUSTOM_7') ? 'handle_custom_purchase' : 'handle_permission_purchase';
+            try { $callback(42, $details, $code, 'Completed', 'changed'); ck(false, 'stale quote'); }
+            catch (RuntimeException $e) { ck(strpos($e->getMessage(), 'Pointstore price') === 0, 'quote mismatch'); }
+            ck(!$GLOBALS['SITE_DB']->writes && !$GLOBALS['mails'], 'no delivery');
+        });
+    }
+}
+require $root . '/site/pages/modules/purchase.php';
+function get_screen_title($name) { return $name; }
+function warn_screen($title, $reason) { return $reason; }
+foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
+    tc('missing price in wizard ' . $code, function () use ($code) {
+        reset_fixture();
+        $GLOBALS['rate'] = '0';
+        ck((new Module_purchase())->_check_availability($code) === 'ECOMMERCE_PRODUCT_MISSING', 'stale checkout');
+        $GLOBALS['rate'] = '100.0';
+        $GLOBALS['currency'] = 'ZZZ';
+        ck(find_product($code) === null, 'unsupported settlement currency');
+    });
+    foreach (array('PURCHASE_WRONG_PRICE', 'PURCHASE_WRONG_CURRENCY') as $reason) {
+        tc($code . '-' . $reason, function () use ($code, $reason) {
+            reset_fixture();
+            $amount = ($reason === 'PURCHASE_WRONG_PRICE') ? '0.00' : (($code === 'CUSTOM_7') ? '5.00' : '10.00');
+            ob_start();
+            try {
+                handle_confirmed_transaction('42', '_' . $code, 'Completed', '', '', '', $amount, ($reason === 'PURCHASE_WRONG_PRICE') ? 'USD' : 'EUR', 'wrong', '', '', 'fixture');
+                ck(false, 'must stop');
+            } catch (ErrorException $e) {
+                ck($e->getMessage() === $reason && $e->getSeverity() === E_USER_NOTICE, 'Core rejection');
+            } finally {
+                ob_end_clean();
+            }
+            $db = $GLOBALS['SITE_DB'];
+            ck(!$db->transactions && !$db->ledger && !$db->writes && !$GLOBALS['mails'], 'no effects');
+        });
+    }
+}
+if (!defined('POINTSTORE_RACE_FIXTURE')) {
+    function get_member() { return 42; }
+    function get_param_string($key, $default = '') { return ($key === 'type_code') ? $GLOBALS['wizard_code'] : 'fixture'; }
+    class Hook_fixture {}
+    function inform_screen($title, $body) { return $body; }
+}
+foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
+    tc('free wizard ' . $code, function () use ($code) {
+        reset_fixture();
+        $GLOBALS['wizard_code'] = $code;
+        $db = $GLOBALS['SITE_DB'];
+        $GLOBALS['rate'] = '100000';
+        $db->tables['pstore_permissions'][0]['p_title'] = $db->tables['pstore_customs'][0]['c_title'];
+        $wizard = new Module_purchase();
+        ck($wizard->pay() === 'FREE_PURCHASE', 'no provider');
+        $tx = $db->transactions[0];
+        ck(($tx['t_amount'] === '0.00') && ($tx['t_currency'] === 'USD') && ($tx['t_via'] === 'manual') && ($tx['t_type_code'] === $code), 'exact free product');
+        ck(end($db->writes)[1]['purchasetype'] === (($code === 'CUSTOM_7') ? 'PURCHASE_CUSTOM_PRODUCT' : 'PURCHASE_PERMISSION_PRODUCT'), 'correct sale');
+        ck(count($GLOBALS['mails']) === 1, 'one delivery');
+        if ($code === 'CUSTOM_7') {
+            ck($wizard->pay() === 'FREE_PURCHASE' && $db->transactions[1]['id'] !== $tx['id'] && count($db->writes) === 2, 'unique repeatable free transactions');
+        }
+    });
+    tc('repriced free wizard ' . $code, function () use ($code) {
+        reset_fixture();
+        try {
+            handle_confirmed_transaction('42', 'stale', 'Completed', '', '', 'Free', '0.00', 'USD', 'manual-test', '', '', 'manual', $code);
+            ck(false, 'no longer free');
+        } catch (RuntimeException $e) {
+            ck($e->getMessage() === 'warn:ECOMMERCE_PRODUCT_MISSING', 'stale free selection');
+        }
+        ck(!$GLOBALS['SITE_DB']->transactions && !$GLOBALS['SITE_DB']->writes, 'no paid delivery');
+    });
+}
+echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual three addon payloads and Core ecommerce constants/find_product_row dispatcher, with named in-memory projection-aware DB/forum/config/translation/Tempcode/mail/notification/require services. Native scalar conversions, time and callback invocation only. No actual SQL/CMS bootstrap/override discovery/Tempcode/real payments/providers/permission grants/mail/notifications/installation/FPM/browser/security/payment lifecycle acceptance. Synthetic handle_confirmed_transaction events exercise callbacks. SQL concurrency is tested separately. No gateway retry acceptance.')) . "\n";
 exit($failures ? 1 : 0);

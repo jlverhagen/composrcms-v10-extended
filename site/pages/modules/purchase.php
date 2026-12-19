@@ -416,6 +416,9 @@ class Module_purchase
         }
 
         $temp = $object->get_products(true, $type_code);
+        if (!isset($temp[$type_code])) {
+            return warn_screen(get_screen_title('PURCHASING'), do_lang_tempcode('ECOMMERCE_PRODUCT_MISSING'));
+        }
         $price = $temp[$type_code][1];
         $item_name = $temp[$type_code][4];
         $currency = isset($temp[$type_code][5]) ? $temp[$type_code][5] : get_option('currency');
@@ -466,11 +469,11 @@ class Module_purchase
             $payment_status = 'Completed';
             $reason_code = '';
             $pending_reason = '';
-            $txn_id = 'manual-' . substr(uniqid('', true), 0, 10);
+            $txn_id = 'manual-' . bin2hex(random_bytes(16));
             $parent_txn_id = '';
             $memo = 'Free';
-            $mc_gross = '';
-            handle_confirmed_transaction($purchase_id, $item_name, $payment_status, $reason_code, $pending_reason, $memo, $mc_gross, $currency, $txn_id, $parent_txn_id, '', 'manual');
+            $mc_gross = '0.00';
+            handle_confirmed_transaction($purchase_id, $item_name, $payment_status, $reason_code, $pending_reason, $memo, $mc_gross, $currency, $txn_id, $parent_txn_id, '', 'manual', ($temp[$type_code][0] == PRODUCT_PURCHASE_WIZARD) ? $type_code : null);
             return inform_screen($this->title, do_lang_tempcode('FREE_PURCHASE'));
         }
 
@@ -590,7 +593,7 @@ class Module_purchase
 
                 $product_object = find_product($type_code);
 
-                if (method_exists($product_object, 'get_finish_url')) {
+                if (($product_object !== null) && method_exists($product_object, 'get_finish_url')) {
                     return redirect_screen($this->title, $product_object->get_finish_url($type_code, $message, get_param_integer('purchase_id', null)), $message);
                 }
             }
@@ -614,6 +617,9 @@ class Module_purchase
     public function _check_availability($type_code)
     {
         $object = find_product($type_code);
+        if ($object === null) {
+            return warn_screen(get_screen_title('PURCHASING'), do_lang_tempcode('ECOMMERCE_PRODUCT_MISSING'));
+        }
         if (!method_exists($object, 'is_available')) {
             warn_exit(do_lang_tempcode('INTERNAL_ERROR'));
         }

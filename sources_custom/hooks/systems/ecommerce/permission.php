@@ -87,6 +87,7 @@ function handle_permission_purchase($purchase_id, $details, $type_code, $payment
 
     $map = get_sales_permission_map($row, $member);
     $table = $row['p_type'];
+    pointstore_confirm_quote($row['p_cost'], $details);
     $title = get_translated_text($row['p_title']);
     // Two products may point at the same underlying member permission.
     // Serialize by member and table so SQL collation aliases share a lock.
@@ -177,24 +178,20 @@ class Hook_ecommerce_permission
      */
     public function get_products()
     {
-        $ppc = floatval(get_option('points_per_currency_unit'));
-        if ($ppc <= 0.0) {
-            return array();
-        }
-
+        require_code('hooks/systems/ecommerce/custom');
         $rows = $GLOBALS['SITE_DB']->query_select('pstore_permissions', array('*'), array('p_enabled' => 1));
 
         $products = array();
         foreach ($rows as $row) {
-            if (($row['p_cost'] > 0) && (pointstore_permission_expiry($row['p_hours'], time()) !== false) && in_array($row['p_type'], array('member_privileges', 'member_category_access', 'member_page_access', 'member_zone_access'), true)) {
-                $cost = floatval($row['p_cost']) / $ppc;
+            $quote = pointstore_money_quote($row['p_cost']);
+            if (($quote !== null) && (pointstore_permission_expiry($row['p_hours'], time()) !== false) && in_array($row['p_type'], array('member_privileges', 'member_category_access', 'member_page_access', 'member_zone_access'), true)) {
                 $products['PERMISSION_' . strval($row['id'])] = array(
                     PRODUCT_PURCHASE_WIZARD,
-                    float_to_raw_string($cost),
+                    $quote[0],
                     'handle_permission_purchase',
                     array(),
                     get_translated_text($row['p_title']),
-                    get_option('currency'),
+                    $quote[1],
                 );
             }
         }
@@ -209,6 +206,7 @@ class Hook_ecommerce_permission
      */
     public function is_available($type_code, $member)
     {
+        require_code('hooks/systems/ecommerce/custom');
         if (is_guest($member)) {
             return ECOMMERCE_PRODUCT_NO_GUESTS;
         }
@@ -219,7 +217,7 @@ class Hook_ecommerce_permission
         if (array_key_exists(0, $rows)) {
             $row = $rows[0];
 
-            if ((pointstore_permission_expiry($row['p_hours'], time()) === false) || ($row['p_enabled'] != 1) || ($row['p_cost'] <= 0) || (floatval(get_option('points_per_currency_unit')) <= 0.0)) {
+            if ((pointstore_permission_expiry($row['p_hours'], time()) === false) || ($row['p_enabled'] != 1) || (pointstore_money_quote($row['p_cost']) === null)) {
                 return ECOMMERCE_PRODUCT_DISABLED;
             }
 
