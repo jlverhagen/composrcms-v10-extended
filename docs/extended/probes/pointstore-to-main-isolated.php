@@ -8,7 +8,7 @@ function ck($v, $s) { ++$GLOBALS['checks']; if (!$v) { throw new RuntimeExceptio
 function tc($s, $f) { ++$GLOBALS['cases']; try { $f(); } catch (Throwable $e) { $GLOBALS['failures'][] = array('case' => $s, 'error' => get_class($e) . ': ' . $e->getMessage()); } }
 function cms_version_number() { return 10.0; }
 function require_lang($n) { ck(in_array($n, array('ecommerce', 'pointstore'), true), 'language dependency'); }
-function require_code($n) { ck(in_array($n, array('notifications', 'mail', 'hooks/systems/ecommerce/custom', 'hooks/systems/ecommerce/permission'), true), 'named dependency: ' . $n); }
+function require_code($n) { ck(in_array($n, array('permissions', 'database/shared/mysql', 'notifications', 'mail', 'hooks/systems/ecommerce/custom', 'hooks/systems/ecommerce/permission'), true), 'named dependency: ' . $n); }
 function get_option($n) { return $n === 'currency' ? 'USD' : $GLOBALS['rate']; }
 function float_to_raw_string($n) { return (string)$n; } // Explicit formatting adapter; no Core rounding acceptance.
 function get_translated_text($id) { return (string)$id; }
@@ -32,6 +32,9 @@ class DatabaseFixture {
     public $tables = array(); public $queries = array(); public $writes = array(); public $existing = null;
     public function query_select($table, $fields, $where, $extra = '', $max = null) {
         $this->queries[] = array($table, $fields, $where, $max); $out = array();
+        if ($table === 'member_zone_access' && $this->existing !== null) {
+            return array(array('active_until' => null));
+        }
         foreach ($this->tables[$table] ?? array() as $row) {
             foreach ($where as $key => $value) { if ($row[$key] != $value) { continue 2; } }
             $out[] = $fields === array('*') ? $row : array_intersect_key($row, array_flip($fields));
@@ -40,6 +43,18 @@ class DatabaseFixture {
     }
     public $ledger = array(), $transactions = array(), $fault = '';
     public function query_update($table, $set, $where) {
+        if (strpos($table, 'member_') === 0) {
+            ck(func_get_arg(6) === true && isset($where['active_until']), 'conditional renewal');
+            if ($this->fault === 'changed') { return 0; }
+            foreach ($this->tables[$table] as $i => $record) {
+                if ($record == $where) {
+                    $this->tables[$table][$i] = $set + $record;
+                    $this->writes[] = array($table, $set, $where);
+                    return 1;
+                }
+            }
+            return 0;
+        }
         ck($table === 'values_elective', 'only update a claim');
         $key = $where['the_name'];
         if ($this->ledger[$key] === $where['the_value'] && $this->fault !== 'finish') {
@@ -66,6 +81,7 @@ function reset_fixture() {
     $GLOBALS['notifications'] = array(); $GLOBALS['mails'] = array(); $GLOBALS['rate'] = '10';
     $GLOBALS['SITE_DB']->tables = array('pstore_customs' => array(array('id' => 7, 'c_title' => 'Custom & title', 'c_cost' => 50, 'c_enabled' => 1, 'c_one_per_member' => 0, 'c_description' => 'custom description', 'c_mail_subject' => 'Subject', 'c_mail_body' => 'Actual custom body')), 'pstore_permissions' => array(array('id' => 9, 'p_title' => 'Permission title', 'p_cost' => 100, 'p_enabled' => 1, 'p_description' => 'permission description', 'p_type' => 'member_zone_access', 'p_zone' => 'site', 'p_page' => 'downloads', 'p_module' => 'downloads', 'p_category' => '1', 'p_privilege' => 'view_private_content', 'p_hours' => null, 'p_mail_subject' => 'Permission subject', 'p_mail_body' => 'Permission body')));
 }
+require $root . '/sources/permissions.php';
 require $root . '/sources/ecommerce.php'; init__ecommerce();
 require $root . '/sources_custom/hooks/systems/addon_registry/pointstore_to_main.php';
 require $root . '/sources_custom/hooks/systems/ecommerce/custom.php';
@@ -119,7 +135,7 @@ foreach (array('', 'Subject') as $subject) {
         if ($subject !== '') { ck($GLOBALS['mails'][0][0] === $subject && $GLOBALS['mails'][0][1] === 'Actual custom body', 'correct schema mail fields'); ck($GLOBALS['mails'][0][2] === array('member@example.invalid'), 'mail recipient captured'); }
     });
 }
-foreach (array('member_privileges', 'member_category_access', 'member_page_access', 'member_zone_access') as $kind) { foreach (array(null, 0, 1, 24) as $hours) { foreach (array('', 'Permission subject') as $subject) {
+foreach (array('member_privileges', 'member_category_access', 'member_page_access', 'member_zone_access') as $kind) { foreach (array(null, 400000, 1, 24) as $hours) { foreach (array('', 'Permission subject') as $subject) {
     tc('permission fulfillment ' . json_encode(array($kind, $hours, $subject)), function () use ($kind, $hours, $subject) {
         reset_fixture(); $row =& $GLOBALS['SITE_DB']->tables['pstore_permissions'][0]; $row['p_type'] = $kind; $row['p_hours'] = $hours; $row['p_mail_subject'] = $subject;
         $expected = array('member_id' => 42);
@@ -130,7 +146,7 @@ foreach (array('member_privileges', 'member_category_access', 'member_page_acces
         ck(get_sales_permission_map($row, 42) === $expected, 'permission schema map');
         $before = time(); call_user_func_array('handle_permission_purchase', array(42, array(), 'PERMISSION_9', 'Completed', 'synthetic-txn')); $after = time();
         $writes = $GLOBALS['SITE_DB']->writes; ck(count($writes) === 1 && $writes[0][0] === $kind, 'single captured grant'); $map = $writes[0][1]; $expiry = $map['active_until']; unset($map['active_until']); ck($map === $expected, 'grant row');
-        ck($hours === null ? $expiry === null : $expiry >= $before + $hours * 3600 && $expiry <= $after + $hours * 3600, 'native expiry arithmetic');
+        ck(($hours === null || $hours === 400000) ? $expiry === null : $expiry >= $before + $hours * 3600 && $expiry <= $after + $hours * 3600, 'native expiry arithmetic');
         ck(count($GLOBALS['mails']) === ($subject === '' ? 0 : 1), 'optional permission mail'); ck($GLOBALS['notifications'] === array(), 'no extra notification');
         if ($subject !== '') { ck($GLOBALS['mails'][0][1] === 'Permission body', 'permission body'); }
     });
@@ -233,5 +249,63 @@ foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
         });
     }
 }
-echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual three addon payloads and Core ecommerce constants/find_product_row dispatcher, with named in-memory projection-aware DB/forum/config/translation/formatting/Tempcode/mail/notification/require services. Native scalar conversions, time and callback invocation only. No actual SQL/CMS bootstrap/override discovery/Tempcode/real payments/providers/permission grants/mail/notifications/installation/FPM/browser/security/payment lifecycle acceptance. Synthetic handle_confirmed_transaction events exercise callbacks. Real SQL, gateway retries, renewal and expiry remain #193.')) . "\n";
+foreach (array('member_privileges', 'member_page_access', 'member_category_access', 'member_zone_access') as $kind) {
+    foreach (array('active', 'permanent', 'expired', 'unlimited', 'changed') as $case) {
+        tc('renew ' . $kind . ' ' . $case, function () use ($kind, $case) {
+            reset_fixture();
+            $db = $GLOBALS['SITE_DB'];
+            $row =& $db->tables['pstore_permissions'][0];
+            $row['p_type'] = $kind;
+            $row['p_hours'] = ($case === 'unlimited') ? null : 2;
+            $map = get_sales_permission_map($row, 42);
+            $hook = new Hook_ecommerce_permission();
+            $db->tables[$kind] = array($map + array('active_until' => 1000));
+            ck(pointstore_permission_state($kind, $map, 999)[0] === ECOMMERCE_PRODUCT_ALREADY_HAS, 'before boundary');
+            ck(pointstore_permission_state($kind, $map, 1000) === array(ECOMMERCE_PRODUCT_AVAILABLE, 1000), 'at expiry');
+            if ($case === 'active' || $case === 'permanent') {
+                $db->tables[$kind][0]['active_until'] = ($case === 'active') ? time() + 3600 : null;
+                ck($hook->is_available('PERMISSION_9', 42) === ECOMMERCE_PRODUCT_ALREADY_HAS, 'protected');
+                try { dispatch_fixture('PERMISSION_9', 'blocked'); ck(false, 'blocked'); }
+                catch (RuntimeException $e) { ck($e->getMessage() === 'warn:MISSING_RESOURCE', 'no early renewal'); }
+                ck(!$db->writes && !$db->ledger && !$GLOBALS['mails'], 'no side effects');
+                return;
+            }
+            ck($hook->is_available('PERMISSION_9', 42) === ECOMMERCE_PRODUCT_AVAILABLE, 'expired');
+            if ($case === 'changed') { $db->fault = 'changed'; }
+            $GLOBALS['ZONE_ACCESS_CACHE'] = array('stale');
+            $before = time();
+            try { dispatch_fixture('PERMISSION_9', 'renew'); }
+            catch (RuntimeException $e) {
+                ck($case === 'changed' && strpos($e->getMessage(), 'Pointstore renewal') === 0, 'lost update');
+                ck(!$db->writes && !$GLOBALS['mails'] && strpos(reset($db->ledger), 'pending:') === 0, 'reconcile');
+                return;
+            }
+            ck($case !== 'changed' && !$GLOBALS['ZONE_ACCESS_CACHE'], 'cache cleared');
+            $until = $db->tables[$kind][0]['active_until'];
+            ck($case === 'unlimited' ? $until === null : ($until >= $before + 7200 && $until <= time() + 7200), 'new term');
+            dispatch_fixture('PERMISSION_9', 'renew');
+            ck(count($db->writes) === 1 && count($GLOBALS['mails']) === 1, 'replay ignored');
+            ck($hook->is_available('PERMISSION_9', 42) === ECOMMERCE_PRODUCT_ALREADY_HAS, 'renewed');
+        });
+    }
+}
+tc('explicit denial', function () {
+    reset_fixture();
+    $db = $GLOBALS['SITE_DB'];
+    $row =& $db->tables['pstore_permissions'][0];
+    $row['p_type'] = 'member_privileges';
+    $map = get_sales_permission_map($row, 42);
+    $map['the_value'] = 0;
+    $db->tables['member_privileges'] = array($map + array('active_until' => 1000));
+    ck((new Hook_ecommerce_permission())->is_available('PERMISSION_9', 42) === ECOMMERCE_PRODUCT_PROHIBITED, 'deny preserved');
+});
+foreach (array(0, -1, '1.5', 'bad', 99999999) as $hours) {
+    tc('invalid duration ' . $hours, function () use ($hours) {
+        reset_fixture();
+        $GLOBALS['SITE_DB']->tables['pstore_permissions'][0]['p_hours'] = $hours;
+        $hook = new Hook_ecommerce_permission();
+        ck(!$hook->get_products() && $hook->is_available('PERMISSION_9', 42) === ECOMMERCE_PRODUCT_DISABLED, 'invalid term');
+    });
+}
+echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual three addon payloads and Core ecommerce constants/find_product_row dispatcher, with named in-memory projection-aware DB/forum/config/translation/formatting/Tempcode/mail/notification/require services. Native scalar conversions, time and callback invocation only. No actual SQL/CMS bootstrap/override discovery/Tempcode/real payments/providers/permission grants/mail/notifications/installation/FPM/browser/security/payment lifecycle acceptance. Synthetic handle_confirmed_transaction events exercise callbacks. SQL concurrency is tested separately. No gateway retry acceptance.')) . "\n";
 exit($failures ? 1 : 0);

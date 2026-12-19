@@ -13,6 +13,42 @@
  * @package    pointstore_to_main
  */
 
+// Return false for invalid terms, null for unlimited access, or a new expiry.
+// Keep the deadline representable by the stock MySQL unsigned TIME column.
+function pointstore_permission_expiry($hours, $now)
+{
+    if (($hours === null) || ($hours === 400000) || ($hours === '400000')) {
+        return null;
+    }
+    if ((!is_int($hours) && !is_string($hours)) || (strval(intval($hours)) !== strval($hours)) || (intval($hours) <= 0) || (intval($hours) > intdiv(min(PHP_INT_MAX, 4294967295) - $now, 3600))) {
+        return false;
+    }
+    return $now + intval($hours) * 3600;
+}
+
+// the_value is not part of the privilege primary key. Read it separately
+// so a member-specific denial can never be mistaken for an absent grant.
+function pointstore_permission_state($table, $map, $now)
+{
+    $fields = array('active_until');
+    if ($table === 'member_privileges') {
+        unset($map['the_value']);
+        $fields[] = 'the_value';
+    }
+    $rows = $GLOBALS['SITE_DB']->query_select($table, $fields, $map, '', 1);
+    if (!isset($rows[0])) {
+        return array(ECOMMERCE_PRODUCT_AVAILABLE, null);
+    }
+    if (($table === 'member_privileges') && (strval($rows[0]['the_value']) !== '1')) {
+        return array(ECOMMERCE_PRODUCT_PROHIBITED, null);
+    }
+    $until = $rows[0]['active_until'];
+    if (($until === null) || ($until > $now)) {
+        return array(ECOMMERCE_PRODUCT_ALREADY_HAS, null);
+    }
+    return array(ECOMMERCE_PRODUCT_AVAILABLE, $until);
+}
+
 /**
  * Handling of a purchased permission.
  *
@@ -50,8 +86,28 @@ function handle_permission_purchase($purchase_id, $details, $type_code, $payment
     $row = $rows[0];
 
     $map = get_sales_permission_map($row, $member);
-    $map['active_until'] = is_null($row['p_hours']) ? null : (time() + $row['p_hours'] * 60 * 60);
-    $GLOBALS['SITE_DB']->query_insert(filter_naughty_harsh($row['p_type']), $map);
+    $table = $row['p_type'];
+    $now = time();
+    $expiry = pointstore_permission_expiry($row['p_hours'], $now);
+    list($status, $previous) = pointstore_permission_state($table, $map, $now);
+    if (($expiry === false) || ($row['p_cost'] <= 0) || ($status !== ECOMMERCE_PRODUCT_AVAILABLE)) {
+        throw new RuntimeException('Pointstore permission changed during payment. Reconcile before retrying.');
+    }
+
+    $db = $GLOBALS['SITE_DB'];
+    $term = array('active_until' => $expiry);
+    if ($previous === null) {
+        $db->query_insert($table, $map + $term);
+    } else {
+        // Compare the full identity, existing allow flag and old deadline.
+        // Do not overwrite a concurrent extension, removal or revocation.
+        $changed = $db->query_update($table, $term, $map + array('active_until' => $previous), '', null, null, true);
+        if ($changed !== 1) {
+            throw new RuntimeException('Pointstore renewal could not be confirmed. Reconcile before retrying.');
+        }
+    }
+    require_code('permissions');
+    clear_permissions_runtime_cache();
 
     // Email member
     require_code('mail');
@@ -121,7 +177,7 @@ class Hook_ecommerce_permission
 
         $products = array();
         foreach ($rows as $row) {
-            if (($row['p_cost'] > 0) && in_array($row['p_type'], array('member_privileges', 'member_category_access', 'member_page_access', 'member_zone_access'), true)) {
+            if (($row['p_cost'] > 0) && (pointstore_permission_expiry($row['p_hours'], time()) !== false) && in_array($row['p_type'], array('member_privileges', 'member_category_access', 'member_page_access', 'member_zone_access'), true)) {
                 $cost = floatval($row['p_cost']) / $ppc;
                 $products['PERMISSION_' . strval($row['id'])] = array(
                     PRODUCT_PURCHASE_WIZARD,
@@ -154,13 +210,13 @@ class Hook_ecommerce_permission
         if (array_key_exists(0, $rows)) {
             $row = $rows[0];
 
-            if (($row['p_enabled'] != 1) || ($row['p_cost'] <= 0) || (floatval(get_option('points_per_currency_unit')) <= 0.0)) {
+            if ((pointstore_permission_expiry($row['p_hours'], time()) === false) || ($row['p_enabled'] != 1) || ($row['p_cost'] <= 0) || (floatval(get_option('points_per_currency_unit')) <= 0.0)) {
                 return ECOMMERCE_PRODUCT_DISABLED;
             }
 
             $map = get_sales_permission_map($row, $member);
-            $test = $GLOBALS['SITE_DB']->query_select_value_if_there(filter_naughty_harsh($row['p_type']), 'member_id', $map);
-            return is_null($test) ? ECOMMERCE_PRODUCT_AVAILABLE : ECOMMERCE_PRODUCT_ALREADY_HAS;
+            list($status,) = pointstore_permission_state($row['p_type'], $map, time());
+            return $status;
         }
 
         return ECOMMERCE_PRODUCT_MISSING;
