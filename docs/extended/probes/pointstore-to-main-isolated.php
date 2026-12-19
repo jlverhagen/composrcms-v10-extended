@@ -27,7 +27,7 @@ function find_all_hooks($system, $type) { ck($system === 'systems' && $type === 
 function object_factory($class, $allow = false) { return new $class(); }
 function mixed() { return null; }
 class Tempcode { public $text; public function __construct($s = '') { $this->text = $s; } }
-class ForumFixture { public function get_username($m, $display = false) { return 'fixture-user'; } public function get_member_email_address($m) { return 'member@example.invalid'; } }
+class ForumFixture { public function get_username($m, $display = false) { return $m === 404 ? null : 'fixture-user'; } public function get_member_email_address($m) { return 'member@example.invalid'; } }
 class DatabaseFixture {
     public $tables = array(); public $queries = array(); public $writes = array(); public $existing = null;
     public function query_select($table, $fields, $where, $extra = '', $max = null) {
@@ -38,8 +38,28 @@ class DatabaseFixture {
             if ($max !== null && count($out) >= $max) { break; }
         } return $out;
     }
-    public function query_select_value_if_there($table, $field, $where) { $this->queries[] = array($table, $field, $where); return $this->existing; }
-    public function query_insert($table, $map, $id = false) { $this->writes[] = array($table, $map, $id); return $id ? 71 : null; }
+    public $ledger = array(), $transactions = array(), $fault = '';
+    public function query_update($table, $set, $where) {
+        ck($table === 'values_elective', 'only update a claim');
+        $key = $where['the_name'];
+        if ($this->ledger[$key] === $where['the_value'] && $this->fault !== 'finish') {
+            $this->ledger[$key] = $set['the_value'];
+        }
+    }
+    public function query_select_value_if_there($table, $field, $where) { $this->queries[] = array($table, $field, $where); return $table === 'values_elective' ? ($this->ledger[$where['the_name']] ?? null) : $this->existing; }
+    public function query_insert($table, $map, $id = false, $fail_ok = false) {
+        if ($table === 'transactions') {
+            $this->transactions[] = $map;
+            return;
+        }
+        if ($table === 'values_elective') {
+            ck($fail_ok && !$id, 'insert-only claim');
+            if ($this->fault !== 'insert') {
+                $this->ledger[$map['the_name']] ??= ($this->fault === 'race') ? 'other-worker' : $map['the_value'];
+            }
+            return;
+        }
+        $this->writes[] = array($table, $map, $id); return $id ? 71 : null; }
 }
 function reset_fixture() {
     $GLOBALS['SITE_DB'] = new DatabaseFixture(); $GLOBALS['FORUM_DRIVER'] = new ForumFixture();
@@ -137,5 +157,78 @@ foreach (array('custom', 'permission') as $type) { tc('missing fulfillment ' . $
     try { $callback(42, array(), $type === 'custom' ? 'CUSTOM_7' : 'PERMISSION_9', 'Completed', 'synthetic-txn'); ck(false, 'missing must warn'); } catch (RuntimeException $e) { ck($e->getMessage() === 'warn:MISSING_RESOURCE', 'missing warning'); }
     ck($GLOBALS['SITE_DB']->writes === array() && $GLOBALS['mails'] === array() && $GLOBALS['notifications'] === array(), 'missing no effects');
 }); }
-echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual three addon payloads and Core ecommerce constants/find_product_row dispatcher, with named in-memory projection-aware DB/forum/config/translation/formatting/Tempcode/mail/notification/require services. Native scalar conversions, time and callback invocation only. No actual SQL/CMS bootstrap/override discovery/Tempcode/real payments/providers/permission grants/mail/notifications/installation/FPM/browser/security/payment lifecycle acceptance. Completed callback shape exercised with synthetic transaction; cancellation/replay/expiry policy remains #193.')) . "\n";
+function addon_installed($addon) { return false; }
+function get_page_name() { return 'purchase'; }
+function dispatch_fixture($code, $txn, $status = 'Completed', $member = '42') {
+    $amount = ($code === 'CUSTOM_7') ? '5' : '10';
+    return handle_confirmed_transaction($member, '_' . $code, $status, '', '', '', $amount, 'USD', $txn, '', '', 'fixture');
+}
+foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
+    tc('Core payment lifecycle ' . $code, function () use ($code) {
+        reset_fixture();
+        $db = $GLOBALS['SITE_DB'];
+        foreach (array('Pending', 'Cancelled') as $status) {
+            dispatch_fixture($code, 'first', $status);
+            ck(!$db->ledger && !$db->writes && !$GLOBALS['mails'] && !$GLOBALS['notifications'], 'no early fulfilment');
+        }
+        dispatch_fixture($code, 'first');
+        $effects = array($db->writes, $db->ledger, $GLOBALS['notifications'], $GLOBALS['mails']);
+        ck(count($db->writes) === 1 && count($db->ledger) === 1 && count($GLOBALS['mails']) === 1, 'first delivery');
+        ck(strpos(reset($db->ledger), 'complete:') === 0, 'completed claim');
+        dispatch_fixture($code, 'first');
+        ck(count($db->transactions) === 4, 'Core received all events');
+        ck($effects === array($db->writes, $db->ledger, $GLOBALS['notifications'], $GLOBALS['mails']), 'replay no effects');
+        try {
+            dispatch_fixture($code, 'first', 'Completed', '43');
+            ck(false, 'identity conflict');
+        } catch (RuntimeException $e) {
+            ck(strpos($e->getMessage(), 'Pointstore transaction') === 0, 'conflict reported');
+        }
+        ck(count($db->writes) === 1, 'no conflicting delivery');
+        if ($code === 'CUSTOM_7') {
+            dispatch_fixture($code, 'second');
+            ck(count($db->writes) === 2 && count($db->ledger) === 2, 'repeatable sale');
+        }
+    });
+    foreach (array('insert', 'race', 'finish') as $fault) {
+        tc($code . ' ' . $fault, function () use ($code, $fault) {
+            reset_fixture();
+            $db = $GLOBALS['SITE_DB'];
+            $db->fault = $fault;
+            for ($i = 0; $i < 2; $i++) {
+                try {
+                    dispatch_fixture($code, 'fault');
+                    ck(false, 'unexpected success');
+                } catch (RuntimeException $e) {
+                    ck(strpos($e->getMessage(), 'Pointstore') === 0, 'claim failure reported');
+                }
+            }
+            ck(count($db->writes) === ($fault === 'finish' ? 1 : 0), 'bounded fulfilment');
+        });
+    }
+    foreach (array('disabled', 'owned', 'guest', 'deleted', 'invalid', 'blank', 'zero') as $case) {
+        tc($code . ' ' . $case, function () use ($code, $case) {
+            reset_fixture();
+            $db = $GLOBALS['SITE_DB'];
+            $custom = ($code === 'CUSTOM_7');
+            $row =& $db->tables[$custom ? 'pstore_customs' : 'pstore_permissions'][0];
+            if ($case === 'disabled') { $row[$custom ? 'c_enabled' : 'p_enabled'] = 0; }
+            if ($case === 'zero') { $row[$custom ? 'c_cost' : 'p_cost'] = 0; }
+            if ($case === 'owned') {
+                if ($custom) { $row['c_one_per_member'] = 1; }
+                $db->existing = 1;
+            }
+            $callback = $custom ? 'handle_custom_purchase' : 'handle_permission_purchase';
+            $member = array('guest' => '0', 'deleted' => '404', 'invalid' => '42x')[$case] ?? '42';
+            try {
+                $callback($member, array(), $code, 'Completed', ($case === 'blank') ? '' : 'test');
+                ck(false, 'must reject');
+            } catch (RuntimeException $e) {
+                ck($e->getMessage() === 'warn:MISSING_RESOURCE', 'blocked at completion');
+            }
+            ck(!$db->ledger && !$db->writes && !$GLOBALS['mails'] && !$GLOBALS['notifications'], 'no delivery');
+        });
+    }
+}
+echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual three addon payloads and Core ecommerce constants/find_product_row dispatcher, with named in-memory projection-aware DB/forum/config/translation/formatting/Tempcode/mail/notification/require services. Native scalar conversions, time and callback invocation only. No actual SQL/CMS bootstrap/override discovery/Tempcode/real payments/providers/permission grants/mail/notifications/installation/FPM/browser/security/payment lifecycle acceptance. Synthetic handle_confirmed_transaction events exercise callbacks. Real SQL, gateway retries, renewal and expiry remain #193.')) . "\n";
 exit($failures ? 1 : 0);

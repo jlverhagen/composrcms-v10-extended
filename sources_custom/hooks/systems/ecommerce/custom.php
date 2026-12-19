@@ -13,6 +13,52 @@
  * @package    pointstore_to_main
  */
 
+// Both Pointstore hooks ship together. Core records transactions by ID and
+// timestamp, so a later delivery can still reach the same callback.
+function pointstore_begin_fulfilment($hook, $member, $type_code, $txn_id)
+{
+    if ((!is_string($txn_id)) || (trim($txn_id) === '') || (strval(intval($member)) !== strval($member)) || (intval($member) <= 0) || is_guest(intval($member))) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+    $db = $GLOBALS['SITE_DB'];
+    $key = array('the_name' => 'pstore_tx_' . hash('sha256', $txn_id));
+    $identity = $type_code . ':' . strval($member);
+    $done = 'complete:' . $identity;
+    $prior = $db->query_select_value_if_there('values_elective', 'the_value', $key);
+    if ($prior === $done) {
+        return null;
+    }
+    if ($prior !== null) {
+        throw new RuntimeException('Pointstore transaction pending or identity mismatch. Reconcile before retrying.');
+    }
+
+    if (($hook->is_available($type_code, intval($member)) !== ECOMMERCE_PRODUCT_AVAILABLE) || ($GLOBALS['FORUM_DRIVER']->get_username(intval($member)) === null)) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+
+    // Insert only. Never replace another worker's claim on non-transactional sites.
+    $token = 'pending:' . $identity . ':' . bin2hex(random_bytes(16));
+    $db->query_insert('values_elective', $key + array('the_value' => $token, 'date_and_time' => time()), false, true);
+    $owner = $db->query_select_value_if_there('values_elective', 'the_value', $key);
+    if ($owner === $done) {
+        return null;
+    }
+    if ($owner !== $token) {
+        throw new RuntimeException('Pointstore could not confirm exclusive transaction ownership.');
+    }
+    return array($key, $token, $done);
+}
+
+function pointstore_finish_fulfilment($claim)
+{
+    list($key, $token, $done) = $claim;
+    $db = $GLOBALS['SITE_DB'];
+    $db->query_update('values_elective', array('the_value' => $done), $key + array('the_value' => $token));
+    if ($db->query_select_value_if_there('values_elective', 'the_value', $key) !== $done) {
+        throw new RuntimeException('Pointstore fulfilment needs reconciliation.');
+    }
+}
+
 /**
  * Handling of a purchased custom product.
  *
@@ -30,7 +76,16 @@ function handle_custom_purchase($purchase_id, $details, $type_code, $payment_sta
 
     $id = intval(substr($type_code, strlen('CUSTOM_')));
 
-    $rows = $GLOBALS['SITE_DB']->query_select('pstore_customs', array('id', 'c_title', 'c_cost', 'c_mail_subject', 'c_mail_body'), array('id' => $id));
+    if (($id <= 0) || ($type_code !== 'CUSTOM_' . strval($id))) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+    $claim = pointstore_begin_fulfilment(new Hook_ecommerce_custom(), $purchase_id, $type_code, $txn_id);
+    if ($claim === null) {
+        return;
+    }
+    $purchase_id = intval($purchase_id);
+
+    $rows = $GLOBALS['SITE_DB']->query_select('pstore_customs', array('id', 'c_title', 'c_cost', 'c_mail_subject', 'c_mail_body'), array('id' => $id, 'c_enabled' => 1));
     if (!array_key_exists(0, $rows)) {
         warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
     }
@@ -57,6 +112,7 @@ function handle_custom_purchase($purchase_id, $details, $type_code, $payment_sta
         $to_name = $GLOBALS['FORUM_DRIVER']->get_username($purchase_id, true);
         mail_wrap($subject_line, $message_raw, array($email), $to_name, '', '', 3, null, false, null, true);
     }
+    pointstore_finish_fulfilment($claim);
 }
 
 /**
@@ -80,7 +136,7 @@ class Hook_ecommerce_custom
 
         $products = array();
         foreach ($rows as $row) {
-            if ($row['c_cost'] != 0) {
+            if ($row['c_cost'] > 0) {
                 $cost = floatval($row['c_cost']) / $ppc;
                 $products['CUSTOM_' . strval($row['id'])] = array(
                     PRODUCT_PURCHASE_WIZARD,
@@ -113,7 +169,7 @@ class Hook_ecommerce_custom
         if (array_key_exists(0, $rows)) {
             $row = $rows[0];
 
-            if ($row['c_enabled'] == 0) {
+            if (($row['c_enabled'] != 1) || ($row['c_cost'] <= 0) || (floatval(get_option('points_per_currency_unit')) <= 0.0)) {
                 return ECOMMERCE_PRODUCT_DISABLED;
             }
 

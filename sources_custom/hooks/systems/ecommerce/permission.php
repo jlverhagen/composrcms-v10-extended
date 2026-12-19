@@ -30,7 +30,17 @@ function handle_permission_purchase($purchase_id, $details, $type_code, $payment
 
     $id = intval(substr($type_code, strlen('PERMISSION_')));
 
-    $rows = $GLOBALS['SITE_DB']->query_select('pstore_permissions', array('*'), array('id' => $id), '', 1);
+    if (($id <= 0) || ($type_code !== 'PERMISSION_' . strval($id))) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+    require_code('hooks/systems/ecommerce/custom');
+    $claim = pointstore_begin_fulfilment(new Hook_ecommerce_permission(), $purchase_id, $type_code, $txn_id);
+    if ($claim === null) {
+        return;
+    }
+    $purchase_id = intval($purchase_id);
+
+    $rows = $GLOBALS['SITE_DB']->query_select('pstore_permissions', array('*'), array('id' => $id, 'p_enabled' => 1), '', 1);
     if (!array_key_exists(0, $rows)) {
         warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
     }
@@ -52,6 +62,7 @@ function handle_permission_purchase($purchase_id, $details, $type_code, $payment
         $to_name = $GLOBALS['FORUM_DRIVER']->get_username($member, true);
         mail_wrap($subject_line, $message_raw, array($email), $to_name, '', '', 3, null, false, null, true);
     }
+    pointstore_finish_fulfilment($claim);
 }
 
 /**
@@ -110,7 +121,7 @@ class Hook_ecommerce_permission
 
         $products = array();
         foreach ($rows as $row) {
-            if (($row['p_cost'] != 0) && in_array($row['p_type'], array('member_privileges', 'member_category_access', 'member_page_access', 'member_zone_access'), true)) {
+            if (($row['p_cost'] > 0) && in_array($row['p_type'], array('member_privileges', 'member_category_access', 'member_page_access', 'member_zone_access'), true)) {
                 $cost = floatval($row['p_cost']) / $ppc;
                 $products['PERMISSION_' . strval($row['id'])] = array(
                     PRODUCT_PURCHASE_WIZARD,
@@ -143,7 +154,7 @@ class Hook_ecommerce_permission
         if (array_key_exists(0, $rows)) {
             $row = $rows[0];
 
-            if ($row['p_enabled'] == 0) {
+            if (($row['p_enabled'] != 1) || ($row['p_cost'] <= 0) || (floatval(get_option('points_per_currency_unit')) <= 0.0)) {
                 return ECOMMERCE_PRODUCT_DISABLED;
             }
 
