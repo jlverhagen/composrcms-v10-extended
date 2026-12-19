@@ -13,6 +13,153 @@
  * @package    pointstore_to_main
  */
 
+// Use the same two decimal places as Core checkout. Divide the decimal
+// configuration as integers so a half-cent is rounded exactly once.
+function pointstore_money_quote($points)
+{
+    $rate = get_option('points_per_currency_unit');
+    $currency = get_option('currency');
+    if (!is_numeric($points) || !is_numeric($rate) || !is_string($currency)) {
+        return null;
+    }
+    $points = strval($points);
+    $rate = trim(strval($rate));
+    if (!preg_match('/^[1-9][0-9]*$/D', $points) || !preg_match('/^([0-9]+)(?:\.([0-9]+))?$/D', $rate, $parts)) {
+        return null;
+    }
+    $fraction = rtrim($parts[2] ?? '', '0');
+    $digits = ltrim($parts[1] . $fraction, '0');
+    $divisor = intval($digits);
+    if (($divisor < 1) || ($divisor > intdiv(PHP_INT_MAX, 10))) {
+        return null;
+    }
+
+    $currency = strtoupper(trim($currency));
+    require_code('currency');
+    static $currencies = null;
+    if ($currencies === null) {
+        $currencies = get_currency_map();
+    }
+    if (!isset($currencies[$currency])) {
+        return null;
+    }
+
+    $numerator = $points . str_repeat('0', strlen($fraction) + 2);
+    $remainder = 0;
+    $cents = '';
+    for ($i = 0; $i < strlen($numerator); $i++) {
+        $partial = $remainder * 10 + intval($numerator[$i]);
+        $cents .= strval(intdiv($partial, $divisor));
+        $remainder = $partial % $divisor;
+    }
+    $cents = ltrim($cents, '0');
+    if (intval($cents) >= PHP_INT_MAX) {
+        return null;
+    }
+    $minor = intval($cents) + (($remainder * 2 >= $divisor) ? 1 : 0);
+    // A valid positive points price may round to a free wizard purchase.
+    $price = strval(intdiv($minor, 100)) . '.' . str_pad(strval($minor % 100), 2, '0', STR_PAD_LEFT);
+    if (float_to_raw_string(floatval($price)) !== $price) {
+        return null;
+    }
+    return array($price, $currency);
+}
+
+function pointstore_confirm_quote($points, $details)
+{
+    $quote = pointstore_money_quote($points);
+    if (($quote === null) || !isset($details[1], $details[5]) || ($quote !== array($details[1], $details[5]))) {
+        throw new RuntimeException('Pointstore price or currency changed. Reconcile the pending payment.');
+    }
+}
+
+// Both Pointstore hooks ship together. Core records transactions by ID and
+// timestamp, so a later delivery can still reach the same callback.
+function pointstore_begin_fulfilment($hook, $member, $type_code, $txn_id)
+{
+    if ((!is_string($txn_id)) || (trim($txn_id) === '') || (strval(intval($member)) !== strval($member)) || (intval($member) <= 0) || is_guest(intval($member))) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+    $db = $GLOBALS['SITE_DB'];
+    $key = array('the_name' => 'pstore_tx_' . hash('sha256', $txn_id));
+    $identity = $type_code . ':' . strval($member);
+    $done = 'complete:' . $identity;
+    $prior = $db->query_select_value_if_there('values_elective', 'the_value', $key);
+    if ($prior === $done) {
+        return null;
+    }
+    if ($prior !== null) {
+        throw new RuntimeException('Pointstore transaction pending or identity mismatch. Reconcile before retrying.');
+    }
+
+    $availability = $hook->is_available($type_code, intval($member));
+    if ((!in_array($availability, array(ECOMMERCE_PRODUCT_AVAILABLE, ECOMMERCE_PRODUCT_ALREADY_HAS), true)) || ($GLOBALS['FORUM_DRIVER']->get_username(intval($member)) === null)) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+
+    // Insert only. Never replace another worker's claim on non-transactional sites.
+    $token = 'pending:' . $identity . ':' . bin2hex(random_bytes(16));
+    $db->query_insert('values_elective', $key + array('the_value' => $token, 'date_and_time' => time()), false, true);
+    $owner = $db->query_select_value_if_there('values_elective', 'the_value', $key);
+    if ($owner === $done) {
+        return null;
+    }
+    if ($owner !== $token) {
+        throw new RuntimeException('Pointstore could not confirm exclusive transaction ownership.');
+    }
+    // A second paid transaction cannot become a free renewal on a later retry.
+    if ($availability === ECOMMERCE_PRODUCT_ALREADY_HAS) {
+        throw new RuntimeException('Pointstore entitlement already held. Reconcile the pending payment.');
+    }
+    return array($key, $token, $done);
+}
+
+function pointstore_finish_fulfilment($claim)
+{
+    list($key, $token, $done) = $claim;
+    $db = $GLOBALS['SITE_DB'];
+    $db->query_update('values_elective', array('the_value' => $done), $key + array('the_value' => $token));
+    if ($db->query_select_value_if_there('values_elective', 'the_value', $key) !== $done) {
+        throw new RuntimeException('Pointstore fulfilment needs reconciliation.');
+    }
+}
+
+// Different payment IDs can compete for the same entitlement. Use a short
+// insert-only lock and re-read ownership under it. Never steal a stale lock.
+function pointstore_lock_entitlement($identity, $claim)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $key = array('the_name' => 'pstore_lock_' . hash('sha256', serialize($identity)));
+    $lock = $key + array('the_value' => $claim[1]);
+    // Allow unrelated purchases in the same scope to finish. Never wait on mail.
+    for ($attempt = 0; $attempt < 21; $attempt++) {
+        if ($attempt > 0) {
+            usleep(10000);
+        }
+        $db->query_insert('values_elective', $lock + array('date_and_time' => time()), false, true);
+        if ($db->query_select_value_if_there('values_elective', 'the_value', $key) === $claim[1]) {
+            return $lock;
+        }
+    }
+    throw new RuntimeException('Pointstore entitlement busy or unavailable. Reconcile the pending payment.');
+}
+
+function pointstore_record_sale($member, $type, $title, $id)
+{
+    $sale = array(
+        'date_and_time' => time(),
+        'memberid' => $member,
+        'purchasetype' => $type,
+        'details' => $title,
+        'details2' => strval($id),
+    );
+    $sale_id = $GLOBALS['SITE_DB']->query_insert('sales', $sale, true);
+    if (intval($sale_id) <= 0) {
+        throw new RuntimeException('Pointstore sale unconfirmed. Reconcile the pending payment.');
+    }
+    return $sale_id;
+}
+
 /**
  * Handling of a purchased custom product.
  *
@@ -30,15 +177,38 @@ function handle_custom_purchase($purchase_id, $details, $type_code, $payment_sta
 
     $id = intval(substr($type_code, strlen('CUSTOM_')));
 
-    $rows = $GLOBALS['SITE_DB']->query_select('pstore_customs', array('id', 'c_title', 'c_cost', 'c_mail_subject', 'c_mail_body'), array('id' => $id));
+    if (($id <= 0) || ($type_code !== 'CUSTOM_' . strval($id))) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+    $claim = pointstore_begin_fulfilment(new Hook_ecommerce_custom(), $purchase_id, $type_code, $txn_id);
+    if ($claim === null) {
+        return;
+    }
+    $purchase_id = intval($purchase_id);
+
+    $rows = $GLOBALS['SITE_DB']->query_select('pstore_customs', array('id', 'c_title', 'c_cost', 'c_one_per_member', 'c_mail_subject', 'c_mail_body'), array('id' => $id, 'c_enabled' => 1));
     if (!array_key_exists(0, $rows)) {
         warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
     }
     $row = $rows[0];
 
+    pointstore_confirm_quote($row['c_cost'], $details);
     $c_title = get_translated_text($row['c_title']);
 
-    $sale_id = $GLOBALS['SITE_DB']->query_insert('sales', array('date_and_time' => time(), 'memberid' => $purchase_id, 'purchasetype' => 'PURCHASE_CUSTOM_PRODUCT', 'details' => $c_title, 'details2' => strval($row['id'])), true);
+    $lock = null;
+    if ($row['c_one_per_member'] == 1) {
+        $lock = pointstore_lock_entitlement(array('custom', $purchase_id, $id), $claim);
+    }
+    try {
+        if (($lock !== null) && ((new Hook_ecommerce_custom())->is_available($type_code, $purchase_id) !== ECOMMERCE_PRODUCT_AVAILABLE)) {
+            throw new RuntimeException('Pointstore custom item no longer available. Reconcile the pending payment.');
+        }
+        $sale_id = pointstore_record_sale($purchase_id, 'PURCHASE_CUSTOM_PRODUCT', $c_title, $id);
+    } finally {
+        if ($lock !== null) {
+            $GLOBALS['SITE_DB']->query_delete('values_elective', $lock);
+        }
+    }
 
     require_lang('pointstore');
     require_code('notifications');
@@ -57,6 +227,7 @@ function handle_custom_purchase($purchase_id, $details, $type_code, $payment_sta
         $to_name = $GLOBALS['FORUM_DRIVER']->get_username($purchase_id, true);
         mail_wrap($subject_line, $message_raw, array($email), $to_name, '', '', 3, null, false, null, true);
     }
+    pointstore_finish_fulfilment($claim);
 }
 
 /**
@@ -71,24 +242,19 @@ class Hook_ecommerce_custom
      */
     public function get_products()
     {
-        $ppc = floatval(get_option('points_per_currency_unit'));
-        if ($ppc <= 0.0) {
-            return array();
-        }
-
         $rows = $GLOBALS['SITE_DB']->query_select('pstore_customs', array('*'), array('c_enabled' => 1));
 
         $products = array();
         foreach ($rows as $row) {
-            if ($row['c_cost'] != 0) {
-                $cost = floatval($row['c_cost']) / $ppc;
+            $quote = pointstore_money_quote($row['c_cost']);
+            if ($quote !== null) {
                 $products['CUSTOM_' . strval($row['id'])] = array(
                     PRODUCT_PURCHASE_WIZARD,
-                    float_to_raw_string($cost),
+                    $quote[0],
                     'handle_custom_purchase',
                     array(),
                     get_translated_text($row['c_title']),
-                    get_option('currency'),
+                    $quote[1],
                 );
             }
         }
@@ -113,7 +279,7 @@ class Hook_ecommerce_custom
         if (array_key_exists(0, $rows)) {
             $row = $rows[0];
 
-            if ($row['c_enabled'] == 0) {
+            if (($row['c_enabled'] != 1) || (pointstore_money_quote($row['c_cost']) === null)) {
                 return ECOMMERCE_PRODUCT_DISABLED;
             }
 

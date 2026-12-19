@@ -95,26 +95,19 @@ function currency_convert($amount, $from_currency, $to_currency = null, $string 
         $to_currency = get_currency();
     }
 
-    // (We now know $to_currency)
-
-    // We'll use Google as a simple web service
-    if ($from_currency == $to_currency) {
-        $new_amount = is_integer($amount) ? floatval($amount) : $amount;
-    } else {
-        $cache_key = 'currency_' . $from_currency . '_' . $to_currency . (is_float($amount) ? float_to_raw_string($amount) : strval($amount));
-        $_new_amount = get_value_newer_than($cache_key, time() - 60 * 60 * 24 * 2, true);
-        $new_amount = is_null($_new_amount) ? null : floatval($_new_amount);
-        if (is_null($new_amount)) {
-            $GLOBALS['SITE_DB']->query('DELETE FROM ' . get_table_prefix() . 'values_elective WHERE the_name LIKE \'' . db_encode_like('currency\_%') . '\' AND date_and_time<' . strval(time() - 60 * 60 * 24 * 2)); // Cleanup
-
-            $new_amount = _currency_convert__currency_conv_api($amount, $from_currency, $to_currency);
-            if (is_float($new_amount)) {
-                set_value($cache_key, float_to_raw_string($new_amount), true);
-            } else { // no-can-do
-                $new_amount = is_integer($amount) ? floatval($amount) : $amount;
-                $to_currency = $from_currency;
-            }
+    // Cache the rate only. Reusing a converted amount can extend an old
+    // rate beyond its lifetime and can conflate different input amounts.
+    $to_currency = strtoupper(trim(strval($to_currency)));
+    $new_amount = floatval($amount);
+    if (($from_currency !== $to_currency) && isset($map[$to_currency])) {
+        $converted = _currency_convert__currency_conv_api($amount, $from_currency, $to_currency);
+        if (($converted !== null) && is_finite($converted) && (($amount == 0) || ($converted != 0.0))) {
+            $new_amount = $converted;
+        } else {
+            $to_currency = $from_currency;
         }
+    } else {
+        $to_currency = $from_currency;
     }
 
     if ($string) {
@@ -148,10 +141,9 @@ function _currency_convert__currency_conv_api($amount, $from_currency, $to_curre
 
     $rate_key = urlencode($from_currency) . '_' . urlencode($to_currency);
     $cache_key = 'currency_' . $rate_key;
-    $cache_minutes = 60 * 24;
-    $cache_cutoff = time() - 60 * $cache_minutes;
-    $test = get_value_newer_than($cache_key, $cache_minutes, true);
-    if ($test !== null) {
+    $cache_cutoff = time() - 86400;
+    $test = get_value_newer_than($cache_key, $cache_cutoff, true);
+    if (is_numeric($test) && is_finite(floatval($test)) && (floatval($test) > 0.0)) {
         return round(floatval($test) * $amount, 2);
     }
     $conv_api_url = 'https://free.currencyconverterapi.com/api/v5/convert?q=' . $rate_key . '&compact=y&apiKey=' . urlencode($api_key);
@@ -161,8 +153,13 @@ function _currency_convert__currency_conv_api($amount, $from_currency, $to_curre
         $data = json_decode($result, true);
         if (isset($data[$rate_key]['val'])) {
             $rate = $data[$rate_key]['val'];
-            set_value($cache_key, float_to_raw_string($rate, 10, false), true); // Will be de-cached in currency_convert
-            return round((float)$rate * $amount, 2);
+            if (is_numeric($rate) && is_finite(floatval($rate)) && (floatval($rate) > 0.0)) {
+                $stored = float_to_raw_string(floatval($rate), 10, false);
+                if (floatval($stored) > 0.0) {
+                    set_value($cache_key, $stored, true);
+                    return round(floatval($stored) * $amount, 2);
+                }
+            }
         }
     }
     return null;

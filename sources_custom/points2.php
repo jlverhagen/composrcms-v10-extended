@@ -51,12 +51,8 @@ if (!function_exists('system_gift_transfer')) {
         $GLOBALS['FORUM_DRIVER']->set_custom_field($member_id, 'points_gained_given', $new);
 
         global $TOTAL_POINTS_CACHE, $POINT_INFO_CACHE;
-        if (array_key_exists($member_id, $TOTAL_POINTS_CACHE)) {
-            $TOTAL_POINTS_CACHE[$member_id] += $amount;
-        }
-        if ((array_key_exists($member_id, $POINT_INFO_CACHE)) && (array_key_exists('points_gained_given', $POINT_INFO_CACHE[$member_id]))) {
-            $POINT_INFO_CACHE[$member_id]['points_gained_given'] += $amount;
-        }
+        unset($TOTAL_POINTS_CACHE[$member_id]);
+        $POINT_INFO_CACHE[$member_id]['points_gained_given'] = intval($new);
 
         //start add to mentor points if needed
         $mentor_id = $GLOBALS['SITE_DB']->query_select_value_if_there('members_mentors', 'mentor_id', array('member_id' => $member_id), '', true);
@@ -79,12 +75,8 @@ if (!function_exists('system_gift_transfer')) {
             $new = strval($before + $amount);
             $GLOBALS['FORUM_DRIVER']->set_custom_field($mentor_id, 'points_gained_given', $new);
 
-            if (array_key_exists($mentor_id, $TOTAL_POINTS_CACHE)) {
-                $TOTAL_POINTS_CACHE[$mentor_id] += $amount;
-            }
-            if ((array_key_exists($mentor_id, $POINT_INFO_CACHE)) && (array_key_exists('points_gained_given', $POINT_INFO_CACHE[$mentor_id]))) {
-                $POINT_INFO_CACHE[$mentor_id]['points_gained_given'] += $amount;
-            }
+            unset($TOTAL_POINTS_CACHE[$mentor_id]);
+            $POINT_INFO_CACHE[$mentor_id]['points_gained_given'] = intval($new);
         }
 
         if (get_forum_type() == 'cns') {

@@ -31,19 +31,54 @@ function init__downloads2()
     $PT_PAIR_CACHE = array();
 }
 
+// Both entry points must check the current viewer before redirecting or serving.
+function check_download_site_access()
+{
+    // Closed site
+    $site_closed = get_option('site_closed');
+    if (($site_closed == '1') && (!has_privilege(get_member(), 'access_closed_site')) && (!$GLOBALS['IS_ACTUALLY_ADMIN'])) {
+        header('Content-type: text/plain; charset=' . get_charset());
+        @exit(get_option('closed'));
+    }
+}
+
+function check_download_access($id, $myrow)
+{
+    if (!has_actual_page_access(get_member(), 'downloads')) {
+        access_denied('PAGE_ACCESS');
+    }
+    if (!has_category_access(get_member(), 'downloads', strval($myrow['category_id']))) {
+        access_denied('CATEGORY_ACCESS');
+    }
+    $may_download = has_privilege(get_member(), 'download', 'downloads', array('downloads', strval($myrow['category_id'])));
+    if (!$may_download) {
+        access_denied('PRIVILEGE', 'download');
+    }
+    if (addon_installed('content_privacy')) {
+        require_code('content_privacy');
+        check_privacy('download', strval($id));
+    }
+    if (($myrow['validated'] == 0) && addon_installed('unvalidated') && !has_privilege(get_member(), 'jump_to_unvalidated') && (is_guest() || ($myrow['submitter'] != get_member()))) {
+        access_denied('PRIVILEGE', 'jump_to_unvalidated');
+    }
+}
+
 /**
  * Farm out the files for downloads.
  */
 function download_gateway_script()
 {
+    check_download_site_access();
     require_code('downloads');
 
     $id = get_param_integer('id');
-    $result = $GLOBALS['SITE_DB']->query_select('download_downloads', array('name', 'url_redirect'), array('id' => $id), '', 1);
+    $result = $GLOBALS['SITE_DB']->query_select('download_downloads', array('name', 'url_redirect', 'category_id', 'validated', 'submitter'), array('id' => $id), '', 1);
     if (!isset($result[0])) {
         warn_exit(do_lang_tempcode('MISSING_RESOURCE', 'download'));
     }
 
+    check_download_access($id, $result[0]);
+    header('Cache-Control: private, no-store');
     $name = $result[0]['name'];
 
     $url = $result[0]['url_redirect'];
@@ -80,12 +115,7 @@ function download_gateway_script()
  */
 function dload_script()
 {
-    // Closed site
-    $site_closed = get_option('site_closed');
-    if (($site_closed == '1') && (!has_privilege(get_member(), 'access_closed_site')) && (!$GLOBALS['IS_ACTUALLY_ADMIN'])) {
-        header('Content-type: text/plain; charset=' . get_charset());
-        @exit(get_option('closed'));
-    }
+    check_download_site_access();
 
     global $SITE_INFO;
     if ((!is_guest()) || (!isset($SITE_INFO['any_guest_cached_too'])) || ($SITE_INFO['any_guest_cached_too'] == '0')) {
@@ -105,18 +135,7 @@ function dload_script()
     }
     $myrow = $rows[0];
 
-    // Permission
-    if (!has_category_access(get_member(), 'downloads', strval($myrow['category_id']))) {
-        access_denied('CATEGORY_ACCESS');
-    }
-    $may_download = has_privilege(get_member(), 'download', 'downloads', array('downloads', strval($myrow['category_id'])));
-    if (!$may_download) {
-        access_denied('PRIVILEGE', 'download');
-    }
-    if (addon_installed('content_privacy')) {
-        require_code('content_privacy');
-        check_privacy('download', strval($id));
-    }
+    check_download_access($id, $myrow);
 
     // Cost?
     $got_before = $GLOBALS['SITE_DB']->query_select_value_if_there('download_logging', 'member_id', array('member_id' => get_member(), 'id' => $id));
@@ -214,8 +233,8 @@ function dload_script()
 
     // Caching
     header('Pragma: private');
-    header('Cache-Control: private');
-    header('Expires: ' . gmdate('D, d M Y H:i:s', time() + 60 * 60 * 24 * 365) . ' GMT');
+    header('Cache-Control: private, no-store');
+    header('Expires: 0');
     $time = is_null($myrow['edit_date']) ? $myrow['add_date'] : $myrow['edit_date'];
     $time = max($time, filemtime($_full));
     header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $time) . ' GMT');
