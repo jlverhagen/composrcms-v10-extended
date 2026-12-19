@@ -34,12 +34,17 @@ function init__feedback()
         define('RATING_TYPE_like_dislike', 1);
     }
 
-    global $RATINGS_STRUCTURE;
-    $RATINGS_STRUCTURE = array();
-    global $REVIEWS_STRUCTURE;
-    $REVIEWS_STRUCTURE = array();
+    // A partial feedback override runs its initializer before this one.
+    global $RATINGS_STRUCTURE, $REVIEWS_STRUCTURE;
+    if (!is_array($RATINGS_STRUCTURE)) {
+        $RATINGS_STRUCTURE = array();
+    }
+    if (!is_array($REVIEWS_STRUCTURE)) {
+        $REVIEWS_STRUCTURE = array();
+    }
 
-    global $RATING_DETAILS_CACHE;
+    global $ALREADY_RATED_CACHE, $RATING_DETAILS_CACHE;
+    $ALREADY_RATED_CACHE = array();
     $RATING_DETAILS_CACHE = array();
 }
 
@@ -334,7 +339,7 @@ function get_rating_simple_array($content_url, $content_title, $content_type, $c
                 if ($r != '') {
                     $rating_for_type .= '_' . $r;
                 }
-                $all_rating_criteria[$rating_for_type] = array('TITLE' => $t, 'TYPE' => $r, 'RATING' => '0');
+                $all_rating_criteria[$rating_for_type] = array('TITLE' => $t, 'TYPE' => $r, '_NUM_RATINGS' => '0', 'NUM_RATINGS' => '0', 'RATING' => '0');
             }
         } else {
             $likes = (get_option('likes') == '1');
@@ -345,13 +350,16 @@ function get_rating_simple_array($content_url, $content_title, $content_type, $c
         $has_ratings = false;
         $overall_num_ratings = 0;
         $overall_rating = 0.0;
+        $rated_count = 0;
+        $storage_types = array();
         foreach ($all_rating_criteria as $i => $rating_criteria) {
-            $rating_for_type = $content_type;
+            $rating_for_type = $real_feedback_type;
             if ($rating_criteria['TYPE'] != '') {
                 $rating_for_type .= '_' . $rating_criteria['TYPE'];
             }
 
-            $_num_ratings = $GLOBALS['SITE_DB']->query_select('rating', array('COUNT(*) AS cnt', 'SUM(rating) AS compound_rating'), array('rating_for_type' => $real_feedback_type, 'rating_for_id' => $content_id), '', 1);
+            $storage_types[] = $rating_for_type;
+            $_num_ratings = $GLOBALS['SITE_DB']->query_select('rating', array('COUNT(*) AS cnt', 'SUM(rating) AS compound_rating'), array('rating_for_type' => $rating_for_type, 'rating_for_id' => $content_id), '', 1);
             $num_ratings = $_num_ratings[0]['cnt'];
             if ($num_ratings > 0) {
                 $rating = $_num_ratings[0]['compound_rating'];
@@ -362,7 +370,7 @@ function get_rating_simple_array($content_url, $content_title, $content_type, $c
                         $liked_by = array();
                     }
                     if (count($liked_by) < MAX_LIKES_TO_SHOW) {
-                        $_liked_by = $GLOBALS['SITE_DB']->query_select('rating', array('DISTINCT rating_member'), array('rating_for_type' => $real_feedback_type, 'rating_for_id' => $content_id, 'rating' => 10), '', MAX_LIKES_TO_SHOW);
+                        $_liked_by = $GLOBALS['SITE_DB']->query_select('rating', array('DISTINCT rating_member'), array('rating_for_type' => $rating_for_type, 'rating_for_id' => $content_id, 'rating' => 10), '', MAX_LIKES_TO_SHOW);
                         foreach ($_liked_by as $l) {
                             $username = $GLOBALS['FORUM_DRIVER']->get_username($l['rating_member']);
                             if (!is_null($username)) {
@@ -379,6 +387,7 @@ function get_rating_simple_array($content_url, $content_title, $content_type, $c
                 }
 
                 $calculated_rating = intval(round($rating / floatval($num_ratings)));
+                $rated_count++;
                 $overall_rating += $calculated_rating;
 
                 $all_rating_criteria[$i] = array('_NUM_RATINGS' => strval($num_ratings), 'NUM_RATINGS' => integer_format($num_ratings), 'RATING' => strval($calculated_rating)) + $all_rating_criteria[$i];
@@ -398,7 +407,7 @@ function get_rating_simple_array($content_url, $content_title, $content_type, $c
             $error = do_lang_tempcode('RATE_DENIED_OWN');
         } elseif (!has_privilege(get_member(), 'rate', get_page_name())) {
             $error = do_lang_tempcode('RATE_DENIED');
-        } elseif (already_rated(array_keys($all_rating_criteria), $content_id)) {
+        } elseif (already_rated($storage_types, $content_id)) {
             $error = do_lang_tempcode('NORATE');
         } else {
             static $self_url = null;
@@ -420,7 +429,7 @@ function get_rating_simple_array($content_url, $content_title, $content_type, $c
             'ALL_RATING_CRITERIA' => $all_rating_criteria,
             '_OVERALL_NUM_RATINGS' => strval($overall_num_ratings),
             'OVERALL_NUM_RATINGS' => integer_format($overall_num_ratings),
-            'OVERALL_RATING' => strval(intval($overall_rating / floatval(count($all_rating_criteria)))),
+            'OVERALL_RATING' => strval(intval($overall_rating / floatval(max(1, $rated_count)))),
             'HAS_RATINGS' => $has_ratings,
             'SIMPLISTIC' => (count($all_rating_criteria) == 1),
             'LIKES' => $likes,
@@ -459,10 +468,10 @@ function already_rated($rating_for_types, $content_id, &$previous_ratings = null
         return false;
     }
 
-    static $cache = array();
+    global $ALREADY_RATED_CACHE;
     $cache_key = serialize(array($rating_for_types, $content_id));
-    if (isset($cache[$cache_key])) {
-        list($has_fully_rated, $previous_ratings) = $cache[$cache_key];
+    if (isset($ALREADY_RATED_CACHE[$cache_key])) {
+        list($has_fully_rated, $previous_ratings) = $ALREADY_RATED_CACHE[$cache_key];
         return $has_fully_rated;
     }
 
@@ -498,7 +507,7 @@ function already_rated($rating_for_types, $content_id, &$previous_ratings = null
     $previous_ratings = collapse_2d_complexity('rating_for_type', 'rating', $GLOBALS['SITE_DB']->query($query));
 
     $has_fully_rated = (count($previous_ratings) >= count($rating_for_types));
-    $cache[$cache_key] = array($has_fully_rated, $previous_ratings);
+    $ALREADY_RATED_CACHE[$cache_key] = array($has_fully_rated, $previous_ratings);
     return $has_fully_rated;
 }
 
@@ -578,7 +587,7 @@ function actualise_specific_rating($rating, $page_name, $member_id, $content_typ
 
     $real_feedback_type = _real_feedback_type($content_type);
 
-    $rating_for_type = $content_type . (($type == '') ? '' : ('_' . $type));
+    $rating_for_type = $real_feedback_type . (($type == '') ? '' : ('_' . $type));
 
     if (!has_privilege($member_id, 'rate', $page_name)) {
         return;
@@ -587,9 +596,9 @@ function actualise_specific_rating($rating, $page_name, $member_id, $content_typ
     $past_rating = mixed();
     if (!is_null($rating)) {
         if ($already_rated) {
-            $past_rating = $GLOBALS['SITE_DB']->query_select_value_if_there('rating', 'rating', array('rating_for_type' => $real_feedback_type, 'rating_for_id' => $content_id, 'rating_member' => $member_id, 'rating_ip' => get_ip_address()));
+            $past_rating = $GLOBALS['SITE_DB']->query_select_value_if_there('rating', 'rating', array('rating_for_type' => $rating_for_type, 'rating_for_id' => $content_id, 'rating_member' => $member_id, 'rating_ip' => get_ip_address()));
             // Delete, in preparation for re-rating
-            $GLOBALS['SITE_DB']->query_delete('rating', array('rating_for_type' => $real_feedback_type, 'rating_for_id' => $content_id, 'rating_member' => $member_id, 'rating_ip' => get_ip_address()));
+            $GLOBALS['SITE_DB']->query_delete('rating', array('rating_for_type' => $rating_for_type, 'rating_for_id' => $content_id, 'rating_member' => $member_id, 'rating_ip' => get_ip_address()));
         }
     }
 
@@ -602,10 +611,14 @@ function actualise_specific_rating($rating, $page_name, $member_id, $content_typ
     }
 
     if (!is_null($rating)) {
-        $GLOBALS['SITE_DB']->query_insert('rating', array('rating_for_type' => $real_feedback_type, 'rating_for_id' => $content_id, 'rating_member' => $member_id, 'rating_ip' => get_ip_address(), 'rating_time' => time(), 'rating' => $rating));
+        $GLOBALS['SITE_DB']->query_insert('rating', array('rating_for_type' => $rating_for_type, 'rating_for_id' => $content_id, 'rating_member' => $member_id, 'rating_ip' => get_ip_address(), 'rating_time' => time(), 'rating' => $rating));
     } else {
-        $GLOBALS['SITE_DB']->query_delete('rating', array('rating_for_type' => $real_feedback_type, 'rating_for_id' => $content_id, 'rating_member' => $member_id, 'rating_ip' => get_ip_address()));
+        $GLOBALS['SITE_DB']->query_delete('rating', array('rating_for_type' => $rating_for_type, 'rating_for_id' => $content_id, 'rating_member' => $member_id, 'rating_ip' => get_ip_address()));
     }
+
+    // Re-read both the aggregate and the member's criteria after a change.
+    unset($GLOBALS['RATING_DETAILS_CACHE'][$content_type][$content_id]);
+    $GLOBALS['ALREADY_RATED_CACHE'] = array();
 
     // Top rating / liked
     if (($rating === 10) && ($type == '') && ($past_rating !== $rating)) {
