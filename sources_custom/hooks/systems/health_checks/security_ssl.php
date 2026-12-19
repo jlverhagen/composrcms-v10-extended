@@ -169,47 +169,11 @@ class Hook_health_check_security_ssl extends Hook_Health_Check
             return;
         }
 
-        if ((addon_installed('ssl')) || (substr(get_base_url(), 0, 7) == 'https://')) {
-            // If it's a problem with SSL verification in general
-            for ($i = 0; $i < 3; $i++) { // Try a few times in case of some temporary network issue or Google issue
-                $data = http_download_file('https://www.google.com/', null, false);
-
-                $ok = (($data !== null) && (strpos($data, '<html') !== false));
-                if ($ok) {
-                    break;
-                }
-                if (php_function_allowed('usleep')) {
-                    usleep(5000000);
-                }
-            }
-            $this->assert_true($ok, 'Problem downloading HTTP requests by SSL');
-
-            if ($ok) {
-                // If it's a problem with SSL verification on our domain specifically
-                $domains = $this->get_domains();
-                foreach ($domains as $domain) {
-                    if (get_value('disable_ssl_for__' . $domain) !== '1') {
-                        $test_url = get_base_url(true) . '/uploads/index.html';
-
-                        delete_value('disable_ssl_for__' . $domain);
-                        $data = http_download_file($test_url, null, false);
-                        $ok1 = (($data !== null) && (strpos($data, '<html') !== false));
-
-                        $msg = 'Problem detected with the [tt]' . $domain . '[/tt] SSL certificate';
-                        if (!$ok1) {
-                            set_value('disable_ssl_for__' . $domain, '1');
-                            $data = http_download_file($test_url, null, false);
-                            $ok2 = (($data !== null) && (strpos($data, '<html') !== false));
-
-                            $this->assert_true(!$ok2, $msg); // Issue with our SSL but not if verify is disabled, suggesting the problem is with verify
-
-                            delete_value('disable_ssl_for__' . $domain);
-                        } else {
-                            $this->assert_true(true, $msg); // No issue with our SSL
-                        }
-                    }
-                }
-            }
+        // Do not change per-domain certificate verification or contact a third party.
+        if (!extension_loaded('openssl')) {
+            $this->state_check_skipped('OpenSSL is unavailable. Check TLS at the web server or reverse proxy.');
+            return;
         }
+        $this->state_check_manual('Verify the certificate chain, names and expiration for each public hostname with an operator-controlled TLS client.');
     }
 }

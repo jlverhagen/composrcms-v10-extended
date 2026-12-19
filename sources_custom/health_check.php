@@ -98,8 +98,11 @@ function find_health_check_categories_and_sections()
 function health_check_script()
 {
     if (!has_actual_page_access(get_member(), 'admin_health_check', 'adminzone')) {
-        require_lang('permissions');
-        fatal_exit(do_lang_tempcode('ACCESS_DENIED__PAGE_ACCESS', escape_html($GLOBALS['FORUM_DRIVER']->get_username(get_member()))));
+        http_response_code(403);
+        header('Content-Type: text/plain; charset=UTF-8');
+        header('Cache-Control: no-store');
+        echo "Access denied.\n";
+        return;
     }
 
     $_sections_to_run = get_param_string('sections_to_run', null);
@@ -569,54 +572,5 @@ abstract class Hook_Health_Check
         $urls = array_unique($urls);
 
         return $urls;
-    }
-
-    /*
-    COMPO.SR API
-    */
-
-    /**
-     * Call a compo.sr API function.
-     *
-     * @param  string $type API type
-     * @param  array $params Map of parameters
-     * @return mixed API result
-     */
-    protected function call_composr_homesite_api($type, $params)
-    {
-        require_code('json');
-
-        $url = 'https://compo.sr/uploads/website_specific/compo.sr/scripts/api.php?type=' . urlencode($type);
-        foreach ($params as $key => $_val) {
-            switch (gettype($_val)) {
-                case 'boolean':
-                    $val = $_val ? '1' : '0';
-                    break;
-
-                case 'integer':
-                    $val = strval($_val);
-                    break;
-
-                case 'double':
-                    $val = float_to_raw_string($_val);
-                    break;
-
-                case 'array':
-                    $val = @implode(',', array_map('strval', $_val));
-                    break;
-
-                case 'NULL':
-                    $val = '';
-                    break;
-
-                case 'string':
-                default:
-                    $val = $_val;
-                    break;
-            }
-
-            $url .= '&' . $key . '=' . urlencode($val);
-        }
-        return @json_decode(http_download_file($url, null, false), true);
     }
 }

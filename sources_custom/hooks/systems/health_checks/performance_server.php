@@ -179,35 +179,23 @@ class Hook_health_check_performance_server extends Hook_Health_Check
             return;
         }
 
-        if (php_function_allowed('shell_exec')) {
-            $uptime = null;
-
-            if (php_function_allowed('sys_getloadavg')) {
-                $_uptime = sys_getloadavg();
-                $uptime = $_uptime[0];
-            } else {
-                if (strtoupper(substr(PHP_OS, 0, 3)) != 'WIN') {
-                    $data = shell_exec('uptime');
-
-                    $matches = array();
-                    if ((is_string($data)) && (preg_match('#load averages:\s*(\d+\.\d+)#', $data, $matches) != 0)) {
-                        $uptime = floatval($matches[1]);
-                    }
-                } else {
-                    $this->state_check_skipped('No implementation for finding server load on this platform');
-                    return;
-                }
-            }
-
-            if ($uptime !== null) {
-                $threshold = intval(get_option('hc_uptime_threshold'));
-                $this->assert_true($uptime < floatval($threshold), '"uptime" (server load) is very high @ ' . float_format($uptime) . '%');
-            } else {
-                $this->state_check_skipped('Failed to detect server load');
-            }
-        } else {
-            $this->state_check_skipped('PHP shell_exec function not available');
+        $load = null;
+        if (php_function_allowed('sys_getloadavg')) {
+            $averages = sys_getloadavg();
+            $load = $averages[0] ?? null;
         }
+        if ($load === null && php_function_allowed('shell_exec') && PHP_OS_FAMILY !== 'Windows') {
+            $output = shell_exec('LC_ALL=C uptime');
+            if (is_string($output) && preg_match('#load averages?:\s*(\d+(?:\.\d+)?)#', $output, $matches)) {
+                $load = floatval($matches[1]);
+            }
+        }
+        if ($load === null) {
+            $this->state_check_skipped('Failed to detect server load');
+            return;
+        }
+        $threshold = floatval(get_option('hc_uptime_threshold'));
+        $this->assert_true($load < $threshold, 'One-minute load average must be below ' . float_format($threshold) . ' (measured ' . float_format($load) . ').');
     }
 
     /**
@@ -302,54 +290,29 @@ class Hook_health_check_performance_server extends Hook_Health_Check
             }
             $threshold_minutes = intval(get_option('hc_process_hang_threshold'));
 
-            $done = false;
-            $ps_cmd = 'ps -opid,etime,comm';
-            if ($use_test_data_for_pass !== null) {
-                $ps_cmd .= ' -A';
-            }
-            $_result = shell_exec($ps_cmd);
-            if (!is_string($_result)) {
-                $this->state_check_skipped('Failed to list running processes');
+            $output = shell_exec('LC_ALL=C ps -A -o etime=,comm=');
+            if (!is_string($output) || trim($output) === '') {
+                $this->state_check_skipped('Process data is unavailable.');
                 return;
             }
-            $result = explode("\n", $_result);
-            foreach ($result as $r) {
-                $matches = array();
-                if (preg_match('#^(\d+)\s+(\d+(:(\d+))*)\s+(' . $commands_regexp . ')\s*$#', $r, $matches) != 0) {
-                    $seconds = 0;
-                    $time_parts = array_reverse(explode(':', $matches[2]));
-                    foreach ($time_parts as $i => $_time_part) {
-                        $time_part = intval($_time_part);
-
-                        switch ($i) {
-                            case 0:
-                                $seconds += $time_part;
-                                break;
-
-                            case 1:
-                                $seconds += $time_part * 60;
-                                break;
-
-                            case 2:
-                                $seconds += $time_part * 60 * 60;
-                                break;
-
-                            case 3:
-                            default: // We assume anything else is days, we don't know what other units may be here, and it's longer than we care of anyway
-                                $seconds += $time_part * 60 * 60 * 24;
-                                break;
-                        }
-                    }
-
-                    $cmd = $matches[5];
-                    $pid = $matches[1];
-
-                    $this->assert_true($seconds < 60 * $threshold_minutes, 'Process [tt]' . $cmd . '[/tt] (' . $pid . ') has been running a long time @ ' . display_time_period($seconds));
+            $seen = false;
+            foreach (explode("\n", $output) as $line) {
+                if (!preg_match('#^\s*(?:(\d+)-)?(?:(\d+):)?(\d+):(\d+)\s+(.+?)\s*$#D', $line, $fields)) {
+                    continue;
+                }
+                $match = @preg_match('#^(?:' . $commands_regexp . ')$#D', $fields[5]);
+                if ($match === false) {
+                    $this->state_check_skipped('Invalid monitored process expression.');
+                    return;
+                }
+                if ($match === 1) {
+                    $seen = true;
+                    $seconds = intval($fields[1]) * 86400 + intval($fields[2]) * 3600 + intval($fields[3]) * 60 + intval($fields[4]);
+                    $this->assert_true($seconds < 60 * $threshold_minutes, 'Monitored process elapsed time ' . display_time_period($seconds));
                 }
             }
-
-            if (empty($_result)) {
-                $this->state_check_skipped('Failed to list running processes');
+            if (!$seen) {
+                $this->state_check_skipped('No matching process timing data.');
             }
         } else {
             $this->state_check_skipped('PHP shell_exec function not available');
@@ -380,15 +343,16 @@ class Hook_health_check_performance_server extends Hook_Health_Check
             if (strpos(PHP_OS, 'Darwin') !== false) {
                 $data = shell_exec('vm_stat');
                 if ((is_string($data)) && (preg_match('#^Pages free:\s*(\d+)#m', $data, $matches) != 0)) {
-                    $bytes_free = intval($matches[1]) * 4 * 1024;
+                    $page_size = preg_match('#page size of (\d+) bytes#', $data, $size) ? intval($size[1]) : 4096;
+                    $bytes_free = intval($matches[1]) * $page_size;
                     if (preg_match('#^Pages inactive:\s*(\d+)#m', $data, $matches) != 0) { // We consider this free. Mac is going to try and use all RAM for something, so we have to use a weird definition
-                        $bytes_free += intval($matches[1]) * 4 * 1024;
+                        $bytes_free += intval($matches[1]) * $page_size;
                     }
                 }
             } elseif (strpos(PHP_OS, 'Linux') !== false) {
-                $data = shell_exec('free');
+                $data = shell_exec('LC_ALL=C free -k');
                 if ((is_string($data)) && (preg_match('#^Mem:\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)#m', $data, $matches) != 0)) {
-                    $bytes_free = intval($matches[6]) * 1024;
+                    $bytes_free = intval(str_contains($data, 'available') ? $matches[6] : $matches[3]) * 1024;
                 } elseif ((is_string($data)) && (preg_match('#^Mem:\s+(\d+)\s+(\d+)\s+(\d+)#m', $data, $matches) != 0)) {
                     $bytes_free = intval($matches[3]) * 1024;
                 }

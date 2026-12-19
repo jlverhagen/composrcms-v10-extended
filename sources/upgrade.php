@@ -244,7 +244,7 @@ function upgrade_script()
                     }
                     echo '<form title="' . do_lang('PROCEED') . '" enctype="multipart/form-data" action="upgrader.php?type=_file_upgrade" method="post">' . post_fields_relay();
                     echo '<p><label for="url">' . do_lang('URL') . '</label> <input type="text" id="url" name="url" size="80" value="' . escape_html(base64_decode(get_param_string('tar_url', ''))) . '" /></p>';
-                    if (get_option('site_closed') != '1') {
+                    if (!up_site_is_closed()) {
                         echo '<p class="red_alert">' . do_lang('FU_FILE_UPGRADE_SITE_OPEN') . '</p>';
                         echo '<p><label for="close_site_before_upgrade"><input type="checkbox" id="close_site_before_upgrade" name="close_site_before_upgrade" value="1" /> ' . do_lang('FU_CLOSE_BEFORE_FILE_UPGRADE') . '</label></p>';
                     }
@@ -314,7 +314,7 @@ function upgrade_script()
 
                     // Hopefully $popup_simple_extract will be true (i.e. suEXEC mode), as it is safer
                     $popup_simple_extract = (_ftp_info() === false);
-                    if (!$dry_run && post_param_integer('close_site_before_upgrade', 0) == 1 && get_option('site_closed') != '1') {
+                    if (!$dry_run && post_param_integer('close_site_before_upgrade', 0) == 1 && !up_site_is_closed()) {
                         up_close_site_for_upgrade();
                     }
 
@@ -414,10 +414,11 @@ function upgrade_script()
                                         if (file_exists(get_file_base() . '/' . dirname($upgrade_file['path']) . '/' . $previous_addon . '.php')) {
                                             $extract_addon = true;
 
-                                            // We need to update the database accordingly with the new name of the addon
-                                            $GLOBALS['SITE_DB']->query_update('addons', array(
-                                                'addon_name' => str_replace('.php', '', basename($upgrade_file['path'])),
-                                            ), array('addon_name' => trim($previous_addon, "'")), '', 1);
+                                            if (!$dry_run) {
+                                                $GLOBALS['SITE_DB']->query_update('addons', array(
+                                                    'addon_name' => str_replace('.php', '', basename($upgrade_file['path'])),
+                                                ), array('addon_name' => trim($previous_addon, "'")), '', 1);
+                                            }
 
                                             echo '<p>' . do_lang('U_RENAMED_ADDON_MESSAGE', escape_html(trim($previous_addon, "'")), escape_html(str_replace('.php', '', basename($upgrade_file['path'])))) . '</p>';
                                         }
@@ -639,7 +640,7 @@ function upgrade_script()
 
                                 sync_file(get_file_base() . '/imports/addons/' . $found . '.tar');
                             } else {
-                                @unlink(get_file_base() . '/imports/addons/' . $found . '.new.tar');
+                                tar_close($old_addon_file);
                             }
                         }
                     }
@@ -1264,13 +1265,23 @@ function clear_caches_1() // These have to happen early - to prevent things that
 }
 
 /**
+ * Read the persisted flag. set_option also updates the in-process option cache.
+ *
+ * @return boolean Whether the site is closed
+ */
+function up_site_is_closed()
+{
+    return $GLOBALS['SITE_DB']->query_select_value_if_there('config', 'c_value', array('c_name' => 'site_closed')) === '1';
+}
+
+/**
  * Close the site before file changes and stop if closure did not take effect.
  */
 function up_close_site_for_upgrade()
 {
     set_option('closed', do_lang('FU_CLOSED_FOR_UPGRADES', get_site_name()));
     set_option('site_closed', '1');
-    if (get_option('site_closed') != '1') {
+    if (!up_site_is_closed()) {
         warn_exit(do_lang_tempcode('FU_SITE_CLOSE_FAILED'));
     }
 }

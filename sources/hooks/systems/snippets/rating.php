@@ -48,6 +48,10 @@ class Hook_snippet_rating
         $content_title = get_param_string('content_title', '', true);
 
         require_code('feedback');
+        // Only configured secondary criteria may select a separate rating key.
+        if (($type !== '') && (!isset($GLOBALS['RATINGS_STRUCTURE'][$content_type][1][$type]))) {
+            return do_lang_tempcode('INTERNAL_ERROR');
+        }
         actualise_specific_rating($rating, get_page_name(), get_member(), $content_type, $type, $content_id, $content_url, $content_title);
 
         actualise_give_rating_points();

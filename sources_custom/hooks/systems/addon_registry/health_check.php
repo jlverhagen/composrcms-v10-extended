@@ -140,10 +140,7 @@ At the time of writing the list of check sections is:
  - Marketing \ Analytics
  - Marketing \ Google Analytics
  - Marketing \ Social media
- - Network \ External access
- - Network \ Packet loss
- - Network \ Transfer latency
- - Network \ Transfer speed
+ - Network (retired probes are retained as skipped selections)
  - Newsletter \ Newsletter queue
  - Performance \ 404 pages
  - Performance \ Cookies
@@ -185,6 +182,8 @@ At the time of writing the list of check sections is:
  - Upkeep \ Composr version
  - Upkeep \ Copyright date
  - Upkeep \ PHP version
+ - Upkeep \ Extended updater
+ - Upkeep \ Signed addon catalogues
  - Upkeep \ Staff checklist
  - User-experience for mistakes \ 404 pages
  - User-experience for mistakes \ HTTPS redirection
@@ -193,7 +192,11 @@ At the time of writing the list of check sections is:
 [title="2"]Configuration[/title]
 
 There are a large number of configuration options available, under Admin Zone > Setup > Configuration > Health Check.
-This includes:
+Extended reads recent dashboard release data and local signed catalogues. A skipped check means that the result is unknown. Check the updater and the last catalogue refresh separately before deploying. The administrator inactivity report never changes accounts.
+
+External tests require server-side opt-in via [tt]EXTENDED_HEALTH_WHOIS[/tt], [tt]EXTENDED_HEALTH_SAFE_BROWSING[/tt] or [tt]EXTENDED_HEALTH_MAIL_TEST[/tt] set to boolean true for the corresponding section. WHOIS sends domain names. Safe Browsing submits eligible site URLs. The mail test sends a message to the configured test mailbox and reads it without deleting messages. Use a dedicated test mailbox. DNS and selected site-page checks can still make requests.
+
+Configuration includes
  - setting which pages to do deep scans of
  - calibrating the checks (setting thresholds)
  - configuring background ("CRON") checks, including the frequency, and which check sections to run
@@ -201,7 +204,7 @@ This includes:
 [title="2"]What if things break too badly for the Health Check to run?[/title]
 
 There are a couple of approaches you can take to make sure you know if the health checker is itself down:
-1) Feed an uptime checker into [tt]data_custom/health_check.php[/tt] -- if it gives an HTTP error or the server does not respond, then you know Health Checks do not run (and a none-blank result shows there is a failing health check)
+1) Use an independent uptime monitor for site availability. The [tt]data_custom/health_check.php[/tt] report requires Admin Zone Health Check permission. An anonymous request receives HTTP 403.
 2) Enable the "Send full reports" option and check you receive the report each day (either manually or using some kind of third party e-mail scanning tool)
 
 [title="2"]Philosophy[/title]

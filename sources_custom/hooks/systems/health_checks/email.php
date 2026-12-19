@@ -81,57 +81,20 @@ class Hook_health_check_email extends Hook_Health_Check
             return;
         }
 
-        if ((php_function_allowed('getmxrr')) && (php_function_allowed('checkdnsrr'))) {
-            $domains = $this->get_mail_domains();
-
-            foreach ($domains as $domain => $email) {
-                $mail_hosts = array();
-                $result = @getmxrr($domain, $mail_hosts);
-                $this->assert_true($result, 'Could not look up MX records for our [tt]' . $email . '[/tt] e-mail address');
-
-                foreach (array_unique($mail_hosts) as $host) {
-                    $this->assert_true(@checkdnsrr($host, 'A'), 'Mail server MX DNS does not seem to be set up properly for our [tt]' . $email . '[/tt] e-mail address (host=[tt]' . $host . '[/tt])');
-
-                    if ((php_function_allowed('fsockopen')) && (php_function_allowed('gethostbyname'))/* && (php_function_allowed('gethostbyaddr'))*/) {
-                        // See if SMTP running
-                        $errno = 0;
-                        $errstr = '';
-                        $socket = @fsockopen($host, 25, $errno, $errstr, 4.0);
-                        $can_connect = ($socket !== false);
-                        $this->assert_true($can_connect, 'Could not connect to SMTP server for [tt]' . $email . '[/tt] address (host=[tt]' . $host . '[/tt]); possibly server network is firewalled on this port though');
-                        if ($can_connect) {
-                            fread($socket, 1024);
-                            fwrite($socket, 'HELO ' . $domain . "\n");
-                            $data = fread($socket, 1024);
-                            fclose($socket);
-
-                            $matches = array();
-                            $has_helo = preg_match('#^250 ([^\s]*)#', $data, $matches) != 0;
-                            $this->assert_true($has_helo, 'Could not get HELO response from SMTP server for [tt]' . $email . '[/tt] address (host=[tt]' . $host . '[/tt])');
-                            if ($has_helo) {
-                                $reported_host = $matches[1];
-
-                                /*
-                                $reverse_dns_host = @gethostbyaddr(gethostbyname($host));  Fails way too much
-
-                                $this->assert_true($reported_host == $reverse_dns_host, 'HELO response from SMTP server (' . $reported_host . ') not matching reverse DNS (' . $reverse_dns_host . ') for ' . $email . ' address');
-                                */
-                            }
-                        }
-                    } else {
-                        $this->state_check_skipped('PHP fsockopen/gethostbyname function(s) not available'); // /gethostbyaddr
-                    }
-                }
-
-                // What if mailbox missing? Or generally e-mail not received
-                if ($manual_checks) {
-                    require_code('mail');
-                    mail_wrap('Test', 'Test e-mail from Health Check', array($email));
-                    $this->state_check_manual('An e-mail was sent to ' . $email . ', confirm it was received');
-                }
+        if (!php_function_allowed('getmxrr')) {
+            $this->state_check_skipped('MX record lookup is unavailable.');
+            return;
+        }
+        foreach ($this->get_mail_domains() as $domain => $email) {
+            $hosts = array();
+            if (!@getmxrr($domain, $hosts) || empty($hosts)) {
+                $this->state_check_skipped('No MX response. Confirm inbound routing separately.');
+                continue;
             }
-        } else {
-            $this->state_check_skipped('PHP getmxrr/checkdnsrr function(s) not available');
+            $this->assert_true(!in_array('.', $hosts, true), 'A null MX record indicates that this domain declines mail.');
+        }
+        if ($manual_checks) {
+            $this->state_check_manual('Confirm delivery separately. No message or SMTP greeting was sent.');
         }
     }
 
@@ -149,163 +112,27 @@ class Hook_health_check_email extends Hook_Health_Check
             return;
         }
 
-        if (!$manual_checks) {
-            $this->state_check_skipped('Will not check automatically because we do not know if SMTP relaying would be in place');
+        if (!$manual_checks || !php_function_allowed('dns_get_record')) {
+            $this->state_check_skipped('SPF review needs manual checks and TXT lookup support.');
             return;
         }
-
-        if (get_option('smtp_sockets_use') == '0') {
-            if ((php_function_allowed('dns_get_record')) && (php_function_allowed('gethostbyname'))) {
-                $domains = $this->get_domains();
-
-                foreach ($domains as $self_domain) {
-                    $self_ip = @gethostbyname($self_domain);
-
-                    $mail_domains = $this->get_mail_domains();
-
-                    foreach ($mail_domains as $domain => $email) {
-                        $passed = $this->do_spf_check($domain, $self_domain, $self_ip);
-
-                        $this->assert_true($passed !== null, 'SPF record is not set for [tt]' . $domain . '[/tt], setting it will significantly reduce the chance of fraud and spam blockage');
-
-                        if ($passed !== null) {
-                            $this->assert_true($passed, 'SPF record for [tt]' . $domain . '[/tt] does not allow the server to send (either blocked or neutral). Maybe your local SMTP is relaying via another server, but check that.');
-                        }
-                    }
-                }
-            } else {
-                $this->state_check_skipped('PHP dns_get_record/gethostbyname function(s) not available');
-            }
-        }
-    }
-
-    /**
-     * Find whether SPF on a domain is working.
-     *
-     * @param  string $domain The domain name
-     * @param  string $self_domain Domain of sending server to match against
-     * @param  string $self_ip IP address of sending server to match against
-     * @return ?boolean Whether the check matches (null: N/A)
-     */
-    protected function do_spf_check($domain, $self_domain, $self_ip)
-    {
-        $records = @dns_get_record($domain, DNS_TXT);
-        foreach ($records as $record) {
-            if (!isset($record['txt'])) {
+        // The web server address does not establish the outbound mail server.
+        // Check publication only. Never recurse through arbitrary include chains.
+        foreach ($this->get_mail_domains() as $domain => $email) {
+            $records = @dns_get_record($domain, DNS_TXT);
+            if (!is_array($records)) {
+                $this->state_check_skipped('TXT lookup failed. SPF status is unknown.');
                 continue;
             }
-            $_record = $record['txt'];
-
-            $matches = array();
-            if (preg_match('#^v=spf1 (.*)#', $_record, $matches) != 0) {
-                $passed = false;
-                $blocked = false;
-                $passed_wildcard = false;
-
-                $parts = explode(' ', $matches[1]);
-                foreach ($parts as $part) {
-                    // Normalise to something more manageable
-                    $prefix = substr($part, 0, 1);
-                    if (in_array($prefix, array('+', '-', '#', '?'))) {
-                        $part = substr($part, 1);
-                    } else {
-                        $prefix = '+';
-                    }
-                    if ($prefix == '~') {
-                        $prefix = '-';
-                    }
-
-                    if ($this->spf_term_matches($part, $self_domain, $self_ip)) {
-                        switch ($prefix) {
-                            case '+':
-                                $passed = true;
-                                break;
-
-                            case '-':
-                                $blocked = true;
-                                break;
-                        }
-                    }
-
-                    if ($part == 'all') {
-                        switch ($prefix) {
-                            case '+':
-                                $passed_wildcard = true;
-                                break;
-
-                            case '-':
-                                // We ignore this, we consider neutrality and blocking all equivalently
-                                break;
-                        }
-                    }
+            $count = 0;
+            foreach ($records as $record) {
+                if (preg_match('/^v=spf1(?:\s|$)/i', $record['txt'] ?? '')) {
+                    $count++;
                 }
-
-                $this->assert_true(!$passed_wildcard, 'SPF record for [tt]' . $domain . '[/tt] is wildcarded, so offers no real value');
-
-                return ($passed || $passed_wildcard) && !$blocked;
             }
+            $this->assert_true($count === 1, 'Expected exactly one published SPF record. Found ' . strval($count) . '.');
         }
-
-        return null;
-    }
-
-    /**
-     * Find whether an SPF term matches.
-     *
-     * @param  string $part The SPF term
-     * @param  string $self_domain Domain of sending server to match against
-     * @param  string $self_ip IP address of sending server to match against
-     * @return boolean Whether the check matches
-     */
-    protected function spf_term_matches($part, $self_domain, $self_ip)
-    {
-        if (substr($part, 0, 4) == 'ip4:') {
-            $_part = substr($part, 4);
-
-            if (strpos($_part, '/') === false) {
-                return ($self_ip == $_part);
-            } else {
-                require_code('failure');
-                return ip_cidr_check($self_ip, $_part);
-            }
-        }
-
-        if (($part == 'a:' . $self_domain) || ($part == 'a')) {
-            return true;
-        }
-
-        if (($part == 'mx:' . $self_domain) || ($part == 'mx')) {
-            return true;
-        }
-        if (($part == 'ptr:' . $self_domain) || ($part == 'ptr')) {
-            return true;
-        }
-
-        if (substr($part, 0, 8) == 'include:') {
-            $include = substr($part, 8);
-            $ret = $this->do_spf_check($include, $self_domain, $self_ip);
-
-            $this->assert_true($ret !== null, 'SPF include [tt]' . $include . '[/tt] is broken');
-
-            if ($ret === null) {
-                $ret = false;
-            }
-            return $ret;
-        }
-
-        if (substr($part, 0, 9) == 'redirect:') {
-            $redirect = substr($part, 9);
-            $ret = $this->do_spf_check($redirect, $self_domain, $self_ip);
-
-            $this->assert_true($ret !== null, 'SPF redirect [tt]' . $redirect . '[/tt] is broken');
-
-            if ($ret === null) {
-                $ret = false;
-            }
-            return $ret;
-        }
-
-        return false;
+        $this->state_check_manual('Verify SPF authorization against the actual outbound mail servers and relay provider.');
     }
 
     /**
@@ -322,29 +149,20 @@ class Hook_health_check_email extends Hook_Health_Check
             return;
         }
 
-        if (php_function_allowed('imap_open')) {
+        if (!defined('EXTENDED_HEALTH_MAIL_TEST') || EXTENDED_HEALTH_MAIL_TEST !== true || $use_test_data_for_pass !== null) {
+            $this->state_check_skipped('Sending a test message requires explicit operator opt-in and a dedicated test mailbox.');
+            return;
+        }
+
+        if (php_function_allowed('imap_open') && defined('OP_READONLY')) {
             require_code('mail');
             require_code('mail2');
-
-            if ($use_test_data_for_pass === null) {
-                $address = get_option('hc_mail_address');
-
-                $server = get_option('hc_mail_server');
-                $port = intval(get_option('hc_mail_server_port'));
-                $type = get_option('hc_mail_server_type');
-
-                $username = get_option('hc_mail_username');
-                $password = get_option('hc_mail_password');
-            } else {
-                $address = 'test@ocproducts.com';
-
-                $server = 'imap.gmail.com';
-                $port = 993;
-                $type = 'imaps';
-
-                $username = 'test@ocproducts.com';
-                $password = '!Xtest1234';
-            }
+            $address = get_option('hc_mail_address');
+            $server = get_option('hc_mail_server');
+            $port = intval(get_option('hc_mail_server_port'));
+            $type = get_option('hc_mail_server_type');
+            $username = get_option('hc_mail_username');
+            $password = get_option('hc_mail_password');
 
             if (($address == '') || ($server == '') || ($username == '')) {
                 $this->state_check_skipped('Test e-mail account not fully configured');
@@ -366,10 +184,10 @@ class Hook_health_check_email extends Hook_Health_Check
                     usleep(3000000);
                 }
 
-                $resource = @imap_open($ref . 'INBOX', $username, $password, CL_EXPUNGE);
+                $resource = @imap_open($ref . 'INBOX', $username, $password, OP_READONLY);
                 $ok = ($resource !== false);
                 if ($i == 0) {
-                    $this->assert_true($ok, 'Could not connect to IMAP server, [tt]' . $server . '[/tt]');
+                    $this->assert_true($ok, 'Could not connect to the test mailbox.');
                     if (!$ok) {
                         return;
                     }
@@ -382,14 +200,10 @@ class Hook_health_check_email extends Hook_Health_Check
                     foreach ($list as $l) {
                         $header = imap_headerinfo($resource, $l);
 
-                        $_subject = $header->subject;
+                        $_subject = $header->subject ?? '';
 
                         if (strpos($_subject, $uniq) !== false) {
                             $good = true;
-                        }
-
-                        if (strpos($_subject, brand_name() . ' Self-Test') !== false) {
-                            imap_delete($resource, $l); // Auto-clean-up
                         }
                     }
 
@@ -422,35 +236,6 @@ class Hook_health_check_email extends Hook_Health_Check
             return;
         }
 
-        require_code('antispam');
-
-        if ((php_function_allowed('getmxrr')) && (php_function_allowed('gethostbyname'))) {
-            $domains = $this->get_mail_domains();
-
-            foreach ($domains as $domain => $email) {
-                $mail_hosts = array();
-                $result = @getmxrr($domain, $mail_hosts);
-                $ok = ($result !== false);
-                if (!$ok) {
-                    $this->state_check_skipped('Could not look up MX of [tt]' . $domain . '[/tt]');
-                    continue;
-                }
-
-                foreach ($mail_hosts as $host) {
-                    $ip = @gethostbyname($host);
-                    $rbls = array(
-                        '*.dnsbl.sorbs.net',
-                        '*.bl.spamcop.net',
-                    );
-                    foreach ($rbls as $rbl) {
-                        $response = rbl_resolve($ip, $rbl, true);
-                        $blocked = ($response === array('127', '0', '0', '2'));
-                        $this->assert_true(!$blocked, 'The [tt]' . $host . '[/tt] SMTP server is blocked by [tt]' . $rbl . '[/tt]');
-                    }
-                }
-            }
-        } else {
-            $this->state_check_skipped('PHP getmxrr/gethostbyname function(s) not available');
-        }
+        $this->state_check_manual('Review the reputation of the outbound mail IPs with the mail provider. Inbound MX addresses may differ.');
     }
 }

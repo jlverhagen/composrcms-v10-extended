@@ -33,6 +33,8 @@ class Hook_health_check_upkeep extends Hook_Health_Check
     public function run($sections_to_run, $check_context, $manual_checks = false, $automatic_repair = false, $use_test_data_for_pass = null)
     {
         $this->process_checks_section('testComposrVersion', brand_name() . ' version', $sections_to_run, $check_context, $manual_checks, $automatic_repair, $use_test_data_for_pass);
+        $this->process_checks_section('testAddonCatalogues', 'Signed addon catalogues', $sections_to_run, $check_context, $manual_checks, $automatic_repair, $use_test_data_for_pass);
+        $this->process_checks_section('testUpdater', 'Extended updater', $sections_to_run, $check_context, $manual_checks, $automatic_repair, $use_test_data_for_pass);
         $this->process_checks_section('testPHPVersion', 'PHP version', $sections_to_run, $check_context, $manual_checks, $automatic_repair, $use_test_data_for_pass);
         $this->process_checks_section('testAdminAccountStaleness', 'Admin account staleness', $sections_to_run, $check_context, $manual_checks, $automatic_repair, $use_test_data_for_pass);
         $this->process_checks_section('testCopyrightDate', 'Copyright date', $sections_to_run, $check_context, $manual_checks, $automatic_repair, $use_test_data_for_pass);
@@ -51,8 +53,112 @@ class Hook_health_check_upkeep extends Hook_Health_Check
      */
     public function testComposrVersion($check_context, $manual_checks = false, $automatic_repair = false, $use_test_data_for_pass = null)
     {
-        $is_discontinued = $this->call_composr_homesite_api('is_release_discontinued', array('version' => cms_version_number()));
-        $this->assert_true($is_discontinued !== true, 'The ' . brand_name() . ' version is discontinued');
+        require_code('extended_version', true);
+        require_code('version2');
+        if (!function_exists('extended_distribution_version') || !function_exists('get_extended_release_update')) {
+            $this->state_check_skipped('Extended release information is unavailable.');
+            return;
+        }
+        $installed = extended_distribution_version();
+        if (!is_string($installed) || !preg_match('#^[1-9][0-9]{3}\.(0[1-9]|1[0-2])\.[1-9][0-9]*(-(alpha|beta|rc)\.[1-9][0-9]*)?$#D', $installed)) {
+            $this->state_check_skipped('Unknown Extended build or development checkout.');
+            return;
+        }
+        $label = 'Extended ' . $installed . (str_contains($installed, '-') ? ' (prerelease)' : '');
+        // Older Core revisions would silently ignore the cache-only argument.
+        if ((new ReflectionFunction('get_extended_release_update'))->getNumberOfParameters() < 1) {
+            $this->state_check_skipped($label . ' needs a newer Core for offline update checks.');
+            return;
+        }
+        $update = get_extended_release_update(true);
+        if ($update === null) {
+            $this->state_check_skipped($label . ' has no usable recent dashboard release data. Check the dashboard when online.');
+        } elseif ($update === array()) {
+            $this->assert_true(true, $label . ' has no newer eligible cached release.');
+        } else {
+            $this->assert_true(false, $label . ' can be updated to ' . $update['version'] . '.');
+        }
+    }
+
+    /** Read the same local approvals as the addon browser, without fetching or promoting anything. */
+    public function testAddonCatalogues($check_context, $manual_checks = false, $automatic_repair = false, $use_test_data_for_pass = null)
+    {
+        if (!defined('EXTENDED_BROWSER_CONFIG_PATH')) {
+            $this->state_check_skipped('No local signed catalogue configuration.');
+            return;
+        }
+        require_code('extended_addon_browser', true);
+        if (!function_exists('extended_browser_load') || !function_exists('extended_browser_config_from_file')) {
+            $this->assert_true(false, 'The Extended catalogue verifier is unavailable.');
+            return;
+        }
+        // Keep filesystem warnings (including local paths) out of reports.
+        set_error_handler(static function () {
+            throw new RuntimeException('Local catalogue read failed');
+        }, E_WARNING);
+        try {
+            $config = extended_browser_config_from_file(EXTENDED_BROWSER_CONFIG_PATH);
+            $diagnostics = array();
+            $result = extended_browser_load($config, null, $diagnostics);
+        } catch (Throwable $e) {
+            $this->assert_true(false, 'Cannot read or validate the signed catalogue configuration.');
+            return;
+        } finally {
+            restore_error_handler();
+        }
+        $active = 0;
+        foreach ($result['sources'] as $index => $source) {
+            if ($source['status'] === 'disabled') {
+                continue;
+            }
+            $active++;
+            $label = 'Catalogue ' . strval($index + 1);
+            if ($source['status'] === 'verified') {
+                $this->assert_true(true, $label . ' verified ' . strval($source['count']) . ' entries.');
+            } else {
+                $this->assert_true(false, $label . ' failed verification (' . ($diagnostics[$source['id']] ?? 'unavailable') . ').');
+            }
+        }
+        if ($active === 0) {
+            $this->state_check_skipped('No enabled catalogue sources.');
+        } elseif (!defined('EXTENDED_CATALOGUE_HIGH_WATER_PATH') || EXTENDED_CATALOGUE_HIGH_WATER_PATH === null) {
+            $this->state_check_skipped('No independent approval record configured. Rollback protection was not checked.');
+        }
+        if ($manual_checks && $active > 0) {
+            $this->state_check_manual('Review the last catalogue refresh job. A valid local snapshot does not prove the last refresh succeeded.');
+        }
+    }
+
+    /** Check prerequisites only. Never extract a package or delete staging files. */
+    public function testUpdater($check_context, $manual_checks = false, $automatic_repair = false, $use_test_data_for_pass = null)
+    {
+        $this->assert_true(function_exists('sodium_crypto_sign_verify_detached'), 'Ed25519 verification requires Sodium.');
+        if (defined('EXTENDED_REMOTE_ADDON_DOWNLOADS') && EXTENDED_REMOTE_ADDON_DOWNLOADS === true) {
+            $curl = function_exists('curl_version') ? curl_version() : array();
+            $this->assert_true(function_exists('curl_init') && defined('CURLOPT_RESOLVE') && in_array('https', $curl['protocols'] ?? array(), true), 'Remote addon downloads require cURL with HTTPS and address pinning.');
+        }
+        $this->assert_true(in_array('sha256', hash_algos(), true), 'SHA-256 package hashing is required.');
+        $files = array('upgrader.php', 'data/files.bin', 'sources_custom/extended_version.php',
+            'adminzone/pages/modules_custom/admin_extended_addons.php', 'sources_custom/extended_addon_catalogue.php',
+            'sources_custom/extended_catalogue_high_water.php', 'sources_custom/extended_manifest_verify.php',
+            'sources_custom/extended_registry_trust.php', 'sources_custom/extended_addon_browser.php',
+            'sources_custom/extended_registry_admin_review.php', 'sources_custom/extended_addon_download.php');
+        foreach ($files as $file) {
+            $path = get_file_base() . '/' . $file;
+            $this->assert_true(is_file($path) && is_readable($path) && @filesize($path) > 0, 'Required updater component must be readable and nonempty (' . basename($file) . ').');
+        }
+        require_code('extended_addon_download', true);
+        $this->assert_true(function_exists('extended_verify_local_addon_package'), 'The local TAR validator must be available.');
+        foreach (array('safe_mode_temp', 'data_custom') as $dir) {
+            $path = get_custom_file_base() . '/' . $dir;
+            $this->assert_true(is_dir($path) && is_writable($path), 'Updater working directory must be writable (' . $dir . ').');
+        }
+        foreach (array('upgrader.cms.tmp', 'upgrader.tmp') as $file) {
+            if (file_exists(get_custom_file_base() . '/data_custom/' . $file)) {
+                $this->state_check_manual('Upgrade staging files exist. Confirm upgrade status before starting another upgrade.');
+                break;
+            }
+        }
     }
 
     /**
@@ -65,15 +171,9 @@ class Hook_health_check_upkeep extends Hook_Health_Check
      */
     public function testPHPVersion($check_context, $manual_checks = false, $automatic_repair = false, $use_test_data_for_pass = null)
     {
-        require_code('version2');
-
-        $v = strval(PHP_MAJOR_VERSION) . '.' . strval(PHP_MINOR_VERSION);
-        $is_supported = is_php_version_supported($v);
-        if ($is_supported === null) {
-            $this->state_check_skipped('Could not check whether this version of PHP is supported.');
-        } else {
-            $this->assert_true($is_supported, 'Unsupported PHP version ' . $v);
-        }
+        // Check the Extended test matrix locally. This is not an upstream support-date check.
+        $supported = PHP_VERSION_ID >= 80200 && PHP_VERSION_ID < 80600;
+        $this->assert_true($supported, 'Extended tests PHP 8.2 through 8.5. Running PHP ' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.');
     }
 
     /**
@@ -95,17 +195,15 @@ class Hook_health_check_upkeep extends Hook_Health_Check
         $admin_groups = $GLOBALS['FORUM_DRIVER']->get_super_admin_groups();
         $members = $GLOBALS['FORUM_DRIVER']->member_group_query($admin_groups);
         foreach ($members as $member) {
-            $member_id = $GLOBALS['FORUM_DRIVER']->mrow_id($member);
             $last_visit = $GLOBALS['FORUM_DRIVER']->mrow_lastvisit($member);
-            $username = $GLOBALS['FORUM_DRIVER']->mrow_username($member);
 
-            $diff = ($last_visit === null) ? '(never)' : display_time_period(time() - $last_visit);
-            if (($automatic_repair) && (get_forum_type() == 'cns')) {
-                $GLOBALS['FORUM_DB']->query_update('f_members', array('m_validated' => 0), array('id' => $member_id), '', 1);
-                $this->assert_true(($last_visit === null) || ($last_visit > $threshold), 'Admin account "' . $username . '" not logged in for a long time @ ' . $diff . ', automatically marked as non-validated');
-            } else {
-                $this->assert_true(($last_visit === null) || ($last_visit > $threshold), 'Admin account "' . $username . '" not logged in for a long time @ ' . $diff . ', consider deleting');
+            if ($last_visit === null) {
+                $this->state_check_manual('Review an administrator with no recorded visit.');
+                continue;
             }
+            $diff = display_time_period(time() - $last_visit);
+            // Account changes require a separate administrator decision, even in repair mode.
+            $this->assert_true($last_visit > $threshold, 'Review administrator inactivity (' . $diff . ').');
         }
     }
 
