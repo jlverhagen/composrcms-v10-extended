@@ -16,7 +16,28 @@ function scalar63($db, $sql)
     return $db->query($sql)->fetchColumn();
 }
 
-function inventory63($db, $schema, $prefix)
+// Optional private list of exact physical names and reviewed owners. Never
+// infer ownership from a prefix or treat a missing list as permission to skip.
+function preserved63($dir)
+{
+    $path = $dir . '/preserve.tsv';
+    if (!file_exists($path)) {
+        return array();
+    }
+    guard63(is_file($path) && !is_link($path), 'Invalid preserve list');
+    $lines = file($path, FILE_IGNORE_NEW_LINES);
+    guard63($lines !== false && count($lines) > 0, 'Unreadable or empty preserve list');
+    $preserve = array();
+    foreach ($lines as $line) {
+        guard63(preg_match('/^([a-zA-Z0-9_]{1,64})\t([a-zA-Z0-9_-]{1,80})$/D', $line, $match) === 1, 'Expected table, tab and owner');
+        guard63(!isset($preserve[$match[1]]), 'Duplicate preservation rule');
+        $preserve[$match[1]] = $match[2];
+    }
+    ksort($preserve, SORT_STRING);
+    return $preserve;
+}
+
+function inventory63($db, $schema, $prefix, $preserve)
 {
     $db->exec("USE `$schema`");
     guard63(scalar63($db, "SELECT COUNT(*) FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE()") == 0, 'Triggers need review');
@@ -25,7 +46,9 @@ function inventory63($db, $schema, $prefix)
     foreach ($db->query("SELECT DISTINCT m_table FROM `{$prefix}db_meta`") as $row) {
         $owned[] = $prefix . $row[0];
     }
-    guard63(!array_diff(array_keys($tables), $owned) && !array_diff($owned, array_keys($tables)), 'Unregistered or missing tables');
+    guard63(!array_diff($owned, array_keys($tables)), 'Missing registered tables');
+    $extra = array_diff(array_keys($tables), $owned);
+    guard63(!array_diff($extra, array_keys($preserve)) && !array_diff(array_keys($preserve), $extra), 'Unregistered tables must exactly match reviewed preservation rules');
     foreach ($tables as $name => $engine) {
         guard63(preg_match('/^[a-zA-Z0-9_]+$/D', $name) && in_array($engine, array('MyISAM', 'InnoDB'), true), "Unsupported object $name");
     }
@@ -78,17 +101,22 @@ function migrate63($args)
     guard63(scalar63($db, 'SELECT @@skip_networking') == 1, 'Only a network-disabled private restore is supported');
     guard63(scalar63($db, "SELECT GET_LOCK('composr63_$target',0)") == 1, 'Migration already running');
     guard63(scalar63($db, "SELECT COUNT(*) FROM information_schema.ENGINES WHERE ENGINE='InnoDB' AND SUPPORT IN ('YES','DEFAULT')") == 1, 'InnoDB unavailable');
-    $from = inventory63($db, $source, $prefix);
-    $actual = inventory63($db, $target, $prefix);
+    $preserve = preserved63($dir);
+    $from = inventory63($db, $source, $prefix, $preserve);
+    $actual = inventory63($db, $target, $prefix, $preserve);
     guard63(array_keys($from) === array_keys($actual), 'Inventory mismatch');
     $flag = "SELECT the_value FROM `{$prefix}values` WHERE the_name='innodb'";
     guard63(scalar63($db, "SELECT COUNT(*) FROM `$source`.`{$prefix}values` WHERE the_name='innodb'") == 0, 'Source already has a policy row');
     $policy = scalar63($db, $flag);
-    $pending = array_keys($actual, 'MyISAM', true);
+    $pending = array_keys(array_diff_key($actual, $preserve), 'MyISAM', true);
     guard63($policy === false || (!$pending && $policy === '1'), 'Inconsistent target policy');
     $plan = array('version' => 1, 'socket' => $socket, 'server' => scalar63($db, 'SELECT CONCAT(@@version,@@datadir)'), 'source' => $source, 'target' => $target, 'prefix' => $prefix, 'engines' => $from);
+    if ($preserve) {
+        $plan['version'] = 2;
+        $plan['preserve'] = $preserve;
+    }
     foreach ($from as $name => $engine) {
-        guard63($actual[$name] === $engine || ($action === 'apply' && $actual[$name] === 'InnoDB'), "Engine mismatch on $name");
+        guard63($actual[$name] === $engine || (!isset($preserve[$name]) && $action === 'apply' && $actual[$name] === 'InnoDB'), "Engine mismatch on $name");
         $digest = fingerprint63($db, $source, $name, $prefix);
         guard63($digest === fingerprint63($db, $target, $name, $prefix), "Definition or data mismatch on $name");
         $plan['digests'][$name] = $digest;
@@ -99,7 +127,7 @@ function migrate63($args)
     if ($action === 'plan') {
         $stream = fopen($path, 'xb');
         guard63($stream && fwrite($stream, $json) === strlen($json) && fsync($stream), 'Cannot save new plan');
-        echo count($pending) . " pending for $target\n$token\n";
+        echo count($preserve) . " preserved, " . count($pending) . " pending for $target\n$token\n";
         return;
     }
     guard63(($args[7] ?? '') === $token && file_get_contents($path) === $json, 'Plan or source changed');
@@ -121,8 +149,9 @@ function migrate63($args)
         echo (count($pending) - (int)$limit) . " remaining, policy unchanged\n";
         return;
     }
-    $final = inventory63($db, $target, $prefix);
-    guard63(array_keys($final) === array_keys($from) && !array_diff($final, array('InnoDB')), 'Incomplete conversion');
+    $final = inventory63($db, $target, $prefix, $preserve);
+    guard63(array_keys($final) === array_keys($from) && !array_diff(array_diff_key($final, $preserve), array('InnoDB')), 'Incomplete conversion');
+    guard63(array_intersect_key($final, $preserve) === array_intersect_key($from, $preserve), 'Preserved engine changed');
     foreach ($plan['digests'] as $name => $digest) {
         guard63($digest === fingerprint63($db, $target, $name, $prefix), "Final verification failed on $name");
     }
@@ -131,7 +160,7 @@ function migrate63($args)
     }
     guard63(scalar63($db, $flag) === '1', 'Policy verification failed');
     $record('complete', count($final));
-    echo count($final) . " tables verified, InnoDB enabled on $target\n";
+    echo count($final) . " tables verified, " . count($preserve) . " preserved, InnoDB policy enabled on $target\n";
 }
 
 try {
