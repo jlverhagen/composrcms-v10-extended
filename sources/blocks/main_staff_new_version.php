@@ -67,7 +67,15 @@ class Block_main_staff_new_version
         require_css('adminzone_dashboard');
 
         $extended_release = null;
-        $table = get_future_version_information($extended_release);
+        // Core validates the form token before running dashboard blocks.
+        $refresh = (get_zone_name() === 'adminzone') && (get_page_name() === 'start')
+            && $GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())
+            && (post_param_integer('extended_check_update', 0) === 1);
+        if ($refresh) {
+            decache('main_staff_new_version');
+        }
+        $checked_at = null;
+        $table = get_future_version_information($extended_release, $refresh, $checked_at);
 
         require_code('addons2');
         $updated_addons = find_updated_addons();
@@ -78,6 +86,6 @@ class Block_main_staff_new_version
         $display_version = $is_extended ? extended_distribution_version() : cms_version_pretty();
         $upgrade_url = empty($extended_release) ? '' : get_base_url() . '/upgrader.php?type=file_upgrade&tar_url=' . rawurlencode(base64_encode($extended_release['upgrader_url']));
 
-        return do_template('BLOCK_MAIN_STAFF_NEW_VERSION', array('_GUID' => '43c7b18d3d44e825247579df23a2ad9c', 'VERSION' => $display_version, 'VERSION_TABLE' => $table, 'IS_EXTENDED' => $is_extended, 'UPGRADE_URL' => $upgrade_url, 'UPGRADE_VERSION' => $extended_release['version'] ?? '', 'HAS_UPDATED_ADDONS' => $has_updated_addons));
+        return do_template('BLOCK_MAIN_STAFF_NEW_VERSION', array('_GUID' => '43c7b18d3d44e825247579df23a2ad9c', 'VERSION' => $display_version, 'VERSION_TABLE' => $table, 'CHECKED_AT' => ($checked_at === null) ? '' : strval($checked_at), 'IS_EXTENDED' => $is_extended, 'UPGRADE_URL' => $upgrade_url, 'UPGRADE_VERSION' => $extended_release['version'] ?? '', 'HAS_UPDATED_ADDONS' => $has_updated_addons));
     }
 }

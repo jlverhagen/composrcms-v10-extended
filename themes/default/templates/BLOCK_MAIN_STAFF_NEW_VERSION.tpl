@@ -14,6 +14,15 @@
 				<p><a class="button_screen buttons__proceed" href="{UPGRADE_URL*}"><span>{!EXTENDED_UPGRADE_TO,{UPGRADE_VERSION*}}</span></a></p>
 			{+END}
 
+			{+START,IF,{$AND,{IS_EXTENDED},{$IS_ADMIN}}}
+				<form method="post" action="{$BASE_URL*}/adminzone/index.php?page=start&amp;cache_blocks=0#extended_version_check" id="extended_version_check">
+					{$INSERT_SPAMMER_BLACKHOLE}
+					<input type="hidden" name="extended_check_update" value="1" />
+					<p><button type="submit" class="button_screen buttons__proceed">{!EXTENDED_CHECK_UPDATE}</button></p>
+					<p>{+START,IF_NON_EMPTY,{CHECKED_AT}}{!EXTENDED_LAST_CHECK,{$DATE_AND_TIME*,0,0,0,{CHECKED_AT}}}{+END}{+START,IF_EMPTY,{CHECKED_AT}}{!EXTENDED_CHECK_UNKNOWN}{+END}</p>
+				</form>
+			{+END}
+
 			{+START,IF,{HAS_UPDATED_ADDONS}}
 				<p class="red_alert">
 					{!addons:SOME_ADDONS_UPDATED,{$PAGE_LINK*,_SEARCH:admin_addons}}
