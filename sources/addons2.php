@@ -802,6 +802,9 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     erase_comcode_page_cache();
     erase_block_cache(true);
     erase_persistent_cache();
+    // The pre-install lookup cached absence. Later lookups can republish this
+    // request's map even after the persistent cache has been emptied.
+    unset($GLOBALS['ADDON_INSTALLED_CACHE'][$addon]);
     erase_cached_templates(false, null, TEMPLATE_DECACHE_WITH_ADDON);
     $template_files_to_erase = array();
     foreach ($directory as $dir) {

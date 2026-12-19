@@ -123,11 +123,8 @@ class Hook_health_check_email extends Hook_Health_Check
                     }
                 }
 
-                // What if mailbox missing? Or generally e-mail not received
                 if ($manual_checks) {
-                    require_code('mail');
-                    mail_wrap('Test', 'Test e-mail from Health Check', array($email));
-                    $this->state_check_manual('An e-mail was sent to ' . $email . ', confirm it was received');
+                    $this->state_check_manual('Confirm mail delivery separately using a dedicated test mailbox.');
                 }
             }
         } else {
@@ -322,29 +319,20 @@ class Hook_health_check_email extends Hook_Health_Check
             return;
         }
 
-        if (php_function_allowed('imap_open')) {
+        if (!defined('EXTENDED_HEALTH_MAIL_TEST') || EXTENDED_HEALTH_MAIL_TEST !== true || $use_test_data_for_pass !== null) {
+            $this->state_check_skipped('Sending a test message requires explicit operator opt-in and a dedicated test mailbox.');
+            return;
+        }
+
+        if (php_function_allowed('imap_open') && defined('OP_READONLY')) {
             require_code('mail');
             require_code('mail2');
-
-            if ($use_test_data_for_pass === null) {
-                $address = get_option('hc_mail_address');
-
-                $server = get_option('hc_mail_server');
-                $port = intval(get_option('hc_mail_server_port'));
-                $type = get_option('hc_mail_server_type');
-
-                $username = get_option('hc_mail_username');
-                $password = get_option('hc_mail_password');
-            } else {
-                $address = 'test@ocproducts.com';
-
-                $server = 'imap.gmail.com';
-                $port = 993;
-                $type = 'imaps';
-
-                $username = 'test@ocproducts.com';
-                $password = '!Xtest1234';
-            }
+            $address = get_option('hc_mail_address');
+            $server = get_option('hc_mail_server');
+            $port = intval(get_option('hc_mail_server_port'));
+            $type = get_option('hc_mail_server_type');
+            $username = get_option('hc_mail_username');
+            $password = get_option('hc_mail_password');
 
             if (($address == '') || ($server == '') || ($username == '')) {
                 $this->state_check_skipped('Test e-mail account not fully configured');
@@ -366,10 +354,10 @@ class Hook_health_check_email extends Hook_Health_Check
                     usleep(3000000);
                 }
 
-                $resource = @imap_open($ref . 'INBOX', $username, $password, CL_EXPUNGE);
+                $resource = @imap_open($ref . 'INBOX', $username, $password, OP_READONLY);
                 $ok = ($resource !== false);
                 if ($i == 0) {
-                    $this->assert_true($ok, 'Could not connect to IMAP server, [tt]' . $server . '[/tt]');
+                    $this->assert_true($ok, 'Could not connect to the test mailbox.');
                     if (!$ok) {
                         return;
                     }
@@ -382,14 +370,10 @@ class Hook_health_check_email extends Hook_Health_Check
                     foreach ($list as $l) {
                         $header = imap_headerinfo($resource, $l);
 
-                        $_subject = $header->subject;
+                        $_subject = $header->subject ?? '';
 
                         if (strpos($_subject, $uniq) !== false) {
                             $good = true;
-                        }
-
-                        if (strpos($_subject, brand_name() . ' Self-Test') !== false) {
-                            imap_delete($resource, $l); // Auto-clean-up
                         }
                     }
 

@@ -18,13 +18,14 @@ function extended_browser_config_from_file($path)
     return $data;
 }
 
-function extended_browser_load($config, $now = null)
+function extended_browser_load($config, $now = null, &$diagnostics = null)
 {
     if (!is_array($config) || ($config['schema_version'] ?? null) !== 1 ||
         !isset($config['sources']) || !is_array($config['sources']) || !array_is_list($config['sources'])) {
         throw new RuntimeException('Invalid browser configuration');
     }
     if (count($config['sources']) > 100) throw new RuntimeException('Too many sources');
+    $diagnostics = array();
     $result = array('sources' => array(), 'addons' => array());
     $seen = array();
     foreach ($config['sources'] as $source) {
@@ -84,6 +85,17 @@ function extended_browser_load($config, $now = null)
             }
             $result['sources'][] = array('id' => $id, 'status' => 'verified', 'count' => $count);
         } catch (Throwable $e) {
+            // Only fixed categories may leave the verifier. Never report paths or key material.
+            $diagnostics[$id] = match ($e->getMessage()) {
+                'Missing local catalogue' => 'snapshot unavailable',
+                'Untrusted signing key', 'Sodium extension is required' => 'verification key or verifier unavailable',
+                'Invalid signature envelope', 'Malformed signing key or signature',
+                'Manifest signature verification failed' => 'invalid signature or key',
+                'Catalogue outside validity window' => 'expired or invalid validity window',
+                'Catalogue does not match independent approval', 'Source has no independent approval' => 'independent approval mismatch or rollback',
+                'Invalid catalogue structure or source identity' => 'invalid catalogue or source identity',
+                default => 'unsupported configuration or invalid local catalogue',
+            };
             // Fail this source closed; do not display any unsigned/expired entries from it.
             $result['sources'][] = array('id' => $id, 'status' => 'unavailable', 'count' => 0);
         }

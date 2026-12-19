@@ -90,9 +90,10 @@ function get_future_version_information(&$extended_release = null)
 /**
  * Look for a published Extended update. Stable sites receive stable releases.
  *
+ * @param  boolean $cache_only Read only the existing dashboard cache, without refreshing it
  * @return ?array The selected release, an empty array if none is newer, or null if the check failed
  */
-function get_extended_release_update()
+function get_extended_release_update($cache_only = false)
 {
     global $SITE_INFO;
 
@@ -103,7 +104,22 @@ function get_extended_release_update()
 
     require_code('files2');
     $url = 'https://api.github.com/repos/' . $repository . '/releases?per_page=30';
-    list($data) = cache_and_carry('http_download_file', array($url, 2 * 1024 * 1024, false, true, 'ComposrCMS-Extended', null, null, 'application/vnd.github+json'), 15);
+    $args = array($url, 2 * 1024 * 1024, false, true, 'ComposrCMS-Extended', null, null, 'application/vnd.github+json');
+    if ($cache_only) {
+        // Use the cache_and_carry key and freshness limit without its fetch/write fallback.
+        $path = get_custom_file_base() . '/safe_mode_temp/' . md5(serialize($args)) . '.bin';
+        if (is_link($path) || !is_file($path) || @filemtime($path) <= time() - 900) {
+            return null;
+        }
+        $bytes = @file_get_contents($path, false, null, 0, 3145729);
+        if ($bytes === false || strlen($bytes) > 3145728) {
+            return null;
+        }
+        $cached = @unserialize($bytes, array('allowed_classes' => false, 'max_depth' => 8));
+        $data = is_array($cached) ? ($cached[0] ?? null) : null;
+    } else {
+        list($data) = cache_and_carry('http_download_file', $args, 15);
+    }
     if (!is_string($data)) {
         return null;
     }
@@ -116,6 +132,7 @@ function get_extended_release_update()
     $current = extended_distribution_version();
     $allow_prerelease = (bool)preg_match('#-(?:alpha|beta|rc)\.[1-9][0-9]*$#D', $current);
     $selected = array();
+    $eligible = false;
     foreach ($releases as $release) {
         if (!is_array($release) || ($release['draft'] ?? true) !== false || !is_string($release['tag_name'] ?? null)) {
             continue;
@@ -128,10 +145,6 @@ function get_extended_release_update()
             continue;
         }
         $version = $matches[1] . ($matches[2] ?? '');
-        if (!version_compare($version, $selected['version'] ?? $current, '>')) {
-            continue;
-        }
-
         $assets = $release['assets'] ?? null;
         if (!is_array($assets)) {
             continue;
@@ -144,6 +157,10 @@ function get_extended_release_update()
         }
         $upgrader = 'composr_upgrader-' . $version . '.cms';
         if (isset($uploaded[$upgrader], $uploaded['SHA256SUMS'])) {
+            $eligible = true;
+            if (!version_compare($version, $selected['version'] ?? $current, '>')) {
+                continue;
+            }
             $releases_url = 'https://github.com/' . $repository . '/releases/';
             $selected = array(
                 'version' => $version,
@@ -152,7 +169,7 @@ function get_extended_release_update()
             );
         }
     }
-    return $selected;
+    return ($cache_only && !$eligible) ? null : $selected;
 }
 
 /**
