@@ -2,7 +2,7 @@
 import sys,html
 from pathlib import Path
 mode=sys.argv[1]
-assert mode in ('baseline','pages','editor','imports')
+assert mode in ('baseline','pages','nusearch','editor','imports')
 sys.argv[1]='web'
 base=Path('probe.py').read_text()
 exec(base[:base.index('def run(role,v):')].replace("if path.startswith('site/')", "if path.startswith('site/') or q.startswith('page=uxtest')"))
@@ -63,14 +63,29 @@ def search(term,limit=20,start=0,**options):
 forms=['café naïve','caf&eacute; na&#239;ve','caf&#233; na&iuml;ve','caf&#xE9; naïve','caf&amp;eacute;','eacute']
 for v in (['82'] if mode=='baseline' else ['82','83','84','85']):
  cookie=login(2,v)
- if mode in ('pages','baseline'):
+ if mode=='nusearch':
+  assert (site/'sources_custom/hooks/modules/search/comcode_pages.php').is_file()
+  assert not (site/'sources_custom/hooks/systems/cron/composr_fulltext_indexer.php').exists()
+  # Four literal matches exercise both the SQL and in-memory paths on a warm cache.
+  for i in range(4):
+   source=f'[title]Warmcase{i}[/title]'+chr(10)*2+'warmmarkerforty'
+   assert act('savepage',name='uxtest'+str(40+i),post=source)==source
+  expected=['40','41','42','43']
+  for repeat in range(2):
+   assert search('warmmarkerforty')==expected
+   assert 'approximately 4 results' in plain((d/'p60.out').read_text())
+  assert sql("select count(*) from c193_cpages_v2_fulltext_index")=='0'
+  for i,item in enumerate(expected):
+   assert search('warmmarkerforty',1,i)==[item]
+   assert 'approximately 4 results' in plain((d/'p60.out').read_text())
+ if mode in ('pages','baseline','nusearch'):
   for i,value in enumerate(forms):
    source=f'[title]Pagecase{i}[/title]\n\nuxword{value}'
    assert act('savepage',name='uxtest'+str(i),post=source)==source
   for term in ['uxwordcafé','uxwordcafé','eacute','"uxwordcafé naïve"','+uxwordcafé +naïve']:
    ids=search(term)
    if mode!='baseline': assert ids==(['4','5'] if term=='eacute' else ['0','1','2','3'])
-  if mode=='pages':
+  if mode in ('pages','nusearch'):
    assert int(sql("select count(distinct the_page) from c193_cached_comcode_pages where the_page like 'uxtest%' and length(the_page)=7"))>=4
    assert search('uxwordcaf&#xE9;')==['0','1','2','3']
    assert search('UXWORDCAFÉ')==['0','1','2','3']
