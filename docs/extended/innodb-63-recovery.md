@@ -2,11 +2,35 @@
 
 19 December 2026. Keep MyISAM as the fresh installer default. There is no automatic upgrade, live conversion or shared-site change. This is a CLI rehearsal for a single dedicated database on an isolated server. It does not load Composr, run scheduled jobs or touch the indexer.
 
+## Reviewed tables outside the registry
+
+The default remains refusal. Compare physical tables against the prefixed db_meta registry plus db_meta and db_meta_indices. Investigate each extra table in the installed source or fixture records. Never grant an exception by prefix. If ownership is uncertain, stop. If a table should be registered, resolve that separately before preparing a new restore.
+
+For reviewed tables that must remain unchanged, put preserve.tsv in the private state directory before planning. Use one exact physical table name, a literal tab and one owner identifier per line. Names allow ASCII letters, digits and underscores up to 64 characters. Owners also allow hyphens up to 80 characters. No header, comments, blank lines, duplicates or wildcards. The owner label records the operator's review. It cannot establish ownership automatically.
+
+Both restores must match the list exactly. No missing registered table or registered exclusion is allowed. The plan binds the sorted mapping and original engines to its digest. An empty list file is invalid. Omit the file for a fully registered database. Preserved tables still undergo primary key, definition and ordered data checks, including on resume. Only registered MyISAM tables enter the ALTER queue. All registered tables must finish on InnoDB, and preserved engines must match the reference before policy activation. Mixed engines do not confer transactional guarantees on preserved MyISAM data.
+
+Run `bash docs/extended/probes/innodb-preserve-test.sh /absolute/private/socket` only on a disposable, network-disabled MariaDB server with local root socket authentication and PHP 8.2+ CLI. It leaves two synthetic schemas and a private journal. It tests refused exclusions, duplicate entries, changed ownership, engine and row drift, partial batches and repeat activation.
+
+### Alpha.40 restore evidence
+
+A private MariaDB 10.5.29 server with networking and events disabled received two restores of one closed-site database snapshot. The following is an inventory for this snapshot only. Review every installation separately.
+
+| Evidence | Tables preserved | Engine |
+| --- | --- | --- |
+| Trickstr Program E creation SQL in sources_custom/hooks/modules/chat_bots/trickstr.php | bot, bots, conversationlog, dstore, gmcache, gossip, patterns, templates, thatindex, thatstack | MyISAM |
+| Sales Portal installer in sources_custom/sales_portal/install.php | cms_sales_portal_orders, cms_sales_portal_order_items | InnoDB |
+| W15 Remote Content Grabber installed test record from 2026-12-13 | cms_w15_rg_1213 (424 rows) | MyISAM |
+
+The PHP 8.2 plan found 235 registered MyISAM tables and 13 exceptions. Missing, incomplete, duplicate and overbroad rules were refused. Changing an owner invalidated the plan before journal creation. PHP 8.3 converted 24 and left 211 pending with no policy row. PHP 8.4 completed verification and enabled the target policy. PHP 8.5 reverified without further DDL. There were exactly 235 begin and 235 verified records, all for registered tables.
+
+The reference retained 246 MyISAM and two InnoDB tables. The target had 11 MyISAM and 237 InnoDB tables. Both had 141 FULLTEXT indexes. Ordered dumps of all 13 preserved tables produced the same SHA-256 digest. A bot and bots join with the site closure setting returned 26 rows on each copy. The Sales Portal order/item join had no matching rows, so populated orders remain untested. These database checks do not exercise the installed addon UI, a package upgrade, a production cutover or a MySQL restore of this snapshot. No shared tables were converted.
+
 ## Recovery procedure
 
 1. Stop every writer, including cron, API traffic and background workers. Explicitly close the site before the snapshot. Back up the database, files and configuration together. Restore the database twice under different schema names on a private, network-disabled MySQL or MariaDB instance. Preserve the first copy as the reference. For example, use `reference` and `reference_rehearsal`. Verify the backup independently. Never point the tool at the original site.
 2. Use PHP 8.2+ CLI with PDO MySQL. Supply CMS63_USER and, if needed, CMS63_PASSWORD through the environment. Give read access to the reference, full metadata visibility and the required read, ALTER and values-table INSERT permissions on the target. Use the same local socket and server throughout. Check disk and quota headroom for rebuilds, temporary files, indexes and logs. A named lock excludes another migration worker on this target. It cannot exclude other applications. Keep the instance isolated until verification ends.
-3. Create an empty private directory outside the site, accessible only to the operator. From the repository root, run the following example with the real socket, reference name, exact prefix and state directory. Planning reads both schemas and writes only an external plan. Review the table list and retain the printed digest separately.
+3. Create a private directory for this run and add the reviewed preserve.tsv only if needed. Keep the directory outside the site, accessible only to the operator. From the repository root, run the following example with the real socket, reference name, exact prefix and state directory. Planning reads both schemas and writes only an external plan. Review the table list and retain the printed digest separately.
 
 ```sh
 tool=docs/extended/probes/innodb-offline.php
