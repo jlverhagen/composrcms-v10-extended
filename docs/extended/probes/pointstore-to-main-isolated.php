@@ -42,6 +42,12 @@ class DatabaseFixture {
         } return $out;
     }
     public $ledger = array(), $transactions = array(), $fault = '';
+    public function query_delete($table, $where) {
+        ck($table === 'values_elective' && strpos($where['the_name'], 'pstore_lock_') === 0, 'only release lock');
+        if (($this->ledger[$where['the_name']] ?? null) === $where['the_value']) {
+            unset($this->ledger[$where['the_name']]);
+        }
+    }
     public function query_update($table, $set, $where) {
         if (strpos($table, 'member_') === 0) {
             ck(func_get_arg(6) === true && isset($where['active_until']), 'conditional renewal');
@@ -74,6 +80,7 @@ class DatabaseFixture {
             }
             return;
         }
+        if ($table === 'sales' && $this->fault === 'sale') { return null; }
         $this->writes[] = array($table, $map, $id); return $id ? 71 : null; }
 }
 function reset_fixture() {
@@ -145,7 +152,9 @@ foreach (array('member_privileges', 'member_category_access', 'member_page_acces
         else { $expected += array('zone_name' => 'site'); }
         ck(get_sales_permission_map($row, 42) === $expected, 'permission schema map');
         $before = time(); call_user_func_array('handle_permission_purchase', array(42, array(), 'PERMISSION_9', 'Completed', 'synthetic-txn')); $after = time();
-        $writes = $GLOBALS['SITE_DB']->writes; ck(count($writes) === 1 && $writes[0][0] === $kind, 'single captured grant'); $map = $writes[0][1]; $expiry = $map['active_until']; unset($map['active_until']); ck($map === $expected, 'grant row');
+        $writes = $GLOBALS['SITE_DB']->writes; ck(count($writes) === 2 && $writes[0][0] === $kind, 'single captured grant'); $map = $writes[0][1]; $expiry = $map['active_until']; unset($map['active_until']); ck($map === $expected, 'grant row');
+        ck($writes[1][0] === 'sales' && $writes[1][1] === array('date_and_time' => $writes[1][1]['date_and_time'], 'memberid' => 42, 'purchasetype' => 'PURCHASE_PERMISSION_PRODUCT', 'details' => 'Permission title', 'details2' => '9'), 'permission sale');
+        ck($writes[1][1]['date_and_time'] >= $before && $writes[1][1]['date_and_time'] <= $after, 'sale timestamp');
         ck(($hours === null || $hours === 400000) ? $expiry === null : $expiry >= $before + $hours * 3600 && $expiry <= $after + $hours * 3600, 'native expiry arithmetic');
         ck(count($GLOBALS['mails']) === ($subject === '' ? 0 : 1), 'optional permission mail'); ck($GLOBALS['notifications'] === array(), 'no extra notification');
         if ($subject !== '') { ck($GLOBALS['mails'][0][1] === 'Permission body', 'permission body'); }
@@ -192,7 +201,7 @@ foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
         }
         dispatch_fixture($code, 'first');
         $effects = array($db->writes, $db->ledger, $GLOBALS['notifications'], $GLOBALS['mails']);
-        ck(count($db->writes) === 1 && count($db->ledger) === 1 && count($GLOBALS['mails']) === 1, 'first delivery');
+        ck(count($db->writes) === ($code === 'CUSTOM_7' ? 1 : 2) && count($db->ledger) === 1 && count($GLOBALS['mails']) === 1, 'first delivery');
         ck(strpos(reset($db->ledger), 'complete:') === 0, 'completed claim');
         dispatch_fixture($code, 'first');
         ck(count($db->transactions) === 4, 'Core received all events');
@@ -203,7 +212,7 @@ foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
         } catch (RuntimeException $e) {
             ck(strpos($e->getMessage(), 'Pointstore transaction') === 0, 'conflict reported');
         }
-        ck(count($db->writes) === 1, 'no conflicting delivery');
+        ck(count($db->writes) === ($code === 'CUSTOM_7' ? 1 : 2), 'no conflicting delivery');
         if ($code === 'CUSTOM_7') {
             dispatch_fixture($code, 'second');
             ck(count($db->writes) === 2 && count($db->ledger) === 2, 'repeatable sale');
@@ -222,7 +231,7 @@ foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
                     ck(strpos($e->getMessage(), 'Pointstore') === 0, 'claim failure reported');
                 }
             }
-            ck(count($db->writes) === ($fault === 'finish' ? 1 : 0), 'bounded fulfilment');
+            ck(count($db->writes) === ($fault === 'finish' ? ($code === 'CUSTOM_7' ? 1 : 2) : 0), 'bounded fulfilment');
         });
     }
     foreach (array('disabled', 'owned', 'guest', 'deleted', 'invalid', 'blank', 'zero') as $case) {
@@ -243,9 +252,9 @@ foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
                 $callback($member, array(), $code, 'Completed', ($case === 'blank') ? '' : 'test');
                 ck(false, 'must reject');
             } catch (RuntimeException $e) {
-                ck($e->getMessage() === 'warn:MISSING_RESOURCE', 'blocked at completion');
+                ck($case === 'owned' ? strpos($e->getMessage(), 'Pointstore entitlement already') === 0 : $e->getMessage() === 'warn:MISSING_RESOURCE', 'blocked at completion');
             }
-            ck(!$db->ledger && !$db->writes && !$GLOBALS['mails'] && !$GLOBALS['notifications'], 'no delivery');
+            ck(($case === 'owned' ? strpos(reset($db->ledger), 'pending:') === 0 : !$db->ledger) && !$db->writes && !$GLOBALS['mails'] && !$GLOBALS['notifications'], 'no delivery');
         });
     }
 }
@@ -266,8 +275,8 @@ foreach (array('member_privileges', 'member_page_access', 'member_category_acces
                 $db->tables[$kind][0]['active_until'] = ($case === 'active') ? time() + 3600 : null;
                 ck($hook->is_available('PERMISSION_9', 42) === ECOMMERCE_PRODUCT_ALREADY_HAS, 'protected');
                 try { dispatch_fixture('PERMISSION_9', 'blocked'); ck(false, 'blocked'); }
-                catch (RuntimeException $e) { ck($e->getMessage() === 'warn:MISSING_RESOURCE', 'no early renewal'); }
-                ck(!$db->writes && !$db->ledger && !$GLOBALS['mails'], 'no side effects');
+                catch (RuntimeException $e) { ck(strpos($e->getMessage(), 'Pointstore entitlement already') === 0, 'no early renewal'); }
+                ck(!$db->writes && strpos(reset($db->ledger), 'pending:') === 0 && !$GLOBALS['mails'], 'held for review');
                 return;
             }
             ck($hook->is_available('PERMISSION_9', 42) === ECOMMERCE_PRODUCT_AVAILABLE, 'expired');
@@ -284,7 +293,7 @@ foreach (array('member_privileges', 'member_page_access', 'member_category_acces
             $until = $db->tables[$kind][0]['active_until'];
             ck($case === 'unlimited' ? $until === null : ($until >= $before + 7200 && $until <= time() + 7200), 'new term');
             dispatch_fixture('PERMISSION_9', 'renew');
-            ck(count($db->writes) === 1 && count($GLOBALS['mails']) === 1, 'replay ignored');
+            ck(count($db->writes) === 2 && $db->writes[1][0] === 'sales' && count($GLOBALS['mails']) === 1, 'replay ignored');
             ck($hook->is_available('PERMISSION_9', 42) === ECOMMERCE_PRODUCT_ALREADY_HAS, 'renewed');
         });
     }
@@ -305,6 +314,24 @@ foreach (array(0, -1, '1.5', 'bad', 99999999) as $hours) {
         $GLOBALS['SITE_DB']->tables['pstore_permissions'][0]['p_hours'] = $hours;
         $hook = new Hook_ecommerce_permission();
         ck(!$hook->get_products() && $hook->is_available('PERMISSION_9', 42) === ECOMMERCE_PRODUCT_DISABLED, 'invalid term');
+    });
+}
+foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
+    tc('sale failure ' . $code, function () use ($code) {
+        reset_fixture();
+        $db = $GLOBALS['SITE_DB'];
+        $db->tables['pstore_customs'][0]['c_one_per_member'] = 1;
+        $db->fault = 'sale';
+        for ($i = 0; $i < 2; $i++) {
+            try {
+                dispatch_fixture($code, 'unconfirmed');
+                ck(false, 'must stop before mail');
+            } catch (RuntimeException $e) {
+                ck(strpos($e->getMessage(), $i ? 'Pointstore transaction pending' : 'Pointstore sale unconfirmed') === 0, 'reconcile sale failure');
+            }
+        }
+        ck(count($db->ledger) === 1 && strpos(reset($db->ledger), 'pending:') === 0, 'pending without lock');
+        ck(count($db->writes) === ($code === 'CUSTOM_7' ? 0 : 1) && !$GLOBALS['mails'] && !$GLOBALS['notifications'], 'no success message or repeat grant');
     });
 }
 echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual three addon payloads and Core ecommerce constants/find_product_row dispatcher, with named in-memory projection-aware DB/forum/config/translation/formatting/Tempcode/mail/notification/require services. Native scalar conversions, time and callback invocation only. No actual SQL/CMS bootstrap/override discovery/Tempcode/real payments/providers/permission grants/mail/notifications/installation/FPM/browser/security/payment lifecycle acceptance. Synthetic handle_confirmed_transaction events exercise callbacks. SQL concurrency is tested separately. No gateway retry acceptance.')) . "\n";

@@ -53,6 +53,14 @@ class PointstoreRaceFixture extends DatabaseFixture
         }
     }
 
+    public function query_delete($table, $where)
+    {
+        ck($table === 'values_elective', 'release only');
+        $st = $this->conn->prepare('DELETE FROM claims WHERE the_name=? AND the_value=?');
+        $st->bind_param('ss', $where['the_name'], $where['the_value']);
+        $st->execute();
+    }
+
     public function query_update($table, $set, $where)
     {
         ck($table === 'values_elective', 'claim update only');
@@ -77,6 +85,7 @@ try {
         throw $e;
     }
 }
-$n = count($db->writes);
+$n = count(array_filter($db->writes, function ($write) { return $write[0] === 'sales'; }));
+ck(count($db->writes) === (($argv[3] === 'CUSTOM_7') ? $n : 2 * $n), 'grant and sale agree');
 ck(($n <= 1) && (count($GLOBALS['mails']) === $n) && (count($GLOBALS['notifications']) === (($argv[3] === 'CUSTOM_7') ? $n : 0)), 'effects');
 echo $n, "\n";

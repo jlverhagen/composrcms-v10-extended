@@ -87,27 +87,36 @@ function handle_permission_purchase($purchase_id, $details, $type_code, $payment
 
     $map = get_sales_permission_map($row, $member);
     $table = $row['p_type'];
-    $now = time();
-    $expiry = pointstore_permission_expiry($row['p_hours'], $now);
-    list($status, $previous) = pointstore_permission_state($table, $map, $now);
-    if (($expiry === false) || ($row['p_cost'] <= 0) || ($status !== ECOMMERCE_PRODUCT_AVAILABLE)) {
-        throw new RuntimeException('Pointstore permission changed during payment. Reconcile before retrying.');
-    }
-
-    $db = $GLOBALS['SITE_DB'];
-    $term = array('active_until' => $expiry);
-    if ($previous === null) {
-        $db->query_insert($table, $map + $term);
-    } else {
-        // Compare the full identity, existing allow flag and old deadline.
-        // Do not overwrite a concurrent extension, removal or revocation.
-        $changed = $db->query_update($table, $term, $map + array('active_until' => $previous), '', null, null, true);
-        if ($changed !== 1) {
-            throw new RuntimeException('Pointstore renewal could not be confirmed. Reconcile before retrying.');
+    $title = get_translated_text($row['p_title']);
+    // Two products may point at the same underlying member permission.
+    // Serialize by member and table so SQL collation aliases share a lock.
+    $lock = pointstore_lock_entitlement(array($table, $member), $claim);
+    try {
+        $now = time();
+        $expiry = pointstore_permission_expiry($row['p_hours'], $now);
+        list($status, $previous) = pointstore_permission_state($table, $map, $now);
+        if (($expiry === false) || ($row['p_cost'] <= 0) || ($status !== ECOMMERCE_PRODUCT_AVAILABLE)) {
+            throw new RuntimeException('Pointstore permission changed during payment. Reconcile before retrying.');
         }
+
+        $db = $GLOBALS['SITE_DB'];
+        $term = array('active_until' => $expiry);
+        if ($previous === null) {
+            $db->query_insert($table, $map + $term);
+        } else {
+            // Compare the full identity, existing allow flag and old deadline.
+            // Do not overwrite a concurrent extension, removal or revocation.
+            $changed = $db->query_update($table, $term, $map + array('active_until' => $previous), '', null, null, true);
+            if ($changed !== 1) {
+                throw new RuntimeException('Pointstore renewal could not be confirmed. Reconcile before retrying.');
+            }
+        }
+        require_code('permissions');
+        clear_permissions_runtime_cache();
+        pointstore_record_sale($member, 'PURCHASE_PERMISSION_PRODUCT', $title, $id);
+    } finally {
+        $GLOBALS['SITE_DB']->query_delete('values_elective', $lock);
     }
-    require_code('permissions');
-    clear_permissions_runtime_cache();
 
     // Email member
     require_code('mail');

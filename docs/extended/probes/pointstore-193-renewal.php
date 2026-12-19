@@ -1,6 +1,6 @@
 <?php
 // Run only in the private checkout described in pointstore-193.md.
-if ((PHP_SAPI !== 'cli') || ($argc !== 4) || (realpath($argv[1]) !== getcwd()) || !is_dir('db') || !file_exists('private.sock') || !in_array($argv[3], array('MyISAM', 'InnoDB'), true)) {
+if ((PHP_SAPI !== 'cli') || (!defined('POINTSTORE_DISTINCT') && ($argc !== 4)) || (realpath($argv[1]) !== getcwd()) || !is_dir('db') || !file_exists('private.sock') || !in_array($argv[3], array('MyISAM', 'InnoDB'), true)) {
     exit(2);
 }
 define('POINTSTORE_RACE_FIXTURE', true);
@@ -52,7 +52,11 @@ $conn = new mysqli('localhost', $argv[2], '', 'fixture193', 0, getcwd() . '/priv
 list($dir, $isolated) = $conn->query('SELECT @@datadir, @@skip_networking')->fetch_row();
 ck(($dir === getcwd() . '/db/') && ((int)$isolated === 1), 'private socket only');
 $engine = $argv[3];
+if (defined('POINTSTORE_DISTINCT')) {
+    return;
+}
 $conn->query("CREATE TEMPORARY TABLE r193_values_elective (the_name VARCHAR(80) PRIMARY KEY, the_value LONGTEXT, date_and_time INT UNSIGNED) ENGINE=$engine");
+$conn->query("CREATE TEMPORARY TABLE r193_sales (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, date_and_time INT UNSIGNED, memberid INT, purchasetype VARCHAR(80), details VARCHAR(255), details2 VARCHAR(255)) ENGINE=$engine");
 $kinds = array(
     'member_zone_access' => 'zone_name',
     'member_page_access' => 'zone_name,page_name',
@@ -82,6 +86,7 @@ foreach ($kinds as $kind => $keys) {
             };
         }
         $id = $kind . '-' . $case;
+        $conn->query('DELETE FROM r193_sales');
         $before = time();
         $error = null;
         try {
@@ -95,7 +100,7 @@ foreach ($kinds as $kind => $keys) {
             ck(strpos((string)$error, 'Pointstore renewal') === 0 && !$GLOBALS['mails'] && strpos($state, 'pending:') === 0, 'intervention');
             ck(($case === 'removed') ? !$records : ($records[0]['active_until'] === $future), 'competing change preserved');
         } elseif (($case === 'active') || ($case === 'permanent')) {
-            ck(($error === 'warn:MISSING_RESOURCE') && !$GLOBALS['mails'] && ($state === null) && ($records[0]['active_until'] === $until), 'protected');
+            ck((strpos($error, 'Pointstore entitlement already') === 0) && !$GLOBALS['mails'] && (strpos($state, 'pending:') === 0) && ($records[0]['active_until'] === $until), 'protected');
         } else {
             ck(($error === null) && (count($records) === 1) && ($state === 'complete:PERMISSION_9:42'), 'single completed grant');
             $expiry = $records[0]['active_until'];
@@ -103,6 +108,13 @@ foreach ($kinds as $kind => $keys) {
             dispatch_fixture('PERMISSION_9', $id);
             ck((count($GLOBALS['mails']) === 1) && ($records === $db->query_select($kind, array('*'), $map)), 'replay');
         }
+        $sales = $db->query_select('sales', array('*'));
+        ck(count($sales) === (($error === null) ? 1 : 0), 'one sale only on success');
+        if ($sales) {
+            $sale = $sales[0];
+            ck(($sale['memberid'] === 42) && ($sale['purchasetype'] === 'PURCHASE_PERMISSION_PRODUCT') && ($sale['details'] === 'Permission title') && ($sale['details2'] === '9'), 'native accounting');
+        }
+        ck(!$conn->query("SELECT 1 FROM r193_values_elective WHERE the_name LIKE 'pstore_lock_%'")->num_rows, 'no leaked lock');
         ++$cases;
     }
 }
