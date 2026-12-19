@@ -251,6 +251,9 @@ class Module_admin_ecommerce_logs
                 $where['t_purchase_id'] = $id;
             }
         }
+        if (get_param_integer('pointstore_review', 0) === 1) {
+            $where['t_pending_reason'] = 'Pointstore review required';
+        }
         $max_rows = $GLOBALS['SITE_DB']->query_select_value('transactions', 'COUNT(*)', $where);
         $rows = $GLOBALS['SITE_DB']->query_select('transactions', array('*'), $where, 'ORDER BY ' . $sortable . ' ' . $sort_order, $max, $start);
         if (count($rows) == 0) {
@@ -275,7 +278,7 @@ class Module_admin_ecommerce_logs
         foreach ($rows as $myrow) {
             $date = get_timezoned_date($myrow['t_time']);
 
-            if ($myrow['t_status'] != 'Completed') {
+            if (!in_array($myrow['t_status'], array('Completed', 'Refunded', 'Reversed', 'Canceled_Reversal'), true)) {
                 $trigger_url = build_url(array('page' => '_SELF', 'type' => 'trigger', 'type_code' => $myrow['t_type_code'], 'id' => $myrow['t_purchase_id']), '_SELF');
                 $status = do_template('ECOM_TRANSACTION_LOGS_MANUAL_TRIGGER', array('_GUID' => '5e770b9b30db88032bcc56efe8e3dc23', 'STATUS' => $myrow['t_status'], 'TRIGGER_URL' => $trigger_url));
             } else {
@@ -452,7 +455,7 @@ class Module_admin_ecommerce_logs
         $payment_status = 'Completed';
         $reason_code = '';
         $pending_reason = '';
-        $txn_id = 'manual-' . substr(uniqid('', true), 0, 10);
+        $txn_id = 'manual-' . bin2hex(random_bytes(16));
         $parent_txn_id = '';
 
         $item_name = $products[$type_code][4];

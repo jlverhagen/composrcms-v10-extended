@@ -434,13 +434,146 @@ function handle_transaction_script()
     return $purchase_id;
 }
 
+// Pointstore has a global (not provider-scoped) claim key. Never accept a
+// second identity for a charge, even when importing pre-claim history.
+function ecommerce_pointstore_amount($amount)
+{
+    if (!preg_match('/^([0-9]+)(?:\.([0-9]{1,2}))?$/D', strval($amount), $parts)) {
+        throw new RuntimeException('Pointstore transaction needs a decimal amount.');
+    }
+    return (ltrim($parts[1], '0') ?: '0') . '.' . str_pad($parts[2] ?? '', 2, '0');
+}
+
+function ecommerce_pointstore_replay(&$event)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $id = $event['id'];
+    if ((trim($id) === '') || (trim($event['t_via']) === '') || (trim($id) !== $id)) {
+        throw new RuntimeException('Pointstore transaction missing a stable provider or ID.');
+    }
+    $duplicate = false;
+    foreach ($db->query_select('transactions', array('*'), array('id' => $id)) as $row) {
+        foreach (array('id', 't_via', 't_purchase_id', 't_type_code', 't_currency') as $field) {
+            if (strval($row[$field]) !== strval($event[$field])) {
+                throw new RuntimeException('Pointstore transaction identity conflict. Reconcile before retrying.');
+            }
+        }
+        if ((ecommerce_pointstore_amount($row['t_amount']) !== ecommerce_pointstore_amount($event['t_amount'])) || !in_array($row['t_status'], array('Pending', 'Completed'), true)) {
+            throw new RuntimeException('Pointstore transaction status or amount conflict.');
+        }
+        if ($row['t_status'] === 'Completed') {
+            $claim = $db->query_select_value_if_there('values_elective', 'the_value', array('the_name' => 'pstore_tx_' . hash('sha256', $id)));
+            if ($claim !== 'complete:' . $event['t_type_code'] . ':' . $event['t_purchase_id']) {
+                throw new RuntimeException('Pointstore transaction pending or historical. Check prior delivery before reconciliation.');
+            }
+            $duplicate = true;
+        } elseif ($event['t_status'] === 'Pending') {
+            $duplicate = true;
+        }
+        // The primary key includes second-resolution time. Preserve Pending.
+        if ($row['t_time'] == $event['t_time']) {
+            $event['t_time']++;
+        }
+    }
+    if (!$duplicate && ($event['t_status'] === 'Completed')) {
+        foreach ($db->query_select('transactions', array('t_status', 't_via'), array('t_parent_txn_id' => $id)) as $child) {
+            if (in_array($child['t_status'], array('Refunded', 'Reversed', 'Canceled_Reversal'), true)) {
+                throw new RuntimeException('Pointstore transaction already adjusted. Review before delivery.');
+            }
+        }
+    }
+    return $duplicate;
+}
+
+// Verified adjustments go to the transaction log only. Resolve the original
+// charge even if its product has since been removed or repriced.
+function ecommerce_pointstore_adjustment($event, $item_name)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $parent = $event['t_parent_txn_id'];
+    $source = null;
+    $charges = array();
+    $ambiguous = false;
+    $reported_code = preg_match('/^_((?:CUSTOM|PERMISSION)_[1-9][0-9]*)$/D', $item_name, $matches) ? $matches[1] : null;
+    if (!in_array(trim($parent), array('', '-1'), true)) {
+        foreach ($db->query_select('transactions', array('*'), array('id' => $parent)) as $row) {
+            if (($row['id'] !== $parent) || ($row['t_via'] !== $event['t_via']) || !preg_match('/^(CUSTOM|PERMISSION)_[1-9][0-9]*$/D', $row['t_type_code'])) {
+                $ambiguous = true;
+                continue;
+            }
+            if (!in_array($row['t_status'], array('Pending', 'Completed'), true) || (($reported_code !== null) && ($reported_code !== $row['t_type_code']))) {
+                $ambiguous = true;
+            }
+            if (($source !== null) && (($source['t_type_code'] !== $row['t_type_code']) || ($source['t_purchase_id'] !== $row['t_purchase_id']))) {
+                $ambiguous = true;
+            }
+            $source = $row;
+            if ($row['t_status'] === 'Completed') {
+                $charges[] = $row;
+            }
+        }
+    }
+    if ($source === null) {
+        if ($reported_code === null) {
+            return null;
+        }
+        $event['t_type_code'] = $reported_code;
+    } else {
+        $event['t_type_code'] = $source['t_type_code'];
+        if (in_array($event['t_purchase_id'], array('', '-1'), true)) {
+            $event['t_purchase_id'] = $source['t_purchase_id'];
+        }
+        if (($event['t_purchase_id'] !== $source['t_purchase_id']) || ($event['t_currency'] !== $source['t_currency'])) {
+            $ambiguous = true;
+        }
+    }
+    // Preserve malformed or conflicting notices as review-only records.
+    // Do not let a reused adjustment ID overwrite the original charge.
+    $conflict = (trim($event['id']) === '') || (trim($event['t_via']) === '') || in_array(trim($parent), array('', '-1'), true) || ($event['id'] === $parent);
+    $identity = array_flip(array('id', 't_via', 't_parent_txn_id', 't_type_code', 't_purchase_id', 't_currency', 't_status', 't_amount'));
+    $fields = array_intersect_key($event, $identity);
+    if (!$conflict) {
+        foreach ($db->query_select('transactions', array('*'), array('id' => $event['id'])) as $row) {
+            if (!array_diff_assoc($fields, $row)) {
+                return $event['t_type_code'];
+            }
+            $conflict = true;
+        }
+    }
+    if ($conflict) {
+        $ambiguous = true;
+        $event['t_memo'] = 'Original adjustment ID [' . $event['id'] . '] ' . $event['t_memo'];
+        $event['id'] = 'review-' . hash('sha256', serialize($fields));
+        if ($db->query_select('transactions', array('id'), array('id' => $event['id']), '', 1)) {
+            return $event['t_type_code'];
+        }
+    }
+    // Persist the review item first. A failed or interrupted revocation must
+    // stay visible and must never be retried blindly on duplicate delivery.
+    $event['t_pending_reason'] = 'Pointstore review required';
+    $db->query_insert('transactions', $event);
+    if (!$ambiguous && (count($charges) === 1) && ($event['t_via'] === 'paypal') && !ecommerce_test_mode()
+        && (strpos($event['t_type_code'], 'PERMISSION_') === 0) && in_array($event['t_status'], array('Refunded', 'Reversed'), true)
+        && preg_match('/^-[0-9]+(?:\\.[0-9]{1,2})?$/D', $event['t_amount']) && preg_match('/^[0-9]+(?:\\.[0-9]{1,2})?$/D', $charges[0]['t_amount'])
+        && (ecommerce_pointstore_amount($charges[0]['t_amount']) !== '0.00')
+        && (ecommerce_pointstore_amount(substr($event['t_amount'], 1)) === ecommerce_pointstore_amount($charges[0]['t_amount']))
+        && (count($db->query_select('transactions', array('id'), array('t_parent_txn_id' => $parent), '', 2)) === 1)
+        && addon_installed('pointstore_to_main')) {
+        require_code('hooks/systems/ecommerce/permission');
+        if (function_exists('pointstore_expire_refunded_grant') && pointstore_expire_refunded_grant($charges[0])) {
+            $db->query_update('transactions', array('t_pending_reason' => 'Pointstore grant expired'), array('id' => $event['id'], 't_time' => $event['t_time']));
+        }
+    }
+    return $event['t_type_code'];
+}
+
 /**
  * Handle IPN's that have been confirmed as backed up by real money.
  *
  * @param  ID_TEXT $purchase_id The ID of the purchase-type (meaning depends on item_name)
  * @param  SHORT_TEXT $item_name The item being purchased (aka the product) (blank: subscription, so we need to look it up). One might wonder why we use $item_name instead of $type_code. This is because we pass human-readable-names (hopefully unique!!!) through payment gateways because they are visually shown to the user. (blank: it's a subscription, so look up via a key map across the subscriptions table)
  * @param  ID_TEXT $payment_status The status this transaction is telling of
- * @set    Pending Completed SModified SCancelled
+ * @set    Pending Completed SModified SCancelled Refunded Reversed Canceled_Reversal
  * @param  SHORT_TEXT $reason_code The code that gives reason to the status
  * @param  SHORT_TEXT $pending_reason The reason it is in pending status (if it is)
  * @param  SHORT_TEXT $memo A note attached to the transaction
@@ -455,6 +588,28 @@ function handle_transaction_script()
  */
 function handle_confirmed_transaction($purchase_id, $item_name, $payment_status, $reason_code, $pending_reason, $memo, $mc_gross, $mc_currency, $txn_id, $parent_txn_id, $period, $via, $free_type_code = null)
 {
+    $event = array(
+        'id' => $txn_id,
+        't_memo' => $memo,
+        't_type_code' => '',
+        't_purchase_id' => $purchase_id,
+        't_status' => $payment_status,
+        't_pending_reason' => $pending_reason,
+        't_reason' => $reason_code,
+        't_amount' => $mc_gross,
+        't_currency' => $mc_currency,
+        't_parent_txn_id' => $parent_txn_id,
+        't_time' => time(),
+        't_via' => $via,
+    );
+
+    if (in_array($payment_status, array('Refunded', 'Reversed', 'Canceled_Reversal'), true)) {
+        $adjusted = ecommerce_pointstore_adjustment($event, $item_name);
+        if (($adjusted !== null) || ($via === 'paypal')) {
+            return $adjusted;
+        }
+    }
+
     $is_subscription = (($free_type_code === null) && ($item_name == ''));
 
     // Try and locate the product
@@ -488,7 +643,11 @@ function handle_confirmed_transaction($purchase_id, $item_name, $payment_status,
                 warn_exit(do_lang_tempcode('ECOMMERCE_PRODUCT_MISSING'));
             }
         } else {
-            list($found, $type_code) = find_product_row($item_name, true, true);
+            if (($via === 'paypal') && preg_match('/^_((?:CUSTOM|PERMISSION)_[1-9][0-9]*)$/D', $item_name, $matches)) {
+                list($found, $type_code) = find_product_row($matches[1], true, false);
+            } else {
+                list($found, $type_code) = find_product_row($item_name, true, true);
+            }
         }
 
         if (($found !== null) && ($found[0] == PRODUCT_SUBSCRIPTION)) {
@@ -512,21 +671,21 @@ function handle_confirmed_transaction($purchase_id, $item_name, $payment_status,
         }
     }
 
-    // Store
-    $GLOBALS['SITE_DB']->query_insert('transactions', array(
-        'id' => $txn_id,
-        't_memo' => $memo,
-        't_type_code' => $type_code,
-        't_purchase_id' => $purchase_id,
-        't_status' => $payment_status,
-        't_pending_reason' => $pending_reason,
-        't_reason' => $reason_code,
-        't_amount' => $mc_gross,
-        't_currency' => $mc_currency,
-        't_parent_txn_id' => $parent_txn_id,
-        't_time' => time(),
-        't_via' => $via,
-    ));
+    $event['t_type_code'] = $type_code;
+    if (in_array($found[2], array('handle_custom_purchase', 'handle_permission_purchase'), true)) {
+        if (in_array($payment_status, array('Completed', 'Pending'), true)) {
+            if ((ecommerce_pointstore_amount($mc_gross) !== $found[1]) || ($mc_currency !== $expected_currency) || !in_array($parent_txn_id, array('', '-1'), true)) {
+                throw new RuntimeException('Pointstore transaction charge does not match the offer.');
+            }
+            if (($via === 'paypal') && !ecommerce_test_mode()) {
+                $found['pointstore_provider'] = $via;
+            }
+            if (ecommerce_pointstore_replay($event)) {
+                return ($payment_status === 'Completed') ? $type_code : null;
+            }
+        }
+    }
+    $GLOBALS['SITE_DB']->query_insert('transactions', $event);
 
     $found['txn_id'] = $txn_id;
 

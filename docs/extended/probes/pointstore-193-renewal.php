@@ -28,7 +28,7 @@ class RenewalConnector extends DatabaseConnector
 
     public function query_select($table, $select = null, $where_map = null, $end = '', $max = null, $start = null, $fail_ok = false, $lang_fields = null)
     {
-        if (strpos($table, 'pstore_') === 0) {
+        if ((strpos($table, 'pstore_') === 0) || (($table === 'transactions') && !defined('POINTSTORE_REFUND'))) {
             return $this->fixture->query_select($table, $select, $where_map, $end, $max);
         }
         return parent::query_select($table, $select, $where_map, $end, $max, $start, $fail_ok, array());
@@ -36,7 +36,7 @@ class RenewalConnector extends DatabaseConnector
 
     public function _query($query, $max = null, $start = null, $fail_ok = false, $get_insert_id = false, $lang_fields = null, $field_prefix = '', $save_as_volatile = false)
     {
-        if (strpos($query, 'INSERT INTO r193_transactions ') === 0) {
+        if (!defined('POINTSTORE_REFUND') && (strpos($query, 'INSERT INTO r193_transactions ') === 0)) {
             return null;
         }
         if (isset($this->intervene) && strpos($query, 'UPDATE r193_member_') === 0) {

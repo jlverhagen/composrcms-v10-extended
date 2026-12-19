@@ -55,6 +55,9 @@ class Hook_paypal
      */
     public function make_transaction_button($type_code, $item_name, $purchase_id, $amount, $currency)
     {
+        if (preg_match('/^(CUSTOM|PERMISSION)_[1-9][0-9]*$/D', $type_code)) {
+            $item_name = '_' . $type_code;
+        }
         $payment_address = $this->_get_payment_address();
         $ipn_url = $this->_get_remote_form_url();
 
@@ -182,7 +185,7 @@ class Hook_paypal
         // Work out how much money was made for the hook
         $mc_gross = post_param_string('mc_gross', ''); // May be blank for subscription
         $tax = post_param_string('tax', '');
-        if (($tax != '') && (intval($tax) > 0) && ($mc_gross != '')) {
+        if (($tax != '') && (floatval($tax) > 0) && (floatval($mc_gross) > 0)) {
             $mc_gross = float_to_raw_string(floatval($mc_gross) - floatval($tax));
         }
         /* Actually, the hook will have added shipping to the overall product cost
@@ -198,56 +201,58 @@ class Hook_paypal
 
         // Valid transaction types / pre-processing for $item_name based on mapping rules
         $txn_type = post_param_string('txn_type', null);
-        switch ($txn_type) {
-            // Product
-            case 'web_accept':
-                $item_name = post_param_string('item_name');
-                break;
-
-            // Subscription
-            case 'subscr_signup':
-            case 'subscr_payment':
-            case 'subscr_failed':
-            case 'subscr_modify':
-            case 'subscr_cancel':
-            case 'subscr_eot':
-                $item_name = ''; // These map through the Composr subscriptions table, based upon purchase_id; our blank item name will tell us we need to do that (blank item name --> a subscription not an item)
-                break;
-
-            // Cart
-            case 'cart':
-                require_lang('shopping');
-                $item_name = do_lang('CART_ORDER', $purchase_id); // We will detect as the correct cart-order from the remapped item_name. This is a specially recognised item naming, reserved for cart products.
-                break;
-
-            // (Non-supported)
-            case 'adjustment':
-            case 'express_checkout':
-            case 'masspay':
-            case 'mp_cancel':
-            case 'mp_signup':
-            case 'merch_pmt':
-            case 'new_case':
-            case 'payout':
-            case 'recurring_payment':
-            case 'recurring_payment_expired':
-            case 'recurring_payment_failed':
-            case 'recurring_payment_profile_created':
-            case 'recurring_payment_profile_cancel':
-            case 'recurring_payment_skipped':
-            case 'recurring_payment_suspended':
-            case 'recurring_payment_suspended_due_to_max_failed_payment':
-            case 'send_money':
-            case 'virtual_terminal':
-            default:
-                if (!running_script('ecommerce')) {
-                    return null;
-                }
-                exit(); // Non-supported for IPN in Composr
-        }
         $payment_status = post_param_string('payment_status', '');
-        if (($payment_status == 'Pending') && (ecommerce_test_mode())) {
-            $payment_status = 'Completed';
+        $adjustment = in_array($payment_status, array('Refunded', 'Reversed', 'Canceled_Reversal'), true);
+        if ($adjustment) {
+            $item_name = post_param_string('item_name', '');
+        } else {
+            switch ($txn_type) {
+                // Product
+                case 'web_accept':
+                    $item_name = post_param_string('item_name');
+                    break;
+
+                // Subscription
+                case 'subscr_signup':
+                case 'subscr_payment':
+                case 'subscr_failed':
+                case 'subscr_modify':
+                case 'subscr_cancel':
+                case 'subscr_eot':
+                    $item_name = ''; // These map through the Composr subscriptions table, based upon purchase_id; our blank item name will tell us we need to do that (blank item name --> a subscription not an item)
+                    break;
+
+                // Cart
+                case 'cart':
+                    require_lang('shopping');
+                    $item_name = do_lang('CART_ORDER', $purchase_id); // We will detect as the correct cart-order from the remapped item_name. This is a specially recognised item naming, reserved for cart products.
+                    break;
+
+                // (Non-supported)
+                case 'adjustment':
+                case 'express_checkout':
+                case 'masspay':
+                case 'mp_cancel':
+                case 'mp_signup':
+                case 'merch_pmt':
+                case 'new_case':
+                case 'payout':
+                case 'recurring_payment':
+                case 'recurring_payment_expired':
+                case 'recurring_payment_failed':
+                case 'recurring_payment_profile_created':
+                case 'recurring_payment_profile_cancel':
+                case 'recurring_payment_skipped':
+                case 'recurring_payment_suspended':
+                case 'recurring_payment_suspended_due_to_max_failed_payment':
+                case 'send_money':
+                case 'virtual_terminal':
+                default:
+                    if (!running_script('ecommerce')) {
+                        return null;
+                    }
+                    exit(); // Non-supported for IPN in Composr
+            }
         }
         switch ($payment_status) {
             // Subscription
@@ -316,17 +321,20 @@ class Hook_paypal
 
             // Completed
             case 'Completed':
+                break;
             case 'Created':
-                $payment_status = 'Completed';
+                $payment_status = ($txn_type === 'web_accept') ? 'Pending' : 'Completed';
+                break;
+
+            case 'Reversed':
+            case 'Refunded':
+            case 'Canceled_Reversal':
                 break;
 
             // (Non-supported)
-            case 'Reversed':
-            case 'Refunded':
             case 'Denied':
             case 'Expired':
             case 'Failed':
-            case 'Canceled_Reversal':
             case 'Voided':
             case 'Processed': // Mass-payments
                 if (!running_script('ecommerce')) {
@@ -346,10 +354,10 @@ class Hook_paypal
         }
 
         // SECURITY: Post back to PayPal system to validate
-        if ((!ecommerce_test_mode()) && (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())/*allow debugging if your test IP was intentionally back-doored*/)) {
+        if (!ecommerce_test_mode()) {
             require_code('files');
             $pure_post = empty($GLOBALS['PURE_POST']) ? $_POST : $GLOBALS['PURE_POST'];
-            if (@get_magic_quotes_gpc()) {
+            if (function_exists('get_magic_quotes_gpc') && get_magic_quotes_gpc()) {
                 $pure_post = array_map('stripslashes', $pure_post);
             }
             $x = 0;
@@ -389,7 +397,7 @@ class Hook_paypal
         }
 
         // Shopping cart
-        if (addon_installed('shopping')) {
+        if ((!$adjustment) && addon_installed('shopping')) {
             if (preg_match('#' . str_replace('xxx', '.*', preg_quote(do_lang('shopping:CART_ORDER', 'xxx'), '#')) . '#', $item_name) != 0) {
                 $this->store_shipping_address(intval($purchase_id));
             }

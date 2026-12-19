@@ -54,6 +54,15 @@ class DatabaseFixture {
         }
     }
     public function query_update($table, $set, $where) {
+        if ($table === 'transactions') {
+            foreach ($this->transactions as $i => $record) {
+                if (array_intersect_key($record, $where) === $where) {
+                    $this->transactions[$i] = $set + $record;
+                }
+            }
+            $this->tables['transactions'] = $this->transactions;
+            return;
+        }
         if (strpos($table, 'member_') === 0) {
             ck(func_get_arg(6) === true && isset($where['active_until']), 'conditional renewal');
             if ($this->fault === 'changed') { return 0; }
@@ -75,11 +84,15 @@ class DatabaseFixture {
     public function query_select_value_if_there($table, $field, $where) { $this->queries[] = array($table, $field, $where); return $table === 'values_elective' ? ($this->ledger[$where['the_name']] ?? null) : $this->existing; }
     public function query_insert($table, $map, $id = false, $fail_ok = false) {
         if ($table === 'transactions') {
+            foreach ($this->transactions as $old) {
+                ck($old['id'] !== $map['id'] || $old['t_time'] !== $map['t_time'], 'transaction primary key');
+            }
             $this->transactions[] = $map;
+            $this->tables['transactions'] = $this->transactions;
             return;
         }
         if ($table === 'values_elective') {
-            ck($fail_ok && !$id, 'insert-only claim');
+            ck(($fail_ok || strpos($map['the_name'], 'pstore_grant_') === 0) && !$id, 'insert-only claim');
             if ($this->fault !== 'insert') {
                 $this->ledger[$map['the_name']] ??= ($this->fault === 'race') ? 'other-worker' : $map['the_value'];
             }
@@ -208,7 +221,7 @@ foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
         reset_fixture();
         $db = $GLOBALS['SITE_DB'];
         foreach (array('Pending', 'Cancelled') as $status) {
-            dispatch_fixture($code, 'first', $status);
+            dispatch_fixture($code, ($status === 'Cancelled') ? 'cancelled' : 'first', $status);
             ck(!$db->ledger && !$db->writes && !$GLOBALS['mails'] && !$GLOBALS['notifications'], 'no early fulfilment');
         }
         dispatch_fixture($code, 'first');
@@ -216,7 +229,7 @@ foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
         ck(count($db->writes) === ($code === 'CUSTOM_7' ? 1 : 2) && count($db->ledger) === 1 && count($GLOBALS['mails']) === 1, 'first delivery');
         ck(strpos(reset($db->ledger), 'complete:') === 0, 'completed claim');
         dispatch_fixture($code, 'first');
-        ck(count($db->transactions) === 4, 'Core received all events');
+        ck(count($db->transactions) === 3, 'Core suppressed duplicate completion');
         ck($effects === array($db->writes, $db->ledger, $GLOBALS['notifications'], $GLOBALS['mails']), 'replay no effects');
         try {
             dispatch_fixture($code, 'first', 'Completed', '43');
@@ -484,6 +497,132 @@ foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
         }
         ck(!$GLOBALS['SITE_DB']->transactions && !$GLOBALS['SITE_DB']->writes, 'no paid delivery');
     });
+}
+require $root . '/sources/hooks/systems/ecommerce_via/paypal.php';
+function post_param_string($key, $default = null) { return $_POST[$key] ?? $default; }
+function post_param_integer($key, $default = null) { return intval($_POST[$key] ?? $default); }
+function running_script($name) { return false; }
+function fixture_ipn($extra = array(), $response = 'VERIFIED') {
+    $GLOBALS['fixture_options'] = array('ecommerce_test_mode' => '0', 'primary_paypal_email' => 'shop@example.invalid', 'ipn' => 'shop@example.invalid');
+    $GLOBALS['fx_response'] = $response;
+    $GLOBALS['fx_requests'] = 0;
+    $_POST = $extra + array('txn_id' => 'pay', 'txn_type' => 'web_accept', 'custom' => '42', 'item_name' => '_CUSTOM_7', 'payment_status' => 'Completed', 'mc_gross' => '5.00', 'mc_currency' => 'USD', 'receiver_email' => 'shop@example.invalid');
+    $tuple = (new Hook_paypal())->handle_transaction();
+    if ($tuple === null) { return null; }
+    ck($GLOBALS['fx_requests'] === 1, 'provider mock consulted');
+    $tuple[] = 'paypal';
+    return handle_confirmed_transaction(...$tuple);
+}
+function review_only($f) {
+    try { $f(); } catch (RuntimeException $e) {
+        ck(strpos($e->getMessage(), 'Pointstore') === 0, 'review reason ' . $e->getMessage());
+        return;
+    }
+    ck(false, 'expected reconciliation');
+}
+foreach (array('CUSTOM_7', 'PERMISSION_9') as $code) {
+    foreach (array('history', 'gateway', 'amount', 'currency', 'member', 'product', 'terminal') as $kind) {
+        tc('reconcile ' . $code . ' ' . $kind, function () use ($code, $kind) {
+            reset_fixture();
+            $db = $GLOBALS['SITE_DB'];
+            dispatch_fixture($code, 'old');
+            $db->ledger = array();
+            $db->writes = $GLOBALS['mails'] = $GLOBALS['notifications'] = array();
+            $row = &$db->tables['transactions'][0];
+            if ($kind === 'gateway') { $row['t_via'] = 'other'; }
+            if ($kind === 'amount') { $row['t_amount'] = '2'; }
+            if ($kind === 'currency') { $row['t_currency'] = 'EUR'; }
+            if ($kind === 'member') { $row['t_purchase_id'] = '43'; }
+            if ($kind === 'product') { $row['t_type_code'] = 'CUSTOM_88'; }
+            if ($kind === 'terminal') { $row['t_status'] = 'Failed'; }
+            review_only(function () use ($code) { dispatch_fixture($code, 'old'); });
+            ck(count($db->transactions) === 1 && !$db->writes && !$db->ledger && !$GLOBALS['mails'] && !$GLOBALS['notifications'], 'historical effects');
+        });
+    }
+    foreach (array('Refunded', 'Reversed', 'Canceled_Reversal') as $status) {
+        tc('review ' . $status . ' ' . $code, function () use ($code, $status) {
+            reset_fixture();
+            $db = $GLOBALS['SITE_DB'];
+            $buy = array('item_name' => '_' . $code, 'mc_gross' => ($code === 'CUSTOM_7') ? '5.00' : '10.00');
+            fixture_ipn($buy);
+            $before = array($db->writes, $db->ledger, $GLOBALS['mails'], $GLOBALS['notifications']);
+            $update = array('txn_type' => 'adjustment', 'item_name' => '', 'custom' => '-1', 'payment_status' => $status, 'txn_id' => 'refund', 'parent_txn_id' => 'pay', 'mc_gross' => '-' . $buy['mc_gross']);
+            $db->tables['pstore_customs'] = $db->tables['pstore_permissions'] = array();
+            fixture_ipn($update);
+            fixture_ipn($update);
+            fixture_ipn(array('mc_currency' => 'EUR') + $update);
+            ck($db->transactions[2]['t_pending_reason'] === 'Pointstore review required', 'conflicting adjustment queued');
+            ck(count($db->transactions) === 3 && $db->transactions[1]['t_type_code'] === $code && $db->transactions[1]['t_status'] === $status && $db->transactions[1]['t_purchase_id'] === '42', 'linked adjustment once');
+            ck($before === array($db->writes, $db->ledger, $GLOBALS['mails'], $GLOBALS['notifications']), 'no entitlement change');
+        });
+    }
+}
+tc('PayPal exact product selection', function () {
+    reset_fixture();
+    $db = $GLOBALS['SITE_DB'];
+    $db->tables['pstore_customs'][0]['c_title'] = '_PERMISSION_9';
+    fixture_ipn(array('item_name' => '_PERMISSION_9', 'mc_gross' => '10.00'));
+    ck($db->transactions[0]['t_type_code'] === 'PERMISSION_9', 'ignore conflicting title');
+});
+tc('verified PayPal sequence', function () {
+    reset_fixture();
+    $db = $GLOBALS['SITE_DB'];
+    fixture_ipn(array(), 'INVALID');
+    fixture_ipn(array('receiver_email' => 'other@example.invalid'));
+    fixture_ipn(array('test_ipn' => 1));
+    ck(!$db->transactions, 'ignored');
+    fixture_ipn(array('payment_status' => 'Created'));
+    fixture_ipn(array('payment_status' => 'Pending'));
+    ck(count($db->transactions) === 1 && !$db->writes, 'pending only');
+    fixture_ipn(array('mc_gross' => '5.25', 'tax' => '0.25'));
+    fixture_ipn();
+    fixture_ipn(array('payment_status' => 'Pending'));
+    ck(count($db->transactions) === 2 && count($db->writes) === 1, 'one charge');
+});
+tc('adjustment arrived first', function () {
+    reset_fixture();
+    $db = $GLOBALS['SITE_DB'];
+    fixture_ipn(array('payment_status' => 'Refunded', 'txn_id' => 'part', 'parent_txn_id' => 'pay', 'mc_gross' => '-1.50'));
+    review_only(function () { fixture_ipn(); });
+    ck(count($db->transactions) === 1 && !$db->writes && !$db->ledger, 'hold for review');
+});
+$GLOBALS['fixture_addons']['pointstore_to_main'] = true;
+foreach (array('member_zone_access', 'member_page_access', 'member_category_access', 'member_privileges') as $table) {
+    foreach (array('full', 'reverse', 'partial', 'changed', 'race', 'unlimited', 'renewed', 'legacy', 'other', 'missing', 'cancel', 'multiple', 'currency', 'member', 'code', 'no-parent', 'same-id') as $case) {
+        tc($table . ' refund ' . $case, function () use ($table, $case) {
+            reset_fixture();
+            $db = $GLOBALS['SITE_DB'];
+            $item = &$db->tables['pstore_permissions'][0];
+            $item['p_type'] = $table;
+            $item['p_hours'] = ($case === 'unlimited') ? null : 2;
+            $map = get_sales_permission_map($item, 42);
+            if ($case === 'renewed') { $db->tables[$table] = array($map + array('active_until' => time() - 1)); }
+            fixture_ipn(array('item_name' => '_PERMISSION_9', 'mc_gross' => '10.00'));
+            if ($case !== 'renewed') { $db->tables[$table] = array($db->writes[0][1]); }
+            if ($case === 'changed') { $db->tables[$table][0]['active_until'] += 600; }
+            if ($case === 'race') { $db->fault = 'changed'; }
+            if ($case === 'other') { $item['p_type'] = ($table === 'member_zone_access') ? 'member_page_access' : 'member_zone_access'; }
+            if ($case === 'missing') { unset($db->tables['pstore_permissions']); }
+            if ($case === 'legacy') { unset($db->ledger['pstore_grant_' . hash('sha256', 'pay')]); }
+            $previous = $db->tables[$table];
+            $adjust = array('item_name' => '_PERMISSION_9', 'txn_id' => 'adj', 'parent_txn_id' => 'pay', 'payment_status' => 'Refunded', 'mc_gross' => '-10.00');
+            if ($case === 'reverse') { $adjust['payment_status'] = 'Reversed'; }
+            if ($case === 'cancel') { $adjust['payment_status'] = 'Canceled_Reversal'; }
+            if ($case === 'partial') { $adjust['mc_gross'] = '-2.00'; }
+            if ($case === 'multiple') { fixture_ipn(array('txn_id' => 'firstpart', 'mc_gross' => '-1.00') + $adjust); }
+            if ($case === 'currency') { $adjust['mc_currency'] = 'EUR'; }
+            if ($case === 'code') { $adjust['item_name'] = '_PERMISSION_8'; }
+            if ($case === 'no-parent') { $adjust['parent_txn_id'] = '-1'; }
+            if ($case === 'same-id') { $adjust['txn_id'] = 'pay'; }
+            if ($case === 'member') { $adjust['custom'] = '43'; }
+            fixture_ipn($adjust);
+            fixture_ipn($adjust);
+            $auto = in_array($case, array('full', 'reverse'), true);
+            ck($auto ? ($db->tables[$table][0]['active_until'] < time()) : ($previous === $db->tables[$table]), 'expiry decision');
+            ck(end($db->transactions)['t_pending_reason'] === ($auto ? 'Pointstore grant expired' : 'Pointstore review required'), 'review decision');
+            ck(count($db->writes) === ($auto ? 3 : 2) && count($GLOBALS['mails']) === 1, 'single delivery');
+        });
+    }
 }
 echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual three addon payloads and Core ecommerce constants/find_product_row dispatcher, with named in-memory projection-aware DB/forum/config/translation/Tempcode/mail/notification/require services. Native scalar conversions, time and callback invocation only. No actual SQL/CMS bootstrap/override discovery/Tempcode/real payments/providers/permission grants/mail/notifications/installation/FPM/browser/security/payment lifecycle acceptance. Synthetic handle_confirmed_transaction events exercise callbacks. SQL concurrency is tested separately. No gateway retry acceptance.')) . "\n";
 exit($failures ? 1 : 0);

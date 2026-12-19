@@ -115,6 +115,13 @@ function handle_permission_purchase($purchase_id, $details, $type_code, $payment
         require_code('permissions');
         clear_permissions_runtime_cache();
         pointstore_record_sale($member, 'PURCHASE_PERMISSION_PRODUCT', $title, $id);
+        // Only a new, finite grant from a provider checkout can be identified
+        // independently of earlier terms. Bind the exact deadline and target.
+        if (isset($details['pointstore_provider']) && ($previous === null) && ($expiry !== null)) {
+            $key = array('the_name' => 'pstore_grant_' . hash('sha256', $txn_id));
+            $proof = hash('sha256', serialize(array($details['pointstore_provider'], $type_code, $table, $map, $expiry, $details[1], $details[5])));
+            $db->query_insert('values_elective', $key + array('the_value' => $proof, 'date_and_time' => $now));
+        }
     } finally {
         $GLOBALS['SITE_DB']->query_delete('values_elective', $lock);
     }
@@ -129,6 +136,45 @@ function handle_permission_purchase($purchase_id, $details, $type_code, $payment
         mail_wrap($subject_line, $message_raw, array($email), $to_name, '', '', 3, null, false, null, true);
     }
     pointstore_finish_fulfilment($claim);
+}
+
+// Called after recording a verified full adjustment. Expire only an unchanged
+// grant from this exact checkout. The conditional write protects later edits.
+function pointstore_expire_refunded_grant($charge)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $id = $charge['id'];
+    $code = $charge['t_type_code'];
+    $member = intval($charge['t_purchase_id']);
+    $proof = $db->query_select_value_if_there('values_elective', 'the_value', array('the_name' => 'pstore_grant_' . hash('sha256', $id)));
+    if (($proof === null) || ($db->query_select_value_if_there('values_elective', 'the_value', array('the_name' => 'pstore_tx_' . hash('sha256', $id))) !== 'complete:' . $code . ':' . strval($member))) {
+        return false;
+    }
+    $rows = $db->query_select('pstore_permissions', array('*'), array('id' => intval(substr($code, 11))), '', 1);
+    if (!isset($rows[0]) || !in_array($rows[0]['p_type'], array('member_privileges', 'member_category_access', 'member_page_access', 'member_zone_access'), true)) {
+        return false;
+    }
+    $table = $rows[0]['p_type'];
+    $map = get_sales_permission_map($rows[0], $member);
+    require_code('hooks/systems/ecommerce/custom');
+    $lock = pointstore_lock_entitlement(array($table, $member), array(null, 'refund:' . bin2hex(random_bytes(16))));
+    try {
+        $grants = $db->query_select($table, array('active_until'), $map, '', 2);
+        $expiry = intval($grants[0]['active_until'] ?? 0);
+        $expected = hash('sha256', serialize(array($charge['t_via'], $code, $table, $map, $expiry, ecommerce_pointstore_amount($charge['t_amount']), $charge['t_currency'])));
+        if ((count($grants) !== 1) || ($expiry <= time()) || ($expected !== $proof)) {
+            return false;
+        }
+        $changed = $db->query_update($table, array('active_until' => time() - 1), $map + array('active_until' => $expiry), '', null, null, true);
+        if ($changed !== 1) {
+            return false;
+        }
+        require_code('permissions');
+        clear_permissions_runtime_cache();
+        return true;
+    } finally {
+        $db->query_delete('values_elective', $lock);
+    }
 }
 
 /**
