@@ -3,13 +3,16 @@ import json,time,subprocess as sp,urllib.parse as up,re,sys,html
 from pathlib import Path
 d=Path.cwd()
 site=d/'site'
-def page(target,post=None,v='82',cookie=''):
+def page(target,post=None,v='82',cookie='',snapshot=None):
  path,_,q=target.partition('?')
  b=up.urlencode(post or {}).encode()
  env=dict(PRIVATE_193='fixture',REDIRECT_STATUS='200',SERVER_PROTOCOL='HTTP/1.1',SERVER_NAME='localhost',HTTP_HOST='localhost',SERVER_PORT='80',REMOTE_ADDR='127.0.0.1',SERVER_ADDR='127.0.0.1',SCRIPT_NAME='/'+path,SCRIPT_FILENAME=str(site/path) if path.startswith(('adminzone/','data_custom/')) else str(d/'runner.php'),REQUEST_URI='/'+target,DOCUMENT_ROOT=str(site),QUERY_STRING=q,HTTP_USER_AGENT='Mozilla/5.0 private193',REQUEST_METHOD='POST' if b else 'GET',CONTENT_TYPE='application/x-www-form-urlencoded',CONTENT_LENGTH=str(len(b)),HTTP_COOKIE=cookie,PATH='/usr/bin:/bin')
  args=['/opt/remi/php'+v+'/root/usr/bin/php-cgi']
  for x in ['mysqli.default_socket='+str(d/'private.sock'),'sendmail_path=/bin/true','allow_url_fopen=0','memory_limit=512M','display_errors=1','disable_functions=fsockopen,pfsockopen,stream_socket_client']:
   args.extend(['-d',x])
+ if snapshot:
+  env['CASE_161']=snapshot
+  args.extend(['-d','auto_prepend_file='+str(d/'snapshot.php')])
  r=sp.run(args,input=b,cwd=site,env=env,capture_output=True,timeout=150)
  return (r.stdout+r.stderr).decode(errors='replace')
 def clean(s):
@@ -63,6 +66,38 @@ if sys.argv[1]=='setup':
  assert 'INSTALL161' in result,clean(result)[:230]
  print('installed')
 elif sys.argv[1]=='check':
+ # Each synthetic snapshot is built once. Only the CGI process sees its paths.
+ (d/'snapshot.php').write_text("""<?php
+$base = __DIR__ . '/case-' . getenv('CASE_161');
+define('EXTENDED_BROWSER_CONFIG_PATH', $base . '/config');
+define('EXTENDED_CATALOGUE_HIGH_WATER_PATH', $base . '/record');
+""")
+ build="""<?php
+if (PHP_SAPI !== 'cli') exit(1);
+$pair = sodium_crypto_sign_keypair();
+$issued = time() - 120;
+foreach (array('valid','expired','signature','rollback','key','unsupported') as $case) {
+    $base = __DIR__ . '/case-' . $case;
+    if (!is_dir($base)) mkdir($base, 0700);
+    $raw = json_encode(array('schema_version'=>1, 'source_id'=>'sample', 'issued_at'=>$issued,
+        'expires_at'=>time()+($case==='expired' ? -5 : 1800), 'addons'=>array()));
+    $sig = sodium_crypto_sign_detached($case==='signature' ? 'different' : $raw, sodium_crypto_sign_secretkey($pair));
+    file_put_contents($base.'/data', $raw);
+    file_put_contents($base.'/sig', json_encode(array('algorithm'=>'Ed25519','key_id'=>'PRIVATE161','signature'=>base64_encode($sig))));
+    file_put_contents($base.'/record', json_encode(array('version'=>1,'sources'=>array('sample'=>array(
+        'issued_at'=>$case==='rollback' ? $issued+1 : $issued,'sha256'=>hash('sha256',$raw))))));
+    $source = array('id'=>'sample','enabled'=>true,'manifest_path'=>$case==='unsupported' ? 'relative' : $base.'/data',
+        'signature_path'=>$base.'/sig','trusted_keys'=>array('PRIVATE161'=>base64_encode(sodium_crypto_sign_publickey($pair))),
+        'allowed_key_ids'=>$case==='key' ? array() : array('PRIVATE161'));
+    file_put_contents($base.'/config',json_encode(array('schema_version'=>1,'sources'=>array($source))));
+}
+"""
+ (d/'generate.php').write_text(build)
+ sp.run(['/opt/remi/php82/root/usr/bin/php',str(d/'generate.php')],check=True)
+ def snapshots():
+  return {p:(p.read_bytes(),p.stat().st_mtime_ns) for p in d.glob('case-*/*')}
+ baseline=snapshots()
+
  for v in ['82','83','84','85']:
   guest=page('data_custom/health_check.php',v=v)
   assert '403' in guest and guest.strip().endswith('Access denied.') and str(d) not in guest and 'Stack trace' not in guest,clean(guest)[:300]
@@ -78,4 +113,10 @@ elif sys.argv[1]=='check':
   report=page('data_custom/health_check.php?'+up.urlencode(dict(sections_to_run=selection,passes=1,skips=1,manual_checks=1)),v=v,cookie=cookie)
   normal(report)
   assert 'Extended 2026.12.1-alpha.38' in report and 'No local signed catalogue' in report and 'FAIL:' not in report and 'PASS:' in report,clean(report)[-470:]
+  for case,expected in dict(valid='verified 0 entries',expired='expired',signature='invalid signature',rollback='rollback',key='verification key',unsupported='unsupported').items():
+   signed=page('data_custom/health_check.php?'+up.urlencode(dict(sections_to_run='Upkeep \\ Signed addon catalogues',passes=1,skips=1)),v=v,cookie=cookie,snapshot=case)
+   normal(signed)
+   assert expected in signed and ('FAIL:' in signed)==(case!='valid') and 'PRIVATE161' not in signed and str(d) not in signed,(case,clean(signed)[-180:])
+  assert baseline==snapshots()
+  print(v,'six signed catalogue cases passed')
   print(v,n,len(sections),'guest 403, admin, discovery, offline report',report.count('PASS:'),report.count('SKIP:'))
