@@ -70,6 +70,9 @@ require $root . '/sources/ecommerce.php'; init__ecommerce();
 require $root . '/sources_custom/hooks/systems/addon_registry/pointstore_to_main.php';
 require $root . '/sources_custom/hooks/systems/ecommerce/custom.php';
 require $root . '/sources_custom/hooks/systems/ecommerce/permission.php';
+if (defined('POINTSTORE_RACE_FIXTURE')) {
+    return;
+}
 tc('registry', function () use ($root) {
     $r = new Hook_addon_registry_pointstore_to_main(); $files = $r->get_file_list();
     ck(count($files) === 3 && count(array_unique($files)) === 3, 'three unique payloads'); foreach ($files as $f) { ck(is_file($root . '/' . $f), 'payload exists'); }
