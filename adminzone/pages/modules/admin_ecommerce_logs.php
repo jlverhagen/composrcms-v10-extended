@@ -245,20 +245,17 @@ class Module_admin_ecommerce_logs
         $where = null;
         $type_code = get_param_string('type_code', null);
         $id = get_param_string('id', null);
-        if (!is_null($type_code)) {
-            $where = array('t_type_code' => $type_code);
-            if ((!is_null($id)) && ($id != '')) {
-                $where['t_purchase_id'] = $id;
-            }
+        if (($type_code !== null) && ($type_code !== '')) {
+            $where['t_type_code'] = $type_code;
+        }
+        if (($id !== null) && ($id !== '')) {
+            $where['t_purchase_id'] = $id;
         }
         if (get_param_integer('pointstore_review', 0) === 1) {
             $where['t_pending_reason'] = 'Pointstore review required';
         }
         $max_rows = $GLOBALS['SITE_DB']->query_select_value('transactions', 'COUNT(*)', $where);
-        $rows = $GLOBALS['SITE_DB']->query_select('transactions', array('*'), $where, 'ORDER BY ' . $sortable . ' ' . $sort_order, $max, $start);
-        if (count($rows) == 0) {
-            return inform_screen($this->title, do_lang_tempcode('NO_ENTRIES'));
-        }
+        $rows = $GLOBALS['SITE_DB']->query_select('transactions', array('*'), $where, 'ORDER BY ' . $sortable . ' ' . $sort_order . ', id ASC' . (($sortable === 't_time') ? '' : ', t_time DESC'), $max, $start);
         $fields = new Tempcode();
         require_code('templates_results_table');
         $fields_title = results_field_title(array(
@@ -313,17 +310,20 @@ class Module_admin_ecommerce_logs
             ), true));
         }
 
-        $results_table = results_table(do_lang('TRANSACTIONS'), $start, 'start', $max, 'max', $max_rows, $fields_title, $fields, $sortables, $sortable, $sort_order, 'sort');
+        $results_table = empty($rows) ? do_lang_tempcode('NO_ENTRIES') : results_table(do_lang('TRANSACTIONS'), $start, 'start', $max, 'max', $max_rows, $fields_title, $fields, $sortables, $sortable, $sort_order, 'sort');
 
         $post_url = build_url(array('page' => '_SELF', 'type' => 'logs'/*, 'start' => $start, 'max' => $max*/, 'sort' => $sortable . ' ' . $sort_order), '_SELF');
 
         $products = new Tempcode();
+        $products->attach(form_input_list_entry('', ($type_code === null) || ($type_code === ''), do_lang('ALL')));
         $product_rows = $GLOBALS['SITE_DB']->query_select('transactions', array('DISTINCT t_type_code'), null, 'ORDER BY t_type_code');
         foreach ($product_rows as $p) {
-            $products->attach(form_input_list_entry($p['t_type_code']));
+            $products->attach(form_input_list_entry($p['t_type_code'], $type_code === $p['t_type_code']));
         }
 
-        $tpl = do_template('ECOM_TRANSACTION_LOGS_SCREEN', array('_GUID' => 'a6ba07e4be36ecc85157511e3807df75', 'TITLE' => $this->title, 'PRODUCTS' => $products, 'URL' => $post_url, 'RESULTS_TABLE' => $results_table));
+        $review_url = build_url(array('page' => '_SELF', 'type' => 'logs', 'pointstore_review' => 1), '_SELF');
+        $all_url = build_url(array('page' => '_SELF', 'type' => 'logs'), '_SELF');
+        $tpl = do_template('ECOM_TRANSACTION_LOGS_SCREEN', array('FILTER_ID' => $id ?? '', 'REVIEW_URL' => $review_url, 'ALL_URL' => $all_url, 'REVIEW_ONLY' => get_param_integer('pointstore_review', 0) === 1, '_GUID' => 'a6ba07e4be36ecc85157511e3807df75', 'TITLE' => $this->title, 'PRODUCTS' => $products, 'URL' => $post_url, 'RESULTS_TABLE' => $results_table));
 
         require_code('templates_internalise_screen');
         return internalise_own_screen($tpl);
