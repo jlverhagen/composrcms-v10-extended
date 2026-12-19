@@ -1,4 +1,4 @@
-"""Private, unserved alpha.38 clone only. Uses the stopped synthetic fixture described in pointstore-193.md."""
+"""Private unserved #65 fixtures only. See ../search-65.md before running."""
 import json,subprocess as sp,urllib.parse as up,re,sys
 from pathlib import Path
 d=Path.cwd()
@@ -8,7 +8,7 @@ def page(target,post=None,v='82',cookie=''):
  b=up.urlencode(post or {}).encode()
  env=dict(PRIVATE_193='fixture',REDIRECT_STATUS='200',SERVER_PROTOCOL='HTTP/1.1',SERVER_NAME='localhost',HTTP_HOST='localhost',SERVER_PORT='80',REMOTE_ADDR='127.0.0.1',SERVER_ADDR='127.0.0.1',SCRIPT_NAME='/'+path,SCRIPT_FILENAME=str(site/path) if path.startswith('site/') else str(d/'runner.php'),REQUEST_URI='/'+target,DOCUMENT_ROOT=str(site),QUERY_STRING=q,HTTP_USER_AGENT='Mozilla/5.0 private193',REQUEST_METHOD='POST' if b else 'GET',CONTENT_TYPE='application/x-www-form-urlencoded',CONTENT_LENGTH=str(len(b)),HTTP_COOKIE=cookie,PATH='/usr/bin:/bin')
  args=['/opt/remi/php'+v+'/root/usr/bin/php-cgi']
- for x in ['mysqli.default_socket='+str(d/'private.sock'),'sendmail_path=/bin/true','allow_url_fopen=0','memory_limit=512M','display_errors=1','disable_functions=fsockopen,pfsockopen,stream_socket_client']:
+ for x in ['pdo_mysql.default_socket='+str(d/'private.sock'),'mysqli.default_socket='+str(d/'private.sock'),'sendmail_path=/bin/true','allow_url_fopen=0','memory_limit=512M','display_errors=1','disable_functions=fsockopen,pfsockopen,stream_socket_client']:
   args.extend(['-d',x])
  r=sp.run(args,input=b,cwd=site,env=env,capture_output=True,timeout=150)
  return (r.stdout+r.stderr).decode(errors='replace')
@@ -21,13 +21,17 @@ assert "'cms193'" in config and "'c193_'" in config and "'localhost'" in config
 assert not (site/'install.php').exists()
 assert not any(p.is_symlink() for p in d.rglob('*'))
 assert __import__('os').getuid() != 0
-assert sys.argv[1] in ('seed','standard','limited','web','translate','translated')
+multilingual = bool(re.search(r"""\['multi_lang_content'\]\s*=\s*'1'""",config))
+if sys.argv[1]=='languages': assert multilingual
+if sys.argv[1] in ('translate','translated'): assert not multilingual
+assert sys.argv[1] in ('seed','standard','limited','web','translate','translated','languages')
 script=r"""<?php
 if (PHP_SAPI !== 'cgi-fcgi' || getenv('SERVER_NAME') !== 'localhost' || getenv('PRIVATE_193') !== 'fixture') exit;
 $FILE_BASE=__DIR__.'/site';chdir($FILE_BASE);
 $RELATIVE_PATH='';
 require $FILE_BASE.'/sources/global.php';
 $mode=get_param_string('action193');
+if (!($GLOBALS['DB_STATIC_OBJECT'] instanceof Database_super_mysql) || get_class($GLOBALS['DB_STATIC_OBJECT']) !== 'Database_Static_' . $SITE_INFO['db_type']) exit('DRIVER65');
 if ($mode==='session') {
     require_code('users_inactive_occasionals');
     create_session(get_param_integer('role'),1);
@@ -114,8 +118,19 @@ def seed():
    if i==2: tags.append('splitmark')
    if i==3: tags.append('quartzmark')
   cat=2 if i==4 else 3 if i==5 else 1
-  sql(f"insert into c193_news values({100+i},{1700000000+i},'{title}','{body}','',0,0,0,'','Fixture',2,1,NULL,{cat},0,'','',2,'',2,'',2)")
-  for tag in tags: sql(f"insert into c193_seo_meta_keywords(meta_for_type,meta_for_id,meta_keyword) values('news','{100+i}','{tag}')")
+  if not multilingual:
+   sql(f"insert into c193_news values({100+i},{1700000000+i},'{title}','{body}','',0,0,0,'','Fixture',2,1,NULL,{cat},0,'','',2,'',2,'',2)")
+   for tag in tags: sql(f"insert into c193_seo_meta_keywords(meta_for_type,meta_for_id,meta_keyword) values('news','{100+i}','{tag}')")
+   continue
+  key=100+i
+  for base,value in [(710000,title),(720000,body),(730000,'overlapmark' if i==3 else '')]:
+   sql(f"insert into c193_translate values({key+base},'EN',1,'{value}','',0,2)")
+  sql(f"insert into c193_news(id,date_and_time,title,news,news_article,allow_rating,allow_comments,allow_trackbacks,notes,author,submitter,validated,edit_date,news_category,news_views,news_image) values({key},{1700000000+i},{710000+key},{720000+key},{730000+key},0,0,0,'','Fixture',2,1,NULL,{cat},0,'')")
+  for j,tag in enumerate(tags):
+   k=740000+10*i+j
+   sql(f"insert into c193_translate values({k},'EN',1,'{tag}','',0,2)")
+   sql(f"insert into c193_seo_meta_keywords(meta_for_type,meta_for_id,meta_keyword) values('news','{key}',{k})")
+ if multilingual: sql("insert into c193_translate values (720106,'FR',1,'quartzmark','',0,2)")
 def login(role,v):
  if role==1: return ''
  response=page('index.php?action193=session&role='+str(role),v=v)
@@ -126,7 +141,7 @@ def run(role,v):
  response=page('index.php?page=search&action193='+sys.argv[1],v=v,cookie=cookie)
  match=re.search('RESULT65(.*?)END65',response)
  if not match:
-  raise RuntimeError('hook failed')
+  (d/'fail.out').write_text(response);raise RuntimeError('hook failed')
  member,results,(meta,first,cap)=json.loads(match[1])
  assert member==role,(member,role)
  visible=[101,102,103]+([104] if role!=1 else [])+([105] if role==2 else [])
@@ -153,7 +168,7 @@ def web(role,v):
   route='site/index.php?'
   body=page(route+query,v=v,cookie=cookie)
   if 'SampleItem' not in body:
-   raise RuntimeError(('no rows',role,start))
+   (d/'fail.out').write_text(body);raise RuntimeError(('no rows',role,start))
   ids=set(re.findall('SampleItem([0-9]+)',body))
   links=set(re.findall('search_start=(\\d+)',body))
   import html
@@ -169,7 +184,34 @@ def web(role,v):
   plain=' '.join(html.unescape(re.sub('<[^>]+>',' ',body)).split())
   assert 'approximately 6 results' in plain and len(set(re.findall('SampleItem([0-9]+)',body)))==5,re.findall(r'.{0,10}approx.{0,42}',plain,re.I)[:1]
   print(v,'multi-hook passed',flush=True)
-if sys.argv[1]=='web':
+def bilingual(role,v):
+ cookie=login(role,v)
+ import html
+ n={1:3,3:4,2:5}[role]
+ for lag,word,expected in [('FR','pierrebleue',list(range(100+n,100,-1))),('EN','pierrebleue',[]),('FR','bodymark',[])]:
+  for start in range(max(1,len(expected))):
+   query=f'site/index.php?page=search&type=results&id=news&content={word}&search_news=1&search_max=1&direction=DESC&sort=add_date&days=-1&search_start={start}&keep_lang={lag}'
+   body=page(query,v=v,cookie=cookie)
+   plain=' '.join(html.unescape(re.sub('<[^>]+>',' ',body)).split())
+   try:
+    assert not re.search('PHP (Warning|Deprecated|Notice)|Fatal error|Stack trace:',body)
+    if expected:
+     assert 'approximately '+str(n)+' results' in plain
+     assert set(re.findall('ArticleTest([0-9]+)',body))=={str(expected[start])}
+     assert set(map(int,re.findall('search_start=(\\d+)',body)))-{0}==set(range(1,n))
+    else:
+     assert 'yielded no results' in plain and 'ArticleTest' not in body and 'SampleItem' not in body
+   except AssertionError:
+    (d/'bilingual-fail.html').write_text(body)
+    raise RuntimeError((lag,word,role,v,start,re.findall('.{0,14}(?:approximate|results|ArticleTest|SampleItem).{0,38}',plain)[:5]))
+   print(v,role,lag,word,start,'ok',flush=True)
+
+if sys.argv[1]=='languages':
+ (site/'lang_custom/FR').mkdir(exist_ok=True)
+ if sql("select count(*) from c193_translate where language='FR' and id=710101")=='0':
+  sql("insert into c193_translate select id,'FR',1,replace(replace(text_original,'SampleItem','ArticleTest'),'quartzmark','pierrebleue'),'',0,2 from c193_translate where language='EN' and id between 710101 and 740999 and id<>720106")
+  sql("update c193_translate set text_original=replace(text_original,'bodymark','corps') where language='FR' and id between 720101 and 720105")
+if sys.argv[1] in ('web','languages'):
  def state(mode):
   assert 'CHANGED65' in page('index.php?action193=fixture_'+mode,cookie=login(2,'82'))
  assert sql("select count(*) from c193_group_zone_access where zone_name='site' and group_id=1")=='0'
@@ -177,7 +219,7 @@ if sys.argv[1]=='web':
  try:
   state('open')
   for v in ('82','83','84','85'):
-   for role in (1,3,2): web(role,v)
+   for role in (1,3,2): (web if sys.argv[1]=='web' else bilingual)(role,v)
  finally:
   sql("delete from c193_group_zone_access where zone_name='site' and group_id=1")
   state('close')
