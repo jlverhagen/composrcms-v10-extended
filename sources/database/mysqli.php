@@ -55,12 +55,9 @@ class Database_Static_mysqli extends Database_super_mysql
         }
 
         // Potential caching
-        $x = serialize(array($db_user, $db_host));
+        $x = serialize(array($db_user, $db_host, $db_name));
         if (array_key_exists($x, $this->cache_db)) {
-            if ($this->last_select_db[1] !== $db_name) {
-                mysqli_select_db($this->cache_db[$x], $db_name);
-                $this->last_select_db = array($this->cache_db[$x], $db_name);
-            }
+            $this->last_select_db = array($this->cache_db[$x], $db_name);
 
             return array($this->cache_db[$x], $db_name);
         }
@@ -117,6 +114,8 @@ class Database_Static_mysqli extends Database_super_mysql
         }
         if (!empty($SITE_INFO['database_collation'])) {
             @mysqli_query($db, 'SET collation_connection=' . $SITE_INFO['database_collation']);
+        } else {
+            $this->align_id_collation($db, $db_name);
         }
 
         @mysqli_query($db, 'SET wait_timeout=28800');

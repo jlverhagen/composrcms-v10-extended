@@ -37,6 +37,42 @@ function preserved63($dir)
     return $preserve;
 }
 
+// Probe the installed ID comparisons even on empty tables. Never rewrite data
+// or guess a collation when the two text columns disagree.
+function check_collation63($db, $prefix, $tables)
+{
+    $columns = array('content_privacy' => 'content_id', 'seo_meta_keywords' => 'meta_for_id');
+    $ids = array();
+    foreach ($columns as $suffix => $column) {
+        $table = $prefix . $suffix;
+        if (isset($tables[$table])) {
+            $collation = scalar63($db, "SELECT COLLATION_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='$table' AND COLUMN_NAME='$column'");
+            guard63(is_string($collation) && preg_match('/^[a-zA-Z0-9_]+$/D', $collation), "Missing or unsupported text ID $table.$column");
+            $ids[$table] = $collation;
+        }
+    }
+    if (!$ids) {
+        return;
+    }
+    guard63(count(array_unique($ids)) === 1, 'Conflicting ID collations require review: ' . json_encode($ids));
+    $expected = reset($ids);
+    $session = scalar63($db, 'SELECT @@collation_connection');
+    if ($session !== $expected) {
+        guard63(str_starts_with($expected, 'utf8mb4_'), "Review connection charset for $expected");
+        $db->exec("SET SESSION collation_connection='$expected'");
+        guard63(scalar63($db, 'SELECT @@collation_connection') === $expected, 'Session collation mismatch');
+        echo "ID collation $session -> $expected for this session. Verify application connections before use.\n";
+    }
+    if (isset($tables[$prefix . 'news'])) {
+        foreach ($columns as $suffix => $column) {
+            $table = $prefix . $suffix;
+            if (isset($ids[$table])) {
+                $db->query("EXPLAIN SELECT 1 FROM `{$prefix}news` n JOIN `$table` t ON t.`$column`=CAST(n.id AS CHAR(20)) LIMIT 1")->fetchAll();
+            }
+        }
+    }
+}
+
 function inventory63($db, $schema, $prefix, $preserve)
 {
     $db->exec("USE `$schema`");
@@ -54,6 +90,7 @@ function inventory63($db, $schema, $prefix, $preserve)
     }
     guard63(scalar63($db, "SELECT COUNT(*) FROM `{$prefix}config` WHERE c_name='site_closed' AND c_set=1 AND c_value='1'") == 1, 'Explicit site closure required');
     guard63(!scalar63($db, "SELECT COUNT(*) FROM `{$prefix}values` WHERE the_name='enable_delayed_inserts' AND the_value='1'"), 'Disable delayed inserts first');
+    check_collation63($db, $prefix, $tables);
     return $tables;
 }
 
@@ -93,10 +130,13 @@ function migrate63($args)
     umask(0077);
     $target = $source . '_rehearsal';
     $db = new PDO("mysql:unix_socket=$socket;dbname=$target;charset=utf8mb4", getenv('CMS63_USER') ?: null, getenv('CMS63_PASSWORD') ?: null, array(
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::MYSQL_ATTR_USE_BUFFERED_QUERY => false,
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, (defined('Pdo\\Mysql::ATTR_USE_BUFFERED_QUERY') ? constant('Pdo\\Mysql::ATTR_USE_BUFFERED_QUERY') : constant('PDO::MYSQL_ATTR_USE_BUFFERED_QUERY')) => false,
         PDO::ATTR_STRINGIFY_FETCHES => true, PDO::MYSQL_ATTR_MULTI_STATEMENTS => false,
     ));
     $db->exec("SET SESSION lock_wait_timeout=3, innodb_lock_wait_timeout=3, time_zone='+00:00'");
+    // Match the application drivers before probing casts. PDO's handshake
+    // collation alone may mask the server default selected by SET NAMES.
+    $db->exec('SET NAMES utf8mb4');
     $db->exec('SET SESSION character_set_results=binary');
     guard63(scalar63($db, 'SELECT @@skip_networking') == 1, 'Only a network-disabled private restore is supported');
     guard63(scalar63($db, "SELECT GET_LOCK('composr63_$target',0)") == 1, 'Migration already running');
