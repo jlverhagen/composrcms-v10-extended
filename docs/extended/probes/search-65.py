@@ -52,6 +52,15 @@ if ($mode === 'cap' || $mode === 'reset') {
     else delete_value('maximum_result_count_point');
     exit('CAP65');
 }
+if ($mode === 'rebuild65') {
+    if (get_member()!=2 || $GLOBALS['SITE_DB']->query_value_if_there('SELECT @@datadir') !== __DIR__.'/db/') exit;
+    $GLOBALS['HAS_MULTI_LANG_CONTENT'] = true;
+    if ($GLOBALS['SITE_DB']->table_exists('news_search_text')) {
+        require_code('news2');
+        refresh_news_search_text();
+    }
+    exit('READY65');
+}
 if ($mode === 'translated') $GLOBALS['HAS_MULTI_LANG_CONTENT'] = true;
 require_code('database_search');
 require_code('search');
@@ -236,6 +245,9 @@ def translate():
  sql("update c193_translate set text_original='overlapmark' where id=730103")
  sql("insert into c193_translate values (720106,'FR',1,'quartzmark','',0,2)")
 if sys.argv[1]=='translate': translate(); sys.exit()
+# The legacy translate phase writes translation IDs directly, outside the News API.
+if sys.argv[1]=='translated':
+ assert 'READY65' in page('index.php?action193=rebuild65',cookie=login(2,'82'))
 def limit(mode):
  assert 'CAP65' in page('index.php?action193='+mode,cookie=login(2,'82'))
 if sys.argv[1]=='limited':
