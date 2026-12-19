@@ -348,6 +348,7 @@ function add_news($title, $news, $author = null, $validated = 1, $allow_rating =
 
     require_code('attachments2');
     $GLOBALS['SITE_DB']->query_update('news', insert_lang_comcode_attachments('news_article', 2, $news_article, 'news', strval($id)), array('id' => $id), '', 1);
+    refresh_news_search_text($id);
 
     foreach ($regions as $region) {
         $GLOBALS['SITE_DB']->query_insert('content_regions', array('content_type' => 'news', 'content_id' => strval($id), 'region' => $region));
@@ -569,6 +570,7 @@ function edit_news($id, $title, $news, $author, $validated, $allow_rating, $allo
     }
 
     $GLOBALS['SITE_DB']->query_update('news', $update_map, array('id' => $id), '', 1);
+    refresh_news_search_text($id);
 
     $self_url = build_url(array('page' => 'news', 'type' => 'view', 'id' => $id), get_module_zone('news'), null, false, false, true);
 
@@ -672,6 +674,7 @@ function delete_news($id)
     delete_upload('uploads/repimages', 'news', 'news_image', 'id', $id);
 
     $GLOBALS['SITE_DB']->query_delete('news', array('id' => $id), '', 1);
+    refresh_news_search_text($id);
     $GLOBALS['SITE_DB']->query_delete('news_category_entries', array('news_entry' => $id));
 
     $GLOBALS['SITE_DB']->query_delete('rating', array('rating_for_type' => 'news', 'rating_for_id' => strval($id)));
@@ -959,4 +962,61 @@ function reorganise_uploads__news_categories($where = null, $tolerate_errors = f
 {
     require_code('uploads2');
     reorganise_uploads('news_category', 'uploads/repimages', 'nc_img', $where, null, true, $tolerate_errors);
+}
+
+/**
+ * Build disposable full-text rows from original News fields, never parsed markup.
+ * Run with writers stopped for a full rebuild. Keyset batches bound memory.
+ *
+ * @param  ?AUTO_LINK $id Entry to refresh (null means rebuild all)
+ */
+function refresh_news_search_text($id = null)
+{
+    $db = $GLOBALS['SITE_DB'];
+    if ((strpos(get_db_type(), 'mysql') === false) || (($id !== null) && (!$db->table_exists('news_search_text')))) {
+        return;
+    }
+
+    $db->query_delete('news_search_text', ($id === null) ? null : array('s_id' => $id));
+    $after = -1;
+    $fields = array('title', 'news', 'news_article');
+    do {
+        $where = ($id === null) ? ('id>' . strval($after)) : ('id=' . strval(intval($id)));
+        $rows = $db->query('SELECT id,title,news,news_article FROM ' . $db->get_table_prefix() . 'news WHERE ' . $where . ' ORDER BY id', 32);
+        $data = array();
+        if (multi_lang_content()) {
+            foreach ($fields as $field) {
+                $ids = array();
+                foreach ($rows as $row) {
+                    $ids[intval($row[$field])][] = $row['id'];
+                }
+                if (empty($ids)) {
+                    continue;
+                }
+                $translations = $db->query_select('translate', array('id', 'language', 'text_original'), array(), 'WHERE id IN (' . implode(',', array_keys($ids)) . ')');
+                foreach ($translations as $translation) {
+                    foreach ($ids[$translation['id']] as $entry) {
+                        $data[$entry][$translation['language']][$field] = $translation['text_original'];
+                    }
+                }
+            }
+        } else {
+            foreach ($rows as $row) {
+                $data[$row['id']][''] = $row;
+            }
+        }
+        foreach ($data as $entry => $languages) {
+            foreach ($languages as $lang => $values) {
+                $map = array('s_id' => $entry, 's_lang' => $lang);
+                foreach ($fields as $field) {
+                    $value = $values[$field] ?? '';
+                    $map['s_' . $field] = (strtoupper(get_charset()) === 'UTF-8') ? html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8') : $value;
+                }
+                $db->query_insert('news_search_text', $map);
+            }
+        }
+        if (!empty($rows)) {
+            $after = end($rows)['id'];
+        }
+    } while (($id === null) && (count($rows) === 32));
 }

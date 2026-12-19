@@ -531,6 +531,7 @@ class Module_admin_lang
             return $lang;
         }
 
+        $changed_translations = array();
         foreach ($_POST as $key => $val) {
             if (!is_string($val)) {
                 continue;
@@ -546,11 +547,21 @@ class Module_admin_lang
             }
 
             if ($val != '') {
+                $changed_translations[$lang_id] = $lang_id;
                 $GLOBALS['SITE_DB']->query_delete('translate', array('language' => $lang, 'id' => $lang_id), '', 1);
                 $importance_level = $GLOBALS['SITE_DB']->query_select_value_if_there('translate', 'importance_level', array('id' => $lang_id));
                 if (!is_null($importance_level)) {
                     $GLOBALS['SITE_DB']->query_insert('translate', array('id' => $lang_id, 'source_user' => get_member(), 'language' => $lang, 'importance_level' => $importance_level, 'text_original' => $val, 'text_parsed' => '', 'broken' => 0));
                 }
+            }
+        }
+
+        if ((!empty($changed_translations)) && multi_lang_content() && addon_installed('news') && $GLOBALS['SITE_DB']->table_exists('news_search_text')) {
+            require_code('news2');
+            $ids = '(' . implode(',', $changed_translations) . ')';
+            $rows = $GLOBALS['SITE_DB']->query('SELECT id FROM ' . get_table_prefix() . 'news WHERE title IN ' . $ids . ' OR news IN ' . $ids . ' OR news_article IN ' . $ids);
+            foreach ($rows as $row) {
+                refresh_news_search_text($row['id']);
             }
         }
 

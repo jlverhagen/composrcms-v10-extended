@@ -460,6 +460,7 @@ class Hook_task_import_rss
             $map += lang_remap_comcode('news', $news_rows[0]['news'], $news);
             $map += lang_remap_comcode('news_article', $news_rows[0]['news_article'], $news_article);
             $GLOBALS['SITE_DB']->query_update('news', $map, array('id' => $item['import_id']), '', 1);
+            refresh_news_search_text($item['import_id']);
         }
         foreach ($imported_pages as $item) {
             $contents = $item['contents'];
