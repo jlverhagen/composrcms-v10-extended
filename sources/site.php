@@ -370,9 +370,10 @@ function inform_non_canonical_parameter($param, $block_page_from_static_cache_if
  * @param  ID_TEXT $type The template to use
  * @set    inform notice warn
  * @param  boolean $put_in_helper_panel Whether to put into the helper panel instead of the normal header area
+ * @param  boolean $request_only Keep this message out of the redirect queue
  * @return string Blank string so it can be chained in the Tempcode compiler. You will rarely want to use this return value. It's kind of a failsafe.
  */
-function attach_message($message, $type = 'inform', $put_in_helper_panel = false)
+function attach_message($message, $type = 'inform', $put_in_helper_panel = false, $request_only = false)
 {
     if ((error_reporting() == 0) && ($type == 'warn')) {
         return ''; // Suppressing errors
@@ -436,7 +437,7 @@ function attach_message($message, $type = 'inform', $put_in_helper_panel = false
     if ($put_in_helper_panel) {
         set_helper_panel_text($message_tpl, true, false);
     } else {
-        $ATTACHED_MESSAGES_RAW[] = array($message, $type);
+        $ATTACHED_MESSAGES_RAW[] = $request_only ? array($message, $type, 'request_only' => true) : array($message, $type);
         if ($GLOBALS['TEMPCODE_OUTPUT_STARTED']) {
             if ($LATE_ATTACHED_MESSAGES === null) {
                 $LATE_ATTACHED_MESSAGES = new Tempcode();
@@ -452,7 +453,7 @@ function attach_message($message, $type = 'inform', $put_in_helper_panel = false
 
     $ATTACH_MESSAGE_CALLED--;
 
-    if ($GLOBALS['REFRESH_URL'][0] != '') {
+    if ((!$request_only) && ($GLOBALS['REFRESH_URL'][0] != '')) {
         $GLOBALS['SITE_DB']->query_insert('messages_to_render', array(
             'r_session_id' => get_session_id(),
             'r_message' => is_object($message) ? $message->evaluate() : escape_html($message),
@@ -2200,8 +2201,8 @@ function attach_admin_warning($code, $param1 = null, $param2 = null)
         $member = get_member();
         if (!is_guest($member) && $GLOBALS['FORUM_DRIVER']->is_super_admin($member)) {
             // attach_message de-duplicates the notice and repeated diagnostics.
-            attach_message(do_lang_tempcode('ADMIN_DIAGNOSTIC_NOTICE'), 'warn');
-            attach_message(do_lang_tempcode($code, $param1, $param2), 'warn');
+            attach_message(do_lang_tempcode('ADMIN_DIAGNOSTIC_NOTICE'), 'warn', false, true);
+            attach_message(do_lang_tempcode($code, $param1, $param2), 'warn', false, true);
         }
     } finally {
         $busy = false;

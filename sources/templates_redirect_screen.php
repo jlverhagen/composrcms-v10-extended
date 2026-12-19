@@ -40,6 +40,9 @@ function _redirect_screen($title, $url, $text = null, $intermediary_hop = false,
     $special_page_type = get_param_string('special_page_type', 'view');
 
     foreach ($ATTACHED_MESSAGES_RAW as $message) {
+        if (!empty($message['request_only'])) {
+            continue; // The effective member may change on redirect.
+        }
         $_message = is_object($message[0]) ? $message[0]->evaluate() : escape_html($message[0]);
         if (($_message != '') && ($_message != do_lang('_REDIRECTING')) && (strpos($_message, 'cancel_sw_warn') === false)) {
             $GLOBALS['SITE_DB']->query_insert('messages_to_render', array(
