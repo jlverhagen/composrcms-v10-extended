@@ -60,7 +60,7 @@ class Hook_health_check_domains extends Hook_Health_Check
             $domains = $this->get_domains();
 
             foreach ($domains as $domain) {
-                $this->assert_true(@checkdnsrr($domain, 'A'), 'DNS does not seem to be set up properly for [tt]' . $domain . '[/tt]');
+                $this->assert_true(@checkdnsrr($domain, 'A') || @checkdnsrr($domain, 'AAAA'), 'DNS does not seem to be set up properly for [tt]' . $domain . '[/tt]');
             }
         } else {
             $this->state_check_skipped('PHP checkdnsrr function not available');
@@ -85,6 +85,10 @@ class Hook_health_check_domains extends Hook_Health_Check
             return;
         }
 
+        if (!defined('EXTENDED_HEALTH_WHOIS') || EXTENDED_HEALTH_WHOIS !== true) {
+            $this->state_check_manual('Confirm domain expiry and renewal with your registrar. WHOIS checks are opt-in.');
+            return;
+        }
         if ((php_function_allowed('shell_exec')) && (php_function_allowed('escapeshellarg'))) {
             $domains = $this->get_domains();
 
@@ -108,10 +112,10 @@ class Hook_health_check_domains extends Hook_Health_Check
                 }
 
                 $matches = array();
-                if (preg_match('#(Expiry date|Expiration date|Expiration):\s*([^\s]*)#im', $data, $matches) != 0) {
+                if (preg_match('#(Registry Expiry Date|Expiry date|Expiration date|Expiration):\s*([^\s]+)#im', $data, $matches) != 0) {
                     $expiry = strtotime($matches[2]);
                     if ($expiry > 0) {
-                        $this->assert_true($expiry > time() - 60 * 60 * 24 * 7, 'Domain name [tt]' . $domain . '[/tt] seems to be expiring within a week or already expired');
+                        $this->assert_true($expiry > time() + 60 * 60 * 24 * 7, 'Domain name [tt]' . $domain . '[/tt] seems to be expiring within a week or already expired');
                     } else {
                         $this->state_check_skipped('Error reading expiry date for ' . $domain);
                     }

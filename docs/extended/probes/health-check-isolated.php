@@ -41,4 +41,20 @@ foreach(array(array(),array('last_cron_started'=>'1799999990','last_cron_finishe
 reset_fixture();$r=(new Hook_health_check_install_environment())->run(array('Installation environment \\ PCRE settings'),CHECK_CONTEXT__TEST_SITE);ck(count($r[1]['PCRE settings'])===2,'native PCRE');
 $configs=0;foreach(glob($root.'/sources_custom/hooks/systems/config/hc_*.php') as $f){load_source('sources_custom/hooks/systems/config/'.basename($f));$class=__NAMESPACE__.'\\Hook_config_'.basename($f,'.php');$o=new $class();$d=$o->get_details();ck(is_array($d)&&$d['addon']==='health_check','config metadata');++$configs;}
 ck(isset((new Hook_notification_health_check())->list_handled_codes()['health_check']),'notification code');ck(count((new Hook_page_groupings_health_check())->run())===1,'navigation');
+function float_format($value) { return strval($value); }
+foreach (array(
+    array('Hanging processes', '  1-02:03:04 php-fpm', HEALTH_CHECK__FAIL),
+    array('Hanging processes', '  00:23 php-fpm', HEALTH_CHECK__PASS),
+    array('Hanging processes', 'unparseable', HEALTH_CHECK__SKIP),
+    array('Server uptime', 'load average: 1.20, 0.50, 0.75', HEALTH_CHECK__PASS),
+    array('Server uptime', 'load averages: 12.00 13.00 14.00', HEALTH_CHECK__FAIL),
+    array('RAM', "total used free shared buff/cache available\nMem: 900000 600000 5000 0 295000 250000", HEALTH_CHECK__PASS),
+) as list($section, $output, $expected)) {
+    reset_fixture();
+    $GLOBALS['opts'] += array('hc_processes_to_monitor'=>'php-fpm', 'hc_process_hang_threshold'=>'60', 'hc_uptime_threshold'=>'4');
+    $GLOBALS['allowed'] = array('shell_exec');
+    $GLOBALS['shell'] = $output;
+    $r = (new Hook_health_check_performance_server())->run(array('Server performance \\ ' . $section), CHECK_CONTEXT__TEST_SITE);
+    ck($r[1][$section][0][0] === $expected, $section . ' parsing');
+}
 echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'cases'=>$cases,'category_count'=>count($hooks),'section_count'=>$sections,'config_count'=>$configs,'diagnostics'=>array(),'limits'=>'Exact source in fixture namespace: all category declarations/section discovery and empty-selection routes, selected engine/admin/cron/helper/RAM/PHP/PCRE bodies. Not all check bodies. Named CMS/clock/shell/HTTP/notification/UI adapters; no live scans, shell commands, network, messages, repairs, accounts, native CMS/SQL/Tempcode/install/FPM/browser or full security acceptance.'))."\n";

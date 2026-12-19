@@ -56,11 +56,11 @@ class Hook_health_check_security extends Hook_Health_Check
             return;
         }
 
-        if ($use_test_data_for_pass === null) {
-            $key = get_option('hc_google_safe_browsing_api_key');
-        } else {
-            $key = 'AIzaSyBJyvgYzg-moqMRBZwhiivNxhYvafqMWas';
+        if ($use_test_data_for_pass !== null || !defined('EXTENDED_HEALTH_SAFE_BROWSING') || EXTENDED_HEALTH_SAFE_BROWSING !== true) {
+            $this->state_check_skipped('External URL submission requires explicit Safe Browsing opt-in.');
+            return;
         }
+        $key = get_option('hc_google_safe_browsing_api_key');
         if ($key == '') {
             $this->state_check_skipped('Google Safe Browsing API key not configured');
             return;
@@ -68,27 +68,20 @@ class Hook_health_check_security extends Hook_Health_Check
 
         require_code('json');
 
-        if ($use_test_data_for_pass === null) {
-            if ($this->is_localhost_domain()) {
-                $this->state_check_skipped('Could not scan for Malware on local domain');
-                return;
+        if ($this->is_localhost_domain()) {
+            $this->state_check_skipped('Safe Browsing does not apply to localhost.');
+            return;
+        }
+        $urls = array();
+        foreach ($this->process_urls_into_page_links() as $page_link) {
+            $public = page_link_to_url($page_link);
+            if (is_string($public) && str_starts_with($public, rtrim(get_base_url(), '/') . '/') && strpbrk($public, '?#') === false) {
+                $urls[] = array('url' => $public);
             }
-
-            $page_links = $this->process_urls_into_page_links();
-
-            $urls = array();
-            foreach ($page_links as $page_link) {
-                $_url = page_link_to_url($page_link);
-                if (!empty($_url)) {
-                    $urls[] = array('url' => $_url);
-                }
-            }
-        } else {
-            if ($use_test_data_for_pass) {
-                $urls = array(array('url' => 'http://example.com'));
-            } else {
-                $urls = array(array('url' => 'http://www23.omrtw.com'));
-            }
+        }
+        if (empty($urls)) {
+            $this->state_check_skipped('No eligible local URLs without query strings or fragments.');
+            return;
         }
 
         $url = 'https://safebrowsing.googleapis.com/v4/threatMatches:find?key=' . urlencode(trim($key));
@@ -118,23 +111,18 @@ class Hook_health_check_security extends Hook_Health_Check
             }
         }
 
-        $this->assert_true(!in_array($GLOBALS['HTTP_MESSAGE'], array('401', '403')), 'Error with our Google Safe Browsing API key (' . $GLOBALS['HTTP_MESSAGE'] . ')');
-        $this->assert_true(!in_array($GLOBALS['HTTP_MESSAGE'], array('400', '501', '503', '504')), 'Internal error with our Google Safe Browsing check (' . $GLOBALS['HTTP_MESSAGE'] . '); only works on pages that have been indexed by Google');
-
-        $ok = in_array($GLOBALS['HTTP_MESSAGE'], array('200'));
-        if ($ok) {
-            $result = json_decode($_result, true);
-
-            if (empty($result['matches'])) {
-                $this->assert_true(true, 'Malware advisory provided by [url="Google"]https://developers.google.com/safe-browsing/v3/advisory[/url]');
-            } else {
-                foreach ($result['matches'] as $match) {
-                    $this->assert_true(false, 'Malware advisory provided by [url="Google"]https://developers.google.com/safe-browsing/v3/advisory[/url], ' . json_encode($match));
-                }
-            }
-        } else {
-            $this->state_check_skipped('Failed calling Google Safe Browsing API');
+        $status = strval($GLOBALS['HTTP_MESSAGE'] ?? '');
+        if (in_array($status, array('401', '403'), true)) {
+            $this->assert_true(false, 'Safe Browsing rejected the configured credentials.');
+            return;
         }
+        $result = is_string($_result) ? json_decode($_result) : null;
+        if ($status !== '200' || !is_object($result) || (array_diff(array_keys(get_object_vars($result)), array('matches')) !== array()) ||
+            (property_exists($result, 'matches') && !is_array($result->matches))) {
+            $this->state_check_skipped('Safe Browsing response unavailable or unrecognized.');
+            return;
+        }
+        $this->assert_true(empty($result->matches), 'Safe Browsing reported a match. Review in the provider console.');
     }
 
     /**

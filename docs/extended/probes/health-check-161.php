@@ -50,7 +50,8 @@ function check161($ok, $label) {
 }
 foreach (array('sources/version2', 'sources_custom/health_check', 'sources_custom/extended_addon_browser',
     'sources_custom/extended_addon_download', 'sources_custom/hooks/systems/health_checks/upkeep',
-    'sources_custom/hooks/systems/health_checks/network', 'sources_custom/hooks/systems/health_checks/email') as $file) {
+    'sources_custom/hooks/systems/health_checks/network', 'sources_custom/hooks/systems/health_checks/email',
+    'sources_custom/hooks/systems/health_checks/security', 'sources_custom/hooks/systems/health_checks/security_ssl') as $file) {
     require $root . '/' . $file . '.php';
 }
 init__health_check();
@@ -72,9 +73,15 @@ $FORUM_DRIVER = new class {
     public function mrow_lastvisit($row) { return $row; }
 };
 check161(array_column(section161('Admin account staleness'), 0) === array('PASS','FAIL','MANUAL'), 'report only even in repair mode');
-$mail = new Hook_health_check_email();
-$mail->testEmailOperation(CHECK_CONTEXT__LIVE_SITE, true, true);
-check161(!defined('EXTENDED_HEALTH_MAIL_TEST'), 'default mailbox check stops before IMAP or mail');
+foreach (array(
+    array(new Hook_health_check_email(), 'E-mail', 'E-mail operation (slow)', 'SKIP'),
+    array(new Hook_health_check_email(), 'E-mail', 'SMTP blacklisting', 'MANUAL'),
+    array(new Hook_health_check_security(), 'Security', 'Malware', 'SKIP'),
+    array(new Hook_health_check_security_ssl(), 'SSL', 'SSL correctness', 'MANUAL'),
+) as [$obj, $category, $section, $expected]) {
+    $rows = $obj->run(array($category . ' \\ ' . $section), CHECK_CONTEXT__LIVE_SITE, true, true);
+    check161($rows[1][$section][0][0] === $expected, $section . ' offline');
+}
 $network = (new Hook_health_check_network())->run(null, CHECK_CONTEXT__LIVE_SITE)[1];
 check161(count($network) === 4, 'retained network selections');
 foreach ($network as $rows) {
