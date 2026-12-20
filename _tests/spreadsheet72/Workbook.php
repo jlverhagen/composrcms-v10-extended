@@ -162,7 +162,7 @@ final class Workbook
      */
     public static function read(string $path, callable $emit): void
     {
-        self::check(stream_is_local($path) && !str_contains($path, '://') && is_file($path) && filesize($path) <= self::TOTAL, 'Expected bounded local file');
+        self::check(!str_contains($path, '://') && stream_is_local($path) && is_file($path) && filesize($path) <= self::TOTAL, 'Expected bounded local file');
         $zip = new ZipArchive();
         self::check($zip->open($path, ZipArchive::RDONLY | ZipArchive::CHECKCONS) === true, 'Invalid ZIP');
         try {
@@ -199,7 +199,7 @@ final class Workbook
                     });
             }
             $row = [];
-            $number = $size = $cells = 0;
+            $number = $size = $cells = $expanded = 0;
             $type = null;
             $data = false;
             $seenValue = false;
@@ -235,13 +235,13 @@ final class Workbook
                         self::check(in_array($tag, [$main . 'r', $main . 'rPr'], true) || in_array($main . 'rPr', $stack, true), 'Unsupported cell markup or formula');
                     }
                 }, $add,
-                static function ($tag) use ($main, &$row, &$number, &$type, &$size, &$value, $count, $strings, $index, $emit) {
+                static function ($tag) use ($main, &$row, &$number, &$type, &$size, &$value, &$expanded, $count, $strings, $index, $emit) {
                     if ($tag === $main . 'c') {
                         if ($type === 's') {
                             $i = (int)$value;
                             self::check((string)$i === $value && $i >= 0 && $i < $count && fseek($index, $i * 8) === 0, 'Invalid shared index');
                             $entry = fread($index, 8);
-                            self::check(strlen($entry) === 8, 'Short index read');
+                            self::check($entry !== false && strlen($entry) === 8, 'Short index read');
                             [$offset, $length] = array_values(unpack('N2', $entry));
                             self::check(fseek($strings, $offset) === 0, 'String seek failed');
                             $value = $length ? fread($strings, $length) : '';
@@ -252,7 +252,8 @@ final class Workbook
                             self::check($value === '' || is_numeric($value), 'Invalid numeric value');
                         }
                         $size += strlen($value);
-                        self::check($size <= self::ROW_BYTES, 'Expanded row limit');
+                        $expanded += strlen($value);
+                        self::check($size <= self::ROW_BYTES && $expanded <= self::TOTAL, 'Expanded text limit');
                         $row[] = $value;
                         $type = null;
                     } elseif ($tag === $main . 'row') {
