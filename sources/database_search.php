@@ -1173,6 +1173,11 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
                 $meta_join = 'm.meta_for_id=' . db_function('CONCAT', array('r.the_zone', '\':\'', 'r.the_page'));
             } else {
                 $meta_join = 'm.meta_for_id=' . db_cast('r.' . $meta_id_field, 'CHAR');
+                // Let MySQL look up News by primary key after the translated FULLTEXT match.
+                // Keep the text comparison too, so non-canonical IDs cannot match by coercion.
+                if ($news_search && multi_lang_content() && (strpos(get_db_type(), 'mysql') !== false) && (strpos($keywords_where, 'MATCH (') === 0)) {
+                    $meta_join = 'r.id=CAST(m.meta_for_id AS UNSIGNED) AND ' . $meta_join;
+                }
             }
             $extra_join = '';
             if (multi_lang_content()) {
