@@ -30,6 +30,10 @@ final class MemberSelectionTest
             throw new \RuntimeException('Fixture count');
         }
 
+        // Overlapping memberships exercise the per-member lookup at 500+ validated links.
+        $db->query("INSERT INTO {$p}f_group_members SELECT 7000+seq,10,1 FROM seq_1_to_200");
+        $db->query("INSERT INTO {$p}f_group_members SELECT 7000+seq,11,1 FROM seq_1_to_400");
+
         $job = new \Hook_task_download_member_csv();
         $counts = [];
         $all = range(1, 403);
@@ -44,6 +48,11 @@ final class MemberSelectionTest
             [true, [9], 'ID', []],
             [false, [], 'Username', array_reverse($all)],
             [true, [], 'Username', array_reverse($allowed)],
+            [false, [10], 'ID', range(1, 200)],
+            [true, [11], 'ID', range(1, 399, 2)],
+            [false, [11], 'ID', range(1, 400)],
+            [false, [10, 11], 'ID', range(1, 400)],
+            [true, [7, 10, 11], 'ID', range(1, 399, 2)],
         ] as [$allow, $groups, $sort, $indices]) {
             $expected = [['ID', 'Username']];
             foreach ($indices as $n) {
