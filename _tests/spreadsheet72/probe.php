@@ -15,12 +15,14 @@ function probe72(int $rows = 1000): array
 {
     $file = tmpfile();
     $path = stream_get_meta_data($file)['uri'];
-    $sample = [['Name', 'Value', 'Notes'], ['café Ω 🚀', '000123', " <&>\r\n "], ['=1+2', '+3', '@text'], ['', '', '']];
+    $sample = [['Name', 'Value', 'Notes'], ['café Ω 🚀', '000123', " <&>\r\n "], ['=1+2', '+3', '@text'], ['', '', ''], [], [''], ['a', '', 'b', ''], array_fill(0, 256, 'col')];
     Workbook::write($sample, $file);
     fflush($file);
-    $read = static function ($path) {
+    $emitted = 0;
+    $read = static function ($path) use (&$emitted) {
         $values = [];
-        Workbook::read($path, static function ($i, $row) use (&$values) {
+        Workbook::read($path, static function ($i, $row) use (&$values, &$emitted) {
+            ++$emitted;
             $values[$i] = $row;
         });
         return $values;
@@ -66,7 +68,10 @@ function probe72(int $rows = 1000): array
         }
     };
     check72($test([]) === [2 => ['', 'one Ω', '42', '1']], 'shared, rich and sparse');
+    $late = str_replace('</sheetData>', '<row r="3"><c r="A3" t="s"><v>9</v></c></row></sheetData>', $part);
     $bad = [
+        [$sheet => $late],
+        [$sheet => str_replace('</sheetData>', '<row r="3"><c r="A3"><f>2+2</f></c></row></sheetData>', $part)],
         [$sheet => substr($part, 0, -5)],
         [$sheet => str_replace('B2', 'B3', $part)],
         [$sheet => str_replace('B2', 'ZZ2', $part)],
@@ -83,9 +88,11 @@ function probe72(int $rows = 1000): array
         [$rels => str_replace('Target=', 'TargetMode="External" Target=', $parts[$rels])],
     ];
     foreach ($bad as $i => $change) {
+        $emitted = 0;
         try {
             $test($change);
         } catch (RuntimeException $e) {
+            check72($emitted === 0, 'callback before workbook acceptance ' . $i);
             if (!str_starts_with($e->getMessage(), 'Check failed:')) {
                 continue;
             }
