@@ -16,6 +16,36 @@ final class MemberExport
         Workbook::write(self::records($csv), $output);
     }
 
+    /**
+     * Build a complete response before any headers or bytes are sent.
+     * Call only after authorizing the underlying export. Caller closes the stream.
+     * @return array{0: resource, 1: array<string, string>}
+     */
+    public static function prepareDownload($csv): array
+    {
+        $out = tmpfile();
+        if ($out === false) {
+            throw new \RuntimeException('Download spool unavailable');
+        }
+        try {
+            self::convert($csv, $out);
+            $size = ftell($out);
+            if (!$size || !fflush($out) || fstat($out)['size'] !== $size || !rewind($out)) {
+                throw new \RuntimeException('Incomplete download spool');
+            }
+            return [$out, [
+                'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                'Content-Disposition' => 'attachment; filename="members-' . date('Y-m-d') . '.xlsx"',
+                'Content-Length' => (string)$size,
+                'Cache-Control' => 'private, no-store',
+                'X-Content-Type-Options' => 'nosniff',
+            ]];
+        } catch (\Throwable $e) {
+            fclose($out);
+            throw $e;
+        }
+    }
+
     private static function records($csv): \Generator
     {
         $width = null;
