@@ -42,7 +42,11 @@ class Module_admin_sheet72
                     . ' <a href="?page=admin_sheet72">Check downloads</a>');
             }
             if ($action === 'now' || $action === 'collect') {
-                Hook_task_sheet72::download($owner, $action === 'now' ? null : post_param_integer('job'), $optIn);
+                try {
+                    Hook_task_sheet72::download($owner, $action === 'now' ? null : post_param_integer('job'), $optIn);
+                } catch (OverflowException $e) {
+                    return make_string_tempcode('This workbook exceeds the private 1 MiB download limit.');
+                }
             }
             return make_string_tempcode('Workbook unavailable');
         }
@@ -55,7 +59,14 @@ class Module_admin_sheet72
             . '<button name="sheet_action" value="queue">Queue XLSX</button></form>';
         foreach ($db->query_select('sheet72_jobs', ['id', 'state', 'expires_at'], ['owner_id' => $owner], ' ORDER BY id DESC', 10) as $row) {
             $id = strval($row['id']);
-            $html .= '<p>Job #' . $id . ' ' . escape_html($row['state']) . '</p>';
+            $state = $row['state'];
+            if ($state === 'ready' && $row['expires_at'] <= time()) {
+                $state = 'expired';
+            }
+            if ($state === 'too_large') {
+                $state = 'exceeds the private 1 MiB download limit';
+            }
+            $html .= '<p>Job #' . $id . ' ' . escape_html($state) . '</p>';
             if ($row['state'] === 'ready' && $row['expires_at'] > time()) {
                 $html .= '<form method="post"><input type="hidden" name="csrf_token" value="' . $token . '" />'
                     . '<input type="hidden" name="job" value="' . $id . '" />'
