@@ -83,4 +83,16 @@ Use a bounded, single scheduler with an exclusive lock on the test database. Run
 - On each PHP 8.2 through 8.5 pool, submit four simultaneous immediate requests, four concurrent queue requests and four concurrent collections. Alternate newsletter-only and all-member selections. Verify distinct job IDs, header lengths, ZIP integrity and exact worksheet IDs. The scheduler processes queued jobs sequentially within a tick.
 - Verify expiry leaves valid results intact. Advance synthetic deadlines in batches, execute idle cleanup twice per pool, compare metadata and payload lengths, and compare pre-run and final temporary-file inventories.
 
-Before distribution, cover simultaneous schedulers, mid-request revocation, failure recovery, large exports, real login, normal site scheduling and packaged lifecycle. The pilot remains excluded from distribution.
+### Competing schedulers and recovery
+
+PilotScheduler::tick is a private MariaDB test wrapper. Use only on the isolated socket-only fixture, with no other task dispatcher and a nonpersistent connection. The wrapper takes a nonblocking, connection-owned lock named pilot72. A live holder causes busy. An unlocked non-pilot or notification-enabled task causes unrelated. After the previous owner disconnects the next tick resumes locked sheet72 tasks with notifications disabled. It invokes Core's tasks hook followed by independent expiry. The existing task's waiting-state check preserves completed workbooks during replay.
+
+All dispatchers must share this lock. Core's ordinary cron and tasks.php entry points do not acquire it. Never run this recovery wrapper alongside them or in a shared queue. It assumes the private fixture's single lock domain, no competing writers outside that domain and a stable database connection. An abandoned claim is retried on the next tick. There is no retry budget or poison-job quarantine.
+
+On each PHP 8.2 through 8.5 pool, queue one pilot export. Retain the serialized arguments privately for one replay only. Use a separate database connection to hold the same lock and claim the row. Release four synchronized scheduler requests. All must report busy without publishing. Disconnect the holder with the claim still set. Repeat with four requests. Require exactly one processed=1 and no remaining pilot task. Verify the collected workbook, then simulate a lost acknowledgement with the same arguments in a locked pilot queue row. Repeat the race and check byte-for-byte payload and expiry equality. Expire the synthetic result and verify idle cleanup.
+
+### Workbook boundaries
+
+Load Workbook, the pilot task and LimitTest.php in a guarded fixture request. Invoke Extended\\Spreadsheet72\\LimitTest::run(). An input exception after 10,000 rows must leave the destination empty. Reuse that handle to round-trip 100,000 two-column rows and compare every value. Reject 100,001 rows without partial output. The pilot delivery limit is separate from workbook validity. A complete 1,477,738-byte workbook exceeded the 1 MiB pilot cap. Synthetic spools exercise 1 MiB minus one, the exact cap, one byte over and a short read.
+
+These tests cover abandoned queue state, acknowledgement replay and an input exception. They do not simulate an OS-level crash during disk writes. Before distribution, cover full browser login, production scheduling, mid-request revocation, crash recovery, sustained large exports and packaged lifecycle. The pilot remains excluded from distribution.
