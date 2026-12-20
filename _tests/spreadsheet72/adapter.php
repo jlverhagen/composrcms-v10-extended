@@ -14,12 +14,30 @@ $cases = [
     ["\"ID\",\"Username\"\n", [['ID', 'Username']]],
     ["\"a\",\"b\"\n\"x,\"\"y\"\"\",\"end\\\"\n", [['a', 'b'], ['x,"y"', 'end\\']]],
     ["\"a\",\"b\"\n\"missing\"\n", null],
+    ["\"a\",\"b\"\n\"one\",\"two\"\n\"missing\"\n", null],
     ["", null],
 ];
 foreach ($cases as $key => [$csv, $expected]) {
     $in = tmpfile();
     $out = tmpfile();
     fwrite($in, $csv);
+    rewind($in);
+    try {
+        [$response, $headers] = MemberExport::prepareDownload($in);
+        if ($expected === null || ftell($response) !== 0 ||
+            $headers['Content-Length'] !== (string)fstat($response)['size'] ||
+            $headers['Content-Type'] !== 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' ||
+            !preg_match('/^attachment; filename="members-\d{4}-\d{2}-\d{2}\.xlsx"$/D', $headers['Content-Disposition']) ||
+            $headers['Cache-Control'] !== 'private, no-store' || $headers['X-Content-Type-Options'] !== 'nosniff' ||
+            fread($response, 4) !== "PK\x03\x04") {
+            throw new LogicException('Unexpected download response');
+        }
+        fclose($response);
+    } catch (RuntimeException $error) {
+        if ($expected !== null) {
+            throw $error;
+        }
+    }
     rewind($in);
     try {
         MemberExport::convert($in, $out);
