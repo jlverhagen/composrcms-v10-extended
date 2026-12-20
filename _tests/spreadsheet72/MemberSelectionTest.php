@@ -1,0 +1,85 @@
+<?php
+namespace Extended\Spreadsheet72;
+
+/**
+ * Invoke only from an isolated, English-language CMS test bootstrap.
+ * Use a fresh nonpersistent MariaDB connection with the sequence engine.
+ * Temporary tables shadow the forum tables for the rest of this request.
+ */
+final class MemberSelectionTest
+{
+    public static function run(string $privateDataDir, string $engine): array
+    {
+        $db = $GLOBALS['FORUM_DB'];
+        if (!in_array($engine, ['MyISAM', 'InnoDB'], true)
+            || $privateDataDir === '' || $db->query_value_if_there('SELECT @@datadir') !== $privateDataDir
+            || !$db->query_value_if_there('SELECT @@skip_networking') || get_option('site_closed') !== '1'
+            || addon_installed('excel_support') || !is_guest(1)) {
+            throw new \RuntimeException('Expected isolated fixture');
+        }
+        $p = $db->get_table_prefix();
+        $db->query("CREATE TEMPORARY TABLE {$p}f_members (PRIMARY KEY (id)) ENGINE=$engine AS
+            SELECT 7000+seq AS id, CONCAT('Test',LPAD(404-seq,4,'0')) AS m_username,
+                IF(seq%4=0,7,8) AS m_primary_group, seq%2 AS m_allow_emails_from_staff, 1-seq%2 AS m_allow_emails
+            FROM seq_1_to_403 UNION ALL SELECT 1,'Guest',7,1,0");
+        $db->query("CREATE TEMPORARY TABLE {$p}f_member_custom_fields (mf_member_id int PRIMARY KEY) ENGINE=$engine");
+        $db->query("CREATE TEMPORARY TABLE {$p}f_group_members ENGINE=$engine AS
+            SELECT 7001 AS gm_member_id,7 AS gm_group_id,1 AS gm_validated
+            UNION ALL SELECT 7002,7,0 UNION ALL SELECT 7004,7,1");
+        if ((int)$db->query_value_if_there("SELECT COUNT(*) FROM {$p}f_members") !== 404) {
+            throw new \RuntimeException('Fixture count');
+        }
+
+        $job = new \Hook_task_download_member_csv();
+        $counts = [];
+        $all = range(1, 403);
+        $allowed = range(1, 403, 2);
+        $group = array_merge([1], range(4, 400, 4));
+        foreach ([
+            [false, [], 'ID', $all],
+            [true, [], 'ID', $allowed],
+            [false, ['7'], 'ID', $group],
+            [true, [7], 'ID', [1]],
+            [false, [7, 8], 'ID', $all],
+            [true, [9], 'ID', []],
+            [false, [], 'Username', array_reverse($all)],
+            [true, [], 'Username', array_reverse($allowed)],
+        ] as [$allow, $groups, $sort, $indices]) {
+            $expected = [['ID', 'Username']];
+            foreach ($indices as $n) {
+                $expected[] = [(string)(7000 + $n), sprintf('Test%04d', 404 - $n)];
+            }
+            $fields = $sort === 'Username' ? ['ID'] : ['ID', 'Username'];
+            [, $path] = $job->run($allow, 'csv', '', $fields, $groups, $sort)[1];
+            $csv = fopen($path, 'rb');
+            try {
+                foreach ($expected as $i => $row) {
+                    if (fgetcsv($csv, escape: '') !== $row) {
+                        throw new \RuntimeException('CSV case ' . count($counts) . ' at ' . $i);
+                    }
+                }
+                if (fgetcsv($csv, escape: '') !== false || !feof($csv) || !rewind($csv)) {
+                    throw new \RuntimeException('Unexpected CSV length');
+                }
+                [$stream] = MemberExport::prepareDownload($csv);
+            } finally {
+                fclose($csv);
+            }
+            try {
+                $seen = 0;
+                Workbook::read(stream_get_meta_data($stream)['uri'], static function (int $number, array $row) use (&$seen, $expected) {
+                    if ($number !== $seen + 1 || ($expected[$seen++] ?? null) !== $row) {
+                        throw new \RuntimeException('XLSX row ' . $number);
+                    }
+                });
+                if ($seen !== count($expected)) {
+                    throw new \RuntimeException('Incomplete workbook');
+                }
+                $counts[] = $seen - 1;
+            } finally {
+                fclose($stream);
+            }
+        }
+        return $counts;
+    }
+}
