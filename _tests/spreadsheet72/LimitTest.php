@@ -23,10 +23,21 @@ final class LimitTest
         throw new \RuntimeException('Expected rejection ' . $expected);
     }
 
+    // Simulate an upstream cursor failing while the sheet is being written.
+    private static function interrupted(): \Generator
+    {
+        yield from self::rows(10000);
+        throw new \RuntimeException('Input interrupted');
+    }
+
     public static function run(): array
     {
         $file = tmpfile();
         try {
+            self::rejects(fn() => Workbook::write(self::interrupted(), $file), 'Input interrupted');
+            if (ftell($file) !== 0 || fstat($file)['size'] !== 0) {
+                throw new \RuntimeException('Interrupted output published');
+            }
             Workbook::write(self::rows(100000), $file);
             $size = ftell($file);
             rewind($file);
