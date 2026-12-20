@@ -57,8 +57,11 @@ class Hook_task_sheet72
     public static function readSpool($file): string
     {
         $size = fstat($file)['size'];
-        if ($size < 1 || $size > 1048576) {
-            throw new RuntimeException('Pilot size limit');
+        if ($size < 1) {
+            throw new RuntimeException('Empty workbook');
+        }
+        if ($size > 1048576) {
+            throw new OverflowException('Pilot size limit');
         }
         $bytes = stream_get_contents($file);
         if ($bytes === false || strlen($bytes) !== $size) {
@@ -98,6 +101,8 @@ class Hook_task_sheet72
             if ($bytes !== null && self::allowed($owner)) {
                 $update = ['state' => 'ready', 'payload' => base64_encode($bytes), 'expires_at' => time() + 600];
             }
+        } catch (OverflowException $e) {
+            $update = ['state' => 'too_large'];
         } catch (Throwable $e) {
             $update = ['state' => 'failed'];
         }
