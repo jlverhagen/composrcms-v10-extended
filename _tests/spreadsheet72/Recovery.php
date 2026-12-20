@@ -73,27 +73,132 @@ final class Recovery
                 self::index($db, 'owner_jobs', ['owner_id', 'id']);
                 self::index($db, 'expiry', ['job_state', 'expires_at']);
             }
-            if ($from === 0 && $pending !== null) {
-                // Extraction left a registry hook. Core now takes its upgrade path,
-                // even if the interrupted install never registered the addon.
-                $addon = ['addon_name' => 'sheet72_pack'];
-                if (!$db->query_select('addons', ['addon_name'], $addon)) {
-                    self::ensure(!$db->query_select('addons_files', ['filename'], $addon)
-                        && !$db->query_select('addons_dependencies', ['addon_name'], $addon));
-                    require_code('addons2');
-                    $info = read_addon_info('sheet72_pack');
-                    self::ensure(count($info['files']) === ($to === 1 ? 5 : 9));
-                    foreach ($info['files'] as $path) {
-                        self::ensure(is_file(get_file_base() . '/' . $path)
-                            && !$db->query_select('addons_files', ['filename'], ['filename' => $path]));
-                    }
-                    reinstall_addon_soft('sheet72_pack');
-                }
-            }
-            self::record($db, self::MIGRATION, null);
             return 'complete';
         });
         self::ensure($result === 'complete');
+    }
+
+    public static function finish(int $version, array $paths): void
+    {
+        $result = self::exclusive(function ($db) use ($version, $paths) {
+            $pending = self::marker($db, self::MIGRATION);
+            $addon = ['addon_name' => 'sheet72_pack'];
+            self::ensure($pending === null || in_array($pending, $version === 1 ? ['0-1'] : ['0-2', '1-2'], true));
+            self::ensure((int)$db->query_select_value_if_there('modules', 'module_version',
+                ['module_the_name' => 'admin_sheet72_pack']) === $version);
+            $info = read_addon_info('sheet72_pack');
+            sort($paths);
+            sort($info['files']);
+            self::ensure($info['files'] === $paths && count($paths) === ($version === 1 ? 5 : 9));
+            foreach ($paths as $path) {
+                self::ensure(is_file(get_file_base() . '/' . $path));
+                foreach ($db->query_select('addons_files', ['addon_name'], ['filename' => $path]) as $owner) {
+                    self::ensure($owner['addon_name'] === 'sheet72_pack');
+                }
+            }
+            if (!$db->query_select('addons', ['addon_name'], $addon)) {
+                // A registry file alone makes Core try an upgrade on fresh retry.
+                self::ensure($pending === '0-' . $version
+                    && !$db->query_select('addons_files', ['filename'], $addon)
+                    && !$db->query_select('addons_dependencies', ['addon_name'], $addon));
+                reinstall_addon_soft('sheet72_pack');
+            }
+            $registered = array_column($db->query_select('addons_files', ['filename'], $addon), 'filename');
+            sort($registered);
+            self::ensure($registered === $paths);
+            if ($pending !== null) {
+                self::record($db, self::MIGRATION, null);
+            }
+            return 'complete';
+        });
+        self::ensure($result === 'complete');
+    }
+
+    private const BRIDGE = 'sheet72_pack_bridge';
+
+    /** The job is the durable request. A crash before queue insertion loses no filter. */
+    public static function enqueue(int $owner, bool $optIn): int
+    {
+        self::ensure(\Hook_task_sheet72_pack::allowed($owner));
+        $db = $GLOBALS['SITE_DB'];
+        self::ensure(self::marker($db, self::MIGRATION) === null);
+        return $db->query_insert(self::JOBS, [
+            'owner_id' => $owner, 'job_state' => $optIn ? 'queued_in' : 'queued_all',
+            'job_payload' => '', 'expires_at' => 0,
+        ], true);
+    }
+
+    /** One job per dedicated Core cron_bridge request. Core switches member context. */
+    private static function bridge($db): string
+    {
+        if (get_param_string('limit_hook', '') !== 'sheet72_pack' || get_param_integer('force', 0) !== 0) {
+            return 'disabled';
+        }
+        $marker = self::marker($db, self::BRIDGE);
+        if ($marker === null) {
+            $jobs = $db->query_select(self::JOBS, ['id', 'owner_id', 'job_state'], null,
+                "WHERE job_state IN ('queued_in','queued_all') ORDER BY id", 1);
+            if (!$jobs) {
+                return 'idle';
+            }
+            $id = (int)$jobs[0]['id'];
+            $owner = (int)$jobs[0]['owner_id'];
+            $optIn = $jobs[0]['job_state'] === 'queued_in';
+            $tries = 0;
+            $ref = bin2hex(random_bytes(16));
+        } else {
+            self::ensure((bool)preg_match('/^([1-9]\d*):([1-9]\d*):([01]):([0-3]):([a-f0-9]{32})$/D', $marker, $m));
+            $id = (int)$m[1];
+            $owner = (int)$m[2];
+            $optIn = $m[3] === '1';
+            $tries = (int)$m[4];
+            $ref = $m[5];
+        }
+        $job = ['id' => $id, 'owner_id' => $owner];
+        $state = $db->query_select_value_if_there(self::JOBS, 'job_state', $job);
+        $expected = $optIn ? 'queued_in' : 'queued_all';
+        $key = ['t_hook' => 'sheet72_pack', 't_title' => 'Spreadsheet export #' . $id];
+        $args = serialize([$owner, $id, $optIn]);
+        $rows = $db->query_select('task_queue', ['*'], $key, '', 2);
+        if ($rows) {
+            $row = $rows[0];
+            if (count($rows) !== 1 || $marker === null || $row['t_args'] !== $args
+                || (int)$row['t_member_id'] !== $owner || $row['t_secure_ref'] !== $ref
+                || (int)$row['t_locked'] !== 1 || (int)$row['t_send_notification'] !== 0
+                || $row['t_hook'] !== $key['t_hook'] || $row['t_title'] !== $key['t_title']) {
+                return 'changed';
+            }
+        }
+        if ($state !== $expected && !in_array($state, ['ready', 'denied', 'failed', 'too_large', 'expired'], true)) {
+            return 'changed';
+        }
+        if ($state !== $expected || $tries === 3) {
+            if ($state === $expected) {
+                $db->query_update(self::JOBS, ['job_state' => 'failed'], $job + ['job_state' => $expected]);
+            }
+            if ($rows) {
+                $db->query_delete('task_queue', $key + ['id' => $row['id'], 't_secure_ref' => $ref], '', 1);
+            }
+            self::record($db, self::BRIDGE, null);
+            return 'acknowledged';
+        }
+        $prefix = $id . ':' . $owner . ':' . (int)$optIn . ':';
+        if ($marker === null) {
+            self::record($db, self::BRIDGE, $prefix . '0:' . $ref);
+        }
+        if (!$rows) {
+            // Generic cron and direct dispatch both skip locked tasks.
+            $row = $key + ['t_args' => $args, 't_member_id' => $owner, 't_secure_ref' => $ref,
+                't_send_notification' => 0, 't_locked' => 1];
+            $row['id'] = $db->query_insert('task_queue', $row, true);
+        }
+        self::record($db, self::BRIDGE, $prefix . ($tries + 1) . ':' . $ref);
+        require_code('tasks');
+        require_code('files');
+        require_code('notifications');
+        execute_task_background($row);
+        self::record($db, self::BRIDGE, null);
+        return 'processed';
     }
 
     private static function table($db, string $table, array $fields, bool $create): void
@@ -154,12 +259,15 @@ final class Recovery
     /** Run one validated task per private tick. Never unlock unknown Core claims. */
     public static function tick(): string
     {
-        if (getenv('SHEET72_DISPATCH') !== 'exclusive') {
+        if (!in_array(getenv('SHEET72_DISPATCH'), ['exclusive', 'cron'], true)) {
             return 'disabled';
         }
         return self::exclusive(function ($db) {
             if (self::marker($db, self::MIGRATION) !== null) {
                 return 'migrating';
+            }
+            if (getenv('SHEET72_DISPATCH') === 'cron') {
+                return self::bridge($db);
             }
             $claim = self::marker($db, self::CLAIM);
             $where = ['t_hook' => 'sheet72_pack', 't_send_notification' => 0];
