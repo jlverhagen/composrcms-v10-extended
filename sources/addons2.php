@@ -808,6 +808,17 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
         }
     }
 
+    // Opt-in completion check after both module and file registration.
+    // Partial and files-only operations cannot certify a complete install.
+    if ($do_db && $do_files && is_null($files) && !empty($info['finalise_registration'])) {
+        $registry_name = 'hooks/systems/addon_registry/' . filter_naughty_harsh($addon);
+        if (in_array('sources_custom/' . $registry_name . '.php', $_files, true)) {
+            require_code($registry_name);
+            $registry_hook = object_factory('Hook_addon_registry_' . $addon);
+            $registry_hook->finalise_registration($_files);
+        }
+    }
+
     // Clear some caching
     require_code('caches3');
     erase_comcode_page_cache();
