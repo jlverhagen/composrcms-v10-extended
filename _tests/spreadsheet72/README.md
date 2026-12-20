@@ -71,4 +71,16 @@ Use the actual adminzone/index.php?page=admin_sheet72 route with a confirmed Cor
 3. Repeat after revoking the fixture grant between submission and processing. Expect denied with an empty payload. Check a previously opened form and collection of an existing ready result while revoked. Restore permission and repeat with actual loss of Admin Zone access. Restore and verify all fixture account fields.
 4. Confirm another owner's ready row is neither listed nor downloadable. Move a test result past expiry and verify collection fails. Confirm the original queue and background setting are preserved.
 
-The private pilot caps completed workbooks at 1 MiB and buffers them for ten-minute owner-only collection. Expiry blocks retrieval. It does not purge database payloads or temporary CSV files. The matrix used confirmed fixture sessions and direct FastCGI requests, with manual worker dispatch. Browser login, scheduler pickup, durable cleanup, mid-request revocation, concurrency, large exports and packaged deployment still need separate acceptance. No attachment or email is sent.
+The private pilot caps completed workbooks at 1 MiB and buffers them for ten-minute owner-only collection. Expiry blocks retrieval even before cleanup runs. No attachment or email is sent.
+
+### Storage and scheduling tests
+
+Place cron_sheet72.php in sources_custom/hooks/systems/cron as sheet72.php on the disposable installation. Run the expiry hook even when no export is queued. Cleanup defaults to preview. Only for approved synthetic cleanup, supply SHEET72_CLEANUP=apply in the private FastCGI environment. This removes the CSV returned by each new task invocation in a finally block and clears expired ready payloads when the expiry hook runs. Metadata stays available. No directory sweep is performed. Failures before Core returns a CSV path and abrupt process termination need separate recovery tests.
+
+Use a bounded, single scheduler with an exclusive lock on the test database. Run the Core tasks cron hook only with an isolated queue. It processes every unlocked job. Verify unrelated tasks are preserved and restore any private test lock in a finally block. Test automatic pickup separately from a full cron bridge run.
+
+- Chrome accepted immediate and queued downloads via an SSH loopback relay limited to synthetic forms. The relay held a confirmed fixture session and verified both response archives and worksheet IDs. Interactive login and direct browser cookie handling remain untested.
+- On each PHP 8.2 through 8.5 pool, submit four simultaneous immediate requests, four concurrent queue requests and four concurrent collections. Alternate newsletter-only and all-member selections. Verify distinct job IDs, header lengths, ZIP integrity and exact worksheet IDs. The scheduler processes queued jobs sequentially within a tick.
+- Verify expiry leaves valid results intact. Advance synthetic deadlines in batches, execute idle cleanup twice per pool, compare metadata and payload lengths, and compare pre-run and final temporary-file inventories.
+
+Before distribution, cover simultaneous schedulers, mid-request revocation, failure recovery, large exports, real login, normal site scheduling and packaged lifecycle. The pilot remains excluded from distribution.
