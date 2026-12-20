@@ -30,8 +30,12 @@ class Hook_task_sheet72
         require_lang('cns');
         $task = new Hook_task_download_member_csv();
         [, $path] = $task->run($optIn, 'csv', '', ['ID', 'Username'], [], 'ID')[1];
-        $input = fopen($path, 'rb');
+        $input = null;
         try {
+            $input = fopen($path, 'rb');
+            if (!$input) {
+                throw new RuntimeException('CSV unavailable');
+            }
             [$file] = \Extended\Spreadsheet72\MemberExport::prepareDownload($input);
             try {
                 $size = fstat($file)['size'];
@@ -47,8 +51,32 @@ class Hook_task_sheet72
                 fclose($file);
             }
         } finally {
-            fclose($input);
+            if (is_resource($input)) {
+                fclose($input);
+            }
+            // Only the unique temporary file returned by this invocation.
+            if (getenv('SHEET72_CLEANUP') === 'apply' && !unlink($path)) {
+                throw new RuntimeException('Temporary CSV cleanup failed');
+            }
         }
+    }
+
+    // Run from the isolated scheduler. Expired payloads become inaccessible
+    // independently of cleanup. Retain job metadata for the acceptance log.
+    public static function expire(): int
+    {
+        $db = $GLOBALS['SITE_DB'];
+        if (PHP_SAPI !== 'fpm-fcgi' || !getenv('SHEET72') || get_option('site_closed') !== '1'
+            || !$db->query_value_if_there('SELECT @@skip_networking')) {
+            throw new RuntimeException('Expected offline pilot');
+        }
+        $end = ' AND expires_at<=' . strval(time());
+        $where = ['state' => 'ready'];
+        $count = (int)$db->query_select_value('sheet72_jobs', 'COUNT(*)', $where, $end);
+        if ($count && getenv('SHEET72_CLEANUP') === 'apply') {
+            $db->query_update('sheet72_jobs', ['state' => 'expired', 'payload' => ''], $where, $end);
+        }
+        return $count;
     }
 
     public function run(int $owner, int $id, bool $optIn)
