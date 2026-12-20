@@ -72,11 +72,20 @@ class Hook_cleanup_mysql_optimise
             // Check/Repair
             $result = $static_ob->db_query('CHECK TABLE ' . $table . ' FAST', $db);
             $status_row = end($result);
-            if ($status_row['Msg_type'] != 'status') {
+            if (($status_row['Msg_type'] != 'status') || (!in_array($status_row['Msg_text'], array('OK', 'Table is already up to date')))) {
                 $out->attach(paragraph(do_lang_tempcode('TABLE_ERROR', escape_html($table), escape_html($status_row['Msg_type']), array(escape_html($status_row['Msg_text']))), 'dfsdgdsgfgd'));
+                // Check the physical table on the writer, including mixed installations.
+                $engines = $static_ob->db_query("SELECT TABLE_NAME AS cms_name, ENGINE AS cms_engine FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='" . db_escape_string($table) . "'", $db);
+                if ((count($engines) != 1) || ($engines[0]['cms_name'] !== $table) || ($engines[0]['cms_engine'] !== 'MyISAM')) {
+                    continue;
+                }
                 $result2 = $static_ob->db_query('REPAIR TABLE ' . $table, $db);
                 $status_row_2 = end($result2);
-                $out->attach(paragraph(do_lang_tempcode('TABLE_FIXED', escape_html($table), escape_html($status_row_2['Msg_type']), array(escape_html($status_row_2['Msg_text']))), 'dfsdfgdst4'));
+                $fixed = ($status_row_2['Msg_type'] === 'status') && ($status_row_2['Msg_text'] === 'OK');
+                $out->attach(paragraph(do_lang_tempcode($fixed ? 'TABLE_FIXED' : 'TABLE_ERROR', escape_html($table), escape_html($status_row_2['Msg_type']), array(escape_html($status_row_2['Msg_text']))), 'dfsdfgdst4'));
+                if (!$fixed) {
+                    continue;
+                }
             }
 
             // Optimise

@@ -50,7 +50,8 @@ function get_minimum_search_length()
             $min_word_length = 1; // PostgreSQL uses a dictionary based limiter, so even a 1-character word in the dictionary would work.
         }
         if (substr(get_db_type(), 0, 5) == 'mysql') {
-            $_min_word_length = $GLOBALS['SITE_DB']->query('SHOW VARIABLES LIKE \'ft_min_word_len\'', null, null, true);
+            $variable = (get_value('innodb') === '1') ? 'innodb_ft_min_token_size' : 'ft_min_word_len';
+            $_min_word_length = $GLOBALS['SITE_DB']->query("SHOW VARIABLES WHERE Variable_name='" . $variable . "'", null, null, true);
             if (isset($_min_word_length[0])) {
                 $min_word_length = intval($_min_word_length[0]['Value']);
             }
@@ -1458,7 +1459,7 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
             // Preserve natural-language relevance while allowing common words to
             // match in the non-translated news full-text index on MySQL.
             $news_natural_relevance = '';
-            if (($table === 'news r') && (array_keys($fields) === array('r.title', 'r.news', 'r.news_article')) && (count($raw_fields) === 0) && (!$boolean_search) && (!$only_search_meta) && (strpos(get_db_type(), 'mysql') !== false) && (count($body_where) === 1) && (strpos($body_where[0], 'MATCH (') === 0) && (preg_match('/^[\p{L}\p{N}\s]+$/u', $content) === 1)) {
+            if ($news_search && (array_keys($fields) === array('r.title', 'r.news', 'r.news_article')) && (count($raw_fields) === 0) && (!$boolean_search) && (!$only_search_meta) && (strpos(get_db_type(), 'mysql') !== false) && (count($body_where) === 1) && (strpos($body_where[0], 'MATCH (') === 0) && (preg_match('/^[\p{L}\p{N}\s]+$/u', $content) === 1)) {
                 $news_search_fields = $only_titles ? 'r.title' : 'r.title,r.news,r.news_article';
                 if ($indexed_news) {
                     $news_search_fields = str_replace('r.', 'ns.s_', $news_search_fields);

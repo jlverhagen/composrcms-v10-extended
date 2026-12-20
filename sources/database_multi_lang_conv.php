@@ -200,21 +200,26 @@ function enable_content_translation()
                 $lang_id = null;
                 $lock = false;
                 table_id_locking_start($db, $lang_id, $lock);
-
-                $insert_map = array(
-                    'language' => get_site_default_lang(),
-                    'importance_level' => 3,
-                    'text_original' => $t[$field['m_name'] . '__old'],
-                    'text_parsed' => $has_comcode ? $t[$field['m_name'] . '__text_parsed'] : '',
-                    'broken' => 0,
-                    'source_user' => $has_comcode ? $t[$field['m_name'] . '__source_user'] : $GLOBALS['FORUM_DRIVER']->get_guest_id(),
-                );
-                if ($lang_id === null) {
-                    $lang_id = $db->query_insert('translate', $insert_map, true);
-                } else {
-                    $db->query_insert('translate', array('id' => $lang_id) + $insert_map);
+                try {
+                    $insert_map = array(
+                        'language' => get_site_default_lang(),
+                        'importance_level' => 3,
+                        'text_original' => $t[$field['m_name'] . '__old'],
+                        'text_parsed' => $has_comcode ? $t[$field['m_name'] . '__text_parsed'] : '',
+                        'broken' => 0,
+                        'source_user' => $has_comcode ? $t[$field['m_name'] . '__source_user'] : $GLOBALS['FORUM_DRIVER']->get_guest_id(),
+                    );
+                    if ($lang_id === null) {
+                        $lang_id = $db->query_insert('translate', $insert_map, true);
+                    } else {
+                        $db->query_insert('translate', array('id' => $lang_id) + $insert_map);
+                    }
+                } catch (Throwable $error) {
+                    if ($lock && (strpos(get_db_type(), 'mysql') !== false)) {
+                        table_id_locking_end($db, $lang_id, $lock);
+                    }
+                    throw $error;
                 }
-
                 table_id_locking_end($db, $lang_id, $lock);
 
                 $GLOBALS['SITE_DB']->query_update($field['m_table'], array($field['m_name'] => $lang_id), $t, '', 1);

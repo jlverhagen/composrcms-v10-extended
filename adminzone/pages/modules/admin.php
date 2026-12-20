@@ -496,7 +496,7 @@ class Module_admin
                             $entry_points = array();
                         }
                         foreach ($entry_points as $type => $ep_parts) {
-                            $val = $ep_parts[0];
+                            $val = is_array($ep_parts) ? $ep_parts[0] : $ep_parts;
 
                             $type = str_replace('!', '', $type); // The ! was a hackerish thing just to multiply-up possibilities for the single entry-point
                             if (is_object($val)) {

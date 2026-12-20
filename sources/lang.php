@@ -780,7 +780,7 @@ function _do_lang($codename, $parameter1 = null, $parameter2 = null, $parameter3
                 }
 
                 require_code('site');
-                attach_message(do_lang_tempcode('MISSING_LANG_STRING', escape_html($codename)), 'warn');
+                attach_admin_warning('MISSING_LANG_STRING', escape_html($codename));
                 return '';
             } else {
                 if ($SMART_CACHE !== null) {
@@ -1352,6 +1352,40 @@ function get_ordinal_suffix($index)
 }
 
 /**
+ * Serialise cooperating translation ID allocators without implicitly committing
+ * an InnoDB transaction or preventing hooks from accessing other tables.
+ * Advisory locks, MAX and INSERT must all use the same writer session.
+ */
+function mysql_translation_id_lock($connection, $table, $acquire)
+{
+    $name = "SHA2(CONCAT(DATABASE(), ':', '" . db_escape_string($connection->get_table_prefix() . $table) . "'), 256)";
+    $sql = $acquire ? 'GET_LOCK(' . $name . ', 5)' : 'RELEASE_LOCK(' . $name . ')';
+    $rows = $connection->_query('SELECT ' . $sql . ' AS lock_result', null, null, false, false, array(), '', false, true);
+    if (!isset($rows[0]['lock_result']) || (strval($rows[0]['lock_result']) !== '1')) {
+        throw new RuntimeException($acquire ? 'Translation ID lock unavailable' : 'Translation ID lock lost');
+    }
+}
+
+/**
+ * Allocate under a named lock, including portable imports with multi_lang() off.
+ */
+function mysql_translation_id_start($connection, &$id, &$lock, $table, $id_field)
+{
+    mysql_translation_id_lock($connection, $table, true);
+    try {
+        $rows = $connection->_query('SELECT MAX(' . $id_field . ') AS last_id FROM ' . $connection->get_table_prefix() . $table, null, null, false, false, array(), '', false, true);
+        if (!isset($rows[0]) || !array_key_exists('last_id', $rows[0])) {
+            throw new RuntimeException('Translation ID lookup failed');
+        }
+        $id = ($rows[0]['last_id'] === null) ? null : (intval($rows[0]['last_id']) + 1);
+        $lock = true;
+    } catch (Throwable $error) {
+        mysql_translation_id_lock($connection, $table, false);
+        throw $error;
+    }
+}
+
+/**
  * Start locking and get faux auto-increment ID for inserting into a table.
  *
  * @param  object $connection Database connection to use
@@ -1362,11 +1396,8 @@ function get_ordinal_suffix($index)
  */
 function table_id_locking_start($connection, &$id, &$lock, $table = 'translate', $id_field = 'id')
 {
-    if (($id === null) && (multi_lang()) && (strpos(get_db_type(), 'mysql') !== false)) { // Needed as MySQL auto-increment works separately for each combo of other key values (i.e. language in this case). We can't let a language string ID get assigned to something entirely different in another language. This MySQL behaviour is not well documented, it may work differently on different versions.
-        $connection->query('LOCK TABLES ' . $connection->get_table_prefix() . $table, null, null, true);
-        $lock = true;
-        $id = $connection->query_select_value($table, 'MAX(' . $id_field . ')');
-        $id = ($id === null) ? null : ($id + 1);
+    if (($id === null) && multi_lang() && (strpos(get_db_type(), 'mysql') !== false)) {
+        mysql_translation_id_start($connection, $id, $lock, $table, $id_field);
     } elseif (($id === null) && (multi_lang()) && (strpos(get_db_type(), 'sqlserver') !== false)) { // Needed as on SQL Server we need to choose our own key, as we cannot use an identity as a part of a shared key.
         db_start_transaction($connection->connection_write);
         $lock = true;
@@ -1390,7 +1421,7 @@ function table_id_locking_end($connection, $id, $lock, $table = 'translate', $id
 {
     if ($lock) {
         if (strpos(get_db_type(), 'mysql') !== false) {
-            $connection->query('UNLOCK TABLES', null, null, true);
+            mysql_translation_id_lock($connection, $table, false);
         } elseif (strpos(get_db_type(), 'sqlserver') !== false) {
             db_end_transaction($connection->connection_write);
         }

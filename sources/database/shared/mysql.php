@@ -26,6 +26,43 @@
 class Database_super_mysql
 {
     /**
+     * Match numeric ID casts to existing text ID columns after a MySQL 8 restore.
+     * Only change this session when the installed columns agree. Never change
+     * a site's explicit override, a foreign database or the connection charset.
+     *
+     * @param  object $db Native MySQLi or PDO connection
+     * @param  string $db_name Selected database
+     */
+    protected function align_id_collation($db, $db_name)
+    {
+        global $SITE_INFO;
+
+        $prefix = $SITE_INFO['table_prefix'] ?? null;
+        if (($db_name !== ($SITE_INFO['db_site'] ?? null)) || ($SITE_INFO['database_charset'] !== 'utf8mb4') || ($prefix === null) || !preg_match('/^[a-zA-Z0-9_]*$/D', $prefix)) {
+            return;
+        }
+
+        try {
+            $version = ($db instanceof mysqli) ? $db->server_info : $db->getAttribute(PDO::ATTR_SERVER_VERSION);
+            if ((stripos($version, 'MariaDB') !== false) || (intval($version) < 8)) {
+                return;
+            }
+
+            $sql = "SELECT DISTINCT COLLATION_NAME, @@collation_connection FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND ((TABLE_NAME='{$prefix}content_privacy' AND COLUMN_NAME='content_id') OR (TABLE_NAME='{$prefix}seo_meta_keywords' AND COLUMN_NAME='meta_for_id'))";
+            $result = @$db->query($sql);
+            if ($result === false) {
+                return;
+            }
+            $rows = ($db instanceof mysqli) ? $result->fetch_all(MYSQLI_NUM) : $result->fetchAll(PDO::FETCH_NUM);
+            if ((count($rows) === 1) && ($rows[0][0] !== $rows[0][1]) && preg_match('/^utf8mb4_[a-z0-9_]+$/D', $rows[0][0] ?? '')) {
+                @$db->query("SET SESSION collation_connection='" . $rows[0][0] . "'");
+            }
+        } catch (PDOException $e) {
+            // Metadata access can be restricted. Preserve the negotiated defaults.
+        }
+    }
+
+    /**
      * Adjust an SQL query to apply offset/limit restriction.
      *
      * @param  string $query The complete SQL query
@@ -269,7 +306,8 @@ class Database_super_mysql
             $_fields .= ' ' . $perhaps_null . ',' . "\n";
         }
 
-        $innodb = ((function_exists('get_value')) && (get_value('innodb') == '1'));
+        // Early installer tables predate the values table. Normal requests use only the stored setting.
+        $innodb = ((!empty($GLOBALS['SITE_INFO']['install_innodb'])) && running_script('install')) || ((function_exists('get_value')) && (get_value('innodb') == '1'));
         $table_type = ($innodb ? 'INNODB' : 'MyISAM');
         $type_key = 'engine';
         /*if ($raw_table_name == 'sessions') {

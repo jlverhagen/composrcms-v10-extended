@@ -269,40 +269,10 @@ class Hook_search_comcode_pages extends FieldsSearchHook
             $key_transfer_map = array('the_zone' => 'i_zone_name', 'the_page' => 'i_page_name');
             $rows = $engine->get_search_rows($db, $index_table, $db->get_table_prefix() . $table, $key_transfer_map, $where_clause, $extra_join_clause, $content, $boolean_search, $only_search_meta, $only_titles, $max, $start, $remapped_orderer, $direction);
         } else {
-            $sq = build_search_submitter_clauses('q.p_submitter', $author_id, $author);
-            if (is_null($sq)) {
-                return array();
-            } else {
-                $where_clause .= $sq;
-            }
-
-            if (strpos($content, 'panel_') === false) {
-                $where_clause .= ' AND ';
-                $where_clause .= '(r.the_page NOT LIKE \'' . db_encode_like('panel\_%') . '\') AND (r.the_page NOT LIKE \'' . db_encode_like('\_%') . '\')';
-            }
-            if ((!is_null($search_under)) && ($search_under != '!')) {
-                $where_clause .= ' AND ';
-                $where_clause .= '(' . db_string_equal_to('r.the_zone', $search_under) . ')';
-            }
-
-            if ((!has_privilege(get_member(), 'see_unvalidated')) && (addon_installed('unvalidated'))) {
-                $where_clause .= ' AND ';
-                $where_clause .= 'q.p_validated=1';
-            }
-
-            $g_or = _get_where_clause_groups(get_member(), false);
-            if ($g_or !== null) {
-                $where_clause .= ' AND ';
-                $where_clause .= 'EXISTS(SELECT * FROM ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'group_zone_access z WHERE (z.zone_name=r.the_zone AND (' . str_replace('group_id', 'z.group_id', $g_or) . ')))';
-            }
-
-            $table = 'cached_comcode_pages r LEFT JOIN ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'comcode_pages q ON (q.the_zone=r.the_zone AND q.the_page=r.the_page)';
-
-            $trans_fields = array('r.cc_page_title' => 'SHORT_TRANS', 'r.string_index' => 'LONG_TRANS__COMCODE');
-            $nontrans_fields = array();
-            $this->_get_search_parameterisation_advanced_for_content_type('_comcode_page', $table, $where_clause, $trans_fields, $nontrans_fields, db_function('CONCAT', array('r.the_zone', 'r.the_page')));
-
-            $rows = get_search_rows('comcode_page', 'the_zone:the_page', $content, $boolean_search, $boolean_operator, $only_search_meta, $direction, $max, $start, $only_titles, $table, $trans_fields, $where_clause, $content_where, $remapped_orderer, 'r.the_zone,r.the_page', $nontrans_fields);
+            // The override loader exposes the original hook under this name.
+            // Let Core combine metadata, cached text and files before pagination.
+            $core = new non_overridden__Hook_search_comcode_pages();
+            return $core->run($content, $only_search_meta, $direction, $max, $start, $only_titles, $content_where, $author, $author_id, $cutoff, $sort, $limit_to, $boolean_operator, $where_clause, $search_under, $boolean_search);
         }
 
         if (addon_installed('redirects_editor')) {
@@ -340,108 +310,6 @@ class Hook_search_comcode_pages extends FieldsSearchHook
             }
 
             $out_i++; // The database search already counted these matches.
-        }
-
-        if (($author == '') && (!$composr_fulltext_engine)) {
-            // Make sure we record that for all cached Comcode pages, we know of them (only those not cached would not have been under the scope of the current search)
-            $start = 0;
-            $max = 10; // SQL can take up memory very quickly here
-            do {
-                $all_pages = $GLOBALS['SITE_DB']->query_select('cached_comcode_pages', array('the_zone', 'the_page', 'string_index'), array(), '', $max, $start);
-                foreach ($all_pages as $row) {
-                    $pages_found[$row['the_zone'] . ':' . $row['the_page']] = 1;
-                    if (in_memory_search_match(array('content' => $content, 'conjunctive_operator' => $boolean_operator), get_translated_text($row['string_index']))) {
-                        $out[$out_i]['data'] = array('the_zone' => $row['the_zone'], 'the_page' => $row['the_page']) + array('extra' => array($row['the_zone'], $row['the_page'], $limit_to));
-                        if ($remapped_orderer == 'the_page') {
-                            $out[$out_i]['orderer'] = $row['the_page'];
-                        } elseif ($remapped_orderer == 'the_zone') {
-                            $out[$out_i]['orderer'] = $row['the_zone'];
-                        }
-
-                        if (!has_page_access(get_member(), $row['the_page'], $row['the_zone'])) {
-                            $out[$out_i]['restricted'] = true;
-                        }
-
-                        $out_i++;
-                        $GLOBALS['TOTAL_SEARCH_RESULTS']++;
-                    }
-                }
-
-                $start += $max;
-            } while (!empty($all_pages));
-
-            // Now, look on disk for non-cached Comcode pages
-            $zones = find_all_zones();
-            if ((!is_null($search_under)) && ($search_under != '!')) {
-                $zones = array($search_under);
-            }
-            foreach ($zones as $zone) {
-                if (!has_zone_access(get_member(), $zone)) {
-                    continue;
-                }
-
-                $pages = find_all_pages_wrap($zone, false, false, FIND_ALL_PAGES__PERFORMANT, 'comcode');
-                foreach ($pages as $page => $dir) {
-                    if (!is_string($page)) {
-                        $page = strval($page);
-                    }
-
-                    if (!array_key_exists($zone . ':' . $page, $pages_found)) {
-                        if (!has_page_access(get_member(), $page, $zone)) {
-                            continue;
-                        }
-
-                        if (strpos($content, 'panel_') === false) {
-                            if (substr($page, 0, 6) == 'panel_') {
-                                continue;
-                            }
-                        }
-
-                        // Actually underscores are solely only for hiding from the sitemap; otherwise unvalidated should be used
-                        /*
-                        if (substr($page, 0, 1) == '_') {
-                            continue;
-                        }
-                        */
-
-                        foreach ($redirects as $redirect) {
-                            if (($redirect['r_from_page'] == $page) && ($redirect['r_from_zone'] == $zone)) {
-                                continue 2;
-                            }
-                        }
-
-                        $path = zone_black_magic_filterer((($dir == 'comcode_custom') ? get_custom_file_base() : get_file_base()) . (($zone == '') ? '' : '/') . $zone . '/pages/' . $dir . '/' . $page . '.txt');
-                        if (!$this->_handle_date_check_runtime($cutoff, filemtime($path))) {
-                            continue;
-                        }
-                        $contents = file_get_contents($path);
-                        if ($only_titles) {
-                            $contents = preg_replace('#^.*\[title(="1")?\](.*)\[/title\].*$#Us', '${2}', $contents);
-                        }
-
-                        if (in_memory_search_match(array('content' => $content, 'conjunctive_operator' => $boolean_operator), $contents)) {
-                            $out[$out_i]['data'] = array('the_zone' => $zone, 'the_page' => $page) + array('extra' => array($zone, $page, $limit_to));
-                            if ($remapped_orderer == 'the_page') {
-                                $out[$out_i]['orderer'] = $page;
-                            } elseif ($remapped_orderer == 'the_zone') {
-                                $out[$out_i]['orderer'] = $zone;
-                            }
-
-                            if (!has_page_access(get_member(), $row['the_page'], $row['the_zone'])) {
-                                $out[$out_i]['restricted'] = true;
-                            }
-
-                            $out_i++;
-                            $GLOBALS['TOTAL_SEARCH_RESULTS']++;
-
-                            // Let it cache for next time
-                            if (get_option('is_on_comcode_page_cache') == '1') {
-                                request_page($page, false, $zone, $dir, false, true);
-                            }
-                        }
-                    }
-                }
-            }
         }
 
         return $out;

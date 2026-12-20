@@ -91,6 +91,8 @@ class Database_Static_mysql_pdo extends Database_super_mysql
         }
         if (!empty($SITE_INFO['database_collation'])) {
             $db->query('SET collation_connection=' . $SITE_INFO['database_collation']);
+        } else {
+            $this->align_id_collation($db, $db_name);
         }
 
         $this->last_select_db = $db;
