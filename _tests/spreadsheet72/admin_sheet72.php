@@ -45,7 +45,7 @@ class Module_admin_sheet72
                 try {
                     Hook_task_sheet72::download($owner, $action === 'now' ? null : post_param_integer('job'), $optIn);
                 } catch (OverflowException $e) {
-                    return make_string_tempcode('This workbook exceeds the private 1 MiB download limit.');
+                    return make_string_tempcode('This workbook exceeds 1 MiB. Narrow the selection or use the verified member CSV export with the same filters. Queuing has the same size limit.');
                 }
             }
             return make_string_tempcode('Workbook unavailable');
@@ -54,6 +54,7 @@ class Module_admin_sheet72
         $token = escape_html(generate_csrf_token());
         $html = '<form method="post"><input type="hidden" name="csrf_token" value="' . $token . '" />'
             . '<p>Private XLSX pilot (ID and Username)</p>'
+            . '<p>For more than 10,000 members, use the queue. Both options have a 1 MiB workbook limit. Queued files expire 10 minutes after completion.</p>'
             . '<label><input type="checkbox" name="only_allowed" value="1" checked="checked" /> Newsletter opt-ins only</label>'
             . '<button name="sheet_action" value="now">Download XLSX</button>'
             . '<button name="sheet_action" value="queue">Queue XLSX</button></form>';
@@ -64,7 +65,7 @@ class Module_admin_sheet72
                 $state = 'expired';
             }
             if ($state === 'too_large') {
-                $state = 'exceeds the private 1 MiB download limit';
+                $state = 'exceeds 1 MiB. Narrow the selection or use the verified member CSV export with the same filters.';
             }
             $html .= '<p>Job #' . $id . ' ' . escape_html($state) . '</p>';
             if ($row['state'] === 'ready' && $row['expires_at'] > time()) {
