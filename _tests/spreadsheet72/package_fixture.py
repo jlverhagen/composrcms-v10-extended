@@ -8,6 +8,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('revision', choices=('1', '2'))
 parser.add_argument('archive', type=Path)
 parser.add_argument('--task', type=Path)
+parser.add_argument('--standalone', action='store_true')
 args = parser.parse_args()
 root = Path(__file__).resolve().parent
 prefix = 'sources_custom/'
@@ -47,6 +48,49 @@ if args.revision == '2':
         ("tasks/sheet72'", "tasks/sheet72_pack'"),
         ("'sheet72',", "'sheet72_pack',"),
     ])
+
+if args.standalone:
+    module = 'adminzone/pages/modules_custom/admin_sheet72_pack.php'
+    schema = (root / 'schema72.inc').read_text(encoding='utf-8')
+    if args.revision == '1':
+        base = (root / 'admin_sheet72.php').read_text(encoding='utf-8')
+        files[module] = base.split('    public function run()')[0].replace('admin_sheet72', 'admin_sheet72_pack') + """
+    public function run() { return make_string_tempcode('Offline schema fixture'); }
+}
+"""
+    else:
+        files[prefix + 'sheet72_pack_scratch.php'] = (root / 'Scratch.php').read_text(encoding='utf-8')
+        for part in ('workbook', 'adapter'):
+            path = prefix + 'sheet72_pack_' + part + '.php'
+            files[path] = files[path].replace('tmpfile()', 'Scratch::stream()')
+        csv_path = prefix + 'sheet72_pack_csv.php'
+        files[csv_path] = files[csv_path].replace('cms_tempnam()', r'\Extended\Packaged72\Scratch::path()')
+        task = prefix + 'hooks/systems/tasks/sheet72_pack.php'
+        files[task] = files[task].replace('sheet72_jobs', 'sheet72_pack_jobs').replace('sheet72_grants', 'sheet72_pack_grants').replace(
+            "        require_once get_file_base() . '/sources_custom/sheet72_pack_csv.php';",
+            r"""        require_once get_file_base() . '/sources_custom/sheet72_pack_scratch.php';
+        return \Extended\Packaged72\Scratch::during(fn() => self::render($optIn));
+    }
+
+    private static function render(bool $optIn)
+    {
+        require_once get_file_base() . '/sources_custom/sheet72_pack_csv.php';""")
+        for source in (task, module):
+            for column in ('state', 'payload'):
+                files[source] = files[source].replace("'" + column + "'", "'job_" + column + "'")
+        if 'Scratch::during' not in files[task] or 'Scratch::path' not in files[csv_path]:
+            raise ValueError('Unexpected scratch routing')
+        files[module] = files[module].replace('sheet72_jobs', 'sheet72_pack_jobs').replace("'version' => 1", "'version' => 2, 'update_require_upgrade' => true")
+        files[prefix + 'hooks/systems/cron/sheet72_pack.php'] = transform(root / 'cron_sheet72.php', [
+            ('Hook_cron_sheet72', 'Hook_cron_sheet72_pack'),
+            ("tasks/sheet72'", "tasks/sheet72_pack'"),
+            ('Hook_task_sheet72::expire();', r"""Hook_task_sheet72_pack::expire();
+        if (getenv('SHEET72_CLEANUP') === 'apply') {
+            require_once get_file_base() . '/sources_custom/sheet72_pack_scratch.php';
+            \Extended\Packaged72\Scratch::recover();
+        }"""),
+        ])
+    files[module] = files[module].replace('    public function run()', schema.replace('SCHEMA_REVISION', args.revision) + '\n    public function run()')
 
 paths = ', '.join(repr(p) for p in [registry, *files])
 files[registry] = """<?php
