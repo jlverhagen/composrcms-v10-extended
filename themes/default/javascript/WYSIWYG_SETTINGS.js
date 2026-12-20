@@ -67,6 +67,10 @@ var editor_settings={
 	magicline_everywhere: true
 };
 
+// The bundled responsive image plugin requires image2, which replaces image.
+if (editor_settings.customConfig==='' && (','+CKEDITOR.config.plugins+',').indexOf(',image2,')!=-1)
+	editor_settings.removePlugins+=(editor_settings.removePlugins?',':'')+'image';
+
 // Fix auto-formatting issue
 CKEDITOR.dtd.$block.object = 1;
 CKEDITOR.dtd.$block.param = 1;
