@@ -116,12 +116,17 @@ final class Workbook
             static function ($tag, $a) use (&$types) {
                 if ($tag === self::TYPES . '|Override') {
                     $part = $a['PartName'] ?? '';
-                    self::check(!isset($types[$part]), 'Duplicate content type');
+                    self::check(count($types) < 32 && strlen($part) <= 256 && strlen($a['ContentType'] ?? '') <= 256
+                        && !isset($types[$part]), 'Invalid or duplicate content type');
                     $types[$part] = $a['ContentType'] ?? '';
                 }
             }, $ignore, $ignore);
         self::check(($types['/xl/workbook.xml'] ?? '') === self::MIME . 'sheet.main+xml' &&
             ($types['/' . self::SHEET] ?? '') === self::MIME . 'worksheet+xml', 'Invalid content types');
+        $hasStrings = isset($seen['xl/sharedStrings.xml']);
+        self::check($hasStrings
+            ? ($types['/xl/sharedStrings.xml'] ?? '') === self::MIME . 'sharedStrings+xml'
+            : !isset($types['/xl/sharedStrings.xml']), 'Shared string content type mismatch');
         $id = null;
         self::parse($zip, 'xl/workbook.xml', self::MAIN . '|workbook',
             static function ($tag, $a, $stack) use (&$id) {
@@ -139,7 +144,8 @@ final class Workbook
                     if ($tag === self::REL . '|Relationship') {
                         $key = $a['Id'] ?? '';
                         $target = $a['Target'] ?? '';
-                        self::check($key !== '' && !isset($links[$key]) && ($a['TargetMode'] ?? 'Internal') === 'Internal'
+                        self::check(count($links) < 32 && strlen($key) <= 256 && strlen($target) <= 256
+                            && strlen($a['Type'] ?? '') <= 256 && $key !== '' && !isset($links[$key]) && ($a['TargetMode'] ?? 'Internal') === 'Internal'
                             && preg_match('~^/?[a-zA-Z0-9/]+\.xml$~D', $target) === 1, 'Unsupported relationship');
                         $links[$key] = [$a['Type'] ?? '', $target];
                     }
@@ -152,6 +158,19 @@ final class Workbook
                     [self::DOC . '/worksheet', 'worksheets/sheet1.xml'],
                     [self::DOC . '/worksheet', '/' . self::SHEET],
                 ], true), 'Unsupported sheet link');
+                $linkedStrings = false;
+                foreach ($links as $key => [$type, $target]) {
+                    $isSheet = in_array($target, ['worksheets/sheet1.xml', '/' . self::SHEET], true);
+                    if ($type === self::DOC . '/worksheet' || $isSheet) {
+                        self::check((string)$key === $id, 'Unexpected worksheet relationship');
+                    }
+                    $isStrings = in_array($target, ['sharedStrings.xml', '/xl/sharedStrings.xml'], true);
+                    if ($type === self::DOC . '/sharedStrings' || $isStrings) {
+                        self::check(!$linkedStrings && $isStrings && $type === self::DOC . '/sharedStrings', 'Invalid shared string relationship');
+                        $linkedStrings = true;
+                    }
+                }
+                self::check($linkedStrings === $hasStrings, 'Shared string relationship mismatch');
             }
         }
     }
@@ -219,6 +238,9 @@ final class Workbook
                         if ($tag === $main . 'si') {
                             self::check(end($stack) === $main . 'sst', 'Invalid shared string');
                             $value = '';
+                        }
+                        if ($tag === $main . 't') {
+                            self::check(in_array($main . 'si', $stack, true) && in_array(end($stack), [$main . 'si', $main . 'r'], true), 'Invalid shared text');
                         }
                         self::check($tag !== $main . 'rPh', 'Phonetic text unsupported');
                     }, $add,
