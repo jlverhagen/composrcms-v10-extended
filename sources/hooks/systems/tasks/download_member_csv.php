@@ -74,35 +74,23 @@ class Hook_task_download_member_csv
             $headings[$field_label] = is_numeric($field_name) ? intval($field_name) : $field_name;
         }
 
-        // Derive filtering
+        // Use the same validated memberships for selection and group display.
+        $group_filter = '1=1';
+        $member_filter = '1=1';
         if ($usergroups != array()) {
-            // Filter just for f_group_members
-            $group_filter = '(';
-            foreach ($usergroups as $i => $usergroup) {
-                if ($i != 0) {
-                    $group_filter .= ' OR ';
+            $group_ids = array();
+            foreach ($usergroups as $usergroup) {
+                if ((!is_int($usergroup) && !is_string($usergroup)) || (preg_match('/^[0-9]+$/D', strval($usergroup)) !== 1)) {
+                    warn_exit(do_lang_tempcode('INTERNAL_ERROR'));
                 }
-                $group_filter .= 'gm_group_id=' . strval($usergroup);
+                $group_ids[] = strval(intval($usergroup));
             }
-            $group_filter .= ')';
-
-            // Filter for f_members
-            $group_filter_2 = '(';
-            foreach ($usergroups as $i => $usergroup) {
-                if ($i != 0) {
-                    $group_filter_2 .= ' OR ';
-                }
-                $group_filter_2 .= 'm_primary_group=' . strval($usergroup);
-                $group_filter_2 .= ' OR ';
-                $group_filter_2 .= 'EXISTS(SELECT * FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_group_members WHERE gm_member_id=id AND gm_group_id=' . strval($usergroup) . ')';
-            }
-            $group_filter_2 .= ')';
-        } else {
-            // Filter just for f_group_members
-            $group_filter = '1=1';
-
-            // Filter for f_members
-            $group_filter_2 = '1=1';
+            $in_groups = ' IN (' . implode(',', $group_ids) . ')';
+            $group_filter = 'gm_group_id' . $in_groups;
+            $member_filter = '(m_primary_group' . $in_groups . ' OR EXISTS(SELECT * FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_group_members WHERE gm_member_id=id AND gm_validated=1 AND ' . $group_filter . '))';
+        }
+        if ($filter_by_allow) {
+            $member_filter .= ' AND m_allow_emails_from_staff=1';
         }
 
         $outfile_path = cms_tempnam();
@@ -125,9 +113,6 @@ class Hook_task_download_member_csv
             $member_groups = array();
         }
 
-        // Member count
-        $member_count = $GLOBALS['FORUM_DB']->query_select_value('f_members LEFT JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_member_custom_fields ON id=mf_member_id', 'COUNT(*)', null, ' WHERE ' . $group_filter_2);
-
         // Output headings
         foreach (array_keys($headings) as $i => $h) {
             if ($i != 0) {
@@ -137,18 +122,12 @@ class Hook_task_download_member_csv
         }
         fwrite($outfile, "\n");
 
-        // Filter
-        $where = array();
-        if ($filter_by_allow) {
-            $where['m_allow_emails_from_staff'] = 1;
-        }
-
         // Output records
         $at = mixed();
         $limit = get_param_integer('max', 200); // Set 'max' if you don't want all records
         $start = 0;
         do {
-            $members = $GLOBALS['FORUM_DB']->query_select('f_members LEFT JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_member_custom_fields ON id=mf_member_id', array('*'), null, ' WHERE ' . $group_filter_2 . ' ORDER BY id', $limit, $start);
+            $members = $GLOBALS['FORUM_DB']->query_select('f_members LEFT JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_member_custom_fields ON id=mf_member_id', array('*'), null, ' WHERE ' . $member_filter . ' ORDER BY id', $limit, $start);
 
             foreach ($members as $m) {
                 if (is_guest($m['id'])) {
