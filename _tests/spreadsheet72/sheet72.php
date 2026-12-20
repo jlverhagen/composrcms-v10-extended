@@ -38,15 +38,7 @@ class Hook_task_sheet72
             }
             [$file] = \Extended\Spreadsheet72\MemberExport::prepareDownload($input);
             try {
-                $size = fstat($file)['size'];
-                if ($size < 1 || $size > 1048576) {
-                    throw new RuntimeException('Pilot size limit');
-                }
-                $bytes = stream_get_contents($file);
-                if ($bytes === false || strlen($bytes) !== $size) {
-                    throw new RuntimeException('Incomplete workbook');
-                }
-                return $bytes;
+                return self::readSpool($file);
             } finally {
                 fclose($file);
             }
@@ -59,6 +51,20 @@ class Hook_task_sheet72
                 throw new RuntimeException('Temporary CSV cleanup failed');
             }
         }
+    }
+
+    /** Read a completed, rewound pilot workbook without emitting partial bytes. */
+    public static function readSpool($file): string
+    {
+        $size = fstat($file)['size'];
+        if ($size < 1 || $size > 1048576) {
+            throw new RuntimeException('Pilot size limit');
+        }
+        $bytes = stream_get_contents($file);
+        if ($bytes === false || strlen($bytes) !== $size) {
+            throw new RuntimeException('Incomplete workbook');
+        }
+        return $bytes;
     }
 
     // Run from the isolated scheduler. Expired payloads become inaccessible
