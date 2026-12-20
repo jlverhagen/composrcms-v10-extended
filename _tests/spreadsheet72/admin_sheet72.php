@@ -27,14 +27,19 @@ class Module_admin_sheet72
                 ], true);
                 // Exercise Core's queue on the offline fixture without persisting configuration.
                 get_option('tasks_background');
-                $old = $GLOBALS['CONFIG_OPTIONS_CACHE']['tasks_background']['c_value'];
+                $smart = $GLOBALS['SMART_CACHE'];
+                $old = $GLOBALS['CONFIG_OPTIONS_CACHE']['tasks_background']['_cached_string_value'];
                 try {
-                    $GLOBALS['CONFIG_OPTIONS_CACHE']['tasks_background']['c_value'] = '1';
+                    $GLOBALS['SMART_CACHE'] = null;
+                    $GLOBALS['CONFIG_OPTIONS_CACHE']['tasks_background']['_cached_string_value'] = '1';
                     call_user_func_array__long_task('Private member XLSX', null, 'sheet72', [$owner, $id, $optIn], false, false, false);
                 } finally {
-                    $GLOBALS['CONFIG_OPTIONS_CACHE']['tasks_background']['c_value'] = $old;
+                    $GLOBALS['CONFIG_OPTIONS_CACHE']['tasks_background']['_cached_string_value'] = $old;
+                    $GLOBALS['SMART_CACHE'] = $smart;
                 }
-                return make_string_tempcode('Queued XLSX #' . strval($id));
+                $state = $db->query_select_value('sheet72_jobs', 'state', ['id' => $id]);
+                return make_string_tempcode(($state === 'waiting' ? 'Queued XLSX #' : 'Processed inline #') . strval($id)
+                    . ' <a href="?page=admin_sheet72">Check downloads</a>');
             }
             if ($action === 'now' || $action === 'collect') {
                 Hook_task_sheet72::download($owner, $action === 'now' ? null : post_param_integer('job'), $optIn);
