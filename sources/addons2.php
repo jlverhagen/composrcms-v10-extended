@@ -793,7 +793,18 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
         if (!$was_already_installed) {
             reinstall_addon_soft($addon, $info + array('files' => $_files));
         } else {
-            upgrade_addon_soft($addon);
+            $upgrade_result = upgrade_addon_soft($addon);
+            if (($upgrade_result >= 0) && $do_files) {
+                // Partial upgrades must retain ownership of files outside the selection.
+                $registered = collapse_1d_complexity('filename', $GLOBALS['SITE_DB']->query_select('addons_files', array('filename'), array('addon_name' => $addon)));
+                $added = array_values(array_diff(array_unique($_files), $registered));
+                if (!empty($added)) {
+                    $GLOBALS['SITE_DB']->query_insert('addons_files', array(
+                        'addon_name' => array_fill(0, count($added), $addon),
+                        'filename' => $added,
+                    ));
+                }
+            }
         }
     }
 
@@ -869,7 +880,7 @@ function uninstall_addon($addon, $clear_caches = true)
     foreach ($addon_info['files'] as $filename) {
         if (file_exists(get_file_base() . '/' . $filename)) {
             $test = $GLOBALS['SITE_DB']->query_select_value('addons_files', 'COUNT(*)', array('filename' => $filename));
-            if ($test <= 1) { // Make sure it's not shared with other addons
+            if ($test == 0) { // uninstall_addon_soft already removed this addon's ownership
                 if (substr($filename, 0, 37) == 'sources/hooks/systems/addon_registry/') {
                     $last[] = $filename;
                     continue;
