@@ -69,7 +69,17 @@ function probe72(int $rows = 1000): array
     };
     check72($test([]) === [2 => ['', 'one Ω', '42', '1']], 'shared, rich and sparse');
     $late = str_replace('</sheetData>', '<row r="3"><c r="A3" t="s"><v>9</v></c></row></sheetData>', $part);
+    $absolute = str_replace('Target="sharedStrings.xml"', 'Target="/xl/sharedStrings.xml"', $parts[$rels]);
+    check72($test([$rels => $absolute]) === [2 => ['', 'one Ω', '42', '1']], 'absolute shared strings');
+    $duplicate = '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="/xl/sharedStrings.xml"/>';
     $bad = [
+        [$rels => str_replace('sharedStrings.xml', 'other.xml', $parts[$rels])],
+        [$rels => str_replace('/sharedStrings"', '/styles"', $parts[$rels])],
+        [$rels => str_replace('</Relationships>', $duplicate . '</Relationships>', $parts[$rels])],
+        [$rels => preg_replace('/<Relationship Id="rId2"[^>]*>/', '', $parts[$rels])],
+        ['[Content_Types].xml' => str_replace('sharedStrings+xml', 'worksheet+xml', $parts['[Content_Types].xml'])],
+        ['xl/sharedStrings.xml' => str_replace('<si>', '<t>stray</t><si>', $shared)],
+        [$sheet => str_replace('</sheetData>', '<row r="4"><c r="B4" t="inlineStr"><is><t>unchanged</t></is></c></row><row r="3"/></sheetData>', $part)],
         [$sheet => $late],
         [$sheet => str_replace('</sheetData>', '<row r="3"><c r="A3"><f>2+2</f></c></row></sheetData>', $part)],
         [$sheet => substr($part, 0, -5)],
