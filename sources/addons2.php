@@ -637,6 +637,34 @@ function create_addon($file, $files, $addon, $incompatibilities, $dependencies, 
 }
 
 /**
+ * Private #72 policy. Older packages have no reverse exclusion metadata.
+ * A custom files2 override may be locally maintained. Never load or remove it
+ * to determine ownership. Report the path for manual review instead.
+ *
+ * @return array Addon names mapped to exclusive or ambiguous payload paths
+ */
+function spreadsheet_install_paths()
+{
+    return array(
+        'excel_support' => array(
+            'sources_custom/files2.php',
+            'sources_custom/files_spout.php',
+            'sources_custom/spout',
+        ),
+        'sheet72_pack' => array(
+            'sources_custom/sheet72_pack_adapter.php',
+            'sources_custom/sheet72_pack_csv.php',
+            'sources_custom/sheet72_pack_recovery.php',
+            'sources_custom/sheet72_pack_scratch.php',
+            'sources_custom/sheet72_pack_workbook.php',
+            'sources_custom/hooks/systems/tasks/sheet72_pack.php',
+            'sources_custom/hooks/systems/cron/sheet72_pack.php',
+            'adminzone/pages/modules_custom/admin_sheet72_pack.php',
+        ),
+    );
+}
+
+/**
  * Check explicitly exclusive addons before any file or module writes.
  * Existing advisory incompatibilities retain their historical meaning.
  *
@@ -649,6 +677,10 @@ function addon_install_exclusion($addon, $info)
     $peers = array();
     if (!empty($info['requires_absent'])) {
         $peers = array_map('trim', explode(',', $info['requires_absent']));
+    }
+    $paths = spreadsheet_install_paths();
+    if (isset($paths[strtolower($addon)])) {
+        $peers[] = (strtolower($addon) === 'excel_support') ? 'sheet72_pack' : 'excel_support';
     }
     // Site policy also protects against an older archive that knows nothing
     // about its replacement. Never trust registry caches during an install.
@@ -665,10 +697,22 @@ function addon_install_exclusion($addon, $info)
             return $peer;
         }
         $registry = '/hooks/systems/addon_registry/' . $peer . '.php';
+        foreach (array_unique(array(get_file_base(), get_custom_file_base())) as $base) {
+            foreach (array('sources', 'sources_custom') as $folder) {
+                $path = $base . '/' . $folder . $registry;
+                if (file_exists($path) || is_link($path)) {
+                    return $peer;
+                }
+            }
+            foreach (($paths[$peer] ?? array()) as $relative) {
+                $path = $base . '/' . $relative;
+                if (file_exists($path) || is_link($path)) {
+                    return $peer . ' (' . $relative . ')';
+                }
+            }
+        }
         $key = array('addon_name' => $peer);
-        if (is_file(get_file_base() . '/sources' . $registry)
-            || is_file(get_file_base() . '/sources_custom' . $registry)
-            || $GLOBALS['SITE_DB']->query_select_value_if_there('addons', 'addon_name', $key) !== null
+        if ($GLOBALS['SITE_DB']->query_select_value_if_there('addons', 'addon_name', $key) !== null
             || $GLOBALS['SITE_DB']->query_select('addons_files', array('id'), $key, '', 1)) {
             return $peer;
         }
@@ -687,8 +731,6 @@ function addon_install_exclusion($addon, $info)
  */
 function install_addon($file, $files = null, $do_files = true, $do_db = true, $verified_local_path = null)
 {
-    site_maintenance_lock_engage();
-
     $full = $verified_local_path ?? (get_custom_file_base() . '/imports/addons/' . $file);
 
     require_code('zones2');
@@ -707,14 +749,27 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
 
     $addon = $info['name'];
 
+    // Both orders must lock the same stable inode before inspecting the site.
+    // Keep the local handle through registration and cache invalidation. PHP
+    // closes it on return, exception or request shutdown, including warn_exit.
+    if (isset(spreadsheet_install_paths()[strtolower($addon)])) {
+        $spreadsheet_lock = @fopen(__FILE__, 'rb');
+        if (($spreadsheet_lock === false) || !flock($spreadsheet_lock, LOCK_EX | LOCK_NB)) {
+            tar_close($tar);
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('ADDON_SPREADSHEET_BUSY'));
+        }
+        clearstatcache();
+    }
+
     $conflict = addon_install_exclusion($addon, $info);
     if ($conflict !== null) {
         tar_close($tar);
-        site_maintenance_lock_disengage();
         require_lang('addons');
         warn_exit(do_lang_tempcode('ADDON_INSTALL_EXCLUSION', escape_html($addon), escape_html($conflict)));
     }
 
+    site_maintenance_lock_engage();
     $was_already_installed = addon_installed($addon, true);
 
     // Prevent installing v11+ addons on a v10 site
