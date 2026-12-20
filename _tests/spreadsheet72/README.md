@@ -4,6 +4,43 @@ This directory is a test project. Do not publish its files, register them with t
 
 See the [delivery policy and acceptance results](delivery-policy.md) for sizing, package upgrades and interrupted workers.
 
+## Legacy package boundary and rollback
+
+The archived excel_support addon remains excluded. Never ship it with this fixture or load both implementations together. The old addon overrides sources_custom/files2.php and changes CSV output even though none of its 89 paths overlap the nine pilot files. Compare output against the appropriate baseline.
+
+At a18b94b3 a full install over the old addon refused database setup after writing all nine incoming files. The branch installer now reads the optional comma-separated requires_absent field in addon.inf before extraction. Both pilot revisions declare excel_support. A registry hook on disk, an addons row or addons_files ownership suffices to refuse the install. The historical incompatibilities field remains advisory.
+
+Old archives cannot declare the new exclusion. For reverse testing only, set this in the private bootstrap before install_addon runs.
+
+```php
+$SITE_INFO['exclusive_addon_groups'] = array(array('excel_support', 'sheet72_pack'));
+```
+
+This requires the branch installer. Recheck it after any Core refresh. Stock alpha.42 lacks this check. A local group is required for the reverse direction. Do not infer that an unregistered override is safe, or that two simultaneous installs are serialized. Review orphaned files manually and prevent concurrent installs.
+
+### Private rehearsal
+
+1. Start from a stopped, disposable MyISAM copy with a closed site, private PHP-FPM sockets, socket-only MariaDB, no scheduler and no public route. Park only the cloned task table as cms_parked72 and use an empty cms_task_queue. Save a paired site archive and SQL dump with checksums before each transition.
+2. Install the archived excel_support-10.x.tar through stock Core. Verify the 89 payloads against the archive and ownership rows. Add a harmless comment to the override and a synthetic uploads/legacy72.csv with leading zeros and accented text. Preserve imports/addons/excel_support.tar. Record byte hashes, registration, control checksums and make_csv output. Save the legacy snapshot.
+3. Exercise local extraction from the verified alpha.42 upgrader on that copy. Verify a changed stock file was replaced and the legacy baseline survived. Apply the branch installer and language string. Test the incoming pilot first without the local group. Repeat with missing registry, ownership alone and registry alone, restoring the original tables and files between cases.
+4. Restore the clean pair, apply the branch installer and local group, install revision 1, seed a grant and upgrade to revision 2. Try the legacy archive against each revision. Seed queued_in and blocked_all jobs and a review marker before reinstalling revision 2. Save the populated pair. Uninstall and verify removal of module, registration and payloads, preservation of jobs, grant and review marker, and stock CSV output.
+5. Restore the populated pair, then separately the legacy pair, checking each against its own baseline. Restore both site and database while requests are stopped. Do not overlay the two trees or attempt an in-place downgrade. Recheck the parked queue and control tables. Stop the disposable services and verify the retained baseline.
+
+legacy_matrix.py supplies assertions for the refusal cases. Run without Python optimization. The private supervisor supplies root (legacy.* containing site/, db/, old.tar and new2.tar), sql(query) returning stripped headerless text and request(version, mode, success=True) using a fresh private request. Return blocked only on the expected translated addon conflict. Use status for the two installed flags in legacy,pilot order and csv for a deterministic make_csv SHA-256 digest.
+
+```python
+# Run each call on its corresponding restored fixture for versions 82 through 85.
+verify(root, sql, request, version, True, ('one', 'two', 'partial', 'files', 'db'))
+# On the pilot with the private group configured
+verify(root, sql, request, version, False, ('old', 'legacyfiles'))
+```
+
+The first two modes install full pilot revisions 1 and 2. The next three request a subset, files only and database only. The reverse modes request full and files-only legacy installs.
+
+### Acceptance at bdc475c9
+
+PHP 8.2 through 8.5 passed 20 legacy-first refusals, 12 incomplete-registration cases and 16 reverse refusals across both revisions. The four same-version alpha.42 refreshes used the installed upgrade.php local extraction block. They do not cover the interactive upgrader, a version transition or a Core database migration. The pilot revision upgrade ran on 8.2, populated reinstalls on all four versions and uninstall on 8.5. Both restored snapshots were checked on all four versions. There was no legacy data conversion or shared deployment.
+
 ## Contract
 
 Workbook::write accepts an iterable of rows and a writable stream. It generates a single worksheet with inline text cells. There is no automatic coercion to numbers, dates or formulas. Use strings to preserve significant digits. Null and false cast to empty text, true to "1". Unsupported XML characters and Excel escape tokens are rejected. The sheet and ZIP are spooled before copying to the caller. Use a new private output, check completion and only then publish the result. A failure during the final stream copy can leave incomplete bytes.
