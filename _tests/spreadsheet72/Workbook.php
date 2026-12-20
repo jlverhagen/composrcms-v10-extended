@@ -217,7 +217,7 @@ final class Workbook
                     } elseif ($tag === $main . 'c') {
                         self::check(end($stack) === $main . 'row' && ++$cells <= 1000000 &&
                             preg_match('/^([A-Z]{1,2})([1-9][0-9]*)$/D', $a['r'] ?? '', $m) === 1 && $m[2] === (string)$number, 'Invalid cell address or limit');
-                        $col = ord(substr($m[1], -1)) - 65 + (strlen($m[1]) === 2 ? (ord($m[1]) - 64) * 26 : 0);
+                        $col = ord(substr($m[1], -1)) - 65 + (strlen($m[1]) === 2 ? (ord($m[1][0]) - 64) * 26 : 0);
                         self::check($col >= count($row) && $col < self::COLUMNS, 'Cell order or width');
                         while (count($row) < $col) {
                             $row[] = '';
