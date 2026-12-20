@@ -1,7 +1,7 @@
 <?php
 namespace Extended\Packaged72;
 
-/** Offline MariaDB only. The private dispatcher must be the sole queue consumer. */
+/** Offline MariaDB only. Only this dispatcher may execute durable spreadsheet requests. */
 final class Recovery
 {
     private const MIGRATION = 'sheet72_pack_migration';
@@ -128,16 +128,40 @@ final class Recovery
         ], true);
     }
 
-    /** One job per dedicated Core cron_bridge request. Core switches member context. */
+    private const CURSOR = 'sheet72_pack_last_owner';
+    private static ?array $active = null;
+
+    public static function owns(int $owner, int $id, bool $optIn): bool
+    {
+        return self::$active === [$owner, $id, $optIn];
+    }
+
+    /** Park only the affected request. Leave unfamiliar Core rows available for inspection. */
+    private static function conflict($db, array $job, string $expected, ?string $marker): string
+    {
+        if ($marker !== null) {
+            self::record($db, 'sheet72_pack_review_' . $job['id'], $marker);
+        }
+        $db->query_update(self::JOBS, ['job_state' => 'blocked_' . substr($expected, 7)],
+            $job + ['job_state' => $expected], '', 1);
+        self::record($db, self::BRIDGE, null);
+        return 'changed';
+    }
+
+    /** One turn per owner, oldest queued request first. A live claim has bounded priority. */
     private static function bridge($db): string
     {
-        if (get_param_string('limit_hook', '') !== 'sheet72_pack' || get_param_integer('force', 0) !== 0) {
+        $limit = get_param_string('limit_hook', '');
+        $mixed = $limit === '' && getenv('SHEET72_MIXED') === 'synthetic'
+            && !array_diff(array_keys(find_all_hooks('systems', 'cron')), ['tasks', 'lease72', 'before72', 'sheet72_pack', 'zafter72']);
+        if ((!$mixed && $limit !== 'sheet72_pack') || get_param_integer('force', 0) !== 0 || self::$active !== null) {
             return 'disabled';
         }
         $marker = self::marker($db, self::BRIDGE);
         if ($marker === null) {
+            $last = (int)self::marker($db, self::CURSOR);
             $jobs = $db->query_select(self::JOBS, ['id', 'owner_id', 'job_state'], null,
-                "WHERE job_state IN ('queued_in','queued_all') ORDER BY id", 1);
+                "WHERE BINARY job_state IN ('queued_in','queued_all') ORDER BY (owner_id>" . $last . ") DESC,owner_id,id", 1);
             if (!$jobs) {
                 return 'idle';
             }
@@ -154,23 +178,30 @@ final class Recovery
             $tries = (int)$m[4];
             $ref = $m[5];
         }
+        self::record($db, self::CURSOR, (string)$owner);
         $job = ['id' => $id, 'owner_id' => $owner];
         $state = $db->query_select_value_if_there(self::JOBS, 'job_state', $job);
         $expected = $optIn ? 'queued_in' : 'queued_all';
         $key = ['t_hook' => 'sheet72_pack', 't_title' => 'Spreadsheet export #' . $id];
         $args = serialize([$owner, $id, $optIn]);
         $rows = $db->query_select('task_queue', ['*'], $key, '', 2);
+        if ($marker !== null) {
+            $refs = $db->query_select('task_queue', ['id'], ['t_secure_ref' => $ref], '', 2);
+            if (array_column($refs, 'id') !== array_column($rows, 'id')) {
+                return self::conflict($db, $job, $expected, $marker);
+            }
+        }
         if ($rows) {
             $row = $rows[0];
             if (count($rows) !== 1 || $marker === null || $row['t_args'] !== $args
                 || (int)$row['t_member_id'] !== $owner || $row['t_secure_ref'] !== $ref
                 || (int)$row['t_locked'] !== 1 || (int)$row['t_send_notification'] !== 0
                 || $row['t_hook'] !== $key['t_hook'] || $row['t_title'] !== $key['t_title']) {
-                return 'changed';
+                return self::conflict($db, $job, $expected, $marker);
             }
         }
         if ($state !== $expected && !in_array($state, ['ready', 'denied', 'failed', 'too_large', 'expired'], true)) {
-            return 'changed';
+            return self::conflict($db, $job, $expected, $marker);
         }
         if ($state !== $expected || $tries === 3) {
             if ($state === $expected) {
@@ -193,10 +224,21 @@ final class Recovery
             $row['id'] = $db->query_insert('task_queue', $row, true);
         }
         self::record($db, self::BRIDGE, $prefix . ($tries + 1) . ':' . $ref);
-        require_code('tasks');
+        // Core's generic runner creates a confirmed session and changes request-wide limits.
+        // This private task has no notifications. Run the validated tuple without creating a session.
         require_code('files');
-        require_code('notifications');
-        execute_task_background($row);
+        require_code('hooks/systems/tasks/sheet72_pack');
+        $previous = $GLOBALS['MEMBER_CACHED'];
+        try {
+            $GLOBALS['MEMBER_CACHED'] = $owner;
+            self::$active = [$owner, $id, $optIn];
+            (new \Hook_task_sheet72_pack())->run($owner, $id, $optIn);
+        } finally {
+            self::$active = null;
+            $GLOBALS['MEMBER_CACHED'] = $previous;
+        }
+        $db->query_delete('task_queue', $key + ['id' => $row['id'], 't_secure_ref' => $ref,
+            't_member_id' => $owner, 't_locked' => 1, 't_send_notification' => 0, 't_args' => $args], '', 1);
         self::record($db, self::BRIDGE, null);
         return 'processed';
     }

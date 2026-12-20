@@ -84,6 +84,16 @@ if args.standalone:
         files[module] = files[module].replace('sheet72_jobs', 'sheet72_pack_jobs').replace("'version' => 1", "'version' => 2, 'update_require_upgrade' => true")
         files[task] = files[task].replace("'job_state' => 'waiting'",
             "'job_state' => (getenv('SHEET72_DISPATCH') === 'cron' ? ($optIn ? 'queued_in' : 'queued_all') : 'waiting')")
+        guard = r"""        if (getenv('SHEET72_DISPATCH') === 'cron'
+            && (!class_exists(\Extended\Packaged72\Recovery::class, false)
+                || !\Extended\Packaged72\Recovery::owns($owner, $id, $optIn))) {
+            return null;
+        }
+"""
+        anchor = "        $where = ['id' => $id, 'owner_id' => $owner, 'job_state' =>"
+        if files[task].count(anchor) != 1:
+            raise ValueError('Missing task dispatch guard location')
+        files[task] = files[task].replace(anchor, guard + anchor)
         start = files[module].index("                require_code('tasks');")
         end = files[module].index("                    . ' <a href=", start)
         files[module] = files[module][:start] + r"""                require_once get_file_base() . '/sources_custom/sheet72_pack_recovery.php';
