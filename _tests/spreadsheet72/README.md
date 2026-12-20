@@ -10,20 +10,22 @@ The archived excel_support addon remains excluded. Never ship it with this fixtu
 
 At a18b94b3 a full install over the old addon refused database setup after writing all nine incoming files. The branch installer now reads the optional comma-separated requires_absent field in addon.inf before extraction. Both pilot revisions declare excel_support. A registry hook on disk, an addons row or addons_files ownership suffices to refuse the install. The historical incompatibilities field remains advisory.
 
-Old archives cannot declare the new exclusion. For reverse testing only, set this in the private bootstrap before install_addon runs.
+The development installer now enforces this specific pair in both directions even when the incoming archive predates the exclusion field. No exclusive_addon_groups setting is needed. The optional local policy remains available for other pairs. Recheck the installer after any Core refresh. Stock alpha.42 lacks this protection.
 
-```php
-$SITE_INFO['exclusive_addon_groups'] = array(array('excel_support', 'sheet72_pack'));
-```
+### Unregistered files and concurrent installs
 
-This requires the branch installer. Recheck it after any Core refresh. Stock alpha.42 lacks this check. A local group is required for the reverse direction. Do not infer that an unregistered override is safe, or that two simultaneous installs are serialized. Review orphaned files manually and prevent concurrent installs.
+The private policy checks both file bases. Treat a custom files2.php, files_spout.php or spout path as a reason to stop and review before installing the pilot. Any individual revision 2 pilot file also blocks the legacy package. The registry and ownership checks still apply. Broken links count as residue. This is deliberately conservative. A customized CSV override can be unrelated to excel_support. Inspect its contents and ownership against a trusted backup. Do not automatically delete it or assume that the conflict proves its origin. Update the path inventory and repeat the single-file checks when the package changes.
+
+Both names acquire a nonblocking exclusive flock on the same installer source file before checking the peer. A busy or unavailable lock refuses the request. A conflict closes the lock before rendering the warning. A successful installation holds the handle until the function returns, including final registration and cache work. Core's separate maintenance flag starts after the conflict check. A request arriving during maintenance may wait in Core bootstrap and then see a conflict instead of a busy message.
+
+This covers cooperating install_addon calls sharing one stable installer inode with working advisory locks. It does not coordinate other deployments, replacement of that file, manual uploads, uninstall or separate filesystem replicas. No stale lock file is created. Do not infer that abandoned extraction can be automatically rolled back.
 
 ### Private rehearsal
 
 1. Start from a stopped, disposable MyISAM copy with a closed site, private PHP-FPM sockets, socket-only MariaDB, no scheduler and no public route. Park only the cloned task table as cms_parked72 and use an empty cms_task_queue. Save a paired site archive and SQL dump with checksums before each transition.
 2. Install the archived excel_support-10.x.tar through stock Core. Verify the 89 payloads against the archive and ownership rows. Add a harmless comment to the override and a synthetic uploads/legacy72.csv with leading zeros and accented text. Preserve imports/addons/excel_support.tar. Record byte hashes, registration, control checksums and make_csv output. Save the legacy snapshot.
 3. Exercise local extraction from the verified alpha.42 upgrader on that copy. Verify a changed stock file was replaced and the legacy baseline survived. Apply the branch installer and language string. Test the incoming pilot first without the local group. Repeat with missing registry, ownership alone and registry alone, restoring the original tables and files between cases.
-4. Restore the clean pair, apply the branch installer and local group, install revision 1, seed a grant and upgrade to revision 2. Try the legacy archive against each revision. Seed queued_in and blocked_all jobs and a review marker before reinstalling revision 2. Save the populated pair. Uninstall and verify removal of module, registration and payloads, preservation of jobs, grant and review marker, and stock CSV output.
+4. Restore the clean pair, apply the branch installer without a local group, install revision 1, seed a grant and upgrade to revision 2. Try the legacy archive against each revision. Seed queued_in and blocked_all jobs and a review marker before reinstalling revision 2. Save the populated pair. Uninstall and verify removal of module, registration and payloads, preservation of jobs, grant and review marker, and stock CSV output.
 5. Restore the populated pair, then separately the legacy pair, checking each against its own baseline. Restore both site and database while requests are stopped. Do not overlay the two trees or attempt an in-place downgrade. Recheck the parked queue and control tables. Stop the disposable services and verify the retained baseline.
 
 legacy_matrix.py supplies assertions for the refusal cases. Run without Python optimization. The private supervisor supplies root (legacy.* containing site/, db/, old.tar and new2.tar), sql(query) returning stripped headerless text and request(version, mode, success=True) using a fresh private request. Return blocked only on the expected translated addon conflict. Use status for the two installed flags in legacy,pilot order and csv for a deterministic make_csv SHA-256 digest.
@@ -31,13 +33,23 @@ legacy_matrix.py supplies assertions for the refusal cases. Run without Python o
 ```python
 # Run each call on its corresponding restored fixture for versions 82 through 85.
 verify(root, sql, request, version, True, ('one', 'two', 'partial', 'files', 'db'))
-# On the pilot with the private group configured
+# On the pilot with no private group configured
 verify(root, sql, request, version, False, ('old', 'legacyfiles'))
 ```
 
 The first two modes install full pilot revisions 1 and 2. The next three request a subset, files only and database only. The reverse modes request full and files-only legacy installs.
 
-### Acceptance at bdc475c9
+### Concurrent installation rehearsal
+
+Use network-isolated PHP pools with different Unix sockets. The private supervisor must reject a configured exclusive_addon_groups policy and verify the closed, socket-only copy before running any requests. Use the same request modes as above. Return ok on success and busy only for ADDON_SPREADSHEET_BUSY. Reset the paired snapshot before each race.
+
+* On an empty fixture place each pilot file by itself, then separately the archived files2.php, files_spout.php, registry, a Spout subtree file, a locally edited override and a dangling loader link. Attempt the opposite package on each PHP version. Check the original bytes or link, absence of incoming files, unchanged control tables and no new registration. Repeat with only an addons row or an addons_files row in each direction.
+* Independently hold the installer lock and exercise all seven modes. Check the maintenance flag remains clear. Run install_race.race(request, version, other, preferred, gate) for both old and two. Pair 82 with 83, 83 with 84, 84 with 85 and 85 with 82. The context manager waits for the holdold or holdtwo request to pause just before addon_install_exclusion or immediately before the final install log, and releases it on exit. Use only a bounded pause in a disposable instrumented copy. The competing package and duplicate request must both see busy.
+* Repeat each pool pair with no instrumentation and gate=None. Compare the sole winner against its entire archive and database ownership list. Check the loser left no payload or registration, full and files-only retries refuse the conflict, and no maintenance flag survives. Verify an ordinary revision 1 to 2 upgrade preserves a grant on each runtime.
+
+The PHP 8.2 through 8.5 MyISAM rehearsal passed 60 single-path cases, 16 database-only cases, 28 externally held lock refusals, 16 controlled races, four uninstrumented races and four populated upgrades. The warning template can request image dimensions via HTTP on a cold cache. An offline PHP 8.2 probe acquired the lock independently during both warning image lookups. Keep the pools offline even with a socket-only database.
+
+### Earlier acceptance at bdc475c9 (reverse direction used a local group)
 
 PHP 8.2 through 8.5 passed 20 legacy-first refusals, 12 incomplete-registration cases and 16 reverse refusals across both revisions. The four same-version alpha.42 refreshes used the installed upgrade.php local extraction block. They do not cover the interactive upgrader, a version transition or a Core database migration. The pilot revision upgrade ran on 8.2, populated reinstalls on all four versions and uninstall on 8.5. Both restored snapshots were checked on all four versions. There was no legacy data conversion or shared deployment.
 

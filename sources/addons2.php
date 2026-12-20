@@ -764,6 +764,11 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
 
     $conflict = addon_install_exclusion($addon, $info);
     if ($conflict !== null) {
+        // Rendering a warning may perform slow template image lookups.
+        // This request has made no changes and will never extract anything.
+        if (isset($spreadsheet_lock)) {
+            fclose($spreadsheet_lock);
+        }
         tar_close($tar);
         require_lang('addons');
         warn_exit(do_lang_tempcode('ADDON_INSTALL_EXCLUSION', escape_html($addon), escape_html($conflict)));
