@@ -2,6 +2,8 @@
 
 This directory is a test project. Do not publish its files, register them with the catalogue, or merge them into the installer. The existing excel_support exclusion stays in force. No dependency on the old Spout fork or change to Core make_csv is required.
 
+See the [delivery policy and acceptance results](delivery-policy.md) for sizing, package upgrades and interrupted workers.
+
 ## Contract
 
 Workbook::write accepts an iterable of rows and a writable stream. It generates a single worksheet with inline text cells. There is no automatic coercion to numbers, dates or formulas. Use strings to preserve significant digits. Null and false cast to empty text, true to "1". Unsupported XML characters and Excel escape tokens are rejected. The sheet and ZIP are spooled before copying to the caller. Use a new private output, check completion and only then publish the result. A failure during the final stream copy can leave incomplete bytes.
