@@ -21,11 +21,11 @@ final class MemberSelectionTest
         $db->query("CREATE TEMPORARY TABLE {$p}f_members (PRIMARY KEY (id)) ENGINE=$engine AS
             SELECT 7000+seq AS id, CONCAT('Test',LPAD(404-seq,4,'0')) AS m_username,
                 IF(seq%4=0,7,8) AS m_primary_group, seq%2 AS m_allow_emails_from_staff, 1-seq%2 AS m_allow_emails
-            FROM seq_1_to_403 UNION ALL SELECT 1,'Guest',7,1,0");
+            FROM seq_1_to_403");
+        $db->query("INSERT INTO {$p}f_members (id,m_username,m_primary_group,m_allow_emails_from_staff,m_allow_emails) VALUES (1,'Guest',7,1,0)");
         $db->query("CREATE TEMPORARY TABLE {$p}f_member_custom_fields (mf_member_id int PRIMARY KEY) ENGINE=$engine");
-        $db->query("CREATE TEMPORARY TABLE {$p}f_group_members ENGINE=$engine AS
-            SELECT 7001 AS gm_member_id,7 AS gm_group_id,1 AS gm_validated
-            UNION ALL SELECT 7002,7,0 UNION ALL SELECT 7004,7,1");
+        $db->query("CREATE TEMPORARY TABLE {$p}f_group_members (gm_member_id int,gm_group_id int,gm_validated int) ENGINE=$engine");
+        $db->query("INSERT INTO {$p}f_group_members VALUES (7001,7,1),(7002,7,0),(7004,7,1)");
         if ((int)$db->query_value_if_there("SELECT COUNT(*) FROM {$p}f_members") !== 404) {
             throw new \RuntimeException('Fixture count');
         }
