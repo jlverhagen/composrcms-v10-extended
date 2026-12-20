@@ -112,18 +112,27 @@ class Hook_health_check_integrity extends Hook_Health_Check
         if (strpos(get_db_type(), 'mysql') !== false) {
             $tables = $GLOBALS['SITE_DB']->query_select('db_meta', array('DISTINCT m_table'));
             foreach ($tables as $table) {
-                $results = $GLOBALS['SITE_DB']->query('CHECK TABLE ' . get_table_prefix() . $table['m_table']);
-                $msg_text = $results[0]['Msg_text'];
-                $ok = ($msg_text == 'OK') || (strpos($msg_text, 'closed the table properly') !== false/*common false positive*/) || (strpos($msg_text, 'doesn\'t support check') !== false);
+                $db = $GLOBALS['SITE_DB'];
+                $name = get_table_prefix() . $table['m_table'];
+                $identifier = '`' . str_replace('`', '``', $name) . '`';
+                $results = $db->query('CHECK TABLE ' . $identifier, null, null, true);
+                $status = is_array($results) ? end($results) : false;
+                $text = $status['Msg_text'] ?? '';
+                $type = $status['Msg_type'] ?? '';
+                $ok = (($type === 'status') && ($text === 'OK')) || (strpos($text, 'closed the table properly') !== false) || (strpos($text, "doesn't support check") !== false);
+                $message = 'CHECK TABLE [tt]' . $table['m_table'] . '[/tt] returned "' . $text . '"';
 
-                $message = 'Corrupt table likely needing repairing: [tt]' . $table['m_table'] . '[/tt] gave status "' . $results[0]['Msg_text'] . '"';
-                if (!$ok) {
-                    if ($automatic_repair) {
-                        $results_repair = $GLOBALS['SITE_DB']->query('REPAIR TABLE ' . get_table_prefix() . $table['m_table']);
-                        $ok_repair = $results[0]['Msg_text'] == 'OK';
-                        if ($ok_repair) {
-                            $message = 'Corrupt table automatically repaired: [tt]' . $table['m_table'] . '[/tt] gave status "' . $results[0]['Msg_text'] . '"';
-                        }
+                if (!$ok && $automatic_repair && ($text !== '') && in_array($type, array('error', 'status'), true)) {
+                    // Mixed sites need exact physical metadata from the same writer as REPAIR.
+                    $sql = "SELECT TABLE_NAME AS cms_name, ENGINE AS cms_engine FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='" . db_escape_string($name) . "'";
+                    $engines = $db->_query($sql, null, null, true, false, null, '', false, true);
+                    if (is_array($engines) && (count($engines) === 1) && (($engines[0]['cms_name'] ?? null) === $name) && (($engines[0]['cms_engine'] ?? null) === 'MyISAM')) {
+                        $repair = $db->query('REPAIR TABLE ' . $identifier, null, null, true);
+                        $last = is_array($repair) ? end($repair) : false;
+                        $ok = (($last['Msg_type'] ?? null) === 'status') && (($last['Msg_text'] ?? null) === 'OK');
+                        $message .= $ok ? ' (automatically repaired)' : ' (repair failed: ' . ($last['Msg_text'] ?? 'no result') . ')';
+                    } else {
+                        $message .= ' (automatic repair skipped: MyISAM not confirmed)';
                     }
                 }
                 $this->assert_true($ok, $message);

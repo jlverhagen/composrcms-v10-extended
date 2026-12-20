@@ -1361,6 +1361,8 @@ function step_5()
         if ($engine_choice === '0') {
             $log->attach(step_5_uninstall());
         }
+        // First zone translations need multi_lang() even when a fresh install skips uninstall.
+        require_code('config');
         $log->attach(step_5_core());
         include_cns();
         $log->attach(step_5_core_2());
