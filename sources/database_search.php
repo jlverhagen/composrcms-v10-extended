@@ -1256,6 +1256,13 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
         }
 
         if (multi_lang_content()) {
+            // MyISAM natural-language searches omit terms present in half or more of the rows.
+            // Match plain News terms in boolean mode, retaining natural scores for ordering.
+            $translated_match = $content_where;
+            if ($indexed_news && (!$boolean_search) && (!$only_search_meta) && (strpos($content_where, 'MATCH (') === 0) && (preg_match('/^[\p{L}\p{N}\s]+$/u', $content) === 1) && ($content_where === db_full_text_assemble($content, false))) {
+                $translated_match = db_full_text_assemble($content, true);
+            }
+
             $where_alternative_matches = array();
 
             if (($content_where != '') || (preg_match('#t\d+\.text_original#', $where_clause) != 0) || (preg_match('#t\d+\.text_original#', $select) != 0)) {
@@ -1284,7 +1291,7 @@ function get_search_rows($meta_type, $meta_id_field, $content, $boolean_search, 
 
                     if ((!$only_titles) || ($i == 0)) {
                         $search_field = $indexed_news ? ('ns.s_' . substr($field, 2)) : ('t' . strval($i) . '.text_original');
-                        $where_clause_2 = preg_replace('#\?#', $search_field, $content_where);
+                        $where_clause_2 = preg_replace('#\?#', $search_field, $translated_match);
                         $where_clause_3 = $where_clause;
                         if (($table == 'f_members') && (substr($field, 0, 6) == 'field_') && (db_has_subqueries($db->connection_read))) { // HACKHACK
                             $where_clause_3 .= (($where_clause == '') ? '' : ' AND ') . 'NOT EXISTS (SELECT * FROM ' . $db->get_table_prefix() . 'f_cpf_perms cpfp WHERE cpfp.member_id=r.id AND cpfp.field_id=' . substr($field, 6) . ' AND cpfp.guest_view=0)';
