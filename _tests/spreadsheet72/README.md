@@ -50,4 +50,25 @@ Run MemberSelectionTest::run($expectedPrivateDataDirectory, $engine) once per fr
 
 The test checks each heading and each synthetic ID and username in both CSV and decoded XLSX. Expected record counts in case order are 403, 202, 101, 1, 403, 0, 403, 202, 200, 200, 400, 400 and 200. Coverage includes reversed usernames, automatic inclusion of the sort column, opposing email preferences, an excluded guest, overlapping memberships and the 500-link lookup threshold.
 
-This directly invokes the task. An Admin Zone pilot still needs authenticated submission, worker permission rechecks and private delivery tests. Default pagination is covered. The optional max parameter and whole-file sorting for non-ID orders still need review before large exports. No preset, custom field or sensitive column acceptance is implied.
+This directly invokes the task. For authenticated submission, worker permission rechecks and private delivery, see the separate pilot below. Default pagination is covered. The optional max parameter and whole-file sorting for non-ID orders still need review before large exports. No preset, custom field or sensitive column acceptance is implied.
+
+## Private Admin Zone pilot
+
+Use an offline, closed, synthetic CMS with dedicated socket-only FPM pools and MariaDB, the private Workbook fixture installed and excel_support absent. The pilot requires a server-side SHEET72 FastCGI variable. Never expose this fixture to the network. Leave the ordinary member CSV screen unchanged.
+
+Place admin_sheet72.php in adminzone/pages/modules_custom and sheet72.php in sources_custom/hooks/systems/tasks. The directory above the CMS root must contain the corrected download_member_csv.php as task72.php and MemberExport.php as Download72.php. The following fixture schema assumes the cms_ prefix and a synthetic administrator with ID 2.
+
+```sql
+CREATE TABLE cms_sheet72_grants(owner_id int primary key,enabled tinyint not null) ENGINE=MyISAM;
+INSERT INTO cms_sheet72_grants VALUES (2,1);
+CREATE TABLE cms_sheet72_jobs(id int auto_increment primary key,owner_id int not null,state varchar(16) not null,payload mediumtext not null,expires_at int not null) ENGINE=MyISAM;
+```
+
+Use the actual adminzone/index.php?page=admin_sheet72 route with a confirmed Core session and the form's CSRF token. The dedicated screen offers ID and Username, ordered by ID, with newsletter opt-in filtering checked by default. Only the queue action temporarily enables Core's cached background option for the request. It restores the prior value and smart cache in a finally block. Do not use this simulation in a distributed implementation.
+
+1. Verify the guest and non-admin cannot see the form. Verify immediate XLSX headers, length, ZIP integrity and worksheet cells with both newsletter settings.
+2. Require a waiting job and a distinct unlocked sheet72 task for the correct owner with notifications disabled. Invoke only this task through Core data/tasks.php with its private reference in a separate request. Keep references and cookies out of logs. Verify task completion, collection and the exact selected IDs.
+3. Repeat after revoking the fixture grant between submission and processing. Expect denied with an empty payload. Check a previously opened form and collection of an existing ready result while revoked. Restore permission and repeat with actual loss of Admin Zone access. Restore and verify all fixture account fields.
+4. Confirm another owner's ready row is neither listed nor downloadable. Move a test result past expiry and verify collection fails. Confirm the original queue and background setting are preserved.
+
+The private pilot caps completed workbooks at 1 MiB and buffers them for ten-minute owner-only collection. Expiry blocks retrieval. It does not purge database payloads or temporary CSV files. The matrix used confirmed fixture sessions and direct FastCGI requests, with manual worker dispatch. Browser login, scheduler pickup, durable cleanup, mid-request revocation, concurrency, large exports and packaged deployment still need separate acceptance. No attachment or email is sent.
