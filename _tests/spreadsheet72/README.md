@@ -79,7 +79,7 @@ Place cron_sheet72.php in sources_custom/hooks/systems/cron as sheet72.php on th
 
 Use a bounded, single scheduler with an exclusive lock on the test database. Run the Core tasks cron hook only with an isolated queue. It processes every unlocked job. Verify unrelated tasks are preserved and restore any private test lock in a finally block. Test automatic pickup separately from a full cron bridge run.
 
-- Chrome accepted immediate and queued downloads via an SSH loopback relay limited to synthetic forms. The relay held a confirmed fixture session and verified both response archives and worksheet IDs. Interactive login and direct browser cookie handling remain untested.
+- Chrome accepted immediate and queued downloads via an SSH loopback relay limited to synthetic forms. The relay held a confirmed fixture session and verified both response archives and worksheet IDs. The separate direct check below covers browser-managed authentication.
 - On each PHP 8.2 through 8.5 pool, submit four simultaneous immediate requests, four concurrent queue requests and four concurrent collections. Alternate newsletter-only and all-member selections. Verify distinct job IDs, header lengths, ZIP integrity and exact worksheet IDs. The scheduler processes queued jobs sequentially within a tick.
 - Verify expiry leaves valid results intact. Advance synthetic deadlines in batches, execute idle cleanup twice per pool, compare metadata and payload lengths, and compare pre-run and final temporary-file inventories.
 
@@ -97,4 +97,10 @@ Load Workbook, the pilot task and LimitTest.php in a guarded fixture request. In
 
 The private Admin Zone reports a completed workbook over the cap instead of sending an attachment. The task marks the result too_large with no payload. To exercise both paths, use the same session-local forum table pattern as MemberSelectionTest, include the active synthetic administrator for permission checks, and generate 32,000 opted-in synthetic members with distinct, low-compressibility 50-character usernames. This is a storage stress case. Export size depends on the data and compression, so the row count alone does not define the delivery limit.
 
-These tests cover abandoned queue state, acknowledgement replay and an input exception. They do not simulate an OS-level crash during disk writes. Before distribution, cover full browser login, production scheduling, mid-request revocation, crash recovery, sustained large exports and packaged lifecycle. The pilot remains excluded from distribution.
+These tests cover abandoned queue state, acknowledgement replay and an input exception. They do not simulate an OS-level crash during disk writes. Before distribution, cover production scheduling, mid-request revocation, crash recovery, sustained large exports and packaged lifecycle. The pilot remains excluded from distribution.
+
+### Direct Chrome check and private theme assets
+
+Use a separate loopback-only origin through the private tunnel. Forward the CMS login form, session cookies, export form and logout to the isolated Admin Zone. No preauthenticated server-side session is supplied in this check. Verify the guest login challenge, sign in manually, verify immediate and queued downloads, expire the result, check that collection disappears, then log out and verify the guest challenge returns. Do not retain login credentials or cookie values in evidence.
+
+The minimal export listener originally denied theme requests. For the English Admin Zone, use theme_assets.theme_asset on GET requests after validating the host. Serve only its fixed CSS targets through private FPM. Resolve static paths under the fixture theme root, limit sizes and serve correct content types. Permit local styles, images and fonts under the listener's content security policy. Test both the original sheet.php requests and warm templates_cached paths. In Chrome the expected font stack starts with Open Sans and all 287 images loaded on the test screen. This check does not cover JavaScript menus or the public-facing theme. No change to distributed theme files is required for this listener issue.
