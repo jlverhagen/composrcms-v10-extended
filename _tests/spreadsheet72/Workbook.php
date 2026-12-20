@@ -1,0 +1,329 @@
+<?php
+// Investigation only (#72). Neither an addon override nor an upload endpoint.
+namespace Extended\Spreadsheet72;
+
+use RuntimeException;
+use ZipArchive;
+
+final class Workbook
+{
+    private const MAIN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+    private const DOC = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+    private const REL = 'http://schemas.openxmlformats.org/package/2006/relationships';
+    private const TYPES = 'http://schemas.openxmlformats.org/package/2006/content-types';
+    private const MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+    private const SHEET = 'xl/worksheets/sheet1.xml';
+    private const PART = 33554432;
+    private const TOTAL = 67108864;
+    private const ROWS = 100000;
+    private const COLUMNS = 256;
+    private const ROW_BYTES = 1048576;
+    private const CELL_BYTES = 32767;
+
+    private static function check(bool $condition, string $reason): void
+    {
+        if (!$condition) {
+            throw new RuntimeException($reason);
+        }
+    }
+
+    private static function column(int $i): string
+    {
+        return ($i >= 26 ? chr(64 + intdiv($i, 26)) : '') . chr(65 + $i % 26);
+    }
+
+    private static function put($file, string $data): void
+    {
+        self::check(fwrite($file, $data) === strlen($data), 'Incomplete spool write');
+    }
+
+    /** Read ZIP members directly. No extraction, URL opens, DOM or global loader changes. */
+    private static function parse(ZipArchive $zip, string $name, string $root, callable $start, callable $text, callable $end): void
+    {
+        $info = $zip->statName($name);
+        self::check($info !== false, 'Required part missing');
+        $in = $zip->getStream($name);
+        self::check($in !== false, 'Unreadable part');
+        $stack = [];
+        $parser = xml_parser_create_ns('UTF-8', '|');
+        xml_parser_set_option($parser, XML_OPTION_CASE_FOLDING, false);
+        xml_set_external_entity_ref_handler($parser, static fn() => false);
+        xml_set_element_handler($parser,
+            static function ($p, $tag, $attrs) use (&$stack, $root, $start) {
+                self::check(count($stack) < 48 && count($attrs) <= 64, 'XML nesting or attribute limit');
+                if (!$stack) {
+                    self::check($tag === $root, 'Unexpected part root');
+                }
+                $start($tag, $attrs, $stack);
+                $stack[] = $tag;
+            },
+            static function ($p, $tag) use (&$stack, $end) {
+                $end($tag, $stack);
+                array_pop($stack);
+            }
+        );
+        xml_set_character_data_handler($parser, static function ($p, $s) use (&$stack, $text) {
+            $text($s, $stack);
+        });
+        $bytes = 0;
+        $crc = hash_init('crc32b');
+        $last = '';
+        try {
+            while (!feof($in)) {
+                $chunk = fread($in, 8192);
+                self::check($chunk !== false && ($chunk !== '' || feof($in)), 'Part read failed');
+                if ($bytes === 0) {
+                    $prefix = str_starts_with($chunk, "\xef\xbb\xbf") ? substr($chunk, 3) : $chunk;
+                    self::check(str_starts_with(ltrim($prefix), '<'), 'Expected UTF-8 XML');
+                    if (str_starts_with($prefix, '<?xml')) {
+                        self::check(preg_match('~^<\?xml\s+version\s*=\s*["\x27]1\.0["\x27](?:\s+encoding\s*=\s*["\x27]utf-8["\x27])?(?:\s+standalone\s*=\s*["\x27](?:yes|no)["\x27])?\s*\?>~i', $prefix) === 1, 'Unsupported XML declaration');
+                    }
+                }
+                $bytes += strlen($chunk);
+                self::check($bytes <= $info['size'] && $bytes <= self::PART, 'Part size exceeded');
+                // Strict profile excludes DTDs, CDATA and comments, including split openers.
+                self::check(!str_contains($chunk, "\0") && !str_contains($last . $chunk, '<!'), 'Unsupported XML markup');
+                $last = substr($chunk, -1);
+                hash_update($crc, $chunk);
+                self::check(xml_parse($parser, $chunk, false) === 1, 'Malformed XML');
+            }
+            self::check(xml_parse($parser, '', true) === 1 && !$stack, 'Incomplete XML');
+            self::check($bytes === $info['size'] && hash_final($crc) === sprintf('%08x', $info['crc']), 'Part integrity failure');
+        } finally {
+            fclose($in);
+        }
+    }
+
+    private static function inspect(ZipArchive $zip): void
+    {
+        $total = 0;
+        $seen = [];
+        self::check($zip->numFiles <= 32, 'Too many parts');
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $s = $zip->statIndex($i);
+            self::check($s !== false && !isset($seen[$s['name']]), 'Duplicate or invalid part');
+            $seen[$s['name']] = true;
+            self::check(in_array($s['name'], ['[Content_Types].xml', '_rels/.rels', 'xl/workbook.xml',
+                'xl/_rels/workbook.xml.rels', self::SHEET, 'xl/sharedStrings.xml', 'xl/styles.xml',
+                'xl/theme/theme1.xml', 'docProps/app.xml', 'docProps/core.xml'], true), 'Unsupported workbook part');
+            $total += $s['size'];
+            self::check($s['size'] <= self::PART && $total <= self::TOTAL &&
+                $s['encryption_method'] === 0 && in_array($s['comp_method'], [0, 8], true), 'Unsupported archive or size');
+        }
+        $ignore = static function () {};
+        $types = [];
+        self::parse($zip, '[Content_Types].xml', self::TYPES . '|Types',
+            static function ($tag, $a) use (&$types) {
+                if ($tag === self::TYPES . '|Override') {
+                    $part = $a['PartName'] ?? '';
+                    self::check(!isset($types[$part]), 'Duplicate content type');
+                    $types[$part] = $a['ContentType'] ?? '';
+                }
+            }, $ignore, $ignore);
+        self::check(($types['/xl/workbook.xml'] ?? '') === self::MIME . 'sheet.main+xml' &&
+            ($types['/' . self::SHEET] ?? '') === self::MIME . 'worksheet+xml', 'Invalid content types');
+        $id = null;
+        self::parse($zip, 'xl/workbook.xml', self::MAIN . '|workbook',
+            static function ($tag, $a, $stack) use (&$id) {
+                if ($tag === self::MAIN . '|sheet') {
+                    self::check($id === null && end($stack) === self::MAIN . '|sheets' && ($a['state'] ?? 'visible') === 'visible', 'Expected one visible sheet');
+                    $id = $a[self::DOC . '|id'] ?? '';
+                }
+                self::check($tag !== self::MAIN . '|definedName', 'Defined names unsupported');
+            }, $ignore, $ignore);
+        self::check(is_string($id) && $id !== '', 'Sheet relationship missing');
+        foreach (['_rels/.rels', 'xl/_rels/workbook.xml.rels'] as $file) {
+            $links = [];
+            self::parse($zip, $file, self::REL . '|Relationships',
+                static function ($tag, $a) use (&$links) {
+                    if ($tag === self::REL . '|Relationship') {
+                        $key = $a['Id'] ?? '';
+                        $target = $a['Target'] ?? '';
+                        self::check($key !== '' && !isset($links[$key]) && ($a['TargetMode'] ?? 'Internal') === 'Internal'
+                            && preg_match('~^/?[a-zA-Z0-9/]+\.xml$~D', $target) === 1, 'Unsupported relationship');
+                        $links[$key] = [$a['Type'] ?? '', $target];
+                    }
+                }, $ignore, $ignore);
+            if ($file === '_rels/.rels') {
+                self::check(in_array([self::DOC . '/officeDocument', 'xl/workbook.xml'], $links, true) ||
+                    in_array([self::DOC . '/officeDocument', '/xl/workbook.xml'], $links, true), 'Workbook link missing');
+            } else {
+                self::check(in_array($links[$id] ?? null, [
+                    [self::DOC . '/worksheet', 'worksheets/sheet1.xml'],
+                    [self::DOC . '/worksheet', '/' . self::SHEET],
+                ], true), 'Unsupported sheet link');
+            }
+        }
+    }
+
+    /** Trusted local input only. Stage output until the entire read succeeds.
+     * The callback receives (one-based row number, list of raw text values).
+     * Dates and number formats are not interpreted. No formula evaluation.
+     */
+    public static function read(string $path, callable $emit): void
+    {
+        self::check(stream_is_local($path) && !str_contains($path, '://') && is_file($path) && filesize($path) <= self::TOTAL, 'Expected bounded local file');
+        $zip = new ZipArchive();
+        self::check($zip->open($path, ZipArchive::RDONLY | ZipArchive::CHECKCONS) === true, 'Invalid ZIP');
+        try {
+            self::inspect($zip);
+            $strings = tmpfile();
+            $index = tmpfile();
+            self::check($strings !== false && $index !== false, 'Private spool unavailable');
+            $count = 0;
+            $value = '';
+            $add = static function ($s, $stack) use (&$value) {
+                if (in_array(end($stack), [self::MAIN . '|t', self::MAIN . '|v'], true)) {
+                    self::check(strlen($value) + strlen($s) <= self::CELL_BYTES, 'Cell limit');
+                    $value .= $s;
+                }
+            };
+            $main = self::MAIN . '|';
+            if ($zip->locateName('xl/sharedStrings.xml') !== false) {
+                self::parse($zip, 'xl/sharedStrings.xml', $main . 'sst',
+                    static function ($tag, $attrs, $stack) use ($main, &$value) {
+                        if ($tag === $main . 'si') {
+                            self::check(end($stack) === $main . 'sst', 'Invalid shared string');
+                            $value = '';
+                        }
+                        self::check($tag !== $main . 'rPh', 'Phonetic text unsupported');
+                    }, $add,
+                    static function ($tag) use ($main, &$count, &$value, $strings, $index) {
+                        if ($tag === $main . 'si') {
+                            self::check(++$count <= 500000, 'String count limit');
+                            $offset = ftell($strings);
+                            self::check($offset !== false, 'String spool failed');
+                            self::put($index, pack('NN', $offset, strlen($value)));
+                            self::put($strings, $value);
+                        }
+                    });
+            }
+            $row = [];
+            $number = $size = $cells = 0;
+            $type = null;
+            $data = false;
+            $seenValue = false;
+            self::parse($zip, self::SHEET, $main . 'worksheet',
+                static function ($tag, $a, $stack) use ($main, &$number, &$row, &$type, &$size, &$value, &$cells, &$data, &$seenValue) {
+                    if ($tag === $main . 'sheetData') {
+                        self::check(!$data && count($stack) === 1, 'Invalid sheet data');
+                        $data = true;
+                    } elseif ($tag === $main . 'row') {
+                        $r = $a['r'] ?? '';
+                        self::check(end($stack) === $main . 'sheetData' && (string)(int)$r === $r && (int)$r > $number && (int)$r <= self::ROWS, 'Row order or limit');
+                        $number = (int)$r;
+                        $row = [];
+                        $size = 0;
+                    } elseif ($tag === $main . 'c') {
+                        self::check(end($stack) === $main . 'row' && ++$cells <= 1000000 &&
+                            preg_match('/^([A-Z]{1,2})([1-9][0-9]*)$/D', $a['r'] ?? '', $m) === 1 && $m[2] === (string)$number, 'Invalid cell address or limit');
+                        $col = ord(substr($m[1], -1)) - 65 + (strlen($m[1]) === 2 ? (ord($m[1]) - 64) * 26 : 0);
+                        self::check($col >= count($row) && $col < self::COLUMNS, 'Cell order or width');
+                        while (count($row) < $col) {
+                            $row[] = '';
+                        }
+                        $type = $a['t'] ?? 'n';
+                        self::check(in_array($type, ['s', 'inlineStr', 'n', 'b'], true), 'Unsupported cell type');
+                        $value = '';
+                        $seenValue = false;
+                    } elseif ($tag === $main . 'v' || $tag === $main . 'is') {
+                        self::check(!$seenValue && end($stack) === $main . 'c' && ($type === 'inlineStr') === ($tag === $main . 'is'), 'Unexpected value');
+                        $seenValue = true;
+                    } elseif ($tag === $main . 't') {
+                        self::check($type === 'inlineStr' && in_array($main . 'is', $stack, true), 'Unexpected text');
+                    } elseif (in_array($main . 'sheetData', $stack, true)) {
+                        self::check(in_array($tag, [$main . 'r', $main . 'rPr'], true) || in_array($main . 'rPr', $stack, true), 'Unsupported cell markup or formula');
+                    }
+                }, $add,
+                static function ($tag) use ($main, &$row, &$number, &$type, &$size, &$value, $count, $strings, $index, $emit) {
+                    if ($tag === $main . 'c') {
+                        if ($type === 's') {
+                            $i = (int)$value;
+                            self::check((string)$i === $value && $i >= 0 && $i < $count && fseek($index, $i * 8) === 0, 'Invalid shared index');
+                            $entry = fread($index, 8);
+                            self::check(strlen($entry) === 8, 'Short index read');
+                            [$offset, $length] = array_values(unpack('N2', $entry));
+                            self::check(fseek($strings, $offset) === 0, 'String seek failed');
+                            $value = $length ? fread($strings, $length) : '';
+                            self::check($value !== false && strlen($value) === $length, 'Short string read');
+                        } elseif ($type === 'b') {
+                            self::check($value === '0' || $value === '1', 'Invalid boolean');
+                        } elseif ($type === 'n') {
+                            self::check($value === '' || is_numeric($value), 'Invalid numeric value');
+                        }
+                        $size += strlen($value);
+                        self::check($size <= self::ROW_BYTES, 'Expanded row limit');
+                        $row[] = $value;
+                        $type = null;
+                    } elseif ($tag === $main . 'row') {
+                        $emit($number, $row);
+                    }
+                });
+            self::check($data, 'Sheet data missing');
+        } finally {
+            $zip->close();
+            if (isset($strings) && is_resource($strings)) {
+                fclose($strings);
+            }
+            if (isset($index) && is_resource($index)) {
+                fclose($index);
+            }
+        }
+    }
+
+    /** Emit text-only cells, including formula-looking values. Caller owns the output stream. */
+    public static function write(iterable $rows, $output): void
+    {
+        $sheet = tmpfile();
+        $archive = tmpfile();
+        self::check($sheet !== false && $archive !== false, 'Spool unavailable');
+        $zip = new ZipArchive();
+        try {
+            self::put($sheet, '<worksheet xmlns="' . self::MAIN . '"><sheetData>');
+            $r = $cells = 0;
+            foreach ($rows as $row) {
+                self::check(is_array($row) && ++$r <= self::ROWS && count($row) <= self::COLUMNS, 'Row limit');
+                self::put($sheet, '<row r="' . $r . '">');
+                $i = $size = 0;
+                foreach ($row as $s) {
+                    self::check(is_scalar($s) || $s === null, 'Expected scalar');
+                    $s = (string)$s;
+                    $size += strlen($s);
+                    self::check(++$cells <= 1000000 && strlen($s) <= self::CELL_BYTES && $size <= self::ROW_BYTES, 'Value limit');
+                    self::check(preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x{fffe}\x{ffff}]|_x[0-9a-f]{4}_/iu', $s) === 0, 'Unsupported text or XML escape');
+                    $s = str_replace("\r", '&#13;', htmlspecialchars($s, ENT_XML1 | ENT_NOQUOTES, 'UTF-8'));
+                    self::put($sheet, '<c r="' . self::column($i++) . $r . '" t="inlineStr"><is><t xml:space="preserve">' . $s . '</t></is></c>');
+                }
+                self::put($sheet, '</row>');
+                self::check(ftell($sheet) <= self::PART - 32, 'Worksheet size limit');
+            }
+            self::put($sheet, '</sheetData></worksheet>');
+            self::check(fflush($sheet), 'Spool flush failed');
+            $name = stream_get_meta_data($archive)['uri'];
+            self::check($zip->open($name, ZipArchive::OVERWRITE) === true, 'ZIP creation failed');
+            $parts = [
+                '[Content_Types].xml' => '<Types xmlns="' . self::TYPES . '"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="' . self::MIME . 'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="' . self::MIME . 'worksheet+xml"/></Types>',
+                '_rels/.rels' => '<Relationships xmlns="' . self::REL . '"><Relationship Id="rId1" Type="' . self::DOC . '/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+                'xl/workbook.xml' => '<workbook xmlns="' . self::MAIN . '" xmlns:r="' . self::DOC . '"><sheets><sheet name="Data" sheetId="1" r:id="rId1"/></sheets></workbook>',
+                'xl/_rels/workbook.xml.rels' => '<Relationships xmlns="' . self::REL . '"><Relationship Id="rId1" Type="' . self::DOC . '/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
+            ];
+            foreach ($parts as $part => $xml) {
+                self::check($zip->addFromString($part, $xml), 'ZIP metadata failed');
+            }
+            self::check($zip->addFile(stream_get_meta_data($sheet)['uri'], self::SHEET) && $zip->close(), 'ZIP finalization failed');
+            // libzip may replace the temporary inode when committing.
+            $in = fopen($name, 'rb');
+            self::check($in !== false, 'ZIP reopen failed');
+            try {
+                $size = fstat($in)['size'];
+                self::check($size > 0 && stream_copy_to_stream($in, $output) === $size, 'Short workbook output');
+            } finally {
+                fclose($in);
+            }
+        } finally {
+            unset($zip);
+            fclose($sheet);
+            fclose($archive);
+        }
+    }
+}
