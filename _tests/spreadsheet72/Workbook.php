@@ -156,11 +156,45 @@ final class Workbook
         }
     }
 
-    /** Trusted local input only. Stage output until the entire read succeeds.
+    /** Trusted local input only. Parse and validate before delivering any rows.
+     * Callers still own transaction handling for replay I/O or callback failures.
      * The callback receives (one-based row number, list of raw text values).
      * Dates and number formats are not interpreted. No formula evaluation.
      */
     public static function read(string $path, callable $emit): void
+    {
+        $rows = tmpfile();
+        self::check($rows !== false, 'Row spool unavailable');
+        try {
+            $count = 0;
+            self::parseRows($path, static function (int $number, array $row) use ($rows, &$count) {
+                // XML 1.0 excludes NUL. Track width to distinguish [] from [''].
+                // Space is bounded by TOTAL text bytes, up to COLUMNS delimiters per row
+                // and ten header bytes per row (including sparse columns).
+                $data = implode("\0", $row);
+                self::put($rows, pack('NNn', $number, strlen($data), count($row)));
+                self::put($rows, $data);
+                ++$count;
+            });
+            self::check(fflush($rows) && rewind($rows), 'Row spool flush or rewind failed');
+            for ($i = 0; $i < $count; ++$i) {
+                $header = fread($rows, 10);
+                self::check($header !== false && strlen($header) === 10, 'Short row header');
+                $fields = unpack('Nnumber/Nlength/nwidth', $header);
+                $length = $fields['length'];
+                self::check($fields['width'] <= self::COLUMNS && $length <= self::ROW_BYTES + self::COLUMNS, 'Invalid staged row');
+                $data = $length ? fread($rows, $length) : '';
+                self::check($data !== false && strlen($data) === $length, 'Short row read');
+                $row = $fields['width'] ? explode("\0", $data) : [];
+                self::check(count($row) === $fields['width'], 'Staged row width mismatch');
+                $emit($fields['number'], $row);
+            }
+        } finally {
+            fclose($rows);
+        }
+    }
+
+    private static function parseRows(string $path, callable $emit): void
     {
         self::check(!str_contains($path, '://') && stream_is_local($path) && is_file($path) && filesize($path) <= self::TOTAL, 'Expected bounded local file');
         $zip = new ZipArchive();
