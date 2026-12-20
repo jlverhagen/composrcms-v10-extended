@@ -50,6 +50,7 @@ if args.revision == '2':
     ])
 
 if args.standalone:
+    files[prefix + 'sheet72_pack_recovery.php'] = (root / 'Recovery.php').read_text(encoding='utf-8')
     module = 'adminzone/pages/modules_custom/admin_sheet72_pack.php'
     schema = (root / 'schema72.inc').read_text(encoding='utf-8')
     if args.revision == '1':
@@ -84,7 +85,11 @@ if args.standalone:
         files[prefix + 'hooks/systems/cron/sheet72_pack.php'] = transform(root / 'cron_sheet72.php', [
             ('Hook_cron_sheet72', 'Hook_cron_sheet72_pack'),
             ("tasks/sheet72'", "tasks/sheet72_pack'"),
-            ('Hook_task_sheet72::expire();', r"""Hook_task_sheet72_pack::expire();
+            ('Hook_task_sheet72::expire();', r"""require_once get_file_base() . '/sources_custom/sheet72_pack_recovery.php';
+        if (in_array(\Extended\Packaged72\Recovery::tick(), ['busy', 'migrating'], true)) {
+            return;
+        }
+        Hook_task_sheet72_pack::expire();
         if (getenv('SHEET72_CLEANUP') === 'apply') {
             require_once get_file_base() . '/sources_custom/sheet72_pack_scratch.php';
             \Extended\Packaged72\Scratch::recover();
