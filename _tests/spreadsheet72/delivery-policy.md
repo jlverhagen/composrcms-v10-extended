@@ -14,7 +14,7 @@ Applies only to the offline #72 member pilot. Keep excel_support excluded. Nothi
 
 Run hard_stop.py with the absolute path to the PHP binary and a private scratch directory. It creates a fresh directory per case. Add --clean-orphans only for approved cleanup. The supervisor kills its own child after 10,000 synthetic rows, verifies an empty pending output and absent final output, then retries the 25,000-row case in fresh storage. Completed test workbooks remain for verification until approved cleanup.
 
-Synthetic ID plus 50-character low-compressibility text, PHP CLI 8.2.36, 8.3.37, 8.4.24 and 8.5.13. Each size ran once per version. Each run wrote, read and compared every row, then independently checked ZIP integrity. Largest observed elapsed times and sampled scratch bytes across the four runs are shown below.
+Synthetic ID plus 50-character low-compressibility text, PHP CLI 8.2.36, 8.3.37, 8.4.28 and 8.5.13. Each size ran once per version. Each run wrote, read and compared every row, then independently checked ZIP integrity. Largest observed elapsed times and sampled scratch bytes across the four runs are shown below.
 
 | Rows | XLSX bytes | Peak sampled scratch bytes | Write seconds | Read seconds |
 | ---: | ---: | ---: | ---: | ---: |
@@ -22,7 +22,7 @@ Synthetic ID plus 50-character low-compressibility text, PHP CLI 8.2.36, 8.3.37,
 | 10,000 | 440,254 | 2,535,942 | 0.182 | 0.222 |
 | 25,000 | 1,097,259 | 6,402,947 | 0.438 | 0.537 |
 | 50,000 | 2,191,904 | 12,847,592 | 0.890 | 1.066 |
-| 100,000 | 4,381,122 | 30,117,936 | 1.556 | 2.090 |
+| 100,000 | 4,381,122 | 30,117,936 | 1.725 | 2.090 |
 
 The PHP allocator reported a 2 MiB peak in each standalone run. This excludes native allocations, the CMS, database access, CSV generation and concurrent requests. Scratch was sampled every 5 ms and can miss short peaks. This is a small sizing study, not a production capacity guarantee. Every killed CLI writer left three scratch entries totaling 2,095,664 bytes. The supervisor removed only its own verified entries after process exit.
 
