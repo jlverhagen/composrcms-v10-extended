@@ -82,6 +82,14 @@ if args.standalone:
         if 'Scratch::during' not in files[task] or 'Scratch::path' not in files[csv_path]:
             raise ValueError('Unexpected scratch routing')
         files[module] = files[module].replace('sheet72_jobs', 'sheet72_pack_jobs').replace("'version' => 1", "'version' => 2, 'update_require_upgrade' => true")
+        files[task] = files[task].replace("'job_state' => 'waiting'",
+            "'job_state' => (getenv('SHEET72_DISPATCH') === 'cron' ? ($optIn ? 'queued_in' : 'queued_all') : 'waiting')")
+        start = files[module].index("                require_code('tasks');")
+        end = files[module].index("                    . ' <a href=", start)
+        files[module] = files[module][:start] + r"""                require_once get_file_base() . '/sources_custom/sheet72_pack_recovery.php';
+                $id = \Extended\Packaged72\Recovery::enqueue($owner, $optIn);
+                return make_string_tempcode('Queued XLSX #' . strval($id)
+""" + files[module][end:]
         files[prefix + 'hooks/systems/cron/sheet72_pack.php'] = transform(root / 'cron_sheet72.php', [
             ('Hook_cron_sheet72', 'Hook_cron_sheet72_pack'),
             ("tasks/sheet72'", "tasks/sheet72_pack'"),
@@ -121,6 +129,16 @@ description="{description}"
 incompatibilities="excel_support"
 dependencies=""
 '''
+if args.standalone:
+    files['addon.inf'] += 'finalise_registration="1"\n'
+    files[registry] = files[registry].replace('    public function get_file_list()', r"""    public function finalise_registration(array $paths)
+    {
+        require_once get_file_base() . '/sources_custom/sheet72_pack_recovery.php';
+        \Extended\Packaged72\Recovery::finish(%s, $paths);
+    }
+
+    public function get_file_list()""" % args.revision)
+
 with tarfile.open(args.archive, 'x:', format=tarfile.USTAR_FORMAT) as archive:
     for path in ['addon.inf', *sorted(set(files) - {'addon.inf'})]:
         data = files[path].encode('utf-8')
