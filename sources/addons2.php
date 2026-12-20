@@ -637,6 +637,46 @@ function create_addon($file, $files, $addon, $incompatibilities, $dependencies, 
 }
 
 /**
+ * Check explicitly exclusive addons before any file or module writes.
+ * Existing advisory incompatibilities retain their historical meaning.
+ *
+ * @param  ID_TEXT $addon Incoming addon name
+ * @param  array $info Parsed archive metadata
+ * @return ?string Conflicting addon (null: none)
+ */
+function addon_install_exclusion($addon, $info)
+{
+    $peers = array();
+    if (!empty($info['requires_absent'])) {
+        $peers = array_map('trim', explode(',', $info['requires_absent']));
+    }
+    // Site policy also protects against an older archive that knows nothing
+    // about its replacement. Never trust registry caches during an install.
+    foreach (($GLOBALS['SITE_INFO']['exclusive_addon_groups'] ?? array()) as $group) {
+        if (in_array($addon, $group, true)) {
+            $peers = array_merge($peers, $group);
+        }
+    }
+    foreach (array_unique($peers) as $peer) {
+        if ($peer === $addon || $peer === '') {
+            continue;
+        }
+        if (preg_match('#^[a-zA-Z0-9_]+$#D', $peer) !== 1) {
+            return $peer;
+        }
+        $registry = '/hooks/systems/addon_registry/' . $peer . '.php';
+        $key = array('addon_name' => $peer);
+        if (is_file(get_file_base() . '/sources' . $registry)
+            || is_file(get_file_base() . '/sources_custom' . $registry)
+            || $GLOBALS['SITE_DB']->query_select_value_if_there('addons', 'addon_name', $key) !== null
+            || $GLOBALS['SITE_DB']->query_select('addons_files', array('id'), $key, '', 1)) {
+            return $peer;
+        }
+    }
+    return null;
+}
+
+/**
  * Install an addon.
  *
  * @param  string $file Name of the addon TAR file
@@ -666,6 +706,14 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     $info = better_parse_ini_file(null, $info_file['data']);
 
     $addon = $info['name'];
+
+    $conflict = addon_install_exclusion($addon, $info);
+    if ($conflict !== null) {
+        tar_close($tar);
+        site_maintenance_lock_disengage();
+        require_lang('addons');
+        warn_exit(do_lang_tempcode('ADDON_INSTALL_EXCLUSION', escape_html($addon), escape_html($conflict)));
+    }
 
     $was_already_installed = addon_installed($addon, true);
 

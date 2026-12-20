@@ -171,6 +171,7 @@ copyright_attribution=""
 licence="(Unstated)"
 description="{description}"
 incompatibilities="excel_support"
+requires_absent="excel_support"
 dependencies=""
 '''
 if args.standalone:
