@@ -98,8 +98,42 @@ if args.standalone:
         end = files[module].index("                    . ' <a href=", start)
         files[module] = files[module][:start] + r"""                require_once get_file_base() . '/sources_custom/sheet72_pack_recovery.php';
                 $id = \Extended\Packaged72\Recovery::enqueue($owner, $optIn);
+                if (!is_int($id)) {
+                    return make_string_tempcode(match ($id) {
+                        'owner' => 'Your limit of 8 outstanding exports has been reached.',
+                        'site' => 'The site limit of 32 outstanding exports has been reached.',
+                        'damaged' => 'The scheduler journal needs administrator review.',
+                        default => 'The export queue is busy or unavailable. Try again later.',
+                    });
+                }
                 return make_string_tempcode('Queued XLSX #' . strval($id)
 """ + files[module][end:]
+        admin = files[module]
+        actions = r"""            if (in_array($action, ['archive', 'cancel', 'retry'], true)) {
+                require_code('csrf_filter');
+                if (!csrf_filter_active() || post_param_integer('confirm_review', 0) !== 1) {
+                    return make_string_tempcode('Review confirmation required.');
+                }
+                check_csrf_token(post_param_string('csrf_token'));
+                $result = \Extended\Packaged72\Recovery::resolve($owner, post_param_integer('job'),
+                    $action, post_param_string('snapshot'));
+                return make_string_tempcode(match ($result) {
+                    'archived' => 'Journal archived. The next tick will check durable requests.',
+                    'retried' => 'Export requeued.',
+                    'cancelled' => 'Export cancelled.',
+                    'full' => 'Journal archive full. Preserve evidence and contact the operator.',
+                    default => 'Review unavailable or changed. Refresh and try again.',
+                });
+            }
+"""
+        anchor = "            if ($action === 'queue') {"
+        if admin.count(anchor) != 1 or admin.count('return make_string_tempcode($html);') != 1:
+            raise ValueError('Unexpected review insertion point')
+        admin = admin.replace(anchor, actions + anchor)
+        admin = admin.replace("        $owner = get_member();",
+            "        require_once get_file_base() . '/sources_custom/sheet72_pack_recovery.php';\n        $owner = get_member();")
+        files[module] = admin.replace('return make_string_tempcode($html);',
+            r'return make_string_tempcode($html . \Extended\Packaged72\Recovery::controls($owner, $token));')
         files[prefix + 'hooks/systems/cron/sheet72_pack.php'] = transform(root / 'cron_sheet72.php', [
             ('Hook_cron_sheet72', 'Hook_cron_sheet72_pack'),
             ("tasks/sheet72'", "tasks/sheet72_pack'"),

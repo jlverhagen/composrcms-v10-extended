@@ -9,14 +9,14 @@ final class Recovery
     private const GRANTS = 'sheet72_pack_grants';
     private const JOBS = 'sheet72_pack_jobs';
 
-    private static function exclusive(callable $work)
+    private static function exclusive(callable $work, int $wait = 0)
     {
         $db = $GLOBALS['SITE_DB'];
         if (PHP_SAPI !== 'fpm-fcgi' || !getenv('SHEET72') || get_option('site_closed') !== '1'
             || addon_installed('excel_support') || !$db->query_value_if_there('SELECT @@skip_networking')) {
             throw new \RuntimeException('Expected offline installation');
         }
-        if ((int)$db->query_value_if_there("SELECT GET_LOCK('sheet72_pack',0)") !== 1) {
+        if ((int)$db->query_value_if_there("SELECT GET_LOCK('sheet72_pack',$wait)") !== 1) {
             return 'busy';
         }
         try {
@@ -116,16 +116,178 @@ final class Recovery
 
     private const BRIDGE = 'sheet72_pack_bridge';
 
-    /** The job is the durable request. A crash before queue insertion loses no filter. */
-    public static function enqueue(int $owner, bool $optIn): int
+    private const OWNER_LIMIT = 8;
+    private const SITE_LIMIT = 32;
+    private const HISTORY = 64;
+    private const REVIEW = 'sheet72_pack_review_';
+    private const ARCHIVE = 'sheet72_pack_damage_';
+    private const JOURNAL = '/^([1-9]\d{0,9}):([1-9]\d{0,9}):([01]):([0-3]):([a-f0-9]{32})$/D';
+
+    private static function parse(string $marker): ?array
     {
-        self::ensure(\Hook_task_sheet72_pack::allowed($owner));
+        if (!preg_match(self::JOURNAL, $marker, $m) || (int)$m[1] > 4294967295 || (int)$m[2] > 2147483647) {
+            return null;
+        }
+        return $m;
+    }
+
+    /** Serialize admission with dispatch and review on the same MariaDB connection. */
+    public static function enqueue(int $owner, bool $optIn): int|string
+    {
+        return self::exclusive(function ($db) use ($owner, $optIn) {
+            if (!\Hook_task_sheet72_pack::allowed($owner) || self::marker($db, self::MIGRATION) !== null) {
+                return 'unavailable';
+            }
+            $marker = self::marker($db, self::BRIDGE);
+            if ($marker !== null && self::parse($marker) === null) {
+                return 'damaged';
+            }
+            $active = "BINARY job_state IN ('waiting','queued_in','queued_all','blocked_in','blocked_all','ready')";
+            if ((int)$db->query_select_value(self::JOBS, 'COUNT(*)', ['owner_id' => $owner], ' AND ' . $active) >= self::OWNER_LIMIT) {
+                return 'owner';
+            }
+            if ((int)$db->query_select_value(self::JOBS, 'COUNT(*)', null, 'WHERE ' . $active) >= self::SITE_LIMIT) {
+                return 'site';
+            }
+            return (int)$db->query_insert(self::JOBS, [
+                'owner_id' => $owner, 'job_state' => $optIn ? 'queued_in' : 'queued_all',
+                'job_payload' => '', 'expires_at' => 0,
+            ], true);
+        }, 2);
+    }
+
+    /** Only empty terminal rows are disposable. Skip a live acknowledgement or unresolved evidence. */
+    private static function prune($db): void
+    {
+        if (getenv('SHEET72_CLEANUP') !== 'apply' || get_param_integer('force', 0) !== 0 || self::marker($db, self::BRIDGE) !== null) {
+            return;
+        }
+        $prefix = $db->get_table_prefix();
+        $rows = $db->query_select(self::JOBS, ['id', 'job_state'], null,
+            "WHERE BINARY job_state IN ('expired','failed','too_large','denied','cancelled') AND LENGTH(job_payload)=0"
+            . " AND NOT EXISTS (SELECT 1 FROM " . $prefix . "values v WHERE v.the_name=CONCAT('sheet72_pack_review_',"
+            . $prefix . self::JOBS . ".id)) ORDER BY id DESC", 16, self::HISTORY);
+        foreach ($rows as $row) {
+            $db->query_delete(self::JOBS, $row + ['job_payload' => ''], '', 1);
+        }
+    }
+
+    private static function reviewer(int $owner): bool
+    {
+        return getenv('SHEET72_REVIEWER') === (string)$owner && $GLOBALS['FORUM_DRIVER']->is_super_admin($owner);
+    }
+
+    /** Never render marker contents, task arguments, references or workbook data. */
+    private static function snapshot($db, int $owner, int $id): ?array
+    {
+        $bridge = self::marker($db, self::BRIDGE);
+        if ($id === 0) {
+            if (!self::reviewer($owner) || $bridge === null || self::parse($bridge) !== null) {
+                return null;
+            }
+            return [hash('sha256', serialize([$owner, $bridge])), 'Damaged scheduler journal', ['archive' => 'Archive damaged journal']];
+        }
+        if ($bridge !== null) {
+            return null;
+        }
+        $job = ['id' => $id, 'owner_id' => $owner];
+        $state = $db->query_select_value_if_there(self::JOBS, 'job_state', $job, ' AND LENGTH(job_payload)=0');
+        if (!in_array($state, ['blocked_in', 'blocked_all'], true)) {
+            return null;
+        }
+        $marker = self::marker($db, self::REVIEW . $id);
+        $claim = $marker === null ? null : self::parse($marker);
+        $filter = $state === 'blocked_in';
+        $valid = $marker === null || ($claim !== null && (int)$claim[1] === $id && (int)$claim[2] === $owner
+            && (int)$claim[3] === (int)$filter);
+        $fields = ['id', 't_member_id', 't_locked', 't_send_notification', 't_secure_ref', 't_title', 't_hook', 't_args'];
+        $rows = $db->query_select('task_queue', $fields, ['t_title' => 'Spreadsheet export #' . $id], ' ORDER BY id', 2);
+        if ($claim !== null) {
+            $rows = array_merge($rows, $db->query_select('task_queue', $fields, ['t_secure_ref' => $claim[5]], ' ORDER BY id', 2));
+        }
+        $actions = ['cancel' => 'Cancel export'];
+        $label = 'Export #' . $id . ($filter ? ' (newsletter opt-ins)' : ' (all eligible members)');
+        // A repaired claim must be the sole match by both title and reference.
+        $restored = $claim !== null && count($rows) === 2 && $rows[0] === $rows[1]
+            && $rows[0]['t_hook'] === 'sheet72_pack' && $rows[0]['t_title'] === 'Spreadsheet export #' . $id
+            && (int)$rows[0]['t_locked'] === 1 && (int)$rows[0]['t_send_notification'] === 0
+            && (int)$rows[0]['t_member_id'] === $owner && $rows[0]['t_secure_ref'] === $claim[5]
+            && $rows[0]['t_args'] === serialize([$owner, $id, $filter]);
+        if ($valid && $claim !== null && (int)$claim[4] >= 3) {
+            $label .= ' - retry limit reached';
+        } elseif (!$valid || ($rows && !$restored)) {
+            $label .= !$valid ? ' - damaged review record' : ' - conflicting task still present';
+        } else {
+            $actions['retry'] = 'Retry export';
+        }
+        return [hash('sha256', serialize([$job, $state, $marker, $rows])), $label, $actions];
+    }
+
+    public static function controls(int $owner, string $token): string
+    {
         $db = $GLOBALS['SITE_DB'];
-        self::ensure(self::marker($db, self::MIGRATION) === null);
-        return $db->query_insert(self::JOBS, [
-            'owner_id' => $owner, 'job_state' => $optIn ? 'queued_in' : 'queued_all',
-            'job_payload' => '', 'expires_at' => 0,
-        ], true);
+        if (getenv('SHEET72_DISPATCH') !== 'cron' || !\Hook_task_sheet72_pack::allowed($owner)
+            || self::marker($db, self::MIGRATION) !== null) {
+            return '';
+        }
+        $blocked = $db->query_select(self::JOBS, ['id'], ['owner_id' => $owner],
+            " AND job_state IN ('blocked_in','blocked_all') ORDER BY id", self::OWNER_LIMIT);
+        $html = '';
+        foreach (array_merge([0], array_column($blocked, 'id')) as $id) {
+            $view = self::snapshot($db, $owner, (int)$id);
+            if ($view === null) {
+                continue;
+            }
+            [$stamp, $label, $actions] = $view;
+            $html .= '<form method="post"><p>' . escape_html($label) . '</p>'
+                . '<input type="hidden" name="csrf_token" value="' . $token . '" />'
+                . '<input type="hidden" name="job" value="' . (int)$id . '" />'
+                . '<input type="hidden" name="snapshot" value="' . $stamp . '" />'
+                . '<label><input type="checkbox" name="confirm_review" value="1" required="required" />'
+                . ' I have reviewed this action. Existing Core tasks will remain untouched.</label>';
+            foreach ($actions as $action => $caption) {
+                $html .= '<button name="sheet_action" value="' . $action . '">' . $caption . '</button>';
+            }
+            $html .= '</form>';
+        }
+        return $html === '' ? '' : '<h2>Review exports</h2>' . $html;
+    }
+
+    public static function resolve(int $owner, int $id, string $action, string $stamp): string
+    {
+        return self::exclusive(function ($db) use ($owner, $id, $action, $stamp) {
+            if (getenv('SHEET72_DISPATCH') !== 'cron' || !\Hook_task_sheet72_pack::allowed($owner)
+                || self::marker($db, self::MIGRATION) !== null) {
+                return 'unavailable';
+            }
+            $view = self::snapshot($db, $owner, $id);
+            if ($view === null || !isset($view[2][$action]) || !hash_equals($view[0], $stamp)) {
+                return 'stale';
+            }
+            if ($action === 'archive') {
+                // Atomic key change preserves the original bytes, even on MyISAM.
+                $count = $db->query_select_value('values', 'COUNT(*)', null, "WHERE LEFT(the_name,20)='sheet72_pack_damage_'");
+                if ((int)$count >= 8) {
+                    return 'full';
+                }
+                $db->query_update('values', ['the_name' => self::ARCHIVE . $owner . '_' . bin2hex(random_bytes(8))],
+                    ['the_name' => self::BRIDGE], '', 1);
+                return 'archived';
+            }
+            $job = ['id' => $id, 'owner_id' => $owner];
+            $state = $db->query_select_value(self::JOBS, 'job_state', $job);
+            $review = self::REVIEW . $id;
+            if ($action === 'retry' && self::marker($db, $review) !== null) {
+                // Move first. A stop before the state update returns to quarantine on the next tick.
+                $db->query_update('values', ['the_name' => self::BRIDGE], ['the_name' => $review], '', 1);
+            }
+            $next = $action === 'retry' ? 'queued_' . substr($state, 8) : 'cancelled';
+            $db->query_update(self::JOBS, ['job_state' => $next], $job + ['job_state' => $state, 'job_payload' => ''], '', 1);
+            if ($action === 'cancel') {
+                self::record($db, $review, null);
+            }
+            return $action === 'retry' ? 'retried' : 'cancelled';
+        });
     }
 
     private const CURSOR = 'sheet72_pack_last_owner';
@@ -140,7 +302,7 @@ final class Recovery
     private static function conflict($db, array $job, string $expected, ?string $marker): string
     {
         if ($marker !== null) {
-            self::record($db, 'sheet72_pack_review_' . $job['id'], $marker);
+            self::record($db, self::REVIEW . $job['id'], $marker);
         }
         $db->query_update(self::JOBS, ['job_state' => 'blocked_' . substr($expected, 7)],
             $job + ['job_state' => $expected], '', 1);
@@ -171,7 +333,10 @@ final class Recovery
             $tries = 0;
             $ref = bin2hex(random_bytes(16));
         } else {
-            self::ensure((bool)preg_match('/^([1-9]\d*):([1-9]\d*):([01]):([0-3]):([a-f0-9]{32})$/D', $marker, $m));
+            $m = self::parse($marker);
+            if ($m === null) {
+                return 'damaged';
+            }
             $id = (int)$m[1];
             $owner = (int)$m[2];
             $optIn = $m[3] === '1';
@@ -309,6 +474,7 @@ final class Recovery
                 return 'migrating';
             }
             if (getenv('SHEET72_DISPATCH') === 'cron') {
+                self::prune($db);
                 return self::bridge($db);
             }
             $claim = self::marker($db, self::CLAIM);
