@@ -104,9 +104,9 @@ function reinstall_addon_soft($addon, $ini_info = null)
 
     $addon_info = read_addon_info($addon, false, null, $ini_info);
 
-    // Prevent installing v11+ addons on a v10 site
+    // Apply the archive compatibility rules.
     require_code('version');
-    if ((!empty($addon_info['min_cms_version'])) && (floatval($addon_info['min_cms_version']) > cms_version_number())) {
+    if (!addon_package_version_supported($ini_info ?? $addon_info)) {
         return;
     }
 
@@ -417,8 +417,8 @@ function find_available_addons($installed_too = true, $gather_mtimes = true, $al
         if (!is_null($info_file)) {
             $info = better_parse_ini_file(null, $info_file['data']);
 
-            // skip over addon TARs meant for v11+ as they cannot be installed on v10
-            if ((!empty($info['min_cms_version'])) && (floatval($info['min_cms_version']) > cms_version_number())) {
+            // Skip incompatible archives, including unsupported private pilots.
+            if (!addon_package_version_supported($info)) {
                 continue;
             }
 
@@ -721,6 +721,48 @@ function addon_install_exclusion($addon, $info)
 }
 
 /**
+ * Check archive metadata before lock acquisition, recovery or extraction.
+ * Stock v10 reads the numeric prefix of the Extended release floor and
+ * rejects the package. Only the private installer understands its API tag.
+ */
+function addon_package_version_supported($info)
+{
+    require_code('version');
+    $minimum = $info['min_cms_version'] ?? '';
+    $name = $info['name'] ?? '';
+    if (strtolower($name) !== 'sheet72_pack') {
+        return !isset($info['spreadsheet_install_api']) && (empty($minimum) || floatval($minimum) <= cms_version_number());
+    }
+
+    $format = '#^[0-9]{4}\.(0[1-9]|1[0-2])\.[1-9][0-9]*(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?$#D';
+    if ($name !== 'sheet72_pack' || ($info['spreadsheet_install_api'] ?? null) !== '1'
+        || !is_string($minimum) || !preg_match($format, $minimum)
+        || version_compare($minimum, '2026.12.1-alpha.42', '<')
+        || cms_version_number() != 10.0 || cms_version_minor() !== '0.52') {
+        return false;
+    }
+
+    $version = get_file_base() . '/sources_custom/extended_version.php';
+    $helper = get_file_base() . '/sources/spreadsheet_extraction.php';
+    if (!is_readable($version) || !is_readable($helper)) {
+        return false;
+    }
+    try {
+        require_once $version;
+        require_once $helper;
+        $installed = extended_distribution_version();
+        return extended_distribution_id() === 'composrcms-v10-extended'
+            && is_string($installed) && preg_match($format, $installed)
+            && version_compare($installed, $minimum, '>=')
+            && \Extended\Spreadsheet72\Extraction::INSTALL_API === 1
+            && is_callable(array(\Extended\Spreadsheet72\Extraction::class, 'extract'))
+            && is_callable(array(\Extended\Spreadsheet72\Extraction::class, 'recover'));
+    } catch (\Throwable $error) {
+        return false;
+    }
+}
+
+/**
  * Serialize both package names, including uninstall before its first lookup.
  * Recovery ends the request so no cached hook or module is reused.
  *
@@ -738,8 +780,12 @@ function spreadsheet_change_begin($addon)
     }
     clearstatcache();
     if (strtolower($addon) === 'sheet72_pack' || is_dir(dirname(get_file_base()) . '/sheet72-private')) {
-        require_once get_file_base() . '/sources/spreadsheet_extraction.php';
         try {
+            $helper = get_file_base() . '/sources/spreadsheet_extraction.php';
+            if (!is_readable($helper)) {
+                return array(null, 'ADDON_SPREADSHEET_REVIEW');
+            }
+            require_once $helper;
             if (\Extended\Spreadsheet72\Extraction::recover()) {
                 return array(null, 'ADDON_SPREADSHEET_RESTORED');
             }
@@ -779,6 +825,12 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
 
     $addon = $info['name'];
 
+    if (!addon_package_version_supported($info)) {
+        tar_close($tar);
+        require_lang('addons');
+        warn_exit(do_lang_tempcode('ADDON_WARNING_INCOMPATIBILITIES_VERSION', escape_html(cms_version_number()), escape_html($addon)));
+    }
+
     // Keep the handle through registration, cache invalidation and logging.
     list($spreadsheet_lock, $refusal) = spreadsheet_change_begin($addon);
     if ($refusal !== null) {
@@ -801,13 +853,6 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
 
     site_maintenance_lock_engage();
     $was_already_installed = addon_installed($addon, true);
-
-    // Prevent installing v11+ addons on a v10 site
-    require_code('version');
-    if ((!empty($info['min_cms_version'])) && (floatval($info['min_cms_version']) > cms_version_number())) {
-        warn_exit(do_lang_tempcode('ADDON_WARNING_INCOMPATIBILITIES_VERSION', escape_html(cms_version_number()), escape_html($addon)));
-    }
-
 
     require_code('developer_tools');
     destrictify();
@@ -1296,8 +1341,8 @@ function inform_about_addon_install($file, $also_uninstalling = null, $also_inst
     $warnings = new Tempcode();
     require_code('version');
 
-    // Prevent installing v11+ addons on a v10 site
-    if ((!empty($info['min_cms_version'])) && (floatval($info['min_cms_version']) > cms_version_number())) {
+    // Apply the archive compatibility rules.
+    if (!addon_package_version_supported($info)) {
         if (!$always_return) {
             warn_exit(do_lang_tempcode('ADDON_WARNING_INCOMPATIBILITIES_VERSION', escape_html(cms_version_number()), escape_html($addon)));
         }
