@@ -84,6 +84,21 @@ function extended_verify_local_addon_package($path, $expected_sha256, $expected_
                     !preg_match('/^[ \t]*name[ \t]*=[ \t]*(?:"'.preg_quote($expected_id, '/').'"|\''.preg_quote($expected_id, '/').'\'|'.preg_quote($expected_id, '/').')[ \t]*\r?$/mi', $inf)) {
                     throw new RuntimeException('addon.inf identity mismatch');
                 }
+                if ($expected_id === 'member_xlsx_export') {
+                    $metadata = [];
+                    foreach (preg_split('/\\r?\\n/', trim($inf)) as $line) {
+                        if (!preg_match('/^([a-z_]+)="([^"]*)"$/D', $line, $m) || isset($metadata[$m[1]])) {
+                            throw new RuntimeException('Ambiguous export metadata');
+                        }
+                        $metadata[$m[1]] = $m[2];
+                    }
+                    $expected = ExtendedAddonPolicy::metadata($metadata['min_cms_version'] ?? '', $metadata['version'] ?? '');
+                    foreach ($expected as $field => $value) {
+                        if (($metadata[$field] ?? null) !== $value) {
+                            throw new RuntimeException('Incomplete export metadata');
+                        }
+                    }
+                }
                 $found = true;
                 fseek($fp, $padded - $entrySize, SEEK_CUR);
             } else fseek($fp, $padded, SEEK_CUR);
@@ -97,6 +112,9 @@ function extended_verify_local_addon_package($path, $expected_sha256, $expected_
     if (!$terminated) throw new RuntimeException('Missing TAR end marker');
     if (!$found) throw new RuntimeException('Missing addon.inf');
     $result = array('addon_id' => $expected_id, 'sha256' => $expected_sha256, 'entries' => $count, 'bytes' => $size);
+    if (isset($expected)) {
+        $result['metadata'] = $expected;
+    }
     if ($include_inventory) {
         $result['inventory'] = $inventory;
     }

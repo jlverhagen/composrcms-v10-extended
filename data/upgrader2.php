@@ -87,6 +87,17 @@ if (!upgrader2_check_master_password($hashed_password)) {
     exit('Access Denied');
 }
 
+$addon_guard = null;
+if (isset($_GET['extended_addon_run']) || file_exists($FILE_BASE . '/data_custom/extended-addon-maintenance.tmp')) {
+    if (!is_readable($FILE_BASE . '/sources/addon_install_policy.php') || !is_readable($FILE_BASE . '/sources/addon_extraction.php')) {
+        exit('Addon maintenance requires restore');
+    }
+    require_once $FILE_BASE . '/sources/addon_install_policy.php';
+    require_once $FILE_BASE . '/sources/addon_extraction.php';
+    $addon_guard = new \Extended\AddonInstaller\Maintenance($FILE_BASE);
+    $addon_guard->claim($_GET[ExtendedAddonPolicy::RUN] ?? '', $_GET['file_offset'] ?? '', $_GET['tmp_data_path'] ?? '');
+}
+
 // Open TAR file
 $tmp_path = $_GET['tmp_path'];
 if (!file_exists($tmp_path)) {
@@ -111,6 +122,9 @@ if (!file_exists($tmp_data_path)) {
     exit('2nd temp file has disappeared (' . $tmp_data_path . ')');
 }
 $data = unserialize(file_get_contents($tmp_data_path));
+if (!empty($data['extended_addon_guarded']) !== ($addon_guard !== null)) {
+    exit('Addon maintenance requires restore');
+}
 asort($data);
 
 // Work out what we're doing
@@ -153,6 +167,10 @@ $must_do_last = array(
 foreach ($todo as $i => $_target_file) {
     list($target_file, , $offset, $length,) = $_target_file;
 
+    // Preflight pinned these files byte for byte. Never truncate the active guard.
+    if ($addon_guard !== null && in_array($target_file, array('data/upgrader2.php', 'sources/addon_extraction.php'), true)) {
+        continue;
+    }
     if (in_array($target_file, $must_do_last)) {
         if ($file_offset + $per_cycle < count($todo)) {
             continue; // Only extract on last step, to avoid possible transitory bugs between versions of this file (this is the file running and refreshing now, i.e this file!)
@@ -200,9 +218,15 @@ foreach ($todo as $i => $target_file) {
 echo '</ol>';
 if ($next_offset_url == '') {
     echo '<p><strong>' . htmlentities($_GET['done']) . '!</strong></p>';
-    unlink($tmp_path);
-    unlink($tmp_data_path);
+    $removed_archive = unlink($tmp_path);
+    $removed_plan = unlink($tmp_data_path);
+    if ($addon_guard !== null && $removed_archive && $removed_plan) {
+        $addon_guard->advance(0);
+    }
 } else {
+    if ($addon_guard !== null) {
+        $addon_guard->advance($file_offset + $per_cycle);
+    }
     echo '<p><img alt="" src="../themes/default/images/loading.gif" /></p>';
 }
 echo '<script>// <![CDATA[

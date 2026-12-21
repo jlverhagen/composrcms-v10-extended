@@ -48,133 +48,23 @@ class Hook_task_download_member_csv
         $ini_set = array();
         $ini_set['ocproducts.xss_detect'] = '0';
 
-        require_code('cns_members_action2');
-        list($headings, $cpfs, $subscription_types) = member_get_csv_headings_extended();
-
-        $_headings = $headings;
-
-        // What to filter on
-        if ($preset == '') {
-            foreach (explode(',', $order_by) as $_order_by) {
-                if ((!in_array($_order_by, $fields_to_use)) && (isset($_headings[$_order_by]))) {
-                    $fields_to_use[] = $_order_by;
-                }
-            }
-        } else {
-            $presets = $this->_get_export_presets();
-            $_preset = $presets[$preset];
-
-            $fields_to_use = $_preset['fields'];
-            $order_by = array_key_exists('row_order', $_preset) ? $_preset['row_order'] : 'ID';
-            $usergroups = array_key_exists('usergroups', $_preset) ? $_preset['usergroups'] : array();
-        }
-        $headings = array();
-        foreach ($fields_to_use as $field_label) {
-            $field_name = isset($_headings[$field_label]) ? $_headings[$field_label] : $field_label;/*Must be a pseudo-field so just carry it forward*/
-            $headings[$field_label] = is_numeric($field_name) ? intval($field_name) : $field_name;
-        }
-
-        // Derive filtering
-        if ($usergroups != array()) {
-            // Filter just for f_group_members
-            $group_filter = '(';
-            foreach ($usergroups as $i => $usergroup) {
-                if ($i != 0) {
-                    $group_filter .= ' OR ';
-                }
-                $group_filter .= 'gm_group_id=' . strval($usergroup);
-            }
-            $group_filter .= ')';
-
-            // Filter for f_members
-            $group_filter_2 = '(';
-            foreach ($usergroups as $i => $usergroup) {
-                if ($i != 0) {
-                    $group_filter_2 .= ' OR ';
-                }
-                $group_filter_2 .= 'm_primary_group=' . strval($usergroup);
-                $group_filter_2 .= ' OR ';
-                $group_filter_2 .= 'EXISTS(SELECT * FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_group_members WHERE gm_member_id=id AND gm_group_id=' . strval($usergroup) . ')';
-            }
-            $group_filter_2 .= ')';
-        } else {
-            // Filter just for f_group_members
-            $group_filter = '1=1';
-
-            // Filter for f_members
-            $group_filter_2 = '1=1';
-        }
-
         $outfile_path = cms_tempnam();
-        $outfile = fopen($outfile_path, 'wb');
-
-        $fields = array('id', 'm_username', 'm_email_address', 'm_last_visit_time', 'm_cache_num_posts', 'm_pass_hash_salted', 'm_pass_salt', 'm_password_compat_scheme', 'm_signature', 'm_validated', 'm_join_time', 'm_primary_group', 'm_is_perm_banned', 'm_dob_day', 'm_dob_month', 'm_dob_year', 'm_reveal_age', 'm_language', 'm_allow_emails', 'm_allow_emails_from_staff');
-        if (addon_installed('cns_member_avatars')) {
-            $fields[] = 'm_avatar_url';
-        }
-        if (addon_installed('cns_member_photos')) {
-            $fields[] = 'm_photo_url';
-        }
-
-        // Read member groups
-        $groups = $GLOBALS['FORUM_DRIVER']->get_usergroup_list(false, false, true);
-        $member_groups_count = $GLOBALS['FORUM_DB']->query_select_value('f_group_members', 'COUNT(*)', array('gm_validated' => 1), ' AND ' . $group_filter);
-        if ($member_groups_count < 500) {
-            $member_groups = $GLOBALS['FORUM_DB']->query_select('f_group_members', array('gm_member_id', 'gm_group_id'), array('gm_validated' => 1), ' AND ' . $group_filter);
-        } else {
-            $member_groups = array();
-        }
-
-        // Member count
-        $member_count = $GLOBALS['FORUM_DB']->query_select_value('f_members LEFT JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_member_custom_fields ON id=mf_member_id', 'COUNT(*)', null, ' WHERE ' . $group_filter_2);
-
-        // Output headings
-        foreach (array_keys($headings) as $i => $h) {
-            if ($i != 0) {
-                fwrite($outfile, ',');
+        try {
+            $outfile = fopen($outfile_path, 'wb');
+            if (!$outfile) {
+                throw new RuntimeException('Member CSV unavailable');
             }
-            fwrite($outfile, '"' . str_replace('"', '""', $h) . '"');
-        }
-        fwrite($outfile, "\n");
-
-        // Filter
-        $where = array();
-        if ($filter_by_allow) {
-            $where['m_allow_emails_from_staff'] = 1;
-        }
-
-        // Output records
-        $at = mixed();
-        $limit = get_param_integer('max', 200); // Set 'max' if you don't want all records
-        $start = 0;
-        do {
-            $members = $GLOBALS['FORUM_DB']->query_select('f_members LEFT JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_member_custom_fields ON id=mf_member_id', array('*'), null, ' WHERE ' . $group_filter_2 . ' ORDER BY id', $limit, $start);
-
-            foreach ($members as $m) {
-                if (is_guest($m['id'])) {
-                    continue;
-                }
-
-                if ($member_groups_count >= 500) {
-                    $member_groups = $GLOBALS['FORUM_DB']->query_select('f_group_members', array('gm_member_id', 'gm_group_id'), array('gm_validated' => 1, 'gm_member_id' => $m['id']));
-                }
-
-                $out = $this->_get_csv_member_record($m, $groups, $headings, $cpfs, $member_groups, $subscription_types);
-                $i = 0;
-                foreach ($out as $wider) {
-                    if ($i != 0) {
-                        fwrite($outfile, ',');
-                    }
-                    fwrite($outfile, '"' . str_replace('"', '""', $wider) . '"');
-                    $i++;
-                }
-                fwrite($outfile, "\n");
+            try {
+                $headings = $this->write_records($outfile, $filter_by_allow, $fields_to_use, $usergroups, $preset, $order_by, null);
+            } finally {
+                fclose($outfile);
             }
-
-            $start += 200;
-        } while (count($members) == 200);
-
-        fclose($outfile);
+        } catch (Throwable $error) {
+            if (is_file($outfile_path)) {
+                unlink($outfile_path);
+            }
+            throw $error;
+        }
 
         // Have to rebuild file for some reason?
         if ($extension != 'csv' || $order_by != 'ID') {
@@ -199,6 +89,145 @@ class Hook_task_download_member_csv
         }
 
         return array($mime_type, array($filename, $outfile_path), $headers, $ini_set);
+    }
+
+    public const STREAM_API = 1;
+
+    /**
+     * Write an ID-ordered UTF-8 CSV for an already authorised caller.
+     * Supply trusted, permitted heading labels and an empty seekable binary
+     * read/write stream. The caller owns it and must discard it on failure.
+     * Returns the byte count and rewinds only on success.
+     */
+    public function write_member_csv($stream, bool $filter_by_allow, array $fields, array $usergroups, int $max_bytes): int
+    {
+        if (!is_resource($stream) || get_resource_type($stream) !== 'stream'
+            || !stream_get_meta_data($stream)['seekable'] || strpos(stream_get_meta_data($stream)['mode'], '+') === false
+            || ftell($stream) !== 0 || (fstat($stream)['size'] ?? null) !== 0
+            || $max_bytes < 1 || empty($fields) || count(array_unique($fields, SORT_REGULAR)) !== count($fields)) {
+            throw new InvalidArgumentException('Invalid member CSV stream or selection');
+        }
+        $order_by = 'ID';
+        $this->write_records($stream, $filter_by_allow, $fields, $usergroups, '', $order_by, $max_bytes);
+        $size = ftell($stream);
+        if (!$size || $size > $max_bytes || !fflush($stream) || fstat($stream)['size'] !== $size || !rewind($stream)) {
+            throw new RuntimeException('Incomplete member CSV stream');
+        }
+        return $size;
+    }
+
+    private function write_records($outfile, $filter_by_allow, $fields_to_use, $usergroups, $preset, &$order_by, $remaining)
+    {
+        require_code('cns_members_action2');
+        list($headings, $cpfs, $subscription_types) = member_get_csv_headings_extended();
+
+        if ($remaining !== null) {
+            foreach ($fields_to_use as $field) {
+                if (!is_string($field) || !isset($headings[$field])) {
+                    throw new InvalidArgumentException('Unknown member CSV heading');
+                }
+            }
+        }
+        $_headings = $headings;
+
+        // What to filter on
+        if ($preset == '') {
+            foreach (explode(',', $order_by) as $_order_by) {
+                if (($remaining === null) && (!in_array($_order_by, $fields_to_use)) && (isset($_headings[$_order_by]))) {
+                    $fields_to_use[] = $_order_by;
+                }
+            }
+        } else {
+            $presets = $this->_get_export_presets();
+            $_preset = $presets[$preset];
+
+            $fields_to_use = $_preset['fields'];
+            $order_by = array_key_exists('row_order', $_preset) ? $_preset['row_order'] : 'ID';
+            $usergroups = array_key_exists('usergroups', $_preset) ? $_preset['usergroups'] : array();
+        }
+        $headings = array();
+        foreach ($fields_to_use as $field_label) {
+            $field_name = isset($_headings[$field_label]) ? $_headings[$field_label] : $field_label;/*Must be a pseudo-field so just carry it forward*/
+            $headings[$field_label] = is_numeric($field_name) ? intval($field_name) : $field_name;
+        }
+
+        // Use the same validated memberships for selection and group display.
+        $group_filter = '1=1';
+        $member_filter = '1=1';
+        if ($usergroups != array()) {
+            $group_ids = array();
+            foreach ($usergroups as $usergroup) {
+                if ((!is_int($usergroup) && !is_string($usergroup)) || (preg_match('/^[0-9]+$/D', strval($usergroup)) !== 1)) {
+                    warn_exit(do_lang_tempcode('INTERNAL_ERROR'));
+                }
+                $group_ids[] = strval(intval($usergroup));
+            }
+            $in_groups = ' IN (' . implode(',', $group_ids) . ')';
+            $group_filter = 'gm_group_id' . $in_groups;
+            $member_filter = '(m_primary_group' . $in_groups . ' OR EXISTS(SELECT * FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_group_members WHERE gm_member_id=id AND gm_validated=1 AND ' . $group_filter . '))';
+        }
+        if ($filter_by_allow) {
+            $member_filter .= ' AND m_allow_emails_from_staff=1';
+        }
+
+        // Read member groups
+        $groups = $GLOBALS['FORUM_DRIVER']->get_usergroup_list(false, false, true);
+        $member_groups_count = $GLOBALS['FORUM_DB']->query_select_value('f_group_members', 'COUNT(*)', array('gm_validated' => 1), ' AND ' . $group_filter);
+        if ($member_groups_count < 500) {
+            $member_groups = $GLOBALS['FORUM_DB']->query_select('f_group_members', array('gm_member_id', 'gm_group_id'), array('gm_validated' => 1), ' AND ' . $group_filter);
+        } else {
+            $member_groups = array();
+        }
+
+        $this->write_row($outfile, array_keys($headings), $remaining);
+
+        // Output records
+        $limit = ($remaining === null) ? get_param_integer('max', 200) : 200;
+        $start = 0;
+        do {
+            $members = $GLOBALS['FORUM_DB']->query_select('f_members LEFT JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_member_custom_fields ON id=mf_member_id', array('*'), null, ' WHERE ' . $member_filter . ' ORDER BY id', $limit, $start);
+
+            foreach ($members as $m) {
+                if (is_guest($m['id'])) {
+                    continue;
+                }
+
+                if ($member_groups_count >= 500) {
+                    $member_groups = $GLOBALS['FORUM_DB']->query_select('f_group_members', array('gm_member_id', 'gm_group_id'), array('gm_validated' => 1, 'gm_member_id' => $m['id']));
+                }
+
+                $out = $this->_get_csv_member_record($m, $groups, $headings, $cpfs, $member_groups, $subscription_types);
+                $this->write_row($outfile, $out, $remaining);
+            }
+
+            $start += 200;
+        } while (count($members) == 200);
+
+        return $headings;
+    }
+
+    private function write_row($outfile, $row, &$remaining)
+    {
+        $separator = '';
+        foreach ($row as $value) {
+            $this->write_bytes($outfile, $separator . '"' . str_replace('"', '""', $value) . '"', $remaining);
+            $separator = ',';
+        }
+        $this->write_bytes($outfile, "\n", $remaining);
+    }
+
+    private function write_bytes($outfile, $bytes, &$remaining)
+    {
+        $length = strlen($bytes);
+        if ($remaining !== null) {
+            if ($length > $remaining) {
+                throw new OverflowException('Member CSV byte limit exceeded');
+            }
+            $remaining -= $length;
+        }
+        if (fwrite($outfile, $bytes) !== $length) {
+            throw new RuntimeException('Incomplete member CSV write');
+        }
     }
 
     /**
