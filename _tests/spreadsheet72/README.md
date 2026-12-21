@@ -16,9 +16,9 @@ The development installer now enforces this specific pair in both directions eve
 
 The private policy checks both file bases. Treat a custom files2.php, files_spout.php or spout path as a reason to stop and review before installing the pilot. Any individual revision 2 pilot file also blocks the legacy package. The registry and ownership checks still apply. Broken links count as residue. This is deliberately conservative. A customized CSV override can be unrelated to excel_support. Inspect its contents and ownership against a trusted backup. Do not automatically delete it or assume that the conflict proves its origin. Update the path inventory and repeat the single-file checks when the package changes.
 
-Both names acquire a nonblocking exclusive flock on the same installer source file before checking the peer. A busy or unavailable lock refuses the request. A conflict closes the lock before rendering the warning. A successful installation holds the handle until the function returns, including final registration and cache work. Core's separate maintenance flag starts after the conflict check. A request arriving during maintenance may wait in Core bootstrap and then see a conflict instead of a busy message.
+Both names acquire a nonblocking exclusive flock before checking the peer. The private pilot uses the shared site directory. Outside that fixture the lock uses the installer source file. A busy or unavailable lock refuses the request. A conflict closes the lock before rendering the warning. A successful installation holds the handle until the function returns, including final registration and cache work. Core's separate maintenance flag starts after the conflict check. A request arriving during maintenance may wait in Core bootstrap and then see a conflict instead of a busy message.
 
-This covers cooperating install_addon and uninstall_addon calls sharing one stable installer inode with working advisory locks. It does not coordinate other deployments, replacement of that file, manual uploads, soft database-only helpers called directly or separate filesystem replicas. No stale lock file is created.
+This covers cooperating install_addon and uninstall_addon calls on the same filesystem with working advisory locks. The lock releases when the request ends. A separate Core progress marker can persist across requests as described below.
 
 ### Interrupted pilot extraction
 
@@ -63,6 +63,39 @@ On disposable closed MyISAM sites only, run the following on each of PHP 8.2 thr
 5. Verify compatible revision one installation and revision two local upgrade against exact payload and registration lists. Check grant preservation and ordinary numeric addon minimums. A synthetic higher version is only a comparison test. Repeat the real upgrade rehearsal once a Core candidate carries all safeguards.
 
 Private acceptance at e202f691 passed 196 install refusals (80 stock, 40 older overlay, 20 populated stock fallback, 28 environment changes, 24 invalid archives and 4 borrowed-mode older overlay). Preview checks are separate. Four clean installs, four local upgrades and four simulated later-version refreshes passed. These checks do not authenticate archives, protect already installed code after a Core downgrade, or qualify a Hub release.
+
+### Coordinating Core and spreadsheet maintenance
+
+Use a fresh pair of private Core fixtures built from the same revision. Older fixtures lack the continuation guard. On the private local Linux site, both spreadsheet package names and Core's file and database upgrade requests take a nonblocking exclusive flock on the site directory. Its identity survives replacement of individual PHP files. Only the private site with a matching file base, protected installer and local iframe extraction supports an in-place Core upgrade with the pilot present. Keep the site closed and workers stopped.
+
+**Request boundaries.** Once preflight approves the package, the upgrader writes data_custom/sheet72-maintenance.tmp before the first immediate extraction. The marker remains between requests. Each continuation must match the run ID, expected offset and SHA-256 digests of both the staged CMS archive and the serialized file plan. This costs a full read of both inputs on each page. It checks consistency within this run and does not authenticate the publisher.
+
+| State | Allowed next operation |
+| --- | --- |
+| No marker or staging files | Start maintenance under the lock. |
+| preparing | Only the original request may finish staging. |
+| Run ID, offset and digests | The exact next authenticated continuation may claim the page. |
+| extracting | Only that worker may record progress. |
+| database | Run the authenticated Core database step after staging cleanup. |
+| migrating | Only the current database request may clear the marker on completion. |
+
+**Recovery.** First check whether a request is still running. Never delete a marker to clear a busy warning. A duplicate or stale request must stop. Use only the correct continuation for an intact staged run. Once file extraction has completed, continue with the database upgrade. After an interrupted write, incomplete preparation or interrupted database change, stop all writers, preserve failure evidence and restore a verified matching site, database and private recovery directory. Include data_custom and validate the restored file contents, registration, module version, grants, jobs, CSV, error log, queue and closed state before resuming. There is no timeout that silently clears unfinished writes.
+
+Run the process tests from the branch root on a local Linux filesystem with Python 3.11 and the desired PHP CLI binary. Each test uses its own temporary directory without a CMS installation.
+
+```sh
+PHP=/path/to/php python3.11 _tests/spreadsheet72/test_maintenance.py
+```
+
+For the installed rehearsal, repeat the protected package procedure below on PHP 8.2 through 8.5.
+
+1. Use a fresh populated snapshot for every run. Hold the private spreadsheet change lock and require both Core operations to refuse. Then race two authenticated file submissions with the same local package. Exactly one may start.
+2. Race two copies of the page 32 continuation. Require one successor and refuse the replay. Mutate each staged input independently, require refusal with unchanged progress, then restore its exact bytes before using the genuine continuation. Never log query strings or the continuation URL.
+3. Try a new Core upgrade, premature database step and pilot install and uninstall between pages. Repeat after page 62. After page 63 check that the marker still blocks addon changes and new file upgrades until the database step completes. Reject the old continuation both before and after database completion.
+4. Separately hold an exclusive advisory lock on a disposable template scheduled for page 60. Start that page in a dedicated CGI child, wait for the output to be truncated and for the extracting marker, then check contention. Terminate only that child. Refuse replay and competing operations, restore the matched snapshot and verify the original template hash.
+5. For reverse-order coverage use a disposable test barrier immediately after spreadsheet_change_begin inside install_addon and uninstall_addon. Confirm both Core operations refuse while the held request remains active. Release the barrier and verify the requested operation, retained data and untouched queue. Restore the original code and snapshot.
+
+**Limits.** The private lock coordinates cooperating entry points on one filesystem. It does not cover manual replacement, other addon families, direct soft helpers, external deployments, scheduler workers, independent replicas or older unguarded Core versions. Keep these idle. The release workflow still needs a reviewed compatibility policy and production packaging tests.
 
 ### Protected private Core package rehearsal
 
