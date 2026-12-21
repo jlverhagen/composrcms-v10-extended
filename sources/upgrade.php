@@ -50,7 +50,7 @@ function up_spreadsheet_package_allowed(&$archive, $directory, &$pilot_present)
 
     $pilot_present = true;
     $version_path = 'sources_custom/extended_version.php';
-    $protected = array('sources/addons2.php', 'sources/spreadsheet_extraction.php',
+    $protected = array('sources/zones.php', 'sources/addons2.php', 'sources/spreadsheet_extraction.php',
         'sources/hooks/systems/addon_registry/core_addon_management.php',
         'sources/upgrade.php', 'data/upgrader2.php', 'sources/version.php',
         'lang/EN/addons.ini', 'lang/EN/upgrade.ini');

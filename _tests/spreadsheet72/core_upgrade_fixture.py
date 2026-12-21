@@ -15,6 +15,7 @@ HELPER = 'sources/spreadsheet_extraction.php'
 VERSION = 'sources_custom/extended_version.php'
 INDEX = 'data/files.bin'
 OVERLAY = (
+    'sources/zones.php',
     'sources/upgrade.php',
     'data/upgrader2.php',
     'sources/addons2.php',

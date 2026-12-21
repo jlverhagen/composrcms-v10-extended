@@ -735,7 +735,7 @@ function addon_package_version_supported($info)
     }
 
     $format = '#^[0-9]{4}\.(0[1-9]|1[0-2])\.[1-9][0-9]*(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?$#D';
-    if ($name !== 'sheet72_pack' || ($info['spreadsheet_install_api'] ?? null) !== '1'
+    if ($name !== 'sheet72_pack' || ($info['spreadsheet_install_api'] ?? null) !== '2'
         || !is_string($minimum) || !preg_match($format, $minimum)
         || version_compare($minimum, '2026.12.1-alpha.42', '<')
         || cms_version_number() != 10.0 || cms_version_minor() !== '0.52') {
@@ -748,13 +748,15 @@ function addon_package_version_supported($info)
         return false;
     }
     try {
+        require_code('zones');
         require_once $version;
         require_once $helper;
         $installed = extended_distribution_version();
         return extended_distribution_id() === 'composrcms-v10-extended'
             && is_string($installed) && preg_match($format, $installed)
             && version_compare($installed, $minimum, '>=')
-            && \Extended\Spreadsheet72\Extraction::INSTALL_API === 1
+            && \Extended\Spreadsheet72\Extraction::INSTALL_API === 2
+            && function_exists('module_requires_explicit_install')
             && is_callable(array(\Extended\Spreadsheet72\Extraction::class, 'extract'))
             && is_callable(array(\Extended\Spreadsheet72\Extraction::class, 'recover'));
     } catch (\Throwable $error) {

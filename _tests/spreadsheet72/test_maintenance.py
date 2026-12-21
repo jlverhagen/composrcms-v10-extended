@@ -97,6 +97,47 @@ class MaintenanceTest(unittest.TestCase):
         self.denied('$guard->database();')
         self.denied('$guard->requireIdle();')
 
+    def test_explicit_install_page_loader(self):
+        # Exercise the actual page loader against stale and missing metadata.
+        code = """
+            require $argv[1];
+            $OUTPUT_STREAMING = false;
+            function require_code($name) {}
+            function filter_naughty($s) { return $s; }
+            function filter_naughty_harsh($s) { return $s; }
+            function object_factory($name) { return new $name(); }
+            function get_value($name) { return null; }
+            function persistent_cache_get($name) { return $GLOBALS['rows']; }
+            function persistent_cache_delete($name) {}
+            function reinstall_module($zone, $name) { echo 'reinstall '; }
+            $SITE_DB = new class {
+                function query_update(...$args) { echo 'update '; }
+            };
+            class Module_ordinary {
+                function info() {
+                    return ['version'=>2, 'hack_version'=>null, 'hacked_by'=>null,
+                            'update_require_upgrade'=>true];
+                }
+                function install(...$args) { echo 'install '; }
+                function run() { return 'page '; }
+            }
+            class Module_explicit extends Module_ordinary {
+                public const EXPLICIT_INSTALL_ONLY = true;
+            }
+            foreach (['explicit', 'ordinary'] as $name) {
+                $rows = [$name => ['module_version'=>1, 'module_hack_version'=>null,
+                                   'module_hacked_by'=>null]];
+                echo load_module_page('adminzone/pages/modules/' . $name, $name);
+                $rows = [];
+                echo load_module_page('adminzone/pages/modules/' . $name, $name);
+            }
+        """
+        result = subprocess.check_output(
+            [PHP, '-r', code, str(HELPER.with_name('zones.php'))],
+            cwd=self.site, text=True, timeout=10,
+        )
+        self.assertEqual(result, 'page page update install page reinstall page ')
+
     def test_scheduler_lock_and_artifacts(self):
         # Substitute only the SAPI check in a disposable copy. Stub the task
         # and verify it cannot take an exclusive lock during dispatch.

@@ -19,6 +19,19 @@
  */
 
 /**
+ * Modules opting in must handle missing or incomplete registration in run().
+ * Only an explicit installer may change their schema.
+ *
+ * @param object $object Module instance
+ * @return boolean Whether page loads must skip automatic installation
+ */
+function module_requires_explicit_install($object)
+{
+    $flag = get_class($object) . '::EXPLICIT_INSTALL_ONLY';
+    return defined($flag) && constant($flag) === true;
+}
+
+/**
  * Standard code module initialisation function.
  *
  * @ignore
@@ -797,7 +810,9 @@ function load_module_page($string, $codename, &$out = null)
             }
 
             // See if we need to do an upgrade
-            if (($installed_version < $this_version) && (array_key_exists('update_require_upgrade', $info))) {
+            if (module_requires_explicit_install($object)) {
+                // The module handles maintenance without mutating registration.
+            } elseif (($installed_version < $this_version) && (array_key_exists('update_require_upgrade', $info))) {
                 require_code('database_action');
                 require_code('config2');
                 require_code('menus2');
@@ -820,7 +835,7 @@ function load_module_page($string, $codename, &$out = null)
                 persistent_cache_delete('MODULES');
             }
 
-        } else {
+        } elseif (!module_requires_explicit_install($object)) {
             require_code('zones2');
             $zone = substr($string, 0, strpos($string, '/'));
             if ($zone == 'pages') {

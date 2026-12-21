@@ -5,7 +5,7 @@ namespace Extended\Spreadsheet72;
 // This journal never spans module installation or database changes.
 final class Extraction
 {
-    public const INSTALL_API = 1;
+    public const INSTALL_API = 2;
     private const LIMIT = 524288;
 
     private static function check(bool $ok): void

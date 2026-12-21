@@ -138,7 +138,8 @@ if args.standalone:
             ('Hook_cron_sheet72', 'Hook_cron_sheet72_pack'),
             ("tasks/sheet72'", "tasks/sheet72_pack'"),
             ('Hook_task_sheet72::expire();', r"""require_once get_file_base() . '/sources_custom/sheet72_pack_recovery.php';
-        if (in_array(\Extended\Packaged72\Recovery::tick(), ['busy', 'migrating'], true)) {
+        if (!\Extended\Packaged72\Recovery::available(2)
+            || in_array(\Extended\Packaged72\Recovery::tick(), ['busy', 'migrating'], true)) {
             return;
         }
         Hook_task_sheet72_pack::expire();
@@ -147,7 +148,7 @@ if args.standalone:
             \Extended\Packaged72\Scratch::recover();
         }"""),
         ])
-    files[module] = files[module].replace('    public function run()', schema.replace('SCHEMA_REVISION', args.revision) + '\n    public function run()')
+    files[module] = files[module].replace('    public function run()', schema.replace('SCHEMA_REVISION', args.revision) + '\n    private function runAvailable()')
 
 paths = ', '.join(repr(p) for p in [registry, *files])
 files[registry] = """<?php
@@ -167,7 +168,7 @@ author="Extended testing"
 organisation="Extended testing"
 version="10"
 min_cms_version="2026.12.1-alpha.42"
-spreadsheet_install_api="1"
+spreadsheet_install_api="2"
 category="Uncategorised/Alpha"
 copyright_attribution=""
 licence="(Unstated)"

@@ -6,14 +6,14 @@ import tarfile
 
 MODES = ('full', 'partial', 'files', 'db', 'local')
 FLOOR = 'min_cms_version="2026.12.1-alpha.42"'
-API = 'spreadsheet_install_api="1"'
+API = 'spreadsheet_install_api="2"'
 INVALID = {
     'future': (FLOOR, FLOOR.replace('.42', '.43')),
     'lower': (FLOOR, FLOOR.replace('.42', '.9')),
     'malformed': (FLOOR, FLOOR.replace('.42', '.42-extra')),
     'nomin': (FLOOR, ''),
     'noapi': (API, ''),
-    'wrongapi': (API, API.replace('1', '2')),
+    'wrongapi': (API, API.replace('2', '1')),
 }
 
 

@@ -50,6 +50,22 @@ final class Recovery
         }
     }
 
+    /** Caller holds the shared site lock. Check durable state after worker exit. */
+    public static function available(int $version): bool
+    {
+        $base = get_file_base();
+        $journal = dirname($base) . '/sheet72-private/extract-' . hash('sha256', $base) . '.json';
+        foreach ([$journal, $journal . '.stage'] as $path) {
+            if (is_link($path) || file_exists($path)) {
+                return false;
+            }
+        }
+        $db = $GLOBALS['SITE_DB'];
+        return self::marker($db, self::MIGRATION) === null
+            && (int)$db->query_select_value_if_there('modules', 'module_version',
+                ['module_the_name' => 'admin_sheet72_pack']) === $version;
+    }
+
     public static function migrate(int $from, int $to): void
     {
         $result = self::exclusive(function ($db) use ($from, $to) {
