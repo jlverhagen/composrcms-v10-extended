@@ -17,7 +17,8 @@ class Module_admin_sheet72
         }
         $db = $GLOBALS['SITE_DB'];
         $title = get_screen_title('MEMBERS');
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        // An Admin Zone login can POST back to this page without an export action.
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sheet_action'])) {
             $action = post_param_string('sheet_action');
             $optIn = post_param_integer('only_allowed', 0) === 1;
             if ($action === 'queue') {
