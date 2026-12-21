@@ -2629,6 +2629,10 @@ function upgrade_modules()
     foreach ($zones as $zone) {
         $modules = find_all_modules($zone);
         foreach ($modules as $module => $type) {
+            // Only the private package installer owns the pilot's schema and journal.
+            if ($zone === 'adminzone' && $module === 'admin_sheet72_pack') {
+                continue;
+            }
             $ret = upgrade_module($zone, $module);
             if ($ret == 1) {
                 $out .= '<li>' . do_lang('FU_UPGRADED_MODULE', '<kbd>' . escape_html($module) . '</kbd>') . '</li>';
@@ -2665,6 +2669,10 @@ function upgrade_modules()
     require_code('addons2');
     $addons = find_all_hooks('systems', 'addon_registry');
     foreach ($addons as $addon => $type) {
+        // A soft refresh would replace partial ownership evidence before retry.
+        if ($addon === 'sheet72_pack') {
+            continue;
+        }
         $ret = upgrade_addon_soft($addon);
         if ($ret == 1) {
             $out .= '<li>' . do_lang('FU_UPGRADED_ADDON', '<kbd>' . escape_html($addon) . '</kbd>') . '</li>';

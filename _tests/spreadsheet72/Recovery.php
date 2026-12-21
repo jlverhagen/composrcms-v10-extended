@@ -61,9 +61,33 @@ final class Recovery
             }
         }
         $db = $GLOBALS['SITE_DB'];
-        return self::marker($db, self::MIGRATION) === null
-            && (int)$db->query_select_value_if_there('modules', 'module_version',
-                ['module_the_name' => 'admin_sheet72_pack']) === $version;
+        $addon = ['addon_name' => 'sheet72_pack'];
+        if (self::marker($db, self::MIGRATION) !== null
+            || (int)$db->query_select_value_if_there('modules', 'module_version',
+                ['module_the_name' => 'admin_sheet72_pack']) !== $version
+            || !$db->query_select('addons', ['addon_name'], $addon)) {
+            return false;
+        }
+
+        // Cached module and addon flags cannot establish complete registration.
+        $registry = $base . '/sources_custom/hooks/systems/addon_registry/sheet72_pack.php';
+        if (!is_readable($registry)) {
+            return false;
+        }
+        require_once $registry;
+        $paths = (new \Hook_addon_registry_sheet72_pack())->get_file_list();
+        $owned = array_column($db->query_select('addons_files', ['filename'], $addon), 'filename');
+        sort($paths);
+        sort($owned);
+        if ($owned !== $paths || count($paths) !== ($version === 1 ? 5 : 9)) {
+            return false;
+        }
+        foreach ($paths as $path) {
+            if (!is_file($base . '/' . $path)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public static function migrate(int $from, int $to): void
