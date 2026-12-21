@@ -4,6 +4,8 @@ This directory is a test project. Do not publish its files, register them with t
 
 See the [delivery policy and acceptance results](delivery-policy.md) for sizing, package upgrades and interrupted workers.
 
+See the [reader and import review](reader-review.md) for the private comparison scope and remaining import requirements.
+
 ## Legacy package boundary and rollback
 
 The archived excel_support addon remains excluded. Never ship it with this fixture or load both implementations together. The old addon overrides sources_custom/files2.php and changes CSV output even though none of its 89 paths overlap the nine pilot files. Compare output against the appropriate baseline.
@@ -50,7 +52,7 @@ The four PHP versions passed all 60 combinations. A separate PHP 8.2 normal exit
 
 ### Explicit module installation and Admin Zone contention
 
-Core normally upgrades an outdated module during page loading, before run(), and may reinstall a missing registration. That sequence advanced the interrupted pilot from revision 1 to 2 and created missing indexes during a queue POST. The standalone pilot now declares EXPLICIT_INSTALL_ONLY = true. The page loader skips those automatic writes only for an explicit opt-in. The module must safely handle missing and stale registration itself. The flag applies to page loading only. It does not disable explicit Core or addon upgrade routines.
+Core normally upgrades an outdated module during page loading, before run(), and may reinstall a missing registration. That sequence advanced the interrupted pilot from revision 1 to 2 and created missing indexes during a queue POST. The standalone pilot now declares EXPLICIT_INSTALL_ONLY = true. The page loader skips those automatic writes only for an explicit opt-in. The module must safely handle missing and stale registration itself. The flag applies to page loading only. The Core sweep has separate guards described below. Direct installer calls remain separate.
 
 The private packaged page takes a shared nonblocking site lock before loading task code. It defers during Core maintenance, orphaned staging, an extraction journal or stage, an unresolved migration or a module version mismatch. The packaged scheduler also checks registration and the extraction journal. Keep unrelated Admin Zone pages available. Do not use a blanket administrator lockout.
 
@@ -60,6 +62,12 @@ Rehearse on an isolated closed site with the real Admin Zone route and confirmed
 2. After confirmed worker exit, let the transient Core maintenance lock expire or reset only that flag on the disposable fixture. Preserve the migration marker. Submit a queue POST. Require the maintenance response, unchanged module version, migration plan, registration count, index rows and grants. Reapply the verified clean revision 2 archive. Check both index definitions, Core metadata, package bytes and registration. A fresh authenticated queue form must now create exactly one correctly filtered job.
 3. Pause the authenticated Core database request before marker removal. Verify a spreadsheet POST defers and the members administration page remains accessible. Reverse the order by pausing a valid form submission under its shared lock. Both file and database submissions must refuse, then release the form and verify one job. Test each orphan staging file, a damaged marker and a missing module row separately.
 4. Rebuild both Core and addon fixtures. Test rejection of private API 1 addons on API 2 Core and vice versa before any payload is written. Use a clean baseline when changing protected components. Never transplant the loader into a populated installation to bypass an upgrade refusal.
+
+### Core sweep and stale registration rehearsal
+
+The private Core upgrade sweep skips admin_sheet72_pack in the Admin Zone and sheet72_pack in the addon registry. Only the package installer should advance this pilot's migration or refresh its ownership. General installer improvements are tracked in Core #296.
+
+On a closed disposable installation with a populated revision 2 package and a parked unrelated queue, run authenticated db_upgrade separately with an older module version, absent module row, pending migration, missing file ownership row and absent addon row. Simulate a current MODULES cache response on the page and verify the cache was read. The pilot page must defer and the dedicated cron tick must leave the queue unchanged. Compare module, journal, registration, jobs and grants before restoring each fixture. Then verify an intact database still works with old and empty cache responses. Repeat the clean sweep and reapply the package. Restore any test instrumentation. This does not test replication or cache eviction timing.
 
 ### Pre-extraction compatibility (private API 2)
 
