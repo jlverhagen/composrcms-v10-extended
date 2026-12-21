@@ -213,9 +213,38 @@ final class Workbook
         }
     }
 
+    /** Only plain text or a sequence of formatted runs may contribute cell text. */
+    private static function stringChild(string $tag, array $stack, string &$mode, bool &$runText): void
+    {
+        $ns = self::MAIN . '|';
+        $parent = end($stack);
+        if ($parent === $ns . 'si' || $parent === $ns . 'is') {
+            if ($tag === $ns . 't' && $mode === '') {
+                $mode = 'plain';
+                return;
+            }
+            self::check($tag === $ns . 'r' && $mode !== 'plain', 'Invalid string content');
+            $mode = 'rich';
+            $runText = false;
+            return;
+        }
+        if ($parent === $ns . 'r' && !$runText) {
+            self::check($tag === $ns . 'rPr' || $tag === $ns . 't', 'Invalid rich text run');
+            $runText = $tag === $ns . 't';
+            return;
+        }
+        self::check($parent === $ns . 'rPr' && str_starts_with($tag, $ns)
+            && in_array(substr($tag, strlen($ns)), ['rFont', 'charset', 'family', 'b', 'i', 'strike',
+                'outline', 'shadow', 'condense', 'extend', 'color', 'sz', 'u', 'vertAlign', 'scheme'], true),
+            'Unsupported string markup');
+    }
+
     private static function parseRows(string $path, callable $emit): void
     {
-        self::check(!str_contains($path, '://') && stream_is_local($path) && is_file($path) && filesize($path) <= self::TOTAL, 'Expected bounded local file');
+        clearstatcache(true, $path);
+        self::check(!str_contains($path, '://') && stream_is_local($path) && !is_link($path) && is_file($path), 'Expected local file');
+        $bytes = filesize($path);
+        self::check($bytes !== false && $bytes > 0 && $bytes <= self::TOTAL, 'Invalid archive size');
         $zip = new ZipArchive();
         self::check($zip->open($path, ZipArchive::RDONLY | ZipArchive::CHECKCONS) === true, 'Invalid ZIP');
         try {
@@ -225,27 +254,36 @@ final class Workbook
             self::check($strings !== false && $index !== false, 'Private spool unavailable');
             $count = 0;
             $value = '';
+            $mode = '';
+            $runText = false;
             $add = static function ($s, $stack) use (&$value) {
                 if (in_array(end($stack), [self::MAIN . '|t', self::MAIN . '|v'], true)) {
                     self::check(strlen($value) + strlen($s) <= self::CELL_BYTES, 'Cell limit');
                     $value .= $s;
+                } elseif (in_array(self::MAIN . '|sst', $stack, true) || in_array(self::MAIN . '|sheetData', $stack, true)) {
+                    self::check(trim($s) === '', 'Unexpected text outside cell value');
                 }
             };
             $main = self::MAIN . '|';
             if ($zip->locateName('xl/sharedStrings.xml') !== false) {
                 self::parse($zip, 'xl/sharedStrings.xml', $main . 'sst',
-                    static function ($tag, $attrs, $stack) use ($main, &$value) {
+                    static function ($tag, $attrs, $stack) use ($main, &$value, &$mode, &$runText) {
+                        if (!$stack) {
+                            return;
+                        }
                         if ($tag === $main . 'si') {
-                            self::check(end($stack) === $main . 'sst', 'Invalid shared string');
-                            $value = '';
+                            self::check(count($stack) === 1, 'Invalid shared string');
+                            $value = $mode = '';
+                        } else {
+                            self::stringChild($tag, $stack, $mode, $runText);
                         }
-                        if ($tag === $main . 't') {
-                            self::check(in_array($main . 'si', $stack, true) && in_array(end($stack), [$main . 'si', $main . 'r'], true), 'Invalid shared text');
-                        }
-                        self::check($tag !== $main . 'rPh', 'Phonetic text unsupported');
                     }, $add,
-                    static function ($tag) use ($main, &$count, &$value, $strings, $index) {
+                    static function ($tag) use ($main, &$count, &$value, $strings, $index, &$runText) {
+                        if ($tag === $main . 'r') {
+                            self::check($runText, 'Missing rich text');
+                        }
                         if ($tag === $main . 'si') {
+                            self::check(!preg_match('/_x[0-9a-f]{4}_/i', $value), 'Unsupported XML escape');
                             self::check(++$count <= 500000, 'String count limit');
                             $offset = ftell($strings);
                             self::check($offset !== false, 'String spool failed');
@@ -260,7 +298,7 @@ final class Workbook
             $data = false;
             $seenValue = false;
             self::parse($zip, self::SHEET, $main . 'worksheet',
-                static function ($tag, $a, $stack) use ($main, &$number, &$row, &$type, &$size, &$value, &$cells, &$data, &$seenValue) {
+                static function ($tag, $a, $stack) use ($main, &$number, &$row, &$type, &$size, &$value, &$cells, &$data, &$seenValue, &$mode, &$runText) {
                     if ($tag === $main . 'sheetData') {
                         self::check(!$data && count($stack) === 1, 'Invalid sheet data');
                         $data = true;
@@ -285,13 +323,16 @@ final class Workbook
                     } elseif ($tag === $main . 'v' || $tag === $main . 'is') {
                         self::check(!$seenValue && end($stack) === $main . 'c' && ($type === 'inlineStr') === ($tag === $main . 'is'), 'Unexpected value');
                         $seenValue = true;
-                    } elseif ($tag === $main . 't') {
-                        self::check($type === 'inlineStr' && in_array($main . 'is', $stack, true), 'Unexpected text');
+                        $mode = '';
                     } elseif (in_array($main . 'sheetData', $stack, true)) {
-                        self::check(in_array($tag, [$main . 'r', $main . 'rPr'], true) || in_array($main . 'rPr', $stack, true), 'Unsupported cell markup or formula');
+                        self::check($type === 'inlineStr' && in_array($main . 'is', $stack, true), 'Unsupported cell markup or formula');
+                        self::stringChild($tag, $stack, $mode, $runText);
                     }
                 }, $add,
-                static function ($tag) use ($main, &$row, &$number, &$type, &$size, &$value, &$expanded, $count, $strings, $index, $emit) {
+                static function ($tag, $stack) use ($main, &$row, &$number, &$type, &$size, &$value, &$expanded, $count, $strings, $index, $emit, &$runText) {
+                    if ($tag === $main . 'r' && in_array($main . 'sheetData', $stack, true)) {
+                        self::check($runText, 'Missing rich text');
+                    }
                     if ($tag === $main . 'c') {
                         if ($type === 's') {
                             $i = (int)$value;
@@ -302,6 +343,8 @@ final class Workbook
                             self::check(fseek($strings, $offset) === 0, 'String seek failed');
                             $value = $length ? fread($strings, $length) : '';
                             self::check($value !== false && strlen($value) === $length, 'Short string read');
+                        } elseif ($type === 'inlineStr') {
+                            self::check(!preg_match('/_x[0-9a-f]{4}_/i', $value), 'Unsupported XML escape');
                         } elseif ($type === 'b') {
                             self::check($value === '0' || $value === '1', 'Invalid boolean');
                         } elseif ($type === 'n') {

@@ -72,7 +72,20 @@ function probe72(int $rows = 1000): array
     $absolute = str_replace('Target="sharedStrings.xml"', 'Target="/xl/sharedStrings.xml"', $parts[$rels]);
     check72($test([$rels => $absolute]) === [2 => ['', 'one Ω', '42', '1']], 'absolute shared strings');
     $duplicate = '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="/xl/sharedStrings.xml"/>';
+    $inline = static fn($body) => str_replace('<c r="C2"><v>42</v></c>', '<c r="C2" t="inlineStr"><is>' . $body . '</is></c>', $part);
+    $rich = '<r><rPr><b/><color rgb="FF000000"/></rPr><t>00</t></r><r><t>42</t></r>';
+    check72($test([$sheet => $inline($rich)]) === [2 => ['', 'one Ω', '0042', '1']], 'inline rich text');
     $bad = [
+        [$sheet => $inline('<t>a</t><t>b</t>')],
+        [$sheet => $inline('<r><t>a</t></r><t>b</t>')],
+        [$sheet => $inline('<r><rPr><t>stray</t></rPr><t>ok</t></r>')],
+        [$sheet => $inline('<r><rPr><b/></rPr></r>')],
+        [$sheet => $inline('<r><t>_x00</t></r><r><t>41_</t></r>')],
+        [$sheet => str_replace('<v>42', 'extra<v>42', $part)],
+        ['xl/sharedStrings.xml' => str_replace('<si>', '<si><v>extra</v>', $shared)],
+        ['xl/sharedStrings.xml' => str_replace('one ', '_x000D_', $shared)],
+        ['xl/sharedStrings.xml' => str_replace('<si>', '<si><t>extra</t>', $shared)],
+        ['xl/sharedStrings.xml' => str_replace('<r>', '<r>extra', $shared)],
         [$rels => str_replace('sharedStrings.xml', 'other.xml', $parts[$rels])],
         [$rels => str_replace('/sharedStrings"', '/styles"', $parts[$rels])],
         [$rels => str_replace('</Relationships>', $duplicate . '</Relationships>', $parts[$rels])],
