@@ -11,7 +11,7 @@ import tarfile
 import zlib
 
 STOCK = '58d3e5df51307ebf34714ba35b5e2b49aa5e69bd065b399a081f290cd33ab3ed'
-HELPER = 'sources/spreadsheet_extraction.php'
+HELPERS = ('sources/addon_extraction.php', 'sources/addon_install_policy.php')
 VERSION = 'sources_custom/extended_version.php'
 INDEX = 'data/files.bin'
 OVERLAY = (
@@ -19,7 +19,7 @@ OVERLAY = (
     'sources/upgrade.php',
     'data/upgrader2.php',
     'sources/addons2.php',
-    HELPER,
+    *HELPERS,
     'sources/hooks/systems/addon_registry/core_addon_management.php',
     'lang/EN/upgrade.ini',
     'lang/EN/addons.ini',
@@ -43,7 +43,7 @@ def inventory(original, changes):
 
 def build(source, root, output, revision):
     names = source.getnames()
-    if HELPER in names or any('excel_support' in n or 'sheet72' in n for n in names):
+    if set(HELPERS).intersection(names) or 'sources/spreadsheet_extraction.php' in names or any('excel_support' in n or 'sheet72' in n for n in names):
         raise ValueError('Unexpected spreadsheet payload in stock Core')
     changes = {name: (root / name).read_bytes() for name in OVERLAY}
     version = source.extractfile(VERSION).read()
@@ -52,7 +52,7 @@ def build(source, root, output, revision):
     changes[VERSION] = version.replace(b'alpha.42', f'alpha.{revision}'.encode())
     changes[INDEX] = inventory(source.extractfile(INDEX).read(), changes)
     with tarfile.open(output, 'x', format=tarfile.GNU_FORMAT) as target:
-        for entry in source.getmembers() + [tarfile.TarInfo(HELPER)]:
+        for entry in source.getmembers() + [tarfile.TarInfo(name) for name in HELPERS]:
             member = copy.copy(entry)
             if member.name in changes:
                 data = changes.pop(member.name)

@@ -18,6 +18,10 @@
  * @package    core_addon_management
  */
 
+if (is_readable(get_file_base() . '/sources/addon_install_policy.php')) {
+    require_once get_file_base() . '/sources/addon_install_policy.php';
+}
+
 /**
  * Standard code module initialisation function.
  *
@@ -637,34 +641,6 @@ function create_addon($file, $files, $addon, $incompatibilities, $dependencies, 
 }
 
 /**
- * Private #72 policy. Older packages have no reverse exclusion metadata.
- * A custom files2 override may be locally maintained. Never load or remove it
- * to determine ownership. Report the path for manual review instead.
- *
- * @return array Addon names mapped to exclusive or ambiguous payload paths
- */
-function spreadsheet_install_paths()
-{
-    return array(
-        'excel_support' => array(
-            'sources_custom/files2.php',
-            'sources_custom/files_spout.php',
-            'sources_custom/spout',
-        ),
-        'sheet72_pack' => array(
-            'sources_custom/sheet72_pack_adapter.php',
-            'sources_custom/sheet72_pack_csv.php',
-            'sources_custom/sheet72_pack_recovery.php',
-            'sources_custom/sheet72_pack_scratch.php',
-            'sources_custom/sheet72_pack_workbook.php',
-            'sources_custom/hooks/systems/tasks/sheet72_pack.php',
-            'sources_custom/hooks/systems/cron/sheet72_pack.php',
-            'adminzone/pages/modules_custom/admin_sheet72_pack.php',
-        ),
-    );
-}
-
-/**
  * Check explicitly exclusive addons before any file or module writes.
  * Existing advisory incompatibilities retain their historical meaning.
  *
@@ -678,9 +654,9 @@ function addon_install_exclusion($addon, $info)
     if (!empty($info['requires_absent'])) {
         $peers = array_map('trim', explode(',', $info['requires_absent']));
     }
-    $paths = spreadsheet_install_paths();
+    $paths = ExtendedAddonPolicy::PATHS;
     if (isset($paths[strtolower($addon)])) {
-        $peers[] = (strtolower($addon) === 'excel_support') ? 'sheet72_pack' : 'excel_support';
+        $peers = array_merge($peers, array_diff(array_keys($paths), array(strtolower($addon))));
     }
     // Site policy also protects against an older archive that knows nothing
     // about its replacement. Never trust registry caches during an install.
@@ -727,23 +703,26 @@ function addon_install_exclusion($addon, $info)
  */
 function addon_package_version_supported($info)
 {
+    if (!class_exists('ExtendedAddonPolicy', false)) {
+        return false;
+    }
     require_code('version');
     $minimum = $info['min_cms_version'] ?? '';
     $name = $info['name'] ?? '';
-    if (strtolower($name) !== 'sheet72_pack') {
-        return !isset($info['spreadsheet_install_api']) && (empty($minimum) || floatval($minimum) <= cms_version_number());
+    if (strtolower($name) !== ExtendedAddonPolicy::PACKAGE) {
+        return !isset($info[ExtendedAddonPolicy::API_FIELD]) && (empty($minimum) || floatval($minimum) <= cms_version_number());
     }
 
     $format = '#^[0-9]{4}\.(0[1-9]|1[0-2])\.[1-9][0-9]*(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?$#D';
-    if ($name !== 'sheet72_pack' || ($info['spreadsheet_install_api'] ?? null) !== '2'
+    if ($name !== ExtendedAddonPolicy::PACKAGE || ($info[ExtendedAddonPolicy::API_FIELD] ?? null) !== (string)ExtendedAddonPolicy::API
         || !is_string($minimum) || !preg_match($format, $minimum)
-        || version_compare($minimum, '2026.12.1-alpha.42', '<')
+        || version_compare($minimum, ExtendedAddonPolicy::MINIMUM, '<')
         || cms_version_number() != 10.0 || cms_version_minor() !== '0.52') {
         return false;
     }
 
     $version = get_file_base() . '/sources_custom/extended_version.php';
-    $helper = get_file_base() . '/sources/spreadsheet_extraction.php';
+    $helper = get_file_base() . '/sources/addon_extraction.php';
     if (!is_readable($version) || !is_readable($helper)) {
         return false;
     }
@@ -755,10 +734,10 @@ function addon_package_version_supported($info)
         return extended_distribution_id() === 'composrcms-v10-extended'
             && is_string($installed) && preg_match($format, $installed)
             && version_compare($installed, $minimum, '>=')
-            && \Extended\Spreadsheet72\Extraction::INSTALL_API === 2
+            && \Extended\AddonInstaller\Extraction::INSTALL_API === ExtendedAddonPolicy::API
             && function_exists('module_requires_explicit_install')
-            && is_callable(array(\Extended\Spreadsheet72\Extraction::class, 'extract'))
-            && is_callable(array(\Extended\Spreadsheet72\Extraction::class, 'recover'));
+            && is_callable(array(\Extended\AddonInstaller\Extraction::class, 'extract'))
+            && is_callable(array(\Extended\AddonInstaller\Extraction::class, 'recover'));
     } catch (\Throwable $error) {
         return false;
     }
@@ -771,35 +750,38 @@ function addon_package_version_supported($info)
  * @param  string $addon Addon name
  * @return array Lock handle and optional refusal language key
  */
-function spreadsheet_change_begin($addon)
+function managed_addon_change_begin($addon)
 {
-    if (!isset(spreadsheet_install_paths()[strtolower($addon)])) {
+    if (!class_exists('ExtendedAddonPolicy', false)) {
+        return array(null, 'ADDON_MANAGED_REVIEW');
+    }
+    if (!isset(ExtendedAddonPolicy::PATHS[strtolower($addon)])) {
         return array(null, null);
     }
-    $private = is_dir(dirname(get_file_base()) . '/sheet72-private');
+    $private = is_dir(dirname(get_file_base()) . '/' . ExtendedAddonPolicy::PRIVATE_DIR);
     $lock = @fopen($private ? get_file_base() : __FILE__, 'rb');
     if (($lock === false) || !flock($lock, LOCK_EX | LOCK_NB)) {
-        return array(null, 'ADDON_SPREADSHEET_BUSY');
+        return array(null, 'ADDON_MANAGED_BUSY');
     }
     clearstatcache();
-    foreach (array('sheet72-maintenance.tmp', 'upgrader.cms.tmp', 'upgrader.tmp') as $name) {
+    foreach (array(ExtendedAddonPolicy::MARKER, 'upgrader.cms.tmp', 'upgrader.tmp') as $name) {
         $stage = get_file_base() . '/data_custom/' . $name;
         if (file_exists($stage) || is_link($stage)) {
-            return array(null, 'ADDON_SPREADSHEET_BUSY');
+            return array(null, 'ADDON_MANAGED_BUSY');
         }
     }
-    if (strtolower($addon) === 'sheet72_pack' || is_dir(dirname(get_file_base()) . '/sheet72-private')) {
+    if (strtolower($addon) === ExtendedAddonPolicy::PACKAGE || is_dir(dirname(get_file_base()) . '/' . ExtendedAddonPolicy::PRIVATE_DIR)) {
         try {
-            $helper = get_file_base() . '/sources/spreadsheet_extraction.php';
+            $helper = get_file_base() . '/sources/addon_extraction.php';
             if (!is_readable($helper)) {
-                return array(null, 'ADDON_SPREADSHEET_REVIEW');
+                return array(null, 'ADDON_MANAGED_REVIEW');
             }
             require_once $helper;
-            if (\Extended\Spreadsheet72\Extraction::recover()) {
-                return array(null, 'ADDON_SPREADSHEET_RESTORED');
+            if (\Extended\AddonInstaller\Extraction::recover()) {
+                return array(null, 'ADDON_MANAGED_RESTORED');
             }
         } catch (\Throwable $error) {
-            return array(null, 'ADDON_SPREADSHEET_REVIEW');
+            return array(null, 'ADDON_MANAGED_REVIEW');
         }
     }
     return array($lock, null);
@@ -841,7 +823,7 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     }
 
     // Keep the handle through registration, cache invalidation and logging.
-    list($spreadsheet_lock, $refusal) = spreadsheet_change_begin($addon);
+    list($addon_change_lock, $refusal) = managed_addon_change_begin($addon);
     if ($refusal !== null) {
         tar_close($tar);
         require_lang('addons');
@@ -852,8 +834,8 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     if ($conflict !== null) {
         // Rendering a warning may perform slow template image lookups.
         // This request has made no changes and will never extract anything.
-        if (isset($spreadsheet_lock)) {
-            fclose($spreadsheet_lock);
+        if (isset($addon_change_lock)) {
+            fclose($addon_change_lock);
         }
         tar_close($tar);
         require_lang('addons');
@@ -870,15 +852,15 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     // Extract files
     $directory = tar_get_directory($tar);
     if ($do_files) {
-        if (strtolower($addon) === 'sheet72_pack') {
+        if (strtolower($addon) === ExtendedAddonPolicy::PACKAGE) {
             try {
-                \Extended\Spreadsheet72\Extraction::extract($tar, $directory, $files);
+                \Extended\AddonInstaller\Extraction::extract($tar, $directory, $files);
             } catch (\Throwable $error) {
                 tar_close($tar);
                 site_maintenance_lock_disengage();
-                fclose($spreadsheet_lock);
+                fclose($addon_change_lock);
                 require_lang('addons');
-                warn_exit(do_lang_tempcode('ADDON_SPREADSHEET_REVIEW'));
+                warn_exit(do_lang_tempcode('ADDON_MANAGED_REVIEW'));
             }
         } else {
             tar_extract_to_folder($tar, '', true, $files, true);
@@ -1071,7 +1053,7 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
  */
 function uninstall_addon($addon, $clear_caches = true)
 {
-    list($spreadsheet_lock, $refusal) = spreadsheet_change_begin($addon);
+    list($addon_change_lock, $refusal) = managed_addon_change_begin($addon);
     if ($refusal !== null) {
         require_lang('addons');
         warn_exit(do_lang_tempcode($refusal));

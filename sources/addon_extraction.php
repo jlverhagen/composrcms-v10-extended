@@ -1,5 +1,8 @@
 <?php
-namespace Extended\Spreadsheet72;
+namespace Extended\AddonInstaller;
+
+use ExtendedAddonPolicy;
+require_once __DIR__ . '/addon_install_policy.php';
 
 // Private local pilot only. Hold the installer's exclusive lock throughout.
 // This journal never spans module installation or database changes.
@@ -11,14 +14,14 @@ final class Extraction
     private static function check(bool $ok): void
     {
         if (!$ok) {
-            throw new \RuntimeException('Spreadsheet extraction requires review');
+            throw new \RuntimeException('Addon extraction requires review');
         }
     }
 
     private static function journal(): string
     {
         $base = get_file_base();
-        $dir = dirname($base) . '/sheet72-private';
+        $dir = dirname($base) . '/' . ExtendedAddonPolicy::PRIVATE_DIR;
         self::check($base === get_custom_file_base() && realpath($base) === $base
             && realpath($dir) === $dir && is_dir($dir) && (fileperms($dir) & 0777) === 0700
             && fileowner($dir) === fileowner('/proc/self'));
@@ -27,8 +30,7 @@ final class Extraction
 
     private static function path(string $name, bool $prepare = false): string
     {
-        $allowed = spreadsheet_install_paths()['sheet72_pack'];
-        $allowed[] = 'sources_custom/hooks/systems/addon_registry/sheet72_pack.php';
+        $allowed = ExtendedAddonPolicy::payload();
         self::check(in_array($name, $allowed, true));
         // Clean Core sites omit unused custom hook directories. Walk only
         // parents of an allowlisted path. Recovery must never recreate them.
@@ -184,19 +186,19 @@ final class Maintenance
         // Directory identity survives replacement of the installed PHP files.
         $this->lock = @fopen($base, 'rb');
         if (!$this->lock || !flock($this->lock, LOCK_EX | LOCK_NB)) {
-            exit('Spreadsheet maintenance busy');
+            exit('Addon maintenance busy');
         }
         clearstatcache();
         $this->data = $base . '/data_custom/';
-        $this->marker = $this->data . 'sheet72-maintenance.tmp';
+        $this->marker = $this->data . ExtendedAddonPolicy::MARKER;
         if (is_link($this->marker)) {
-            exit('Spreadsheet maintenance requires restore');
+            exit('Addon maintenance requires restore');
         }
         $this->state = 'idle';
         if (file_exists($this->marker)) {
             $state = @file_get_contents($this->marker);
             if (!$state || $state === 'idle') {
-                exit('Spreadsheet maintenance requires restore');
+                exit('Addon maintenance requires restore');
             }
             $this->state = $state;
         }
@@ -205,7 +207,7 @@ final class Maintenance
     private function transition(string $expected, string $next): void
     {
         if ($this->state !== $expected || file_put_contents($this->marker, $next) !== strlen($next)) {
-            exit('Spreadsheet maintenance busy or interrupted');
+            exit('Addon maintenance busy or interrupted');
         }
         $this->state = $next;
     }
@@ -214,7 +216,7 @@ final class Maintenance
     {
         $this->requireUnstaged();
         if ($this->state !== 'idle') {
-            exit('Spreadsheet maintenance busy or interrupted');
+            exit('Addon maintenance busy or interrupted');
         }
     }
 
@@ -222,7 +224,7 @@ final class Maintenance
     {
         foreach (['upgrader.cms.tmp', 'upgrader.tmp'] as $name) {
             if (file_exists($this->data . $name) || is_link($this->data . $name)) {
-                exit('Spreadsheet maintenance busy or interrupted');
+                exit('Addon maintenance busy or interrupted');
             }
         }
     }
@@ -238,7 +240,7 @@ final class Maintenance
         foreach (['upgrader.cms.tmp', 'upgrader.tmp'] as $name) {
             $path = $this->data . $name;
             if (is_link($path) || !is_file($path) || !($hash = hash_file('sha256', $path))) {
-                exit('Spreadsheet maintenance requires restore');
+                exit('Addon maintenance requires restore');
             }
             $result .= ':' . $hash;
         }
@@ -255,13 +257,13 @@ final class Maintenance
     public function claim(string $id, string $offset, string $plan): void
     {
         if (!preg_match('/^[a-f0-9]{32}$/D', $id) || !ctype_digit($offset) || $plan !== $this->data . 'upgrader.tmp') {
-            exit('Spreadsheet maintenance invalid continuation');
+            exit('Addon maintenance invalid continuation');
         }
         if ($this->state === 'database') {
-            exit('Spreadsheet maintenance extraction complete. Continue with the database upgrade.');
+            exit('Addon maintenance extraction complete. Continue with the database upgrade.');
         }
         if ($this->state === 'idle') {
-            exit('Spreadsheet maintenance continuation expired');
+            exit('Addon maintenance continuation expired');
         }
         $this->id = $id;
         $this->digest = $this->fingerprint();
@@ -283,7 +285,7 @@ final class Maintenance
     public function complete(): void
     {
         if ($this->state === 'migrating' && !unlink($this->marker)) {
-            exit('Spreadsheet maintenance requires restore');
+            exit('Addon maintenance requires restore');
         }
     }
 }

@@ -18,39 +18,43 @@
  * @package    core_upgrader
  */
 
+if (is_readable(get_file_base() . '/sources/addon_install_policy.php')) {
+    require_once get_file_base() . '/sources/addon_install_policy.php';
+}
+
 /**
- * Private pilot only. Do not run incoming PHP to discover capabilities.
+ * Do not run incoming PHP to discover capabilities.
  * Pin the reviewed implementation until a replacement can be rehearsed.
  */
-function up_spreadsheet_package_allowed(&$archive, $directory, &$pilot_present)
+function up_managed_package_allowed(&$archive, $directory, &$managed_present)
 {
+    if (!class_exists('ExtendedAddonPolicy', false)) {
+        return false;
+    }
     $base = get_file_base();
-    $journal = dirname($base) . '/sheet72-private/extract-' . hash('sha256', $base) . '.json';
+    $journal = dirname($base) . '/' . ExtendedAddonPolicy::PRIVATE_DIR . '/extract-' . hash('sha256', $base) . '.json';
     if (file_exists($journal) || is_link($journal)) {
         return false;
     }
 
-    $key = array('addon_name' => 'sheet72_pack');
+    $key = array('addon_name' => ExtendedAddonPolicy::PACKAGE);
     $present = $GLOBALS['SITE_DB']->query_select('addons', array('addon_name'), $key, '', 1)
         || $GLOBALS['SITE_DB']->query_select('addons_files', array('id'), $key, '', 1);
-    $paths = array('sources_custom/hooks/systems/addon_registry/sheet72_pack.php');
-    require_code('addons2');
-    if (!function_exists('spreadsheet_install_paths')) {
-        return false;
-    }
-    $paths = array_merge($paths, spreadsheet_install_paths()['sheet72_pack']);
-    foreach ($paths as $path) {
-        if (file_exists(get_custom_file_base() . '/' . $path) || is_link(get_custom_file_base() . '/' . $path)) {
-            $present = true;
+    $paths = ExtendedAddonPolicy::payload();
+    foreach (array_unique(array($base, get_custom_file_base())) as $root) {
+        foreach ($paths as $path) {
+            if (file_exists($root . '/' . $path) || is_link($root . '/' . $path)) {
+                $present = true;
+            }
         }
     }
     if (!$present) {
         return true;
     }
 
-    $pilot_present = true;
+    $managed_present = true;
     $version_path = 'sources_custom/extended_version.php';
-    $protected = array('sources/zones.php', 'sources/addons2.php', 'sources/spreadsheet_extraction.php',
+    $protected = array('sources/zones.php', 'sources/addons2.php', 'sources/addon_extraction.php', 'sources/addon_install_policy.php',
         'sources/hooks/systems/addon_registry/core_addon_management.php',
         'sources/upgrade.php', 'data/upgrader2.php', 'sources/version.php',
         'lang/EN/addons.ini', 'lang/EN/upgrade.ini');
@@ -83,7 +87,7 @@ function up_spreadsheet_package_allowed(&$archive, $directory, &$pilot_present)
     }
     $current = extended_distribution_version();
     $format = '#^[0-9]{4}\.(0[1-9]|1[0-2])\.[1-9][0-9]*(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?$#D';
-    if (!is_string($current) || !preg_match($format, $current) || version_compare($current, '2026.12.1-alpha.42', '<')) {
+    if (!is_string($current) || !preg_match($format, $current) || version_compare($current, ExtendedAddonPolicy::MINIMUM, '<')) {
         return false;
     }
     $parts = explode("'" . $current . "'", file_get_contents($base . '/' . $version_path));
@@ -141,15 +145,18 @@ function upgrade_script()
 
             $show_more_link = true;
 
-            $sheet_guard = null;
+            if (in_array($type, array('_file_upgrade', 'db_upgrade'), true) && !class_exists('ExtendedAddonPolicy', false)) {
+                warn_exit(do_lang_tempcode('FU_MANAGED_ADDON_PROTECTION'));
+            }
+            $addon_guard = null;
             if (in_array($type, array('_file_upgrade', 'db_upgrade'), true)
-                && (is_dir(dirname(get_file_base()) . '/sheet72-private') || file_exists(get_file_base() . '/data_custom/sheet72-maintenance.tmp'))) {
-                require_once get_file_base() . '/sources/spreadsheet_extraction.php';
-                $sheet_guard = new \Extended\Spreadsheet72\Maintenance(get_file_base());
+                && (is_dir(dirname(get_file_base()) . '/' . ExtendedAddonPolicy::PRIVATE_DIR) || file_exists(get_file_base() . '/data_custom/' . ExtendedAddonPolicy::MARKER))) {
+                require_once get_file_base() . '/sources/addon_extraction.php';
+                $addon_guard = new \Extended\AddonInstaller\Maintenance(get_file_base());
                 if ($type === '_file_upgrade') {
-                    $sheet_guard->requireIdle();
+                    $addon_guard->requireIdle();
                 } else {
-                    $sheet_guard->database();
+                    $addon_guard->database();
                 }
             }
 
@@ -400,20 +407,20 @@ function upgrade_script()
                     //tar_extract_to_folder($upgrade_resource, '', true);
                     $directory = tar_get_directory($upgrade_resource); // Uses up to around 5MB of RAM
 
-                    $pilot_present = false;
-                    if (!up_spreadsheet_package_allowed($upgrade_resource, $directory, $pilot_present)) {
+                    $managed_present = false;
+                    if (!up_managed_package_allowed($upgrade_resource, $directory, $managed_present)) {
                         tar_close($upgrade_resource);
-                        warn_exit(do_lang_tempcode('FU_SPREADSHEET_PROTECTION'));
+                        warn_exit(do_lang_tempcode('FU_MANAGED_ADDON_PROTECTION'));
                     }
 
                     // Hopefully $popup_simple_extract will be true (i.e. suEXEC mode), as it is safer
                     $popup_simple_extract = (_ftp_info() === false);
-                    if ($pilot_present && !$dry_run) {
-                        if ($sheet_guard === null || !$popup_simple_extract || get_custom_file_base() !== get_file_base()) {
+                    if ($managed_present && !$dry_run) {
+                        if ($addon_guard === null || !$popup_simple_extract || get_custom_file_base() !== get_file_base()) {
                             tar_close($upgrade_resource);
-                            warn_exit(do_lang_tempcode('FU_SPREADSHEET_PROTECTION'));
+                            warn_exit(do_lang_tempcode('FU_MANAGED_ADDON_PROTECTION'));
                         }
-                        $sheet_guard->start();
+                        $addon_guard->start();
                     }
                     if (!$dry_run && post_param_integer('close_site_before_upgrade', 0) == 1 && !up_site_is_closed()) {
                         up_close_site_for_upgrade();
@@ -763,8 +770,8 @@ function upgrade_script()
                             }
                             require_code('files');
                             $tmp_data_path = get_custom_file_base() . '/data_custom/upgrader.tmp';
-                            if ($pilot_present) {
-                                $data['sheet72_guarded'] = true;
+                            if ($managed_present) {
+                                $data[ExtendedAddonPolicy::GUARDED] = true;
                             }
                             cms_file_put_contents_safe($tmp_data_path, serialize($data));
                             global $SITE_INFO;
@@ -774,8 +781,8 @@ function upgrade_script()
                             }
 
                             $extract_url = get_base_url() . '/data/upgrader2.php?hashed_password=' . urlencode($SITE_INFO['master_password']) . '&tmp_path=' . urlencode($temp_path) . '&file_offset=0&tmp_data_path=' . urlencode($tmp_data_path) . '&done=' . urlencode(do_lang('DONE'));
-                            if ($pilot_present) {
-                                $extract_url .= '&sheet72_run=' . $sheet_guard->staged();
+                            if ($managed_present) {
+                                $extract_url .= '&' . ExtendedAddonPolicy::RUN . '=' . $addon_guard->staged();
                             }
                             echo '<p>' . do_lang('FU_EXTRACTING_WINDOW', integer_format(count($data['todo']))) . '</p>';
                             echo '<iframe frameBorder="0" style="width: 100%; height: 400px" src="' . escape_html($extract_url) . '"></iframe>';
@@ -847,8 +854,8 @@ function upgrade_script()
                     if ($version_database_cns < $version_files) {
                         echo do_lang('FU_MUST_UPGRADE_CNS', fu_link('upgrader.php?type=cns', do_lang('FU_UPGRADE_CNS')));
                     }
-                    if ($sheet_guard !== null) {
-                        $sheet_guard->complete();
+                    if ($addon_guard !== null) {
+                        $addon_guard->complete();
                     }
                     break;
 
@@ -2606,6 +2613,10 @@ function fu_rename_zone($zone, $new_zone, $dont_bother_with_main_row = false)
  */
 function upgrade_modules()
 {
+    if (!class_exists('ExtendedAddonPolicy', false)) {
+        require_lang('upgrade');
+        warn_exit(do_lang_tempcode('FU_MANAGED_ADDON_PROTECTION'));
+    }
     $out = '';
 
     require_code('zones2');
@@ -2629,8 +2640,8 @@ function upgrade_modules()
     foreach ($zones as $zone) {
         $modules = find_all_modules($zone);
         foreach ($modules as $module => $type) {
-            // Only the private package installer owns the pilot's schema and journal.
-            if ($zone === 'adminzone' && $module === 'admin_sheet72_pack') {
+            // The managed package owns its schema and journal.
+            if ($zone === ExtendedAddonPolicy::ZONE && $module === ExtendedAddonPolicy::MODULE) {
                 continue;
             }
             $ret = upgrade_module($zone, $module);
@@ -2670,7 +2681,7 @@ function upgrade_modules()
     $addons = find_all_hooks('systems', 'addon_registry');
     foreach ($addons as $addon => $type) {
         // A soft refresh would replace partial ownership evidence before retry.
-        if ($addon === 'sheet72_pack') {
+        if ($addon === ExtendedAddonPolicy::PACKAGE) {
             continue;
         }
         $ret = upgrade_addon_soft($addon);

@@ -87,11 +87,12 @@ if (!upgrader2_check_master_password($hashed_password)) {
     exit('Access Denied');
 }
 
-$sheet_guard = null;
-if (isset($_GET['sheet72_run']) || file_exists($FILE_BASE . '/data_custom/sheet72-maintenance.tmp')) {
-    require_once $FILE_BASE . '/sources/spreadsheet_extraction.php';
-    $sheet_guard = new \Extended\Spreadsheet72\Maintenance($FILE_BASE);
-    $sheet_guard->claim($_GET['sheet72_run'] ?? '', $_GET['file_offset'] ?? '', $_GET['tmp_data_path'] ?? '');
+require_once $FILE_BASE . '/sources/addon_install_policy.php';
+$addon_guard = null;
+if (isset($_GET[ExtendedAddonPolicy::RUN]) || file_exists($FILE_BASE . '/data_custom/' . ExtendedAddonPolicy::MARKER)) {
+    require_once $FILE_BASE . '/sources/addon_extraction.php';
+    $addon_guard = new \Extended\AddonInstaller\Maintenance($FILE_BASE);
+    $addon_guard->claim($_GET[ExtendedAddonPolicy::RUN] ?? '', $_GET['file_offset'] ?? '', $_GET['tmp_data_path'] ?? '');
 }
 
 // Open TAR file
@@ -118,8 +119,8 @@ if (!file_exists($tmp_data_path)) {
     exit('2nd temp file has disappeared (' . $tmp_data_path . ')');
 }
 $data = unserialize(file_get_contents($tmp_data_path));
-if (!empty($data['sheet72_guarded']) !== ($sheet_guard !== null)) {
-    exit('Spreadsheet maintenance requires restore');
+if (!empty($data[ExtendedAddonPolicy::GUARDED]) !== ($addon_guard !== null)) {
+    exit('Addon maintenance requires restore');
 }
 asort($data);
 
@@ -164,7 +165,7 @@ foreach ($todo as $i => $_target_file) {
     list($target_file, , $offset, $length,) = $_target_file;
 
     // Preflight pinned these files byte for byte. Never truncate the active guard.
-    if ($sheet_guard !== null && in_array($target_file, array('sources/addons2.php', 'sources/upgrade.php', 'data/upgrader2.php', 'sources/spreadsheet_extraction.php'), true)) {
+    if ($addon_guard !== null && in_array($target_file, array('sources/addons2.php', 'sources/upgrade.php', 'data/upgrader2.php', 'sources/addon_extraction.php', 'sources/addon_install_policy.php'), true)) {
         continue;
     }
     if (in_array($target_file, $must_do_last)) {
@@ -216,12 +217,12 @@ if ($next_offset_url == '') {
     echo '<p><strong>' . htmlentities($_GET['done']) . '!</strong></p>';
     $removed_archive = unlink($tmp_path);
     $removed_plan = unlink($tmp_data_path);
-    if ($sheet_guard !== null && $removed_archive && $removed_plan) {
-        $sheet_guard->advance(0);
+    if ($addon_guard !== null && $removed_archive && $removed_plan) {
+        $addon_guard->advance(0);
     }
 } else {
-    if ($sheet_guard !== null) {
-        $sheet_guard->advance($file_offset + $per_cycle);
+    if ($addon_guard !== null) {
+        $addon_guard->advance($file_offset + $per_cycle);
     }
     echo '<p><img alt="" src="../themes/default/images/loading.gif" /></p>';
 }

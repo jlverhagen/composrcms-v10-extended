@@ -8,10 +8,10 @@ import tempfile
 import unittest
 
 PHP = os.environ.get('PHP', 'php')
-HELPER = Path(__file__).resolve().parents[2] / 'sources' / 'spreadsheet_extraction.php'
+HELPER = Path(__file__).resolve().parents[2] / 'sources' / 'addon_extraction.php'
 BOOT = r"""
 require $argv[1];
-$guard = new \Extended\Spreadsheet72\Maintenance(getcwd());
+$guard = new \Extended\AddonInstaller\Maintenance(getcwd());
 $plan = getcwd() . '/data_custom/upgrader.tmp';
 """
 
@@ -47,14 +47,14 @@ class MaintenanceTest(unittest.TestCase):
     def denied(self, code, *args):
         before = self.marker.read_bytes()
         reply = self.php(code + "echo 'unexpected success';", *args)
-        self.assertTrue(reply.startswith('Spreadsheet maintenance '), reply)
+        self.assertTrue(reply.startswith('Addon maintenance '), reply)
         self.assertEqual(before, self.marker.read_bytes())
 
     def test_directory_lock(self):
         fd = os.open(self.site, os.O_RDONLY)
         try:
             fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            self.assertEqual(self.php("echo 'unexpected success';"), 'Spreadsheet maintenance busy')
+            self.assertEqual(self.php("echo 'unexpected success';"), 'Addon maintenance busy')
         finally:
             os.close(fd)
         self.assertEqual(self.php("$guard->requireIdle(); echo 'ok';"), 'ok')
