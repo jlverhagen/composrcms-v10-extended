@@ -190,14 +190,16 @@ function extended_distribution_version() { return '2099.01.1'; }
         archive.write_bytes(b'fixture')
         digest = hashlib.sha256(archive.read_bytes()).hexdigest()
         path = self.site / POLICY
-        path.write_text(path.read_text().replace('CORE_VERSIONS = []', "CORE_VERSIONS = ['2099.01.1']").replace(
-            'ARCHIVES = []', "ARCHIVES = ['" + digest + "' => '1']"))
+        import re
+        policy = re.sub(r'CORE_VERSIONS = \[.*?\]', "CORE_VERSIONS = ['2099.01.1']", path.read_text())
+        path.write_text(re.sub(r'ARCHIVES = \[.*?\]', "ARCHIVES = ['" + digest + "' => '1']", policy))
         self.run_php(CASES, 'member_xlsx_export', 'excel_support', 'extended_install_api',
                      'extended-addon-maintenance.tmp')
 
     def test_unapproved(self):
         self.run_php('''
-        check_case(ExtendedAddonPolicy::ARCHIVES === [] && ExtendedAddonPolicy::CORE_VERSIONS === [], 'release gate');
+        check_case(count(ExtendedAddonPolicy::ARCHIVES) === 1 && ExtendedAddonPolicy::CORE_VERSIONS === ['2026.12.1-alpha.43'], 'release gate');
+        check_case(!addon_package_version_supported(ExtendedAddonPolicy::metadata('2099.01.1', '10.01')), 'unapproved target');
         foreach (['member_xlsx_export', 'excel_support', 'sheet72_pack'] as $name) {
             check_case(!addon_package_version_supported(['name'=>$name]), 'reserved');
         }
