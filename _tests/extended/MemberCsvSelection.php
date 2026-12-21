@@ -8,7 +8,7 @@ namespace Extended\Tests;
  */
 final class MemberCsvSelection
 {
-    public static function run(string $privateDataDir, string $engine, bool $legacy = false): array
+    public static function run(string $privateDataDir, string $engine, bool $legacy = false, bool $streams = false): array
     {
         $db = $GLOBALS['FORUM_DB'];
         if (!in_array($engine, ['MyISAM', 'InnoDB'], true)
@@ -25,7 +25,7 @@ final class MemberCsvSelection
         }
         $p = $db->get_table_prefix();
         $db->query("CREATE TEMPORARY TABLE {$p}f_members (PRIMARY KEY (id)) ENGINE=$engine AS
-            SELECT 7000+seq AS id, CONCAT('Test',LPAD(404-seq,4,'0')) AS m_username,
+            SELECT 7000+seq AS id, CAST(CONCAT('Test',LPAD(404-seq,4,'0')) AS CHAR(64) CHARACTER SET utf8mb4) AS m_username,
                 IF(seq%4=0,7,8) AS m_primary_group, seq%2 AS m_allow_emails_from_staff, 1-seq%2 AS m_allow_emails
             FROM seq_1_to_403");
         $db->query("INSERT INTO {$p}f_members (id,m_username,m_primary_group,m_allow_emails_from_staff,m_allow_emails) VALUES (1,'Guest',7,1,0)");
@@ -83,12 +83,65 @@ final class MemberCsvSelection
                 if (fgetcsv($csv, escape: '') !== false || !feof($csv)) {
                     throw new \RuntimeException('Unexpected CSV length');
                 }
+                if ($streams && $sort === 'ID') {
+                    $out = tmpfile();
+                    try {
+                        $size = $job->write_member_csv($out, $allow, $fields, $groups, filesize($path));
+                        if ($size !== filesize($path) || ftell($out) !== 0 || stream_get_contents($out) !== file_get_contents($path)) {
+                            throw new \RuntimeException('Stream mismatch');
+                        }
+                    } finally {
+                        fclose($out);
+                    }
+                }
                 $counts[] = count($indices);
                 $hashes[] = hash_file('sha256', $path);
             } finally {
                 fclose($csv);
                 unlink($path);
             }
+        }
+        if ($streams) {
+            foreach ([[], ['ID', 'ID'], ['Unknown heading']] as $bad) {
+                $out = tmpfile();
+                try {
+                    $job->write_member_csv($out, false, $bad, [], 512);
+                    throw new \RuntimeException('Invalid headings accepted');
+                } catch (\InvalidArgumentException $expectedError) {
+                } finally {
+                    fclose($out);
+                }
+            }
+            $out = tmpfile();
+            try {
+                try {
+                    $job->write_member_csv($out, false, ['ID'], [], 11);
+                    throw new \RuntimeException('Limit not enforced');
+                } catch (\OverflowException $expectedError) {
+                    if (ftell($out) > 11 || !rewind($out)) {
+                        throw new \RuntimeException('Invalid partial stream');
+                    }
+                }
+                try {
+                    $job->write_member_csv($out, false, ['ID'], [], 512);
+                    throw new \RuntimeException('Nonempty stream accepted');
+                } catch (\InvalidArgumentException $expectedError) {
+                }
+            } finally {
+                fclose($out);
+            }
+            $db->query_update('f_members', ['m_username' => "Comma,\"quote\"\nCafé"], ['id' => 7001]);
+            $out = tmpfile();
+            try {
+                $job->write_member_csv($out, true, ['Username'], [7], 512);
+                if (fgetcsv($out, escape: '') !== ['Username'] || fgetcsv($out, escape: '') !== ["Comma,\"quote\"\nCafé"]
+                    || fgetcsv($out, escape: '') !== false) {
+                    throw new \RuntimeException('Quoted or single-column data changed');
+                }
+            } finally {
+                fclose($out);
+            }
+            $db->query_update('f_members', ['m_username' => 'Test0403'], ['id' => 7001]);
         }
         return ['counts' => $counts, 'hashes' => $hashes, 'task' => hash_file('sha256', $file)];
     }
