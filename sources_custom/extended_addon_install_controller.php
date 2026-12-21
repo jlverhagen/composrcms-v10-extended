@@ -37,7 +37,7 @@ function extended_run_local_addon_install($type, $admin_id)
         $archive = $directory . '/' . $addon['sha256'] . '.tar';
         if (!file_exists($archive) && !is_link($archive)
             && defined('EXTENDED_REMOTE_ADDON_DOWNLOADS') && EXTENDED_REMOTE_ADDON_DOWNLOADS === true) {
-            require_code('extended_addon_download');
+            require_once __DIR__ . '/extended_addon_download.php';
             $download = extended_fetch_verified_addon($addon, $directory);
             try {
                 if (!chmod($download['path'], 0400) || !rename($download['path'], $archive)) {
@@ -163,7 +163,7 @@ function extended_check_signed_export($addon, $archive)
     if ($addon['id'] !== 'member_xlsx_export') {
         return;
     }
-    require_code('extended_addon_download');
+    require_once __DIR__ . '/extended_addon_download.php';
     $package = extended_verify_local_addon_package($archive, $addon['sha256'], $addon['id']);
     $target = $addon['extended_compatibility']['minimum'] ?? null;
     if (!is_string($target) || $package['metadata'] !== ExtendedAddonPolicy::metadata($target, $addon['version'])) {
