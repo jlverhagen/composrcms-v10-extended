@@ -18,7 +18,30 @@ The private policy checks both file bases. Treat a custom files2.php, files_spou
 
 Both names acquire a nonblocking exclusive flock on the same installer source file before checking the peer. A busy or unavailable lock refuses the request. A conflict closes the lock before rendering the warning. A successful installation holds the handle until the function returns, including final registration and cache work. Core's separate maintenance flag starts after the conflict check. A request arriving during maintenance may wait in Core bootstrap and then see a conflict instead of a busy message.
 
-This covers cooperating install_addon calls sharing one stable installer inode with working advisory locks. It does not coordinate other deployments, replacement of that file, manual uploads, uninstall or separate filesystem replicas. No stale lock file is created. Do not infer that abandoned extraction can be automatically rolled back.
+This covers cooperating install_addon and uninstall_addon calls sharing one stable installer inode with working advisory locks. It does not coordinate other deployments, replacement of that file, manual uploads, soft database-only helpers called directly or separate filesystem replicas. No stale lock file is created.
+
+### Interrupted pilot extraction
+
+Keep sources/addons2.php, sources/spreadsheet_extraction.php and lang/EN/addons.ini together. The private fixture requires matching base paths, local Linux storage and an existing worker-owned, mode 0700 sheet72-private directory beside the site. Keep this outside all served paths. All destination directories must exist on the same filesystem. Do not use this path for FTP, linked files, alternate owners or remote storage.
+
+Only sheet72_pack uses the private extractor. Before the first replacement it checks the selected archive entries against the pilot path inventory and saves original bytes, permission bits and incoming hashes in a checksummed site-specific journal. Files are staged privately and renamed individually. The whole set is not atomic to readers. Keep the site closed and other workers stopped. The journal contains source code. Protect it as carefully as the site backup. The checksum detects accidental damage and does not authenticate a writable private directory.
+
+The next cooperating install or uninstall for either package checks the journal under the same lock, before any ownership changes. Recovery validates the whole set before applying undo in reverse order. Already restored bytes are accepted. A changed file, unsafe path or damaged record requires review. Preserve the journal and paired site and database backup. Never discard an ambiguous record to force a retry. Successful recovery ends that request without executing the requested operation. Check the restored files and retry in a new request.
+
+The extraction commit point is removal of the journal after all selected files have been renamed, before module and database operations. After that point use the existing verified full package retry and registration recovery procedure. For a downgrade or an interrupted uninstall use the paired offline restore. This does not add automatic rollback of legacy extraction, uninstall or database migrations. It does not guarantee power-loss durability, preservation of extended filesystem metadata or restoration of PHP classes already loaded in other requests.
+
+### Reproducing interruption checks
+
+Use extraction_matrix.verify(fixture, version) on each of 82 through 85. The private supervisor provides the following operations.
+
+* reset restores the clean disposable site and database with an empty synthetic queue. Instrument only this copy. site, one and two give the site path and the two payload maps. verify checks payloads, ownership, no residual journal or maintenance lock, the parked queue and unchanged control checksums. registration fingerprints addon, ownership, dependency and module tables plus pilot markers.
+* request uses fresh isolated FPM requests. Modes one, two and old install their corresponding full packages. remove and removeold uninstall the pilot and archived addon. Report restored and review only for the corresponding translated warnings. journal returns the single private journal path. customize_and_grant seeds a grant and changes the revision 1 Admin Zone module bytes and mode to 0640, returning that file map. check_grant verifies the row.
+* interrupt stops only the verified child of the disposable FPM pool. Pause before the first PHP rename (stage1), after the first, fifth and ninth replacements (extract1, extract5, extract9), and after the first undo (recover1). Confirm the worker exited. The accelerated suite clears only its synthetic maintenance flag before another request. Never clear a live maintenance flag. Core adds a randomized offset to its value freshness check.
+* contend pauses after lock acquisition before exclusion lookup (install1) or before read_addon_info (remove1). Each rival on a second pool must see busy. Release the first request and verify completion. Use bounded pauses and never ship the instrumentation.
+
+At bafc69f8 the isolated PHP 8.2 through 8.5 MyISAM matrix passed 16 fresh extraction stops, four interrupted upgrades with another four stops during rollback, eight damage or local-edit refusals and 48 busy contenders. The separate natural expiry run killed an 8.5 worker after five replacements. An 8.4 uninstall request restored files after 80.1 seconds and stopped. A fresh 8.3 install then passed.
+
+For the paired rollback drill take a verified revision 2 archive of the site and matching SQL dump while idle. Include a grant, queued_in and blocked_all jobs and a review marker. Stop the private uninstall child just after its first file deletion. Verify loss of ownership and exactly eight remaining files. With requests stopped, restore both snapshots together and compare registration, all nine files, the grant, jobs and review marker. All four runtimes passed. This is an operator restore, not an automatic uninstall retry.
 
 ### Private rehearsal
 
