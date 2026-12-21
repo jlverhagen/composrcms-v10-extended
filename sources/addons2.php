@@ -721,7 +721,7 @@ function addon_package_version_supported($info)
     }
 
     $format = '#^[0-9]{4}\.(0[1-9]|1[0-2])\.[1-9][0-9]*(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?$#D';
-    if ($name !== ExtendedAddonPolicy::PACKAGE || ($info[ExtendedAddonPolicy::API_FIELD] ?? null) !== (string)ExtendedAddonPolicy::API
+    if (!ExtendedAddonPolicy::matchesMetadata($info) || $name !== ExtendedAddonPolicy::PACKAGE || ($info[ExtendedAddonPolicy::API_FIELD] ?? null) !== (string)ExtendedAddonPolicy::API
         || !is_string($minimum) || !preg_match($format, $minimum)
         || version_compare($minimum, ExtendedAddonPolicy::LAST_UNSUPPORTED, '<=')
         || cms_version_number() != 10.0 || cms_version_minor() !== '0.52') {
@@ -741,7 +741,7 @@ function addon_package_version_supported($info)
         return extended_distribution_id() === 'composrcms-v10-extended'
             && in_array($installed, ExtendedAddonPolicy::CORE_VERSIONS, true)
             && is_string($installed) && preg_match($format, $installed)
-            && version_compare($installed, $minimum, '>=')
+            && $installed === $minimum
             && \Extended\AddonInstaller\Extraction::INSTALL_API === ExtendedAddonPolicy::API
             && ExtendedAddonPolicy::supported()
             && function_exists('module_requires_explicit_install')

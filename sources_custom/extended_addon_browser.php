@@ -18,6 +18,26 @@ function extended_browser_config_from_file($path)
     return $data;
 }
 
+// Keep incompatible rows visible for review without offering an install action.
+function extended_browser_compatibility_issue($source, $addon)
+{
+    $id = strtolower($addon['id']);
+    if (in_array($id, ['excel_support', 'sheet72_pack'], true)) {
+        return 'Excluded spreadsheet addon';
+    }
+    if ($id !== 'member_xlsx_export') {
+        return array_key_exists('extended_compatibility', $addon) ? 'Unknown Extended requirements' : null;
+    }
+    try {
+        if (function_exists('require_code') && !function_exists('addon_package_version_supported')) {
+            require_code('addons2');
+        }
+        return ExtendedAddonPolicy::catalogueIssue($source, $addon);
+    } catch (Throwable $error) {
+        return 'Extended installer support unavailable';
+    }
+}
+
 function extended_browser_load($config, $now = null, &$diagnostics = null)
 {
     if (!is_array($config) || ($config['schema_version'] ?? null) !== 1 ||
@@ -81,6 +101,12 @@ function extended_browser_load($config, $now = null, &$diagnostics = null)
                     'php_minimum' => $addon['php_compatibility']['minimum'],
                     'sha256' => $addon['sha256'], 'download_url' => $addon['download_url']
                 );
+                $issue = extended_browser_compatibility_issue($id, $addon);
+                if ($issue !== null) {
+                    $result['addons'][$key]['unavailable'] = $issue;
+                } elseif (isset($addon['extended_compatibility'])) {
+                    $result['addons'][$key]['extended_compatibility'] = $addon['extended_compatibility'];
+                }
                 $count++;
             }
             $result['sources'][] = array('id' => $id, 'status' => 'verified', 'count' => $count);
@@ -145,7 +171,8 @@ function extended_browser_render_html($result, $local_install = false)
     if (count($result['addons']) === 0) return $html . '<p>No verified addons are available.</p></div>';
     $html .= '<table class="wide_table"><thead><tr><th scope="col">Addon</th><th scope="col">Source</th><th scope="col">Version</th><th scope="col">License</th><th scope="col">Minimum CMS</th><th scope="col">Minimum PHP</th></tr></thead><tbody>';
     foreach ($result['addons'] as $addon) {
-        $html .= '<tr><td>' . extended_browser_escape($addon['name']) . ' <small>(' . extended_browser_escape($addon['id']) . ')</small></td>' .
+        $html .= '<tr><td>' . extended_browser_escape($addon['name']) . ' <small>(' . extended_browser_escape($addon['id']) . ')</small>' .
+            (isset($addon['unavailable']) ? '<br />' . extended_browser_escape($addon['unavailable']) : '') . '</td>' .
             '<td>' . extended_browser_escape($addon['source_id']) . '</td><td>' . extended_browser_escape($addon['version']) .
             '</td><td>' . extended_browser_escape($addon['license']) . '</td><td>' . extended_browser_escape($addon['cms_minimum']) .
             '</td><td>' . extended_browser_escape($addon['php_minimum']) . '</td></tr>';

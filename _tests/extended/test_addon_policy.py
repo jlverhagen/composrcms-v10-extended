@@ -40,8 +40,7 @@ require 'sources/upgrade.php';
 """
 CASES = r"""
 [$script, $name, $peer, $field, $marker] = $argv;
-$info = ['name'=>$name, $field=>'1', 'min_cms_version'=>'2099.01.1', 'extended_scope'=>'export',
-         'member_csv_stream_api'=>'1', 'finalise_registration'=>'1'];
+$info = ExtendedAddonPolicy::metadata('2099.01.1', '1');
 check_case(addon_package_version_supported($info), 'supported');
 foreach (['extended_scope'=>'import','member_csv_stream_api'=>'2','name'=>'excel_support',
           'finalise_registration'=>'0','name_override'=>'sheet72_pack'] as $key=>$value) {

@@ -50,6 +50,7 @@ function extended_run_local_addon_install($type, $admin_id)
             }
         }
         extended_assert_private_addon_archive($archive);
+        extended_check_signed_export($addon, $archive);
         $confirmation = extended_create_addon_confirmation(
             $directory, $admin_id, $archive, $addon['source_id'], $addon['id'], $addon['sha256']
         );
@@ -93,6 +94,7 @@ function extended_run_local_addon_install($type, $admin_id)
         throw new RuntimeException('The approved catalogue entry has changed');
     }
     extended_assert_private_addon_archive($confirmed['archive_path']);
+    extended_check_signed_export($addon, $confirmed['archive_path']);
     foreach ($confirmed['selected_paths'] as $path) {
         extended_check_local_addon_destination($web_root, $path);
     }
@@ -116,6 +118,9 @@ function extended_find_local_install_entry($key)
         throw new RuntimeException('The approved catalogue entry is unavailable');
     }
     $addon = $addons[$key];
+    if (isset($addon['unavailable'])) {
+        throw new RuntimeException($addon['unavailable']);
+    }
     require_code('version2');
     if (version_compare(PHP_VERSION, $addon['php_minimum'], '<')
         || version_compare(get_version_dotted(), $addon['cms_minimum'], '<')) {
@@ -149,5 +154,19 @@ function extended_check_local_addon_destination($root, $path)
     $stat = @lstat($destination);
     if ($stat !== false && (($stat['mode'] & 0170000) !== 0100000 || $stat['nlink'] !== 1)) {
         throw new RuntimeException('An addon destination is not a regular file');
+    }
+}
+
+// Bind the fresh verified catalogue to the actual package at both review and confirmation.
+function extended_check_signed_export($addon, $archive)
+{
+    if ($addon['id'] !== 'member_xlsx_export') {
+        return;
+    }
+    require_code('extended_addon_download');
+    $package = extended_verify_local_addon_package($archive, $addon['sha256'], $addon['id']);
+    $target = $addon['extended_compatibility']['minimum'] ?? null;
+    if (!is_string($target) || $package['metadata'] !== ExtendedAddonPolicy::metadata($target, $addon['version'])) {
+        throw new RuntimeException('Signed export requirements differ from addon.inf');
     }
 }

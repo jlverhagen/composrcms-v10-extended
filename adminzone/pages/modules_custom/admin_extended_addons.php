@@ -71,14 +71,15 @@ class Module_admin_extended_addons
                 }
                 $html .= '</select> <button type="submit">Show repository</button></form>' .
                     extended_browser_render_html($result, $local_install);
-                if ($local_install && $result['addons'] !== array()) {
+                $offers = array_filter($result['addons'], static fn($row) => !isset($row['unavailable']));
+                if ($local_install && $offers !== array()) {
                     $url = build_url(array('page' => '_SELF', 'type' => 'review_local_addon'), '_SELF');
                     $download_enabled = defined('EXTENDED_REMOTE_ADDON_DOWNLOADS') && EXTENDED_REMOTE_ADDON_DOWNLOADS === true;
                     $review_title = $download_enabled ? 'Download and review a verified addon' : 'Review a staged local addon';
                     $html .= '<h2>' . $review_title . '</h2><form method="post" action="' .
                         escape_html($url->evaluate()) . '"><label for="extended_local_addon">Addon</label> ' .
                         '<select id="extended_local_addon" name="addon">';
-                    foreach ($result['addons'] as $key => $addon) {
+                    foreach ($offers as $key => $addon) {
                         $html .= '<option value="' . escape_html($key) . '">' . escape_html($key) . '</option>';
                     }
                     $csrf = symbol_tempcode('INSERT_SPAMMER_BLACKHOLE');
