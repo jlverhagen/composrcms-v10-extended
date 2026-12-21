@@ -48,6 +48,22 @@ The fixture run method stops the verified child at the first occurrence and clea
 
 The four PHP versions passed all 60 combinations. A separate PHP 8.2 normal exit immediately after extraction also recovered with a PHP 8.3 retry. This is explicit same-package recovery. It does not authorize arbitrary package substitutions or promise automatic rollback after file commit.
 
+### Pre-extraction compatibility (private API 1)
+
+Build fresh fixtures. Both variants of sheet72_pack now declare min_cms_version="2026.12.1-alpha.42" and spreadsheet_install_api="1". The floor is the rehearsed private baseline. **No published Core release currently qualifies on its own.** Stock alpha.40 and alpha.42 compare the numeric prefix of the minimum with 10.0 and refuse these archives before writing files. Never lower or strip the minimum to get past that warning. Retire any previously built untagged fixtures. Old installers cannot enforce new rules on those archives.
+
+The branch requires base 10.0.52, the generated composrcms-v10-extended identity and a valid Extended version at least as high as the declared minimum. It also requires the matching extraction helper API and callable extract and recover methods. A source checkout with a placeholder version is insufficient. The check precedes lock acquisition and journal recovery. Ordinary packages retain numeric version handling. Catalogue discovery can deduplicate by name and version or reuse supplied cached entries. The actual install must always check the archive again.
+
+On disposable closed MyISAM sites only, run the following on each of PHP 8.2 through 8.5 using fresh requests and a private socket. Never dispatch cron.
+
+1. Build standalone revisions one and two. Place identical copies in imports/addons and a verified local archive directory. Test unmodified alpha.40 and alpha.42 installers first, then overlay the development installer and helper. For full lifecycle use the matching branch language file as well.
+2. Use compatibility_matrix.refuse(fixture, php, package) with a guarded adapter. Its call(php, mode, package) must return "blocked" only on the version warning. Map full, partial (adapter only), files, db and local to install_addon using a verified path except for local, which resolves imports/addons. Map preview to inform_about_addon_install with always_return. Its state() must fingerprint payload bytes, inode and modification time, registration, dependencies, module and schema metadata, pilot tables, migration values, queue and journal bytes. Check the maintenance lock is clear.
+3. Require refusal on both stock versions and on the older overlay. Check preview and uncached discovery. On the compatible overlay expect one visible entry for the two equal-version archives. Install revision one, seed a grant, then test revision two with the stock installer restored, missing or mismatched helper, wrong identity and missing, old or malformed distribution version. Restore each control independently.
+4. Use compatibility_matrix.variants(source, directory) on trusted revision two in a fresh directory. With a damaged synthetic extraction journal present, refuse each INVALID archive in preview and full install. Require the same journal bytes and original grant. Restore the disposable baseline before each positive run.
+5. Verify compatible revision one installation and revision two local upgrade against exact payload and registration lists. Check grant preservation and ordinary numeric addon minimums. A synthetic higher version is only a comparison test. Repeat the real upgrade rehearsal once a Core candidate carries all safeguards.
+
+Private acceptance at e202f691 passed 196 install refusals (80 stock, 40 older overlay, 20 populated stock fallback, 28 environment changes, 24 invalid archives and 4 borrowed-mode older overlay). Preview checks are separate. Four clean installs, four local upgrades and four simulated later-version refreshes passed. These checks do not authenticate archives, protect already installed code after a Core downgrade, or qualify a Hub release.
+
 ### Published alpha.40 to alpha.42 rehearsal
 
 Use two separate closed MyISAM sites with separate databases and disabled network access. Verify both release manifests. Install the published 2026.12.1-alpha.40 quick installer through its ten FastCGI steps. Keep the two implementations separate and never dispatch the existing geolocation task.
