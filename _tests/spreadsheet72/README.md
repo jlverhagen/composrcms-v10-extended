@@ -22,13 +22,31 @@ This covers cooperating install_addon and uninstall_addon calls sharing one stab
 
 ### Interrupted pilot extraction
 
-Keep sources/addons2.php, sources/spreadsheet_extraction.php and lang/EN/addons.ini together. The private fixture requires matching base paths, local Linux storage and an existing worker-owned, mode 0700 sheet72-private directory beside the site. Keep this outside all served paths. All destination directories must exist on the same filesystem. Do not use this path for FTP, linked files, alternate owners or remote storage.
+Keep sources/addons2.php, sources/spreadsheet_extraction.php and lang/EN/addons.ini together. The private fixture requires matching base paths, local Linux storage and an existing worker-owned, mode 0700 sheet72-private directory beside the site. Keep this outside all served paths. The private extractor creates missing parent directories only for allowlisted paths on the same filesystem. It rejects symlinked parents. Recovery does not recreate missing directories. Empty directories can remain after refusal or rollback. Do not use this path for FTP, linked files, alternate owners or remote storage.
 
 Only sheet72_pack uses the private extractor. Before the first replacement it checks the selected archive entries against the pilot path inventory and saves original bytes, permission bits and incoming hashes in a checksummed site-specific journal. Files are staged privately and renamed individually. The whole set is not atomic to readers. Keep the site closed and other workers stopped. The journal contains source code. Protect it as carefully as the site backup. The checksum detects accidental damage and does not authenticate a writable private directory.
 
 The next cooperating install or uninstall for either package checks the journal under the same lock, before any ownership changes. Recovery validates the whole set before applying undo in reverse order. Already restored bytes are accepted. A changed file, unsafe path or damaged record requires review. Preserve the journal and paired site and database backup. Never discard an ambiguous record to force a retry. Successful recovery ends that request without executing the requested operation. Check the restored files and retry in a new request.
 
 The extraction commit point is removal of the journal after all selected files have been renamed, before module and database operations. After that point use the existing verified full package retry and registration recovery procedure. For a downgrade or an interrupted uninstall use the paired offline restore. This does not add automatic rollback of legacy extraction, uninstall or database migrations. It does not guarantee power-loss durability, preservation of extended filesystem metadata or restoration of PHP classes already loaded in other requests.
+
+### Extraction to registration handoff
+
+Run handoff_matrix.verify_handoff(fixture, version, start, point) on the same private infrastructure. Use each PHP pool from 82 to 85. Start with a clean installation of revision one, a clean installation of revision two, or upgrade from revision one with a populated grant. The start arguments are one, two and upgrade. The fixture supplies reset, call, verify, one, two, seed_grant and check_grant as in the extraction suite. Its s and p are the site and private paths. Its db fingerprint covers registration, ownership, dependency and module tables plus migration markers. The state function returns strings for the addon count, ownership count, module version and migration marker (a dash when absent).
+
+Instrument only the disposable installer. Pause at the following points inside install_addon.
+
+| Point | Pause before |
+| --- | --- |
+| extracted | Zone handling, immediately after the extraction record has been removed |
+| modules | Module installation or upgrade |
+| blocks | Block handling, after module work |
+| registration | Addon and file ownership registration |
+| finish | The opt-in final registration callback |
+
+The fixture run method stops the verified child at the first occurrence and clears only the synthetic maintenance flag after confirming worker exit. Its unchanged check verifies the empty active queue and parked controls. Confirm all incoming files match the archive, no extraction record remains, and the first two points have unchanged database fingerprints. Check the legacy archive is refused. Restore the uninstrumented installer before retrying the same verified full package. A registry file alone does not establish that registration finished. Check one addon row, five or nine unique owned files, the correct module version, cleared migration marker and any seeded grant.
+
+The four PHP versions passed all 60 combinations. A separate PHP 8.2 normal exit immediately after extraction also recovered with a PHP 8.3 retry. This is explicit same-package recovery. It does not authorize arbitrary package substitutions or promise automatic rollback after file commit.
 
 ### Reproducing interruption checks
 
