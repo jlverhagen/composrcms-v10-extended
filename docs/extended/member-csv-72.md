@@ -33,3 +33,24 @@ Call `Extended\Tests\MemberCsvSelection::run($privateDataDir, $engine, $legacy)`
 | Corrected | 2da2344566a28f2564e8accd7b33c393faf582aa39a6eb6efb7f1131d27495d9 |
 
 This exercised the actual installed task through Core's loader. Browser submission, queued delivery, explicit max overrides, custom presets, other fields and release-built packages were outside this run. Keep excel_support excluded and the XLSX pilot private.
+
+## Stream API 1 and managed installation
+
+The integration branch adds [stream API 1](../../sources/hooks/systems/tasks/download_member_csv.php) and [Core installer policy](../../sources/addon_install_policy.php). Existing task callers retain their normal download and sorting behavior. After checking export privileges and the allowed fields, a caller can supply an empty seekable binary read/write stream to `write_member_csv($stream, $filter_by_allow, $fields, $usergroups, $max_bytes)`. Use unique permitted heading labels and a positive byte limit. The method writes in ID order, returns the byte count and rewinds on success. The caller must discard partial output on any exception and close the stream.
+
+### Export-only boundary
+
+Core reserves `member_xlsx_export` provisionally. No Core target or archive digest is approved. The public installer contract is version 1. Private API 3 packages and excel_support remain excluded. Existing installations are never migrated automatically. No workbook code, reader, upload, import, preview or member writes are included here.
+
+- A reviewed candidate needs the exact reserved name, version, calendar `min_cms_version` later than alpha.42, `extended_install_api=1`, `member_csv_stream_api=1`, `extended_scope=export` and `finalise_registration=1`. Core checks Extended identity, base 10.0.52, installed capabilities, allowed release, archive digest and complete file selection. Neither an upload nor catalogue discovery alone grants approval.
+- The first package must own the entire allowlisted payload. Conflicting registrations, legacy files, custom CSV overrides, partial selections, unowned existing files and shared destinations require review. Keep module migrations explicit. Recheck registration after module and file installation. The extraction journal covers file replacement only. A database migration needs its own recovery strategy.
+- Managed operations require a single local site root and a non-served sibling directory named `extended-addon-private`, mode 0700, owned by the runtime user on the same filesystem. The implementation uses Linux process ownership, directory locks and atomic rename. Do not create this directory for ordinary addons.
+- A guarded Core upgrade requires a reviewed target, complete protected entries and compatible declarations. Core parses incoming PHP without executing it. The active extraction helper and paging script must still match exactly while they run. Changing that protocol requires a separate rehearsal. Restore a matched site and database backup for rollback.
+
+### Private validation on 21 December 2026
+
+At 7892c828, PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 each passed 12 offline tests. Run `PHP=/path/to/php python3 -m unittest discover -s _tests/extended -p 'test_addon*.py'` from the repository root. Positive policy tests inject synthetic approvals only into temporary test copies.
+
+An isolated closed alpha.42 clone with the integration files overlaid ran the installed helper with the final two arguments set to `false, true`. Across four PHP-FPM pools and two temporary table engines, 136 ordinary CSV outputs matched the corrected reference and 120 ID-ordered streams matched their downloads byte for byte. Every combination checked invalid headings, overflow and nonempty stream rejection. Eight ordinary synthetic addon install/removal cycles passed, one per runtime with policy present and one with it absent. All 207 permanent tables remained MyISAM. The unrelated scheduled task remained queued and unlocked.
+
+These are integration checks. Signed Hub metadata agreement, actual export package lifecycle, release-built Core archives, browser and scheduler acceptance on those bytes and publication approval are still outstanding.
