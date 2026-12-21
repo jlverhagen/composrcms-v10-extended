@@ -14,7 +14,9 @@ PHP = os.environ.get('PHP', 'php')
 BOOT = r"""
 function get_file_base() { return getcwd(); }
 function get_custom_file_base() { return getcwd(); }
-function require_code($name) {}
+function require_code($name) {
+    if ($name === 'hooks/systems/tasks/download_member_csv') require_once 'sources/'.$name.'.php';
+}
 function sync_file($path) { $GLOBALS["synced"] = $path; }
 function cms_version_number() { return 10.0; }
 function cms_version_minor() { return '0.52'; }
@@ -33,14 +35,19 @@ require 'sources/upgrade.php';
 """
 CASES = r"""
 [$script, $name, $peer, $field, $marker] = $argv;
-$info = ['name'=>$name, $field=>'2', 'min_cms_version'=>'2026.12.1-alpha.42'];
+$info = ['name'=>$name, $field=>'3', 'min_cms_version'=>'2026.12.1-alpha.42'];
 check_case(addon_package_version_supported($info), 'supported');
-foreach ([$field=>'3', 'name'=>strtoupper($name), 'min_cms_version'=>'2026.12.1-alpha.43'] as $k=>$v) {
+$old = ExtendedAddonPolicy::RETIRED[0];
+touch($old);
+check_case(!addon_package_version_supported($info), 'retired task');
+check_case(str_contains(addon_install_exclusion($peer, []), $old), 'retired owner');
+unlink($old);
+foreach ([$field=>'2', 'name'=>strtoupper($name), 'min_cms_version'=>'2026.12.1-alpha.43'] as $k=>$v) {
     check_case(!addon_package_version_supported([$k=>$v]+$info), $k);
 }
 check_case(!addon_package_version_supported(['min_cms_version'=>'10.0']+$info), 'floor');
 check_case(addon_package_version_supported(['name'=>'ordinary','min_cms_version'=>'10.0']), 'ordinary');
-check_case(!addon_package_version_supported(['name'=>'ordinary',$field=>'2']), 'reserved');
+check_case(!addon_package_version_supported(['name'=>'ordinary',$field=>'3']), 'reserved');
 check_case(managed_addon_change_begin('ordinary') === [null,null], 'ordinary lock');
 check_case(addon_install_exclusion($name, []) === null, 'clean');
 foreach ([[$name,$peer],[$peer,$name]] as [$incoming,$owner]) {
@@ -74,7 +81,7 @@ function allowed($archive) {
 }
 check_case(allowed($archive), 'matched upgrade');
 check_case(!allowed([$file=>'new']+$archive), 'overlap');
-foreach (['sources/addon_install_policy.php','sources/addon_extraction.php'] as $path) {
+foreach (['sources/addon_install_policy.php','sources/addon_extraction.php',ExtendedAddonPolicy::CORE_FILES[0]] as $path) {
     check_case(!allowed([$path=>'changed']+$archive), 'changed '.$path);
     check_case(!allowed(array_diff_key($archive, [$path=>1])), 'missing '.$path);
 }

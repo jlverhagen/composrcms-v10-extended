@@ -15,7 +15,7 @@ COMMON = {
     'sources_custom/sheet72_pack_workbook.php',
 }
 EXPORT = {
-    'sources_custom/sheet72_pack_csv.php', 'sources_custom/sheet72_pack_scratch.php',
+    'sources_custom/sheet72_pack_scratch.php',
     'sources_custom/hooks/systems/tasks/sheet72_pack.php',
     'sources_custom/hooks/systems/cron/sheet72_pack.php',
 }
@@ -42,7 +42,7 @@ def verify(directory, revision):
               'Review changed payload paths or duplicate entries')
         check(all(item.isfile() for item in tar), 'Expected regular files')
         files = {name: tar.extractfile(name).read().decode('utf-8') for name in names}
-    for line in ('requires_absent="excel_support"', 'spreadsheet_install_api="2"',
+    for line in ('requires_absent="excel_support"', 'spreadsheet_install_api="3"',
                  'min_cms_version="2026.12.1-alpha.42"', 'finalise_registration="1"'):
         check(line in files['addon.inf'].splitlines(), 'Missing private installer declaration ' + line)
     for name in expected:
@@ -53,11 +53,11 @@ def verify(directory, revision):
         'Extended\\Spreadsheet72', 'Extended\\Packaged72')
     if revision == 2:
         workbook = workbook.replace('tmpfile()', 'Scratch::stream()')
-        # Track the fixture dependency until the adapter uses the Core task directly.
-        csv = CSV.read_text(encoding='utf-8').replace(
-            'Hook_task_download_member_csv', 'Hook_task_sheet72_pack_csv').replace(
-            'cms_tempnam()', r'\Extended\Packaged72\Scratch::path()')
-        check(files['sources_custom/sheet72_pack_csv.php'] == csv, 'Unexpected CSV divergence')
+        task = files['sources_custom/hooks/systems/tasks/sheet72_pack.php']
+        check('write_member_csv(' in task and 'Scratch::stream()' in task
+              and 'public const STREAM_API = 1;' in CSV.read_text(), 'Missing Core CSV stream')
+        check(all('sheet72_pack_csv' not in src and 'class Hook_task_download_member_csv' not in src
+                  for src in files.values()), 'Unexpected copy of the Core CSV task')
     check(files['sources_custom/sheet72_pack_workbook.php'] == workbook, 'Stale workbook reader')
     print(f'Revision {revision}: {len(expected)} payload files, {len(data)} bytes, SHA-256 {sha256(data).hexdigest()}')
 

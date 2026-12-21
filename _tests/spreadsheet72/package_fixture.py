@@ -7,7 +7,6 @@ import tarfile
 parser = argparse.ArgumentParser()
 parser.add_argument('revision', choices=('1', '2'))
 parser.add_argument('archive', type=Path)
-parser.add_argument('--task', type=Path)
 parser.add_argument('--standalone', action='store_true')
 args = parser.parse_args()
 root = Path(__file__).resolve().parent
@@ -31,14 +30,8 @@ files = {
     prefix + 'sheet72_pack_adapter.php': transform(root / 'MemberExport.php', []),
 }
 if args.revision == '2':
-    csv = args.task or root.parents[1] / 'sources/hooks/systems/tasks/download_member_csv.php'
-    files[prefix + 'sheet72_pack_csv.php'] = transform(csv, [
-        ('Hook_task_download_member_csv', 'Hook_task_sheet72_pack_csv'),
-    ])
     files[prefix + 'hooks/systems/tasks/sheet72_pack.php'] = transform(root / 'sheet72.php', [
         ('Hook_task_sheet72', 'Hook_task_sheet72_pack'),
-        ('Hook_task_download_member_csv', 'Hook_task_sheet72_pack_csv'),
-        ("dirname(get_file_base()) . '/task72.php'", "get_file_base() . '/sources_custom/sheet72_pack_csv.php'"),
         ('sheet72_workbook.php', 'sheet72_pack_workbook.php'),
         ("dirname(get_file_base()) . '/Download72.php'", "get_file_base() . '/sources_custom/sheet72_pack_adapter.php'"),
     ])
@@ -64,22 +57,21 @@ if args.standalone:
         for part in ('workbook', 'adapter'):
             path = prefix + 'sheet72_pack_' + part + '.php'
             files[path] = files[path].replace('tmpfile()', 'Scratch::stream()')
-        csv_path = prefix + 'sheet72_pack_csv.php'
-        files[csv_path] = files[csv_path].replace('cms_tempnam()', r'\Extended\Packaged72\Scratch::path()')
         task = prefix + 'hooks/systems/tasks/sheet72_pack.php'
         files[task] = files[task].replace('sheet72_jobs', 'sheet72_pack_jobs').replace('sheet72_grants', 'sheet72_pack_grants').replace(
-            "        require_once get_file_base() . '/sources_custom/sheet72_pack_csv.php';",
+            "        require_code('hooks/systems/tasks/download_member_csv');",
             r"""        require_once get_file_base() . '/sources_custom/sheet72_pack_scratch.php';
         return \Extended\Packaged72\Scratch::during(fn() => self::render($optIn));
     }
 
     private static function render(bool $optIn)
     {
-        require_once get_file_base() . '/sources_custom/sheet72_pack_csv.php';""")
+        require_code('hooks/systems/tasks/download_member_csv');""")
+        files[task] = files[task].replace('tmpfile()', r'\Extended\Packaged72\Scratch::stream()')
         for source in (task, module):
             for column in ('state', 'payload'):
                 files[source] = files[source].replace("'" + column + "'", "'job_" + column + "'")
-        if 'Scratch::during' not in files[task] or 'Scratch::path' not in files[csv_path]:
+        if 'Scratch::during' not in files[task] or 'Scratch::stream' not in files[task]:
             raise ValueError('Unexpected scratch routing')
         files[module] = files[module].replace('sheet72_jobs', 'sheet72_pack_jobs').replace("'version' => 1", "'version' => 2, 'update_require_upgrade' => true")
         files[task] = files[task].replace("'job_state' => 'waiting'",
@@ -168,7 +160,7 @@ author="Extended testing"
 organisation="Extended testing"
 version="10"
 min_cms_version="2026.12.1-alpha.42"
-spreadsheet_install_api="2"
+spreadsheet_install_api="3"
 category="Uncategorised/Alpha"
 copyright_attribution=""
 licence="(Unstated)"

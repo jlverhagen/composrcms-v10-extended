@@ -655,6 +655,7 @@ function addon_install_exclusion($addon, $info)
         $peers = array_map('trim', explode(',', $info['requires_absent']));
     }
     $paths = ExtendedAddonPolicy::PATHS;
+    $paths[ExtendedAddonPolicy::PACKAGE] = array_merge($paths[ExtendedAddonPolicy::PACKAGE], ExtendedAddonPolicy::RETIRED);
     if (isset($paths[strtolower($addon)])) {
         $peers = array_merge($peers, array_diff(array_keys($paths), array(strtolower($addon))));
     }
@@ -735,6 +736,7 @@ function addon_package_version_supported($info)
             && is_string($installed) && preg_match($format, $installed)
             && version_compare($installed, $minimum, '>=')
             && \Extended\AddonInstaller\Extraction::INSTALL_API === ExtendedAddonPolicy::API
+            && ExtendedAddonPolicy::supported()
             && function_exists('module_requires_explicit_install')
             && is_callable(array(\Extended\AddonInstaller\Extraction::class, 'extract'))
             && is_callable(array(\Extended\AddonInstaller\Extraction::class, 'recover'));

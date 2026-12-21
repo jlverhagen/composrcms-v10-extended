@@ -40,7 +40,7 @@ function up_managed_package_allowed(&$archive, $directory, &$managed_present)
     $key = array('addon_name' => ExtendedAddonPolicy::PACKAGE);
     $present = $GLOBALS['SITE_DB']->query_select('addons', array('addon_name'), $key, '', 1)
         || $GLOBALS['SITE_DB']->query_select('addons_files', array('id'), $key, '', 1);
-    $paths = ExtendedAddonPolicy::payload();
+    $paths = array_merge(ExtendedAddonPolicy::payload(), ExtendedAddonPolicy::RETIRED);
     foreach (array_unique(array($base, get_custom_file_base())) as $root) {
         foreach ($paths as $path) {
             if (file_exists($root . '/' . $path) || is_link($root . '/' . $path)) {
@@ -58,6 +58,7 @@ function up_managed_package_allowed(&$archive, $directory, &$managed_present)
         'sources/hooks/systems/addon_registry/core_addon_management.php',
         'sources/upgrade.php', 'data/upgrader2.php', 'sources/version.php',
         'lang/EN/addons.ini', 'lang/EN/upgrade.ini');
+    $protected = array_merge($protected, ExtendedAddonPolicy::CORE_FILES);
     $counts = array_fill_keys(array_merge($protected, array($version_path)), 0);
     foreach ($directory as $entry) {
         $path = $entry['path'];

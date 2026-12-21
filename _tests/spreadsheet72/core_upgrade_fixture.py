@@ -20,6 +20,7 @@ OVERLAY = (
     'data/upgrader2.php',
     'sources/addons2.php',
     *HELPERS,
+    'sources/hooks/systems/tasks/download_member_csv.php',
     'sources/hooks/systems/addon_registry/core_addon_management.php',
     'lang/EN/upgrade.ini',
     'lang/EN/addons.ini',

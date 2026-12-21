@@ -16,7 +16,7 @@ See [client interoperability](client-interop.md) for Calc, openpyxl, XlsxWriter 
 
 ## Legacy package boundary and rollback
 
-The archived excel_support addon remains excluded. Never ship it with this fixture or load both implementations together. The old addon overrides sources_custom/files2.php and changes CSV output even though none of its 89 paths overlap the nine pilot files. Compare output against the appropriate baseline.
+The archived excel_support addon remains excluded. Never ship it with this fixture or load both implementations together. The old addon overrides sources_custom/files2.php and changes CSV output even though none of its 89 paths overlap the pilot files. Compare output against the appropriate baseline.
 
 At a18b94b3 a full install over the old addon refused database setup after writing all nine incoming files. The branch installer now reads the optional comma-separated requires_absent field in addon.inf before extraction. Both pilot revisions declare excel_support. A registry hook on disk, an addons row or addons_files ownership suffices to refuse the install. The historical incompatibilities field remains advisory.
 
@@ -69,7 +69,7 @@ Rehearse on an isolated closed site with the real Admin Zone route and confirmed
 1. Install standalone revision 1, seed an enabled and a disabled grant, park the copied queue and save a matched snapshot. Use a fresh restore for each case. Pause a disposable revision 2 installer after jobs table creation, after the first secondary index and immediately before migration journal removal in finish(). Check the worker belongs to the private pool before interrupting it.
 2. After confirmed worker exit, let the transient Core maintenance lock expire or reset only that flag on the disposable fixture. Preserve the migration marker. Submit a queue POST. Require the maintenance response, unchanged module version, migration plan, registration count, index rows and grants. Reapply the verified clean revision 2 archive. Check both index definitions, Core metadata, package bytes and registration. A fresh authenticated queue form must now create exactly one correctly filtered job.
 3. Pause the authenticated Core database request before marker removal. Verify a spreadsheet POST defers and the members administration page remains accessible. Reverse the order by pausing a valid form submission under its shared lock. Both file and database submissions must refuse, then release the form and verify one job. Test each orphan staging file, a damaged marker and a missing module row separately.
-4. Rebuild both Core and addon fixtures. Test rejection of private API 1 addons on API 2 Core and vice versa before any payload is written. Use a clean baseline when changing protected components. Never transplant the loader into a populated installation to bypass an upgrade refusal.
+4. Rebuild both Core and addon fixtures. Test rejection of private API 2 addons on API 3 Core and vice versa before any payload is written. Use a clean baseline when changing protected components. Never transplant the loader into a populated installation to bypass an upgrade refusal.
 
 ### Core sweep and stale registration rehearsal
 
@@ -77,9 +77,23 @@ The private Core upgrade sweep skips admin_sheet72_pack in the Admin Zone and sh
 
 On a closed disposable installation with a populated revision 2 package and a parked unrelated queue, run authenticated db_upgrade separately with an older module version, absent module row, pending migration, missing file ownership row and absent addon row. Simulate a current MODULES cache response on the page and verify the cache was read. The pilot page must defer and the dedicated cron tick must leave the queue unchanged. Compare module, journal, registration, jobs and grants before restoring each fixture. Then verify an intact database still works with old and empty cache responses. Repeat the clean sweep and reapply the package. Restore any test instrumentation. This does not test replication or cache eviction timing.
 
-### Pre-extraction compatibility (private API 2)
+### Member CSV stream API 1
 
-Build fresh fixtures. Both variants of sheet72_pack now declare min_cms_version="2026.12.1-alpha.42" and spreadsheet_install_api="2". The floor is the rehearsed private baseline. **No published Core release currently qualifies on its own.** Stock alpha.40 and alpha.42 compare the numeric prefix of the minimum with 10.0 and refuse these archives before writing files. Never lower or strip the minimum to get past that warning. Retire any previously built untagged fixtures. Old installers cannot enforce new rules on those archives.
+Load `hooks/systems/tasks/download_member_csv` through Core. The ordinary task still returns a download tuple and supports its existing sort path. The new method writes ID-ordered CSV directly into a fresh seekable read/write stream. Pass trusted heading labels after checking the caller's permissions. The stream API performs no user authorization. An empty group list selects all groups. The opt-in switch checks staff email consent. It does not accept a preset, a request page size or an alternate sort.
+
+```php
+$bytes = $task->write_member_csv($input, $optIn, ['ID', 'Username'], [], 8388608);
+```
+
+The caller closes the stream on every path. Success returns the byte count with the stream rewound. Discard the entire stream on any error, including overflow. The pilot allows 8 MiB of intermediate CSV and retains its existing 1 MiB completed workbook limit. These are separate limits. The CSV limit bounds bytes written, not the size of a database row in memory. The standalone fixture uses worker-owned Scratch streams. There is no task copy or task source argument to the builder.
+
+Use clean disposable fixtures. API 3 requires the Core task above and refuses a custom task override or leftover sheet72_pack_csv.php. Preserve existing files for review. The private Core upgrade fixture pins the installed CSV task along with the installer helpers. No in-place transition from old private fixtures has been approved.
+
+For installed regression testing use [MemberCsvSelection](../extended/MemberCsvSelection.php) with the private database directory, engine, `legacy=false` and `streams=true` on a fresh isolated request. Follow the synthetic connection requirements below. Compare all 17 hashes with the corrected Core baseline. The 15 ID-ordered cases also require byte parity at the exact stream limit. Test rejected headings, insufficient space, nonempty output and a quoted multiline Unicode username. Do not continue the request with real member operations.
+
+### Pre-extraction compatibility (private API 3)
+
+Build fresh fixtures. Both variants of sheet72_pack now declare min_cms_version="2026.12.1-alpha.42" and spreadsheet_install_api="3". The floor is the rehearsed private baseline. **No published Core release currently qualifies on its own.** Stock alpha.40 and alpha.42 compare the numeric prefix of the minimum with 10.0 and refuse these archives before writing files. Never lower or strip the minimum to get past that warning. Retire any previously built untagged fixtures. Old installers cannot enforce new rules on those archives.
 
 The branch requires base 10.0.52, the generated composrcms-v10-extended identity and a valid Extended version at least as high as the declared minimum. It also requires the matching extraction helper API, callable extract and recover methods and the explicit-install page loader in sources/zones.php. A source checkout with a placeholder version is insufficient. The check precedes lock acquisition and journal recovery. Ordinary packages retain numeric version handling. Catalogue discovery can deduplicate by name and version or reuse supplied cached entries. The actual install must always check the archive again.
 
@@ -275,7 +289,7 @@ This directly invokes the task. For authenticated submission, worker permission 
 
 Use an offline, closed, synthetic CMS with dedicated socket-only FPM pools and MariaDB, the private Workbook fixture installed and excel_support absent. The pilot requires a server-side SHEET72 FastCGI variable. Never expose this fixture to the network. Leave the ordinary member CSV screen unchanged.
 
-Place admin_sheet72.php in adminzone/pages/modules_custom and sheet72.php in sources_custom/hooks/systems/tasks. The directory above the CMS root must contain the corrected download_member_csv.php as task72.php and MemberExport.php as Download72.php. The following fixture schema assumes the cms_ prefix and a synthetic administrator with ID 2.
+Place admin_sheet72.php in adminzone/pages/modules_custom and sheet72.php in sources_custom/hooks/systems/tasks. Use the installed Core member CSV task with STREAM_API 1. Place MemberExport.php as Download72.php above the CMS root. The following fixture schema assumes the cms_ prefix and a synthetic administrator with ID 2.
 
 ```sql
 CREATE TABLE cms_sheet72_grants(owner_id int primary key,enabled tinyint not null) ENGINE=MyISAM;
@@ -336,7 +350,7 @@ Run `php _tests/spreadsheet72/RecoveryTest.php /private/fresh-directory` as an u
 
 ## Interrupted standalone migrations and stalled claims
 
-The standalone package contains five files in revision 1 and nine in revision 2. Recovery.php is shared by both revisions. Use only the offline MyISAM/MariaDB fixture. Keep ordinary queue consumers and parallel installer requests stopped.
+The standalone package contains five files in revision 1 and eight in revision 2. Recovery.php is shared by both revisions. Use only the offline MyISAM/MariaDB fixture. Keep ordinary queue consumers and parallel installer requests stopped.
 
 ### Migration retry
 

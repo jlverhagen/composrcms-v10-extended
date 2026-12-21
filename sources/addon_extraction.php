@@ -8,7 +8,7 @@ require_once __DIR__ . '/addon_install_policy.php';
 // This journal never spans module installation or database changes.
 final class Extraction
 {
-    public const INSTALL_API = 2;
+    public const INSTALL_API = 3;
     private const LIMIT = 524288;
 
     private static function check(bool $ok): void

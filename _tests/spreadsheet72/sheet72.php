@@ -22,20 +22,19 @@ class Hook_task_sheet72
         if (!self::allowed($owner)) {
             return null;
         }
-        require_once dirname(get_file_base()) . '/task72.php';
+        require_code('hooks/systems/tasks/download_member_csv');
         require_once get_file_base() . '/sources_custom/sheet72_workbook.php';
         require_once dirname(get_file_base()) . '/Download72.php';
         require_code('cns_members');
         require_code('cns_groups');
         require_lang('cns');
         $task = new Hook_task_download_member_csv();
-        [, $path] = $task->run($optIn, 'csv', '', ['ID', 'Username'], [], 'ID')[1];
-        $input = null;
+        $input = tmpfile();
+        if (!$input) {
+            throw new RuntimeException('CSV unavailable');
+        }
         try {
-            $input = fopen($path, 'rb');
-            if (!$input) {
-                throw new RuntimeException('CSV unavailable');
-            }
+            $task->write_member_csv($input, $optIn, ['ID', 'Username'], [], 8388608);
             [$file] = \Extended\Spreadsheet72\MemberExport::prepareDownload($input);
             try {
                 return self::readSpool($file);
@@ -43,13 +42,7 @@ class Hook_task_sheet72
                 fclose($file);
             }
         } finally {
-            if (is_resource($input)) {
-                fclose($input);
-            }
-            // Only the unique temporary file returned by this invocation.
-            if (getenv('SHEET72_CLEANUP') === 'apply' && !unlink($path)) {
-                throw new RuntimeException('Temporary CSV cleanup failed');
-            }
+            fclose($input);
         }
     }
 
