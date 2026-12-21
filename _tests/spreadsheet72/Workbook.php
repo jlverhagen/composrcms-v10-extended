@@ -105,7 +105,7 @@ final class Workbook
             $seen[$s['name']] = true;
             self::check(in_array($s['name'], ['[Content_Types].xml', '_rels/.rels', 'xl/workbook.xml',
                 'xl/_rels/workbook.xml.rels', self::SHEET, 'xl/sharedStrings.xml', 'xl/styles.xml',
-                'xl/theme/theme1.xml', 'docProps/app.xml', 'docProps/core.xml'], true), 'Unsupported workbook part');
+                'xl/theme/theme1.xml', 'docProps/app.xml', 'docProps/core.xml', 'docProps/custom.xml'], true), 'Unsupported workbook part');
             $total += $s['size'];
             self::check($s['size'] <= self::PART && $total <= self::TOTAL &&
                 $s['encryption_method'] === 0 && in_array($s['comp_method'], [0, 8], true), 'Unsupported archive or size');
@@ -123,6 +123,22 @@ final class Workbook
             }, $ignore, $ignore);
         self::check(($types['/xl/workbook.xml'] ?? '') === self::MIME . 'sheet.main+xml' &&
             ($types['/' . self::SHEET] ?? '') === self::MIME . 'worksheet+xml', 'Invalid content types');
+        // Calc can emit an empty custom-properties part even for a plain workbook.
+        $custom = 'docProps/custom.xml';
+        $hasCustom = isset($seen[$custom]);
+        if ($hasCustom) {
+            self::check(($types['/' . $custom] ?? '') === 'application/vnd.openxmlformats-officedocument.custom-properties+xml',
+                'Custom properties type mismatch');
+            self::parse($zip, $custom, 'http://schemas.openxmlformats.org/officeDocument/2006/custom-properties|Properties',
+                static function ($tag, $attrs, $stack) {
+                    self::check(!$stack && !$attrs, 'Expected empty custom properties');
+                },
+                static function ($text) {
+                    self::check(trim($text) === '', 'Expected empty custom properties');
+                }, $ignore);
+        } else {
+            self::check(!isset($types['/' . $custom]), 'Missing custom properties');
+        }
         $hasStrings = isset($seen['xl/sharedStrings.xml']);
         self::check($hasStrings
             ? ($types['/xl/sharedStrings.xml'] ?? '') === self::MIME . 'sharedStrings+xml'
@@ -150,7 +166,16 @@ final class Workbook
                         $links[$key] = [$a['Type'] ?? '', $target];
                     }
                 }, $ignore, $ignore);
+            $customLinks = 0;
+            foreach ($links as [$type, $target]) {
+                $isCustom = ltrim($target, '/') === $custom;
+                if ($type === self::DOC . '/custom-properties' || $isCustom) {
+                    self::check($file === '_rels/.rels' && $hasCustom && $isCustom
+                        && $type === self::DOC . '/custom-properties' && ++$customLinks === 1, 'Invalid custom properties link');
+                }
+            }
             if ($file === '_rels/.rels') {
+                self::check($customLinks === (int)$hasCustom, 'Missing custom properties link');
                 self::check(in_array([self::DOC . '/officeDocument', 'xl/workbook.xml'], $links, true) ||
                     in_array([self::DOC . '/officeDocument', '/xl/workbook.xml'], $links, true), 'Workbook link missing');
             } else {

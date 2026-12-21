@@ -8,6 +8,8 @@ See the [reader and import review](reader-review.md) and [MyISAM member update e
 
 See the [private Admin Zone import procedure](admin-import.md) for XLSX uploads, confirmation, owner history, expiry and cleanup on a disposable clone.
 
+See [client interoperability](client-interop.md) for Calc, openpyxl, XlsxWriter and recovery when an import response is lost.
+
 ## Legacy package boundary and rollback
 
 The archived excel_support addon remains excluded. Never ship it with this fixture or load both implementations together. The old addon overrides sources_custom/files2.php and changes CSV output even though none of its 89 paths overlap the nine pilot files. Compare output against the appropriate baseline.
