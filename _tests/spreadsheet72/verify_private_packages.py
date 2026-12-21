@@ -45,6 +45,10 @@ def verify(directory, revision):
     for line in ('requires_absent="excel_support"', 'spreadsheet_install_api="3"',
                  'min_cms_version="2026.12.1-alpha.42"', 'finalise_registration="1"'):
         check(line in files['addon.inf'].splitlines(), 'Missing private installer declaration ' + line)
+    counts = f'private const FILE_COUNTS = [1 => {len(COMMON)}, 2 => {len(COMMON | EXPORT)}];'
+    recovery = files['sources_custom/sheet72_pack_recovery.php']
+    check(counts in recovery and recovery.count('self::FILE_COUNTS[$version]') == 2,
+          'Recovery inventory must match both revision manifests')
     for name in expected:
         check(repr(name) in files[REGISTRY], 'Unregistered payload ' + name)
     for marker in ('MemberImport', 'admin_import72', 'sheet72_import'):

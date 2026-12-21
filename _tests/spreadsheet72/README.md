@@ -348,6 +348,22 @@ Provision an empty sheet72-private directory beside the site root, owned by the 
 
 Run `php _tests/spreadsheet72/RecoveryTest.php /private/fresh-directory` as an unprivileged CLI user with pcntl. Supply a different empty directory for each run. The default preview intercepts unlink and rmdir and retains all test files. With explicit cleanup approval append `--apply` to exercise removal and a second empty recovery pass. The test kills only its own child after four synthetic streams are open. It verifies live exclusion and preservation of a separate directory with an unexpected file.
 
+## API 3 installed lifecycle acceptance
+
+On 21 December 2026 the standalone API 3 revisions passed on twelve closed, disposable alpha.42 installations with the development Core overlay and socket-only MariaDB. Each of PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 ran all three MyISAM scenarios below. Rebuild both packages. The previous revision 2 fixture still expected nine files during registration and availability checks after removal of the copied CSV task. Both now check the same inventory counts and verify exact path ownership.
+
+| Per runtime | Interruption and expected outcome |
+| --- | --- |
+| Fresh revision 2 | Install eight files. Verify physical tables, seven metadata fields, both secondary indexes, module, availability, ownership and payload bytes. |
+| Revision 1 to 2 | Install five files, seed a grant and exit immediately before final registration during upgrade. Verify the migration marker, repeat the full upgrade, then verify the original grant and the eight registered files. |
+| Migration retry | Upgrade revision 1 with a grant. Stop after jobs field metadata, then owner_jobs metadata, then expiry metadata on successive attempts. Confirm each missing physical object and surviving marker before retry. Complete the upgrade and verify availability. |
+
+On the first two copies per runtime, seed synthetic queued rows and invoke only the packaged cron hook with limit_hook=sheet72_pack. Verify all eligible rows and the opt-in subset against the synthetic members. Exit after claim, retry, then exit after publication on another job. Replay must leave the result and expiry identical. On a separate claimed job remove its synthetic locked task and revoke the grant. Retry must deny without a payload.
+
+On the migration copy, terminate only the verified disposable FPM child after writing CSV and before workbook creation. Verify the outstanding claim, released database lock and one scratch file. Retry must produce a valid workbook and clear the claim, task and scratch directory. Interrupt another job three times after claim. The next tick must mark it failed with no payload.
+
+In all twelve cases remove through Core, check that the module, registration, file ownership and payload files are gone, and compare the retained grant and job rows with the pre-removal snapshot. Preserve the unrelated scheduled task. The test used direct Core lifecycle calls and the packaged cron hook. Authenticated form submission, browser downloads, the full cron bridge and published distribution were outside this run.
+
 ## Interrupted standalone migrations and stalled claims
 
 The standalone package contains five files in revision 1 and eight in revision 2. Recovery.php is shared by both revisions. Use only the offline MyISAM/MariaDB fixture. Keep ordinary queue consumers and parallel installer requests stopped.

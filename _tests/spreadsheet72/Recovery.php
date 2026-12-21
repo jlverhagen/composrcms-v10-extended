@@ -4,6 +4,7 @@ namespace Extended\Packaged72;
 /** Offline MariaDB only. Only this dispatcher may execute durable spreadsheet requests. */
 final class Recovery
 {
+    private const FILE_COUNTS = [1 => 5, 2 => 8];
     private const MIGRATION = 'sheet72_pack_migration';
     private const CLAIM = 'sheet72_pack_claim';
     private const GRANTS = 'sheet72_pack_grants';
@@ -79,7 +80,7 @@ final class Recovery
         $owned = array_column($db->query_select('addons_files', ['filename'], $addon), 'filename');
         sort($paths);
         sort($owned);
-        if ($owned !== $paths || count($paths) !== ($version === 1 ? 5 : 9)) {
+        if ($owned !== $paths || count($paths) !== (self::FILE_COUNTS[$version] ?? 0)) {
             return false;
         }
         foreach ($paths as $path) {
@@ -129,7 +130,7 @@ final class Recovery
             $info = read_addon_info('sheet72_pack');
             sort($paths);
             sort($info['files']);
-            self::ensure($info['files'] === $paths && count($paths) === ($version === 1 ? 5 : 9));
+            self::ensure($info['files'] === $paths && count($paths) === (self::FILE_COUNTS[$version] ?? 0));
             foreach ($paths as $path) {
                 self::ensure(is_file(get_file_base() . '/' . $path));
                 foreach ($db->query_select('addons_files', ['addon_name'], ['filename' => $path]) as $owner) {
