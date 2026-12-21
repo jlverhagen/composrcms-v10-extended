@@ -2,7 +2,7 @@
 
 ## Review decision
 
-Keep this private experiment out of the addon. The existing [reader restrictions and CSV assessment](reader-review.md) apply. There is no web route, uploaded file, background task, package registration or change to CSV. The test harness runs outside the site through local FPM sockets. Never use the fixture SQL or test adapter on a retained site.
+Keep this private experiment out of the addon. The existing [reader restrictions and CSV assessment](reader-review.md) apply. The original socket harness below uses a fixed input. The separate [private Admin Zone fixture](admin-import.md) exercises uploads through Core on disposable copies only. Neither registers an import in the package or changes CSV. The test harness runs outside the site through local FPM sockets. Never use the fixture SQL or test adapter on a retained site.
 
 Only one reversible boolean preference is eligible. Require the exact header `ID`, `Username`, `Auto mark read`, then one to three rows in ascending canonical ID order with literal 0 or 1. The fixtures are Import72A through Import72C (7201 through 7203). Require their join marker, validated and unbanned state, ordinary group 4 with no secondary memberships and exact names. Reject self, missing targets, duplicates and unknown columns. No name fallback, account creation, password, identity, consent, group, points, email, rich text or notification writes. This deliberately bypasses the general member editor for one conditional preference update. Other fields need separate authorization, side-effect and cache analysis.
 
@@ -45,4 +45,4 @@ Also release the first barrier after withdrawing the grant without killing the w
 
 ## Distribution gates
 
-Before considering a real importer, design immutable per-owner upload storage with quotas, safe cleanup and retention of unresolved evidence. Add a permission-aware review UI with escaped output, explicit confirmation, audit history, expiry handling and operator reconciliation. Resolve field policy, competing edits, role changes during execution and independent client interoperability. Verify all of these privately before packaging. Keep excel_support excluded.
+Before considering a real importer, independently review the private upload, confirmation, recovery and retention pilot. Establish durable audit storage and operational recovery for lost owners and damaged records. Resolve field policy, competing edits, role changes during execution and independent client interoperability. Verify all of these privately before packaging. Keep excel_support excluded.

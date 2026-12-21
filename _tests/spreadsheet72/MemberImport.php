@@ -47,7 +47,7 @@ final class MemberImport
         return $value;
     }
 
-    private static function preview(int $owner, string $path, string $digest): array
+    private static function preview(int $owner, string $path, string $digest, ?string $upload = null): array
     {
         $changes = [];
         $next = 1;
@@ -71,23 +71,29 @@ final class MemberImport
         self::authorize($owner);
         $plan = ['actor' => $owner, 'expires' => time() + 600, 'source' => $digest,
             'fields' => self::HEADER, 'changes' => $changes, 'nonce' => bin2hex(random_bytes(16))];
+        if ($upload !== null) {
+            $plan['upload'] = $upload;
+        }
         $body = json_encode($plan, JSON_THROW_ON_ERROR);
         $key = hash('sha256', $body);
-        $GLOBALS['SITE_DB']->query_insert(self::JOURNAL, ['plan_id' => $key, 'actor' => $owner, 'body' => $body,
+        $GLOBALS['SITE_DB']->query_insert(self::JOURNAL, ($upload === null ? [] : ['history' => time() . ' preview']) + ['plan_id' => $key, 'actor' => $owner, 'body' => $body,
             'step_no' => 0, 'stamp' => hash('sha256', $key . ':0')]);
         return ['plan' => $key, 'changes' => $changes, 'expires' => $plan['expires'], 'step' => 0];
     }
 
-    private static function advance(string $key, int $owner, int $step): void
+    private static function advance(string $key, int $owner, int $step, string $event, ?string &$history): void
     {
-        $updated = $GLOBALS['SITE_DB']->query_update(self::JOURNAL, [
+        if ($history !== null) {
+            $history .= "\n" . time() . ' ' . $event;
+        }
+        $updated = $GLOBALS['SITE_DB']->query_update(self::JOURNAL, ($history === null ? [] : ['history' => $history]) + [
             'step_no' => $step + 1, 'stamp' => hash('sha256', $key . ':' . ($step + 1)),
         ], ['plan_id' => $key, 'actor' => $owner, 'step_no' => $step,
             'stamp' => hash('sha256', $key . ':' . $step)], '', 1, null, true);
         self::demand((int)$updated === 1, 'journal');
     }
 
-    private static function apply(int $owner, string $digest, string $action, string $key, int $expected): array
+    private static function apply(int $owner, string $digest, string $action, string $key, int $expected, ?string $history = null): array
     {
         $db = $GLOBALS['SITE_DB'];
         self::demand(preg_match('/^[0-9a-f]{64}$/D', $key) === 1, 'plan');
@@ -99,7 +105,7 @@ final class MemberImport
             && hash('sha256', $key . ':' . $step) === $row['stamp'], 'journal');
         $plan = json_decode($row['body'], true, 8, JSON_THROW_ON_ERROR);
         self::demand($plan['actor'] === $owner && $plan['fields'] === self::HEADER
-            && $plan['source'] === $digest && $plan['expires'] > time(), 'stale');
+            && isset($plan['upload']) === ($history !== null) && $plan['source'] === $digest && $plan['expires'] > time(), 'stale');
         $changes = $plan['changes'];
         $end = 2 * count($changes);
         self::demand($step >= 0 && $step <= $end, 'journal');
@@ -121,7 +127,7 @@ final class MemberImport
         self::demand($expected === $step && $action === $decision, 'review');
         [$id, $name, $old, $new] = $changes[$current];
         if (!$pending) {
-            self::advance($key, $owner, $step);
+            self::advance($key, $owner, $step, 'intent', $history);
             ++$step;
         }
         self::authorize($owner);
@@ -143,11 +149,143 @@ final class MemberImport
         self::demand(self::target($id, $name) === $new, 'conflict');
         unset($GLOBALS['FORUM_DRIVER']->MEMBER_ROWS_CACHED[$id], $GLOBALS['MEMBER_CACHE_FIELD_MAPPINGS'][$id]);
         decache('main_members');
-        self::advance($key, $owner, $step);
+        self::advance($key, $owner, $step, $decision, $history);
         return ['step' => $step + 1, 'next' => $step + 1 === $end ? 'done' : 'apply'];
     }
 
-    public static function request(string $action, string $key, int $expected, string $token): array
+    private static function listing(int $owner): array
+    {
+        return $GLOBALS['SITE_DB']->query_select(self::JOURNAL,
+            ['plan_id', 'step_no', 'history'], ['actor' => $owner], ' ORDER BY history DESC', 16);
+    }
+
+    private static function stage(string $dir, int $owner): array
+    {
+        $file = $_FILES['book'] ?? [];
+        self::demand(count($_FILES) === 1 && ($file['error'] ?? null) === UPLOAD_ERR_OK
+            && is_string($file['name']) && preg_match('/\.xlsx$/iD', $file['name'])
+            && is_uploaded_file($file['tmp_name']) && $file['size'] > 0 && $file['size'] <= 1048576, 'upload');
+        $files = glob($dir . '/*.xlsx');
+        self::demand(is_array($files) && count($files) < 16
+            && count(array_filter($files, static fn ($p) => str_starts_with(basename($p), $owner . '-'))) < 8, 'capacity');
+        $upload = $owner . '-' . bin2hex(random_bytes(16)) . '.xlsx';
+        $path = $dir . '/' . $upload;
+        $out = fopen($path, 'xb');
+        self::demand($out !== false, 'stage');
+        try {
+            try {
+                $in = fopen($file['tmp_name'], 'rb');
+                self::demand($in && stream_copy_to_stream($in, $out, 1048577) === $file['size']
+                    && fflush($out) && chmod($path, 0400), 'stage');
+            } finally {
+                fclose($out);
+            }
+            return self::preview($owner, $path, hash_file('sha256', $path), $upload);
+        } catch (\Throwable $e) {
+            // Preserve the file if a journal insert might have succeeded.
+            if (!$GLOBALS['SITE_DB']->query_select(self::JOURNAL, ['plan_id'], ['actor' => $owner],
+                " AND body LIKE '%" . $upload . "%'", 1)) {
+                unlink($path);
+            }
+            throw $e;
+        }
+    }
+
+    private static function admin(string $root, int $owner, string $action, string $key, int $expected): array
+    {
+        $db = $GLOBALS['SITE_DB'];
+        $dir = $root . '/uploads72';
+        self::demand(realpath($dir) === $dir && is_dir($dir) && (fileperms($dir) & 0777) === 0700, 'stage');
+        $rows = $db->query_select(self::JOURNAL, ['actor', 'body', 'plan_id', 'stamp', 'step_no', 'closed_at', 'history'], null, '', 17);
+        self::demand(count($rows) <= 16, 'capacity');
+        $selected = null;
+        $live = [];
+        $blocked = false;
+        foreach ($rows as $row) {
+            $id = $row['plan_id'];
+            $step = (int)$row['step_no'];
+            $p = json_decode($row['body'], true, 8, JSON_THROW_ON_ERROR);
+            $closed = (int)$row['closed_at'];
+            $suffix = $closed ? ':closed:' . $closed : '';
+            self::demand(hash('sha256', $row['body']) === $id
+                && hash('sha256', $id . ':' . $step . $suffix) === $row['stamp']
+                && $p['actor'] === (int)$row['actor'] && $p['fields'] === self::HEADER
+                && preg_match('/^' . $p['actor'] . '-[a-f0-9]{32}\.xlsx$/D', $p['upload'])
+                && $step <= 2 * count($p['changes']), 'journal');
+            $live[$p['upload']] = true;
+            if (!$row['closed_at'] && $step % 2 && $id !== $key) {
+                $blocked = true;
+            }
+            if ($id === $key && $p['actor'] === $owner) {
+                $selected = [$row, $p];
+            }
+        }
+        if ($action === 'cleanup') {
+            foreach ($rows as $r) {
+                if ((int)$r['actor'] !== $owner) {
+                    continue;
+                }
+                $p = json_decode($r['body'], true, 8, JSON_THROW_ON_ERROR);
+                $step = (int)$r['step_no'];
+                if (max((int)$r['closed_at'], $p['expires']) <= time() - 86400
+                    && ($r['closed_at'] || !$step || $step === 2 * count($p['changes']))) {
+                    $db->query_delete(self::JOURNAL, ['plan_id' => $r['plan_id'], 'actor' => $owner]);
+                    self::demand(!$db->query_select(self::JOURNAL, ['plan_id'], ['plan_id' => $r['plan_id']]), 'cleanup');
+                    unset($live[$p['upload']]);
+                }
+            }
+            foreach (glob($dir . '/' . $owner . '-*.xlsx') as $path) {
+                if (!isset($live[basename($path)]) && preg_match('/^[0-9]+-[a-f0-9]{32}\.xlsx$/D', basename($path))
+                    && !is_link($path) && is_file($path) && filemtime($path) <= time() - 86400) {
+                    self::demand(unlink($path), 'cleanup');
+                }
+            }
+            return ['next' => 'cleaned'];
+        }
+        if ($action === 'preview') {
+            self::demand(!$blocked && $key === '' && count($rows) < 16, 'review');
+            return self::stage($dir, $owner) + ['next' => 'apply'];
+        }
+        self::demand($selected !== null, 'denied');
+        [$row, $p] = $selected;
+        $step = (int)$row['step_no'];
+        $info = ['plan' => $key, 'step' => $step, 'changes' => $p['changes'], 'expires' => $p['expires']];
+        if ($row['closed_at'] || $step === 2 * count($p['changes'])) {
+            return $info + ['next' => $row['closed_at'] ? 'closed' : 'done'];
+        }
+        $path = $dir . '/' . $p['upload'];
+        self::demand(is_file($path) && !is_link($path) && filesize($path) <= 1048576
+            && hash_file('sha256', $path) === $p['source'], 'input');
+        self::demand(!$blocked, 'review');
+        if ($p['expires'] <= time()) {
+            // Reconcile the observed prefix only. Expired plans can never write preferences.
+            $resolution = 'close';
+            foreach ($p['changes'] as $i => [$id, $name, $old, $new]) {
+                $actual = self::target($id, $name);
+                if ($step === 2 * $i + 1) {
+                    $resolution = $actual === $new ? 'close_new' : 'close_old';
+                } else {
+                    self::demand($actual === ($step > 2 * $i ? $new : $old), 'conflict');
+                }
+            }
+            if ($action === 'status') {
+                return $info + ['next' => $resolution];
+            }
+            self::demand($action === $resolution && $expected === $step, 'review');
+            self::authorize($owner);
+            decache('main_members');
+            $now = time();
+            $n = $db->query_update(self::JOURNAL, ['closed_at' => $now,
+                'stamp' => hash('sha256', $key . ':' . $step . ':closed:' . $now),
+                'history' => $row['history'] . "\n" . $now . ' ' . $resolution],
+                ['plan_id' => $key, 'actor' => $owner, 'step_no' => $step, 'closed_at' => 0], '', 1, null, true);
+            self::demand((int)$n === 1, 'journal');
+            return $info + ['next' => 'closed'];
+        }
+        return self::apply($owner, $p['source'], $action, $key, $expected, $row['history']) + $info;
+    }
+
+    public static function request(string $action, string $key, int $expected, string $token, bool $admin = false): array
     {
         $base = get_file_base();
         $root = dirname($base);
@@ -159,6 +297,9 @@ final class MemberImport
             && $db->query_value_if_there('SELECT @@datadir') === $root . '/db/', 'offline');
         $owner = get_member();
         self::authorize($owner);
+        if ($admin && $action === 'history' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+            return self::listing($owner);
+        }
         require_code('csrf_filter');
         self::demand($_SERVER['REQUEST_METHOD'] === 'POST' && $token !== '', 'csrf');
         $proof = $db->query_select('post_tokens', ['token', 'generation_time'], [
@@ -177,6 +318,9 @@ final class MemberImport
             }
             self::demand((int)$db->query_value_if_there("SELECT GET_LOCK('sheet72_import',0)") === 1, 'busy');
             try {
+                if ($admin) {
+                    return self::admin($root, $owner, $action, $key, $expected);
+                }
                 $path = $root . '/input.xlsx';
                 self::demand(is_file($path) && !is_link($path) && ($size = filesize($path)) !== false && $size <= 1048576, 'input');
                 $digest = hash_file('sha256', $path);

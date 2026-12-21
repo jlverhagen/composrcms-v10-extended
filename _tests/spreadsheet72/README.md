@@ -6,6 +6,8 @@ See the [delivery policy and acceptance results](delivery-policy.md) for sizing,
 
 See the [reader and import review](reader-review.md) and [MyISAM member update experiment](member-import.md) for the private comparison, recovery protocol and remaining import requirements.
 
+See the [private Admin Zone import procedure](admin-import.md) for XLSX uploads, confirmation, owner history, expiry and cleanup on a disposable clone.
+
 ## Legacy package boundary and rollback
 
 The archived excel_support addon remains excluded. Never ship it with this fixture or load both implementations together. The old addon overrides sources_custom/files2.php and changes CSV output even though none of its 89 paths overlap the nine pilot files. Compare output against the appropriate baseline.
