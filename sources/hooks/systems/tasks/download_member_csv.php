@@ -48,15 +48,92 @@ class Hook_task_download_member_csv
         $ini_set = array();
         $ini_set['ocproducts.xss_detect'] = '0';
 
+        $outfile_path = cms_tempnam();
+        try {
+            $outfile = fopen($outfile_path, 'wb');
+            if (!$outfile) {
+                throw new RuntimeException('Member CSV unavailable');
+            }
+            try {
+                $headings = $this->write_records($outfile, $filter_by_allow, $fields_to_use, $usergroups, $preset, $order_by, null);
+            } finally {
+                fclose($outfile);
+            }
+        } catch (Throwable $error) {
+            if (is_file($outfile_path)) {
+                unlink($outfile_path);
+            }
+            throw $error;
+        }
+
+        // Have to rebuild file for some reason?
+        if ($extension != 'csv' || $order_by != 'ID') {
+            // Load data
+            $data = array();
+            $outfile = fopen($outfile_path, 'rb');
+            fgetcsv($outfile, escape: '\\'); // Skip header
+            $heading_values = array_keys($headings);
+            while (($_data = fgetcsv($outfile, escape: '\\')) !== false) {
+                $data[] = array_combine($heading_values, $_data);
+            }
+            fclose($outfile);
+
+            if ($order_by != 'id') {
+                // Sort
+                sort_maps_by($data, $order_by, false, false);
+            }
+
+            require_code('files2');
+            $filename .= '.' . $extension;
+            make_csv($data, $filename, false, false, $outfile_path);
+        }
+
+        return array($mime_type, array($filename, $outfile_path), $headers, $ini_set);
+    }
+
+    public const STREAM_API = 1;
+
+    /**
+     * Write an ID-ordered UTF-8 CSV for an already authorised caller.
+     * Supply trusted, permitted heading labels and an empty seekable binary
+     * read/write stream. The caller owns it and must discard it on failure.
+     * Returns the byte count and rewinds only on success.
+     */
+    public function write_member_csv($stream, bool $filter_by_allow, array $fields, array $usergroups, int $max_bytes): int
+    {
+        if (!is_resource($stream) || get_resource_type($stream) !== 'stream'
+            || !stream_get_meta_data($stream)['seekable'] || strpos(stream_get_meta_data($stream)['mode'], '+') === false
+            || ftell($stream) !== 0 || (fstat($stream)['size'] ?? null) !== 0
+            || $max_bytes < 1 || empty($fields) || count(array_unique($fields, SORT_REGULAR)) !== count($fields)) {
+            throw new InvalidArgumentException('Invalid member CSV stream or selection');
+        }
+        $order_by = 'ID';
+        $this->write_records($stream, $filter_by_allow, $fields, $usergroups, '', $order_by, $max_bytes);
+        $size = ftell($stream);
+        if (!$size || $size > $max_bytes || !fflush($stream) || fstat($stream)['size'] !== $size || !rewind($stream)) {
+            throw new RuntimeException('Incomplete member CSV stream');
+        }
+        return $size;
+    }
+
+    private function write_records($outfile, $filter_by_allow, $fields_to_use, $usergroups, $preset, &$order_by, $remaining)
+    {
         require_code('cns_members_action2');
         list($headings, $cpfs, $subscription_types) = member_get_csv_headings_extended();
 
+        if ($remaining !== null) {
+            foreach ($fields_to_use as $field) {
+                if (!is_string($field) || !isset($headings[$field])) {
+                    throw new InvalidArgumentException('Unknown member CSV heading');
+                }
+            }
+        }
         $_headings = $headings;
 
         // What to filter on
         if ($preset == '') {
             foreach (explode(',', $order_by) as $_order_by) {
-                if ((!in_array($_order_by, $fields_to_use)) && (isset($_headings[$_order_by]))) {
+                if (($remaining === null) && (!in_array($_order_by, $fields_to_use)) && (isset($_headings[$_order_by]))) {
                     $fields_to_use[] = $_order_by;
                 }
             }
@@ -93,17 +170,6 @@ class Hook_task_download_member_csv
             $member_filter .= ' AND m_allow_emails_from_staff=1';
         }
 
-        $outfile_path = cms_tempnam();
-        $outfile = fopen($outfile_path, 'wb');
-
-        $fields = array('id', 'm_username', 'm_email_address', 'm_last_visit_time', 'm_cache_num_posts', 'm_pass_hash_salted', 'm_pass_salt', 'm_password_compat_scheme', 'm_signature', 'm_validated', 'm_join_time', 'm_primary_group', 'm_is_perm_banned', 'm_dob_day', 'm_dob_month', 'm_dob_year', 'm_reveal_age', 'm_language', 'm_allow_emails', 'm_allow_emails_from_staff');
-        if (addon_installed('cns_member_avatars')) {
-            $fields[] = 'm_avatar_url';
-        }
-        if (addon_installed('cns_member_photos')) {
-            $fields[] = 'm_photo_url';
-        }
-
         // Read member groups
         $groups = $GLOBALS['FORUM_DRIVER']->get_usergroup_list(false, false, true);
         $member_groups_count = $GLOBALS['FORUM_DB']->query_select_value('f_group_members', 'COUNT(*)', array('gm_validated' => 1), ' AND ' . $group_filter);
@@ -113,18 +179,10 @@ class Hook_task_download_member_csv
             $member_groups = array();
         }
 
-        // Output headings
-        foreach (array_keys($headings) as $i => $h) {
-            if ($i != 0) {
-                fwrite($outfile, ',');
-            }
-            fwrite($outfile, '"' . str_replace('"', '""', $h) . '"');
-        }
-        fwrite($outfile, "\n");
+        $this->write_row($outfile, array_keys($headings), $remaining);
 
         // Output records
-        $at = mixed();
-        $limit = get_param_integer('max', 200); // Set 'max' if you don't want all records
+        $limit = ($remaining === null) ? get_param_integer('max', 200) : 200;
         $start = 0;
         do {
             $members = $GLOBALS['FORUM_DB']->query_select('f_members LEFT JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_member_custom_fields ON id=mf_member_id', array('*'), null, ' WHERE ' . $member_filter . ' ORDER BY id', $limit, $start);
@@ -139,45 +197,37 @@ class Hook_task_download_member_csv
                 }
 
                 $out = $this->_get_csv_member_record($m, $groups, $headings, $cpfs, $member_groups, $subscription_types);
-                $i = 0;
-                foreach ($out as $wider) {
-                    if ($i != 0) {
-                        fwrite($outfile, ',');
-                    }
-                    fwrite($outfile, '"' . str_replace('"', '""', $wider) . '"');
-                    $i++;
-                }
-                fwrite($outfile, "\n");
+                $this->write_row($outfile, $out, $remaining);
             }
 
             $start += 200;
         } while (count($members) == 200);
 
-        fclose($outfile);
+        return $headings;
+    }
 
-        // Have to rebuild file for some reason?
-        if ($extension != 'csv' || $order_by != 'ID') {
-            // Load data
-            $data = array();
-            $outfile = fopen($outfile_path, 'rb');
-            fgetcsv($outfile, escape: '\\'); // Skip header
-            $heading_values = array_keys($headings);
-            while (($_data = fgetcsv($outfile, escape: '\\')) !== false) {
-                $data[] = array_combine($heading_values, $_data);
-            }
-            fclose($outfile);
-
-            if ($order_by != 'id') {
-                // Sort
-                sort_maps_by($data, $order_by, false, false);
-            }
-
-            require_code('files2');
-            $filename .= '.' . $extension;
-            make_csv($data, $filename, false, false, $outfile_path);
+    private function write_row($outfile, $row, &$remaining)
+    {
+        $separator = '';
+        foreach ($row as $value) {
+            $this->write_bytes($outfile, $separator . '"' . str_replace('"', '""', $value) . '"', $remaining);
+            $separator = ',';
         }
+        $this->write_bytes($outfile, "\n", $remaining);
+    }
 
-        return array($mime_type, array($filename, $outfile_path), $headers, $ini_set);
+    private function write_bytes($outfile, $bytes, &$remaining)
+    {
+        $length = strlen($bytes);
+        if ($remaining !== null) {
+            if ($length > $remaining) {
+                throw new OverflowException('Member CSV byte limit exceeded');
+            }
+            $remaining -= $length;
+        }
+        if (fwrite($outfile, $bytes) !== $length) {
+            throw new RuntimeException('Incomplete member CSV write');
+        }
     }
 
     /**
