@@ -24,11 +24,25 @@ final class Extraction
         return $dir . '/extract-' . hash('sha256', $base) . '.json';
     }
 
-    private static function path(string $name): string
+    private static function path(string $name, bool $prepare = false): string
     {
         $allowed = spreadsheet_install_paths()['sheet72_pack'];
         $allowed[] = 'sources_custom/hooks/systems/addon_registry/sheet72_pack.php';
         self::check(in_array($name, $allowed, true));
+        // Clean Core sites omit unused custom hook directories. Walk only
+        // parents of an allowlisted path. Recovery must never recreate them.
+        $parent = get_file_base();
+        if ($prepare) {
+            foreach (explode('/', dirname($name)) as $part) {
+                $parent .= '/' . $part;
+                clearstatcache(true, $parent);
+                self::check(!is_link($parent));
+                if (!file_exists($parent)) {
+                    self::check(mkdir($parent, 0755));
+                }
+                self::check(is_dir($parent) && realpath($parent) === $parent);
+            }
+        }
         $path = get_file_base() . '/' . $name;
         clearstatcache();
         self::check(realpath(dirname($path)) === dirname($path) && is_writable(dirname($path))
@@ -82,7 +96,7 @@ final class Extraction
             if ($name === 'addon.inf' || ($files !== null && !in_array($name, $files, true))) {
                 continue;
             }
-            $path = self::path($name);
+            $path = self::path($name, true);
             self::check(!isset($rows[$name]) && $entry['size'] > 0 && $entry['size'] <= self::LIMIT);
             $file = tar_get_file($tar, $name);
             self::check(is_array($file) && strlen($file['data']) === $entry['size']);
