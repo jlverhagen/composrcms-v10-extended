@@ -64,6 +64,28 @@ On disposable closed MyISAM sites only, run the following on each of PHP 8.2 thr
 
 Private acceptance at e202f691 passed 196 install refusals (80 stock, 40 older overlay, 20 populated stock fallback, 28 environment changes, 24 invalid archives and 4 borrowed-mode older overlay). Preview checks are separate. Four clean installs, four local upgrades and four simulated later-version refreshes passed. These checks do not authenticate archives, protect already installed code after a Core downgrade, or qualify a Hub release.
 
+### Protected private Core package rehearsal
+
+The existing site must already run the guarded upgrader before it can refuse a downgrade. The stock installer minimum protects new fixture installs. It does not retrofit older Core upgraders. Never use the published alpha.42 upgrader to roll back a populated pilot. Keep a restorable site, database and private recovery directory together.
+
+**Offline fixtures only.** From the root of this branch use Python 3.11, PHP CLI and the checksum-verified stock alpha.42 CMS upgrader. Use a new private output directory outside all served sites.
+
+```sh
+python3.11 _tests/spreadsheet72/core_upgrade_fixture.py "$stock42" "$private_output"
+```
+
+The builder pins the stock input, adds the reviewed Core files including helper ownership in core_addon_management, regenerates the affected data/files.bin entries with Core whitespace normalization and writes private-43.cms and private-44.cms. The synthetic alpha.43 and alpha.44 values exercise comparison only. Neither fixture is a release candidate for distribution. Neither contains the addon or excel_support.
+
+1. Use a closed, unserved alpha.42 MyISAM clone with a separate socket-only MariaDB datadir. Verify ownership and write access on the disposable site. Disable external networking and mail, leave cron stopped, fingerprint the existing queue and check the private extraction journal is absent. Use a local copy of each CMS package because the upgrader consumes its input.
+2. Run the authenticated upgrader.php file step with private-43.cms. Follow the data/upgrader2.php continuation links until the staging files disappear. Run db_upgrade and clear caches. Compare the installed files against the archive, including the version, helper, registry, language files, installer, upgrader and data/files.bin. Independently check changed inventory entries using Core's normalized CRCs.
+3. Install standalone revision two through isolated PHP-FPM. Preserve the pilot's offline checks. Seed a grant, queued_in, blocked_all and ready rows, a synthetic review value and UTF-8 CSV. Save and checksum a matched snapshot. For each PHP runtime restore the same snapshot, upgrade to private-44.cms and repeat the installation checks. Verify payload bytes, ownership rows, grant and job checksums, module version, review value, CSV, error log size, closed state and unrelated queue. Recheck the installed API in a fresh PHP-FPM request.
+4. From the upgraded site submit private-43.cms, stock alpha.42, a higher version omitting the helper, a higher version changing addons2.php and a complete fixture marked alpha.9. Require the spreadsheet warning before any immediate extraction, no continuation or staging files and unchanged file hashes, inode numbers, modification times and pilot controls. Restore both site and database together and verify the old version and controls again.
+5. Separately exercise a pending damaged journal against an otherwise compatible package. Check that the journal is untouched. Rehearse stopping between extraction requests and restoring the full matched snapshot. Test orphan detection with addon and file registrations removed from the disposable database but payload files still present.
+
+**Scope.** The private guard pins the installed protected files byte for byte. Partial packages and even legitimate edits to those files require review. It checks version metadata without executing incoming PHP. It does not authenticate packages or mediate direct filesystem replacements. It cannot protect a site still running a stock upgrader. Quiesce addon changes, workers and other upgrades throughout the rehearsal. Recovery from a partially applied Core upgrade is by matched restore, not an automatic reversal. Before distribution, replace the private pin with a reviewed release compatibility policy and test real generated release artifacts, concurrent maintenance and recovery with production packaging.
+
+Private acceptance at d153291f passed five complete 63-page extractions with installed inventory checks (one initial transition on 8.2 and four populated upgrades on 8.2–8.5), four matched rollbacks, 20 incompatible archive refusals and four pending-journal refusals. PHP 8.5 also passed the orphan-only refusal and matched recovery after stopping following the first extraction page. No stock or Hub release was created.
+
 ### Published alpha.40 to alpha.42 rehearsal
 
 Use two separate closed MyISAM sites with separate databases and disabled network access. Verify both release manifests. Install the published 2026.12.1-alpha.40 quick installer through its ten FastCGI steps. Keep the two implementations separate and never dispatch the existing geolocation task.
