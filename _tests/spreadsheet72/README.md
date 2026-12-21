@@ -1,5 +1,7 @@
 # Core #72 - isolated XLSX experiment
 
+See [installer ownership and future Hub compatibility requirements](hub-compatibility.md) before building new fixtures.
+
 This directory is a test project. Do not publish its files, register them with the catalogue, or merge them into the installer. The existing excel_support exclusion stays in force. No dependency on the old Spout fork or change to Core make_csv is required.
 
 See the [release review and proposed ownership](release-review.md) for the current private scope, package checks and remaining decisions.
