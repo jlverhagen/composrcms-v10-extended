@@ -48,6 +48,19 @@ The fixture run method stops the verified child at the first occurrence and clea
 
 The four PHP versions passed all 60 combinations. A separate PHP 8.2 normal exit immediately after extraction also recovered with a PHP 8.3 retry. This is explicit same-package recovery. It does not authorize arbitrary package substitutions or promise automatic rollback after file commit.
 
+### Published alpha.40 to alpha.42 rehearsal
+
+Use two separate closed MyISAM sites with separate databases and disabled network access. Verify both release manifests. Install the published 2026.12.1-alpha.40 quick installer through its ten FastCGI steps. Keep the two implementations separate and never dispatch the existing geolocation task.
+
+1. On the pilot site only, apply the development installer, helper and language file. Install standalone revision 2. Seed one grant, queued, blocked and ready records with synthetic data, a review marker and a UTF-8 CSV with leading zeros. Save file hashes, registration and database metadata, queue checksum, site archive and SQL dump.
+2. On a second stock alpha.40 site, install only the archived legacy package as an existing-user fixture. Verify its 89 files before adding a harmless comment to sources_custom/files2.php. Save the customized baseline, including registration, ownership, CSV and queue checksum. Never add the archive to distribution.
+3. From the same verified alpha.40 snapshots for each runtime, run the local alpha.42 CMS package through the authenticated upgrader, all data/upgrader2.php continuations and the db_upgrade step. Use isolated PHP CGI requests and no external downloads. Check the installed Extended version, closed state, MyISAM tables, CMS error log size, package bytes, registrations, uploads and unrelated queue. For the pilot also compare grants, jobs, review marker, module version and table and index metadata.
+4. Compare the installed Core installer and language file with the stock upgrade package before reapplying anything. Only in the private pilot fixture, reapply the verified branch files and confirm the archived package is refused. Restore the paired alpha.40 snapshots with requests stopped. Repeat the comparisons and check reverse protection on the restored pilot.
+
+The stock alpha.42 upgrade replaces sources/addons2.php and lang/EN/addons.ini. The helper remains on disk but stock Core does not call it. Preserving pilot files and data alone does not preserve exclusion checks, locking, extraction recovery or final registration support. Do not distribute until the required Core integration and minimum supported version are enforced. Do not copy branch files onto a shared site.
+
+Across PHP 8.2 through 8.5 the pilot and legacy fixtures each passed four upgrades and four paired restores. Each upgrade used 63 extraction requests and reported no specific database upgrade needed. This covers a real Core release change, not a schema-changing migration or a browser-driven session. The archived package retained all 89 files including the customized override. The pilot retained all nine files and its seeded data. On all four versions the branch guard worked after private reapplication and after rollback. The clean-site regression also refused a linked hook parent without writing outside the site and installed successfully with missing hook directories after removing the link.
+
 ### Reproducing interruption checks
 
 Use extraction_matrix.verify(fixture, version) on each of 82 through 85. The private supervisor provides the following operations.
