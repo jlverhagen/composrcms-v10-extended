@@ -106,6 +106,7 @@ class Hook_addon_registry_core_addon_management
             'sources/hooks/systems/addon_registry/core_addon_management.php',
             'sources/addons.php',
             'sources/addons2.php',
+            'sources/spreadsheet_extraction.php',
             'themes/default/templates/ADDON_SCREEN_ADDON.tpl',
             'themes/default/templates/ADDON_MULTI_CONFIRM_SCREEN.tpl',
             'themes/default/templates/ADDON_SCREEN.tpl',

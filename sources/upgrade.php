@@ -19,6 +19,80 @@
  */
 
 /**
+ * Private pilot only. Do not run incoming PHP to discover capabilities.
+ * Pin the reviewed implementation until a replacement can be rehearsed.
+ */
+function up_spreadsheet_package_allowed(&$archive, $directory)
+{
+    $base = get_file_base();
+    $journal = dirname($base) . '/sheet72-private/extract-' . hash('sha256', $base) . '.json';
+    if (file_exists($journal) || is_link($journal)) {
+        return false;
+    }
+
+    $key = array('addon_name' => 'sheet72_pack');
+    $present = $GLOBALS['SITE_DB']->query_select('addons', array('addon_name'), $key, '', 1)
+        || $GLOBALS['SITE_DB']->query_select('addons_files', array('id'), $key, '', 1);
+    $paths = array('sources_custom/hooks/systems/addon_registry/sheet72_pack.php');
+    require_code('addons2');
+    if (!function_exists('spreadsheet_install_paths')) {
+        return false;
+    }
+    $paths = array_merge($paths, spreadsheet_install_paths()['sheet72_pack']);
+    foreach ($paths as $path) {
+        if (file_exists(get_custom_file_base() . '/' . $path) || is_link(get_custom_file_base() . '/' . $path)) {
+            $present = true;
+        }
+    }
+    if (!$present) {
+        return true;
+    }
+
+    $version_path = 'sources_custom/extended_version.php';
+    $protected = array('sources/addons2.php', 'sources/spreadsheet_extraction.php',
+        'sources/hooks/systems/addon_registry/core_addon_management.php',
+        'sources/upgrade.php', 'data/upgrader2.php', 'sources/version.php',
+        'lang/EN/addons.ini', 'lang/EN/upgrade.ini');
+    $counts = array_fill_keys(array_merge($protected, array($version_path)), 0);
+    foreach ($directory as $entry) {
+        $path = $entry['path'];
+        if (in_array($path, $paths, true)) {
+            return false;
+        }
+        if (isset($counts[$path])) {
+            $counts[$path]++;
+        }
+    }
+    foreach ($counts as $count) {
+        if ($count !== 1) {
+            return false;
+        }
+    }
+    foreach ($protected as $path) {
+        $incoming = tar_get_file($archive, $path);
+        if (!is_readable($base . '/' . $path) || $incoming['data'] !== file_get_contents($base . '/' . $path)) {
+            return false;
+        }
+    }
+
+    $version = tar_get_file($archive, $version_path);
+    if (!function_exists('extended_distribution_version') || !function_exists('extended_distribution_id')
+        || extended_distribution_id() !== 'composrcms-v10-extended') {
+        return false;
+    }
+    $current = extended_distribution_version();
+    $format = '#^[0-9]{4}\.(0[1-9]|1[0-2])\.[1-9][0-9]*(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?$#D';
+    if (!is_string($current) || !preg_match($format, $current) || version_compare($current, '2026.12.1-alpha.42', '<')) {
+        return false;
+    }
+    $parts = explode("'" . $current . "'", file_get_contents($base . '/' . $version_path));
+    if (count($parts) !== 2 || !preg_match('#\A' . preg_quote($parts[0], '#') . "'([^']+)'" . preg_quote($parts[1], '#') . '\z#', $version['data'], $matches)) {
+        return false;
+    }
+    return preg_match($format, $matches[1]) && version_compare($matches[1], $current, '>=');
+}
+
+/**
  * The upgrader.php script handler.
  */
 function upgrade_script()
@@ -312,6 +386,11 @@ function upgrade_script()
                     $upgrade_resource = tar_open($temp_path, 'rb');
                     //tar_extract_to_folder($upgrade_resource, '', true);
                     $directory = tar_get_directory($upgrade_resource); // Uses up to around 5MB of RAM
+
+                    if (!up_spreadsheet_package_allowed($upgrade_resource, $directory)) {
+                        tar_close($upgrade_resource);
+                        warn_exit(do_lang_tempcode('FU_SPREADSHEET_PROTECTION'));
+                    }
 
                     // Hopefully $popup_simple_extract will be true (i.e. suEXEC mode), as it is safer
                     $popup_simple_extract = (_ftp_info() === false);
