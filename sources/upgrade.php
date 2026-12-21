@@ -22,7 +22,7 @@
  * Private pilot only. Do not run incoming PHP to discover capabilities.
  * Pin the reviewed implementation until a replacement can be rehearsed.
  */
-function up_spreadsheet_package_allowed(&$archive, $directory)
+function up_spreadsheet_package_allowed(&$archive, $directory, &$pilot_present)
 {
     $base = get_file_base();
     $journal = dirname($base) . '/sheet72-private/extract-' . hash('sha256', $base) . '.json';
@@ -48,6 +48,7 @@ function up_spreadsheet_package_allowed(&$archive, $directory)
         return true;
     }
 
+    $pilot_present = true;
     $version_path = 'sources_custom/extended_version.php';
     $protected = array('sources/addons2.php', 'sources/spreadsheet_extraction.php',
         'sources/hooks/systems/addon_registry/core_addon_management.php',
@@ -139,6 +140,18 @@ function upgrade_script()
             }
 
             $show_more_link = true;
+
+            $sheet_guard = null;
+            if (in_array($type, array('_file_upgrade', 'db_upgrade'), true)
+                && (is_dir(dirname(get_file_base()) . '/sheet72-private') || file_exists(get_file_base() . '/data_custom/sheet72-maintenance.tmp'))) {
+                require_once get_file_base() . '/sources/spreadsheet_extraction.php';
+                $sheet_guard = new \Extended\Spreadsheet72\Maintenance(get_file_base());
+                if ($type === '_file_upgrade') {
+                    $sheet_guard->requireIdle();
+                } else {
+                    $sheet_guard->database();
+                }
+            }
 
             switch ($type) {
                 case 'misc': // LEGACY
@@ -387,13 +400,21 @@ function upgrade_script()
                     //tar_extract_to_folder($upgrade_resource, '', true);
                     $directory = tar_get_directory($upgrade_resource); // Uses up to around 5MB of RAM
 
-                    if (!up_spreadsheet_package_allowed($upgrade_resource, $directory)) {
+                    $pilot_present = false;
+                    if (!up_spreadsheet_package_allowed($upgrade_resource, $directory, $pilot_present)) {
                         tar_close($upgrade_resource);
                         warn_exit(do_lang_tempcode('FU_SPREADSHEET_PROTECTION'));
                     }
 
                     // Hopefully $popup_simple_extract will be true (i.e. suEXEC mode), as it is safer
                     $popup_simple_extract = (_ftp_info() === false);
+                    if ($pilot_present && !$dry_run) {
+                        if ($sheet_guard === null || !$popup_simple_extract || get_custom_file_base() !== get_file_base()) {
+                            tar_close($upgrade_resource);
+                            warn_exit(do_lang_tempcode('FU_SPREADSHEET_PROTECTION'));
+                        }
+                        $sheet_guard->start();
+                    }
                     if (!$dry_run && post_param_integer('close_site_before_upgrade', 0) == 1 && !up_site_is_closed()) {
                         up_close_site_for_upgrade();
                     }
@@ -742,6 +763,9 @@ function upgrade_script()
                             }
                             require_code('files');
                             $tmp_data_path = get_custom_file_base() . '/data_custom/upgrader.tmp';
+                            if ($pilot_present) {
+                                $data['sheet72_guarded'] = true;
+                            }
                             cms_file_put_contents_safe($tmp_data_path, serialize($data));
                             global $SITE_INFO;
                             if (isset($GLOBALS['SITE_INFO']['admin_password'])) { // LEGACY
@@ -750,6 +774,9 @@ function upgrade_script()
                             }
 
                             $extract_url = get_base_url() . '/data/upgrader2.php?hashed_password=' . urlencode($SITE_INFO['master_password']) . '&tmp_path=' . urlencode($temp_path) . '&file_offset=0&tmp_data_path=' . urlencode($tmp_data_path) . '&done=' . urlencode(do_lang('DONE'));
+                            if ($pilot_present) {
+                                $extract_url .= '&sheet72_run=' . $sheet_guard->staged();
+                            }
                             echo '<p>' . do_lang('FU_EXTRACTING_WINDOW', integer_format(count($data['todo']))) . '</p>';
                             echo '<iframe frameBorder="0" style="width: 100%; height: 400px" src="' . escape_html($extract_url) . '"></iframe>';
                         } else {
@@ -819,6 +846,9 @@ function upgrade_script()
 
                     if ($version_database_cns < $version_files) {
                         echo do_lang('FU_MUST_UPGRADE_CNS', fu_link('upgrader.php?type=cns', do_lang('FU_UPGRADE_CNS')));
+                    }
+                    if ($sheet_guard !== null) {
+                        $sheet_guard->complete();
                     }
                     break;
 

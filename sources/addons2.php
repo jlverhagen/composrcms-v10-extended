@@ -774,11 +774,18 @@ function spreadsheet_change_begin($addon)
     if (!isset(spreadsheet_install_paths()[strtolower($addon)])) {
         return array(null, null);
     }
-    $lock = @fopen(__FILE__, 'rb');
+    $private = is_dir(dirname(get_file_base()) . '/sheet72-private');
+    $lock = @fopen($private ? get_file_base() : __FILE__, 'rb');
     if (($lock === false) || !flock($lock, LOCK_EX | LOCK_NB)) {
         return array(null, 'ADDON_SPREADSHEET_BUSY');
     }
     clearstatcache();
+    foreach (array('sheet72-maintenance.tmp', 'upgrader.cms.tmp', 'upgrader.tmp') as $name) {
+        $stage = get_file_base() . '/data_custom/' . $name;
+        if (file_exists($stage) || is_link($stage)) {
+            return array(null, 'ADDON_SPREADSHEET_BUSY');
+        }
+    }
     if (strtolower($addon) === 'sheet72_pack' || is_dir(dirname(get_file_base()) . '/sheet72-private')) {
         try {
             $helper = get_file_base() . '/sources/spreadsheet_extraction.php';

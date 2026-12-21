@@ -16,6 +16,7 @@ VERSION = 'sources_custom/extended_version.php'
 INDEX = 'data/files.bin'
 OVERLAY = (
     'sources/upgrade.php',
+    'data/upgrader2.php',
     'sources/addons2.php',
     HELPER,
     'sources/hooks/systems/addon_registry/core_addon_management.php',

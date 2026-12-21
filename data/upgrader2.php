@@ -87,6 +87,13 @@ if (!upgrader2_check_master_password($hashed_password)) {
     exit('Access Denied');
 }
 
+$sheet_guard = null;
+if (isset($_GET['sheet72_run']) || file_exists($FILE_BASE . '/data_custom/sheet72-maintenance.tmp')) {
+    require_once $FILE_BASE . '/sources/spreadsheet_extraction.php';
+    $sheet_guard = new \Extended\Spreadsheet72\Maintenance($FILE_BASE);
+    $sheet_guard->claim($_GET['sheet72_run'] ?? '', $_GET['file_offset'] ?? '', $_GET['tmp_data_path'] ?? '');
+}
+
 // Open TAR file
 $tmp_path = $_GET['tmp_path'];
 if (!file_exists($tmp_path)) {
@@ -111,6 +118,9 @@ if (!file_exists($tmp_data_path)) {
     exit('2nd temp file has disappeared (' . $tmp_data_path . ')');
 }
 $data = unserialize(file_get_contents($tmp_data_path));
+if (!empty($data['sheet72_guarded']) !== ($sheet_guard !== null)) {
+    exit('Spreadsheet maintenance requires restore');
+}
 asort($data);
 
 // Work out what we're doing
@@ -153,6 +163,10 @@ $must_do_last = array(
 foreach ($todo as $i => $_target_file) {
     list($target_file, , $offset, $length,) = $_target_file;
 
+    // Preflight pinned these files byte for byte. Never truncate the active guard.
+    if ($sheet_guard !== null && in_array($target_file, array('sources/addons2.php', 'sources/upgrade.php', 'data/upgrader2.php', 'sources/spreadsheet_extraction.php'), true)) {
+        continue;
+    }
     if (in_array($target_file, $must_do_last)) {
         if ($file_offset + $per_cycle < count($todo)) {
             continue; // Only extract on last step, to avoid possible transitory bugs between versions of this file (this is the file running and refreshing now, i.e this file!)
@@ -200,9 +214,15 @@ foreach ($todo as $i => $target_file) {
 echo '</ol>';
 if ($next_offset_url == '') {
     echo '<p><strong>' . htmlentities($_GET['done']) . '!</strong></p>';
-    unlink($tmp_path);
-    unlink($tmp_data_path);
+    $removed_archive = unlink($tmp_path);
+    $removed_plan = unlink($tmp_data_path);
+    if ($sheet_guard !== null && $removed_archive && $removed_plan) {
+        $sheet_guard->advance(0);
+    }
 } else {
+    if ($sheet_guard !== null) {
+        $sheet_guard->advance($file_offset + $per_cycle);
+    }
     echo '<p><img alt="" src="../themes/default/images/loading.gif" /></p>';
 }
 echo '<script>// <![CDATA[

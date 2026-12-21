@@ -168,3 +168,114 @@ final class Extraction
         return true;
     }
 }
+
+/** Private local upgrades only. A request lock cannot cover iframe redirects. */
+final class Maintenance
+{
+    private $lock;
+    private string $marker;
+    private string $data;
+    private string $state;
+    private string $id;
+    private string $digest;
+
+    public function __construct(string $base)
+    {
+        // Directory identity survives replacement of the installed PHP files.
+        $this->lock = @fopen($base, 'rb');
+        if (!$this->lock || !flock($this->lock, LOCK_EX | LOCK_NB)) {
+            exit('Spreadsheet maintenance busy');
+        }
+        clearstatcache();
+        $this->data = $base . '/data_custom/';
+        $this->marker = $this->data . 'sheet72-maintenance.tmp';
+        if (is_link($this->marker)) {
+            exit('Spreadsheet maintenance requires restore');
+        }
+        $this->state = 'idle';
+        if (file_exists($this->marker)) {
+            $state = @file_get_contents($this->marker);
+            if (!$state || $state === 'idle') {
+                exit('Spreadsheet maintenance requires restore');
+            }
+            $this->state = $state;
+        }
+    }
+
+    private function transition(string $expected, string $next): void
+    {
+        if ($this->state !== $expected || file_put_contents($this->marker, $next) !== strlen($next)) {
+            exit('Spreadsheet maintenance busy or interrupted');
+        }
+        $this->state = $next;
+    }
+
+    public function requireIdle(): void
+    {
+        if ($this->state !== 'idle' || file_exists($this->data . 'upgrader.cms.tmp') || file_exists($this->data . 'upgrader.tmp')) {
+            exit('Spreadsheet maintenance busy or interrupted');
+        }
+    }
+
+    public function start(): void
+    {
+        $this->transition('idle', 'preparing');
+    }
+
+    private function fingerprint(): string
+    {
+        $result = '';
+        foreach (['upgrader.cms.tmp', 'upgrader.tmp'] as $name) {
+            $path = $this->data . $name;
+            if (is_link($path) || !is_file($path) || !($hash = hash_file('sha256', $path))) {
+                exit('Spreadsheet maintenance requires restore');
+            }
+            $result .= ':' . $hash;
+        }
+        return $result;
+    }
+
+    public function staged(): string
+    {
+        $id = bin2hex(random_bytes(16));
+        $this->transition('preparing', $id . ':0' . $this->fingerprint());
+        return $id;
+    }
+
+    public function claim(string $id, string $offset, string $plan): void
+    {
+        if (!preg_match('/^[a-f0-9]{32}$/D', $id) || !ctype_digit($offset) || $plan !== $this->data . 'upgrader.tmp') {
+            exit('Spreadsheet maintenance invalid continuation');
+        }
+        if ($this->state === 'database') {
+            exit('Spreadsheet maintenance extraction complete. Continue with the database upgrade.');
+        }
+        if ($this->state === 'idle') {
+            exit('Spreadsheet maintenance continuation expired');
+        }
+        $this->id = $id;
+        $this->digest = $this->fingerprint();
+        $this->transition($id . ':' . $offset . $this->digest, 'extracting');
+    }
+
+    public function advance(int $step): void
+    {
+        $this->transition('extracting', ($step === 0) ? 'database' : $this->id . ':' . $step . $this->digest);
+    }
+
+    public function database(): void
+    {
+        if ($this->state === 'idle') {
+            $this->requireIdle();
+            return;
+        }
+        $this->transition('database', 'migrating');
+    }
+
+    public function complete(): void
+    {
+        if ($this->state === 'migrating' && !unlink($this->marker)) {
+            exit('Spreadsheet maintenance requires restore');
+        }
+    }
+}
