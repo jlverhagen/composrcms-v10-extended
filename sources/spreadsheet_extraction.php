@@ -212,8 +212,18 @@ final class Maintenance
 
     public function requireIdle(): void
     {
-        if ($this->state !== 'idle' || file_exists($this->data . 'upgrader.cms.tmp') || file_exists($this->data . 'upgrader.tmp')) {
+        $this->requireUnstaged();
+        if ($this->state !== 'idle') {
             exit('Spreadsheet maintenance busy or interrupted');
+        }
+    }
+
+    private function requireUnstaged(): void
+    {
+        foreach (['upgrader.cms.tmp', 'upgrader.tmp'] as $name) {
+            if (file_exists($this->data . $name) || is_link($this->data . $name)) {
+                exit('Spreadsheet maintenance busy or interrupted');
+            }
         }
     }
 
@@ -265,11 +275,9 @@ final class Maintenance
 
     public function database(): void
     {
-        if ($this->state === 'idle') {
-            $this->requireIdle();
-            return;
-        }
-        $this->transition('database', 'migrating');
+        // Standalone database requests can also leave partial MyISAM writes.
+        $this->requireUnstaged();
+        $this->transition($this->state === 'idle' ? 'idle' : 'database', 'migrating');
     }
 
     public function complete(): void

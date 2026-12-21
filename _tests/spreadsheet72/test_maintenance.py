@@ -97,6 +97,65 @@ class MaintenanceTest(unittest.TestCase):
         self.denied('$guard->database();')
         self.denied('$guard->requireIdle();')
 
+    def test_scheduler_lock_and_artifacts(self):
+        # Substitute only the SAPI check in a disposable copy. Stub the task
+        # and verify it cannot take an exclusive lock during dispatch.
+        source = Path(__file__).with_name('cron_sheet72.php').read_text()
+        self.assertEqual(source.count("'fpm-fcgi'"), 1)
+        hook = self.site / 'cron.php'
+        hook.write_text(source.replace("'fpm-fcgi'", "'cli'"))
+        stub = """
+            putenv('SHEET72=test');
+            function get_file_base() { return getcwd(); }
+            function require_code($name) { echo 'load '; }
+            class Hook_task_sheet72 {
+                public static function expire() {
+                    $fd = fopen(getcwd(), 'rb');
+                    echo flock($fd, LOCK_EX | LOCK_NB) ? 'unlocked' : 'held';
+                }
+            }
+            require 'cron.php';
+            (new Hook_cron_sheet72())->run();
+        """
+
+        def tick():
+            return subprocess.check_output(
+                [PHP, '-r', stub], cwd=self.site, text=True, timeout=10,
+            )
+
+        fd = os.open(self.site, os.O_RDONLY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            self.assertEqual(tick(), '')
+        finally:
+            os.close(fd)
+        for path in (self.marker, self.archive, self.plan):
+            path.touch()
+            self.assertEqual(tick(), '')
+            path.unlink()
+            path.symlink_to('missing')
+            self.assertEqual(tick(), '')
+            path.unlink()
+        self.assertEqual(tick(), 'load held')
+
+    def test_standalone_database(self):
+        self.php('$guard->database(); $guard->complete();')
+        self.assertFalse(self.marker.exists())
+        self.php('$guard->database();')
+        self.assertEqual(self.marker.read_text(), 'migrating')
+        self.denied('$guard->database();')
+        self.denied('$guard->requireIdle();')
+
+    def test_pending_stage_blocks_database(self):
+        self.marker.write_text('database')
+        for path in (self.archive, self.plan):
+            path.write_bytes(b'pending')
+            self.denied('$guard->database();')
+            path.unlink()
+            path.symlink_to('missing')
+            self.denied('$guard->database();')
+            path.unlink()
+
     def test_incomplete_markers(self):
         for state in ('', 'idle', 'preparing', 'damaged'):
             self.marker.write_text(state)
