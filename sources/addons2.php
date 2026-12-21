@@ -721,6 +721,36 @@ function addon_install_exclusion($addon, $info)
 }
 
 /**
+ * Serialize both package names, including uninstall before its first lookup.
+ * Recovery ends the request so no cached hook or module is reused.
+ *
+ * @param  string $addon Addon name
+ * @return array Lock handle and optional refusal language key
+ */
+function spreadsheet_change_begin($addon)
+{
+    if (!isset(spreadsheet_install_paths()[strtolower($addon)])) {
+        return array(null, null);
+    }
+    $lock = @fopen(__FILE__, 'rb');
+    if (($lock === false) || !flock($lock, LOCK_EX | LOCK_NB)) {
+        return array(null, 'ADDON_SPREADSHEET_BUSY');
+    }
+    clearstatcache();
+    if (strtolower($addon) === 'sheet72_pack' || is_dir(dirname(get_file_base()) . '/sheet72-private')) {
+        require_once get_file_base() . '/sources/spreadsheet_extraction.php';
+        try {
+            if (\Extended\Spreadsheet72\Extraction::recover()) {
+                return array(null, 'ADDON_SPREADSHEET_RESTORED');
+            }
+        } catch (\Throwable $error) {
+            return array(null, 'ADDON_SPREADSHEET_REVIEW');
+        }
+    }
+    return array($lock, null);
+}
+
+/**
  * Install an addon.
  *
  * @param  string $file Name of the addon TAR file
@@ -749,17 +779,12 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
 
     $addon = $info['name'];
 
-    // Both orders must lock the same stable inode before inspecting the site.
-    // Keep the local handle through registration and cache invalidation. PHP
-    // closes it on return, exception or request shutdown, including warn_exit.
-    if (isset(spreadsheet_install_paths()[strtolower($addon)])) {
-        $spreadsheet_lock = @fopen(__FILE__, 'rb');
-        if (($spreadsheet_lock === false) || !flock($spreadsheet_lock, LOCK_EX | LOCK_NB)) {
-            tar_close($tar);
-            require_lang('addons');
-            warn_exit(do_lang_tempcode('ADDON_SPREADSHEET_BUSY'));
-        }
-        clearstatcache();
+    // Keep the handle through registration, cache invalidation and logging.
+    list($spreadsheet_lock, $refusal) = spreadsheet_change_begin($addon);
+    if ($refusal !== null) {
+        tar_close($tar);
+        require_lang('addons');
+        warn_exit(do_lang_tempcode($refusal));
     }
 
     $conflict = addon_install_exclusion($addon, $info);
@@ -791,7 +816,19 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     // Extract files
     $directory = tar_get_directory($tar);
     if ($do_files) {
-        tar_extract_to_folder($tar, '', true, $files, true);
+        if (strtolower($addon) === 'sheet72_pack') {
+            try {
+                \Extended\Spreadsheet72\Extraction::extract($tar, $directory, $files);
+            } catch (\Throwable $error) {
+                tar_close($tar);
+                site_maintenance_lock_disengage();
+                fclose($spreadsheet_lock);
+                require_lang('addons');
+                warn_exit(do_lang_tempcode('ADDON_SPREADSHEET_REVIEW'));
+            }
+        } else {
+            tar_extract_to_folder($tar, '', true, $files, true);
+        }
     }
 
     // Install new zones
@@ -980,6 +1017,11 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
  */
 function uninstall_addon($addon, $clear_caches = true)
 {
+    list($spreadsheet_lock, $refusal) = spreadsheet_change_begin($addon);
+    if ($refusal !== null) {
+        require_lang('addons');
+        warn_exit(do_lang_tempcode($refusal));
+    }
     $addon_info = read_addon_info($addon);
 
     site_maintenance_lock_engage();
