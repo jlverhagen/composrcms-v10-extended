@@ -133,6 +133,66 @@ final class ExtendedAddonPolicy
         ),
     );
 
+    public const RECEIPT = 'member_xlsx_export_schema';
+
+    // Bind completed registration to the physical and CMS schema, never to
+    // changing statistics (index cardinality, next id) or exported data.
+    public static function schemaReceipt($db): ?string
+    {
+        $shape = [2, $db->get_table_prefix()];
+        foreach (['grants', 'jobs'] as $suffix) {
+            $table = self::PACKAGE . '_' . $suffix;
+            if (!$db->table_exists($table, true)) {
+                return null;
+            }
+            $full = $db->get_table_prefix() . $table;
+            $engine = $db->query_value_if_there("SELECT ENGINE FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='" . db_escape_string($full) . "'");
+            if ($engine === null) {
+                return null;
+            }
+            $columns = [];
+            foreach ($db->query('SHOW FULL COLUMNS FROM ' . $full) as $row) {
+                $columns[] = [$row['Field'], $row['Type'], $row['Null'], $row['Default'], $row['Extra'], $row['Collation']];
+            }
+            $keys = [];
+            foreach ($db->query('SHOW INDEX FROM ' . $full) as $row) {
+                $keys[] = [$row['Key_name'], $row['Seq_in_index'], $row['Column_name'], $row['Non_unique'],
+                    $row['Sub_part'], $row['Index_type'], $row['Collation']];
+            }
+            sort($keys);
+            $shape[] = [$engine, $columns, $keys,
+                $db->query_select('db_meta', ['m_name', 'm_type'], ['m_table' => $table], ' ORDER BY m_name'),
+                $db->query_select('db_meta_indices', ['i_name', 'i_fields'], ['i_table' => $table], ' ORDER BY i_name')];
+        }
+        return '2:' . hash('sha256', serialize($shape));
+    }
+
+    // Check before extraction and again under the module migration lock.
+    public static function canInstallData($db): bool
+    {
+        $name = self::PACKAGE;
+        if ($db->query_select('task_queue', ['id'], ['t_hook' => $name], '', 1)
+            || $db->query_select('values', ['the_name'], null,
+                "WHERE the_name IN ('member_xlsx_export_migration','member_xlsx_export_bridge') OR LEFT(the_name,26)='member_xlsx_export_review_'", 1)) {
+            return false;
+        }
+        $receipt = $db->query_select_value_if_there('values', 'the_value', ['the_name' => self::RECEIPT]);
+        if ($receipt === null) {
+            foreach ([$name . '_grants', $name . '_jobs'] as $table) {
+                if ($db->table_exists($table, true)
+                    || $db->query_select('db_meta', ['m_name'], ['m_table' => $table], '', 1)
+                    || $db->query_select('db_meta_indices', ['i_name'], ['i_table' => $table], '', 1)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return $receipt === self::schemaReceipt($db)
+            && !$db->query_select($name . '_grants', ['owner_id'], null, 'WHERE enabled<>0', 1)
+            && !$db->query_select($name . '_jobs', ['id'], null,
+                "WHERE LENGTH(job_payload)<>0 OR BINARY job_state NOT IN ('expired','failed','too_large','denied','cancelled')", 1);
+    }
+
     public static function accepts(array $entries, ?array $selection, string $archive, string $version): bool
     {
         $expected = self::payload();
@@ -157,7 +217,10 @@ final class ExtendedAddonPolicy
         if ($installed && version_compare((string)$previous, $version, '>')) {
             return false;
         }
-        if (!$installed && $db->query_select('addons_files', ['id'], ['addon_name' => self::PACKAGE], '', 1)) {
+        if (!$installed && (!self::canInstallData($db)
+            || $db->query_select('modules', ['module_version'], ['module_the_name' => self::MODULE], '', 1)
+            || $db->query_select('addons_dependencies', ['addon_name'], ['addon_name' => self::PACKAGE], '', 1)
+            || $db->query_select('addons_files', ['id'], ['addon_name' => self::PACKAGE], '', 1))) {
             return false;
         }
         foreach ($expected as $path) {

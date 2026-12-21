@@ -95,6 +95,15 @@ final class Recovery
             self::ensure(in_array([$from, $to], [[0,1], [0,2], [1,2]], true));
             $plan = $from . '-' . $to;
             $pending = self::marker($db, self::MIGRATION);
+            require_once get_file_base() . '/sources/addon_install_policy.php';
+            $retained = !$from && self::marker($db, \ExtendedAddonPolicy::RECEIPT) !== null;
+            if (!$from && $pending === null) {
+                self::ensure(\ExtendedAddonPolicy::canInstallData($db));
+            }
+            if ($retained) {
+                self::ensure($to === 2 && $pending === null);
+                return 'complete'; // No DDL or repair on retained history.
+            }
             if ($pending === null) {
                 foreach ($from ? [self::JOBS] : [self::GRANTS, self::JOBS] as $table) {
                     self::ensure(!$db->table_exists($table, true)
@@ -145,6 +154,20 @@ final class Recovery
             $registered = array_column($db->query_select('addons_files', ['filename'], $addon), 'filename');
             sort($registered);
             self::ensure($registered === $paths);
+            if ($version === 2) {
+                require_once get_file_base() . '/sources/addon_install_policy.php';
+                self::table($db, self::GRANTS, ['owner_id' => '*MEMBER', 'enabled' => 'BINARY'], false);
+                self::table($db, self::JOBS, ['id' => '*AUTO', 'owner_id' => 'MEMBER',
+                    'job_state' => 'ID_TEXT', 'job_payload' => 'LONG_TEXT', 'expires_at' => 'TIME'], false);
+                self::index($db, 'owner_jobs', ['owner_id', 'id'], false);
+                self::index($db, 'expiry', ['job_state', 'expires_at'], false);
+                $receipt = \ExtendedAddonPolicy::schemaReceipt($db);
+                $stored = self::marker($db, \ExtendedAddonPolicy::RECEIPT);
+                self::ensure($receipt !== null && ($stored === null || $stored === $receipt));
+                if ($stored === null) {
+                    self::record($db, \ExtendedAddonPolicy::RECEIPT, $receipt);
+                }
+            }
             if ($pending !== null) {
                 self::record($db, self::MIGRATION, null);
             }
@@ -470,7 +493,7 @@ final class Recovery
         }
     }
 
-    private static function index($db, string $name, array $fields): void
+    private static function index($db, string $name, array $fields, bool $create = true): void
     {
         $key = ['i_table' => self::JOBS, 'i_name' => $name];
         $meta = $db->query_select_value_if_there('db_meta_indices', 'i_fields', $key);
@@ -488,6 +511,7 @@ final class Recovery
             return array_values($actual);
         };
         if (!$read()) {
+            self::ensure($create);
             // A metadata-only index makes Core skip CREATE INDEX on retry.
             if ($meta !== null) {
                 $db->query_delete('db_meta_indices', $key + ['i_fields' => $meta]);

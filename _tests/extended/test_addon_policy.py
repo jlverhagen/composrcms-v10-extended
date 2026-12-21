@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 POLICY = 'sources/addon_install_policy.php'
 PHP = os.environ.get('PHP', 'php')
 BOOT = r"""
+function db_escape_string($value) { return $value; }
 function get_file_base() { return getcwd(); }
 function get_custom_file_base() { return getcwd(); }
 function require_code($name) {
@@ -24,13 +25,23 @@ function module_requires_explicit_install() {}
 function tar_get_file(&$archive, $path) { return ['data' => $archive[$path]]; }
 function check_case($ok, $label) { if (!$ok) throw new RuntimeException($label); }
 $GLOBALS['SITE_DB'] = new class {
+    public $retained = false;
+    public $receipt = null;
+    public $blocked = null;
+    public $engine = 'MyISAM';
+    function get_table_prefix() { return 'cms_'; }
+    function query_value_if_there($sql) { return $this->engine; }
+    function query($sql) { return []; }
+    function table_exists($name, $physical) { return $this->retained; }
     public $owner = null;
     public $installedVersion = null;
     public $owners = [];
     function query_select_value_if_there($table, $field) {
+        if ($table === 'values') return $this->receipt;
         return $field === 'addon_version' ? $this->installedVersion : null;
     }
     function query_select($table, $fields, $key) {
+        if ($table === $this->blocked) return [1];
         if (isset($key['filename'])) return $this->owners;
         return $table === 'addons_files' && ($key['addon_name'] ?? '') === $this->owner ? [1] : [];
     }
@@ -56,6 +67,20 @@ touch($files[0]);
 check_case(!ExtendedAddonPolicy::accepts($entries, null, 'sample.tar', '1'), 'unowned');
 unlink($files[0]);
 $db = $GLOBALS['SITE_DB'];
+$db->retained = true;
+check_case(!ExtendedAddonPolicy::accepts($entries, null, 'sample.tar', '1'), 'unmarked tables');
+$db->receipt = ExtendedAddonPolicy::schemaReceipt($db);
+check_case(ExtendedAddonPolicy::accepts($entries, null, 'sample.tar', '1'), 'retained');
+foreach (['task_queue', 'values', $name.'_jobs', $name.'_grants', 'modules', 'addons_dependencies'] as $table) {
+    $db->blocked = $table;
+    check_case(!ExtendedAddonPolicy::accepts($entries, null, 'sample.tar', '1'), 'unresolved '.$table);
+}
+$db->blocked = null;
+$db->engine = 'InnoDB';
+check_case(!ExtendedAddonPolicy::canInstallData($db), 'schema changed');
+$db->retained = false;
+check_case(!ExtendedAddonPolicy::canInstallData($db), 'missing tables');
+$db->receipt = null;
 $db->owners = [['addon_name'=>'other']];
 check_case(!ExtendedAddonPolicy::accepts($entries, null, 'sample.tar', '1'), 'other owner');
 $db->owners = [['addon_name'=>$name]];
