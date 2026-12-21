@@ -18,6 +18,135 @@
  * @package    core_upgrader
  */
 
+if (is_readable(get_file_base() . '/sources/addon_install_policy.php')) {
+    require_once get_file_base() . '/sources/addon_install_policy.php';
+}
+
+// An incomplete update must not strand a site without managed state.
+function up_requires_addon_policy()
+{
+    $base = get_file_base();
+    $key = array('addon_name' => 'member_xlsx_export');
+    return is_dir(dirname($base) . '/extended-addon-private')
+        || file_exists($base . '/data_custom/extended-addon-maintenance.tmp')
+        || file_exists(get_custom_file_base() . '/sources_custom/hooks/systems/addon_registry/member_xlsx_export.php')
+        || $GLOBALS['SITE_DB']->query_select('addons', array('addon_name'), $key, '', 1)
+        || $GLOBALS['SITE_DB']->query_select('addons_files', array('id'), $key, '', 1);
+}
+
+/**
+ * Do not run incoming PHP to discover capabilities.
+ * Only the running extraction protocol must stay byte-identical during paging.
+ */
+function up_managed_package_allowed(&$archive, $directory, &$managed_present)
+{
+    if (!class_exists('ExtendedAddonPolicy', false)) {
+        return !up_requires_addon_policy();
+    }
+    $base = get_file_base();
+    $journal = dirname($base) . '/' . ExtendedAddonPolicy::PRIVATE_DIR . '/extract-' . hash('sha256', $base) . '.json';
+    if (file_exists($journal) || is_link($journal)) {
+        return false;
+    }
+
+    $key = array('addon_name' => ExtendedAddonPolicy::PACKAGE);
+    $present = $GLOBALS['SITE_DB']->query_select('addons', array('addon_name'), $key, '', 1)
+        || $GLOBALS['SITE_DB']->query_select('addons_files', array('id'), $key, '', 1);
+    $paths = ExtendedAddonPolicy::payload();
+    foreach (array_unique(array($base, get_custom_file_base())) as $root) {
+        foreach ($paths as $path) {
+            if (file_exists($root . '/' . $path) || is_link($root . '/' . $path)) {
+                $present = true;
+            }
+        }
+    }
+    if (!$present) {
+        return true;
+    }
+
+    $managed_present = true;
+    $version_path = 'sources_custom/extended_version.php';
+    $protected = array('sources/zones.php', 'sources/addons2.php', 'sources/addon_extraction.php', 'sources/addon_install_policy.php',
+        'sources/hooks/systems/addon_registry/core_addon_management.php',
+        'sources/upgrade.php', 'data/upgrader2.php', 'sources/version.php',
+        'lang/EN/addons.ini', 'lang/EN/upgrade.ini');
+    $protected = array_merge($protected, ExtendedAddonPolicy::CORE_FILES);
+    $counts = array_fill_keys(array_merge($protected, array($version_path)), 0);
+    foreach ($directory as $entry) {
+        $path = $entry['path'];
+        if (in_array($path, $paths, true) || $path === 'sources_custom/hooks/systems/tasks/download_member_csv.php'
+            || str_starts_with($path, 'sources_custom/spout/') || in_array($path, ExtendedAddonPolicy::PATHS['excel_support'], true)
+            || preg_match('#(^|/)(sheet72_pack|excel_support)([._/]|$)#i', $path)) {
+            return false;
+        }
+        if (isset($counts[$path])) {
+            $counts[$path]++;
+        }
+    }
+    foreach ($counts as $count) {
+        if ($count !== 1) {
+            return false;
+        }
+    }
+    foreach (array('sources/addon_extraction.php', 'data/upgrader2.php') as $path) {
+        $incoming = tar_get_file($archive, $path);
+        if (!is_readable($base . '/' . $path) || $incoming['data'] !== file_get_contents($base . '/' . $path)) {
+            return false;
+        }
+    }
+
+    if (!function_exists('token_get_all')) {
+        return false;
+    }
+    // The installed policy authorises tested targets. Read declarations as
+    // data only. The normal Core release verification still applies.
+    foreach (array(
+        'sources/addon_install_policy.php' => 'public const API = 1;',
+        'sources/hooks/systems/tasks/download_member_csv.php' => 'public const STREAM_API = 1;',
+        'sources/zones.php' => 'function module_requires_explicit_install(',
+        'sources/addons2.php' => 'function managed_addon_change_begin(',
+        'sources/upgrade.php' => 'function up_managed_package_allowed(',
+    ) as $path => $declaration) {
+        $incoming = tar_get_file($archive, $path);
+        try {
+            $tokens = token_get_all($incoming['data'], TOKEN_PARSE);
+        } catch (Throwable $error) {
+            return false;
+        }
+        $code = '';
+        foreach ($tokens as $token) {
+            if (is_array($token)) {
+                if (in_array($token[0], array(T_COMMENT, T_DOC_COMMENT, T_CONSTANT_ENCAPSED_STRING, T_ENCAPSED_AND_WHITESPACE, T_INLINE_HTML), true)) {
+                    $code .= ' ';
+                    continue;
+                }
+                $token = $token[1];
+            }
+            $code .= $token;
+        }
+        if (substr_count($code, $declaration) !== 1) {
+            return false;
+        }
+    }
+
+    $version = tar_get_file($archive, $version_path);
+    if (!function_exists('extended_distribution_version') || !function_exists('extended_distribution_id')
+        || extended_distribution_id() !== 'composrcms-v10-extended') {
+        return false;
+    }
+    $current = extended_distribution_version();
+    $format = '#^[0-9]{4}\.(0[1-9]|1[0-2])\.[1-9][0-9]*(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?$#D';
+    if (!is_string($current) || !preg_match($format, $current) || version_compare($current, ExtendedAddonPolicy::LAST_UNSUPPORTED, '<=')) {
+        return false;
+    }
+    $parts = explode("'" . $current . "'", file_get_contents($base . '/' . $version_path));
+    if (count($parts) !== 2 || !preg_match('#\A' . preg_quote($parts[0], '#') . "'([^']+)'" . preg_quote($parts[1], '#') . '\z#', $version['data'], $matches)) {
+        return false;
+    }
+    return preg_match($format, $matches[1]) && in_array($matches[1], ExtendedAddonPolicy::CORE_VERSIONS, true)
+        && version_compare($matches[1], $current, '>=');
+}
+
 /**
  * The upgrader.php script handler.
  */
@@ -65,6 +194,25 @@ function upgrade_script()
             }
 
             $show_more_link = true;
+
+            if (in_array($type, array('_file_upgrade', 'db_upgrade'), true) && !class_exists('ExtendedAddonPolicy', false) && up_requires_addon_policy()) {
+                warn_exit(do_lang_tempcode('FU_MANAGED_ADDON_PROTECTION'));
+            }
+            $addon_guard = null;
+            if (in_array($type, array('_file_upgrade', 'db_upgrade'), true)
+                && class_exists('ExtendedAddonPolicy', false)
+                && (is_dir(dirname(get_file_base()) . '/' . ExtendedAddonPolicy::PRIVATE_DIR) || file_exists(get_file_base() . '/data_custom/' . ExtendedAddonPolicy::MARKER))) {
+                if (!is_readable(get_file_base() . '/sources/addon_extraction.php')) {
+                    warn_exit(do_lang_tempcode('FU_MANAGED_ADDON_PROTECTION'));
+                }
+                require_once get_file_base() . '/sources/addon_extraction.php';
+                $addon_guard = new \Extended\AddonInstaller\Maintenance(get_file_base());
+                if ($type === '_file_upgrade') {
+                    $addon_guard->requireIdle();
+                } else {
+                    $addon_guard->database();
+                }
+            }
 
             switch ($type) {
                 case 'misc': // LEGACY
@@ -313,8 +461,21 @@ function upgrade_script()
                     //tar_extract_to_folder($upgrade_resource, '', true);
                     $directory = tar_get_directory($upgrade_resource); // Uses up to around 5MB of RAM
 
+                    $managed_present = false;
+                    if (!up_managed_package_allowed($upgrade_resource, $directory, $managed_present)) {
+                        tar_close($upgrade_resource);
+                        warn_exit(do_lang_tempcode('FU_MANAGED_ADDON_PROTECTION'));
+                    }
+
                     // Hopefully $popup_simple_extract will be true (i.e. suEXEC mode), as it is safer
                     $popup_simple_extract = (_ftp_info() === false);
+                    if ($managed_present && !$dry_run) {
+                        if ($addon_guard === null || !$popup_simple_extract || get_custom_file_base() !== get_file_base()) {
+                            tar_close($upgrade_resource);
+                            warn_exit(do_lang_tempcode('FU_MANAGED_ADDON_PROTECTION'));
+                        }
+                        $addon_guard->start();
+                    }
                     if (!$dry_run && post_param_integer('close_site_before_upgrade', 0) == 1 && !up_site_is_closed()) {
                         up_close_site_for_upgrade();
                     }
@@ -663,6 +824,9 @@ function upgrade_script()
                             }
                             require_code('files');
                             $tmp_data_path = get_custom_file_base() . '/data_custom/upgrader.tmp';
+                            if ($managed_present) {
+                                $data[ExtendedAddonPolicy::GUARDED] = true;
+                            }
                             cms_file_put_contents_safe($tmp_data_path, serialize($data));
                             global $SITE_INFO;
                             if (isset($GLOBALS['SITE_INFO']['admin_password'])) { // LEGACY
@@ -671,6 +835,9 @@ function upgrade_script()
                             }
 
                             $extract_url = get_base_url() . '/data/upgrader2.php?hashed_password=' . urlencode($SITE_INFO['master_password']) . '&tmp_path=' . urlencode($temp_path) . '&file_offset=0&tmp_data_path=' . urlencode($tmp_data_path) . '&done=' . urlencode(do_lang('DONE'));
+                            if ($managed_present) {
+                                $extract_url .= '&' . ExtendedAddonPolicy::RUN . '=' . $addon_guard->staged();
+                            }
                             echo '<p>' . do_lang('FU_EXTRACTING_WINDOW', integer_format(count($data['todo']))) . '</p>';
                             echo '<iframe frameBorder="0" style="width: 100%; height: 400px" src="' . escape_html($extract_url) . '"></iframe>';
                         } else {
@@ -740,6 +907,9 @@ function upgrade_script()
 
                     if ($version_database_cns < $version_files) {
                         echo do_lang('FU_MUST_UPGRADE_CNS', fu_link('upgrader.php?type=cns', do_lang('FU_UPGRADE_CNS')));
+                    }
+                    if ($addon_guard !== null) {
+                        $addon_guard->complete();
                     }
                     break;
 
@@ -2497,6 +2667,10 @@ function fu_rename_zone($zone, $new_zone, $dont_bother_with_main_row = false)
  */
 function upgrade_modules()
 {
+    if (!class_exists('ExtendedAddonPolicy', false) && up_requires_addon_policy()) {
+        require_lang('upgrade');
+        warn_exit(do_lang_tempcode('FU_MANAGED_ADDON_PROTECTION'));
+    }
     $out = '';
 
     require_code('zones2');
@@ -2520,6 +2694,10 @@ function upgrade_modules()
     foreach ($zones as $zone) {
         $modules = find_all_modules($zone);
         foreach ($modules as $module => $type) {
+            // The managed package owns its schema and journal.
+            if (class_exists('ExtendedAddonPolicy', false) && $zone === ExtendedAddonPolicy::ZONE && $module === ExtendedAddonPolicy::MODULE) {
+                continue;
+            }
             $ret = upgrade_module($zone, $module);
             if ($ret == 1) {
                 $out .= '<li>' . do_lang('FU_UPGRADED_MODULE', '<kbd>' . escape_html($module) . '</kbd>') . '</li>';
@@ -2556,6 +2734,10 @@ function upgrade_modules()
     require_code('addons2');
     $addons = find_all_hooks('systems', 'addon_registry');
     foreach ($addons as $addon => $type) {
+        // A soft refresh would replace partial ownership evidence before retry.
+        if (class_exists('ExtendedAddonPolicy', false) && $addon === ExtendedAddonPolicy::PACKAGE) {
+            continue;
+        }
         $ret = upgrade_addon_soft($addon);
         if ($ret == 1) {
             $out .= '<li>' . do_lang('FU_UPGRADED_ADDON', '<kbd>' . escape_html($addon) . '</kbd>') . '</li>';

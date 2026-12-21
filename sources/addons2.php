@@ -18,6 +18,10 @@
  * @package    core_addon_management
  */
 
+if (is_readable(get_file_base() . '/sources/addon_install_policy.php')) {
+    require_once get_file_base() . '/sources/addon_install_policy.php';
+}
+
 /**
  * Standard code module initialisation function.
  *
@@ -104,9 +108,10 @@ function reinstall_addon_soft($addon, $ini_info = null)
 
     $addon_info = read_addon_info($addon, false, null, $ini_info);
 
-    // Prevent installing v11+ addons on a v10 site
+    // Apply the archive compatibility rules.
     require_code('version');
-    if ((!empty($addon_info['min_cms_version'])) && (floatval($addon_info['min_cms_version']) > cms_version_number())) {
+    if (($ini_info !== null && !addon_package_version_supported($ini_info))
+        || ($ini_info === null && !empty($addon_info['min_cms_version']) && floatval($addon_info['min_cms_version']) > cms_version_number())) {
         return;
     }
 
@@ -417,8 +422,8 @@ function find_available_addons($installed_too = true, $gather_mtimes = true, $al
         if (!is_null($info_file)) {
             $info = better_parse_ini_file(null, $info_file['data']);
 
-            // skip over addon TARs meant for v11+ as they cannot be installed on v10
-            if ((!empty($info['min_cms_version'])) && (floatval($info['min_cms_version']) > cms_version_number())) {
+            // Skip incompatible archives, including unsupported private pilots.
+            if (!addon_package_version_supported($info)) {
                 continue;
             }
 
@@ -637,6 +642,160 @@ function create_addon($file, $files, $addon, $incompatibilities, $dependencies, 
 }
 
 /**
+ * Check explicitly exclusive addons before any file or module writes.
+ * Existing advisory incompatibilities retain their historical meaning.
+ *
+ * @param  ID_TEXT $addon Incoming addon name
+ * @param  array $info Parsed archive metadata
+ * @return ?string Conflicting addon (null: none)
+ */
+function addon_install_exclusion($addon, $info)
+{
+    $peers = array();
+    if (!empty($info['requires_absent'])) {
+        $peers = array_map('trim', explode(',', $info['requires_absent']));
+    }
+    $paths = class_exists('ExtendedAddonPolicy', false) ? ExtendedAddonPolicy::PATHS : array();
+    if (isset($paths[strtolower($addon)])) {
+        $peers = array_merge($peers, array_diff(array_keys($paths), array(strtolower($addon))));
+    }
+    // Site policy also protects against an older archive that knows nothing
+    // about its replacement. Never trust registry caches during an install.
+    foreach (($GLOBALS['SITE_INFO']['exclusive_addon_groups'] ?? array()) as $group) {
+        if (in_array($addon, $group, true)) {
+            $peers = array_merge($peers, $group);
+        }
+    }
+    foreach (array_unique($peers) as $peer) {
+        if ($peer === $addon || $peer === '') {
+            continue;
+        }
+        if (preg_match('#^[a-zA-Z0-9_]+$#D', $peer) !== 1) {
+            return $peer;
+        }
+        $registry = '/hooks/systems/addon_registry/' . $peer . '.php';
+        foreach (array_unique(array(get_file_base(), get_custom_file_base())) as $base) {
+            foreach (array('sources', 'sources_custom') as $folder) {
+                $path = $base . '/' . $folder . $registry;
+                if (file_exists($path) || is_link($path)) {
+                    return $peer;
+                }
+            }
+            foreach (($paths[$peer] ?? array()) as $relative) {
+                $path = $base . '/' . $relative;
+                if (file_exists($path) || is_link($path)) {
+                    return $peer . ' (' . $relative . ')';
+                }
+            }
+        }
+        $key = array('addon_name' => $peer);
+        if ($GLOBALS['SITE_DB']->query_select_value_if_there('addons', 'addon_name', $key) !== null
+            || $GLOBALS['SITE_DB']->query_select('addons_files', array('id'), $key, '', 1)) {
+            return $peer;
+        }
+    }
+    return null;
+}
+
+// Keep the fallback independent of an optional or interrupted policy install.
+function addon_reserved_name($name)
+{
+    return in_array(strtolower($name), array('member_xlsx_export', 'excel_support', 'sheet72_pack'), true);
+}
+
+function addon_package_version_supported($info)
+{
+    require_code('version');
+    $minimum = $info['min_cms_version'] ?? '';
+    $name = $info['name'] ?? '';
+    if (isset($info['spreadsheet_install_api'])) {
+        return false;
+    }
+    if (!addon_reserved_name($name)) {
+        return !isset($info['extended_install_api']) && !isset($info['member_csv_stream_api'])
+            && (empty($minimum) || floatval($minimum) <= cms_version_number());
+    }
+    if (!class_exists('ExtendedAddonPolicy', false) || ($info['member_csv_stream_api'] ?? null) !== '1'
+        || ($info['extended_scope'] ?? null) !== 'export' || ($info['finalise_registration'] ?? null) !== '1') {
+        return false;
+    }
+
+    $format = '#^[0-9]{4}\.(0[1-9]|1[0-2])\.[1-9][0-9]*(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?$#D';
+    if ($name !== ExtendedAddonPolicy::PACKAGE || ($info[ExtendedAddonPolicy::API_FIELD] ?? null) !== (string)ExtendedAddonPolicy::API
+        || !is_string($minimum) || !preg_match($format, $minimum)
+        || version_compare($minimum, ExtendedAddonPolicy::LAST_UNSUPPORTED, '<=')
+        || cms_version_number() != 10.0 || cms_version_minor() !== '0.52') {
+        return false;
+    }
+
+    $version = get_file_base() . '/sources_custom/extended_version.php';
+    $helper = get_file_base() . '/sources/addon_extraction.php';
+    if (!is_readable($version) || !is_readable($helper)) {
+        return false;
+    }
+    try {
+        require_code('zones');
+        require_once $version;
+        require_once $helper;
+        $installed = extended_distribution_version();
+        return extended_distribution_id() === 'composrcms-v10-extended'
+            && in_array($installed, ExtendedAddonPolicy::CORE_VERSIONS, true)
+            && is_string($installed) && preg_match($format, $installed)
+            && version_compare($installed, $minimum, '>=')
+            && \Extended\AddonInstaller\Extraction::INSTALL_API === ExtendedAddonPolicy::API
+            && ExtendedAddonPolicy::supported()
+            && function_exists('module_requires_explicit_install')
+            && is_callable(array(\Extended\AddonInstaller\Extraction::class, 'extract'))
+            && is_callable(array(\Extended\AddonInstaller\Extraction::class, 'recover'));
+    } catch (\Throwable $error) {
+        return false;
+    }
+}
+
+/**
+ * Serialize both package names, including uninstall before its first lookup.
+ * Recovery ends the request so no cached hook or module is reused.
+ *
+ * @param  string $addon Addon name
+ * @return array Lock handle and optional refusal language key
+ */
+function managed_addon_change_begin($addon)
+{
+    if (!addon_reserved_name($addon)) {
+        return array(null, null);
+    }
+    if (!class_exists('ExtendedAddonPolicy', false)) {
+        return array(null, 'ADDON_MANAGED_REVIEW');
+    }
+    $lock = @fopen(get_file_base(), 'rb');
+    if (($lock === false) || !flock($lock, LOCK_EX | LOCK_NB)) {
+        return array(null, 'ADDON_MANAGED_BUSY');
+    }
+    clearstatcache();
+    foreach (array(ExtendedAddonPolicy::MARKER, 'upgrader.cms.tmp', 'upgrader.tmp') as $name) {
+        $stage = get_file_base() . '/data_custom/' . $name;
+        if (file_exists($stage) || is_link($stage)) {
+            return array(null, 'ADDON_MANAGED_BUSY');
+        }
+    }
+    if (strtolower($addon) === ExtendedAddonPolicy::PACKAGE || is_dir(dirname(get_file_base()) . '/' . ExtendedAddonPolicy::PRIVATE_DIR)) {
+        try {
+            $helper = get_file_base() . '/sources/addon_extraction.php';
+            if (!is_readable($helper)) {
+                return array(null, 'ADDON_MANAGED_REVIEW');
+            }
+            require_once $helper;
+            if (\Extended\AddonInstaller\Extraction::recover()) {
+                return array(null, 'ADDON_MANAGED_RESTORED');
+            }
+        } catch (\Throwable $error) {
+            return array(null, 'ADDON_MANAGED_REVIEW');
+        }
+    }
+    return array($lock, null);
+}
+
+/**
  * Install an addon.
  *
  * @param  string $file Name of the addon TAR file
@@ -647,8 +806,6 @@ function create_addon($file, $files, $addon, $incompatibilities, $dependencies, 
  */
 function install_addon($file, $files = null, $do_files = true, $do_db = true, $verified_local_path = null)
 {
-    site_maintenance_lock_engage();
-
     $full = $verified_local_path ?? (get_custom_file_base() . '/imports/addons/' . $file);
 
     require_code('zones2');
@@ -667,23 +824,80 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
 
     $addon = $info['name'];
 
-    $was_already_installed = addon_installed($addon, true);
-
-    // Prevent installing v11+ addons on a v10 site
-    require_code('version');
-    if ((!empty($info['min_cms_version'])) && (floatval($info['min_cms_version']) > cms_version_number())) {
+    if (!addon_package_version_supported($info)) {
+        tar_close($tar);
+        require_lang('addons');
+        if (addon_reserved_name($addon)) {
+            warn_exit(do_lang_tempcode('ADDON_MANAGED_UNAVAILABLE'));
+        }
         warn_exit(do_lang_tempcode('ADDON_WARNING_INCOMPATIBILITIES_VERSION', escape_html(cms_version_number()), escape_html($addon)));
     }
 
+    $managed = addon_reserved_name($addon);
+    $directory = tar_get_directory($tar);
+    if (!$managed) {
+        foreach ($directory as $entry) {
+            $path = strtolower(str_replace('\\', '/', $entry['path']));
+            if (preg_match('#(^|/)(admin_)?(member_xlsx_export|sheet72_pack|excel_support)([._/]|$)#', $path)) {
+                tar_close($tar);
+                require_lang('addons');
+                warn_exit(do_lang_tempcode('ADDON_MANAGED_REVIEW'));
+            }
+        }
+    }
+
+    // Keep the handle through registration, cache invalidation and logging.
+    list($addon_change_lock, $refusal) = managed_addon_change_begin($addon);
+    if ($refusal !== null) {
+        tar_close($tar);
+        require_lang('addons');
+        warn_exit(do_lang_tempcode($refusal));
+    }
+
+    if ($managed) {
+        if (!$do_files || !$do_db || !ExtendedAddonPolicy::accepts($directory, $files, $full, $info['version'] ?? '')) {
+            fclose($addon_change_lock);
+            tar_close($tar);
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('ADDON_MANAGED_REVIEW'));
+        }
+        $files = null; // Only a complete, approved selection reaches registration.
+    }
+
+    $conflict = addon_install_exclusion($addon, $info);
+    if ($conflict !== null) {
+        // Rendering a warning may perform slow template image lookups.
+        // This request has made no changes and will never extract anything.
+        if (isset($addon_change_lock)) {
+            fclose($addon_change_lock);
+        }
+        tar_close($tar);
+        require_lang('addons');
+        warn_exit(do_lang_tempcode('ADDON_INSTALL_EXCLUSION', escape_html($addon), escape_html($conflict)));
+    }
+
+    site_maintenance_lock_engage();
+    $was_already_installed = addon_installed($addon, true);
 
     require_code('developer_tools');
     destrictify();
     set_mass_import_mode();
 
     // Extract files
-    $directory = tar_get_directory($tar);
     if ($do_files) {
-        tar_extract_to_folder($tar, '', true, $files, true);
+        if ($managed) {
+            try {
+                \Extended\AddonInstaller\Extraction::extract($tar, $directory, $files);
+            } catch (\Throwable $error) {
+                tar_close($tar);
+                site_maintenance_lock_disengage();
+                fclose($addon_change_lock);
+                require_lang('addons');
+                warn_exit(do_lang_tempcode('ADDON_MANAGED_REVIEW'));
+            }
+        } else {
+            tar_extract_to_folder($tar, '', true, $files, true);
+        }
     }
 
     // Install new zones
@@ -793,7 +1007,29 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
         if (!$was_already_installed) {
             reinstall_addon_soft($addon, $info + array('files' => $_files));
         } else {
-            upgrade_addon_soft($addon);
+            $upgrade_result = upgrade_addon_soft($addon);
+            if (($upgrade_result >= 0) && $do_files) {
+                // Partial upgrades must retain ownership of files outside the selection.
+                $registered = collapse_1d_complexity('filename', $GLOBALS['SITE_DB']->query_select('addons_files', array('filename'), array('addon_name' => $addon)));
+                $added = array_values(array_diff(array_unique($_files), $registered));
+                if (!empty($added)) {
+                    $GLOBALS['SITE_DB']->query_insert('addons_files', array(
+                        'addon_name' => array_fill(0, count($added), $addon),
+                        'filename' => $added,
+                    ));
+                }
+            }
+        }
+    }
+
+    // Opt-in completion check after both module and file registration.
+    // Partial and files-only operations cannot certify a complete install.
+    if ($managed && $do_db && $do_files && is_null($files) && !empty($info['finalise_registration'])) {
+        $registry_name = 'hooks/systems/addon_registry/' . filter_naughty_harsh($addon);
+        if (in_array('sources_custom/' . $registry_name . '.php', $_files, true)) {
+            require_code($registry_name);
+            $registry_hook = object_factory('Hook_addon_registry_' . $addon);
+            $registry_hook->finalise_registration($_files);
         }
     }
 
@@ -850,6 +1086,11 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
  */
 function uninstall_addon($addon, $clear_caches = true)
 {
+    list($addon_change_lock, $refusal) = managed_addon_change_begin($addon);
+    if ($refusal !== null) {
+        require_lang('addons');
+        warn_exit(do_lang_tempcode($refusal));
+    }
     $addon_info = read_addon_info($addon);
 
     site_maintenance_lock_engage();
@@ -869,7 +1110,7 @@ function uninstall_addon($addon, $clear_caches = true)
     foreach ($addon_info['files'] as $filename) {
         if (file_exists(get_file_base() . '/' . $filename)) {
             $test = $GLOBALS['SITE_DB']->query_select_value('addons_files', 'COUNT(*)', array('filename' => $filename));
-            if ($test <= 1) { // Make sure it's not shared with other addons
+            if ($test == 0) { // uninstall_addon_soft already removed this addon's ownership
                 if (substr($filename, 0, 37) == 'sources/hooks/systems/addon_registry/') {
                     $last[] = $filename;
                     continue;
@@ -1124,8 +1365,8 @@ function inform_about_addon_install($file, $also_uninstalling = null, $also_inst
     $warnings = new Tempcode();
     require_code('version');
 
-    // Prevent installing v11+ addons on a v10 site
-    if ((!empty($info['min_cms_version'])) && (floatval($info['min_cms_version']) > cms_version_number())) {
+    // Apply the archive compatibility rules.
+    if (!addon_package_version_supported($info)) {
         if (!$always_return) {
             warn_exit(do_lang_tempcode('ADDON_WARNING_INCOMPATIBILITIES_VERSION', escape_html(cms_version_number()), escape_html($addon)));
         }
