@@ -4,7 +4,7 @@ This directory is a test project. Do not publish its files, register them with t
 
 See the [delivery policy and acceptance results](delivery-policy.md) for sizing, package upgrades and interrupted workers.
 
-See the [reader and import review](reader-review.md) for the private comparison scope and remaining import requirements.
+See the [reader and import review](reader-review.md) and [MyISAM member update experiment](member-import.md) for the private comparison, recovery protocol and remaining import requirements.
 
 ## Legacy package boundary and rollback
 
