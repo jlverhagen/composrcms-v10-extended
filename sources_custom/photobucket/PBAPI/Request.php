@@ -14,6 +14,7 @@
 /**
  * Require OAuth Request Obj
  */
+require_once(dirname(__FILE__).'/Exception.php');
 require_once(dirname(__FILE__).'/../OAuth/Request.php');
 
 /**
@@ -75,7 +76,10 @@ abstract class PBAPI_Request {
      * @static
      * @var string
      */
-    public static $web_login_url = 'http://photobucket.com/apilogin/login';
+    public static $web_login_url = '';
+
+    // Block all built-in strategies before signing or accessing upload files.
+    const DISABLED = 'Legacy Photobucket transport is disabled (Core #94).';
 
     /**
      * current redirect depth tracking 
@@ -171,10 +175,10 @@ abstract class PBAPI_Request {
      * get whole subdomain url
      *
      * @param string $uri uri ending
-     * @return string http://...
+     * @throws PBAPI_Exception Transport disabled
      */
     public function getSubdomainUrl($uri) {
-        return 'http://'.$this->subdomain.'.photobucket.com/' . trim($uri, '/');
+        throw new PBAPI_Exception(self::DISABLED);
     }
     
     /**
@@ -205,10 +209,7 @@ abstract class PBAPI_Request {
      * @return OAuthRequest
      */
     protected function getSignedOAuthRequest($method, $uri, array $params) {
-        $req = OAuth_Request::fromConsumerAndToken($this->oauth_consumer, $this->oauth_token, 
-            $method, 'http://api.photobucket.com/' . trim($uri, '/'), $params);
-        $req->signRequest('HMAC-SHA1', $this->oauth_consumer, $this->oauth_token);
-        return $req;
+        throw new PBAPI_Exception(self::DISABLED);
     }
     
     /**
@@ -220,41 +221,7 @@ abstract class PBAPI_Request {
      * @return string finished request url
      */
     protected function preRequest(&$method, &$uri, array &$params) {
-        //cleanup method
-        $method = strtoupper($method);
-        
-        //cleanup/determine format
-        if ($this->default_format && !array_key_exists('format', $params)) {
-            $params['format'] = $this->default_format;
-        }
-        
-        //block uploadfile from parameters
-        $uploadfile = null;
-        if (!empty($params['uploadfile'])) {
-            $uploadfile = $params['uploadfile'];
-            unset($params['uploadfile']);
-        }
-        
-        //get fullly signed request
-        $req = $this->getSignedOAuthRequest($method, $uri, $params);
-        
-        $url = '';
-        $params = array();
-        
-        //rebuild url and request with uploadfile
-        if ($method != 'POST') {
-            $url = $this->getSubdomainUrl($uri) .'?'. $req->toPostdata(); 
-        } else {
-            $url = $this->getSubDomainUrl($uri);
-            if ($uploadfile) {
-                $req->setParameter('uploadfile', $uploadfile);
-            }
-            $params = $req->getParameters();
-        }
-        
-        $this->request_url = $url;
-        $this->oauth_request = $req;
-        return $url;
+        throw new PBAPI_Exception(self::DISABLED);
     }
     
     /**
@@ -263,17 +230,7 @@ abstract class PBAPI_Request {
      * @param string $extra optional extra parameter to pass along (if you need to store a key without a cookie, for example)
      */
     public function redirectLogin($extra = null) {
-        if (!$this->oauth_token || self::getOAuthTokenType($this->oauth_token) != 'req') {
-            throw new PBAPI_Exception('OAuth Token is not a request token');
-        }
-        $req = $this->oauth_token->getKey();
-        
-        $url = self::$web_login_url . '?oauth_token=' . $req;
-
-        if ($extra) $url .= '&extra='.$extra;
-
-        header('Location: '.$url);
-        exit;
+        throw new PBAPI_Exception(self::DISABLED);
     }
 
     /**#@+
@@ -305,11 +262,7 @@ abstract class PBAPI_Request {
      * @return string
      */
     protected function request($method, $uri, $params = array()) {
-        //do oauth signing, preperation, etc.
-        $url = $this->preRequest($method, $uri, $params);
-
-        //do actual request method
-        return $this->raw_request($method, $url, $params);
+        throw new PBAPI_Exception(self::DISABLED);
     }
 
     /**
