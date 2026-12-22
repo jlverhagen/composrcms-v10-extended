@@ -124,7 +124,7 @@ class Block_main_google_map
             }
         }
 
-        if ($star_entry != '') { // Ensure this entry loads
+        if ($star_entry != '') { // Request the star within the current catalogue and viewer rules
             $entries_to_load[intval($star_entry)] = true;
         }
 
@@ -134,8 +134,9 @@ class Block_main_google_map
             $join = '';
             $extra_select_sql = '';
 
-            // Selecting and Filtering
-            $where .= ' AND (1=1';
+            // Requested IDs may override selection and filters only. Keep catalogue
+            // membership and validation outside the alternatives for every viewer.
+            $where .= ' AND ((1=1';
             if ($map['select'] != '') {
                 if ($map['select'] == '/') {
                     $where .= ' AND (0=1)';
@@ -154,10 +155,11 @@ class Block_main_google_map
             }
             $where .= ')';
             foreach ($entries_to_load as $entry_id => $allow) {
-                if ($allow) {
+                if ($allow && is_int($entry_id) && ($entry_id > 0)) {
                     $where .= ' OR r.id=' . strval($entry_id);
                 }
             }
+            $where .= ')';
 
             // Privacy
             $privacy_join = '';

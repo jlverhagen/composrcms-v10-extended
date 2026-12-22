@@ -46,7 +46,7 @@ foreach(array(false,true) as $privacy){foreach(array('', '/', '7') as $select){f
  dm_check($result['WIDTH']==='640px'&&$result['HEIGHT']==='300px','numeric dimensions');
  dm_check(count($result['DATA'])===($skip?0:1),'numeric coordinates only');
  if(!$skip){$pin=$result['DATA'][0];dm_check($pin['ENTRY_TITLE']==='Fixture café'&&$pin['CC_ID']==='8'&&$pin['_GUID']==='fixture-guid','marker mapping');dm_check($pin['STAR']===($star?'1':'0'),'star flag');$q=$db->queries[0][0];dm_check(strpos($q,'fixture_filter=1')!==false&&((strpos($q,'fixture_privacy=1')!==false)===$privacy),'filter/privacy fragments');}
- if($privacy&&$star){dm_check(strpos($q,' OR r.id=11) AND fixture_privacy=1')!==false,'privacy covers normal and forced selection');}
+ if($privacy&&$star){dm_check(strpos($q,' OR r.id=11)) AND fixture_privacy=1')!==false,'privacy covers normal and forced selection');}
  $before=$db->field_reads;$block->run($p);dm_check($before===$db->field_reads,'field cache');
  ++$cases;
 }}}
@@ -70,4 +70,7 @@ $config=new Hook_config_google_map_key();dm_check($config->get_default()===''&&$
 $modified=init__catalogues2("decache('main_cc_embed');");dm_check(strpos($modified,"decache('main_google_map');")!==false,'catalogue modifier');
 $hook=new Hook_upon_query_google_maps();foreach(array('SELECT main_cc_embed FROM fixture_cache',"DELETE FROM fixture_cache WHERE main_cc_embed=1","DELETE FROM fixture_cache WHERE other=1") as $sql){$hook->run_post(null,$sql,null,null,false,false,null);}
 dm_check($GLOBALS['dm_decached']===array('main_google_map'),'cache hook');
+if (($argv[2] ?? '') === '--marker-sql') {
+    require __DIR__ . '/data-mappr-marker-sql.php';
+}
 echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'block_cases'=>$cases,'payload_files'=>10,'diagnostics'=>array()),JSON_UNESCAPED_SLASHES)."\n";
