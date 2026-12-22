@@ -221,6 +221,46 @@ function option_value_from_field_array($field, $name, $default = '')
 }
 
 /**
+ * Return null for ordinary lists, or distinct string choices for a CSV field.
+ * A malformed CSV declaration must never turn into literal filename options.
+ */
+function csv_list_field_choices($field)
+{
+    $default = $field['cf_default'];
+    if (!preg_match('/^[^|=]+\.csv\s*(?:\||$)/i', $default) || !addon_installed('nested_cpf_csv_lists')) {
+        return null;
+    }
+    require_code('nested_csv');
+    $files = get_nested_csv_structure()['csv_files'];
+    if (function_exists('nested_csv_field_spec')) {
+        $spec = nested_csv_field_spec($field, $files);
+        if ($spec === null) {
+            return array();
+        }
+        $file = $spec['csv_filename'];
+        $heading = $spec['csv_heading'];
+    } else {
+        // An existing third-party installation may still have the old addon.
+        if (strpos($default, '|') !== false) {
+            return null;
+        }
+        $file = $default;
+        $heading = option_value_from_field_array($field, 'csv_heading', '');
+        if ($heading === '') {
+            $heading = $files[$file]['headings'][0] ?? '';
+        }
+    }
+    $choices = array();
+    foreach ($files[$file]['data'] ?? array() as $row) {
+        $value = $row[$heading] ?? '';
+        if ($value !== '') {
+            $choices[$value] = $value;
+        }
+    }
+    return array_values($choices);
+}
+
+/**
  * Parse a field options string into a setting map.
  *
  * @param  string $__options Options string

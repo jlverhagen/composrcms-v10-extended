@@ -82,6 +82,9 @@ class Hook_fields_list_multi
     {
         if ($required !== null) {
             if ((($default == '') && ($required)) || ($default == $field['cf_default'])) {
+                if (csv_list_field_choices($field) !== null) {
+                    return array('long_unescaped', '', 'long');
+                }
                 $default = $field['cf_default'];
                 if ($required) {
                     $default = preg_replace('#^(=.*)?\|#U', '', $default); // Get key of blank option
@@ -114,8 +117,13 @@ class Hook_fields_list_multi
             return '';
         }
 
-        $exploded_inbuilt = ($field['cf_default'] == '') ? array() : array_flip(explode('|', $field['cf_default']));
+        $csv = csv_list_field_choices($field);
+        $exploded_inbuilt = array_flip($csv ?? (($field['cf_default'] == '') ? array() : explode('|', $field['cf_default'])));
         $exploded_chosen = ($ev == '') ? array() : array_flip(explode("\n", $ev));
+
+        if ($csv !== null) {
+            $exploded_inbuilt += $exploded_chosen;
+        }
 
         $show_unset_values = (option_value_from_field_array($field, 'show_unset_values', 'off') == 'on');
 
@@ -124,12 +132,13 @@ class Hook_fields_list_multi
         $all = array();
         $flat = array();
         foreach (array_keys($exploded_inbuilt) as $option) {
+            $option = (string)$option;
             $has = isset($exploded_chosen[$option]);
             if ($has || $show_unset_values) {
-                $all[] = array('OPTION' => comcode_to_tempcode($option, null, true), 'HAS' => $has, 'IS_OTHER' => false);
+                $all[] = array('OPTION' => ($csv !== null) ? $option : comcode_to_tempcode($option, null, true), 'HAS' => $has, 'IS_OTHER' => false);
             }
             if ($has) {
-                $flat[] = static_evaluate_tempcode(comcode_to_tempcode($option, null, true));
+                $flat[] = ($csv !== null) ? $option : static_evaluate_tempcode(comcode_to_tempcode($option, null, true));
             }
         }
         if ($custom_values != 'off') {
@@ -170,21 +179,9 @@ class Hook_fields_list_multi
     {
         $default = $field['cf_default'];
 
-        if (addon_installed('nested_cpf_csv_lists') && substr(strtolower($default), -4) == '.csv') {
-            $csv_heading = option_value_from_field_array($field, 'csv_heading', '');
-
-            require_code('nested_csv');
-            $csv_structure = get_nested_csv_structure();
-
-            $list = array();
-            foreach ($csv_structure['csv_files'][$default]['data'] as $row) {
-                if ($csv_heading == '') {
-                    $list[array_shift($row)] = true;
-                } else {
-                    $list[$row[$csv_heading]] = true;
-                }
-            }
-            $list = array_keys($list);
+        $csv = csv_list_field_choices($field);
+        if ($csv !== null) {
+            $list = $csv;
         } else {
             $list = ($default == '') ? array() : explode('|', $default);
         }
@@ -233,7 +230,11 @@ class Hook_fields_list_multi
 
         $custom_values = option_value_from_field_array($field, 'custom_values', 'off');
 
-        $exploded_chosen = ($actual_value == $default) ? array() : explode("\n", $actual_value);
+        $exploded_chosen = ($actual_value === null || $actual_value === '' || $actual_value === $default) ? array() : explode("\n", $actual_value);
+        $is_csv = csv_list_field_choices($field) !== null;
+        if ($is_csv && $custom_values == 'off') {
+            $list = array_unique(array_merge($list, $exploded_chosen));
+        }
 
         $auto_sort = option_value_from_field_array($field, 'auto_sort', 'off');
         if ($auto_sort == 'backend' || $auto_sort == 'both') {
@@ -244,7 +245,7 @@ class Hook_fields_list_multi
         $custom_value = mixed();
         $custom_value = array();
         foreach ($exploded_chosen as $chosen) {
-            if (!in_array($chosen, $list)) {
+            if (!in_array($chosen, $list, $is_csv)) {
                 $custom_value[] = $chosen;
             }
         }
@@ -272,7 +273,7 @@ class Hook_fields_list_multi
             case 'horizontal_checkboxes':
                 $_list = array();
                 foreach ($list as $i => $l) {
-                    $_list[] = array($l, $input_name . '_' . strval($i), in_array($l, $exploded_chosen), '');
+                    $_list[] = array($l, $input_name . '_' . strval($i), in_array($l, $exploded_chosen, $is_csv), '');
                 }
                 return form_input_various_ticks($_list, $_cf_description, null, $_cf_name, ($widget == 'vertical_checkboxes'), $custom_name, $custom_value);
 
@@ -280,7 +281,10 @@ class Hook_fields_list_multi
             default:
                 $list_tpl = new Tempcode();
                 foreach ($list as $l) {
-                    $list_tpl->attach(form_input_list_entry($l, in_array($l, $exploded_chosen), protect_from_escaping(comcode_to_tempcode($l, null, true))));
+                    $list_tpl->attach(form_input_list_entry($l, in_array($l, $exploded_chosen, $is_csv), ($is_csv ? $l : protect_from_escaping(comcode_to_tempcode($l, null, true)))));
+                }
+                if ($is_csv && function_exists('nested_csv_list_metadata')) {
+                    nested_csv_list_metadata($field, $list_tpl);
                 }
                 return form_input_multi_list($_cf_name, $_cf_description, $input_name, $list_tpl, null, $input_size, $field['cf_required'] == 1, $custom_name, $custom_value);
         }

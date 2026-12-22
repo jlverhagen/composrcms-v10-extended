@@ -84,6 +84,9 @@ class Hook_fields_list
     {
         if ($required !== null) {
             if ((($default == '') && ($required)) || ($default == $field['cf_default'])) {
+                if (csv_list_field_choices($field) !== null) {
+                    return array('long_unescaped', '', 'long');
+                }
                 $default = $field['cf_default'];
                 if ($required) {
                     $default = preg_replace('#^(=.*)?\|#U', '', $default); // Get key of blank option
@@ -119,7 +122,7 @@ class Hook_fields_list
             }
         }
 
-        return comcode_to_tempcode($ev, null, true);
+        return (csv_list_field_choices($field) !== null) ? make_string_tempcode(escape_html($ev)) : comcode_to_tempcode($ev, null, true);
     }
 
     // ======================
@@ -137,22 +140,9 @@ class Hook_fields_list
     {
         $default = $field['cf_default'];
 
-        if (addon_installed('nested_cpf_csv_lists') && substr(strtolower($default), -4) == '.csv') {
-            $csv_heading = option_value_from_field_array($field, 'csv_heading', '');
-
-            require_code('nested_csv');
-            $csv_structure = get_nested_csv_structure();
-
-            $list = array();
-            foreach ($csv_structure['csv_files'][$default]['data'] as $row) {
-                if ($csv_heading == '') {
-                    $l = array_shift($row);
-                    $list[$l] = $l;
-                } else {
-                    $l = $row[$csv_heading];
-                    $list[$l] = $l;
-                }
-            }
+        $csv = csv_list_field_choices($field);
+        if ($csv !== null) {
+            $list = array_combine($csv, $csv);
         } else {
             if ($default == '') {
                 $list = array();
@@ -213,6 +203,12 @@ class Hook_fields_list
         $selected = ($actual_value !== null && $actual_value !== '' && $actual_value !== $field['cf_default']);
         $custom_value = ($selected && !array_key_exists($actual_value, $list));
 
+        $is_csv = csv_list_field_choices($field) !== null;
+        if ($custom_value && $custom_values != 'on' && $is_csv) {
+            // Preserve a stored choice when the source file changes.
+            $list[$actual_value] = $actual_value;
+        }
+
         $value_remap = option_value_from_field_array($field, 'value_remap', 'none');
 
         $auto_sort = option_value_from_field_array($field, 'auto_sort', 'off');
@@ -236,7 +232,7 @@ class Hook_fields_list
                         $l = strval($l);
                     }
 
-                    $list_tpl->attach(form_input_radio_entry($input_name, $l, $l === $actual_value, protect_from_escaping(comcode_to_tempcode($l_nice, null, true))));
+                    $list_tpl->attach(form_input_radio_entry($input_name, $l, $l === $actual_value, ($is_csv ? $l_nice : protect_from_escaping(comcode_to_tempcode($l_nice, null, true)))));
                 }
 
                 if ($custom_values == 'on') {
@@ -267,7 +263,7 @@ class Hook_fields_list
                             $l = strval($l);
                         }
 
-                        $list_tpl->attach(form_input_list_entry($l, false, protect_from_escaping(comcode_to_tempcode($l_nice, null, true))));
+                        $list_tpl->attach(form_input_list_entry($l, false, ($is_csv ? $l_nice : protect_from_escaping(comcode_to_tempcode($l_nice, null, true)))));
                     }
 
                     $required = $field['cf_required'] == 1;
@@ -286,13 +282,16 @@ class Hook_fields_list
                         }
 
                         $selected = ($l === $actual_value || is_null($actual_value) && $l == do_lang('OTHER') && $field['cf_required'] == 1);
-                        $list_tpl->attach(form_input_list_entry($l, $selected, protect_from_escaping(comcode_to_tempcode($l_nice, null, true))));
+                        $list_tpl->attach(form_input_list_entry($l, $selected, ($is_csv ? $l_nice : protect_from_escaping(comcode_to_tempcode($l_nice, null, true)))));
                     }
 
                     if ($widget == 'dropdown_huge' || $widget == 'inline_huge') {
                         return form_input_huge_list($_cf_name, $_cf_description, $input_name, $list_tpl, null, ($widget == 'inline_huge'), $field['cf_required'] == 1, $input_size);
                     }
 
+                    if ($is_csv && function_exists('nested_csv_list_metadata')) {
+                        nested_csv_list_metadata($field, $list_tpl);
+                    }
                     return form_input_list($_cf_name, $_cf_description, $input_name, $list_tpl, null, ($widget == 'inline'), $field['cf_required'] == 1, null, $input_size);
                 }
         }
