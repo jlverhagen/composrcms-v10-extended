@@ -283,6 +283,9 @@ class Hook_fields_list_multi
                 foreach ($list as $l) {
                     $list_tpl->attach(form_input_list_entry($l, in_array($l, $exploded_chosen, $is_csv), ($is_csv ? $l : protect_from_escaping(comcode_to_tempcode($l, null, true)))));
                 }
+                if ($is_csv && function_exists('nested_csv_list_metadata')) {
+                    nested_csv_list_metadata($field, $list_tpl);
+                }
                 return form_input_multi_list($_cf_name, $_cf_description, $input_name, $list_tpl, null, $input_size, $field['cf_required'] == 1, $custom_name, $custom_value);
         }
     }

@@ -13,52 +13,10 @@
  * @package    nested_cpf_csv_lists
  */
 
-/*EXTRA FUNCTIONS: json_encode*/
-
 i_solemnly_declare(I_UNDERSTAND_SQL_INJECTION | I_UNDERSTAND_XSS | I_UNDERSTAND_PATH_INJECTION);
 
-require_code('nested_csv');
-$csv_structure = get_nested_csv_structure();
-
-// Only pass the two columns needed for each configured relationship.
-$chains = array();
-foreach ($csv_structure['cpf_fields'] as $field) {
-    $parent_heading = $field['csv_parent_heading'];
-    if ($parent_heading === null) {
-        continue;
-    }
-    $parent = $csv_structure['cpf_fields'][$parent_heading] ?? null;
-    if ($parent === null) {
-        continue;
-    }
-
-    $values = array();
-    foreach ($csv_structure['csv_files'][$field['csv_filename']]['data'] as $row) {
-        $value = $row[$field['csv_heading']];
-        $values[$value] = ($values[$value] ?? false) || (($row['deprecated'] ?? '0') !== '1');
-    }
-    $pairs = array();
-    foreach ($csv_structure['csv_files'][$field['csv_parent_filename']]['data'] as $row) {
-        $value = $row[$field['csv_heading']];
-        if ($value !== '' && $row[$parent_heading] !== '' && isset($values[$value])) {
-            $pairs[] = array($row[$parent_heading], $value, !$values[$value] || (($row['deprecated'] ?? '0') === '1'));
-        }
-    }
-    $chains[] = array(
-        'parent' => $parent['possible_fields'],
-        'child' => $field['possible_fields'],
-        'prompt' => do_lang('SELECT_OTHER_FIRST', $parent['label']),
-        'pairs' => $pairs,
-    );
-}
-
-if (empty($chains)) {
-    return;
-}
-
-require_code('json');
-echo '(function(chains, prompt) {';
 echo <<<'JS'
+(function () {
     function findSelect(form, names) {
         for (var i = 0; i < names.length; i++) {
             var item = form.elements.namedItem(names[i]) || form.elements.namedItem(names[i] + '[]');
@@ -75,9 +33,10 @@ echo <<<'JS'
 
     function bind(form) {
         var links = [];
-        chains.forEach(function (chain) {
+        Array.from(form.querySelectorAll('select > template[data-csv-chain]')).forEach(function (meta) {
+            var chain = JSON.parse(meta.getAttribute('data-csv-chain'));
             var parent = findSelect(form, chain.parent);
-            var child = findSelect(form, chain.child);
+            var child = meta.parentNode;
             if (!parent || !child || parent === child) return;
             if (!child.csvChoices) child.csvChoices = Array.from(child.options);
             links.push({parent: parent, child: child, chain: chain});
@@ -96,7 +55,7 @@ echo <<<'JS'
                 }
             });
             child.options.length = 0;
-            if (!child.multiple) child.add(new Option(parents.length ? prompt : link.chain.prompt, ''));
+            if (!child.multiple) child.add(new Option(parents.length ? link.chain.select : link.chain.prompt, ''));
             child.csvChoices.forEach(function (option) {
                 var keep = previous.indexOf(option.value) !== -1;
                 // Keep older saved values visible on load, but clear invalid descendants on change.
@@ -142,5 +101,5 @@ echo <<<'JS'
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialise);
     else initialise();
+})();
 JS;
-echo '})(' . json_encode($chains, JSON_HEX_TAG | JSON_HEX_AMP) . ',' . json_encode(do_lang('PLEASE_SELECT'), JSON_HEX_TAG | JSON_HEX_AMP) . ');';

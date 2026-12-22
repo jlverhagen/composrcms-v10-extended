@@ -58,6 +58,45 @@ function nested_csv_field_spec($field, $files)
 }
 
 /**
+ * Attach relationship data only to a rendered child control. Global theme
+ * scripts may be cached before any fields exist or after a CSV changes.
+ */
+function nested_csv_list_metadata($definition, $list)
+{
+    $csv_structure = get_nested_csv_structure();
+    $field = nested_csv_field_spec($definition, $csv_structure['csv_files']);
+    $parent_heading = $field['csv_parent_heading'] ?? null;
+    if ($parent_heading === null) {
+        return;
+    }
+    $parent = $csv_structure['cpf_fields'][$parent_heading] ?? null;
+    if ($parent === null) {
+        return;
+    }
+
+    $values = array();
+    foreach ($csv_structure['csv_files'][$field['csv_filename']]['data'] as $row) {
+        $value = $row[$field['csv_heading']];
+        $values[$value] = ($values[$value] ?? false) || (($row['deprecated'] ?? '0') !== '1');
+    }
+    $pairs = array();
+    foreach ($csv_structure['csv_files'][$field['csv_parent_filename']]['data'] as $row) {
+        $value = $row[$field['csv_heading']];
+        if ($value !== '' && $row[$parent_heading] !== '' && isset($values[$value])) {
+            $pairs[] = array($row[$parent_heading], $value, !$values[$value] || (($row['deprecated'] ?? '0') === '1'));
+        }
+    }
+    require_code('json');
+    $chain = array(
+        'parent' => $parent['possible_fields'],
+        'prompt' => do_lang('SELECT_OTHER_FIRST', $parent['label']),
+        'select' => do_lang('PLEASE_SELECT'),
+        'pairs' => $pairs,
+    );
+    $list->attach(make_string_tempcode('<template data-csv-chain="' . escape_html(json_encode($chain)) . '"></template>'));
+}
+
+/**
  * Get the CSV/CPF structure for the site.
  *
  * @return array Structured data about CSV files/CPFs

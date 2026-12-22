@@ -289,6 +289,9 @@ class Hook_fields_list
                         return form_input_huge_list($_cf_name, $_cf_description, $input_name, $list_tpl, null, ($widget == 'inline_huge'), $field['cf_required'] == 1, $input_size);
                     }
 
+                    if ($is_csv && function_exists('nested_csv_list_metadata')) {
+                        nested_csv_list_metadata($field, $list_tpl);
+                    }
                     return form_input_list($_cf_name, $_cf_description, $input_name, $list_tpl, null, ($widget == 'inline'), $field['cf_required'] == 1, null, $input_size);
                 }
         }
