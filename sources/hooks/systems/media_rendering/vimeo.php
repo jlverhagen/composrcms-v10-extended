@@ -78,28 +78,13 @@ class Hook_media_rendering_vimeo extends Media_renderer_with_fallback
     public function get_video_thumbnail($src_url)
     {
         $matches = array();
-        if (preg_match('#^https?://vimeo\.com/(.*/)?(\d+)#', $src_url, $matches) != 0) {
+        if (preg_match('#^https?://vimeo\.com/(?:.*/)?(\d+)#', $src_url, $matches) != 0) {
             $test = get_value('vimeo_thumb_for__' . $matches[1], null, true);
             if ($test !== null) {
                 return $test;
             }
 
-            // Vimeo API method
-            if ((is_file(get_file_base() . '/sources_custom/gallery_syndication.php')) && (!in_safe_mode())) {
-                require_code('hooks/modules/video_syndication/vimeo');
-                $ob = object_factory('Hook_video_syndication_vimeo');
-                if ($ob->is_active()) {
-                    $result = $ob->get_remote_videos(null, $matches[1]);
-                    if (count($result) != 0) {
-                        foreach ($result as $r) {
-                            return $r['thumb_url'];
-                        }
-                    }
-                    return null;
-                }
-            }
-
-            // Lame method (not so reliable)
+            // Thumbnail fallback is independent of the retired syndication API.
             $html = http_download_file($src_url, null, false);
             if (is_null($html)) {
                 return null;
