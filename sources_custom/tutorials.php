@@ -139,6 +139,46 @@ function list_tutorials_by($criteria, $tag = null)
     return $tutorials;
 }
 
+/**
+ * Index internal tutorial documents once per request. Only directory entries
+ * supply paths. Numeric names belong to the external tutorial database.
+ *
+ * @return array Map of page names to readable files
+ */
+function get_internal_tutorial_paths()
+{
+    static $paths = null;
+    if ($paths !== null) {
+        return $paths;
+    }
+
+    $paths = array();
+    $dir = get_custom_file_base() . '/docs/pages/comcode_custom/EN';
+    $dh = @opendir($dir);
+    if ($dh === false) {
+        return $paths;
+    }
+
+    while (($file = readdir($dh)) !== false) {
+        if ((substr($file, -4) !== '.txt') || ($file === 'panel_top.txt')) {
+            continue;
+        }
+
+        $name = substr($file, 0, -4);
+        if (($name === '') || is_numeric($name)) {
+            continue;
+        }
+
+        $path = $dir . '/' . $file;
+        if ((!is_link($path)) && (is_file($path)) && (is_readable($path))) {
+            $paths[$name] = $path;
+        }
+    }
+    closedir($dh);
+
+    return $paths;
+}
+
 function list_tutorials()
 {
     $tutorials = array();
@@ -164,14 +204,9 @@ function list_tutorials()
     }
 
     $internal = list_to_map('t_page_name', $GLOBALS['SITE_DB']->query_select('tutorials_internal t', array('t.*', tutorial_sql_rating(TUTORIAL_VIRTUAL_FIELD_page_name), tutorial_sql_rating_recent(TUTORIAL_VIRTUAL_FIELD_page_name), tutorial_sql_likes(TUTORIAL_VIRTUAL_FIELD_page_name), tutorial_sql_likes_recent(TUTORIAL_VIRTUAL_FIELD_page_name))));
-    $dh = opendir(get_custom_file_base() . '/docs/pages/comcode_custom/EN');
-    while (($f = readdir($dh)) !== false) {
-        if (substr($f, -4) == '.txt' && $f != 'panel_top.txt') {
-            $page_name = basename($f, '.txt');
-            $tutorials[$page_name] = get_tutorial_metadata($page_name, isset($internal[$page_name]) ? $internal[$page_name] : false);
-        }
+    foreach (get_internal_tutorial_paths() as $page_name => $tutorial_path) {
+        $tutorials[$page_name] = get_tutorial_metadata($page_name, isset($internal[$page_name]) ? $internal[$page_name] : false);
     }
-    closedir($dh);
 
     //sort_maps_by($tutorials, 'title');    Breaks keys
 
@@ -273,7 +308,16 @@ function get_tutorial_metadata($tutorial_name, $db_row = null, $tags = null)
             'likes_recent' => $db_row['likes_recent'],
         );
     } else {
-        // From git
+        // Resolve the same documents as list_tutorials before creating a view counter.
+        $paths = get_internal_tutorial_paths();
+        if ((!is_string($tutorial_name)) || (!isset($paths[$tutorial_name]))) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
+        $tutorial_path = $paths[$tutorial_name];
+        $contents = @file_get_contents($tutorial_path);
+        if ($contents === false) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
 
         if (is_null($db_row)) {
             $db_rows = $GLOBALS['SITE_DB']->query_select('tutorials_internal t', array('t.*', tutorial_sql_rating(TUTORIAL_VIRTUAL_FIELD_page_name), tutorial_sql_rating_recent(TUTORIAL_VIRTUAL_FIELD_page_name), tutorial_sql_likes(TUTORIAL_VIRTUAL_FIELD_page_name), tutorial_sql_likes_recent(TUTORIAL_VIRTUAL_FIELD_page_name)), array('t_page_name' => $tutorial_name), '', 1);
@@ -300,8 +344,7 @@ function get_tutorial_metadata($tutorial_name, $db_row = null, $tags = null)
             ));
         }
 
-        $tutorial_path = get_custom_file_base() . '/docs/pages/comcode_custom/EN/' . $tutorial_name . '.txt';
-        $c = remove_code_block_contents(file_get_contents($tutorial_path));
+        $c = remove_code_block_contents($contents);
         $matches = array();
 
         if (preg_match('#\[title sub="Written by ([^"]*)"\]([^\[\]]*)\[/title\]#', $c, $matches) != 0) {
