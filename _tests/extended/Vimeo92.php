@@ -69,6 +69,9 @@ check92(in_array('sources_custom/vimeo.php', $registry->get_file_list(), true), 
 $renderer = new Hook_media_rendering_vimeo();
 check92($renderer->render($url, $url, array(), false) === array('MEDIA_VIMEO', '123'), 'Embed');
 check92($renderer->get_video_thumbnail($url) === 'cached.jpg', 'Cached thumbnail');
+$channel = 'https://vimeo.com/channels/example/123';
+check92($renderer->get_video_thumbnail($channel) === 'cached.jpg', 'Channel thumbnail');
+check92($renderer->render($channel, $channel, array(), false) === array('MEDIA_VIMEO', '123'), 'Channel embed');
 $hook = new Hook_video_syndication_vimeo();
 check92(!$hook->is_active() && $hook->recognises_as_remote($url), 'Inactive provider and URL recognition');
 check92($hook->get_remote_videos(7) === array() && $hook->upload_video(array()) === null, 'Read/upload');
