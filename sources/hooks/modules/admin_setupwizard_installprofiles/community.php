@@ -117,4 +117,30 @@ class Hook_admin_setupwizard_installprofiles_community
     public function install_code()
     {
     }
+
+    /** Homepage-only mode never applies the full wizard's addon changes. */
+    public function available()
+    {
+        return get_forum_type() === 'cns'
+            && addon_installed('cns_forum')
+            && addon_installed('forum_blocks');
+    }
+
+    public function homepage()
+    {
+        return <<<'COMCODE'
+[semihtml]
+[surround="hero_section"]
+[title]{!config:STARTER_COMMUNITY_WELCOME}[/title]
+
+{!config:STARTER_COMMUNITY_LEAD}
+
+[surround="hero_button"][page="_SEARCH:forumview"]{!config:STARTER_COMMUNITY_FIRST}[/page][/surround]
+[surround="hero_button"][page="_SEARCH:members"]{!config:STARTER_COMMUNITY_SECOND}[/page][/surround]
+[/surround]
+
+[block failsafe="1"]main_forum_topics[/block]
+[/semihtml]
+COMCODE;
+    }
 }

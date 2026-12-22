@@ -114,4 +114,32 @@ class Hook_admin_setupwizard_installprofiles_shopping
     public function install_code()
     {
     }
+
+    /** Homepage-only mode never applies the full wizard's addon changes. */
+    public function available()
+    {
+        return addon_installed('shopping')
+            && addon_installed('ecommerce')
+            && addon_installed('catalogues')
+            && addon_installed('news')
+            && !is_null($GLOBALS['SITE_DB']->query_select_value_if_there('catalogues', 'c_name', array('c_name' => 'products')));
+    }
+
+    public function homepage()
+    {
+        return <<<'COMCODE'
+[semihtml]
+[surround="hero_section"]
+[title]{!config:STARTER_SHOPPING_WELCOME}[/title]
+
+{!config:STARTER_SHOPPING_LEAD}
+
+[surround="hero_button"][page="_SEARCH:catalogues:index:products"]{!config:STARTER_SHOPPING_FIRST}[/page][/surround]
+[surround="hero_button"][page="_SEARCH:shopping"]{!config:STARTER_SHOPPING_SECOND}[/page][/surround]
+[/surround]
+
+[block="3" failsafe="1"]main_news[/block]
+[/semihtml]
+COMCODE;
+    }
 }

@@ -140,4 +140,27 @@ class Hook_admin_setupwizard_installprofiles_minimalistic
     public function install_code()
     {
     }
+
+    /** Homepage-only mode never applies the full wizard's addon changes. */
+    public function available()
+    {
+        return true;
+    }
+
+    public function homepage()
+    {
+        return <<<'COMCODE'
+[semihtml]
+[surround="hero_section"]
+[title]{!config:STARTER_MINIMALISTIC_WELCOME}[/title]
+
+{!config:STARTER_MINIMALISTIC_LEAD}
+
+[surround="hero_button"][page=":sitemap"]{!config:STARTER_MINIMALISTIC_FIRST}[/page][/surround]
+[/surround]
+
+[block failsafe="1"]main_comcode_page_children[/block]
+[/semihtml]
+COMCODE;
+    }
 }

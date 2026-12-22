@@ -98,6 +98,10 @@ class Module_admin_setupwizard
         appengine_live_guard();
 
         require_css('setupwizard');
+        require_code('setupwizard');
+        if (in_array(post_param_string('installprofile', ''), setupwizard_starter_ids(true), true)) {
+            warn_exit(do_lang_tempcode('IMPROPERLY_FILLED_IN'));
+        }
 
         $type = get_param_string('type', 'browse');
 
@@ -107,6 +111,9 @@ class Module_admin_setupwizard
             }
         }
 
+        if ($type === 'starter_review' || $type === 'starter_apply') {
+            return $this->starter_profiles($type);
+        }
         if ($type == 'browse') {
             return $this->step1();
         }
@@ -184,7 +191,8 @@ class Module_admin_setupwizard
 
         $fields = new Tempcode();
 
-        $inner = do_template('FORM', array('_GUID' => '71316d91703e3549301f57182405c997', 'SKIP_WEBSTANDARDS' => true, 'FIELDS' => $fields, 'URL' => $post_url, 'TEXT' => $text, 'SUBMIT_ICON' => 'buttons__proceed', 'SUBMIT_NAME' => $submit_name, 'HIDDEN' => ''));
+        $inner = $this->starter_profiles('browse');
+        $inner->attach(do_template('FORM', array('_GUID' => '71316d91703e3549301f57182405c997', 'SKIP_WEBSTANDARDS' => true, 'FIELDS' => $fields, 'URL' => $post_url, 'TEXT' => $text, 'SUBMIT_ICON' => 'buttons__proceed', 'SUBMIT_NAME' => $submit_name, 'HIDDEN' => '')));
         return do_template('SETUPWIZARD_SCREEN', array('_GUID' => '38a02343903542f8bbe1fb49a7b21eb7', 'TITLE' => $this->title, 'STEP' => '1', 'INNER' => $inner));
     }
 
@@ -259,6 +267,9 @@ class Module_admin_setupwizard
             }
             $_hook_bits = extract_module_functions($path, array('info'));
             $installprofile = is_array($_hook_bits[0]) ? call_user_func_array($_hook_bits[0][0], $_hook_bits[0][1]) : @eval($_hook_bits[0]);
+            if (in_array($hook, setupwizard_starter_ids(true), true)) {
+                continue;
+            }
             $installprofiles->attach(form_input_list_entry($hook, false, $installprofile['title']));
         }
         $fields->attach(form_input_list(do_lang_tempcode('INSTALLPROFILE'), do_lang_tempcode('DESCRIPTION_INSTALLPROFILE'), 'installprofile', $installprofiles, null, true, false));
@@ -1119,9 +1130,47 @@ class Module_admin_setupwizard
         return redirect_screen($this->title, $url, do_lang_tempcode('SUCCESS'));
     }
 
-    /**
-     * Clear caches we want to clear to clean up.
-     */
+    private function starter_profiles($type)
+    {
+        $review = $type !== 'browse';
+        $id = $review ? post_param_string('starter_id') : '';
+        $ids = setupwizard_starter_ids();
+        if ($review && (cms_srv('REQUEST_METHOD') !== 'POST' || !in_array($id, $ids, true))) {
+            warn_exit(do_lang_tempcode('IMPROPERLY_FILLED_IN'));
+        }
+        $cards = new Tempcode();
+        foreach ($review ? array($id) : $ids as $key) {
+            require_code('hooks/modules/admin_setupwizard_installprofiles/' . $key);
+            $hook = object_factory('Hook_admin_setupwizard_installprofiles_' . $key);
+            if ($type === 'starter_apply') {
+                $error = setupwizard_starter_create($hook);
+                if ($error !== null) {
+                    return redirect_screen($this->title, build_url(array('page' => '_SELF'), '_SELF'), do_lang_tempcode($error));
+                }
+                $this->clear_caching();
+                return redirect_screen($this->title, build_url(array('page' => 'start'), ''), do_lang_tempcode('SUCCESS'));
+            }
+            $problem = setupwizard_starter_problem($hook);
+            $prefix = 'STARTER_' . strtoupper(array('knowledge_base' => 'kb', 'club_nonprofit' => 'club')[$key] ?? $key);
+            $image = '/data/starter_' . $key . '.jpg';
+            $cards->attach(do_template('SETUPWIZARD_STARTER', array(
+                'NAME' => do_lang($prefix),
+                'DESCRIPTION' => do_lang($prefix . '_DESC'),
+                'NEEDS' => do_lang($prefix . '_NEEDS'),
+                'ALT' => do_lang($prefix . '_ALT'),
+                'IMAGE' => is_file(get_file_base() . $image) ? get_base_url() . $image : '',
+                'PROBLEM' => ($problem === null) ? '' : do_lang($problem),
+                'KEY' => $key,
+                'SUBMIT' => $review ? do_lang('STARTER_APPLY') : do_lang('STARTER_REVIEW', do_lang($prefix)),
+                'URL' => build_url(array('page' => '_SELF', 'type' => $review ? 'starter_apply' : 'starter_review'), '_SELF'),
+            )));
+        }
+        return do_template('SETUPWIZARD_STARTERS', array(
+            'CARDS' => $cards, 'REVIEW' => $review, 'TITLE' => $this->title,
+            'BACK' => build_url(array('page' => '_SELF'), '_SELF'),
+        ));
+    }
+
     private function clear_caching()
     {
         require_code('caches3');

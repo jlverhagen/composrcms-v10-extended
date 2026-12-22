@@ -2549,6 +2549,13 @@ function step_10()
         }
     }
 
+    // Only fresh installs may opt into a starter homepage. Upgrades have no marker.
+    $starter_home = get_file_base() . '/pages/comcode/EN/start.txt';
+    if (is_file($starter_home)) {
+        require_code('config');
+        set_value('starter_home_baseline', hash_file('sha256', $starter_home));
+    }
+
     $final = do_lang_tempcode('FINAL_INSTRUCTIONS_A');
     global $FILE_ARRAY;
     if (!@is_array($FILE_ARRAY)) {
