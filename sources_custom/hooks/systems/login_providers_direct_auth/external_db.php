@@ -32,50 +32,16 @@ class Hook_login_providers_direct_auth_external_db
      */
     public function try_login($username, $userid, $password_hashed, $password_raw, $cookie_login = false)
     {
+        if ($cookie_login || ($userid !== null) || !is_string($username) || ($username === '') || !is_string($password_raw) || ($password_raw === '')) {
+            return null;
+        }
         require_code('external_db');
-
-        // This example has no external mapping for a local numeric member ID.
-        if ($cookie_login || ($username === null) || ($username === '') || ($password_raw == '')) {
+        $id = external_db_identify($username, $password_raw, null);
+        if ($id === null) {
             return null;
         }
 
-        $db = external_db();
-        if (is_null($db)) {
-            return null;
-        }
-
-        $table = get_value('external_db_login__table', null, true);
-        $username_field = get_value('external_db_login__username_field', null, true);
-        $password_field = get_value('external_db_login__password_field', null, true);
-        $email_address_field = get_value('external_db_login__email_address_field', null, true);
-
-        // Handle active login
-        $query = 'SELECT * FROM ' . $table . ' WHERE ';
-        switch (get_option('one_per_email_address')) {
-            case '1':
-                $query .= '(';
-                $query .= $db->static_ob->db_string_equal_to($username_field, $username);
-                $query .= ' OR ';
-                $query .= $db->static_ob->db_string_equal_to($email_address_field, $username);
-                $query .= ')';
-                break;
-
-            case '2':
-                $query .= $db->static_ob->db_string_equal_to($email_address_field, $username);
-                break;
-
-            case '0':
-            default:
-                $query .= $db->static_ob->db_string_equal_to($username_field, $username);
-                break;
-        }
-        $query .= ' AND ' . $db->static_ob->db_string_equal_to($password_field, $password_raw);
-        $records = $db->query($query);
-        if (isset($records[0]) && (count($records) === 1)) {
-            // Create new member
-            return array('id' => external_db_user_add($records[0]));
-        }
-
-        return null;
+        // Even new and renamed accounts must pass Conversr's local checks.
+        return $GLOBALS['FORUM_DRIVER']->forum_authorise_login($username, $id, $password_hashed, $password_raw, false);
     }
 }

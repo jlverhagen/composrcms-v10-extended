@@ -26,36 +26,7 @@ class Hook_login_provider_external_db
      */
     public function try_login($member)
     {
-        if ((is_null($member)) || (is_guest($member))) {
-            require_code('external_db');
-
-            $record = external_db_user_from_session();
-
-            if (is_null($record)) {
-                return $member;
-            }
-
-            // Existing Composr user?
-            $username_field = get_value('external_db_login__username_field', null, true);
-            $email_address_field = get_value('external_db_login__email_address_field', null, true);
-            $member = mixed();
-            if (get_option('one_per_email_address') != '0') {
-                $member = $GLOBALS['FORUM_DRIVER']->get_member_from_email_address($record[$email_address_field]);
-            }
-            if ((is_null($member)) && (get_option('one_per_email_address') != '2')) {
-                $member = $GLOBALS['FORUM_DRIVER']->get_member_from_username($record[$username_field]);
-            }
-            if (!is_null($member)) {
-                external_db_user_sync($member, $record);
-
-                // Return existing user
-                return $member;
-            }
-
-            // Create new user
-            return external_db_user_add($record);
-        }
-
+        // No remote cookie bridge. Only interactive sign-in establishes identity.
         return $member;
     }
 }
