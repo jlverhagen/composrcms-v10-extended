@@ -150,7 +150,6 @@ Usage example: [code="Comcode"][block]main_crossword[/block][/code]';
             'sources_custom/php-crossword/COPYING',
             'sources_custom/php-crossword/php_crossword.class.php',
             'sources_custom/php-crossword/php_crossword_cell.class.php',
-            'sources_custom/php-crossword/php_crossword_client.class.php',
             'sources_custom/php-crossword/php_crossword_grid.class.php',
             'sources_custom/php-crossword/php_crossword_word.class.php',
             'sources_custom/miniblocks/main_crossword.php',

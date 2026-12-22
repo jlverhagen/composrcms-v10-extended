@@ -26,7 +26,11 @@ class CrosswordFixtureForum{
 class CrosswordFixtureDB{function query_select(...$a){return array(array('meta_keyword'=>'GAMMA'),array('meta_keyword'=>'DELTA'));}}
 $GLOBALS['FORUM_DRIVER']=new CrosswordFixtureForum();$GLOBALS['SITE_DB']=new CrosswordFixtureDB();
 require $root.'/sources_custom/hooks/systems/addon_registry/crosswordr.php';$registry=new Hook_addon_registry_crosswordr();
-cw_check(count($registry->get_file_list())===11,'eleven payloads');foreach($registry->get_file_list() as $f){cw_check(is_file($root.'/'.$f),'payload');}
+$files=$registry->get_file_list();
+cw_check(count($files)===10,'ten payloads');
+cw_check(!in_array('sources_custom/php-crossword/php_crossword_client.class.php',$files,true),'legacy client omitted');
+cw_check(in_array('sources_custom/php-crossword/COPYING',$files,true),'licence retained');
+foreach($files as $f){cw_check(is_file($root.'/'.$f),'payload');}
 require_code('php-crossword/php_crossword.class');
 cw_case('forum_word_types',function(){$p=new PHP_Crossword(5,1);$p->setMaxWords(1);$p->setMaxFullTries(1);$p->generate();});
 cw_case('edge_neighbour',function(){$g=new PHP_Crossword_Grid(3,3);$g->placeWord('ABC',0,2,PC_AXIS_H);cw_check($g->countWords()===1,'edge placement');});
@@ -46,6 +50,6 @@ foreach(array(false,true) as $staff){
   cw_check(strpos($html,'Fixture &amp; clue')!==false,'escaped question');cw_check(count($GLOBALS['cw_messages'])===($staff?1:0),'staff hints only');
  });
 }
-$client_missing=array();foreach(array('xml.php','Snoopy.class.php') as $f){if(!is_file($root.'/sources_custom/php-crossword/'.$f)){$client_missing[]=$f;}}
-echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'cases'=>$cases,'baseline'=>$baseline,'diagnostics'=>$failures,'legacy_client_missing_dependencies'=>$client_missing),JSON_UNESCAPED_SLASHES)."\n";
+cw_check(!class_exists('PHPCrosswordClient',false),'legacy client not loaded');
+echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'cases'=>$cases,'baseline'=>$baseline,'diagnostics'=>$failures,'payload_count'=>count($files)),JSON_UNESCAPED_SLASHES)."\n";
 if(!$baseline&&count($failures)){exit(1);}
