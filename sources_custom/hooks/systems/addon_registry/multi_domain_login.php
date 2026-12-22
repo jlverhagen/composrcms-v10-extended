@@ -86,7 +86,11 @@ class Hook_addon_registry_multi_domain_login
      */
     public function get_description()
     {
-        return 'Share active logins between multiple domains of a Composr install, by copying session cookies automatically.';
+        return 'Share active logins between multiple domains of a Composr install, by copying session cookies automatically.
+
+This addon passes session IDs in URLs, which can expose them in access logs and browser history. OWASP recommends using cookies for session IDs and rejecting IDs supplied in URLs. Leave cross-domain login unconfigured until the transfer mechanism is updated.
+
+See the [url="OWASP Session Management Cheat Sheet"]https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#used-vs-accepted-session-id-exchange-mechanisms[/url].';
     }
 
     /**
