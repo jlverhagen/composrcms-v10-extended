@@ -169,9 +169,10 @@ function setupwizard_starter_problem($hook)
 {
     $stock = get_file_base() . '/pages/comcode/EN/start.txt';
     $target = setupwizard_starter_path();
+    $baseline = get_value('starter_home_baseline');
     clearstatcache();
     if (!is_null(get_value('setupwizard_completed')) || !is_null(get_value('starter_home_used'))
-        || !is_file($stock) || !is_string($baseline = get_value('starter_home_baseline'))
+        || !is_file($stock) || !is_string($baseline)
         || $baseline !== hash_file('sha256', $stock) || get_site_default_lang() !== 'EN'
         || file_exists($target) || is_link($target) || realpath(dirname($target)) !== dirname($target)
         || get_custom_file_base() !== get_file_base()

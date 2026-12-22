@@ -1145,7 +1145,7 @@ class Module_admin_setupwizard
             if ($type === 'starter_apply') {
                 $error = setupwizard_starter_create($hook);
                 if ($error !== null) {
-                    warn_exit(do_lang_tempcode($error));
+                    return redirect_screen($this->title, build_url(array('page' => '_SELF'), '_SELF'), do_lang_tempcode($error));
                 }
                 $this->clear_caching();
                 return redirect_screen($this->title, build_url(array('page' => 'start'), ''), do_lang_tempcode('SUCCESS'));
