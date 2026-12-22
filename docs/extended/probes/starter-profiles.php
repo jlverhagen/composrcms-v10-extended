@@ -22,14 +22,20 @@ function get_value($key) { return $GLOBALS['settings164'][$key] ?? null; }
 function set_value($key, $value) { $GLOBALS['settings164'][$key] = $value; }
 function fix_permissions($path) {}
 function sync_file($path) {}
+function get_forum_type() { return 'cns'; }
 function addon_installed($name) { return $name !== $GLOBALS['missing164']; }
 $SITE_DB = new class {
     public function query_select_value($table, $field, $where) { return 'start'; }
-    public function query_select_value_if_there($table, $field, $where) { return 'faqs'; }
+    public function query_select_value_if_there($table, $field, $where) { return $where['c_name']; }
 };
 $src = dirname(__DIR__, 3);
 require $src . '/sources/setupwizard.php';
-foreach (array('knowledge_base' => 'search', 'club_nonprofit' => 'calendar') as $id => $dependency) {
+$profiles = array(
+    'knowledge_base' => 'search', 'club_nonprofit' => 'calendar',
+    'blog' => 'news', 'community' => 'forum_blocks', 'infosite' => 'catalogues',
+    'minimalistic' => null, 'portfolio' => 'galleries', 'shopping' => 'shopping',
+);
+foreach ($profiles as $id => $dependency) {
     $root164 = sys_get_temp_dir() . '/starter164-' . bin2hex(random_bytes(8));
     mkdir($root164, 0700);
     mkdir($root164 . '/pages/comcode/EN', 0700, true);
@@ -40,6 +46,10 @@ foreach (array('knowledge_base' => 'search', 'club_nonprofit' => 'calendar') as 
     $class = 'Hook_admin_setupwizard_installprofiles_' . $id;
     require $src . '/sources/hooks/modules/admin_setupwizard_installprofiles/' . $id . '.php';
     $hook = new $class();
+    check164(!str_contains($hook->homepage(), '://'), 'no external resources');
+    if (!in_array($id, array('knowledge_base', 'club_nonprofit'))) {
+        check164(method_exists($hook, 'get_addon_list') && method_exists($hook, 'default_blocks'), 'classic profile retained');
+    }
     $settings164 = array();
     $missing164 = null;
     check164(setupwizard_starter_create($hook) === 'STARTER_LOCKED', 'upgrade');
@@ -50,9 +60,11 @@ foreach (array('knowledge_base' => 'search', 'club_nonprofit' => 'calendar') as 
     file_put_contents($stock, 'edited');
     check164(setupwizard_starter_create($hook) === 'STARTER_LOCKED', 'stock edit');
     file_put_contents($stock, 'original');
-    $missing164 = $dependency;
-    check164(setupwizard_starter_create($hook) === 'STARTER_MISSING' && !file_exists($target), 'missing dependency');
-    $missing164 = null;
+    if ($dependency !== null) {
+        $missing164 = $dependency;
+        check164(setupwizard_starter_create($hook) === 'STARTER_MISSING' && !file_exists($target), 'missing dependency');
+        $missing164 = null;
+    }
     check164(setupwizard_starter_problem($hook) === null, 'review');
     file_put_contents($target, 'editor');
     check164(setupwizard_starter_create($hook) === 'STARTER_LOCKED' && file_get_contents($target) === 'editor', 'late edit');
