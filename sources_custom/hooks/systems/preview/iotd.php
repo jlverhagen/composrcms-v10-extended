@@ -42,33 +42,18 @@ class Hook_preview_iotd
 
         require_lang('iotds');
 
-        $keep_gps = (get_value('keep_gallery_gps', '0') == '1');
-        set_images_cleanup_pipeline_settings(IMG_RECOMPRESS_LOSSLESS, null, null, !$keep_gps);
-        $filename = '';
-        $thumb_url = '';
-        require_code('themes2');
-        $editing = get_param_string('type', '') === '_edit';
-        try {
-            $url = post_param_image('image', 'uploads/iotds_addon', null, !$editing, false, $filename, $thumb_url);
-        } finally {
-            reset_images_cleanup_pipeline_settings();
-        }
-
-        if ($url == '') {
-            if ($editing && !is_null(post_param_integer('id', null))) {
-                $rows = $GLOBALS['SITE_DB']->query_select('iotd', array('url', 'thumb_url', 'submitter', 'is_current'), array('id' => post_param_integer('id')), '', 1);
-                if (!array_key_exists(0, $rows)) {
-                    warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
-                }
-                $urls = $rows[0];
-                check_edit_permission($urls['is_current'] ? 'high' : 'mid', $urls['submitter'], null, 'cms_iotds');
-
-                $url = $urls['url'];
-                $thumb_url = $urls['thumb_url'];
-            } else {
-                warn_exit(do_lang_tempcode('IMPROPERLY_FILLED_IN_UPLOAD'));
+        require_code('iotds');
+        $saved = null;
+        if (get_param_string('type', '') === '_edit') {
+            $id = post_param_integer('iotd_preview_id', post_param_integer('id', null));
+            $rows = ($id === null) ? array() : $GLOBALS['SITE_DB']->query_select('iotd', array('url', 'thumb_url', 'submitter', 'is_current'), array('id' => $id), '', 1);
+            if (!isset($rows[0])) {
+                warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
             }
+            $saved = $rows[0];
+            check_edit_permission($saved['is_current'] ? 'high' : 'mid', $saved['submitter'], null, 'cms_iotds');
         }
+        list($url, $thumb_url) = iotd_form_image($saved);
 
         $thumb_url = url_is_local($thumb_url) ? (get_custom_base_url() . '/' . $thumb_url) : $thumb_url;
         $url = url_is_local($url) ? (get_custom_base_url() . '/' . $url) : $url;

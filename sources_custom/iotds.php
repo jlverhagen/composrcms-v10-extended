@@ -80,3 +80,47 @@ function render_iotd_box($myrow, $zone = '_SEARCH', $include_manage_links = fals
         'GIVE_CONTEXT' => $give_context,
     ));
 }
+
+/**
+ * Read an IOTD image from the CMS form, preserving an unchanged stored pair.
+ *
+ * @param  ?array $saved Existing row after the edit permission check (null: adding)
+ * @return array Original and thumbnail URLs
+ */
+function iotd_form_image($saved)
+{
+    require_code('uploads');
+    require_code('images');
+    require_code('themes2');
+
+    // The URL radio button is selected by default on edit, even for local files.
+    if (($saved !== null) && (post_param_integer('image__upload_unlink', 0) == 1)) {
+        warn_exit(do_lang_tempcode('IMPROPERLY_FILLED_IN_UPLOAD'));
+    }
+    if (($saved !== null) && !is_plupload()) {
+        $unchanged = true;
+        foreach (array('image' => 'url', 'image__thumb' => 'thumb_url') as $name => $field) {
+            $posted = post_param_string($name . '__url', '');
+            if ((($posted !== '') && ($posted !== $saved[$field])) ||
+                !empty($_FILES[$name . '__upload']['tmp_name']) ||
+                (post_param_string($name . '__filedump', '') !== '') ||
+                (post_param_string($name . '__theme_image', '') !== '')) {
+                $unchanged = false;
+                break;
+            }
+        }
+        if ($unchanged) {
+            return array($saved['url'], $saved['thumb_url']);
+        }
+    }
+
+    $filename = '';
+    $thumb_url = '';
+    set_images_cleanup_pipeline_settings(IMG_RECOMPRESS_LOSSLESS, null, null, get_value('keep_gallery_gps', '0') != '1');
+    try {
+        $url = post_param_image('image', 'uploads/iotds_addon', null, true, false, $filename, $thumb_url);
+    } finally {
+        reset_images_cleanup_pipeline_settings();
+    }
+    return array($url, $thumb_url);
+}

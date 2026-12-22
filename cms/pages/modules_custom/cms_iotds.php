@@ -162,6 +162,9 @@ class Module_cms_iotds extends Standard_crud_module
 
         $fields = new Tempcode();
         $hidden = new Tempcode();
+        if ($id !== null) {
+            $hidden->attach(form_input_hidden('iotd_preview_id', strval($id)));
+        }
 
         require_code('form_templates');
 
@@ -368,23 +371,8 @@ class Module_cms_iotds extends Standard_crud_module
 
         check_edit_permission(($is_current == 1) ? 'high' : 'mid', $submitter);
 
-        require_code('uploads');
-        $keep_gps = (get_value('keep_gallery_gps', '0') == '1');
-        set_images_cleanup_pipeline_settings(IMG_RECOMPRESS_LOSSLESS, null, null, !$keep_gps);
-        require_code('themes2');
-        $filename = '';
-        $thumb_url = '';
-        try {
-            $url = post_param_image('image', 'uploads/iotds_addon', null, false, true, $filename, $thumb_url);
-        } finally {
-            reset_images_cleanup_pipeline_settings();
-        }
-        if ($url === null) {
-            $url = $rows[0]['url'];
-            $thumb_url = $rows[0]['thumb_url'];
-        } elseif ($url === '') {
-            warn_exit(do_lang_tempcode('IMPROPERLY_FILLED_IN_UPLOAD'));
-        }
+        require_code('iotds');
+        list($url, $thumb_url) = iotd_form_image($rows[0]);
 
         $allow_rating = post_param_integer('allow_rating', 0);
         $allow_comments = post_param_integer('allow_comments', 0);
