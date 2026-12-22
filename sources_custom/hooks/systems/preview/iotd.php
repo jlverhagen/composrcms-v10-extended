@@ -26,7 +26,7 @@ class Hook_preview_iotd
     public function applies()
     {
         require_code('uploads');
-        $applies = (get_page_name() == 'cms_iotds') && ((get_param_string('type') == '_edit') || (get_param_string('type') == 'add')) && ((is_plupload()) || (count($_FILES) != 0));
+        $applies = (get_page_name() == 'cms_iotds') && ((get_param_string('type') == '_edit') || ((get_param_string('type') == 'add') && (is_plupload() || count($_FILES) != 0)));
         return array($applies, null, false);
     }
 
@@ -47,16 +47,21 @@ class Hook_preview_iotd
         $filename = '';
         $thumb_url = '';
         require_code('themes2');
-        $url = post_param_image('image', 'uploads/iotds_addon', null, true, false, $filename, $thumb_url);
-        reset_images_cleanup_pipeline_settings();
+        $editing = get_param_string('type', '') === '_edit';
+        try {
+            $url = post_param_image('image', 'uploads/iotds_addon', null, !$editing, false, $filename, $thumb_url);
+        } finally {
+            reset_images_cleanup_pipeline_settings();
+        }
 
         if ($url == '') {
-            if (!is_null(post_param_integer('id', null))) {
-                $rows = $GLOBALS['SITE_DB']->query_select('iotd', array('url', 'thumb_url'), array('id' => post_param_integer('id')), '', 1);
+            if ($editing && !is_null(post_param_integer('id', null))) {
+                $rows = $GLOBALS['SITE_DB']->query_select('iotd', array('url', 'thumb_url', 'submitter', 'is_current'), array('id' => post_param_integer('id')), '', 1);
                 if (!array_key_exists(0, $rows)) {
                     warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
                 }
                 $urls = $rows[0];
+                check_edit_permission($urls['is_current'] ? 'high' : 'mid', $urls['submitter'], null, 'cms_iotds');
 
                 $url = $urls['url'];
                 $thumb_url = $urls['thumb_url'];

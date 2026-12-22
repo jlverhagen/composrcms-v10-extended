@@ -294,7 +294,7 @@ class Module_cms_iotds extends Standard_crud_module
 
         check_edit_permission(($myrow['is_current'] == 1) ? 'high' : 'mid', $myrow['submitter']);
 
-        return $this->get_form_fields(null, $myrow['url'], $myrow['thumb_url'], $title, $caption, $myrow['is_current'], $myrow['allow_rating'], $myrow['allow_comments'], $myrow['allow_trackbacks'], $myrow['notes']);
+        return $this->get_form_fields(intval($id), $myrow['url'], $myrow['thumb_url'], $title, $caption, $myrow['is_current'], $myrow['allow_rating'], $myrow['allow_comments'], $myrow['allow_trackbacks'], $myrow['notes']);
     }
 
     /**
@@ -359,7 +359,7 @@ class Module_cms_iotds extends Standard_crud_module
     {
         $id = intval($_id);
 
-        $rows = $GLOBALS['SITE_DB']->query_select('iotd', array('is_current', 'submitter'), array('id' => $id), '', 1);
+        $rows = $GLOBALS['SITE_DB']->query_select('iotd', array('is_current', 'submitter', 'url', 'thumb_url'), array('id' => $id), '', 1);
         if (!array_key_exists(0, $rows)) {
             warn_exit(do_lang_tempcode('MISSING_RESOURCE', 'iotd'));
         }
@@ -374,8 +374,17 @@ class Module_cms_iotds extends Standard_crud_module
         require_code('themes2');
         $filename = '';
         $thumb_url = '';
-        $url = post_param_image('image', 'uploads/iotds_addon', null, true, true, $filename, $thumb_url);
-        reset_images_cleanup_pipeline_settings();
+        try {
+            $url = post_param_image('image', 'uploads/iotds_addon', null, false, true, $filename, $thumb_url);
+        } finally {
+            reset_images_cleanup_pipeline_settings();
+        }
+        if ($url === null) {
+            $url = $rows[0]['url'];
+            $thumb_url = $rows[0]['thumb_url'];
+        } elseif ($url === '') {
+            warn_exit(do_lang_tempcode('IMPROPERLY_FILLED_IN_UPLOAD'));
+        }
 
         $allow_rating = post_param_integer('allow_rating', 0);
         $allow_comments = post_param_integer('allow_comments', 0);

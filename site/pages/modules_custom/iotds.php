@@ -41,16 +41,35 @@ class Module_iotds
      */
     public function uninstall()
     {
+        // Only remove files owned by this installation. Never sweep legacy or shared directories.
+        if (!$GLOBALS['DEV_MODE'] && $GLOBALS['SITE_DB']->table_exists('iotd')) {
+            require_code('files');
+            $base = get_custom_file_base() . '/uploads/';
+            $dirs = array('url' => 'iotds_addon', 'thumb_url' => 'iotds_addon_thumbs');
+            $start = 0;
+            do {
+                $rows = $GLOBALS['SITE_DB']->query_select('iotd', array('url', 'thumb_url'), null, 'ORDER BY id', 100, $start);
+                foreach ($rows as $row) {
+                    foreach ($dirs as $field => $dir) {
+                        $path = rawurldecode($row[$field] ?? '');
+                        $name = basename($path);
+                        if (($name === '') || ($name[0] === '.') || ($name === 'index.html') || ($path !== 'uploads/' . $dir . '/' . $name)) {
+                            continue;
+                        }
+                        $file = $base . $dir . '/' . $name;
+                        if (is_file($file) && (realpath($file) === $file) && @unlink($file)) {
+                            sync_file($path);
+                        }
+                    }
+                }
+                $start += 100;
+            } while (count($rows) == 100);
+        }
         $GLOBALS['SITE_DB']->drop_table_if_exists('iotd');
 
         delete_privilege('choose_iotd');
 
         $GLOBALS['SITE_DB']->query_delete('trackbacks', array('trackback_for_type' => 'iotds'));
-
-        require_code('files');
-        if (!$GLOBALS['DEV_MODE']) {
-            deldir_contents(get_custom_file_base() . '/uploads/iotds_addon', true);
-        }
     }
 
     /**
