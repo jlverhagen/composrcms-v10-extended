@@ -114,4 +114,28 @@ class Hook_admin_setupwizard_installprofiles_portfolio
     public function install_code()
     {
     }
+
+    /** Homepage-only mode never applies the full wizard's addon changes. */
+    public function available()
+    {
+        return addon_installed('galleries');
+    }
+
+    public function homepage()
+    {
+        return <<<'COMCODE'
+[semihtml]
+[surround="hero_section"]
+[title]{!config:STARTER_PORTFOLIO_WELCOME}[/title]
+
+{!config:STARTER_PORTFOLIO_LEAD}
+
+[surround="hero_button"][page="_SEARCH:galleries"]{!config:STARTER_PORTFOLIO_FIRST}[/page][/surround]
+[surround="hero_button"][page=":feedback"]{!config:STARTER_PORTFOLIO_SECOND}[/page][/surround]
+[/surround]
+
+[block failsafe="1"]main_image_fader[/block]
+[/semihtml]
+COMCODE;
+    }
 }

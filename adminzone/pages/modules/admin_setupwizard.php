@@ -99,7 +99,7 @@ class Module_admin_setupwizard
 
         require_css('setupwizard');
         require_code('setupwizard');
-        if (in_array(post_param_string('installprofile', ''), setupwizard_starter_ids(), true)) {
+        if (in_array(post_param_string('installprofile', ''), setupwizard_starter_ids(true), true)) {
             warn_exit(do_lang_tempcode('IMPROPERLY_FILLED_IN'));
         }
 
@@ -267,7 +267,7 @@ class Module_admin_setupwizard
             }
             $_hook_bits = extract_module_functions($path, array('info'));
             $installprofile = is_array($_hook_bits[0]) ? call_user_func_array($_hook_bits[0][0], $_hook_bits[0][1]) : @eval($_hook_bits[0]);
-            if (in_array($hook, setupwizard_starter_ids(), true)) {
+            if (in_array($hook, setupwizard_starter_ids(true), true)) {
                 continue;
             }
             $installprofiles->attach(form_input_list_entry($hook, false, $installprofile['title']));
@@ -1151,7 +1151,7 @@ class Module_admin_setupwizard
                 return redirect_screen($this->title, build_url(array('page' => 'start'), ''), do_lang_tempcode('SUCCESS'));
             }
             $problem = setupwizard_starter_problem($hook);
-            $prefix = ($key === 'knowledge_base') ? 'STARTER_KB' : 'STARTER_CLUB';
+            $prefix = 'STARTER_' . strtoupper(array('knowledge_base' => 'kb', 'club_nonprofit' => 'club')[$key] ?? $key);
             $image = '/data/starter_' . $key . '.jpg';
             $cards->attach(do_template('SETUPWIZARD_STARTER', array(
                 'NAME' => do_lang($prefix),

@@ -148,10 +148,14 @@ function _get_zone_pages($installprofileblocks, $block_options, $collapse_zones,
 }
 
 // Starter profiles create one new override. Never run the full wizard mutation path.
-function setupwizard_starter_ids()
+function setupwizard_starter_ids($homepage_only = false)
 {
     $ids = array();
-    foreach (array('knowledge_base', 'club_nonprofit') as $id) {
+    $profiles = array('knowledge_base', 'club_nonprofit');
+    if (!$homepage_only) {
+        $profiles = array_merge($profiles, array('blog', 'community', 'infosite', 'minimalistic', 'portfolio', 'shopping'));
+    }
+    foreach ($profiles as $id) {
         $path = '/hooks/modules/admin_setupwizard_installprofiles/' . $id . '.php';
         if (is_file(get_file_base() . '/sources' . $path) && !is_file(get_custom_file_base() . '/sources_custom' . $path)) {
             $ids[] = $id;

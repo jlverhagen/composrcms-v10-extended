@@ -127,4 +127,29 @@ class Hook_admin_setupwizard_installprofiles_blog
     public function install_code()
     {
     }
+
+    /** Homepage-only mode never applies the full wizard's addon changes. */
+    public function available()
+    {
+        return addon_installed('news')
+            && addon_installed('newsletter');
+    }
+
+    public function homepage()
+    {
+        return <<<'COMCODE'
+[semihtml]
+[surround="hero_section"]
+[title]{!config:STARTER_BLOG_WELCOME}[/title]
+
+{!config:STARTER_BLOG_LEAD}
+
+[surround="hero_button"][page="_SEARCH:news:browse:blog=1"]{!config:STARTER_BLOG_FIRST}[/page][/surround]
+[surround="hero_button"][page="_SEARCH:newsletter"]{!config:STARTER_BLOG_SECOND}[/page][/surround]
+[/surround]
+
+[block blogs="1" show_in_full="1" param="0" fallback_full="13" fallback_archive="10" failsafe="1"]main_news[/block]
+[/semihtml]
+COMCODE;
+    }
 }
