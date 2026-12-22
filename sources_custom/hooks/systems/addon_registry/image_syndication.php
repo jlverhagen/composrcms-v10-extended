@@ -88,7 +88,7 @@ class Hook_addon_registry_image_syndication
      */
     public function get_description()
     {
-        return 'Syndicate attachments and gallery images to various photo services (at the time of writing, Photobucket). You may also use the service(s) for primary storage.';
+        return 'Provides image syndication for attachments and gallery images. Photobucket authorization and uploads are disabled pending verification of a supported HTTPS API. Existing image links are preserved.';
     }
 
     /**

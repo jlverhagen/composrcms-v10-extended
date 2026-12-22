@@ -26,6 +26,7 @@ require_once(dirname(__FILE__).'/PBAPI/Exception/Response.php');
  * @package PBAPI
  */
 class PBAPI {
+    const DISABLED = 'Legacy Photobucket transport is disabled (Core #94).';
     /**
      * Raw response, public to preserve access to the former dynamic property.
      *
@@ -306,28 +307,16 @@ class PBAPI {
      * @return PBAPI $this Fluent reference to self
      */
     public function get() {
-        $this->_validateRequest('get');
-        $this->_setResponse($this->request->get($this->uri, $this->params));
-        if (!$this->noReset) $this->reset();
-        return $this;
+        throw new PBAPI_Exception(self::DISABLED);
     }
     public function post() {
-        $this->_validateRequest('post');
-        $this->_setResponse($this->request->post($this->uri, $this->params));
-        if (!$this->noReset) $this->reset();
-        return $this;
+        throw new PBAPI_Exception(self::DISABLED);
     }
     public function put() {
-        $this->_validateRequest('put');
-        $this->_setResponse($this->request->put($this->uri, $this->params));
-        if (!$this->noReset) $this->reset();
-        return $this;
+        throw new PBAPI_Exception(self::DISABLED);
     }
     public function delete() {
-        $this->_validateRequest('delete');
-        $this->_setResponse($this->request->delete($this->uri, $this->params));
-        if (!$this->noReset) $this->reset();
-        return $this;
+        throw new PBAPI_Exception(self::DISABLED);
     }
     /**#@-*/
     
@@ -354,30 +343,14 @@ class PBAPI {
     }
     
     /**
-     * Go to Redirect URL
-     * does actual header()
+     * Retain the legacy redirect entry point without navigating to the provider.
      *
      * @param string $type [login|logout|...]
      * @param string $extra [optional] set 'extra' parameter
      * @throws PBAPI_Exception on invalid redirect
      */
     public function goRedirect($type = null, $extra = null) {
-        if (strpos($type, 'http://') !== 0) {
-            switch ($type) {
-                case 'login': $this->request->redirectLogin($extra);
-                case 'logout': $this->request->redirectLogout($extra);
-                default: throw new PBAPI_Exception('Invalid redirect', $this);
-            }
-        } else {
-            if ($extra) {
-                $sep = (strpos($type,'?')) ? '&' : '?';
-                $url = $type . $sep . 'extra='.$extra;
-            } else {
-                $url = $type;
-            }
-            header('Location: '.$url);
-            exit;
-        }
+        throw new PBAPI_Exception(self::DISABLED);
     }
 
     /////////////////////// Inter Class 'Private' Methods ///////////////////////
