@@ -146,3 +146,66 @@ function _get_zone_pages($installprofileblocks, $block_options, $collapse_zones,
 
     return $page_structure;
 }
+
+// Starter profiles create one new override. Never run the full wizard mutation path.
+function setupwizard_starter_ids()
+{
+    $ids = array();
+    foreach (array('knowledge_base', 'club_nonprofit') as $id) {
+        $path = '/hooks/modules/admin_setupwizard_installprofiles/' . $id . '.php';
+        if (is_file(get_file_base() . '/sources' . $path) && !is_file(get_custom_file_base() . '/sources_custom' . $path)) {
+            $ids[] = $id;
+        }
+    }
+    return $ids;
+}
+
+function setupwizard_starter_path()
+{
+    return get_custom_file_base() . '/pages/comcode_custom/' . get_site_default_lang() . '/start.txt';
+}
+
+function setupwizard_starter_problem($hook)
+{
+    $stock = get_file_base() . '/pages/comcode/EN/start.txt';
+    $target = setupwizard_starter_path();
+    clearstatcache();
+    if (!is_null(get_value('setupwizard_completed')) || !is_null(get_value('starter_home_used'))
+        || !is_file($stock) || !is_string($baseline = get_value('starter_home_baseline'))
+        || $baseline !== hash_file('sha256', $stock) || get_site_default_lang() !== 'EN'
+        || file_exists($target) || is_link($target) || realpath(dirname($target)) !== dirname($target)
+        || get_custom_file_base() !== get_file_base()
+        || $GLOBALS['SITE_DB']->query_select_value('zones', 'zone_default_page', array('zone_name' => '')) !== 'start') {
+        return 'STARTER_LOCKED';
+    }
+    return $hook->available() ? null : 'STARTER_MISSING';
+}
+
+function setupwizard_starter_create($hook)
+{
+    $problem = setupwizard_starter_problem($hook);
+    if ($problem !== null) {
+        return $problem;
+    }
+    $target = setupwizard_starter_path();
+    $contents = $hook->homepage() . "\n";
+    // Publish a complete file without replacing a concurrent edit.
+    $tmp = @tempnam(dirname($target), 'starter');
+    if ($tmp === false) {
+        return 'STARTER_FAILED';
+    }
+    try {
+        if (dirname($tmp) !== dirname($target) || file_put_contents($tmp, $contents) !== strlen($contents)) {
+            return 'STARTER_FAILED';
+        }
+        fix_permissions($tmp);
+        if (!@link($tmp, $target)) {
+            return 'STARTER_FAILED';
+        }
+    } finally {
+        @unlink($tmp);
+    }
+    set_value('starter_home_used', '1');
+    sync_file($target);
+    return null;
+}
