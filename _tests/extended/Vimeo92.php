@@ -51,14 +51,21 @@ class Media_renderer_with_fallback
 {
     public function fallback_render(...$args) { return null; }
 }
-function _create_media_template_parameters(...$args) { return array(); }
-function do_template($name, $args) { return array($name, $args['remote_id']); }
+function _create_media_template_parameters($url, $attributes, ...$args) { return array_change_key_case($attributes, CASE_UPPER); }
+function do_template($name, $args) { return array($name, $args['REMOTE_ID']); }
 function get_value($key, ...$args)
 {
     check92($key === 'vimeo_thumb_for__123', 'Unexpected setting read');
     return 'cached.jpg';
 }
 $url = 'https://vimeo.com/123';
+$template = file_get_contents($root . '/themes/default/templates/MEDIA_VIMEO.tpl');
+check92(str_contains($template, 'https://player.vimeo.com/video/{REMOTE_ID*}'), 'Player template');
+$lang = file_get_contents($root . '/lang_custom/EN/gallery_syndication_vimeo.ini');
+check92(str_contains($lang, 'VIMEO_API_RETIRED='), 'Language key');
+require $root . '/sources_custom/hooks/systems/addon_registry/gallery_syndication.php';
+$registry = new Hook_addon_registry_gallery_syndication();
+check92(in_array('sources_custom/vimeo.php', $registry->get_file_list(), true), 'Addon payload');
 $renderer = new Hook_media_rendering_vimeo();
 check92($renderer->render($url, $url, array(), false) === array('MEDIA_VIMEO', '123'), 'Embed');
 check92($renderer->get_video_thumbnail($url) === 'cached.jpg', 'Cached thumbnail');
