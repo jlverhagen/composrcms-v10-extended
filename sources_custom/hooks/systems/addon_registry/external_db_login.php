@@ -86,7 +86,7 @@ class Hook_addon_registry_external_db_login
      */
     public function get_description()
     {
-        return 'A customisable login_provider hook, to help allowing login with logins defined in another database/table. See comments in sources_custom/external_db.php for usage documentation. Requires programming. Unlike other Composr user-sync addons, it runs only on Composr\'s end and interactively, no changes to other systems or batch importing required.';
+        return 'Opt-in Conversr sign-in using a private MariaDB provider and Argon2id. Requires PHP PDO MySQL, provider setup and explicit configuration. Legacy password tables and remote session bridging are not supported. Review docs/extended/external-db-reference.md before upgrading.';
     }
 
     /**
@@ -138,6 +138,7 @@ class Hook_addon_registry_external_db_login
             'sources_custom/hooks/systems/login_providers_direct_auth/external_db.php',
             'sources_custom/hooks/systems/upon_login/external_db.php',
             'sources_custom/external_db.php',
+            'sources_custom/hooks/systems/cns_auth/extdb.php',
             'pages/modules_custom/join.php',
             'pages/modules_custom/lost_password.php',
             'pages/modules_custom/login.php',

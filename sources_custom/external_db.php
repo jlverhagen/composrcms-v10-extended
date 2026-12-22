@@ -13,185 +13,108 @@
  * @package    external_db_login
  */
 
-/*
-This addon syncs/logs-Composr-in when you log-in locally for the first time, or when a remote session already exists.
-It also re-syncs whenever a new Composr session is created, just in case the synched data got out of date.
-Only e-mail/username/password/DOB are synched.
-
-Lots of settings need making in the database via Commandr:
-
-:
-set_value('external_db_login__db_type', '?', true);
-set_value('external_db_login__db_name', '?', true);
-set_value('external_db_login__db_host', '?', true);
-set_value('external_db_login__db_user', '?', true);
-set_value('external_db_login__db_password', '?', true);
-set_value('external_db_login__table', '?', true);
-set_value('external_db_login__username_field', '?', true);
-set_value('external_db_login__password_field', '?', true);
-set_value('external_db_login__email_address_field', '?', true);
-set_value('external_db_login__dob_day_field', '?', true); // Optional
-set_value('external_db_login__dob_month_field', '?', true); // Optional
-set_value('external_db_login__dob_year_field', '?', true); // Optional
-set_value('external_db_login__dob_field', '?', true); // Optional
-set_value('external_db_login__session_name', '?', true); // Optional (only set if you've coded up the external_db_user_from_session function)
-set_value('external_join_url', '?', true); // Optional
-set_value('external_lost_password_url', '?', true); // Optional
-set_value('external_login_url', '?', true); // Optional
-*/
-
 /**
- * Get a connection to the external user database.
- *
- * @return object Database driver.
+ * Explicit site configuration only. See docs/extended/external-db-reference.md.
+ * Use one private schema per site, a Unix socket and a non-persistent connection.
+ * Closing the connection releases the per-site provisioning lock on all paths.
  */
-function external_db()
+function external_db_identify($login, $password, $member)
 {
-    $db_type = get_value('external_db_login__db_type', null, true);
-    if (is_null($db_type)) {
+    $cfg = $GLOBALS['SITE_INFO']['external_db_reference'] ?? null;
+    if (!is_array($cfg) || !isset($cfg['socket'], $cfg['database'], $cfg['user'], $cfg['password'], $cfg['issuer'])
+        || !preg_match('#^/[a-zA-Z0-9_./-]+$#D', $cfg['socket'])
+        || !preg_match('/^[A-Za-z0-9_]{1,64}$/D', $cfg['database'])
+        || !preg_match('/^[A-Za-z0-9_.-]{1,64}$/D', $cfg['issuer'])
+        || !extension_loaded('pdo_mysql') || !defined('PASSWORD_ARGON2ID') || (get_forum_type() !== 'cns')) {
         return null;
     }
-    $db_name = get_value('external_db_login__db_name', null, true);
-    $db_host = get_value('external_db_login__db_host', null, true);
-    $db_user = get_value('external_db_login__db_user', null, true);
-    $db_password = get_value('external_db_login__db_password', null, true);
+    try {
+        $db = new PDO('mysql:unix_socket=' . $cfg['socket'] . ';dbname=' . $cfg['database'] . ';charset=utf8mb4', $cfg['user'], $cfg['password'], array(
+            PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 3,
+        ));
+        $mode = get_option('one_per_email_address');
+        $predicate = ($mode === '2') ? 'email = ?' : 'username = ?';
+        $args = array($login);
+        if ($mode === '1') {
+            $predicate .= ' OR email = ?';
+            $args[] = $login;
+        }
+        $sql = 'SELECT subject, username, email, password_hash, active, verified, birth_date FROM identities WHERE (' . $predicate . ') LIMIT 2';
+        $query = $db->prepare($sql);
+        $query->execute($args);
+        $records = $query->fetchAll(PDO::FETCH_ASSOC);
+        if (count($records) !== 1) {
+            return null;
+        }
+        $r = $records[0];
+        if (((int) $r['active'] !== 1) || ((int) $r['verified'] !== 1)
+            || !preg_match('/^[a-f0-9]{32}$/D', $r['subject'])
+            || !preg_match('/^[A-Za-z][A-Za-z0-9_.-]{2,39}$/D', $r['username'])
+            || !filter_var($r['email'], FILTER_VALIDATE_EMAIL)
+            || (password_get_info($r['password_hash'])['algoName'] !== 'argon2id')
+            || !password_verify($password, $r['password_hash'])) {
+            return null;
+        }
 
-    require_code('database/' . filter_naughty_harsh($db_type));
-    $db = new DatabaseConnector($db_name, $db_host, $db_user, $db_password, '', false, object_factory('Database_Static_' . filter_naughty_harsh($db_type)));
+        // Serialise first imports and renames, then reconfirm the provider snapshot.
+        if ((int) $db->query("SELECT GET_LOCK(CONCAT('extdb:',MD5(DATABASE())),3)")->fetchColumn() !== 1) {
+            return null;
+        }
+        $query->execute($args);
+        if ($query->fetchAll(PDO::FETCH_ASSOC) !== $records) {
+            return null;
+        }
+        $link = $db->prepare('SELECT member_id, joined FROM member_links WHERE issuer=? AND subject=?');
+        $link->execute(array($cfg['issuer'], $r['subject']));
+        $binding = $link->fetch(PDO::FETCH_ASSOC);
+        $id = ($binding === false) ? null : (int) $binding['member_id'];
+        if (($member !== null) && ($member['id'] !== $id)) {
+            return null;
+        }
 
-    return $db;
-}
-
-/**
- * Find who is logged into the remote system.
- * THIS FUNCTION NEEDS CUSTOMISING. It is currently written for one particular ASP.net system.
- *
- * @return ?array User record for session (null: none).
- */
-function external_db_user_from_session()
-{
-    $coookie_session_name = get_value('external_db_login__session_name', null, true);
-    if (($coookie_session_name === null) || ($coookie_session_name === '')) {
-        return null; // No configured remote session cookie
-    }
-    if (empty($_COOKIE[$coookie_session_name])) {
-        return null; // No session
-    }
-    $cookie = $_COOKIE[$coookie_session_name];
-
-    $db = external_db();
-    if ($db === null) {
-        return null;
-    }
-
-    // Look for existing session. The particular system we are integrating has a ASP.net cookie session, and the ASP.net session contains the database session ID (yes, over-complex)
-    safe_ini_set('allow_url_open', '1');
-    $opts = array(
-        'http' => array(
-            'method' => "GET",
-            'header' =>
-                "Accept-language: en\r\n" .
-                "Cookie: ASP.NET_SessionId=" . $cookie . "\r\n"
-        )
-    );
-    $context = stream_context_create($opts);
-    $url = 'https://' . $_SERVER['HTTP_HOST'] . '/DumpSession.aspx'; // Call a script we made in ASP.net, grabbing the DB session ID
-    $session_id = file_get_contents($url, false, $context);
-    if ($session_id == '') {
-        return null;
-    }
-    $sql = 'SELECT u.* FROM tblUserSession s JOIN tbllogin u ON s.IDUser=u.Userid WHERE ' . $db->static_ob->db_string_equal_to('s.IDSession', $session_id);
-    $records = $db->query($sql);
-    return isset($records[0]) ? $records[0] : null; // If not set it's odd, remote session for a non-existent remote user
-}
-
-/**
- * Synchronise an external user.
- *
- * @param  MEMBER $member Authorised member.
- * @param  array $record User record to sync.
- */
-function external_db_user_sync($member, $record)
-{
-    $username_field = get_value('external_db_login__username_field', null, true);
-    $password_field = get_value('external_db_login__password_field', null, true);
-    $email_address_field = get_value('external_db_login__email_address_field', null, true);
-
-    require_code('crypt');
-    $salt = $GLOBALS['FORUM_DRIVER']->get_member_row_field($member, 'm_pass_salt');
-    if ($salt == '') {
-        $salt = produce_salt();
-    }
-    $new = ratchet_hash($record[$password_field], $salt);
-
-    $update_map = array(
-        'm_email_address' => $record[$email_address_field],
-        'm_validated_email_confirm_code' => '',
-        'm_password_compat_scheme' => '',
-        'm_password_change_code' => '',
-        'm_pass_hash_salted' => $new,
-        'm_pass_salt' => $salt,
-    );
-
-    $username = $record[$username_field];
-    if ($username != '') {
-        $update_map['m_username'] = $username; // Ok, it's valid, so we can sync it
-    }
-
-    // Re-sync e-mail address and password, just in case it was changed in the other system
-    //  NB: We have no way of synching local changes back. You could consider blocking off the members module
-    //      This code has been originally written with the intent of providing a stepping stone, so we are not all that concerned about synching stuff back
-    //      You could of course edit the other system to re-sync with Composr upon login
-
-    $GLOBALS['FORUM_DB']->query_update('f_members', $update_map, array('id' => $member), '', 1);
-}
-
-/**
- * Import an external user.
- *
- * @param  array $record User record to import.
- * @return MEMBER Authorised member.
- */
-function external_db_user_add($record)
-{
-    require_code('cns_members_action2');
-
-    $username_field = get_value('external_db_login__username_field', null, true);
-    $password_field = get_value('external_db_login__password_field', null, true);
-    $email_address_field = get_value('external_db_login__email_address_field', null, true);
-
-    $username = $record[$username_field];
-    $username = get_username_from_human_name($username);
-
-    $password = $record[$password_field];
-    $email_address = $record[$email_address_field];
-
-    $dob_day_field = get_value('external_db_login__dob_day_field', null, true);
-    $dob_day = mixed();
-    $dob_month = mixed();
-    $dob_year = mixed();
-    if (!empty($dob_day_field)) {
-        $dob_month_field = get_value('external_db_login__dob_month_field', null, true);
-        $dob_year_field = get_value('external_db_login__dob_year_field', null, true);
-        $dob_day = $record[$dob_day_field];
-        $dob_month = $record[$dob_month_field];
-        $dob_year = $record[$dob_year_field];
-    } else {
-        $dob_field = get_value('external_db_login__dob_field', null, true);
-        if (!empty($dob_field)) {
-            if ($record[$dob_field] != '') {
-                list($dob_year, $dob_month, $dob_day) = array_pad(explode('-', $record[$dob_field]), 3, null);
+        $forum = $GLOBALS['FORUM_DB'];
+        foreach (array('m_username' => $r['username'], 'm_email_address' => $r['email']) as $column => $value) {
+            foreach ($forum->query_select('f_members', array('id'), array($column => $value), '', 2) as $match) {
+                if ($match['id'] !== $id) {
+                    return null; // Never attach to an existing local account by profile attributes.
+                }
             }
         }
+        require_code('cns_members_action2');
+        $name = $r['username'];
+        if ((cns_check_name_valid($name, $id, null, true) !== null) || ($name !== $r['username'])) {
+            return null;
+        }
+        if ($id !== null) {
+            $rows = $forum->query_select('f_members', array('m_join_time', 'm_password_compat_scheme'), array('id' => $id), '', 1);
+            if (!isset($rows[0]) || ($rows[0]['m_password_compat_scheme'] !== 'extdb')
+                || ((int) $binding['joined'] !== $rows[0]['m_join_time']) || is_guest($id)) {
+                return null;
+            }
+            // The first lookup only resolves the ID. Sync during the native check.
+            if (($member !== null) && (($member['m_username'] !== $name) || ($member['m_email_address'] !== $r['email']))) {
+                $forum->query_update('f_members', array('m_username' => $name, 'm_email_address' => $r['email']), array('id' => $id, 'm_password_compat_scheme' => 'extdb'), '', 1);
+            }
+            return $id;
+        }
+
+        require_code('cns_members_action');
+        $day = $month = $year = null;
+        if ($r['birth_date'] !== null) {
+            list($year, $month, $day) = array_map('intval', explode('-', $r['birth_date']));
+            if (!checkdate($month, $day, $year)) {
+                return null;
+            }
+        }
+        $joined = time();
+        $validated = (get_option('require_new_member_validation') === '1') ? 0 : 1;
+        $id = cns_make_member($name, bin2hex(random_bytes(24)), $r['email'], null, $day, $month, $year, array(),
+            validated: $validated, join_time: $joined, allow_emails: 0, allow_emails_from_staff: 0, password_compatibility_scheme: 'extdb');
+        $insert = $db->prepare('INSERT INTO member_links (issuer,subject,member_id,joined) VALUES (?,?,?,?)');
+        $insert->execute(array($cfg['issuer'], $r['subject'], $id, $joined));
+        return $id;
+    } catch (PDOException $e) {
+        // Fail closed on outages, missing schema or conflicting links. No provider data in errors.
+        return null;
     }
-
-    // Ask Composrto finish off the profile
-    require_lang('cns');
-    require_code('cns_members');
-    require_code('cns_groups');
-    require_code('cns_members2');
-    require_code('cns_members_action');
-    $member = cns_member_external_linker($username, $password, '', false, $email_address, $dob_day, $dob_month, $dob_year);
-
-    return $member;
 }
