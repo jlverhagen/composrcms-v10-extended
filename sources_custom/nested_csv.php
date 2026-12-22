@@ -21,6 +21,40 @@
 function init__nested_csv()
 {
     require_lang('nested_csv');
+    require_code('fields');
+}
+
+/**
+ * Resolve a list definition against the files already read for this request.
+ * The optional parent file is the link table, so it must contain both headings.
+ */
+function nested_csv_field_spec($field, $files)
+{
+    $parts = array_map('trim', explode('|', $field['cf_default']));
+    $file = $parts[0];
+    if (!in_array(count($parts), array(1, 2, 4), true) || !isset($files[$file])) {
+        return null;
+    }
+    $headings = $files[$file]['headings'];
+    $heading = $parts[1] ?? option_value_from_field_array($field, 'csv_heading', '');
+    if (count($parts) == 1 && $heading === '') {
+        $heading = $headings[0] ?? '';
+    }
+    if (!is_string($heading) || $heading === '' || !in_array($heading, $headings, true)) {
+        return null;
+    }
+    if (count($parts) == 4) {
+        $links = $files[$parts[2]]['headings'] ?? array();
+        if ($parts[3] === '' || $parts[3] === $heading || !in_array($parts[3], $links, true) || !in_array($heading, $links, true)) {
+            return null;
+        }
+    }
+    return array(
+        'csv_filename' => $file,
+        'csv_heading' => $heading,
+        'csv_parent_filename' => $parts[2] ?? null,
+        'csv_parent_heading' => $parts[3] ?? null,
+    );
 }
 
 /**
@@ -30,6 +64,11 @@ function init__nested_csv()
  */
 function get_nested_csv_structure()
 {
+    static $csv_structure = array();
+    if ($csv_structure !== array()) {
+        return $csv_structure;
+    }
+
     if (get_forum_type() == 'cns') {
         require_code('cns_members');
         require_code('cns_groups');
@@ -39,22 +78,17 @@ function get_nested_csv_structure()
         $_custom_fields = array();
     }
 
-    static $csv_structure = array();
-    if ($csv_structure !== array()) {
-        return $csv_structure;
-    }
-
     $csv_files = array();
     if (file_exists(get_custom_file_base() . '/private_data')) {
         $dh = @opendir(get_custom_file_base() . '/private_data');
-        while (($csv_filename = readdir($dh)) !== false) {
-            if (substr($csv_filename, -4) != '.csv') {
+        while ($dh !== false && ($csv_filename = readdir($dh)) !== false) {
+            if (strtolower(substr($csv_filename, -4)) != '.csv' || !is_file(get_custom_file_base() . '/private_data/' . $csv_filename)) {
                 continue;
             }
 
-            $myfile = @fopen(get_file_base() . '/private_data/' . $csv_filename, 'rb');
+            $myfile = @fopen(get_custom_file_base() . '/private_data/' . $csv_filename, 'rb');
             if ($myfile === false) {
-                warn_exit('The CSV file "' . $csv_filename . '" could not be opened.');
+                continue;
             }
 
             $header_row = fgetcsv($myfile, 10000, escape: '\\');
@@ -66,6 +100,12 @@ function get_nested_csv_structure()
                 $csv_file['data'] = array();        // Array of rows                                    ?=>array(cols,col2,col3,...)
 
                 // Fill out 'headings'
+                $header_row = array_map('trim', $header_row);
+                $header_row[0] = preg_replace('/^\xEF\xBB\xBF/', '', $header_row[0]);
+                if (in_array('', $header_row, true) || count(array_unique($header_row)) != count($header_row)) {
+                    fclose($myfile);
+                    continue;
+                }
                 $csv_file['headings'] = $header_row;
 
                 // Fill out 'data' and 'lists'
@@ -91,85 +131,34 @@ function get_nested_csv_structure()
                 }
 
                 $csv_files[$csv_filename] = $csv_file;
-            } else {
-                warn_exit('No header row found for "' . $csv_filename . '".');
             }
 
             fclose($myfile);
+        }
+        if ($dh !== false) {
+            closedir($dh);
         }
     }
     $csv_structure['csv_files'] = $csv_files;
 
     $cpf_fields = array();
-    foreach ($_custom_fields as $cf => $custom_field) {
-        if (($custom_field['cf_type'] == 'list') || ($custom_field['cf_type'] == 'list_multi')) {
-            $_value = explode('|', $custom_field['cf_default']); // $_value will come up as file|heading(optional)|order(optional)
-            $csv_filename = $_value[0];
-
-            if (substr(strtolower($csv_filename), -4) == '.csv') {
-                if (!isset($_value[1])) {
-                    $_value[1] = null;
-                }
-                if (!isset($_value[2])) {
-                    $_value[2] = null;
-                }
-                if (!isset($_value[3])) {
-                    $_value[3] = null;
-                }
-                $csv_heading = $_value[1];
-                $csv_parent_filename = $_value[2];
-                $csv_parent_heading = $_value[3];
-
-                if (!array_key_exists($csv_filename, $csv_files)) { // Check referenced filename exists
-                    if (!file_exists(get_custom_file_base() . '/private_data')) {
-                        attach_message('Missing private_data directory for CSV file storage.', 'warn');
-                        break;
-                    }
-
-                    attach_message('Specified CSV file, ' . $csv_filename . ', not found for "' . $custom_field['trans_name'] . '".', 'warn');
-                    continue;
-                }
-                if (!in_array($csv_heading, $csv_files[$csv_filename]['headings'])) { // Check referenced heading exists
-                    attach_message('Specified heading,' . $csv_heading . ' , not found in CSV file for "' . $custom_field['trans_name'] . '".', 'warn');
-                    continue;
-                }
-                if ((!is_null($csv_parent_filename)) && (!is_null($csv_parent_heading))) {
-                    if (!array_key_exists($csv_parent_filename, $csv_files)) { // Check referenced filename exists
-                        attach_message('Specified parent CSV file, ' . $csv_parent_filename . ', not found for "' . $custom_field['trans_name'] . '".', 'warn');
-                        $csv_parent_filename = null;
-                        $csv_parent_heading = null;
-                    }
-                    if (!in_array($csv_parent_heading, $csv_files[$csv_parent_filename]['headings'])) { // Check referenced heading exists
-                        attach_message('Specified parent heading not found in CSV file for "' . $custom_field['trans_name'] . '".', 'warn');
-                        $csv_parent_filename = null;
-                        $csv_parent_heading = null;
-                    }
-                }
-
-                if (isset($cpf_fields[$csv_heading])) {
-                    attach_message('Specified heading,' . $csv_heading . ' ,used for more than one field.', 'warn');
-                    continue;
-                }
-
-                if ($csv_parent_filename === null || $csv_parent_heading === null) {
-                    if ($csv_parent_filename !== null || $csv_parent_heading !== null) {
-                        attach_message('Must supply parent CSV filename and parent heading or neither, in "' . $custom_field['trans_name'] . '".', 'warn');
-                        $csv_parent_filename = null;
-                        $csv_parent_heading = null;
-                    }
-                }
-
-                $cpf_fields[$csv_heading] = array(
-                    'id' => $custom_field['id'],
-                    'label' => get_translated_text($custom_field['cf_name'], $GLOBALS['FORUM_DB']),
-                    'possible_fields' => array('field_' . strval($custom_field['id']), $csv_heading), // Form field names that this CPF may appear as (may not all be real CPFs)
-                    'csv_filename' => $csv_filename,
-                    'csv_heading' => $csv_heading,
-                    'csv_parent_filename' => $csv_parent_filename,
-                    'csv_parent_heading' => $csv_parent_heading,
-                );
-            }
+    foreach ($_custom_fields as $custom_field) {
+        if (!in_array($custom_field['cf_type'], array('list', 'list_multi'), true)) {
+            continue;
         }
+        $spec = nested_csv_field_spec($custom_field, $csv_files);
+        if ($spec === null) {
+            continue;
+        }
+        $heading = $spec['csv_heading'];
+        // Preserve the original heading lookup and keep additional controls distinct.
+        $id = 'field_' . strval($custom_field['id']);
+        $key = isset($cpf_fields[$heading]) ? $id : $heading;
+        $cpf_fields[$key] = $spec + array(
+            'id' => $custom_field['id'],
+            'label' => get_translated_text($custom_field['cf_name'], $GLOBALS['FORUM_DB']),
+            'possible_fields' => array($id, $heading),
+        );
     }
     $csv_structure['cpf_fields'] = $cpf_fields;
 

@@ -20,229 +20,127 @@ i_solemnly_declare(I_UNDERSTAND_SQL_INJECTION | I_UNDERSTAND_XSS | I_UNDERSTAND_
 require_code('nested_csv');
 $csv_structure = get_nested_csv_structure();
 
-// Sanitisation to protect any data not destined to be available in the form
-$csv_headings_used = array();
-foreach ($csv_structure['cpf_fields'] as $csv_field) {
-    $csv_headings_used[$csv_field['csv_heading']] = 1;
-    $csv_headings_used[$csv_field['csv_parent_heading']] = 1;
-}
-foreach ($csv_structure['csv_files'] as $csv_filename => $csv_file) {
-    foreach ($csv_file['data'] as $i => $row) {
-        foreach (array_keys($row) as $csv_heading) {
-            if ($csv_heading == 'deprecated') {
-                continue;
-            }
-            if (!isset($csv_headings_used[$csv_heading])) {
-                unset($csv_structure['csv_files'][$csv_filename]['data'][$i][$csv_heading]);
-            }
+// Only pass the two columns needed for each configured relationship.
+$chains = array();
+foreach ($csv_structure['cpf_fields'] as $field) {
+    $parent_heading = $field['csv_parent_heading'];
+    if ($parent_heading === null) {
+        continue;
+    }
+    $parent = $csv_structure['cpf_fields'][$parent_heading] ?? null;
+    if ($parent === null) {
+        continue;
+    }
+
+    $values = array();
+    foreach ($csv_structure['csv_files'][$field['csv_filename']]['data'] as $row) {
+        $value = $row[$field['csv_heading']];
+        $values[$value] = ($values[$value] ?? false) || (($row['deprecated'] ?? '0') !== '1');
+    }
+    $pairs = array();
+    foreach ($csv_structure['csv_files'][$field['csv_parent_filename']]['data'] as $row) {
+        $value = $row[$field['csv_heading']];
+        if ($value !== '' && $row[$parent_heading] !== '' && isset($values[$value])) {
+            $pairs[] = array($row[$parent_heading], $value, !$values[$value] || (($row['deprecated'] ?? '0') === '1'));
         }
     }
+    $chains[] = array(
+        'parent' => $parent['possible_fields'],
+        'child' => $field['possible_fields'],
+        'prompt' => do_lang('SELECT_OTHER_FIRST', $parent['label']),
+        'pairs' => $pairs,
+    );
+}
+
+if (empty($chains)) {
+    return;
 }
 
 require_code('json');
-
-// Output JavaScript
-echo "
-    window.nested_csv_structure=" . json_encode($csv_structure) . ";
-
-    add_event_listener_abstract(window,'load',function() {
-        var forms=document.getElementsByTagName('form');
-        for (var i=0;i<forms.length;i++)
-        {
-            inject_form_select_chaining__form(forms[i]);
+echo '(function(chains, prompt) {';
+echo <<<'JS'
+    function findSelect(form, names) {
+        for (var i = 0; i < names.length; i++) {
+            var item = form.elements.namedItem(names[i]) || form.elements.namedItem(names[i] + '[]');
+            if (item && item.tagName === 'SELECT') return item;
         }
-    });
-
-    function inject_form_select_chaining__form(form)
-    {
-        var cpf_fields=window.nested_csv_structure.cpf_fields;
-        for (var i in cpf_fields)
-        {
-            var cpf_field=cpf_fields[i];
-            if (typeof cpf_field.possible_fields=='undefined') continue; // Is not part of list
-
-            var element=find_cpf_field_element(form,cpf_field);
-            if (element) inject_form_select_chaining__element(element,cpf_field,true);
-        }
-    }
-
-    function find_cpf_field_element(form,cpf_field)
-    {
-        for (var i=0;i<form.elements.length;i++)
-        {
-            if (form.elements[i].nodeName.toLowerCase()=='select')
-            {
-                    for (var j=0;j<cpf_field.possible_fields.length;j++)
-                    {
-                            if ((typeof form.elements[i].name!='undefined') && (cpf_field.possible_fields[j]==form.elements[i].name.replace('[]','')))
-                            {
-                                        return form.elements[i];
-                            }
-                    }
-            }
-        }
-
         return null;
     }
 
-    function find_selected_on_list(list)
-    {
-        var out=[];
-        for (var i=0;i<list.options.length;i++)
-        {
-            if (list.options[i].selected) out.push(list.options[i].value);
-        }
-        return out;
+    function selected(select) {
+        return Array.from(select.options).filter(function (o) {
+            return o.selected && o.value !== '';
+        }).map(function (o) { return o.value; });
     }
 
-    function inject_form_select_chaining__element(element,cpf_field,initial_run)
-    {
-        var cpf_fields=window.nested_csv_structure.cpf_fields;
+    function bind(form) {
+        var links = [];
+        chains.forEach(function (chain) {
+            var parent = findSelect(form, chain.parent);
+            var child = findSelect(form, chain.child);
+            if (!parent || !child || parent === child) return;
+            if (!child.csvChoices) child.csvChoices = Array.from(child.options);
+            links.push({parent: parent, child: child, chain: chain});
+        });
 
-        var changes_made_already=true;
-
-        if (cpf_field.csv_parent_heading!==null) // We need to look at parent to filter possibilities, if we have one
-        {
-            var current_value=find_selected_on_list(element);
-
-            element.innerHTML=''; // Wipe list contents
-            var option;
-
-            var parent_cpf_field_element=find_cpf_field_element(element.form,cpf_fields[cpf_field.csv_parent_heading]);
-            var current_parent_value=find_selected_on_list(parent_cpf_field_element);
-            if (current_parent_value.length==0) // Parent unset, so this is
-            {
-                    option=document.createElement('option');
-                    element.add(option,null);
-                    set_inner_html(option,'" . addslashes(do_lang('SELECT_OTHER_FIRST', 'xxx')) . "'.replace(/xxx/g,cpf_fields[cpf_field.csv_parent_heading].label));
-                    option.value='';
-            } else // Parent is set, so we need to filter possibilities
-            {
-                    // Work out available (filtered) possibilities
-                    var csv_data=window.nested_csv_structure.csv_files[cpf_field.csv_parent_filename].data;
-                    var possibilities=[];
-                    for (var i=0;i<csv_data.length;i++) // This is going through parent table. Note that the parent table must contain both the child and parent IDs, as essentially it is a linker table. Field names are defined as unique across all CSV files, so you don't need to use the same actual CSV file as the parent field was drawn from.
-                    {
-                            for (var j=0;j<current_parent_value.length;j++)
-                            {
-                                        if (csv_data[i][cpf_field.csv_parent_heading]==current_parent_value[j])
-                                        {
-                                                        if ((typeof csv_data[i]['deprecated']=='undefined') || (csv_data[i]['deprecated']=='0') || (typeof window.handle_csv_deprecation=='undefined') || (!window.window.handle_csv_deprecation))
-                                                        {
-                                                                            if (typeof csv_data[i][cpf_field.csv_heading]=='undefined')
-                                                                            {
-                                                                                                        console.log('Configured linker table does not include child field');
-                                                                            }
-                                                                            possibilities.push(csv_data[i][cpf_field.csv_heading]);
-                                                        }
-                                        }
-                            }
-                    }
-                    if (cpf_field.csv_parent_filename!=cpf_field.csv_filename)
-                    {
-                            csv_data=window.nested_csv_structure.csv_files[cpf_field.csv_filename].data;
-                            for (var i=0;i<csv_data.length;i++)
-                            {
-                                        if ((typeof csv_data[i]['deprecated']!='undefined') && (csv_data[i]['deprecated']=='1') && (typeof window.handle_csv_deprecation!='undefined') && (window.window.handle_csv_deprecation))
-                                        {
-                                                        for (var j=0;j<possibilities.length;j++)
-                                                        {
-                                                                            if (possibilities[j]==csv_data[i][cpf_field.csv_heading])
-                                                                            {
-                                                                                                        possibilities[j]=null; // Deprecated, so remove
-                                                                            }
-                                                        }
-                                        }
-                            }
-                    }
-                    possibilities.sort();
-
-                    // Add possibilities, selecting one if it matches old selection (i.e. continuity maintained)
-                    if (!element.multiple)
-                    {
-                            option=document.createElement('option');
-                            element.add(option,null);
-                            set_inner_html(option,'" . addslashes(do_lang('PLEASE_SELECT')) . "');
-                            option.value='';
-                    }
-                    var previous_one=null;
-                    for (var i=0;i<possibilities.length;i++)
-                    {
-                            if (possibilities[i]===null) continue;
-
-                            if (previous_one!=possibilities[i]) // don't allow dupes (which we know are sequential due to sorting)
-                            { // not a dupe
-                                        option=document.createElement('option');
-                                        element.add(option,null);
-                                        set_inner_html(option,escape_html(possibilities[i]));
-                                        option.value=possibilities[i];
-                                        if (current_value.length==0)
-                                        {
-                                                        if (element.multiple) // Pre-select all, if multiple input
-                                                        {
-                                                                            option.selected=true;
-                                                        }
-                                        } else
-                                        {
-                                                        for (var j=0;j<current_value.length;j++)
-                                                        {
-                                                                            if (possibilities[i]==current_value[j]) option.selected=true;
-                                                        }
-                                        }
-                                        previous_one=possibilities[i];
-                            }
-                    }
-                    if (!element.multiple)
-                    {
-                            if (element.options.length==2) element.selectedIndex=1; // Only one thing to select, so may as well auto-select it
-                    }
-            }
-
-            changes_made_already=true;
-        } else
-        {
-            changes_made_already=false;
+        function update(link, initial, seen) {
+            var child = link.child;
+            if (seen.indexOf(child) !== -1) return;
+            seen.push(child);
+            var parents = selected(link.parent);
+            var previous = selected(child);
+            var allowed = new Set();
+            link.chain.pairs.forEach(function (pair) {
+                if (parents.indexOf(pair[0]) !== -1 && !(pair[2] && window.handle_csv_deprecation)) {
+                    allowed.add(pair[1]);
+                }
+            });
+            child.options.length = 0;
+            if (!child.multiple) child.add(new Option(parents.length ? prompt : link.chain.prompt, ''));
+            child.csvChoices.forEach(function (option) {
+                var keep = previous.indexOf(option.value) !== -1;
+                // Keep older saved values visible on load, but clear invalid descendants on change.
+                if (option.value && (allowed.has(option.value) || (initial && keep))) {
+                    child.add(new Option(option.text, option.value, option.defaultSelected, keep));
+                }
+            });
+            form.csvLinks.forEach(function (next) {
+                if (next.parent === child) update(next, initial, seen);
+            });
         }
 
-        if (initial_run) // This may effectively be called on non-initial runs, but it would be due to the list filter changes causing a selection change that propagates
-        {
-            var all_refresh_functions=[];
-
-            if (typeof window.console!='undefined')
-                    console.log('Looking for children of '+cpf_field.csv_heading+'...');
-
-            for (var i in cpf_fields)
-            {
-                    var child_cpf_field=cpf_fields[i],refresh_function,child_cpf_field_element;
-
-                    if (child_cpf_field.csv_parent_heading==cpf_field.csv_heading)
-                    {
-                            if (typeof window.console!='undefined')
-                                        console.log(' '+cpf_field.csv_heading+' has child '+child_cpf_field.csv_heading);
-
-                            child_cpf_field_element=find_cpf_field_element(element.form,child_cpf_field);
-
-                            refresh_function=function(child_cpf_field_element,child_cpf_field) { return function() {
-                                        if (typeof window.console!='undefined')
-                                                        console.log('UPDATING: '+child_cpf_field.csv_heading);
-
-                                        if (child_cpf_field_element)
-                                                        inject_form_select_chaining__element(child_cpf_field_element,child_cpf_field,false);
-                            }; }(child_cpf_field_element,child_cpf_field);
-
-                            all_refresh_functions.push(refresh_function);
-                    }
-            }
-
-            element.onchange=function() {
-                    for (var i=0;i<all_refresh_functions.length;i++)
-                    {
-                            all_refresh_functions[i]();
-                    }
-            };
-        } else
-        {
-            element.onchange(); // Cascade
-        }
+        form.csvLinks = links;
+        links.forEach(function (link) {
+            if (link.child.csvParent === link.parent) return;
+            link.child.csvParent = link.parent;
+            update(link, true, []);
+        });
+        if (!links.length || form.csvBound) return;
+        form.csvBound = true;
+        form.addEventListener('change', function (event) {
+            form.csvLinks.forEach(function (link) {
+                if (link.parent === event.target) update(link, false, []);
+            });
+        });
     }
-";
+
+    function initialise() {
+        Array.from(document.forms).forEach(bind);
+        // Profile tabs may insert the fields after the page load event.
+        new MutationObserver(function (records) {
+            records.forEach(function (record) {
+                Array.from(record.addedNodes).forEach(function (node) {
+                    if (node.nodeType !== 1 || node.tagName === 'OPTION') return;
+                    if (node.tagName === 'FORM') bind(node);
+                    if (node.tagName === 'SELECT' && node.form) bind(node.form);
+                    Array.from(node.querySelectorAll('select')).forEach(function (s) {
+                        if (s.form) bind(s.form);
+                    });
+                });
+            });
+        }).observe(document.body, {childList: true, subtree: true});
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialise);
+    else initialise();
+JS;
+echo '})(' . json_encode($chains, JSON_HEX_TAG | JSON_HEX_AMP) . ',' . json_encode(do_lang('PLEASE_SELECT'), JSON_HEX_TAG | JSON_HEX_AMP) . ');';
