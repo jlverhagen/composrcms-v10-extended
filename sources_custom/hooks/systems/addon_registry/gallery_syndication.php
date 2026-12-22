@@ -88,9 +88,11 @@ class Hook_addon_registry_gallery_syndication
      */
     public function get_description()
     {
-        return 'Automatically syndicate out videos to YouTube or Vimeo, keeping them in sync, with the option to actually host the videos on these services via an embedded player (giving you free video transcoding and hosting).
+        return 'This addon was designed to sync gallery videos with external video services.
 
-Unfortunately YouTube support is [url="currently not functional"]https://compo.sr/tracker/view.php?id=3166[/url].';
+Vimeo has [url="retired the Advanced API"]https://help.vimeo.com/hc/en-us/articles/12427942328209-Deprecated-APIs-libraries-and-upload-methods[/url] used by this addon. Do not configure Vimeo syndication or start authorization. Existing Vimeo embeds use a separate player.
+
+YouTube support is [url="currently not functional"]https://compo.sr/tracker/view.php?id=3166[/url].';
     }
 
     /**

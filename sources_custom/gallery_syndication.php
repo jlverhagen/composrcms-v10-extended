@@ -35,6 +35,23 @@ function sync_video_syndication($local_id = null, $new_upload = false, $reupload
         }
     }
 
+    $hooks = find_all_hooks('modules', 'video_syndication');
+    $services = array();
+    $active = array();
+    foreach (array_keys($hooks) as $hook) {
+        require_code('hooks/modules/video_syndication/' . filter_naughty_harsh($hook));
+
+        $ob = object_factory('Hook_video_syndication_' . filter_naughty_harsh($hook));
+
+        $services[$hook] = $ob;
+        $active[$hook] = (bool)$ob->is_active();
+    }
+
+    // No provider can consume this work. Leave existing deferred markers intact.
+    if (!in_array(true, $active, true)) {
+        return;
+    }
+
     $local_videos = get_local_videos($local_id);
 
     if ((($consider_deferring) || ($num_local_videos > 1000)) && (cron_installed()) && (!is_null($local_id)) && (count($local_videos) == 1)) {
@@ -58,20 +75,10 @@ function sync_video_syndication($local_id = null, $new_upload = false, $reupload
         }
     }
 
-    $hooks = find_all_hooks('modules', 'video_syndication');
-    $services = array();
-    foreach (array_keys($hooks) as $hook) {
-        require_code('hooks/modules/video_syndication/' . filter_naughty_harsh($hook));
-
-        $ob = object_factory('Hook_video_syndication_' . filter_naughty_harsh($hook));
-
-        $services[] = $ob;
-    }
-
-    foreach ($services as $ob) {
+    foreach ($services as $hook => $ob) {
         $exists_remote = array();
 
-        if ($ob->is_active()) {
+        if ($active[$hook]) {
             // What is already on remote server
             $remote_videos = $new_upload ?/*no remote search needed*/
                 array() : $ob->get_remote_videos($local_id);
