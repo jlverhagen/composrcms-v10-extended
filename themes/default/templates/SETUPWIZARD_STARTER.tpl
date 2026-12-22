@@ -1,7 +1,10 @@
 <article class="starter_choice">
     <h3>{NAME*}</h3>
     {+START,IF_NON_EMPTY,{IMAGE}}
-        <a href="{IMAGE*}"><img src="{IMAGE*}" alt="{ALT*}" /><br />{!STARTER_PREVIEW}</a>
+        <details class="starter_preview">
+            <summary><img src="{IMAGE*}" alt="{ALT*}" /><span>{!STARTER_PREVIEW}</span></summary>
+            <div tabindex="0" role="region" aria-label="{NAME*}"><img src="{IMAGE*}" alt="{ALT*}" /></div>
+        </details>
     {+END}
     <p>{DESCRIPTION*}</p>
     <p>{NEEDS*}</p>
