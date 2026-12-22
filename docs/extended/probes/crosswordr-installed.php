@@ -24,7 +24,7 @@ return (function () {
         $page='w15_crossword_1207_php'.PHP_MAJOR_VERSION.PHP_MINOR_VERSION;$path=get_custom_file_base().'/adminzone/pages/comcode_custom/EN/'.$page.'.txt';
         $text='[title]W15 private Crosswordr PHP '.PHP_MAJOR_VERSION.'.'.PHP_MINOR_VERSION.'[/title]' . "\n\nOwned retained static crossword fixture.\n\n" . '[block param="'.$page.'" cols="15" rows="15" max_words="1" cache="0"]main_crossword[/block]' . "\n";
         $check(!is_file($path)||file_get_contents($path)===$text,'owned_page_new_or_exact');if(!is_file($path))file_put_contents($path,$text);chmod($path,0640);$check(file_get_contents($path)===$text,'owned_page_exact');
-        $check($before===$snapshot(),'keyword_catalogue_rows_preserved');$check(!class_exists('PHP_Crossword_Client',false),'legacy_client_not_loaded');
+        $check($before===$snapshot(),'keyword_catalogue_rows_preserved');$check(!class_exists('PHPCrosswordClient',false),'legacy_client_not_loaded');
         return array('php'=>PHP_VERSION,'sapi'=>PHP_SAPI,'checks'=>$checks,'native_pool_count'=>$n,'native_generator_success'=>$ok,'cache_identifier'=>$id,'cache_value_sha256'=>hash('sha256',serialize($cached)),'miniblock_html_sha256'=>hash('sha256',$cold),'page'=>$page,'page_sha256'=>hash('sha256',$text),'scope'=>'Native forum/keyword word pool, generator and boundary cases, actual cold/warm cache and installed miniblock; owned synthetic single-word cases identified separately. No source/CMS/cache adapters, member writes or legacy client invocation. Private browser page tested separately.');
     }finally{restore_error_handler();error_reporting($old_reporting);}
 })();
