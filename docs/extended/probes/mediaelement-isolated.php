@@ -21,10 +21,10 @@ require $root . '/sources/media_renderer.php'; init__media_renderer();
 require $root . '/sources/hooks/systems/media_rendering/audio_websafe.php';
 require $root . '/sources/hooks/systems/media_rendering/video_websafe.php';
 $r = new Hook_addon_registry_mediaelement(); $files = $r->get_file_list();
-ck(count($files) === 15 && count(array_unique($files)) === 15, '15 unique payloads');
+ck(count($files) === 9 && count(array_unique($files)) === 9, '9 unique payloads');
 ck($r->get_version() === 10.0 && $r->get_category() === 'Graphical', 'registry version/category');
 ck($r->get_chmod_array() === array() && $r->get_chmod_array(true) === array(), 'permissions');
-ck($r->get_licence() === 'MIT License' && $r->get_copyright_attribution() === array('John Dyer'), 'licence attribution');
+ck($r->get_licence() === 'MIT License' && $r->get_copyright_attribution() === array('John Dyer', 'MediaElement'), 'licence attribution');
 ck($r->get_dependencies() === array('requires' => array(), 'recommends' => array(), 'conflicts_with' => array()), 'dependencies');
 ck($r->get_applicable_tutorials() === array(), 'tutorials');
 foreach (array('get_author', 'get_description', 'get_default_icon') as $method) { ck($r->$method() !== '', 'registry text'); }
@@ -50,8 +50,9 @@ foreach (array('audio', 'video') as $type) {
         }
     }
     $template = file_get_contents($root . '/themes/default/templates_custom/MEDIA_' . strtoupper($type) . '_WEBSAFE.tpl');
-    ck(strpos($template, '{$REQUIRE_JAVASCRIPT,jquery}') < strpos($template, '{$REQUIRE_JAVASCRIPT,mediaelement-and-player}') && strpos($template, '{$REQUIRE_JAVASCRIPT,jquery}') !== false, 'jQuery declared before player');
+    ck(strpos($template, '{$REQUIRE_JAVASCRIPT,composr_mediaelement}') !== false, 'local initializer');
+    ck(strpos($template, '<object') === false && strpos($template, 'controls="controls"') !== false, 'native fallback');
     ck(strpos($template, '{$ENSURE_PROTOCOL_SUITABILITY*,{URL}}') !== false && strpos($template, '{MIME_TYPE*}') !== false, 'escaped source/MIME contract (static)');
-    ck(strpos($template, '<' . $type . ' ') !== false && strpos($template, 'new MediaElementPlayer(') !== false, 'HTML5/player contract (static)');
+    ck(strpos($template, '<' . $type . ' ') !== false && strpos($template, 'window.composrMediaPlayer(') !== false, 'HTML5/player contract (static)');
 }
-echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'diagnostics' => array(), 'limits' => 'Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Native image header inspection, static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance.')) . "\n";
+echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'diagnostics' => array(), 'limits' => 'Actual registry/Core media parent/audio-video hooks/parameter normalization with fixture options/privileges/Comcode/template/language/URL services. Static template contracts only. No actual Tempcode compiler/install/FPM/browser/jQuery/player/codec/network/Flash/Silverlight/security acceptance.')) . "\n";

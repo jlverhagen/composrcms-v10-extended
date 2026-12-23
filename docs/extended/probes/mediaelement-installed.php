@@ -40,11 +40,11 @@ return (function () {
             $special=$root.$file.'?w15=owned&label=%22%3Ctest%3E';$html=$hook->render(make_string_tempcode($special),make_string_tempcode($special),$attrs,false,7)->evaluate();++$cases;
             $ck(strpos($html,'?w15=owned&amp;label=%22%3Ctest%3E')!==false,'native_tempcode_url_escaped_'.$type);file_put_contents($dir.'/php'.PHP_MAJOR_VERSION.PHP_MINOR_VERSION.'-'.$type.'-special.html',$html);
             $out=render_media_url($root.$file,$root.$file,$attrs,false,7,$type==='audio'?MEDIA_TYPE_AUDIO:MEDIA_TYPE_VIDEO,$type.'_websafe');$ck($out!==null&&strpos($out->evaluate(),'<'.$type.' ')!==false,'native_dispatch_'.$type);++$cases;
-            $tpl=file_get_contents(get_custom_file_base().'/themes/default/templates_custom/MEDIA_'.strtoupper($type).'_WEBSAFE.tpl');$ck(strpos($tpl,'{$REQUIRE_JAVASCRIPT,jquery}')!==false&&strpos($tpl,'{$REQUIRE_JAVASCRIPT,jquery}')<strpos($tpl,'{$REQUIRE_JAVASCRIPT,mediaelement-and-player}'),'installed_dependency_declaration_'.$type);
+            $tpl=file_get_contents(get_custom_file_base().'/themes/default/templates_custom/MEDIA_'.strtoupper($type).'_WEBSAFE.tpl');$ck(strpos($tpl,'{$REQUIRE_JAVASCRIPT,composr_mediaelement}')!==false&&strpos($tpl,'<object')===false,'installed_dependency_declaration_'.$type);
         }
         $ck(count($ids)===count(array_unique($ids)),'multiple_unique_ids');
         $GLOBALS['TEMPCODE_SETGET']['raw_video']='1';$attrs['mime_type']='video/webm';$attrs['filename']='blue.webm';$raw=(new Hook_media_rendering_video_websafe())->render($root.'blue.webm',$root.'blue.webm',$attrs,false,7)->evaluate();++$cases;
-        $ck(strpos($raw,'<video')!==false&&strpos($raw,'new MediaElementPlayer')===false&&strpos($raw,'<object')===false,'native_raw_video');file_put_contents($dir.'/php'.PHP_MAJOR_VERSION.PHP_MINOR_VERSION.'-raw-video.html',$raw);
+        $ck(strpos($raw,'<video')!==false&&strpos($raw,'window.composrMediaPlayer')===false&&strpos($raw,'<object')===false,'native_raw_video');file_put_contents($dir.'/php'.PHP_MAJOR_VERSION.PHP_MINOR_VERSION.'-raw-video.html',$raw);
         if($oldraw[0])$GLOBALS['TEMPCODE_SETGET']['raw_video']=$oldraw[1];else unset($GLOBALS['TEMPCODE_SETGET']['raw_video']);
         $page=get_custom_file_base().'/adminzone/pages/comcode_custom/EN/w15_mediaelement_events_1209.txt';
         $content="[title]W15 Mediaelement acceptance[/title]\nOwned silent MP3 and blue VP8 WebM. No third-party media or legacy plugin execution.\n";

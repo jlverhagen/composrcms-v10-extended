@@ -28,7 +28,7 @@
                     }, function () {}); // Keep the default labels if the locale is missing.
                 });
             }
-            assets = Promise.all([script, load(base + 'mediaelementplayer.css')]);
+            assets = Promise.all([script, load(base + 'mediaelementplayer.css', true)]);
         }
         return assets;
     }
@@ -59,6 +59,13 @@
         if (!node || node.getAttribute('data-composr-player')) return;
         node.setAttribute('data-composr-player', '1');
         if (track) node.addEventListener('play', track);
+        var source = node.querySelector('source');
+        if (source && source.type && !node.canPlayType(source.type)) {
+            // Preserve access to older formats the native renderer cannot decode.
+            var link = node.querySelector('a');
+            if (link) node.parentNode.appendChild(link);
+            return;
+        }
         if (!window.Promise) {
             bindSlideshow(node);
             return;
@@ -72,7 +79,7 @@
                 container.style.aspectRatio = node.width + ' / ' + node.height;
             }
             try {
-                new window.MediaElementPlayer(node, {
+                var player = new window.MediaElementPlayer(node, {
                     renderers: ['html5'],
                     iconSprite: base + 'mejs-controls.svg',
                     audioWidth: '100%',
@@ -85,6 +92,14 @@
                 if (video) {
                     node.style.width = '100%';
                     node.style.height = '100%';
+                    // The vendor restores pixel dimensions on exit, including the
+                    // fullscreen size in some browsers. Return to the bounded wrapper.
+                    container.addEventListener('exitedfullscreen', function () {
+                        player.setPlayerSize('100%', '100%');
+                        node.style.width = '100%';
+                        node.style.height = '100%';
+                        player.setControlsSize();
+                    }, true);
                 }
             } catch (error) {
                 container.style.aspectRatio = '';
