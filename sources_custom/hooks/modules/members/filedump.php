@@ -26,7 +26,9 @@ class Hook_members_filedump
      */
     public function run($member_id)
     {
-        if (!addon_installed('filedump')) {
+        require_code('hooks/systems/profiles_tabs/filedump');
+        $path = Hook_profiles_tabs_filedump::folder_for($member_id, get_member());
+        if ($path === null) {
             return array();
         }
 
@@ -34,17 +36,11 @@ class Hook_members_filedump
         if (is_null($zone)) {
             return array();
         }
-        if (!has_zone_access(get_member(), $zone)) {
+        if (!has_zone_access(get_member(), $zone) || !has_actual_page_access(get_member(), 'filedump', $zone)) {
             return array();
         }
 
         require_lang('filedump');
-
-        $path = $GLOBALS['FORUM_DRIVER']->get_username($member_id);
-        if (($path === null) || ($path === '') || ($path === '.') || ($path === '..') || (strpos($path, '/') !== false) || (strpos($path, chr(92)) !== false) || (strpos($path, chr(0)) !== false)) {
-            return array();
-        }
-
 
         return array(array('content', do_lang_tempcode('FILEDUMP'), build_url(array('page' => 'filedump', 'type' => 'browse', 'place' => '/' . $path . '/'), $zone), 'menu/cms/filedump'));
     }

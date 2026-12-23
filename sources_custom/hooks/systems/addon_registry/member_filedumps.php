@@ -107,7 +107,7 @@ class Hook_addon_registry_member_filedumps
     public function get_dependencies()
     {
         return array(
-            'requires' => array(),
+            'requires' => array('filedump'),
             'recommends' => array(),
             'conflicts_with' => array()
         );
