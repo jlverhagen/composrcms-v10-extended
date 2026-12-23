@@ -27,7 +27,29 @@ class Hook_profiles_tabs_filedump
      */
     public function is_active($member_id_of, $member_id_viewing)
     {
-        return (($member_id_of == $member_id_viewing) || (has_privilege($member_id_viewing, 'assume_any_member')));
+        return self::folder_for($member_id_of, $member_id_viewing) !== null;
+    }
+
+    /**
+     * Resolve a subject folder for all Member Filedumps listings.
+     *
+     * @param  MEMBER $owner Profile subject
+     * @param  MEMBER $viewer Current viewer
+     * @return ?string Folder name (null: unavailable)
+     */
+    public static function folder_for($owner, $viewer)
+    {
+        if (is_guest($viewer) || is_guest($owner) || (($owner != $viewer) && !has_privilege($viewer, 'assume_any_member'))) {
+            return null;
+        }
+        if (!addon_installed('filedump') || !$GLOBALS['SITE_DB']->table_exists('filedump')) {
+            return null;
+        }
+        $name = $GLOBALS['FORUM_DRIVER']->get_username($owner);
+        if (($name === null) || ($name === '') || ($name === '.') || ($name === '..') || (strpbrk($name, "/\\\0") !== false)) {
+            return null;
+        }
+        return $name;
     }
 
     /**
@@ -40,6 +62,9 @@ class Hook_profiles_tabs_filedump
      */
     public function render_tab($member_id_of, $member_id_viewing, $leave_to_ajax_if_possible = false)
     {
+        if (!$this->is_active($member_id_of, $member_id_viewing) || ($member_id_viewing != get_member())) {
+            return array(new Tempcode(), null, 70, 'menu/cms/filedump');
+        }
         require_lang('filedump');
 
         $title = do_lang_tempcode('_FILEDUMP');
