@@ -21,7 +21,10 @@ class CommentsFixtureTemplate {
     public function handle_symbol_preprocessing() { $this->processed = true; ++$GLOBALS['preprocess']; }
 }
 class CommentsFixtureForum {
-    public function forum_id_from_name($name) { ck($name === $GLOBALS['lang']['MEMBER_COMMENTS_FORUM_NAME'], 'forum lookup language'); return $GLOBALS['forum_id']; }
+    public function forum_id_from_name($name) { ck($name === $GLOBALS['lang']['MEMBER_COMMENTS_FORUM_NAME'], 'forum lookup language'); if (!array_key_exists($name, $GLOBALS['FORUM_NAMES_TO_IDS_CACHE'])) {
+            $GLOBALS['FORUM_NAMES_TO_IDS_CACHE'][$name] = $GLOBALS['forum_id'];
+        }
+        return $GLOBALS['FORUM_NAMES_TO_IDS_CACHE'][$name]; }
     public function get_username($id) { ck($id === 10, 'owner lookup'); return $GLOBALS['username']; }
 }
 class CommentsFixtureDB {
@@ -37,6 +40,7 @@ class CommentsFixtureDB {
     public function query_insert($table, $row) { ck($table === 'notifications_enabled', 'notification insert'); $GLOBALS['inserted'][] = $row; $GLOBALS['existing_notification'] = 99; }
 }
 function reset_comments($forum = 12, $notification = null, $name = 'Profile owner') {
+    $GLOBALS['FORUM_NAMES_TO_IDS_CACHE'] = array('Other' => 41);
     $GLOBALS['forum_id'] = $forum; $GLOBALS['existing_notification'] = $notification; $GLOBALS['username'] = $name;
     $GLOBALS['interesting'] = false; $GLOBALS['post_probes'] = 0; $GLOBALS['preprocess'] = 0;
     $GLOBALS['created'] = array(); $GLOBALS['inserted'] = array(); $GLOBALS['queries'] = array(); $GLOBALS['notification_maps'] = array();
@@ -69,6 +73,7 @@ foreach (array(0, 10, 11) as $viewer) { foreach (array(null, 12) as $forum) { fo
     if ($forum === null) {
         $a = $GLOBALS['created'][0]; ck(count($a) === 14 && $a[0] === 'Member comments' && $a[2] === 3 && $a[4] === 1 && $a[5] === 20 && $a[12] === 1 && $a[13] === 1, 'forum creation arguments');
     }
+    ck($GLOBALS['FORUM_NAMES_TO_IDS_CACHE'] === array('Other' => 41, 'Member comments' => $forum ?? 55), 'current forum lookup resolved and unrelated entries preserved');
     ck($GLOBALS['notification_maps'] === array(), 'no profile subscription lookup');
     ck($GLOBALS['inserted'] === array() && $GLOBALS['existing_notification'] === $notification, 'no implicit subscription or preference change');
     ck($out[1]->name === 'CNS_MEMBER_PROFILE_COMMENTS' && $out[1]->params['MEMBER_ID'] === '10' && $out[1]->params['FORUM_NAME'] === 'Member comments', 'template binding');

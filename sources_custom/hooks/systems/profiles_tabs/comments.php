@@ -61,6 +61,10 @@ class Hook_profiles_tabs_comments
             $allows_anonymous_posts = is_null($val) ? 1 : intval(round($val));
 
             $forum_id = cns_make_forum($forum_name, '', $forum_grouping_id, array(), db_get_first_id()/*parent*/, 20/*position*/, 1, 1, '', '', '', 'last_post', 1/*is threaded*/, $allows_anonymous_posts);
+
+            // The CNS driver cached the missing name before creation. The comments
+            // block and repeated renders need the new forum in this request.
+            $GLOBALS['FORUM_NAMES_TO_IDS_CACHE'][$forum_name] = $forum_id;
         }
 
         // The comments block exposes notification controls. A missing row may be
