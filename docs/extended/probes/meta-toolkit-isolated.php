@@ -109,10 +109,11 @@ if ($mode === 'coverage') {
     require $source . '/adminzone/pages/minimodules_custom/string_scan.php';
     $html = ob_get_clean();
     $rows = meta_language_coverage('ZZ');
-    ck($rows['lang/a.ini'] === array(3, array('DUPLICATE'), array('EMPTY_VALUE')), 'missing in first file, empty and zero distinct');
-    ck($rows['lang/b.ini'] === array(1, array(), array()), 'present in second file');
-    ck($rows['lang_custom/a.ini'] === array(1, array('CUSTOM_ONLY'), array()), 'custom separate');
-    ck(!isset($rows['lang/linked.ini']), 'linked file skipped');
+    ck($rows['a.ini'] === array(3, array('DUPLICATE'), array('EMPTY_VALUE'), array('EXTRA')), 'missing in first file, empty and zero distinct');
+    ck($rows['b.ini'] === array(1, array(), array(), array()), 'present in second file');
+    ck($rows['addon.ini'] === array(1, array('CUSTOM_ONLY'), array(), array()), 'custom reference');
+    ck($rows['pack.ini'] === array(1, array(), array(), array()), 'custom language pack covers core');
+    ck(!isset($rows['linked.ini']), 'linked file skipped');
     ck(strpos($html, 'a&amp;b.ini') !== false && strpos($html, 'a&b.ini') === false, 'escaped file');
     ck(strpos($html, 'PRIVATE_FIXTURE_VALUE') === false, 'values omitted');
     ck(strpos($html, 'File coverage for ZZ') !== false, 'selected language');

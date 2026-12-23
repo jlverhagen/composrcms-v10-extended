@@ -9990,41 +9990,49 @@ function find_strings($from)
     return array_keys($out);
 }
 
-/**
- * Compare physical fallback definitions with the same file in the chosen
- * language. Keep custom overrides separate from shipped language files.
- */
-function meta_language_coverage($lang)
+// Inventory physical definitions only. A fallback is not a translation.
+function meta_language_files($lang)
 {
-    $roots = array('lang' => get_file_base() . '/lang', 'lang_custom' => get_custom_file_base() . '/lang_custom');
-    if (get_custom_file_base() !== get_file_base()) {
-        $roots['base/lang_custom'] = get_file_base() . '/lang_custom';
-    }
-    $coverage = array();
-    foreach ($roots as $label => $root) {
-        $source = $root . '/' . fallback_lang();
-        $target = $root . '/' . $lang;
-        if (is_link($root) || is_link($source) || !is_dir($source) || !is_readable($source)) {
+    $roots = array(get_file_base() . '/lang', get_file_base() . '/lang_custom', get_custom_file_base() . '/lang_custom');
+    $files = array();
+    foreach (array_unique($roots) as $root) {
+        $dir = $root . '/' . $lang;
+        if (is_link($root) || is_link($dir) || !is_dir($dir) || !is_readable($dir)) {
             continue;
         }
-        foreach (scandir($source) as $file) {
-            $path = $source . '/' . $file;
-            if ((substr($file, -4) !== '.ini') || is_link($path) || !is_file($path) || !is_readable($path)) {
-                continue;
+        foreach (scandir($dir) as $file) {
+            $path = $dir . '/' . $file;
+            if ((substr($file, -4) === '.ini') && !is_link($path) && is_file($path) && is_readable($path)) {
+                $files[$file][] = $path;
             }
-            $keys = array();
-            _get_lang_file_map($path, $keys, 'strings', false, false, fallback_lang());
-            $values = array();
-            $path = $target . '/' . $file;
-            if (!is_link($target) && !is_link($path) && is_file($path) && is_readable($path)) {
-                _get_lang_file_map($path, $values, 'strings', false, false, $lang);
-            }
-            $missing = array_keys(array_diff_key($keys, $values));
-            $empty = array_keys(array_intersect_key(array_filter($values, function ($v) {
-                return $v === '';
-            }), $keys));
-            $coverage[$label . '/' . $file] = array(count($keys), $missing, $empty);
         }
+    }
+    return $files;
+}
+
+function meta_language_coverage($lang)
+{
+    require_code('lang_compile');
+    $source = meta_language_files(fallback_lang());
+    $target = meta_language_files($lang);
+    $files = array_keys($source + $target);
+    sort($files, SORT_STRING);
+    $coverage = array();
+    foreach ($files as $file) {
+        $keys = array();
+        $values = array();
+        foreach ($source[$file] ?? array() as $path) {
+            _get_lang_file_map($path, $keys, 'strings', false, false, fallback_lang());
+        }
+        foreach ($target[$file] ?? array() as $path) {
+            _get_lang_file_map($path, $values, 'strings', false, false, $lang);
+        }
+        $missing = array_keys(array_diff_key($keys, $values));
+        $empty = array_keys(array_intersect_key(array_filter($values, function ($v) {
+            return $v === '';
+        }), $keys));
+        $extra = array_keys(array_diff_key($values, $keys));
+        $coverage[$file] = array(count($keys), $missing, $empty, $extra);
     }
     return $coverage;
 }

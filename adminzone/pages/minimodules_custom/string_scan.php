@@ -33,12 +33,12 @@ echo '</ul>';
 
 list($admin, $public, $shared, $unknown) = string_scan($lang);
 echo '<h2>File coverage for ' . escape_html($lang) . '</h2>';
-echo '<p>Each row compares one readable ' . escape_html(fallback_lang()) . ' file with its counterpart in the selected language. Missing keys may use fallback text. Empty values may be intentional. Custom files are separate. This report cannot assess translation quality.</p>';
-echo '<table class="columned_table wide_table"><thead><tr><th scope="col">File</th><th scope="col">Reference keys</th><th scope="col">Missing</th><th scope="col">Empty</th></tr></thead><tbody>';
+echo '<p>Each row compares one ' . escape_html(fallback_lang()) . ' file with its counterpart in the selected language. Missing keys may use fallback text. Empty values may be intentional. Readable custom definitions override matching keys in the same file. Extra keys may belong to addons. This report cannot assess translation quality.</p>';
+echo '<table class="columned_table wide_table"><thead><tr><th scope="col">File</th><th scope="col">Reference keys</th><th scope="col">Missing</th><th scope="col">Empty</th><th scope="col">Extra</th></tr></thead><tbody>';
 foreach (meta_language_coverage($lang) as $file => $row) {
-    list($total, $missing, $empty) = $row;
+    list($total, $missing, $empty, $extra) = $row;
     echo '<tr><th scope="row">' . escape_html($file) . '</th><td>' . escape_html(integer_format($total)) . '</td>';
-    foreach (array($missing, $empty) as $keys) {
+    foreach (array($missing, $empty, $extra) as $keys) {
         echo '<td>';
         if (empty($keys)) {
             echo '0';

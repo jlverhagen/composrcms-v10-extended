@@ -16,11 +16,14 @@ def main():
         base = Path(directory)
         for name, text in {
             "lang/EN/a.ini": "DUPLICATE=one\nEMPTY_VALUE=two\nZERO_VALUE=three",
-            "lang/ZZ/a.ini": "EMPTY_VALUE=\nZERO_VALUE=0",
+            "lang/ZZ/a.ini": "EMPTY_VALUE=filled",
             "lang/EN/b.ini": "DUPLICATE=one",
             "lang/ZZ/b.ini": "DUPLICATE=PRIVATE_FIXTURE_VALUE",
             "lang/EN/a&b.ini": "MORE_KEYS=value",
-            "lang_custom/EN/a.ini": "CUSTOM_ONLY=one",
+            "lang_custom/EN/addon.ini": "CUSTOM_ONLY=one",
+            "lang_custom/ZZ/a.ini": "EMPTY_VALUE=\nZERO_VALUE=0\nEXTRA=one",
+            "lang_custom/ZZ/pack.ini": "PACK_KEY=one",
+            "lang/EN/pack.ini": "PACK_KEY=english",
         }.items():
             path = base / name
             path.parent.mkdir(parents=True, exist_ok=True)
