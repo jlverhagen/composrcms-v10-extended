@@ -39,6 +39,10 @@ function init__config()
                 $_cache = $SMART_CACHE->get('CONFIG_OPTIONS');
                 if ($_cache !== null) {
                     foreach ($_cache as $c_key => $c_value) {
+                        // A flattened value cannot tell a generated header from an administrator's menu.
+                        if ($c_key === 'header_menu_call_string') {
+                            continue;
+                        }
                         $CONFIG_OPTIONS_CACHE[$c_key] = array('_cached_string_value' => $c_value, 'c_value' => $c_value);
                     }
                 }
@@ -134,9 +138,9 @@ function load_config_options()
     }
 
     if (multi_lang_content()) {
-        $select = array('c_name', 'c_value', 'c_value_trans', 'c_needs_dereference');
+        $select = array('c_name', 'c_set', 'c_value', 'c_value_trans', 'c_needs_dereference');
     } else {
-        $select = array('c_name', 'c_value');
+        $select = array('c_name', 'c_set', 'c_value');
     }
     $temp = $GLOBALS['SITE_DB']->query_select('config', $select, null, '', null, null, true);
 
@@ -236,6 +240,16 @@ function get_option($name, $missing_ok = false)
 
     // Load up row
     $option = &$CONFIG_OPTIONS_CACHE[$name];
+
+    // The stock header embeds HOME. Resolve it in the viewer's language, even for
+    // defaults persisted by older installs. Never infer ownership from the label.
+    if (($name === 'header_menu_call_string') && isset($option['c_set']) && ($option['c_set'] == 0)) {
+        require_code('config2');
+        $header = get_default_option($name);
+        if ($header !== null) {
+            return $header;
+        }
+    }
 
     // The master of redundant quick exit points
     if (isset($option['_cached_string_value'])) {
