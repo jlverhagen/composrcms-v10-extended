@@ -231,7 +231,8 @@ function set_iotd($id)
     }
 
     // Turn all others off
-    $GLOBALS['SITE_DB']->query_update('iotd', array('is_current' => 0), array('is_current' => 1));
+    // Some older rows have only the current flag. They were public before this switch.
+    $GLOBALS['SITE_DB']->query_update('iotd', array('is_current' => 0, 'used' => 1), array('is_current' => 1));
 
     // Turn ours on
     $GLOBALS['SITE_DB']->query_update('iotd', array('is_current' => 1, 'used' => 1, 'date_and_time' => time()), array('id' => $id), '', 1);
