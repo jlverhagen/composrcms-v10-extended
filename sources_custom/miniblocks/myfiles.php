@@ -19,18 +19,18 @@ require_code('files2');
 
 require_code('hooks/systems/profiles_tabs/filedump');
 $member_id = isset($map['member_id']) ? intval($map['member_id']) : get_member();
-$username = Hook_profiles_tabs_filedump::folder_for($member_id, get_member());
-if ($username === null) {
+$folder = Hook_profiles_tabs_filedump::folder_for($member_id, get_member());
+if ($folder === null) {
     echo '<p class="nothing_here">No files have been uploaded for you yet.</p>';
     return;
 }
 
-$basedir = get_custom_file_base() . '/uploads/filedump/' . $username;
-$baseurl = get_custom_base_url() . '/uploads/filedump/' . rawurlencode($username);
+$basedir = get_custom_file_base() . '/uploads/filedump/' . $folder;
+$baseurl = get_custom_base_url() . '/uploads/filedump/' . implode('/', array_map('rawurlencode', explode('/', $folder)));
 
 // Keep the standard ignore rules. Only descend into ordinary directories.
 $files = array();
-$pending = array('');
+$pending = is_link(dirname($basedir)) ? array() : array('');
 while (!empty($pending)) {
     $relative = array_pop($pending);
     $directory = $basedir . '/' . $relative;
@@ -70,7 +70,7 @@ if (count($files) == 0) {
     foreach ($files as $file => $size) {
         $file = strval($file);
         $split = strrpos($file, '/');
-        $path = '/' . $username . '/' . (($split === false) ? '' : substr($file, 0, $split + 1));
+        $path = '/' . $folder . '/' . (($split === false) ? '' : substr($file, 0, $split + 1));
         $name = ($split === false) ? $file : substr($file, $split + 1);
         $dbrows = $GLOBALS['SITE_DB']->query_select('filedump', array('description', 'the_member'), array('name' => $name, 'path' => $path));
         if (!array_key_exists(0, $dbrows)) {

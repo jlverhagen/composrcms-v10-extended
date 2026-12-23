@@ -90,6 +90,37 @@ foreach (array('other', 'guest', 'schema', 'installed') as $case) {
 reset_filedumps();
 $GLOBALS['page_access'] = false;
 ck((new Hook_members_filedump())->run(10) === array(), 'page access');
-$template = file_get_contents($root . '/themes/default/templates_custom/CNS_MEMBER_PROFILE_FILEDUMP.tpl'); ck(strpos($template, '{$USERNAME&,{MEMBER_ID}}') !== false && strpos($template, '{$BLOCK,block=myfiles,member_id={MEMBER_ID}}') !== false && strpos($template, '{$HAS_ACTUAL_PAGE_ACCESS,filedump}') !== false, 'static template contract');
+test_case('stable ID and reviewed legacy paths', function () use ($hook, $fixture) {
+    reset_filedumps();
+    $GLOBALS['SITE_INFO'] = array('member_filedumps_id_root' => 'profiles');
+    mkdir($fixture . '/uploads/filedump/profiles/10/sub', 0700, true);
+    file_put_contents($fixture . '/uploads/filedump/profiles/10/sub/file10.txt', 'owned');
+    foreach (array('Owner', 'Renamed') as $name) {
+        $GLOBALS['username'] = $name;
+        $html = render_files_fixture(array());
+        ck(strpos($html, '/profiles/10/sub/file10.txt') !== false, 'numeric URL');
+        ck(end($GLOBALS['queries']) === array('name' => 'file10.txt', 'path' => '/profiles/10/sub/'), 'numeric metadata');
+        ck($hook->render_tab(10, 10)[1]->params['FOLDER'] === 'profiles/10', 'profile folder');
+        ck((new Hook_members_filedump())->run(10)[0][2]->params['params']['place'] === '/profiles/10/', 'library folder');
+    }
+    $GLOBALS['SITE_INFO']['member_filedumps_legacy_folders'] = array(10 => 'Jane Doe');
+    ck($hook::folder_for(10, 10) === 'Jane Doe', 'explicit legacy path');
+    $GLOBALS['username'] = 'Jane Doe';
+    ck($hook::folder_for(11, 11) === 'profiles/11', 'reused username');
+    $GLOBALS['username'] = null;
+    ck($hook::folder_for(10, 10) === null, 'missing owner');
+    $GLOBALS['username'] = 'Owner';
+    foreach (array(array(10 => 'Owner', 11 => 'owner'), array(10 => 'profiles'), array(10 => 'one/two'), array(10 => ''), 'invalid') as $bad) {
+        $GLOBALS['SITE_INFO']['member_filedumps_legacy_folders'] = $bad;
+        ck($hook::folder_for(10, 10) === null, 'invalid assignment');
+    }
+    foreach (array(null, false, '', '.', 'a/b', 'a b') as $bad) {
+        $GLOBALS['SITE_INFO'] = array('member_filedumps_id_root' => $bad);
+        ck($hook::folder_for(10, 10) === null, 'invalid namespace');
+    }
+    $GLOBALS['SITE_INFO'] = array();
+    ck($hook::folder_for(10, 10) === 'Owner', 'default preserved');
+});
+$template = file_get_contents($root . '/themes/default/templates_custom/CNS_MEMBER_PROFILE_FILEDUMP.tpl'); ck(strpos($template, '{FOLDER&}') !== false && strpos($template, '{$BLOCK,block=myfiles,member_id={MEMBER_ID}}') !== false && strpos($template, '{$HAS_ACTUAL_PAGE_ACCESS,filedump}') !== false, 'static template contract');
 echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'failures' => $failures, 'fixture_root' => $fixture, 'limits' => 'Actual addon hooks/miniblock and addon directory enumeration with native owned filesystem reads/filesize. Forum/DB/language/URL routing/Tempcode/privileges/file-ignore/formatting services are fixtures. Static template only. No live member files, real SQL/uploads/download routes/authorization/symlink containment/Tempcode/install/FPM/browser/security acceptance. Owned temporary fixtures are left for the disposable test environment to reclaim.'), JSON_UNESCAPED_UNICODE) . "\n";
 exit($failures ? 1 : 0);
