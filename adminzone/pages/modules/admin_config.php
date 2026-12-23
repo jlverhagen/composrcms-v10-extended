@@ -822,6 +822,10 @@ class Module_admin_config
             } else {
                 // If the option was changed
                 $old_value = get_option($name);
+                // Saving another theme option must not pin the generated header to the editor's language.
+                if (($name === 'header_menu_call_string') && ($old_value === $value)) {
+                    continue;
+                }
                 if (($old_value != $value) || (!isset($CONFIG_OPTIONS_CACHE[$name]['c_set'])) || ($CONFIG_OPTIONS_CACHE[$name]['c_set'] == 0)) {
                     set_option($name, $value);
                 }
