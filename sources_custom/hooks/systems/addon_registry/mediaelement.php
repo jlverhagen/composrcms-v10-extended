@@ -68,6 +68,7 @@ class Hook_addon_registry_mediaelement
     {
         return array(
             'John Dyer',
+            'MediaElement',
         );
     }
 
@@ -88,7 +89,7 @@ class Hook_addon_registry_mediaelement
      */
     public function get_description()
     {
-        return 'Replaces the jwplayer player with MediaElement.js.';
+        return 'Enhances native audio and video controls with MediaElement.js 8.0.2.';
     }
 
     /**
@@ -134,18 +135,12 @@ class Hook_addon_registry_mediaelement
     {
         return array(
             'sources_custom/hooks/systems/addon_registry/mediaelement.php',
-            'data_custom/mediaelement/flashmediaelement.swf',
-            'data_custom/mediaelement/silverlightmediaelement.xap',
-            'themes/default/css_custom/mediaelementplayer.css',
-            'themes/default/images_custom/mediaelement/background.png',
-            'themes/default/images_custom/mediaelement/bigplay.png',
-            'themes/default/images_custom/mediaelement/bigplay_svg.svg',
-            'themes/default/images_custom/mediaelement/controls.png',
-            'themes/default/images_custom/mediaelement/controls_svg.svg',
-            'themes/default/images_custom/mediaelement/jumpforward.png',
-            'themes/default/images_custom/mediaelement/loading.gif',
-            'themes/default/images_custom/mediaelement/skipback.png',
-            'themes/default/javascript_custom/mediaelement-and-player.js',
+            'data_custom/mediaelement/8.0.2/mediaelement.js',
+            'data_custom/mediaelement/8.0.2/mediaelementplayer.css',
+            'data_custom/mediaelement/8.0.2/mejs-controls.svg',
+            'data_custom/mediaelement/8.0.2/es.js',
+            'data_custom/mediaelement/8.0.2/LICENSE',
+            'themes/default/javascript_custom/composr_mediaelement.js',
             'themes/default/templates_custom/MEDIA_AUDIO_WEBSAFE.tpl',
             'themes/default/templates_custom/MEDIA_VIDEO_WEBSAFE.tpl',
         );

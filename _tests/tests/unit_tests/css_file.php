@@ -182,7 +182,6 @@ class css_file_test_set extends cms_test_case
                         'columns.css',
                         'google_search.css',
                         'jquery_ui.css',
-                        'mediaelementplayer.css',
                         'openid.css',
                         'skitter.css',
                         'svg.css',

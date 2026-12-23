@@ -1,9 +1,7 @@
 {+START,SET,media}
 	{$SET,player_id,player_{$RAND}}
 
-	{$REQUIRE_JAVASCRIPT,jquery}
-	{$REQUIRE_JAVASCRIPT,mediaelement-and-player}
-	{$REQUIRE_CSS,mediaelementplayer}
+	{$REQUIRE_JAVASCRIPT,composr_mediaelement}
 
 	{$SET,audio_width,{$?,{$AND,{$EQ,{WIDTH},{$CONFIG_OPTION,default_video_width,1}},{$EQ,{HEIGHT},{$CONFIG_OPTION,default_video_height,1}}},400,{WIDTH}}}
 	{$SET,audio_height,{$?,{$AND,{$EQ,{WIDTH},{$CONFIG_OPTION,default_video_width,1}},{$EQ,{HEIGHT},{$CONFIG_OPTION,default_video_height,1}}},30,{HEIGHT}}}
@@ -17,40 +15,24 @@
 		{+END}
 	{+END}
 
-	<audio controls="controls" preload="none" id="{$GET%,player_id}">
+	<div style="max-width: {$MIN*,950,{$GET,audio_width}}px">
+	<audio style="max-width: 100%" controls="controls" preload="none" id="{$GET%,player_id}">
 		<source type="{MIME_TYPE*}" src="{$ENSURE_PROTOCOL_SUITABILITY*,{URL}}" />
-		<object width="{$GET*,audio_width}" height="{$GET&,audio_height}" type="application/x-shockwave-flash" data="{$BASE_URL*}/data_custom/mediaelement/flashmediaelement.swf">
-			<param name="movie" value="{$BASE_URL*}/data_custom/mediaelement/flashmediaelement.swf" />
-			<param name="flashvars" value="controls=true&amp;file={URL&*}" />
-
-			<img src="{THUMB_URL*}" width="{$GET*,audio_width}" height="{$GET*,audio_height}" alt="No audio playback capabilities" title="No audio playback capabilities" />
-		</object>
+		<a href="{$ENSURE_PROTOCOL_SUITABILITY*,{URL}}">{!AUDIO}</a>
 	</audio>
+	</div>
 
 	<script>// <![CDATA[
 		add_event_listener_abstract(window,'load',function() {
-			var player=new MediaElementPlayer('#{$GET%,player_id}',{
-				{$,Scale to a maximum width because we can always maximise - for object/embed players we can use max-width for this}
-				{+START,IF_NON_EMPTY,{$GET,audio_width}}
-					audioWidth: {$MIN%,950,{$GET,audio_width}},
-				{+END}
-				{+START,IF_NON_EMPTY,{$GET,audio_height}}
-					audioHeight: {$MIN%,{$MULT,{$GET,audio_height},{$DIV_FLOAT,950,{$GET,audio_width}}},{$GET,audio_height}},
-				{+END}
-
-				enableKeyboard: true,
-
-				success: function(media) {
-					{+START,IF,{$NOT,{$INLINE_STATS}}}
-						media.addEventListener('play',function() { ga_track(null,'{!AUDIO;/}','{URL;/}'); });
-					{+END}
-					if (document.getElementById('next_slide'))
-					{
-						media.addEventListener('canplay',function() { stop_slideshow_timer(); player.play(); });
-						media.addEventListener('ended',function() { player_stopped(); });
-					}
-				}
-			});
+			var track=null;
+			{+START,IF,{$NOT,{$INLINE_STATS}}}
+				track=function() {
+					if (typeof window.ga_track==='function') window.ga_track(null,'{!AUDIO;/}','{URL;/}');
+				};
+			{+END}
+			if (window.composrMediaPlayer) {
+				window.composrMediaPlayer(document.getElementById('{$GET%,player_id}'),'{$BASE_URL;/}/data_custom/mediaelement/8.0.2/',track);
+			}
 		});
 	//]]></script>
 

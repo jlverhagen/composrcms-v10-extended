@@ -56,7 +56,6 @@ class file_naming_test_set extends cms_test_case
             'themes/default/images/select2/',
             'themes/default/images_custom/openid/',
             'themes/default/images_custom/skitter/',
-            'themes/default/javascript_custom/mediaelement-and-player.js',
             'tracker/',
             '_config.php.template',
             '_tests/codechecker/codechecker.app/',

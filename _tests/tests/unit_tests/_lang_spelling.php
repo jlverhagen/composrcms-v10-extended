@@ -3386,11 +3386,9 @@ class _lang_spelling_test_set extends cms_test_case
                         'themes/default/css/widget_select2.css',
                         'themes/default/css/widget_plupload.css',
                         'themes/default/css/skitter.css',
-                        'themes/default/css_custom/mediaelementplayer.css',
                         'data/editarea/edit_area_compressor.php', // TODO: Remove in v11
                         'themes/default/javascript_custom/unslider.js',
                         'themes/default/javascript_custom/columns.js',
-                        'themes/default/javascript_custom/mediaelement-and-player.js',
                         'themes/default/javascript_custom/openid.js', // TODO: Remove in v11
                         'themes/default/javascript_custom/skitter.js',
                         'themes/default/javascript_custom/jquery_flip.js',
