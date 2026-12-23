@@ -44,3 +44,22 @@ class LanguageInventoryTests(unittest.TestCase):
             self.assertEqual(result["files"]["a.ini"]["missing"], ["c"])
             self.assertEqual(result["counts"]["placeholders"], 0)
             self.assertEqual(result["outside_pack"], ["extra.ini"])
+
+
+    def test_reviewed_pack_arguments(self):
+        root = Path(__file__).resolve().parents[2]
+        for code in ("ES", "TA"):
+            with self.subTest(code=code):
+                rows = inventory(root, code)["files"]
+                # The shopping notification also greets the supplied display name.
+                exceptions = {"ORDER_PLACED_MAIL_MESSAGE": {"EN": ["3"], "pack": ["2", "3"]}}
+                flags = {name: row["placeholders"] for name, row in rows.items()
+                         if row["placeholders"]}
+                self.assertEqual(flags, {"shopping.ini": exceptions} if code == "ES" else {})
+                pack = root / "lang_custom" / code
+                self.assertEqual(strings(pack / "global.ini")["date_withinweek_joiner"], "")
+        tamil = strings(root / "lang_custom/TA/chat.ini")
+        self.assertIn('[url="{3}"]{3}[/url]', tamil["YOURE_MY_FRIEND_BODY"])
+        spanish = strings(root / "lang_custom/ES/global.ini")
+        self.assertIn('[quote="{7}"][b]{3}[/b]', spanish["NEW_COMMENT_BODY"])
+        self.assertEqual(spanish["dictionary_variant"], spanish["dictionary"])

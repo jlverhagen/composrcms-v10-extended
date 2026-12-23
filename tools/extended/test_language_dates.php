@@ -30,6 +30,10 @@ foreach (['ES', 'TA'] as $code) {
             $strings[$key] = $value;
         }
     }
+    // Core concatenates these values directly. The space is part of the INI data.
+    foreach (['date_regular_joiner', 'date_verbose_joiner'] as $key) {
+        check_pack_date($strings[$key] === ', ', "$code $key spacing");
+    }
     foreach (['C', $strings['locale']] as $locales) {
         setlocale(LC_ALL, 'C');
         $selected = setlocale(LC_TIME, explode(',', $locales));
