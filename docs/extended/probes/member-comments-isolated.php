@@ -56,9 +56,9 @@ ck($r->get_applicable_tutorials() === array() && $r->get_copyright_attribution()
 foreach (array('get_author', 'get_licence', 'get_description', 'get_default_icon') as $method) { ck($r->$method() !== '', 'registry text'); }
 $hook = new Hook_profiles_tabs_comments();
 foreach (array(0, 10, 11) as $viewer) { ++$cases; ck($hook->is_active(10, $viewer) === true, 'hook active (external profile gating not tested)'); }
-foreach (array(null, 12) as $forum) { foreach (array(null, 0, 17) as $notification) { foreach (array(false, true) as $defer) { foreach (array(false, true) as $post) { foreach (array('Profile owner', "O'Reilly & <name>", 'Renamed owner', null) as $name) {
+foreach (array(0, 10, 11) as $viewer) { foreach (array(null, 12) as $forum) { foreach (array(null, 0, 17) as $notification) { foreach (array(false, true) as $defer) { foreach (array(false, true) as $post) { foreach (array('Profile owner', "O'Reilly & <name>", 'Renamed owner', null) as $name) {
     ++$cases; reset_comments($forum, $notification, $name); $GLOBALS['interesting'] = $post;
-    $out = $hook->render_tab(10, 11, $defer);
+    $out = $hook->render_tab(10, $viewer, $defer);
     ck(count($out) === 4 && $out[0]->params['text'] === 'Comments' && $out[2] === 25 && $out[3] === 'feedback/comment', 'tab tuple');
     ck($GLOBALS['post_probes'] === ($defer ? 1 : 0), 'POST check short circuit');
     if ($defer && !$post) {
@@ -69,17 +69,16 @@ foreach (array(null, 12) as $forum) { foreach (array(null, 0, 17) as $notificati
     if ($forum === null) {
         $a = $GLOBALS['created'][0]; ck(count($a) === 14 && $a[0] === 'Member comments' && $a[2] === 3 && $a[4] === 1 && $a[5] === 20 && $a[12] === 1 && $a[13] === 1, 'forum creation arguments');
     }
-    ck(count($GLOBALS['inserted']) === ($notification === null ? 1 : 0), 'subscription insert only when absent');
-    ck($GLOBALS['notification_maps'][0] === array('l_member_id' => 10, 'l_notification_code' => 'comment_posted', 'l_code_category' => 'block_main_comments_' . $name . '_member'), 'current username-based notification category');
-    if ($notification === null) { ck($GLOBALS['inserted'][0]['l_setting'] === 4, 'statistical notification preference'); }
+    ck($GLOBALS['notification_maps'] === array(), 'no profile subscription lookup');
+    ck($GLOBALS['inserted'] === array() && $GLOBALS['existing_notification'] === $notification, 'no implicit subscription or preference change');
     ck($out[1]->name === 'CNS_MEMBER_PROFILE_COMMENTS' && $out[1]->params['MEMBER_ID'] === '10' && $out[1]->params['FORUM_NAME'] === 'Member comments', 'template binding');
     ck($out[1]->processed && $GLOBALS['preprocess'] === 1, 'preprocessing requested (adapter, no main_comments execution)');
-}}}}}
+}}}}}}
 foreach (array(null, 0, 3) as $grouping) { foreach (array(null, '0', '0.49', '0.5', '1') as $anonymous) {
     ++$cases; reset_comments(null); $GLOBALS['grouping'] = $grouping; $GLOBALS['anonymous'] = $anonymous; $hook->render_tab(10, 10);
     $a = $GLOBALS['created'][0]; ck($a[2] === $grouping && $a[13] === ($anonymous === null ? 1 : (int)round((float)$anonymous)), 'null/numeric aggregate policy');
 }}
-++$cases; reset_comments(null); $hook->render_tab(10, 11); $hook->render_tab(10, 11); ck(count($GLOBALS['created']) === 1 && count($GLOBALS['inserted']) === 1, 'repeat renders do not duplicate fixture effects');
+++$cases; reset_comments(null); $hook->render_tab(10, 11); $hook->render_tab(10, 11); ck(count($GLOBALS['created']) === 1 && $GLOBALS['inserted'] === array(), 'repeat renders leave the owner unsubscribed');
 $template = file_get_contents($root . '/themes/default/templates_custom/CNS_MEMBER_PROFILE_COMMENTS.tpl');
 ck(strpos($template, '{$SET,current_anchor,tab__comments}') !== false && strpos($template, '{$BLOCK,block=main_comments,forum={FORUM_NAME},reviews=1,page={$USERNAME,{MEMBER_ID}},param=member}') !== false, 'static block contract');
-echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'diagnostics' => array(), 'limits' => 'Actual registry/profile-tab hook with fixture DB/forum/language/notification/Tempcode/preprocessing services; all writes captured in memory. Static template contract only; no native CMS/SQL/real forum or subscriptions/main_comments processing/posting/notification delivery/Tempcode compilation/install/FPM/browser/authorization/security acceptance. Null/renamed names show current category construction only, not valid profile-route acceptance.')) . "\n";
+echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'diagnostics' => array(), 'limits' => 'Actual registry/profile-tab hook with fixture DB/forum/language/notification/Tempcode/preprocessing services; all writes captured in memory. Static template contract only; no native CMS/SQL/real forum or subscriptions/main_comments processing/posting/notification delivery/Tempcode compilation/install/FPM/browser/authorization/security acceptance. Profile routes and username changes require installed tests.')) . "\n";
