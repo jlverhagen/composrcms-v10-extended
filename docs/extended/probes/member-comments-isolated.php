@@ -21,6 +21,10 @@ class CommentsFixtureTemplate {
     public function handle_symbol_preprocessing() { $this->processed = true; ++$GLOBALS['preprocess']; }
 }
 class CommentsFixtureForum {
+    public function find_topic_id_for_topic_identifier($forum, $key) {
+        ck(is_numeric($forum) && strpos($key, 'block_main_comments_') === 0, 'locale independent lookup');
+        return ($key === 'block_main_comments_Old_Name_member') ? 77 : null;
+    }
     public function forum_id_from_name($name) { ck($name === $GLOBALS['lang']['MEMBER_COMMENTS_FORUM_NAME'], 'forum lookup language'); if (!array_key_exists($name, $GLOBALS['FORUM_NAMES_TO_IDS_CACHE'])) {
             $GLOBALS['FORUM_NAMES_TO_IDS_CACHE'][$name] = $GLOBALS['forum_id'];
         }
@@ -35,6 +39,7 @@ function get_module_zone($page) { return 'site'; }
 function db_encode_like($key) { return $key; }
 class CommentsFixtureDB {
     public function query_select($table, $fields, $where, $extra, $limit) {
+        if ($where === null) { return array(); }
         ck($table === 'f_topics' && $where['t_forum_id'] === 12, 'scope reviewed topic to forum');
         if ($limit === 1) {
             ck($where['id'] === 77, 'only reviewed topic');
@@ -115,7 +120,7 @@ foreach (array(0, 10, 11) as $viewer) { foreach (array(null, 12) as $forum) { fo
     ck($GLOBALS['FORUM_NAMES_TO_IDS_CACHE'] === array('Other' => 41, 'Member comments' => $forum ?? 55), 'current forum lookup resolved and unrelated entries preserved');
     ck($GLOBALS['notification_maps'] === array(), 'no profile subscription lookup');
     ck($GLOBALS['inserted'] === array() && $GLOBALS['existing_notification'] === $notification, 'no implicit subscription or preference change');
-    ck($out[1]->name === 'CNS_MEMBER_PROFILE_COMMENTS' && $out[1]->params['MEMBER_ID'] === '10' && $out[1]->params['FORUM_NAME'] === 'Member comments', 'template binding');
+    ck($out[1]->name === 'CNS_MEMBER_PROFILE_COMMENTS' && $out[1]->params['MEMBER_ID'] === '10' && $out[1]->params['FORUM_NAME'] === strval($forum ?? 55), 'template binding');
     ck($out[1]->processed && $GLOBALS['preprocess'] === 1, 'preprocessing requested (adapter, no main_comments execution)');
 }}}}}}
 foreach (array(null, 0, 3) as $grouping) { foreach (array(null, '0', '0.49', '0.5', '1') as $anonymous) {

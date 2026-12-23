@@ -54,9 +54,24 @@ class Hook_profiles_tabs_comments
             return array($title, do_lang_tempcode('MEMBER_COMMENTS_UNAVAILABLE'), $order, 'feedback/comment');
         }
 
-        $forum_name = do_lang('MEMBER_COMMENTS_FORUM_NAME');
-        $forum_id = $GLOBALS['FORUM_DRIVER']->forum_id_from_name($forum_name);
+        // The backing forum is a site resource, not a per-viewer translation.
+        $forum_name = do_lang('MEMBER_COMMENTS_FORUM_NAME', null, null, null, 'EN');
+        $db = $GLOBALS['FORUM_DB'];
+        if (isset($GLOBALS['SITE_INFO']['member_comments_forum_id'])) {
+            $forum_id = $GLOBALS['SITE_INFO']['member_comments_forum_id'];
+            if ((!is_int($forum_id)) || ($forum_id < 1) || ($db->query_select_value_if_there('f_forums', 'id', array('id' => $forum_id)) === null)) {
+                return array($title, do_lang_tempcode('MEMBER_COMMENTS_UNAVAILABLE'), $order, 'feedback/comment');
+            }
+        } else {
+            $forum_id = $GLOBALS['FORUM_DRIVER']->forum_id_from_name($forum_name);
+        }
         if (is_null($forum_id)) {
+            // Do not replace a renamed forum with a new empty one. An
+            // administrator must identify the original forum in configuration.
+            $previous = $db->query_select('f_topics', array('id'), null, "WHERE t_description LIKE '%" . db_encode_like('block_main_comments_') . "%" . db_encode_like('_member') . "' OR t_description LIKE '%" . db_encode_like('block_main_comments_') . "%" . db_encode_like('_member_id') . "'", 1);
+            if (!empty($previous)) {
+                return array($title, do_lang_tempcode('MEMBER_COMMENTS_UNAVAILABLE'), $order, 'feedback/comment');
+            }
             $forum_id = $this->resolve_missing_forum($forum_name);
             if ($forum_id === null) {
                 return array($title, do_lang_tempcode('MEMBER_COMMENTS_UNAVAILABLE'), $order, 'feedback/comment');
@@ -76,6 +91,15 @@ class Hook_profiles_tabs_comments
                 return array($title, do_lang_tempcode('MEMBER_COMMENTS_UNAVAILABLE'), $order, 'feedback/comment');
             }
             $param = 'member';
+        }
+
+        $forum_name = strval($forum_id);
+        $key = 'block_main_comments_' . $page . '_' . $param;
+        // Resolve without a translated prefix before the block renders or
+        // posts. CNS caches this lookup by forum and identifier for the request.
+        $resolved = $GLOBALS['FORUM_DRIVER']->find_topic_id_for_topic_identifier($forum_name, $key);
+        if (($param === 'member') && ($resolved != $topics[$member_id_of])) {
+            return array($title, do_lang_tempcode('MEMBER_COMMENTS_UNAVAILABLE'), $order, 'feedback/comment');
         }
 
         // The comments block exposes notification controls. A missing row may be
@@ -108,9 +132,9 @@ class Hook_profiles_tabs_comments
         }
 
         $description = $rows[0]['t_description'];
-        $prefix = do_lang('COMMENT') . ': #';
-        if (substr($description, 0, strlen($prefix)) === $prefix) {
-            $description = substr($description, strlen($prefix));
+        $separator = strpos($description, ': #');
+        if ($separator !== false) {
+            $description = substr($description, $separator + 3);
         }
         if (preg_match('#^block_main_comments_([a-zA-Z0-9_. -]+)_member$#D', $description, $matches) !== 1) {
             return null;
@@ -121,7 +145,7 @@ class Hook_profiles_tabs_comments
         $conditions = array();
         foreach (array($description, 'block_main_comments_' . strval($owner) . '_member_id') as $key) {
             $conditions[] = db_string_equal_to('t_description', $key);
-            $conditions[] = db_string_equal_to('t_description', $prefix . $key);
+            $conditions[] = "t_description LIKE '%: #" . db_encode_like($key) . "'";
             $conditions[] = "t_cache_first_title LIKE '% (#" . db_encode_like($key) . ")'";
         }
         $found = $db->query_select('f_topics', array('id'), array('t_forum_id' => $forum_id), ' AND (' . implode(' OR ', $conditions) . ')', 2);
