@@ -66,8 +66,7 @@ function get_file_base() { return __DIR__ . '/nonexistent_fixture'; }
 function get_custom_file_base() { return get_file_base(); }
 function require_code($name) {}
 function require_lang($name) {}
-function site_maintenance_lock_engage() {}
-function site_maintenance_lock_disengage() {}
+function set_value($name, $value) {}
 function destrictify() {}
 function set_mass_import_mode() {}
 function find_all_zones() { return array(); }
