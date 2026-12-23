@@ -27,13 +27,33 @@ class CommentsFixtureForum {
         return $GLOBALS['FORUM_NAMES_TO_IDS_CACHE'][$name]; }
     public function get_username($id) { ck($id === 10, 'owner lookup'); return $GLOBALS['username']; }
 }
+function get_db_type() { return 'mysqli'; }
+function db_escape_string($value) { return $value; }
+function db_string_equal_to($field, $value) { return $field . "='" . $value . "'"; }
 class CommentsFixtureDB {
+    public function get_table_prefix() { return 'cms_'; }
+    public function _query($sql, ...$args) {
+        ck(end($args) === true, 'writer connection');
+        if (strpos($sql, 'SELECT GET_LOCK(') === 0) {
+            $GLOBALS['locked'] = $GLOBALS['available'];
+            return array(array('acquired' => (int)$GLOBALS['locked']));
+        }
+        ck($GLOBALS['locked'], 'lock held');
+        if (strpos($sql, 'SELECT RELEASE_LOCK(') === 0) {
+            $GLOBALS['locked'] = false;
+            return array();
+        }
+        ck(strpos($sql, 'SELECT id FROM cms_f_forums WHERE f_name=') === 0, 'fresh lookup');
+        if ($GLOBALS['winner'] === false) { throw new RuntimeException('fixture failure'); }
+        return $GLOBALS['winner'] === null ? array() : array(array('id' => $GLOBALS['winner']));
+    }
     public function query_select_value($table, $field) {
         $GLOBALS['queries'][] = array($table, $field);
         if ($table === 'f_forum_groupings' && $field === 'MIN(id)') { return $GLOBALS['grouping']; }
         ck($table === 'f_forums' && $field === 'AVG(f_allows_anonymous_posts)', 'aggregate query'); return $GLOBALS['anonymous'];
     }
     public function query_select_value_if_there($table, $field, $map) {
+        if ($table === 'f_forums') { return $GLOBALS['parent']; }
         ck($table === 'notifications_enabled' && $field === 'id', 'notification query');
         $GLOBALS['notification_maps'][] = $map; return $GLOBALS['existing_notification'];
     }
@@ -41,6 +61,7 @@ class CommentsFixtureDB {
 }
 function reset_comments($forum = 12, $notification = null, $name = 'Profile owner') {
     $GLOBALS['FORUM_NAMES_TO_IDS_CACHE'] = array('Other' => 41);
+    $GLOBALS['locked'] = false; $GLOBALS['available'] = true; $GLOBALS['winner'] = null; $GLOBALS['parent'] = 1;
     $GLOBALS['forum_id'] = $forum; $GLOBALS['existing_notification'] = $notification; $GLOBALS['username'] = $name;
     $GLOBALS['interesting'] = false; $GLOBALS['post_probes'] = 0; $GLOBALS['preprocess'] = 0;
     $GLOBALS['created'] = array(); $GLOBALS['inserted'] = array(); $GLOBALS['queries'] = array(); $GLOBALS['notification_maps'] = array();
@@ -59,6 +80,7 @@ ck($r->get_chmod_array() === array() && $r->get_chmod_array(true) === array(), '
 ck($r->get_applicable_tutorials() === array() && $r->get_copyright_attribution() === array(), 'registry lists');
 foreach (array('get_author', 'get_licence', 'get_description', 'get_default_icon') as $method) { ck($r->$method() !== '', 'registry text'); }
 $hook = new Hook_profiles_tabs_comments();
+reset_comments();
 foreach (array(0, 10, 11) as $viewer) { ++$cases; ck($hook->is_active(10, $viewer) === true, 'hook active (external profile gating not tested)'); }
 foreach (array(0, 10, 11) as $viewer) { foreach (array(null, 12) as $forum) { foreach (array(null, 0, 17) as $notification) { foreach (array(false, true) as $defer) { foreach (array(false, true) as $post) { foreach (array('Profile owner', "O'Reilly & <name>", 'Renamed owner', null) as $name) {
     ++$cases; reset_comments($forum, $notification, $name); $GLOBALS['interesting'] = $post;
@@ -69,6 +91,11 @@ foreach (array(0, 10, 11) as $viewer) { foreach (array(null, 12) as $forum) { fo
         ck($out[1] === null && $GLOBALS['created'] === array() && $GLOBALS['inserted'] === array() && $GLOBALS['queries'] === array() && $GLOBALS['notification_maps'] === array() && $GLOBALS['preprocess'] === 0, 'deferred tab has no effects');
         continue;
     }
+    if ($name === null) {
+        ck(!$hook->is_active(10, $viewer) && $out[1]->name === 'language' && !$GLOBALS['created'] && !$GLOBALS['preprocess'], 'missing member has no comments block');
+        continue;
+    }
+    ck(!$GLOBALS['locked'], 'lock released');
     ck(count($GLOBALS['created']) === ($forum === null ? 1 : 0), 'forum creation only when absent');
     if ($forum === null) {
         $a = $GLOBALS['created'][0]; ck(count($a) === 14 && $a[0] === 'Member comments' && $a[2] === 3 && $a[4] === 1 && $a[5] === 20 && $a[12] === 1 && $a[13] === 1, 'forum creation arguments');
@@ -84,6 +111,23 @@ foreach (array(null, 0, 3) as $grouping) { foreach (array(null, '0', '0.49', '0.
     $a = $GLOBALS['created'][0]; ck($a[2] === $grouping && $a[13] === ($anonymous === null ? 1 : (int)round((float)$anonymous)), 'null/numeric aggregate policy');
 }}
 ++$cases; reset_comments(null); $hook->render_tab(10, 11); $hook->render_tab(10, 11); ck(count($GLOBALS['created']) === 1 && $GLOBALS['inserted'] === array(), 'repeat renders leave the owner unsubscribed');
+foreach (array('available' => false, 'parent' => null, 'winner' => 22) as $key => $value) {
+    ++$cases;
+    reset_comments(null);
+    $GLOBALS[$key] = $value;
+    $result = $hook->render_tab(10, 11);
+    ck(!$GLOBALS['locked'] && !$GLOBALS['created'], 'no duplicate or unavailable creation');
+    ck(($key === 'winner') ? ($GLOBALS['FORUM_NAMES_TO_IDS_CACHE']['Member comments'] === 22) : ($result[1]->name === 'language'), 'resolve winner or report unavailability');
+}
+++$cases;
+reset_comments(null);
+$GLOBALS['winner'] = false;
+try {
+    $hook->render_tab(10, 11);
+    ck(false, 'expected lookup failure');
+} catch (RuntimeException $e) {
+    ck($e->getMessage() === 'fixture failure' && !$GLOBALS['locked'], 'release on failure');
+}
 $template = file_get_contents($root . '/themes/default/templates_custom/CNS_MEMBER_PROFILE_COMMENTS.tpl');
 ck(strpos($template, '{$SET,current_anchor,tab__comments}') !== false && strpos($template, '{$BLOCK,block=main_comments,forum={FORUM_NAME},reviews=1,page={$USERNAME,{MEMBER_ID}},param=member}') !== false, 'static block contract');
 // The advanced notification screen toggles only categories present in its tree.

@@ -27,7 +27,7 @@ class Hook_profiles_tabs_comments
      */
     public function is_active($member_id_of, $member_id_viewing)
     {
-        return true;
+        return ($GLOBALS['FORUM_DRIVER']->get_username($member_id_of) !== null);
     }
 
     /**
@@ -50,20 +50,18 @@ class Hook_profiles_tabs_comments
             return array($title, null, $order, 'feedback/comment');
         }
 
+        if (!$this->is_active($member_id_of, $member_id_viewing)) {
+            return array($title, do_lang_tempcode('MEMBER_COMMENTS_UNAVAILABLE'), $order, 'feedback/comment');
+        }
+
         $forum_name = do_lang('MEMBER_COMMENTS_FORUM_NAME');
         $forum_id = $GLOBALS['FORUM_DRIVER']->forum_id_from_name($forum_name);
         if (is_null($forum_id)) {
-            require_code('cns_forums_action');
+            $forum_id = $this->resolve_missing_forum($forum_name);
+            if ($forum_id === null) {
+                return array($title, do_lang_tempcode('MEMBER_COMMENTS_UNAVAILABLE'), $order, 'feedback/comment');
+            }
 
-            $forum_grouping_id = $GLOBALS['FORUM_DB']->query_select_value('f_forum_groupings', 'MIN(id)');
-
-            $val = $GLOBALS['FORUM_DB']->query_select_value('f_forums', 'AVG(f_allows_anonymous_posts)');
-            $allows_anonymous_posts = is_null($val) ? 1 : intval(round($val));
-
-            $forum_id = cns_make_forum($forum_name, '', $forum_grouping_id, array(), db_get_first_id()/*parent*/, 20/*position*/, 1, 1, '', '', '', 'last_post', 1/*is threaded*/, $allows_anonymous_posts);
-
-            // The CNS driver cached the missing name before creation. The comments
-            // block and repeated renders need the new forum in this request.
             $GLOBALS['FORUM_NAMES_TO_IDS_CACHE'][$forum_name] = $forum_id;
         }
 
@@ -73,5 +71,51 @@ class Hook_profiles_tabs_comments
         $content->handle_symbol_preprocessing();
 
         return array($title, $content, $order, 'feedback/comment');
+    }
+
+    /**
+     * Resolve a cached miss, serialising first views on the forum database.
+     *
+     * @param  SHORT_TEXT $forum_name The configured language string
+     * @return ?AUTO_LINK The forum ID (null: unavailable)
+     */
+    private function resolve_missing_forum($forum_name)
+    {
+        $db = $GLOBALS['FORUM_DB'];
+        $prefix = $db->get_table_prefix();
+        $lock = null;
+        if (substr(get_db_type(), 0, 5) === 'mysql') {
+            // MyISAM cannot rely on row locks. Keep all lock operations and
+            // the second lookup on the same writer, including on satellite sites.
+            $lock = "SHA2(CONCAT(DATABASE(), ':', '" . db_escape_string($prefix . 'member_comments') . "'), 256)";
+            $rows = $db->_query('SELECT GET_LOCK(' . $lock . ', 5) AS acquired', null, null, false, false, array(), '', false, true);
+            if ((int)($rows[0]['acquired'] ?? 0) !== 1) {
+                return null;
+            }
+        }
+
+        try {
+            $rows = $db->_query('SELECT id FROM ' . $prefix . 'f_forums WHERE ' . db_string_equal_to('f_name', $forum_name), 1, null, false, false, array(), '', false, true);
+            if (isset($rows[0])) {
+                return $rows[0]['id'];
+            }
+
+            $parent = db_get_first_id();
+            if ($db->query_select_value_if_there('f_forums', 'id', array('id' => $parent)) === null) {
+                return null;
+            }
+
+            require_code('cns_forums_action');
+            // CNS supports an ungrouped forum when there are no groupings.
+            $grouping = $db->query_select_value('f_forum_groupings', 'MIN(id)');
+            $val = $db->query_select_value('f_forums', 'AVG(f_allows_anonymous_posts)');
+            $anonymous = is_null($val) ? 1 : intval(round($val));
+
+            return cns_make_forum($forum_name, '', $grouping, array(), $parent, 20, 1, 1, '', '', '', 'last_post', 1, $anonymous);
+        } finally {
+            if ($lock !== null) {
+                $db->_query('SELECT RELEASE_LOCK(' . $lock . ')', null, null, false, false, array(), '', false, true);
+            }
+        }
     }
 }
