@@ -877,7 +877,20 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     }
 
     site_maintenance_lock_engage();
+    // Admin Zone bulk installs extract every archive before registering any.
+    // A hook written by the files pass is not evidence of a prior installation.
+    static $pending_extractions = array();
+    $paired = false;
     $was_already_installed = addon_installed($addon, true);
+    if (!$managed) {
+        $pending = $pending_extractions[$addon] ?? null;
+        unset($pending_extractions[$addon]);
+        if (!$do_files && $do_db && ($pending !== null) && ($pending['archive'] === $full) && ($pending['files'] === $files)) {
+            $paired = true;
+            // Never turn an existing installation into a destructive reinstall.
+            $was_already_installed = $pending['installed'] || ($GLOBALS['SITE_DB']->query_select_value_if_there('addons', 'addon_name', array('addon_name' => $addon)) !== null);
+        }
+    }
 
     require_code('developer_tools');
     destrictify();
@@ -1008,7 +1021,7 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
             reinstall_addon_soft($addon, $info + array('files' => $_files));
         } else {
             $upgrade_result = upgrade_addon_soft($addon);
-            if (($upgrade_result >= 0) && $do_files) {
+            if (($upgrade_result >= 0) && ($do_files || $paired)) {
                 // Partial upgrades must retain ownership of files outside the selection.
                 $registered = collapse_1d_complexity('filename', $GLOBALS['SITE_DB']->query_select('addons_files', array('filename'), array('addon_name' => $addon)));
                 $added = array_values(array_diff(array_unique($_files), $registered));
@@ -1076,6 +1089,10 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
 
     require_lang('addons');
     log_it('INSTALL_ADDON', $addon);
+
+    if ($do_files && !$do_db && !$managed) {
+        $pending_extractions[$addon] = array('archive' => $full, 'files' => $files, 'installed' => $was_already_installed);
+    }
 }
 
 /**
