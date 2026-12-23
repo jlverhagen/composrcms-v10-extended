@@ -153,7 +153,6 @@ function get_innodb_tables_by_addon()
         require_code('hooks/systems/addon_registry/' . filter_naughty_harsh($hook));
         $object = object_factory('Hook_addon_registry_' . filter_naughty_harsh($hook));
         $files = $object->get_file_list();
-        $addon_name = $hook;
         foreach ($files as $file) {
             if ((strpos($file, 'blocks/') !== false) || (strpos($file, 'pages/modules') !== false) || (strpos($file, 'hooks/systems/addon_registry') !== false)) {
                 if (!is_file(get_file_base() . '/' . $file)) {
@@ -167,13 +166,9 @@ function get_innodb_tables_by_addon()
                 for ($i = 0; $i < $num_matches; $i++) {
                     $table_name = $matches[1][$i];
                     if (strpos($file_contents, "/*\$GLOBALS['SITE_DB']->create_table('" . $table_name . "'") === false) {
-                        if ($table_name == 'group_page_access') {
-                            $addon_name = 'core';
-                        }
-                        if ($table_name == 'group_zone_access') {
-                            $addon_name = 'core';
-                        }
-
+                        // Special cases apply only to this declaration, never to
+                        // subsequent tables in the same addon.
+                        $addon_name = in_array($table_name, array('group_page_access', 'group_zone_access'), true) ? 'core' : $hook;
                         if (!isset($tables_by[$addon_name])) {
                             $tables_by[$addon_name] = array();
                         }
@@ -193,6 +188,10 @@ function get_innodb_tables_by_addon()
         }
     }
 
+    foreach ($tables_by as $name => $names) {
+        $tables_by[$name] = array_values(array_unique($names));
+        sort($tables_by[$name], SORT_STRING);
+    }
     ksort($tables_by);
 
     return $tables_by;

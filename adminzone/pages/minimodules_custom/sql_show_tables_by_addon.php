@@ -24,7 +24,8 @@ $tables_by = get_innodb_tables_by_addon();
 $title = get_screen_title('Table relations by addon', false);
 $title->evaluate_echo();
 
-echo '<div style="background: white">';
+echo '<p>Ownership is inferred from addon source and may be incomplete. Unmatched tables are grouped under core or core_cns. Relationships come from a static documentation map.</p>';
+echo '<div>';
 
 foreach ($tables_by as $t => $ts) {
     echo '<h2>';
@@ -39,7 +40,7 @@ foreach ($tables_by as $t => $ts) {
 
         echo '<li>' . escape_html($table);
         if (isset($table_descriptions[$table])) {
-            echo ' &ndash; <span style="color: green">' . $table_descriptions[$table] . '</span>';
+            echo ' &ndash; <span style="color: green">' . escape_html($table_descriptions[$table]) . '</span>';
         }
         echo '<ul>';
         $fields = $GLOBALS['SITE_DB']->query_select('db_meta', array('m_name', 'm_type'), array('m_table' => $table));
@@ -51,7 +52,7 @@ foreach ($tables_by as $t => $ts) {
                 $extra .= ' ( &rarr; <strong>' . escape_html(is_null($relation) ? '*' : $relation) . '</strong>)';
             }
             if (strpos($field['m_type'], '*') !== false) {
-                $extra .= ' (<span style="text-decoration: underline"">Key field</span>)';
+                $extra .= ' (<span style="text-decoration: underline">Key field</span>)';
             }
             if (strpos($field['m_type'], '?') !== false) {
                 $extra .= ' (<em>May be NULL</em>)';
@@ -64,4 +65,4 @@ foreach ($tables_by as $t => $ts) {
     echo '</ul>';
 }
 
-echo '<div>';
+echo '</div>';
