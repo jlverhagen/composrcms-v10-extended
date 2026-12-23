@@ -954,7 +954,10 @@ function actualise_post_comment($allow_comments, $content_type, $content_id, $co
         // Is the user gonna automatically enable notifications for this?
         if (get_forum_type() == 'cns') {
             $auto_monitor_contrib_content = $GLOBALS['CNS_DRIVER']->get_member_row_field(get_member(), 'm_auto_monitor_contrib_content');
-            if ($auto_monitor_contrib_content == 1) {
+            // Profile comments require an explicit choice. Posting must not
+            // replace an opt-out or change a subscriber's delivery channels.
+            $profile_comments = ($real_feedback_type === 'block_main_comments') && (preg_match('#^(?:[1-9][0-9]*_member_id|.+_member)$#D', $content_id) === 1);
+            if (($auto_monitor_contrib_content == 1) && (!$profile_comments)) {
                 enable_notifications('comment_posted', $real_feedback_type . '_' . $content_id);
             }
         }
