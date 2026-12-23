@@ -98,11 +98,32 @@ require $source.'/sources_custom/string_scan.php';
 require $source.'/sources_custom/install_headless.php';
 require $source.'/sources_custom/hooks/systems/addon_registry/meta_toolkit.php';
 require $source.'/sources_custom/hooks/systems/page_groupings/meta_toolkit.php';
-eval(function_source('data_custom/cleanout.php','cleanup'));
-eval(function_source('delete_alien_files.php','force_keep'));
-eval(function_source('delete_alien_files.php','do_dir'));
+eval(function_source('data_custom/cleanout.php','cleanout_preview'));
 $GLOBALS['SITE_DB']=new MetaDB(); $GLOBALS['metadata']=array(); $GLOBALS['tables']=array(); $GLOBALS['hooks']=array(); $GLOBALS['params']=array(); $GLOBALS['post']=array();
 $GLOBALS['requires']=array(); $GLOBALS['tar_folders']=array(); $GLOBALS['tar_files']=array(); $GLOBALS['zip_files']=array(); $GLOBALS['deletes']=array(); $GLOBALS['removed_dirs']=array(); $GLOBALS['removed_values']=array(); $GLOBALS['cache_removed']=array(); $GLOBALS['SITE_INFO']=array();
+function test_meta_previews() {
+    $GLOBALS['http'] = array();
+    $GLOBALS['post'] = array('password' => 'ignored', 'cutoff_days' => 1);
+    $GLOBALS['params']['type'] = 'go';
+    ck(strpos(cleanout_preview('help'), 'Select ?scope') !== false, 'no default scope');
+    ck(strpos(cleanout_preview('logs'), "  cache\n") !== false, 'normal mask');
+    ck(strpos(cleanout_preview('aggressive'), "  cache\n") === false, 'separate masks');
+    ck(strpos(cleanout_preview('attachments'), 'Read-only') !== false, 'attachment preview');
+    ck($GLOBALS['deletes'] === array(), 'no deletions');
+    ck(do_install_to('fixture', '', '', 'cms_', false) === false, 'headless disabled');
+    ck(_do_install_to('fixture', '', '', 'cms_', false, 'cns', null, null, null, null, null, null, null) === false, 'inner installer disabled');
+    ck($GLOBALS['http'] === array(), 'no installer requests');
+    ob_start();
+    require $GLOBALS['source'] . '/adminzone/pages/minimodules_custom/admin_generate_adhoc_upgrade.php';
+    $message = ob_get_clean();
+    ck(strpos($message, 'no archive was generated') !== false, 'disabled even on old submission');
+    ck(empty($GLOBALS['tar_files']) && empty($GLOBALS['zip_files']), 'no archives');
+}
+if ($mode === 'preview') {
+    test_meta_previews();
+    echo 'Preview OK ' . PHP_VERSION . PHP_EOL;
+    exit();
+}
 if ($mode === 'coverage') {
     $GLOBALS['params']['lang'] = 'ZZ';
     ob_start();
@@ -138,9 +159,10 @@ foreach(array(0,1) as $custom){tc('addon table discovery '.$custom,function () u
 foreach(array('present','missing') as $relation){tc('schema relation '.$relation,function ()use($relation){$GLOBALS['params']['include_custom']=0;$all=array('sample'=>array('id'=>'*AUTO','member'=>'MEMBER'),'f_members'=>array('id'=>'*AUTO'));if($relation==='missing'){unset($all['f_members']);}$sql=get_innodb_table_sql(array('sample'=>$all['sample']),$all);ck(strpos($sql,'CREATE TABLE cms_sample')!==false&&strpos($sql,'InnoDB')!==false,'actual Core generated table SQL');ck((strpos($sql,'REFERENCES cms_f_members')!==false)===($relation==='present'),'only available related table');});}
 tc('language native recursion from unrelated cwd',function (){chdir(sys_get_temp_dir());$files=find_files_in_dir('site');sort($files);ck($files===array('site/nested/deep.php','site/top.php'),'absolute native directory recursion');ck(find_files_in_dir('missing-zone')===array(),'missing zone safe');$strings=find_strings($files);sort($strings);ck($strings===array('DEEP','PUBLIC','TEMPLATE'),'native source string scan');});
 foreach(array(false,true) as $guess){foreach(array(false,true) as $exists){tc('language classification '.(int)$guess.(int)$exists,function ()use($guess,$exists){$GLOBALS['hooks']=array();$r=string_scan('ZZ',$guess,$exists);ck(count($r)===6,'classification tuple');ck(isset($r[4]['PUBLIC'])&&!isset($r[4]['DEEP']),'target language availability');ck($r[5]['PUBLIC']==='fixture.ini','source file ownership');$all=array_merge($r[0],$r[1],$r[2],$r[3]);ck(in_array('PUBLIC',$all)&&in_array('DEEP',$all),'classification retains existing strings');});}}
-foreach(array(false,true) as $valid){tc('cleanup captured authorization '.(int)$valid,function ()use($valid){$GLOBALS['post']['password']=$valid?'fixture-secret':'wrong';$GLOBALS['hooks']=array();$GLOBALS['deletes']=array();$GLOBALS['removed_dirs']=array();try{cleanup();ck($valid,'invalid master password rejected');}catch(RuntimeException $e){if($valid){throw $e;}ck(strpos($e->getMessage(),'Access denied')!==false,'password rejection');}ck((count($GLOBALS['deletes'])>0)===$valid,'captured deletion calls gated');if($valid){ck(count($GLOBALS['removed_dirs'])===3,'three captured attachment/temp directories');ck(in_array(array('attachments'),$GLOBALS['deletes']),'attachments captured, never deleted');ck(in_array(array('bank'),$GLOBALS['deletes']),'aggressive table captured');}});}
-foreach(array('200','500') as $status){foreach(array(false,true) as $index){tc('headless captured HTTP '.$status.(int)$index,function ()use($status,$index){file_put_contents(get_file_base().'/_config.php','original fixture config');$GLOBALS['http']=array();$GLOBALS['http_code']=$status;$ok=do_install_to('fixture_db','fixture_user','fixture_password','cms_',true,'cns',null,null,null,null,null,null,$index);ck($ok===($status==='200'),'HTTP result propagation');ck(file_get_contents(get_file_base().'/_config.php')==='original fixture config'&&!is_file(get_file_base().'/_config.php.bak'),'owned config restored');$calls=$GLOBALS['http'];ck(count($calls)===($status==='200'?10+(int)$index:1),'installer stages and optional index');if($status==='200'){ck($calls[1][1][4]['send_error_emails_ocproducts']==='0','legacy error email off');}});}}
-tc('alien scanner suggests only',function (){$_SERVER['argv']=array('fixture');ck(force_keep('keep.php',array('keep.php'))&&force_keep('lang/EN/a.ini',array('#^lang/EN/#'))&&!force_keep('alien.txt',array()),'preservation rules');$GLOBALS['GFILE_ARRAY']=array();do_dir('scan/');ck(isset($GLOBALS['GFILE_ARRAY']['scan/alien.txt'])&&isset($GLOBALS['GFILE_ARRAY']['scan/nested/child.php']),'native recursive inventory');ck(is_file(get_file_base().'/scan/alien.txt'),'no deletion by inventory');});
+
+
+
+tc('read-only previews', 'test_meta_previews');
 tc('SQL exporter no shell path',function (){ $s=file_get_contents($GLOBALS['source'].'/adminzone/pages/minimodules_custom/sql_dump.php');ck(strpos($s,'shell_exec(')===false && strpos($s,'get_db_site_password(')===false,'no credential-bearing shell shortcut'); });
-echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual addon helpers/minimodules and actual Core metadata/MySQL SQL generator with named DB/config/language/routing/Tempcode/HTTP/TAR/ZIP/export services. Native owned fixture file reads and config rename/restoration only. SQL never executed; shell export disabled. Cleanup calls captured; no real site bootstrap, database, backup/restore, installation, notification, auth/CSRF, override loader, FPM, browser or security acceptance.'))."\n";
+echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual addon helpers/minimodules and actual Core metadata/MySQL SQL generator with named DB/config/language/routing/Tempcode/HTTP/TAR/ZIP/export services. Native owned fixture file reads only. SQL never executed; shell export disabled. Cleanup previews only; no real site bootstrap, database, backup/restore, installation, notification, auth/CSRF, override loader, FPM, browser or security acceptance.'))."\n";
 exit($failures?1:0);
