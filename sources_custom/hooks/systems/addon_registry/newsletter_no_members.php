@@ -86,7 +86,7 @@ class Hook_addon_registry_newsletter_no_members
      */
     public function get_description()
     {
-        return 'Unsubscribes everyone from newsletters that have recently become a member. This is useful to keep your mailing audiences distinct.';
+        return 'Read-only newsletter membership report for super administrators. Shows possible Conversr matches without changing subscriptions.';
     }
 
     /**
@@ -134,6 +134,8 @@ class Hook_addon_registry_newsletter_no_members
     public function get_file_list()
     {
         return array(
+            'adminzone/pages/minimodules_custom/admin_newsletter_members.php',
+            'sources_custom/hooks/systems/page_groupings/newsletter_no_members.php',
             'sources_custom/hooks/systems/addon_registry/newsletter_no_members.php',
             'sources_custom/hooks/systems/cron/newsletter_no_members.php',
         );
