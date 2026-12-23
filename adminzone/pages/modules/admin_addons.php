@@ -724,7 +724,7 @@ class Module_admin_addons
         }
 
         foreach ($addons_to_remove as $i => $name) {
-            $addon_info = read_addon_info($name);
+            $addon_info = addon_info_for_removal($name);
 
             // Archive it off to exports/addons
             $file = preg_replace('#^[\_\.\-]#', 'x', preg_replace('#[^\w\.\-]#', '_', $name)) . '.tar';
@@ -869,7 +869,7 @@ class Module_admin_addons
 
         $name = post_param_string('name');
 
-        $addon_info = read_addon_info($name);
+        $addon_info = addon_info_for_removal($name);
 
         // Archive it off to exports/addons
         $file = preg_replace('#^[\_\.\-]#', 'x', preg_replace('#[^\w\.\-]#', '_', $name)) . '.tar';
