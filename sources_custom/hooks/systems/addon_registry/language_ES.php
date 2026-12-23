@@ -86,13 +86,9 @@ class Hook_addon_registry_language_ES
      */
     public function get_description()
     {
-        return 'Translation into Español.
+        return 'Spanish (Español) community language pack. Some strings are untranslated and may display in English.
 
-Completeness: 47% (29% typically means translated fully apart from administrative strings).
-
-This addon was automatically bundled from community contributions provided on Transifex and will be routinely updated alongside new Composr patch releases.
-
-Translations may also be downloaded directly from Transifex.';
+Originally assembled from Transifex contributions. Extended accepts reviewed updates through the Core repository. Updates are independent of CMS patch releases.';
     }
 
     /**

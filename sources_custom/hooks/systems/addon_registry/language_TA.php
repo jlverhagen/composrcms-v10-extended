@@ -86,13 +86,11 @@ class Hook_addon_registry_language_TA
      */
     public function get_description()
     {
-        return 'Translation into Tamil.
+        return 'Tamil (தமிழ்) community language pack. Some strings are untranslated and may display in English.
 
-Completeness: 29% (29% typically means translated fully apart from administrative strings).
+Originally assembled from Transifex contributions. Extended accepts reviewed updates through the Core repository. Updates are independent of CMS patch releases.
 
-This addon was automatically bundled from community contributions provided on Transifex and will be routinely updated alongside new Composr patch releases.
-
-Translations may also be downloaded directly from Transifex.';
+The original Tamil pack credited Rajesh Kumar. Later contributor credits are incomplete.';
     }
 
     /**
