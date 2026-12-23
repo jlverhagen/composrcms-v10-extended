@@ -86,7 +86,7 @@ class Hook_addon_registry_meta_toolkit
      */
     public function get_description()
     {
-        return 'Various developer tools for meta-management of a Composr site, including generating schemas, and low level management of the database, addons, and file changes.';
+        return 'Developer reports for language files, database schema models and addon tables. Cleanup and file inventory are preview-only. Legacy in-place installation and upgrade generation are disabled. SQL and TAR exports remain separate tools.';
     }
 
     /**
