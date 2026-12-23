@@ -31,8 +31,8 @@ class Hook_page_groupings_meta_toolkit
             array('tools', 'menu/_generic_admin/tool', array('sql_schema_generate', array(), get_page_zone('sql_schema_generate', false, 'adminzone', 'minimodules')), make_string_tempcode('Diagram model (synthetic InnoDB)')),
             array('tools', 'menu/_generic_admin/tool', array('sql_schema_generate_by_addon', array(), get_page_zone('sql_schema_generate_by_addon', false, 'adminzone', 'minimodules')), make_string_tempcode('Diagram model (synthetic InnoDB), by addon')),
             array('tools', 'menu/_generic_admin/tool', array('sql_show_tables_by_addon', array(), get_page_zone('sql_show_tables_by_addon', false, 'adminzone', 'minimodules')), make_string_tempcode('Show estimated table ownership by addon')),
-            array('tools', 'menu/_generic_admin/tool', array('sql_dump', array(), get_page_zone('sql_dump', false, 'adminzone', 'minimodules')), make_string_tempcode('Backup tools: Create SQL dump (MySQL syntax)')),
-            array('tools', 'menu/_generic_admin/tool', array('tar_dump', array(), get_page_zone('tar_dump', false, 'adminzone', 'minimodules')), make_string_tempcode('Backup tools: Create files dump (TAR file)')),
+            array('tools', 'menu/_generic_admin/tool', array('sql_dump', array(), get_page_zone('sql_dump', false, 'adminzone', 'minimodules')), make_string_tempcode('Preview a selected table for SQL export')),
+            array('tools', 'menu/_generic_admin/tool', array('tar_dump', array(), get_page_zone('tar_dump', false, 'adminzone', 'minimodules')), make_string_tempcode('Preview an approved uploads folder for TAR export')),
         );
     }
 }

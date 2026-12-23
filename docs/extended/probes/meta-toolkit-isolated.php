@@ -61,7 +61,6 @@ function escape_html($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 function php_function_allowed($f) { return false; }
 function cms_ob_end_clean() {}
 function disable_php_memory_limit() {}
-function get_sql_dump($file, $drops, $status, $skip, $only, $conn, $type) { ck(is_resource($file) && $drops && !$status && $skip === null && $only === null && $conn === null && $type === 'mysqli', 'Core exporter call contract'); fwrite($file, "FIXTURE SQL\n"); }
 function tar_open($path, $mode) { $GLOBALS['tar_path'] = $path; ck($mode === 'wb', 'write TAR'); return 'captured-tar'; }
 function tar_add_folder(...$args) { $GLOBALS['tar_folders'][] = $args; }
 function tar_add_file(...$args) { $GLOBALS['tar_files'][] = $args; }
@@ -143,16 +142,20 @@ if ($mode === 'coverage') {
     echo 'Coverage OK ' . PHP_VERSION . PHP_EOL;
     exit();
 }
+if (in_array($mode, array('sql', 'tar'), true)) {
+    fwrite(STDERR, "Use tools/extended/test_meta_exports.py for scoped export checks.\n");
+    exit(2);
+}
 if ($mode !== 'main') {
     register_shutdown_function(function () { file_put_contents(get_file_base().'/state.json',json_encode(array('checks'=>$GLOBALS['checks'],'tar_folders'=>$GLOBALS['tar_folders'],'tar_files'=>$GLOBALS['tar_files'],'zip_files'=>$GLOBALS['zip_files'],'requires'=>$GLOBALS['requires']))); });
     $_GET['testing']=1;
     $GLOBALS['tables']=array('sample','f_orphan');
     $GLOBALS['metadata']=array(array('m_table'=>'sample','m_name'=>'id','m_type'=>'*AUTO'));
     if ($mode==='upgrade') { $GLOBALS['params']['type']='go'; $GLOBALS['post']['cutoff_days']=100; $GLOBALS['post']['addon_fixture_core']=1; $GLOBALS['hooks']['addon_registry']=array('fixture_core'=>'sources'); }
-    $pages=array('sql'=>'sql_dump','tar'=>'tar_dump','schema'=>'sql_schema_generate','schemas'=>'sql_schema_generate_by_addon','tables'=>'sql_show_tables_by_addon','strings'=>'string_scan','upgrade'=>'admin_generate_adhoc_upgrade');
+    $pages=array('schema'=>'sql_schema_generate','schemas'=>'sql_schema_generate_by_addon','tables'=>'sql_show_tables_by_addon','strings'=>'string_scan','upgrade'=>'admin_generate_adhoc_upgrade');
     require $source.'/adminzone/pages/minimodules_custom/'.$pages[$mode].'.php'; exit();
 }
-tc('registry and menu',function () { $r=new Hook_addon_registry_meta_toolkit(); $files=$r->get_file_list(); ck(count($files)===15&&count(array_unique($files))===15,'15 unique payloads'); foreach($files as $f){ck(is_file($GLOBALS['source'].'/'.$f),'payload exists');} foreach(array('get_category','get_author','get_licence','get_description','get_default_icon') as $m){ck($r->$m()!=='','metadata');} ck($r->get_version()===10.0 && $r->get_dependencies()['requires']===array(),'registry contract'); $menu=(new Hook_page_groupings_meta_toolkit())->run(); ck(count($menu)===5,'five menu entries'); });
+tc('registry and menu',function () { $r=new Hook_addon_registry_meta_toolkit(); $files=$r->get_file_list(); ck(count($files)===16&&count(array_unique($files))===16,'16 unique payloads'); foreach($files as $f){ck(is_file($GLOBALS['source'].'/'.$f),'payload exists');} foreach(array('get_category','get_author','get_licence','get_description','get_default_icon') as $m){ck($r->$m()!=='','metadata');} ck($r->get_version()===10.0 && $r->get_dependencies()['requires']===array(),'registry contract'); $menu=(new Hook_page_groupings_meta_toolkit())->run(); ck(count($menu)===5,'five menu entries'); });
 tc('actual Core metadata overrides',function () { ck(count(get_table_purpose_flags())>count(non_overridden__get_table_purpose_flags()),'extra table purpose flags'); ck((get_table_purpose_flags()['members_mentors'] & TABLE_PURPOSE__NON_BUNDLED)!==0,'mentor nonbundled flag'); ck(get_table_descriptions()===non_overridden__get_table_descriptions(),'description parity'); ck(get_relation_map()===non_overridden__get_relation_map(),'relation map parity'); });
 tc('metadata grouping',function () { $GLOBALS['metadata']=array(array('m_table'=>'z','m_name'=>'id','m_type'=>'*AUTO'),array('m_table'=>'a','m_name'=>'name','m_type'=>'ID_TEXT')); $t=get_all_innodb_tables(); ck(array_keys($t)===array('a','z','anything'),'sorted metadata plus synthetic wildcard table'); ck($t['z']===array('id'=>'*AUTO'),'metadata field types'); });
 foreach(array(0,1) as $custom){tc('addon table discovery '.$custom,function () use($custom){$GLOBALS['params']['include_custom']=$custom;$GLOBALS['tables']=array('sample','custom_table','f_orphan','orphan');$GLOBALS['hooks']['addon_registry']=array('fixture_core'=>'sources','fixture_custom'=>'sources_custom');$r=get_innodb_tables_by_addon();ck($r['fixture_core'] === array('sample'),'addon ownership and deduplication');ck(isset($r['fixture_custom'])===($custom===1),'custom gate');ck(in_array('f_orphan',$r['core_cns'])&&in_array('orphan',$r['core']),'orphan classification');});}
