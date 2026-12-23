@@ -7,7 +7,7 @@ set_error_handler(function ($n, $s, $f, $l) { if (error_reporting() & $n) { thro
 function ck($v, $s) { global $checks; ++$checks; if (!$v) { throw new RuntimeException($s); } }
 function cms_version_number() { return 10.0; }
 function require_lang($s) { ck($s === 'member_comments', 'language request'); }
-function require_code($s) { ck(in_array($s, array('cns_forums_action', 'notifications')), 'dependency'); }
+function require_code($s) { ck(in_array($s, array('cns_forums_action', 'notifications', 'feedback')), 'dependency'); }
 function do_lang($key) { return $GLOBALS['lang'][$key]; }
 function do_lang_tempcode($key) { return new CommentsFixtureTemplate('language', array('text' => do_lang($key))); }
 function has_interesting_post_fields() { ++$GLOBALS['post_probes']; return $GLOBALS['interesting']; }
@@ -86,4 +86,26 @@ foreach (array(null, 0, 3) as $grouping) { foreach (array(null, '0', '0.49', '0.
 ++$cases; reset_comments(null); $hook->render_tab(10, 11); $hook->render_tab(10, 11); ck(count($GLOBALS['created']) === 1 && $GLOBALS['inserted'] === array(), 'repeat renders leave the owner unsubscribed');
 $template = file_get_contents($root . '/themes/default/templates_custom/CNS_MEMBER_PROFILE_COMMENTS.tpl');
 ck(strpos($template, '{$SET,current_anchor,tab__comments}') !== false && strpos($template, '{$BLOCK,block=main_comments,forum={FORUM_NAME},reviews=1,page={$USERNAME,{MEMBER_ID}},param=member}') !== false, 'static block contract');
+// The advanced notification screen toggles only categories present in its tree.
+define('URL_CONTENT_REGEXP', 'a-z');
+class Hook_Notification {
+    public function create_category_tree($code, $id) { return $GLOBALS['category_fixture']; }
+}
+function get_param_string($key, $default) { return $GLOBALS['requested_category']; }
+function sort_maps_by(&$categories, $key) {}
+function get_details_behind_feedback_code($type, $id) { return array(null); }
+$GLOBALS['lang']['COMMENTS'] = 'Comments';
+$GLOBALS['lang']['UNKNOWN'] = 'Unknown';
+require_once $root . '/sources/hooks/systems/notifications/comment_posted.php';
+$notification_hook = new Hook_notification_comment_posted();
+foreach (array('Owner', 'A_B_member', 'Member with spaces') as $owner) {
+    $key = 'block_main_comments_' . $owner . '_member';
+    foreach (array(false, true) as $existing) {
+        ++$cases;
+        $GLOBALS['category_fixture'] = $existing ? array(array('id' => $key, 'title' => $key)) : array();
+        $GLOBALS['requested_category'] = $existing ? null : $key;
+        $tree = $notification_hook->create_category_tree('comment_posted', null);
+        ck($tree === array(array('id' => $key, 'title' => 'Comments - ' . $owner)), 'profile notification category retained');
+    }
+}
 echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'diagnostics' => array(), 'limits' => 'Actual registry/profile-tab hook with fixture DB/forum/language/notification/Tempcode/preprocessing services; all writes captured in memory. Static template contract only; no native CMS/SQL/real forum or subscriptions/main_comments processing/posting/notification delivery/Tempcode compilation/install/FPM/browser/authorization/security acceptance. Profile routes and username changes require installed tests.')) . "\n";
