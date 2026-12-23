@@ -40,6 +40,7 @@ function db_encode_like($key) { return $key; }
 class CommentsFixtureDB {
     public function query_select($table, $fields, $where, $extra, $limit) {
         if ($where === null) { return array(); }
+        if (($limit === 2) && (strpos($extra, 'Old_Name') === false)) { return $GLOBALS['stable_matches'] ?? array(); }
         ck($table === 'f_topics' && $where['t_forum_id'] === 12, 'scope reviewed topic to forum');
         if ($limit === 1) {
             ck($where['id'] === 77, 'only reviewed topic');
@@ -163,6 +164,13 @@ foreach (array('match', 'wrong-owner', 'external', 'missing', 'duplicate', 'diff
     ck(($case === 'match') ? ($view->params['COMMENT_PAGE'] === 'Old_Name' && $view->params['COMMENT_PARAM'] === 'member') : ($view->name === 'language'), $case);
 }
 unset($GLOBALS['SITE_INFO']['member_comments_legacy_topics']);
+reset_comments();
+$GLOBALS['stable_matches'] = array(array('id' => 4), array('id' => 5));
+ck($hook->render_tab(10, 11)[1]->name === 'language', 'ambiguous numeric topic');
+unset($GLOBALS['stable_matches']);
+$GLOBALS['SITE_INFO']['member_comments_forum_id'] = 'invalid';
+ck($hook->render_tab(10, 11)[1]->name === 'language', 'invalid forum configuration');
+unset($GLOBALS['SITE_INFO']['member_comments_forum_id']);
 $template = file_get_contents($root . '/themes/default/templates_custom/CNS_MEMBER_PROFILE_COMMENTS.tpl');
 ck(strpos($template, '{$SET,current_anchor,tab__comments}') !== false && strpos($template, '{$BLOCK,block=main_comments,forum={FORUM_NAME},reviews=1,page={COMMENT_PAGE},param={COMMENT_PARAM},title={$USERNAME,{MEMBER_ID}}}') !== false, 'static block contract');
 // The advanced notification screen toggles only categories present in its tree.

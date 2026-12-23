@@ -68,6 +68,12 @@ class Hook_profiles_tabs_comments
         if (is_null($forum_id)) {
             // Do not replace a renamed forum with a new empty one. An
             // administrator must identify the original forum in configuration.
+            // Both Spanish spellings have shipped in source trees. Even
+            // an empty forum may carry administrator-defined permissions.
+            $aliases = db_string_equal_to('f_name', 'Comentarios de miembr') . ' OR ' . db_string_equal_to('f_name', 'Comentarios de miembros');
+            if ($db->query_select('f_forums', array('id'), null, 'WHERE ' . $aliases, 1)) {
+                return array($title, do_lang_tempcode('MEMBER_COMMENTS_UNAVAILABLE'), $order, 'feedback/comment');
+            }
             $previous = $db->query_select('f_topics', array('id'), null, "WHERE t_description LIKE '%" . db_encode_like('block_main_comments_') . "%" . db_encode_like('_member') . "' OR t_description LIKE '%" . db_encode_like('block_main_comments_') . "%" . db_encode_like('_member_id') . "'", 1);
             if (!empty($previous)) {
                 return array($title, do_lang_tempcode('MEMBER_COMMENTS_UNAVAILABLE'), $order, 'feedback/comment');
@@ -95,6 +101,12 @@ class Hook_profiles_tabs_comments
 
         $forum_name = strval($forum_id);
         $key = 'block_main_comments_' . $page . '_' . $param;
+        if ($param === 'member_id') {
+            $matches = $this->matching_topics($forum_id, array($key));
+            if (count($matches) > 1) {
+                return array($title, do_lang_tempcode('MEMBER_COMMENTS_UNAVAILABLE'), $order, 'feedback/comment');
+            }
+        }
         // Resolve without a translated prefix before the block renders or
         // posts. CNS caches this lookup by forum and identifier for the request.
         $resolved = $GLOBALS['FORUM_DRIVER']->find_topic_id_for_topic_identifier($forum_name, $key);
@@ -142,14 +154,26 @@ class Hook_profiles_tabs_comments
 
         // Match the driver's legacy title fallback too. Refuse duplicates,
         // including a conflicting ID-based discussion created before review.
+        $found = $this->matching_topics($forum_id, array($description, 'block_main_comments_' . strval($owner) . '_member_id'));
+        return ((count($found) === 1) && ($found[0]['id'] == $topic_id)) ? $matches[1] : null;
+    }
+
+    /**
+     * Detect ambiguous keys across translated descriptions and legacy titles.
+     *
+     * @param  AUTO_LINK $forum_id Profile comments forum
+     * @param  array $keys Discussion identifiers
+     * @return array At most two matching topic IDs
+     */
+    private function matching_topics($forum_id, $keys)
+    {
         $conditions = array();
-        foreach (array($description, 'block_main_comments_' . strval($owner) . '_member_id') as $key) {
+        foreach ($keys as $key) {
             $conditions[] = db_string_equal_to('t_description', $key);
             $conditions[] = "t_description LIKE '%: #" . db_encode_like($key) . "'";
             $conditions[] = "t_cache_first_title LIKE '% (#" . db_encode_like($key) . ")'";
         }
-        $found = $db->query_select('f_topics', array('id'), array('t_forum_id' => $forum_id), ' AND (' . implode(' OR ', $conditions) . ')', 2);
-        return ((count($found) === 1) && ($found[0]['id'] == $topic_id)) ? $matches[1] : null;
+        return $GLOBALS['FORUM_DB']->query_select('f_topics', array('id'), array('t_forum_id' => $forum_id), ' AND (' . implode(' OR ', $conditions) . ')', 2);
     }
 
     /**
