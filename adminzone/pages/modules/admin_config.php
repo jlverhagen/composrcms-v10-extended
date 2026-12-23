@@ -635,12 +635,23 @@ class Module_admin_config
                     case 'usergroup':
                     case 'usergroup_not_guest':
                         if (get_forum_type() == 'cns') {
-                            $tmp_value = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_groups', 'id', array($GLOBALS['FORUM_DB']->translate_field_ref('g_name') => get_option($name)));
+                            $stored_group = get_option($name);
+                            $tmp_value = null;
+                            // Match Mentorr's ID-first lookup. Other group options store names.
+                            if (($name === 'mentor_usergroup') && (preg_match('/^[1-9][0-9]*$/D', $stored_group) === 1)) {
+                                $tmp_value = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_groups', 'id', array('id' => intval($stored_group)));
+                            }
+                            if ($tmp_value === null) {
+                                $tmp_value = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_groups', 'id', array($GLOBALS['FORUM_DB']->translate_field_ref('g_name') => $stored_group));
+                            }
 
                             require_code('cns_groups');
                             $_list = new Tempcode();
                             if (!$required) {
                                 $_list->attach(form_input_list_entry('', false, do_lang_tempcode('NA_EM')));
+                            }
+                            if (($name === 'mentor_usergroup') && ($tmp_value === null)) {
+                                $_list->attach(form_input_list_entry('0', true, do_lang_tempcode('UNKNOWN')));
                             }
                             $_list->attach(cns_create_selection_list_usergroups($tmp_value, $option['type'] == 'usergroup'));
                             $out .= static_evaluate_tempcode(form_input_list($human_name, $explanation, $name, $_list));
@@ -806,7 +817,11 @@ class Module_admin_config
                     $value = '';
                 }
             } elseif ((($option['type'] == 'usergroup') || ($option['type'] == 'usergroup_not_guest')) && (get_forum_type() == 'cns')) {
-                $_value = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_groups', 'g_name', array('id' => post_param_integer($name)));
+                $selected_group = post_param_integer($name);
+                if (($name === 'mentor_usergroup') && (($selected_group === 0) || (get_option($name) === strval($selected_group)))) {
+                    continue;
+                }
+                $_value = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_groups', 'g_name', array('id' => $selected_group));
                 if (is_null($_value)) {
                     $value = '';
                 } else {
