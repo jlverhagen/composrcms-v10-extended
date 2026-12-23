@@ -65,12 +65,67 @@ class Hook_profiles_tabs_comments
             $GLOBALS['FORUM_NAMES_TO_IDS_CACHE'][$forum_name] = $forum_id;
         }
 
+        // Only reuse an old subscription category after explicit review. Never
+        // look up a discussion using the current occupant of a username.
+        $page = strval($member_id_of);
+        $param = 'member_id';
+        $topics = $GLOBALS['SITE_INFO']['member_comments_legacy_topics'] ?? array();
+        if (isset($topics[$member_id_of])) {
+            $page = $this->reviewed_page($topics[$member_id_of], $forum_id, $member_id_of);
+            if ($page === null) {
+                return array($title, do_lang_tempcode('MEMBER_COMMENTS_UNAVAILABLE'), $order, 'feedback/comment');
+            }
+            $param = 'member';
+        }
+
         // The comments block exposes notification controls. A missing row may be
         // an explicit unsubscribe, so viewing a profile must leave it absent.
-        $content = do_template('CNS_MEMBER_PROFILE_COMMENTS', array('_GUID' => '5ce1949e4fa0d247631f52f48698df4e', 'MEMBER_ID' => strval($member_id_of), 'FORUM_NAME' => $forum_name));
+        $content = do_template('CNS_MEMBER_PROFILE_COMMENTS', array('_GUID' => '5ce1949e4fa0d247631f52f48698df4e', 'MEMBER_ID' => strval($member_id_of), 'FORUM_NAME' => $forum_name, 'COMMENT_PAGE' => $page, 'COMMENT_PARAM' => $param));
         $content->handle_symbol_preprocessing();
 
         return array($title, $content, $order, 'feedback/comment');
+    }
+
+    /**
+     * Validate a site administrator's mapping. Restrict the first version to
+     * canonical numeric links and simple legacy keys. Leave other topics intact.
+     *
+     * @param  AUTO_LINK $topic_id Reviewed topic
+     * @param  AUTO_LINK $forum_id Profile comments forum
+     * @param  MEMBER $owner Profile member ID
+     * @return ?string Original block page (null: unavailable)
+     */
+    private function reviewed_page($topic_id, $forum_id, $owner)
+    {
+        if (!is_int($topic_id) || ($topic_id < 1)) {
+            return null;
+        }
+        $db = $GLOBALS['FORUM_DB'];
+        $rows = $db->query_select('f_topics', array('t_description', 't_description_link'), array('id' => $topic_id, 't_forum_id' => $forum_id), '', 1);
+        $url = get_base_url() . '/' . get_module_zone('members') . '/index.php?page=members&type=view&id=' . strval($owner);
+        if ((!isset($rows[0])) || (strlen($url) >= 255) || ($rows[0]['t_description_link'] !== $url)) {
+            return null;
+        }
+
+        $description = $rows[0]['t_description'];
+        $prefix = do_lang('COMMENT') . ': #';
+        if (substr($description, 0, strlen($prefix)) === $prefix) {
+            $description = substr($description, strlen($prefix));
+        }
+        if (preg_match('#^block_main_comments_([a-zA-Z0-9_. -]+)_member$#D', $description, $matches) !== 1) {
+            return null;
+        }
+
+        // Match the driver's legacy title fallback too. Refuse duplicates,
+        // including a conflicting ID-based discussion created before review.
+        $conditions = array();
+        foreach (array($description, 'block_main_comments_' . strval($owner) . '_member_id') as $key) {
+            $conditions[] = db_string_equal_to('t_description', $key);
+            $conditions[] = db_string_equal_to('t_description', $prefix . $key);
+            $conditions[] = "t_cache_first_title LIKE '% (#" . db_encode_like($key) . ")'";
+        }
+        $found = $db->query_select('f_topics', array('id'), array('t_forum_id' => $forum_id), ' AND (' . implode(' OR ', $conditions) . ')', 2);
+        return ((count($found) === 1) && ($found[0]['id'] == $topic_id)) ? $matches[1] : null;
     }
 
     /**

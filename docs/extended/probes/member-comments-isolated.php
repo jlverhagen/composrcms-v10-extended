@@ -30,7 +30,19 @@ class CommentsFixtureForum {
 function get_db_type() { return 'mysqli'; }
 function db_escape_string($value) { return $value; }
 function db_string_equal_to($field, $value) { return $field . "='" . $value . "'"; }
+function get_base_url() { return 'https://example.invalid'; }
+function get_module_zone($page) { return 'site'; }
+function db_encode_like($key) { return $key; }
 class CommentsFixtureDB {
+    public function query_select($table, $fields, $where, $extra, $limit) {
+        ck($table === 'f_topics' && $where['t_forum_id'] === 12, 'scope reviewed topic to forum');
+        if ($limit === 1) {
+            ck($where['id'] === 77, 'only reviewed topic');
+            return $GLOBALS['reviewed'];
+        }
+        ck($limit === 2 && strpos($extra, 'block_main_comments_10_member_id') !== false && strpos($extra, 't_cache_first_title') !== false, 'check competing keys');
+        return $GLOBALS['candidates'];
+    }
     public function get_table_prefix() { return 'cms_'; }
     public function _query($sql, ...$args) {
         ck(end($args) === true, 'writer connection');
@@ -128,8 +140,26 @@ try {
 } catch (RuntimeException $e) {
     ck($e->getMessage() === 'fixture failure' && !$GLOBALS['locked'], 'release on failure');
 }
+reset_comments();
+$GLOBALS['lang']['COMMENT'] = 'Comment';
+$binding = $hook->render_tab(10, 11)[1]->params;
+ck($binding['COMMENT_PAGE'] === '10' && $binding['COMMENT_PARAM'] === 'member_id', 'numeric profile namespace');
+$GLOBALS['SITE_INFO']['member_comments_legacy_topics'] = array(10 => 77);
+$link = 'https://example.invalid/site/index.php?page=members&type=view&id=10';
+foreach (array('match', 'wrong-owner', 'external', 'missing', 'duplicate', 'different', 'malformed') as $case) {
+    ++$cases;
+    $url = ($case === 'external') ? str_replace('example.invalid', 'other.invalid', $link) : $link;
+    $row = array('t_description' => 'Comment: #block_main_comments_Old_Name_member', 't_description_link' => $url . (($case === 'wrong-owner') ? '1' : ''));
+    if ($case === 'malformed') { $row['t_description'] = 'Other topic'; }
+    $GLOBALS['reviewed'] = ($case === 'missing') ? array() : array($row);
+    $GLOBALS['candidates'] = array(array('id' => ($case === 'different') ? 88 : 77));
+    if ($case === 'duplicate') { $GLOBALS['candidates'][] = array('id' => 88); }
+    $view = $hook->render_tab(10, 11)[1];
+    ck(($case === 'match') ? ($view->params['COMMENT_PAGE'] === 'Old_Name' && $view->params['COMMENT_PARAM'] === 'member') : ($view->name === 'language'), $case);
+}
+unset($GLOBALS['SITE_INFO']['member_comments_legacy_topics']);
 $template = file_get_contents($root . '/themes/default/templates_custom/CNS_MEMBER_PROFILE_COMMENTS.tpl');
-ck(strpos($template, '{$SET,current_anchor,tab__comments}') !== false && strpos($template, '{$BLOCK,block=main_comments,forum={FORUM_NAME},reviews=1,page={$USERNAME,{MEMBER_ID}},param=member}') !== false, 'static block contract');
+ck(strpos($template, '{$SET,current_anchor,tab__comments}') !== false && strpos($template, '{$BLOCK,block=main_comments,forum={FORUM_NAME},reviews=1,page={COMMENT_PAGE},param={COMMENT_PARAM},title={$USERNAME,{MEMBER_ID}}}') !== false, 'static block contract');
 // The advanced notification screen toggles only categories present in its tree.
 define('URL_CONTENT_REGEXP', 'a-z');
 class Hook_Notification {
@@ -151,5 +181,13 @@ foreach (array('Owner', 'A_B_member', 'Member with spaces') as $owner) {
         $tree = $notification_hook->create_category_tree('comment_posted', null);
         ck($tree === array(array('id' => $key, 'title' => 'Comments - ' . $owner)), 'profile notification category retained');
     }
+}
+foreach (array('Renamed', null) as $username) {
+    ++$cases;
+    $GLOBALS['username'] = $username;
+    $GLOBALS['requested_category'] = 'block_main_comments_10_member_id';
+    $GLOBALS['category_fixture'] = array();
+    $tree = $notification_hook->create_category_tree('comment_posted', null);
+    ck($tree[0]['title'] === 'Comments - ' . ($username ?? 'Unknown') . ' (#10)', 'stable notification label');
 }
 echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'diagnostics' => array(), 'limits' => 'Actual registry/profile-tab hook with fixture DB/forum/language/notification/Tempcode/preprocessing services; all writes captured in memory. Static template contract only; no native CMS/SQL/real forum or subscriptions/main_comments processing/posting/notification delivery/Tempcode compilation/install/FPM/browser/authorization/security acceptance. Profile routes and username changes require installed tests.')) . "\n";
