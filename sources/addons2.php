@@ -108,6 +108,12 @@ function reinstall_addon_soft($addon, $ini_info = null)
 
     $addon_info = read_addon_info($addon, false, null, $ini_info);
 
+    // A registry describes the whole addon, including files the operator
+    // may have left unchecked. Only claim the selected archive payload.
+    if (isset($ini_info['files']) && is_array($ini_info['files'])) {
+        $addon_info['files'] = array_values(array_unique($ini_info['files']));
+    }
+
     // Apply the archive compatibility rules.
     require_code('version');
     if (($ini_info !== null && !addon_package_version_supported($ini_info))
@@ -1018,7 +1024,7 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
             }
         }
         if (!$was_already_installed) {
-            reinstall_addon_soft($addon, $info + array('files' => $_files));
+            reinstall_addon_soft($addon, array('files' => $_files) + $info);
         } else {
             $upgrade_result = upgrade_addon_soft($addon);
             if (($upgrade_result >= 0) && ($do_files || $paired)) {
@@ -1096,6 +1102,28 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
 }
 
 /**
+ * Limit ordinary custom addon removal and its backup to owned registry paths.
+ * Leave bundled, managed and legacy unregistered addons on their existing paths.
+ *
+ * @param  ID_TEXT $addon Addon name
+ * @param  boolean $dependencies Include reverse dependencies
+ * @return array Addon information
+ */
+function addon_info_for_removal($addon, $dependencies = false)
+{
+    $info = read_addon_info($addon, $dependencies);
+    $registry = 'sources_custom/hooks/systems/addon_registry/' . $addon . '.php';
+    if (!addon_reserved_name($addon) && in_array($registry, $info['files'], true)) {
+        $owned = collapse_1d_complexity('filename', $GLOBALS['SITE_DB']->query_select('addons_files', array('filename'), array('addon_name' => $addon)));
+        if (in_array($registry, $owned, true)) {
+            $info['files'] = array_values(array_intersect($info['files'], $owned));
+        }
+    }
+
+    return $info;
+}
+
+/**
  * Completely uninstall the specified addon from the system.
  *
  * @param  string $addon Name of the addon
@@ -1108,7 +1136,7 @@ function uninstall_addon($addon, $clear_caches = true)
         require_lang('addons');
         warn_exit(do_lang_tempcode($refusal));
     }
-    $addon_info = read_addon_info($addon);
+    $addon_info = addon_info_for_removal($addon);
 
     site_maintenance_lock_engage();
 
@@ -1558,7 +1586,7 @@ function inform_about_addon_uninstall($addon, $also_uninstalling = null, $addon_
 
     // Read/show info
     if (is_null($addon_info)) {
-        $addon_info = read_addon_info($addon, true);
+        $addon_info = addon_info_for_removal($addon, true);
     }
     $files = new Tempcode();
     // The files can come in as either a newline-separated string or an array.
