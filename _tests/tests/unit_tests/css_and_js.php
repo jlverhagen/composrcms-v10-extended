@@ -76,7 +76,6 @@ class css_and_js_test_set extends cms_test_case
             'openid.js',
             'unslider.js',
             'tag_cloud.js',
-            'mediaelement-and-player.js',
             'sound.js',
             'base64.js',
 
@@ -150,7 +149,6 @@ class css_and_js_test_set extends cms_test_case
             'widget_select2.css',
             'unslider.css',
             'skitter.css',
-            'mediaelementplayer.css',
             'jquery_ui.css',
         );
 

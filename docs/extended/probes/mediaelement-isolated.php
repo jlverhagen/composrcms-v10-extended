@@ -28,6 +28,11 @@ ck($r->get_licence() === 'MIT License' && $r->get_copyright_attribution() === ar
 ck($r->get_dependencies() === array('requires' => array(), 'recommends' => array(), 'conflicts_with' => array()), 'dependencies');
 ck($r->get_applicable_tutorials() === array(), 'tutorials');
 foreach (array('get_author', 'get_description', 'get_default_icon') as $method) { ck($r->$method() !== '', 'registry text'); }
+$base = 'data_custom/mediaelement/8.0.2/';
+foreach (array('mediaelement.js', 'mediaelementplayer.css', 'mejs-controls.svg', 'es.js', 'LICENSE') as $asset) {
+    ck(in_array($base . $asset, $files, true), 'bundled upstream file ' . $asset);
+}
+ck(!preg_grep('/\.(swf|xap)$/i', $files), 'no legacy renderer binaries');
 foreach ($files as $file) {
     ++$cases; ck(is_file($root . '/' . $file), 'payload exists');
     if (in_array(pathinfo($file, PATHINFO_EXTENSION), array('png', 'gif'))) { $size = getimagesize($root . '/' . $file); ck(is_array($size) && $size[0] > 0 && $size[1] > 0, 'native image header'); }

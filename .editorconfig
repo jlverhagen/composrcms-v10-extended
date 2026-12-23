@@ -58,7 +58,7 @@ tab_width = 3
 #  sources_custom/Transliterator sources/mail_dkim.php \
 #  sources_custom/Cloudinary sources_custom/ILess sources_custom/openid.php sources_custom/spout sources_custom/twitter.php data/ckeditor data_custom/ckeditor data/editarea \
 #  themes/default/javascript/widget_color.js themes/default/javascript/widget_date.js themes/default/javascript/jwplayer.js \
-#  themes/default/javascript_custom/mediaelement-and-player.js themes/default/css_custom/mediaelementplayer.css themes/default/javascript/sound.js \
+#  data_custom/mediaelement/8.0.2/* themes/default/javascript/sound.js \
 #  themes/default/javascript/modernizr.js themes/default/javascript/select2.js \
 #  themes/default/javascript_custom/skitter.js themes/default/javascript_custom/sortable_tables.js themes/default/javascript_custom/unslider.js \
 #  themes/default/javascript/plupload.js themes/default/javascript_custom/columns.js \
