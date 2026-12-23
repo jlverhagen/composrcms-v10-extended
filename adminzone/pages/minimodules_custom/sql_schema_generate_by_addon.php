@@ -13,11 +13,7 @@
  * @package    meta_toolkit
  */
 
-/*
-Used to generate a database schema in the form of SQL code that can be imported into MySQL Workbench
-
-First run this, then run SQLEditor on the files created in uploads/website_specific.
-*/
+// Offline schema documentation only. No content export or engine conversion.
 
 i_solemnly_declare(I_UNDERSTAND_SQL_INJECTION | I_UNDERSTAND_XSS | I_UNDERSTAND_PATH_INJECTION);
 
@@ -37,7 +33,7 @@ foreach ($tables_by_addon as $addon => $tables_in_addon) {
         } // else not installed
     }
 
-    $data = get_innodb_table_sql($tables_in_addon_detailed, $all_tables_detailed);
+    $data = "-- Synthetic InnoDB diagram model only. Not a backup or migration.\n-- Inferred relationships and addon ownership may be incomplete. Never apply to an existing site.\n" . get_innodb_table_sql($tables_in_addon_detailed, $all_tables_detailed);
 
     $file_array[] = array(
         'time' => time(),

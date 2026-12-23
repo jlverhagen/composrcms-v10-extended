@@ -9829,8 +9829,8 @@ function string_scan($lang, $do_guessing = false, $only_exists = true)
     ')));
 
     // Start with what we know
-    $lang_strings_admin = array_diff($lang_strings_admin_initial, $lang_strings_non_admin_initial);
-    $lang_strings_non_admin = array_diff($lang_strings_non_admin_initial, $lang_strings_admin_initial);
+    $lang_strings_admin = $lang_strings_admin_initial;
+    $lang_strings_non_admin = $lang_strings_non_admin_initial;
     $lang_strings_unknown = array();
 
     // Also we can make assumptions for config string names if not already set
@@ -9869,7 +9869,7 @@ function string_scan($lang, $do_guessing = false, $only_exists = true)
     $d = get_file_base() . '/lang/' . fallback_lang();
     $dh = opendir($d);
     while (($f = readdir($dh)) !== false) {
-        if (substr($f, -4) == '.ini') {
+        if ((substr($f, -4) == '.ini') && !is_link($d . '/' . $f) && is_file($d . '/' . $f)) {
             // Load stuff and keep a record...
 
             $strings = get_lang_file_map(fallback_lang(), basename($f, '.ini'), true);
@@ -9899,9 +9899,11 @@ function string_scan($lang, $do_guessing = false, $only_exists = true)
 
                 if ($is_admin_string) {
                     $lang_strings_admin[] = $str;
-                } elseif ($is_non_admin_string) {
+                }
+                if ($is_non_admin_string) {
                     $lang_strings_non_admin[] = $str;
-                } else {
+                }
+                if (!$is_admin_string && !$is_non_admin_string) {
                     $lang_strings_unknown[] = $str;
                 }
             }
@@ -9909,7 +9911,8 @@ function string_scan($lang, $do_guessing = false, $only_exists = true)
     }
     closedir($dh);
 
-    // De-duplicate
+    // Count each identifier once even when more than one file defines it.
+    $all_strings = array_unique($all_strings);
     $lang_strings_admin = array_unique($lang_strings_admin);
     $lang_strings_non_admin = array_unique($lang_strings_non_admin);
     $lang_strings_unknown = array_unique($lang_strings_unknown);
@@ -9939,12 +9942,15 @@ function find_files_in_dir($dir)
     $files = array();
 
     $d = get_file_base() . '/' . $dir;
-    if (!is_dir($d)) {
+    if (!is_dir($d) || is_link($d)) {
         return $files;
     }
 
     $dh = opendir($d);
     while (($f = readdir($dh)) !== false) {
+        if (is_link($d . '/' . $f)) {
+            continue;
+        }
         if (is_dir($d . '/' . $f) && $f != '.' && $f != '..' && strpos($f, 'custom') === false) {
             $files = array_merge($files, find_files_in_dir($dir . '/' . $f));
         } else {
@@ -9982,4 +9988,43 @@ function find_strings($from)
     }
 
     return array_keys($out);
+}
+
+/**
+ * Compare physical fallback definitions with the same file in the chosen
+ * language. Keep custom overrides separate from shipped language files.
+ */
+function meta_language_coverage($lang)
+{
+    $roots = array('lang' => get_file_base() . '/lang', 'lang_custom' => get_custom_file_base() . '/lang_custom');
+    if (get_custom_file_base() !== get_file_base()) {
+        $roots['base/lang_custom'] = get_file_base() . '/lang_custom';
+    }
+    $coverage = array();
+    foreach ($roots as $label => $root) {
+        $source = $root . '/' . fallback_lang();
+        $target = $root . '/' . $lang;
+        if (is_link($root) || is_link($source) || !is_dir($source) || !is_readable($source)) {
+            continue;
+        }
+        foreach (scandir($source) as $file) {
+            $path = $source . '/' . $file;
+            if ((substr($file, -4) !== '.ini') || is_link($path) || !is_file($path) || !is_readable($path)) {
+                continue;
+            }
+            $keys = array();
+            _get_lang_file_map($path, $keys, 'strings', false, false, fallback_lang());
+            $values = array();
+            $path = $target . '/' . $file;
+            if (!is_link($target) && !is_link($path) && is_file($path) && is_readable($path)) {
+                _get_lang_file_map($path, $values, 'strings', false, false, $lang);
+            }
+            $missing = array_keys(array_diff_key($keys, $values));
+            $empty = array_keys(array_intersect_key(array_filter($values, function ($v) {
+                return $v === '';
+            }), $keys));
+            $coverage[$label . '/' . $file] = array(count($keys), $missing, $empty);
+        }
+    }
+    return $coverage;
 }

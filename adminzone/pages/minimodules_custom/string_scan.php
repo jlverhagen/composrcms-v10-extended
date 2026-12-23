@@ -20,59 +20,39 @@ $title->evaluate_echo();
 
 require_code('string_scan');
 
-$lang = get_param_string('lang', fallback_lang());
-list($just_lang_strings_admin, $just_lang_strings_non_admin, $lang_strings_shared, $lang_strings_unknown, $all_strings_in_lang, $strings_files) = string_scan($lang);
-
-require_all_lang();
-
 $langs = find_all_langs();
-echo '<p>Show completeness for a language:</p><ul>';
-foreach (array_keys($langs) as $lang) {
-    echo '<li><a href="' . escape_html(get_self_url(true, false, array('lang' => $lang))) . '">' . escape_html($lang) . '</a></li>';
+$lang = get_param_string('lang', fallback_lang());
+if (!isset($langs[$lang])) {
+    $lang = fallback_lang();
+}
+echo '<p>Select an installed language</p><ul>';
+foreach (array_keys($langs) as $code) {
+    echo '<li><a href="' . escape_html(get_self_url(true, false, array('lang' => $code))) . '">' . escape_html($code) . '</a></li>';
 }
 echo '</ul>';
 
-echo '<p>These are known admin language strings:</p><ul class="spaced_list">';
-foreach ($just_lang_strings_admin as $str) {
-    $has = isset($all_strings_in_lang[$str]);
-    echo '<li><abbr title="' . escape_html(do_lang($str)) . '">' . escape_html($str) . '</abbr> (from ' . $strings_files[$str] . ') ' . ($has ? '<span style="color: green">&#x2713;</span>' : '<span style="color: red">&#x2717;</span>') . '</li>';
+list($admin, $public, $shared, $unknown) = string_scan($lang);
+echo '<h2>File coverage for ' . escape_html($lang) . '</h2>';
+echo '<p>Each row compares one readable ' . escape_html(fallback_lang()) . ' file with its counterpart in the selected language. Missing keys may use fallback text. Empty values may be intentional. Custom files are separate. This report cannot assess translation quality.</p>';
+echo '<table class="columned_table wide_table"><thead><tr><th scope="col">File</th><th scope="col">Reference keys</th><th scope="col">Missing</th><th scope="col">Empty</th></tr></thead><tbody>';
+foreach (meta_language_coverage($lang) as $file => $row) {
+    list($total, $missing, $empty) = $row;
+    echo '<tr><th scope="row">' . escape_html($file) . '</th><td>' . escape_html(integer_format($total)) . '</td>';
+    foreach (array($missing, $empty) as $keys) {
+        echo '<td>';
+        if (empty($keys)) {
+            echo '0';
+        } else {
+            echo '<details><summary>' . escape_html(integer_format(count($keys))) . '</summary>' . escape_html(implode(', ', $keys)) . '</details>';
+        }
+        echo '</td>';
+    }
+    echo '</tr>';
 }
-echo '</ul>';
+echo '</tbody></table>';
 
-echo '<p>These are known non-admin language strings:</p><ul class="spaced_list">';
-foreach ($just_lang_strings_non_admin as $str) {
-    $has = isset($all_strings_in_lang[$str]);
-    echo '<li><abbr title="' . escape_html(do_lang($str)) . '">' . escape_html($str) . '</abbr> (from ' . $strings_files[$str] . ') ' . ($has ? '<span style="color: green">&#x2713;</span>' : '<span style="color: red">&#x2717;</span>') . '</li>';
+echo '<h2>Core usage estimates</h2><p>Historical categories count unique keys in the core reference files. They do not determine where a key can be used.</p>';
+foreach (array('Admin' => $admin, 'Non-admin' => $public, 'Shared' => $shared, 'Unknown' => $unknown) as $label => $keys) {
+    echo '<details><summary>' . escape_html($label) . ' (' . escape_html(integer_format(count($keys))) . ')</summary>';
+    echo '<p>' . escape_html(implode(', ', $keys)) . '</p></details>';
 }
-echo '</ul>';
-
-echo '<p>These are shared language strings:</p><ul class="spaced_list">';
-foreach ($lang_strings_shared as $str) {
-    $has = isset($all_strings_in_lang[$str]);
-    echo '<li><abbr title="' . escape_html(do_lang($str)) . '">' . escape_html($str) . '</abbr> (from ' . $strings_files[$str] . ') ' . ($has ? '<span style="color: green">&#x2713;</span>' : '<span style="color: red">&#x2717;</span>') . '</li>';
-}
-echo '</ul>';
-
-echo '<p>These are strings of unknown status:</p><ul class="spaced_list">';
-foreach ($lang_strings_unknown as $str) {
-    $has = isset($all_strings_in_lang[$str]);
-    echo '<li><abbr title="' . escape_html(do_lang($str)) . '">' . escape_html($str) . '</abbr> (from ' . $strings_files[$str] . ') ' . ($has ? '<span style="color: green">&#x2713;</span>' : '<span style="color: red">&#x2717;</span>') . '</li>';
-}
-echo '</ul>';
-
-echo '
-    <h2>Summary</h2>
-    <dl>
-        <dt>Admin:</dt>
-        <dd>' . escape_html(integer_format(count($just_lang_strings_admin))) . '</dd>
-
-        <dt>Non-Admin:</dt>
-        <dd>' . escape_html(integer_format(count($just_lang_strings_non_admin))) . '</dd>
-
-        <dt>Shared:</dt>
-        <dd>' . escape_html(integer_format(count($lang_strings_shared))) . '</dd>
-
-        <dt>Unknown:</dt>
-        <dd>' . escape_html(integer_format(count($lang_strings_unknown))) . '</dd>
-    </dl>
-';

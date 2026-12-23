@@ -93,6 +93,7 @@ init__database_relations();
 require $source.'/sources/database/shared/mysql.php';
 class MetaMysql extends Database_super_mysql { public function db_create_table($table, $fields, $db, $raw, $save=false) { ck($db === $GLOBALS['SITE_DB']->connection_write && is_string($raw) && $save===false, 'actual Core driver argument contract'); return parent::db_create_table($table,$fields,$db,$raw,$save); } }
 require $source.'/sources_custom/database_relations.php';
+eval(function_source('sources/lang_compile.php', '_get_lang_file_map'));
 require $source.'/sources_custom/string_scan.php';
 require $source.'/sources_custom/install_headless.php';
 require $source.'/sources_custom/hooks/systems/addon_registry/meta_toolkit.php';
@@ -102,6 +103,24 @@ eval(function_source('delete_alien_files.php','force_keep'));
 eval(function_source('delete_alien_files.php','do_dir'));
 $GLOBALS['SITE_DB']=new MetaDB(); $GLOBALS['metadata']=array(); $GLOBALS['tables']=array(); $GLOBALS['hooks']=array(); $GLOBALS['params']=array(); $GLOBALS['post']=array();
 $GLOBALS['requires']=array(); $GLOBALS['tar_folders']=array(); $GLOBALS['tar_files']=array(); $GLOBALS['zip_files']=array(); $GLOBALS['deletes']=array(); $GLOBALS['removed_dirs']=array(); $GLOBALS['removed_values']=array(); $GLOBALS['cache_removed']=array(); $GLOBALS['SITE_INFO']=array();
+if ($mode === 'coverage') {
+    $GLOBALS['params']['lang'] = 'ZZ';
+    ob_start();
+    require $source . '/adminzone/pages/minimodules_custom/string_scan.php';
+    $html = ob_get_clean();
+    $rows = meta_language_coverage('ZZ');
+    ck($rows['lang/a.ini'] === array(3, array('DUPLICATE'), array('EMPTY_VALUE')), 'missing in first file, empty and zero distinct');
+    ck($rows['lang/b.ini'] === array(1, array(), array()), 'present in second file');
+    ck($rows['lang_custom/a.ini'] === array(1, array('CUSTOM_ONLY'), array()), 'custom separate');
+    ck(!isset($rows['lang/linked.ini']), 'linked file skipped');
+    ck(strpos($html, 'a&amp;b.ini') !== false && strpos($html, 'a&b.ini') === false, 'escaped file');
+    ck(strpos($html, 'PRIVATE_FIXTURE_VALUE') === false, 'values omitted');
+    ck(strpos($html, 'File coverage for ZZ') !== false, 'selected language');
+    $categories = array_merge($admin, $public, $shared, $unknown);
+    ck(count(array_keys($categories, 'DUPLICATE', true)) === 1, 'one classification per key');
+    echo 'Coverage OK ' . PHP_VERSION . PHP_EOL;
+    exit();
+}
 if ($mode !== 'main') {
     register_shutdown_function(function () { file_put_contents(get_file_base().'/state.json',json_encode(array('checks'=>$GLOBALS['checks'],'tar_folders'=>$GLOBALS['tar_folders'],'tar_files'=>$GLOBALS['tar_files'],'zip_files'=>$GLOBALS['zip_files'],'requires'=>$GLOBALS['requires']))); });
     $_GET['testing']=1;

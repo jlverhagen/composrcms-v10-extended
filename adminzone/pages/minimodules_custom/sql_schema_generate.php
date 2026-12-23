@@ -13,11 +13,7 @@
  * @package    meta_toolkit
  */
 
-/*
-Used to generate a database schema in the form of SQL code that can be imported into MySQL Workbench
-
-First run this, then import it all into a new database (existing is problematic as it needs to be InnoDB), then run SQLEditor (http://www.malcolmhardie.com/sqleditor/) on that database -- or if you like try your luck importing, but that was crashing for me.
-*/
+// Offline schema documentation only. No content export or engine conversion.
 
 i_solemnly_declare(I_UNDERSTAND_SQL_INJECTION | I_UNDERSTAND_XSS | I_UNDERSTAND_PATH_INJECTION);
 
@@ -34,7 +30,7 @@ require_code('database_relations');
 
 $tables = get_all_innodb_tables();
 
-echo get_innodb_table_sql($tables, $tables);
+echo "-- Synthetic InnoDB diagram model only. Not a backup or migration.\n-- Inferred relationships and addon ownership may be incomplete. Never apply to an existing site.\n" . get_innodb_table_sql($tables, $tables);
 
 $GLOBALS['SCREEN_TEMPLATE_CALLED'] = '';
 exit();
