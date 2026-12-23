@@ -5,6 +5,23 @@ $root = $argv[1] ?? dirname(__DIR__, 3); $checks = 0; $cases = 0; $failures = ar
 error_reporting(E_ALL); set_error_handler(function ($n, $s, $f, $l) { if (error_reporting() & $n) { throw new ErrorException($s, 0, $n, $f, $l); } return false; });
 function ck($v, $s) { global $checks; ++$checks; if (!$v) { throw new RuntimeException($s); } }
 function test_case($name, $fn) { global $cases, $failures; ++$cases; try { $fn(); } catch (Throwable $e) { $failures[] = array('case' => $name, 'error' => get_class($e) . ': ' . $e->getMessage()); } }
+class MentorrFixtureStop extends RuntimeException {}
+function checkpoint_mentorr($stage) {
+    if ($GLOBALS['stop_at'] === $stage) {
+        throw new MentorrFixtureStop($stage);
+    }
+}
+function interrupt_mentorr($stage, $fn) {
+    $GLOBALS['stop_at'] = $stage;
+    try {
+        $fn();
+        ck(false, 'expected interruption at ' . $stage);
+    } catch (MentorrFixtureStop $e) {
+        ck($e->getMessage() === $stage, 'interruption point');
+    } finally {
+        $GLOBALS['stop_at'] = null;
+    }
+}
 function get_db_type() { return 'mysqli'; }
 function db_escape_string($s) { return $s; }
 function cms_version_number() { return 10.0; }
@@ -22,18 +39,18 @@ function db_string_equal_to($field, $value) { ck($field === 'm_validated_email_c
 function db_function($s) { ck($s === 'RAND', 'random SQL adapter'); return 'RAND()'; }
 function do_lang($key, $p1 = null, $p2 = null, $p3 = null) { if ($key === 'SYSTEM') { return 'System'; } if ($key === 'SUPER_MEMBERS') { return 'Super members'; } $text = $GLOBALS['lang'][$key]; $values = array($p1, $p2); $values = array_merge($values, is_array($p3) ? $p3 : array($p3)); foreach ($values as $i => $v) { if ($v !== null) { $text = str_replace('{' . ($i + 1) . '}', (string)$v, $text); } } return $text; }
 function insert_lang_comcode($field, $text, $level) { ck($field === 'reason' && $level === 4, 'gift reason'); return array('reason' => 123); }
-function cns_member_handle_promotion($member) { $GLOBALS['promotions'][] = $member; }
+function cns_member_handle_promotion($member) { $GLOBALS['promotions'][] = $member; checkpoint_mentorr('promotion ' . $member); }
 function log_it(...$args) { $GLOBALS['events'][] = $args; }
-function cns_make_topic(...$args) { $GLOBALS['topics'][] = $args; return 50; }
-function cns_make_post(...$args) { $GLOBALS['posts'][] = $args; return 60; }
-function send_pt_notification(...$args) { $GLOBALS['notifications'][] = $args; }
+function cns_make_topic(...$args) { $GLOBALS['topics'][] = $args; checkpoint_mentorr('topic'); return 50; }
+function cns_make_post(...$args) { $GLOBALS['posts'][] = $args; checkpoint_mentorr('post'); return 60; }
+function send_pt_notification(...$args) { $GLOBALS['notifications'][] = $args; checkpoint_mentorr('notice ' . $args[3]); }
 class MentorrFixtureForum {
     public function get_guest_id() { return 1; }
     public function get_usergroup_list() { return array(7 => 'Super members', 8 => 'Helpers'); }
     public function forum_layer_initialise() {}
     public function get_username($id, $display = false) { if (intval($id) === 20) { return $display ? $GLOBALS['display_name'] : $GLOBALS['mentor_name']; } return intval($id) === 10 ? $GLOBALS['member_name'] : null; }
     public function get_custom_fields($id) { return $GLOBALS['has_fields'] ? array('points_gained_given' => intval($id)) : array(); }
-    public function set_custom_field($id, $field, $value) { ck($field === 'points_gained_given' && is_string($value), 'points field adapter'); $GLOBALS['fields'][intval($id)] = $value; }
+    public function set_custom_field($id, $field, $value) { ck($field === 'points_gained_given' && is_string($value), 'points field adapter'); $GLOBALS['fields'][intval($id)] = $value; checkpoint_mentorr('field ' . $id); }
 }
 class MentorrFixtureDB {
     public function _query($sql, ...$args) {
@@ -58,7 +75,14 @@ class MentorrFixtureDB {
         }
         return ($table === 'members_mentors') ? $GLOBALS['existing'] : null;
     }
-    public function query_insert($table, $map) { $GLOBALS['inserts'][] = array($table, $map); }
+    public function query_insert($table, $map) {
+        if ($table === 'members_mentors') {
+            checkpoint_mentorr('before assignment');
+            $GLOBALS['existing'] = $map['mentor_id'];
+        }
+        $GLOBALS['inserts'][] = array($table, $map);
+        checkpoint_mentorr($table === 'gifts' ? 'history ' . $map['gift_to'] : $table);
+    }
     public function query_delete(...$args) { $GLOBALS['deletes'][] = $args; }
     public function create_table(...$args) { $GLOBALS['schema'][] = array('create', $args); }
     public function drop_table_if_exists(...$args) { $GLOBALS['schema'][] = array('drop', $args); }
@@ -68,6 +92,7 @@ function notifications_enabled($code, $category, $id) {
     return !in_array($id, $GLOBALS['muted'], true);
 }
 function reset_mentorr() {
+    $GLOBALS['stop_at'] = null;
     $GLOBALS['joined'] = time() - 60; $GLOBALS['muted'] = array(); $GLOBALS['links'] = array();
     $GLOBALS['locked'] = false; $GLOBALS['lock_ok'] = true; $GLOBALS['existing'] = null;
     foreach (array('fields', 'inserts', 'deletes', 'topics', 'posts', 'notifications', 'events', 'promotions', 'schema', 'sql') as $key) { $GLOBALS[$key] = array(); }
@@ -145,5 +170,55 @@ foreach (array(array(10), array(20), array(10, 20)) as $muted) {
     });
 }
 test_case('guest award', function () { reset_mentorr(); system_gift_transfer('Fixture', 7, 1, false); ck($GLOBALS['fields'] === array() && $GLOBALS['inserts'] === array(), 'guest skipped'); });
+// Simulate a thrown exception after each captured operation. A retry here
+// characterises the hook, not a recommendation to repeat a registration.
+function welcome_snapshot() {
+    return array_map(function ($key) { return count($GLOBALS[$key]); },
+        array('inserts', 'events', 'topics', 'posts', 'notifications'));
+}
+foreach (array(
+    'before assignment' => array(0, 0, 0, 0, 0),
+    'members_mentors' => array(1, 0, 0, 0, 0),
+    'chat_friends' => array(2, 0, 0, 0, 0),
+    'topic' => array(2, 1, 1, 0, 0),
+    'post' => array(2, 1, 1, 1, 0),
+    'notice 10' => array(2, 1, 1, 1, 1),
+    'notice 20' => array(2, 1, 1, 1, 2),
+) as $stage => $expected) {
+    test_case('welcome interruption ' . $stage, function () use ($stage, $expected) {
+        reset_mentorr();
+        interrupt_mentorr($stage, 'register_fixture');
+        ck(!$GLOBALS['locked'] && welcome_snapshot() === $expected, 'partial welcome and lock release');
+        register_fixture();
+        $after = ($stage === 'before assignment') ? array(2, 1, 1, 1, 2) : $expected;
+        ck(!$GLOBALS['locked'] && welcome_snapshot() === $after, 'replay respects recorded assignment');
+        ck($GLOBALS['existing'] === 20, 'one mentor');
+    });
+}
+
+foreach (array(
+    'history 10' => array(1, 0, 0),
+    'field 10' => array(1, 1, 0),
+    'promotion 10' => array(1, 1, 1),
+    'history 20' => array(2, 1, 1),
+    'field 20' => array(2, 2, 1),
+    'promotion 20' => array(2, 2, 2),
+) as $stage => $expected) {
+    test_case('gift interruption ' . $stage, function () use ($stage, $expected) {
+        reset_mentorr();
+        $GLOBALS['point_mentor'] = 20;
+        interrupt_mentorr($stage, function () { system_gift_transfer('Fixture', 7, 10); });
+        ck(array(count($GLOBALS['inserts']), count($GLOBALS['fields']), count($GLOBALS['promotions'])) === $expected, 'partial gift effects');
+        ck(array_keys($GLOBALS['fields']) === array_slice(array(10, 20), 0, $expected[1]), 'learner before mentor');
+    });
+}
+test_case('identical gifts are independent', function () {
+    reset_mentorr();
+    $GLOBALS['point_mentor'] = 20;
+    system_gift_transfer('Fixture', 7, 10);
+    system_gift_transfer('Fixture', 7, 10);
+    ck($GLOBALS['fields'] === array(10 => '24', 20 => '34'), 'two credits per recipient');
+    ck(count($GLOBALS['inserts']) === 4 && $GLOBALS['promotions'] === array(10, 20, 10, 20), 'two distinct calls');
+});
 echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual addon source and extracted actual Core Comcode/point_info/gift helper bodies; named DB/forum/config/language/points-field/topic/post/notification/promotion services. All effects captured in memory; SQL not executed. No real points/accounts/friendships/topics/messages, actual override loader/CMS/SQL/registration/expiry/permission/Tempcode/install/FPM/browser/security acceptance.')) . "\n";
 exit($failures ? 1 : 0);
