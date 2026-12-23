@@ -119,7 +119,7 @@ class Hook_upon_query_add_mentor
             $subject = do_lang('MENTOR_PT_TOPIC', $mentor_displayname, $member_username);
             $topic_id = cns_make_topic(null, '', '', 1, 1, 0, 0, 0, $mentor_id, $member_id, false, 0, null, '');
             $body = do_lang('MENTOR_PT_TOPIC_POST', comcode_escape($mentor_username), comcode_escape($member_username), array(comcode_escape(get_site_name()), comcode_escape($mentor_displayname), comcode_escape($member_username)));
-            $post_id = cns_make_post($topic_id, $subject, $body, 0, true, 1, 0, null, null, null, $mentor_id, null, null, null, false, true, null, true, $subject, 0, null, true, true, true);
+            $post_id = cns_make_post($topic_id, $subject, $body, 0, true, 1, 0, do_lang('SYSTEM'), null, null, $mentor_id, null, null, null, false, true, null, true, $subject, 0, null, true, true, true);
             send_pt_notification($post_id, $subject, $topic_id, $member_id, $mentor_id);
             send_pt_notification($post_id, $subject, $topic_id, $mentor_id, $member_id);
         } finally {
