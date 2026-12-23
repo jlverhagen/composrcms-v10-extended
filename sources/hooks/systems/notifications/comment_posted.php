@@ -64,6 +64,11 @@ class Hook_notification_comment_posted extends Hook_Notification
         $num_done = 0;
         foreach ($categories as $i => $c) {
             $matches = array();
+            if (preg_match('#^block_main_comments_([1-9][0-9]*)_member_id$#D', $c['id'], $matches) != 0) {
+                $name = $GLOBALS['FORUM_DRIVER']->get_username(intval($matches[1]));
+                $categories[$i]['title'] = do_lang('COMMENTS') . ' - ' . ($name ?? do_lang('UNKNOWN')) . ' (#' . $matches[1] . ')';
+                continue;
+            }
             // Profile comments use a block key, not a content catalogue ID.
             // Keep the category selectable so the normal toggle can turn it off.
             if (preg_match('#^block_main_comments_(.+)_member$#D', $c['id'], $matches) != 0) {
