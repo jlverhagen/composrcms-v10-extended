@@ -86,13 +86,9 @@ class Hook_addon_registry_mentorr
      */
     public function get_description()
     {
-        return 'Assign trusted members as mentors who will help new members. As a bonus the mentor will get the same amount of points, which his new friend gain during the first week.
+        return 'Choose a mentor usergroup in Admin Zone > Setup > Configuration > User/usergroup options. Mentorr randomly assigns an eligible volunteer to a new member, adds the learner to the mentor’s friends list and opens a private welcome topic. Each participant’s private topic notification preferences apply.
 
-There will be configurable mentors usergroup, from which random member will be selected and made friend to newly joined members (it will make them buddies and also will create a Private Topic between them explaining the automatic friendship).
-
-To set the mentor group go to Admin Zone > Setup > Configuration > Member and forum options. At the bottom of the page choose the mentor user group from the drop down list. Go to the Usergroups display page for mentors and assign the users to the mentors usergroup.
-
-New users should then be assigned a mentor/buddy who will receive an equal amount of points the new user receives for the first week. The system will also create a private topic between the 2 members explaining what has happened.';
+During the first 168 hours after registration the assigned mentor receives a matching award for positive system gifts to the learner. Member transfers, deductions and other point sources do not earn matches.';
     }
 
     /**

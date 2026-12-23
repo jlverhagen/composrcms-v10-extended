@@ -24,65 +24,56 @@ if (!function_exists('system_gift_transfer')) {
      */
     function system_gift_transfer($reason, $amount, $member_id, $include_in_log = true)
     {
-        require_lang('points');
-        require_code('points');
-
-        if (is_guest($member_id)) {
-            return;
-        }
-        if ($amount == 0) {
+        $now = time();
+        non_overridden__system_gift_transfer($reason, $amount, $member_id, $include_in_log);
+        if (($amount <= 0) || is_guest($member_id) || (get_forum_type() !== 'cns')) {
             return;
         }
 
-        if ($include_in_log) {
-            $map = array(
-                'date_and_time' => time(),
-                'amount' => $amount,
-                'gift_from' => $GLOBALS['FORUM_DRIVER']->get_guest_id(),
-                'gift_to' => $member_id,
-                'anonymous' => 1,
-            );
-            $map += insert_lang_comcode('reason', $reason, 4);
-            $GLOBALS['SITE_DB']->query_insert('gifts', $map);
+        $mentor_id = mentorr_reward_recipient($member_id, $now);
+        if ($mentor_id !== null) {
+            // Use Core directly for both awards. Never mirror a match again.
+            non_overridden__system_gift_transfer($reason, $amount, $mentor_id, $include_in_log);
         }
-        $_before = point_info($member_id);
-        $before = array_key_exists('points_gained_given', $_before) ? $_before['points_gained_given'] : 0;
-        $new = strval($before + $amount);
-        $GLOBALS['FORUM_DRIVER']->set_custom_field($member_id, 'points_gained_given', $new);
+    }
 
-        global $TOTAL_POINTS_CACHE, $POINT_INFO_CACHE;
-        unset($TOTAL_POINTS_CACHE[$member_id]);
-        $POINT_INFO_CACHE[$member_id]['points_gained_given'] = intval($new);
-
-        //start add to mentor points if needed
-        $mentor_id = $GLOBALS['SITE_DB']->query_select_value_if_there('members_mentors', 'mentor_id', array('member_id' => $member_id), '', true);
-
-        if (isset($mentor_id) && !is_null($mentor_id) && (intval($mentor_id) != 0)) {
-            //give points to mentor too
-            if ($include_in_log) {
-                $map = array(
-                    'date_and_time' => time(),
-                    'amount' => $amount,
-                    'gift_from' => $GLOBALS['FORUM_DRIVER']->get_guest_id(),
-                    'gift_to' => $mentor_id,
-                    'anonymous' => 1,
-                );
-                $map += insert_lang_comcode('reason', $reason, 4);
-                $GLOBALS['SITE_DB']->query_insert('gifts', $map);
+    // Reject ambiguous assignments and cycles. Bound work on malformed or
+    // unusually deep chains. Only the first mentor can receive the match.
+    function mentorr_reward_recipient($member_id, $now)
+    {
+        $site = $GLOBALS['SITE_DB'];
+        $forum = $GLOBALS['FORUM_DB'];
+        $seen = array();
+        $current = $member_id;
+        $mentor_id = null;
+        for ($depth = 0; $depth < 32; $depth++) {
+            $seen[$current] = true;
+            $rows = $site->query_select('members_mentors', array('mentor_id'), array('member_id' => $current), '', 2, null, true);
+            if (!is_array($rows) || (count($rows) > 1)) {
+                return null;
             }
-            $_before = point_info($mentor_id);
-            $before = array_key_exists('points_gained_given', $_before) ? $_before['points_gained_given'] : 0;
-            $new = strval($before + $amount);
-            $GLOBALS['FORUM_DRIVER']->set_custom_field($mentor_id, 'points_gained_given', $new);
-
-            unset($TOTAL_POINTS_CACHE[$mentor_id]);
-            $POINT_INFO_CACHE[$mentor_id]['points_gained_given'] = intval($new);
+            if (empty($rows)) {
+                return $mentor_id;
+            }
+            $current = intval($rows[0]['mentor_id']);
+            if (($current <= 0) || is_guest($current) || isset($seen[$current])) {
+                return null;
+            }
+            if ($depth === 0) {
+                $joined = $forum->query_select_value_if_there('f_members', 'm_join_time', array('id' => $member_id));
+                if (($joined === null) || ($joined <= 0) || ($now < $joined) || ($now - $joined >= 168 * 3600)) {
+                    return null;
+                }
+                $criteria = array('id' => $current, 'm_is_perm_banned' => 0, 'm_validated_email_confirm_code' => '');
+                if (addon_installed('unvalidated')) {
+                    $criteria['m_validated'] = 1;
+                }
+                if ($forum->query_select_value_if_there('f_members', 'id', $criteria) === null) {
+                    return null;
+                }
+                $mentor_id = $current;
+            }
         }
-
-        if (get_forum_type() == 'cns') {
-            require_code('cns_posts_action');
-            require_code('cns_posts_action2');
-            cns_member_handle_promotion($member_id);
-        }
+        return null;
     }
 }
