@@ -44,7 +44,7 @@ class Block_main_iotd
     public function caching_environment()
     {
         $info = array();
-        $info['cache_on'] = 'array(array_key_exists(\'param\',$map)?$map[\'param\']:\'current\',array_key_exists(\'zone\',$map)?$map[\'zone\']:get_module_zone(\'iotds\'))';
+        $info['cache_on'] = 'array(2,array_key_exists(\'param\',$map)?$map[\'param\']:\'current\',array_key_exists(\'zone\',$map)?$map[\'zone\']:get_module_zone(\'iotds\'))';
         $info['special_cache_flags'] = CACHE_AGAINST_DEFAULT | CACHE_AGAINST_PERMISSIVE_GROUPS;
         $info['ttl'] = (get_value('no_block_timeout') === '1') ? 60 * 60 * 24 * 365 * 5/*5 year timeout*/ : 60 * 24;
         return $info;
@@ -75,7 +75,8 @@ class Block_main_iotd
             $iotd = $GLOBALS['SITE_DB']->query_select('iotd', array('*'), array('is_current' => 1), 'ORDER BY id DESC', 1);
         } elseif (is_numeric($mode)) {
             $iotd = $GLOBALS['SITE_DB']->query_select('iotd', array('*'), array('id' => intval($mode)), '', 1);
-            if (!array_key_exists(0, $iotd)) {
+            // Explicit placement does not publish a draft. Keep current and archived images.
+            if (!isset($iotd[0]) || (empty($iotd[0]['is_current']) && empty($iotd[0]['used']))) {
                 return do_template('BLOCK_NO_ENTRIES', array('_GUID' => '55cff098a0ff91416e6c0e52228ca02d', 'HIGH' => true, 'TITLE' => do_lang_tempcode('IOTD'), 'MESSAGE' => do_lang_tempcode('NO_ENTRIES', 'iotd'), 'ADD_NAME' => do_lang_tempcode('ADD_IOTD'), 'SUBMIT_URL' => $submit_url));
             }
         } else {
@@ -102,7 +103,7 @@ class Block_main_iotd
         $caption = get_translated_tempcode('iotd', $myrow, 'caption');
 
         require_code('images');
-        $thumb_url = ensure_thumbnail($myrow['url'], $myrow['thumb_url'], 'iotds', 'iotd', $myrow['id']);
+        $thumb_url = ensure_thumbnail($myrow['url'], $myrow['thumb_url'], 'iotds_addon', 'iotd', $myrow['id']);
         $image = do_image_thumb($thumb_url, do_lang('IOTD'));
 
         $archive_url = build_url(array('page' => 'iotds', 'type' => 'browse'), $zone);

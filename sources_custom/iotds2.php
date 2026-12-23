@@ -110,7 +110,7 @@ function edit_iotd($id, $title, $caption, $thumb_url, $url, $allow_rating, $allo
 
     require_code('files2');
     delete_upload('uploads/iotds_addon', 'iotd', 'url', 'id', $id, $url);
-    delete_upload('uploads/iotds_thumbs_addon', 'iotd', 'thumb_url', 'id', $id, $thumb_url);
+    delete_upload('uploads/iotds_addon_thumbs', 'iotd', 'thumb_url', 'id', $id, $thumb_url);
 
     $update_map = array(
         'allow_rating' => $allow_rating,
@@ -144,7 +144,7 @@ function edit_iotd($id, $title, $caption, $thumb_url, $url, $allow_rating, $allo
     require_code('feedback');
     update_spacer_post(
         $allow_comments != 0,
-        'videos',
+        'iotds',
         strval($id),
         build_url(array('page' => 'iotds', 'type' => 'view', 'id' => $id), get_module_zone('iotds'), null, false, false, true),
         $title,
@@ -177,7 +177,7 @@ function delete_iotd($id)
 
     require_code('files2');
     delete_upload('uploads/iotds_addon', 'iotd', 'url', 'id', $id);
-    delete_upload('uploads/iotds_thumbs_addon', 'iotd', 'thumb_url', 'id', $id);
+    delete_upload('uploads/iotds_addon_thumbs', 'iotd', 'thumb_url', 'id', $id);
 
     // Delete from the database
     $GLOBALS['SITE_DB']->query_delete('iotd', array('id' => $id), '', 1);
@@ -231,7 +231,8 @@ function set_iotd($id)
     }
 
     // Turn all others off
-    $GLOBALS['SITE_DB']->query_update('iotd', array('is_current' => 0), array('is_current' => 1));
+    // Some older rows have only the current flag. They were public before this switch.
+    $GLOBALS['SITE_DB']->query_update('iotd', array('is_current' => 0, 'used' => 1), array('is_current' => 1));
 
     // Turn ours on
     $GLOBALS['SITE_DB']->query_update('iotd', array('is_current' => 1, 'used' => 1, 'date_and_time' => time()), array('id' => $id), '', 1);

@@ -162,6 +162,9 @@ class Module_cms_iotds extends Standard_crud_module
 
         $fields = new Tempcode();
         $hidden = new Tempcode();
+        if ($id !== null) {
+            $hidden->attach(form_input_hidden('iotd_preview_id', strval($id)));
+        }
 
         require_code('form_templates');
 
@@ -294,7 +297,7 @@ class Module_cms_iotds extends Standard_crud_module
 
         check_edit_permission(($myrow['is_current'] == 1) ? 'high' : 'mid', $myrow['submitter']);
 
-        return $this->get_form_fields(null, $myrow['url'], $myrow['thumb_url'], $title, $caption, $myrow['is_current'], $myrow['allow_rating'], $myrow['allow_comments'], $myrow['allow_trackbacks'], $myrow['notes']);
+        return $this->get_form_fields(intval($id), $myrow['url'], $myrow['thumb_url'], $title, $caption, $myrow['is_current'], $myrow['allow_rating'], $myrow['allow_comments'], $myrow['allow_trackbacks'], $myrow['notes']);
     }
 
     /**
@@ -359,7 +362,7 @@ class Module_cms_iotds extends Standard_crud_module
     {
         $id = intval($_id);
 
-        $rows = $GLOBALS['SITE_DB']->query_select('iotd', array('is_current', 'submitter'), array('id' => $id), '', 1);
+        $rows = $GLOBALS['SITE_DB']->query_select('iotd', array('is_current', 'submitter', 'url', 'thumb_url'), array('id' => $id), '', 1);
         if (!array_key_exists(0, $rows)) {
             warn_exit(do_lang_tempcode('MISSING_RESOURCE', 'iotd'));
         }
@@ -368,14 +371,8 @@ class Module_cms_iotds extends Standard_crud_module
 
         check_edit_permission(($is_current == 1) ? 'high' : 'mid', $submitter);
 
-        require_code('uploads');
-        $keep_gps = (get_value('keep_gallery_gps', '0') == '1');
-        set_images_cleanup_pipeline_settings(IMG_RECOMPRESS_LOSSLESS, null, null, !$keep_gps);
-        require_code('themes2');
-        $filename = '';
-        $thumb_url = '';
-        $url = post_param_image('image', 'uploads/iotds_addon', null, true, true, $filename, $thumb_url);
-        reset_images_cleanup_pipeline_settings();
+        require_code('iotds');
+        list($url, $thumb_url) = iotd_form_image($rows[0]);
 
         $allow_rating = post_param_integer('allow_rating', 0);
         $allow_comments = post_param_integer('allow_comments', 0);
