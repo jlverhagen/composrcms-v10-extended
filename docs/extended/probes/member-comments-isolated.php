@@ -21,6 +21,10 @@ class CommentsFixtureTemplate {
     public function handle_symbol_preprocessing() { $this->processed = true; ++$GLOBALS['preprocess']; }
 }
 class CommentsFixtureForum {
+    public function find_topic_id_for_topic_identifier($forum, $key) {
+        ck(is_numeric($forum) && strpos($key, 'block_main_comments_') === 0, 'locale independent lookup');
+        return ($key === 'block_main_comments_Old_Name_member') ? 77 : null;
+    }
     public function forum_id_from_name($name) { ck($name === $GLOBALS['lang']['MEMBER_COMMENTS_FORUM_NAME'], 'forum lookup language'); if (!array_key_exists($name, $GLOBALS['FORUM_NAMES_TO_IDS_CACHE'])) {
             $GLOBALS['FORUM_NAMES_TO_IDS_CACHE'][$name] = $GLOBALS['forum_id'];
         }
@@ -35,6 +39,8 @@ function get_module_zone($page) { return 'site'; }
 function db_encode_like($key) { return $key; }
 class CommentsFixtureDB {
     public function query_select($table, $fields, $where, $extra, $limit) {
+        if ($where === null) { return array(); }
+        if (($limit === 2) && (strpos($extra, 'Old_Name') === false)) { return $GLOBALS['stable_matches'] ?? array(); }
         ck($table === 'f_topics' && $where['t_forum_id'] === 12, 'scope reviewed topic to forum');
         if ($limit === 1) {
             ck($where['id'] === 77, 'only reviewed topic');
@@ -115,7 +121,7 @@ foreach (array(0, 10, 11) as $viewer) { foreach (array(null, 12) as $forum) { fo
     ck($GLOBALS['FORUM_NAMES_TO_IDS_CACHE'] === array('Other' => 41, 'Member comments' => $forum ?? 55), 'current forum lookup resolved and unrelated entries preserved');
     ck($GLOBALS['notification_maps'] === array(), 'no profile subscription lookup');
     ck($GLOBALS['inserted'] === array() && $GLOBALS['existing_notification'] === $notification, 'no implicit subscription or preference change');
-    ck($out[1]->name === 'CNS_MEMBER_PROFILE_COMMENTS' && $out[1]->params['MEMBER_ID'] === '10' && $out[1]->params['FORUM_NAME'] === 'Member comments', 'template binding');
+    ck($out[1]->name === 'CNS_MEMBER_PROFILE_COMMENTS' && $out[1]->params['MEMBER_ID'] === '10' && $out[1]->params['FORUM_NAME'] === strval($forum ?? 55), 'template binding');
     ck($out[1]->processed && $GLOBALS['preprocess'] === 1, 'preprocessing requested (adapter, no main_comments execution)');
 }}}}}}
 foreach (array(null, 0, 3) as $grouping) { foreach (array(null, '0', '0.49', '0.5', '1') as $anonymous) {
@@ -158,6 +164,13 @@ foreach (array('match', 'wrong-owner', 'external', 'missing', 'duplicate', 'diff
     ck(($case === 'match') ? ($view->params['COMMENT_PAGE'] === 'Old_Name' && $view->params['COMMENT_PARAM'] === 'member') : ($view->name === 'language'), $case);
 }
 unset($GLOBALS['SITE_INFO']['member_comments_legacy_topics']);
+reset_comments();
+$GLOBALS['stable_matches'] = array(array('id' => 4), array('id' => 5));
+ck($hook->render_tab(10, 11)[1]->name === 'language', 'ambiguous numeric topic');
+unset($GLOBALS['stable_matches']);
+$GLOBALS['SITE_INFO']['member_comments_forum_id'] = 'invalid';
+ck($hook->render_tab(10, 11)[1]->name === 'language', 'invalid forum configuration');
+unset($GLOBALS['SITE_INFO']['member_comments_forum_id']);
 $template = file_get_contents($root . '/themes/default/templates_custom/CNS_MEMBER_PROFILE_COMMENTS.tpl');
 ck(strpos($template, '{$SET,current_anchor,tab__comments}') !== false && strpos($template, '{$BLOCK,block=main_comments,forum={FORUM_NAME},reviews=1,page={COMMENT_PAGE},param={COMMENT_PARAM},title={$USERNAME,{MEMBER_ID}}}') !== false, 'static block contract');
 // The advanced notification screen toggles only categories present in its tree.
