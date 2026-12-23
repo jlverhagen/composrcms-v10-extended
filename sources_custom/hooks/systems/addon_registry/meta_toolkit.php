@@ -86,7 +86,7 @@ class Hook_addon_registry_meta_toolkit
      */
     public function get_description()
     {
-        return 'Developer reports for language files, database schema models and addon tables. Cleanup and file inventory are preview-only. Legacy in-place installation and upgrade generation are disabled. SQL and TAR exports remain separate tools.';
+        return 'Developer reports for language files, database schema models and addon tables. Cleanup and file inventory are preview-only. Legacy in-place installation and upgrade generation are disabled. Super administrators can preview and confirm one table or approved upload folder per export.';
     }
 
     /**
@@ -139,6 +139,7 @@ class Hook_addon_registry_meta_toolkit
             'adminzone/pages/minimodules_custom/tar_dump.php',
             'adminzone/pages/minimodules_custom/string_scan.php',
             'sources_custom/string_scan.php',
+            'sources_custom/meta_toolkit_export.php',
             'sources_custom/hooks/systems/page_groupings/meta_toolkit.php',
             'sources_custom/database_relations.php',
             'data_custom/cleanout.php',

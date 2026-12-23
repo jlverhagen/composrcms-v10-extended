@@ -13,37 +13,5 @@
  * @package    meta_toolkit
  */
 
-i_solemnly_declare(I_UNDERSTAND_SQL_INJECTION | I_UNDERSTAND_XSS | I_UNDERSTAND_PATH_INJECTION);
-
-$intended_db_type = get_param_string('type', get_db_type());
-
-// Where to save dump
-$out_filename = 'dump_' . uniqid('', true) . '.sql';
-$out_file_path = get_custom_file_base() . '/safe_mode_temp/' . $out_filename;
-
-// Use Composr's exporter; do not pass database credentials through a shell command.
-require_code('database_relations');
-
-$out_file = fopen($out_file_path, 'wb');
-get_sql_dump($out_file, true, false, null, null, null, $intended_db_type);
-fclose($out_file);
-
-// Headers
-if (!isset($_GET['testing'])) {
-    $filename = 'composr-' . get_site_name() . '.' . date('Y-m-d') . '.sql';
-    header('Content-Type: application/octet-stream' . '; authoritative=true;');
-    header('Content-Disposition: attachment; filename="' . escape_header($filename, true) . '"');
-} else {
-    header('Content-type: text/plain; charset=' . get_charset());
-}
-
-// Output
-cms_ob_end_clean();
-readfile($out_file_path);
-
-// Delete
-@unlink($out_file_path);
-
-// No screen needed
-$GLOBALS['SCREEN_TEMPLATE_CALLED'] = '';
-exit();
+require_code('meta_toolkit_export');
+meta_export_page('sql');
