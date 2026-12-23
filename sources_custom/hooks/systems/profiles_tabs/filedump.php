@@ -46,10 +46,48 @@ class Hook_profiles_tabs_filedump
             return null;
         }
         $name = $GLOBALS['FORUM_DRIVER']->get_username($owner);
-        if (($name === null) || ($name === '') || ($name === '.') || ($name === '..') || (strpbrk($name, "/\\\0") !== false)) {
+        if (($name === null) || ($name === '')) {
             return null;
         }
-        return $name;
+
+        // Existing sites retain username paths until an administrator chooses
+        // a dedicated directory. Never infer old ownership from a current name.
+        $config = $GLOBALS['SITE_INFO'] ?? array();
+        if (!array_key_exists('member_filedumps_id_root', $config)) {
+            return self::valid_folder($name) ? $name : null;
+        }
+        $root = $config['member_filedumps_id_root'];
+        if (!is_string($root) || (preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/D', $root) !== 1) || ($owner < 1)) {
+            return null;
+        }
+        $legacy = $config['member_filedumps_legacy_folders'] ?? array();
+        if (!is_array($legacy)) {
+            return null;
+        }
+        if (array_key_exists($owner, $legacy)) {
+            $folder = $legacy[$owner];
+            if (!self::valid_folder($folder) || (strcasecmp($folder, $root) === 0)) {
+                return null;
+            }
+            foreach ($legacy as $id => $other) {
+                if (($id !== $owner) && is_string($other) && (strcasecmp($folder, $other) === 0)) {
+                    return null;
+                }
+            }
+            return $folder;
+        }
+        return $root . '/' . strval($owner);
+    }
+
+    /**
+     * Check a single top-level folder name.
+     *
+     * @param  mixed $name Configured folder or username
+     * @return boolean Whether it is a single component
+     */
+    private static function valid_folder($name)
+    {
+        return is_string($name) && ($name !== '') && ($name !== '.') && ($name !== '..') && (strpbrk($name, "/\\\0") === false);
     }
 
     /**
@@ -62,7 +100,8 @@ class Hook_profiles_tabs_filedump
      */
     public function render_tab($member_id_of, $member_id_viewing, $leave_to_ajax_if_possible = false)
     {
-        if (!$this->is_active($member_id_of, $member_id_viewing) || ($member_id_viewing != get_member())) {
+        $folder = self::folder_for($member_id_of, $member_id_viewing);
+        if (($folder === null) || ($member_id_viewing != get_member())) {
             return array(new Tempcode(), null, 70, 'menu/cms/filedump');
         }
         require_lang('filedump');
@@ -75,7 +114,7 @@ class Hook_profiles_tabs_filedump
             return array($title, null, $order, 'menu/cms/filedump');
         }
 
-        $content = do_template('CNS_MEMBER_PROFILE_FILEDUMP', array('_GUID' => '87c683590a6e2d435d877cec1c97baba', 'MEMBER_ID' => strval($member_id_of)));
+        $content = do_template('CNS_MEMBER_PROFILE_FILEDUMP', array('_GUID' => '87c683590a6e2d435d877cec1c97baba', 'MEMBER_ID' => strval($member_id_of), 'FOLDER' => $folder));
 
         return array($title, $content, $order, 'menu/cms/filedump');
     }
