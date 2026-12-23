@@ -5,6 +5,8 @@ $root = $argv[1] ?? dirname(__DIR__, 3); $checks = 0; $cases = 0; $failures = ar
 error_reporting(E_ALL); set_error_handler(function ($n, $s, $f, $l) { if (error_reporting() & $n) { throw new ErrorException($s, 0, $n, $f, $l); } return false; });
 function ck($v, $s) { global $checks; ++$checks; if (!$v) { throw new RuntimeException($s); } }
 function test_case($name, $fn) { global $cases, $failures; ++$cases; try { $fn(); } catch (Throwable $e) { $failures[] = array('case' => $name, 'error' => get_class($e) . ': ' . $e->getMessage()); } }
+function get_db_type() { return 'mysqli'; }
+function db_escape_string($s) { return $s; }
 function cms_version_number() { return 10.0; }
 function require_code($s) { ck(in_array($s, array('points', 'lang', 'notifications', 'cns_topics', 'cns_forums', 'cns_topics_action', 'cns_posts_action', 'cns_topics_action2', 'cns_posts_action2', 'cns_members', 'cns_members2')), 'dependency'); }
 function require_lang($s) { ck(in_array($s, array('points', 'mentorr')), 'language'); }
@@ -34,16 +36,22 @@ class MentorrFixtureForum {
     public function set_custom_field($id, $field, $value) { ck($field === 'points_gained_given' && is_string($value), 'points field adapter'); $GLOBALS['fields'][intval($id)] = $value; }
 }
 class MentorrFixtureDB {
+    public function _query($sql, ...$args) {
+        if (strpos($sql, 'SELECT GET_LOCK') === 0) { $GLOBALS['locked'] = $GLOBALS['lock_ok']; return array(array('acquired' => (int)$GLOBALS['locked'])); }
+        ck(strpos($sql, 'SELECT RELEASE_LOCK') === 0 && $GLOBALS['locked'], 'release lock');
+        $GLOBALS['locked'] = false; return array();
+    }
     public function get_table_prefix() { return 'cms_'; }
     public function table_exists($table) { ck($table === 'members_mentors', 'table gate'); return $GLOBALS['table_exists']; }
     public function query_value_if_there($sql, $fail_ok) { ck($fail_ok === true, 'candidate optional query'); $GLOBALS['sql'][] = $sql; return $GLOBALS['candidate']; }
-    public function query_select_value_if_there($table, $field, $map, $extra, $fail_ok) { ck($table === 'members_mentors' && $field === 'mentor_id' && $fail_ok, 'bonus lookup'); return $GLOBALS['point_mentor']; }
+    public function query_select_value_if_there($table, $field, $map, $extra = '', $fail_ok = false) { if (!$fail_ok) { return ($table === 'members_mentors') ? $GLOBALS['existing'] : null; } ck($table === 'members_mentors' && $field === 'mentor_id' && $fail_ok, 'bonus lookup'); return $GLOBALS['point_mentor']; }
     public function query_insert($table, $map) { $GLOBALS['inserts'][] = array($table, $map); }
     public function query_delete(...$args) { $GLOBALS['deletes'][] = $args; }
     public function create_table(...$args) { $GLOBALS['schema'][] = array('create', $args); }
     public function drop_table_if_exists(...$args) { $GLOBALS['schema'][] = array('drop', $args); }
 }
 function reset_mentorr() {
+    $GLOBALS['locked'] = false; $GLOBALS['lock_ok'] = true; $GLOBALS['existing'] = null;
     foreach (array('fields', 'inserts', 'deletes', 'topics', 'posts', 'notifications', 'events', 'promotions', 'schema', 'sql') as $key) { $GLOBALS[$key] = array(); }
     $GLOBALS['FORUM_DRIVER'] = new MentorrFixtureForum(); $GLOBALS['SITE_DB'] = new MentorrFixtureDB(); $GLOBALS['FORUM_DB'] = new MentorrFixtureDB();
     $GLOBALS['IN_MINIKERNEL_VERSION'] = false; $GLOBALS['mass_import'] = false; $GLOBALS['table_exists'] = true; $GLOBALS['loaded'] = false;
@@ -75,8 +83,22 @@ test_case('not returning ID', function () { reset_mentorr(); register_fixture('I
 foreach (array('mentor_name', 'member_name') as $key) { foreach (array(null, '') as $name) { test_case('missing ' . $key . ' ' . json_encode($name), function () use ($key, $name) { reset_mentorr(); $GLOBALS[$key] = $name; register_fixture(); no_assignment(); }); } }
 foreach (array('unknown_group', 'no_candidate') as $skip) { test_case($skip, function () use ($skip) { reset_mentorr(); if ($skip === 'unknown_group') { $GLOBALS['mentor_group'] = 'Missing'; } else { $GLOBALS['candidate'] = null; } register_fixture(); no_assignment(); }); }
 foreach (array('Super members', '7') as $group) { foreach (array(false, true) as $unvalidated) { foreach (array(null, 'Mentor alias') as $display) {
-    test_case('registration ' . $group . ' ' . (int)$unvalidated . ' ' . json_encode($display), function () use ($group, $unvalidated, $display) { reset_mentorr(); $GLOBALS['mentor_group'] = $group; $GLOBALS['unvalidated'] = $unvalidated; $GLOBALS['display_name'] = $display; register_fixture(); ck(count($GLOBALS['inserts']) === 2 && count($GLOBALS['deletes']) === 2, 'friend/mentor effects'); ck($GLOBALS['inserts'][1] === array('members_mentors', array('member_id' => 10, 'mentor_id' => 20)), 'assignment IDs'); ck(count($GLOBALS['topics']) === 1 && count($GLOBALS['posts']) === 1 && count($GLOBALS['notifications']) === 2, 'topic/post/notifications'); ck($GLOBALS['notifications'][0][3] === 10 && $GLOBALS['notifications'][1][3] === 20, 'both notification directions'); ck(strpos($GLOBALS['sql'][0], 'gm_group_id=7') !== false && (strpos($GLOBALS['sql'][0], ' AND m_validated=1') !== false) === $unvalidated, 'captured eligibility SQL, not executed'); ck(strpos($GLOBALS['posts'][0][2], '\\[') !== false, 'actual Comcode escaping helper'); });
+    test_case('registration ' . $group . ' ' . (int)$unvalidated . ' ' . json_encode($display), function () use ($group, $unvalidated, $display) { reset_mentorr(); $GLOBALS['mentor_group'] = $group; $GLOBALS['unvalidated'] = $unvalidated; $GLOBALS['display_name'] = $display; register_fixture(); ck(count($GLOBALS['inserts']) === 2 && count($GLOBALS['deletes']) === 0 && !$GLOBALS['locked'], 'friend/mentor effects'); ck($GLOBALS['inserts'][0] === array('members_mentors', array('member_id' => 10, 'mentor_id' => 20)), 'assignment IDs'); ck(count($GLOBALS['topics']) === 1 && count($GLOBALS['posts']) === 1 && count($GLOBALS['notifications']) === 2, 'topic/post/notifications'); ck($GLOBALS['notifications'][0][3] === 10 && $GLOBALS['notifications'][1][3] === 20, 'both notification directions'); ck(strpos($GLOBALS['sql'][0], 'gm_group_id=7') !== false && (strpos($GLOBALS['sql'][0], ' AND m_validated=1') !== false) === $unvalidated, 'captured eligibility SQL, not executed'); ck(strpos($GLOBALS['posts'][0][2], '\\[') !== false, 'actual Comcode escaping helper'); });
 }}}
+foreach (array('guest', 'self', 'repeat', 'busy', 'unrelated table', 'wrong database') as $case) {
+    test_case($case, function () use ($case) {
+        reset_mentorr();
+        if ($case === 'guest') { $GLOBALS['candidate'] = 1; }
+        if ($case === 'self') { $GLOBALS['candidate'] = 10; }
+        if ($case === 'repeat') { $GLOBALS['existing'] = 21; }
+        if ($case === 'busy') { $GLOBALS['lock_ok'] = false; }
+        if ($case === 'unrelated table') { register_fixture('INSERT INTO cms_f_members_extra (x) VALUES (1)'); }
+        elseif ($case === 'wrong database') { (new Hook_upon_query_add_mentor())->run_post($GLOBALS['SITE_DB'], 'INSERT INTO cms_f_members (x) VALUES (1)', null, 0, false, true, 10); }
+        else { register_fixture(); }
+        no_assignment();
+        ck(!$GLOBALS['locked'], 'no retained lock');
+    });
+}
 function point_snapshot() { return array($GLOBALS['fields'], array_map(function ($row) { unset($row[1]['date_and_time']); return $row; }, $GLOBALS['inserts']), $GLOBALS['TOTAL_POINTS_CACHE'], $GLOBALS['POINT_INFO_CACHE'], $GLOBALS['promotions']); }
 foreach (array(false, true) as $log) { foreach (array(-5, 0, 7) as $amount) {
     test_case('Core parity ' . (int)$log . ' ' . $amount, function () use ($log, $amount) { reset_mentorr(); non_overridden__system_gift_transfer('Fixture', $amount, 10, $log); $expected = point_snapshot(); reset_mentorr(); system_gift_transfer('Fixture', $amount, 10, $log); ck(point_snapshot() === $expected, 'actual Core gift base-effect parity'); });
