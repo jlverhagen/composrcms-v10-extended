@@ -15,12 +15,12 @@ function set_value($k,$v,$cache=false){
     }
 }
 function get_option($k){return $k==='minimum_autocomplete_length'?'3':'10';}
-function cms_version_number(){return 10.0;}function user_lang(){return 'EN';}function fallback_lang(){return 'EN';}function get_site_default_lang(){return 'EN';}
+function cms_version_number(){return 10.0;}function user_lang(){return $GLOBALS['fixture_lang']??'EN';}function fallback_lang(){return 'EN';}function get_site_default_lang(){return 'EN';}
 function get_file_base(){return $GLOBALS['root'];}function in_safe_mode(){return false;}function cron_installed(){return $GLOBALS['cron'];}
 function require_code($s){$GLOBALS['requires'][]=$s;}function object_factory($s){return new $s();}
 function get_param_integer($k,$default=null){return $GLOBALS['params'][$k]??$default;}function get_param_string($k,$default=null){return $GLOBALS['params'][$k]??$default;}
 function read_text_file($s,$lang){ck($s==='too_common_words','stop words adapter');return "the\nand\n";}
-function multi_lang_content(){return false;}function get_translated_text($s,$db,$lang){return 'translated words';}
+function multi_lang_content(){return $GLOBALS['fixture_multi']??false;}function get_translated_text($s,$db,$lang){return 'translated words';}
 function get_table_prefix(){return 'cms_';}function db_escape_string($s){return str_replace("'","''",$s);}function db_string_equal_to($k,$v){return $k."='".db_escape_string($v)."'";}
 function get_db_type(){return 'mysqli';}function float_to_raw_string($n,$p){return (string)$n;}function db_function($f,$args){return $f.'('.implode(',',$args).')';}
 function fatal_exit($s){throw new RuntimeException($s);}function get_member(){return 2;}function _get_where_clause_groups($m){return 'group_id=3';}
@@ -50,6 +50,15 @@ tc('registry',function()use($root){$r=new Hook_addon_registry_nusearch();$files=
 tc('Core initializer',function(){init__search();non_overridden__init__search();ck(defined('MINIMUM_AUTOCOMPLETE_LENGTH')&&MINIMUM_AUTOCOMPLETE_LENGTH===3,'Core autocomplete constants preserved');ck(APPEARANCE_CONTEXT_body===3,'custom constants');});
 $t=new LangTokeniser_EN();
 foreach(array('','hello','+hello -world','"hello world"',"don't stop",'Café déjà','123 456',str_repeat('alpha ',40))as $q){foreach(array(false,true)as $boolean){tc('query tokens '.json_encode(array($q,$boolean)),function()use($t,$q,$boolean){$r=$t->query_to_search_tokens($q,$boolean,5);ck(count($r)===3,'token tuple');ck(count($r[0])+count($r[1])+count($r[2])<=5,'token cap');foreach($r as $set){foreach($set as $word=>$single){ck(is_bool($single)&&is_scalar($word),'ngram types');}}});}}
+tc('Unicode combining marks in queries and indexed text', function () use ($t) {
+    foreach (array('பால்', 'புல்', 'தமிழ்', 'pingüino', "cafe\u{0301}") as $word) {
+        $n = 0;
+        $terms = $t->text_to_ngrams($word, 1, $n);
+        ck(($n === 1) && ($terms === array($word => true)), 'one complete indexed word ' . $word);
+        ck($t->query_to_search_tokens($word)[0] === $terms, 'matching query token ' . $word);
+    }
+});
+
 tc('Boolean contract',function()use($t){$r=$t->query_to_search_tokens('+alpha -beta "hello world"');ck($r[1]===array('alpha'=>true)&&$r[2]===array('beta'=>true)&&$r[0]===array('hello world'=>false),'operators and phrase');});
 foreach(array('','alpha beta','hello. world!',"don't stop",'123 alpha','Café déjà')as $s){foreach(array(1,2,3)as $max){tc('index tokens '.json_encode(array($s,$max)),function()use($t,$s,$max){$n=0;$r=$t->text_to_ngrams($s,$max,$n);ck(is_int($n)&&$n>=0,'word count');foreach($r as $word=>$single){ck(is_bool($single),'ngram flags');}if($s==='alpha beta'&&$max>1){ck(isset($r['alpha beta'])&&!$r['alpha beta'],'phrase ngram');}});}}
 foreach(array('', '123456789','alpha','Café')as $s){tc('CRC '.json_encode($s),function()use($s){$c=(new NuEngine())->checksum($s);ck(is_int($c)&&$c>=0&&$c<=0xffffff,'24bit CRC');ck($c===(new NuEngine())->checksum($s),'CRC deterministic');});}
@@ -74,7 +83,7 @@ tc('visible page count and offset across batches', function () {
     $db = new class extends NuDB {
         public function query($sql, ...$args)
         {
-            $rows = array_fill(0, 99, array('the_zone' => 'site', 'the_page' => 'hidden'));
+            $rows = array_fill(0, 999, array('the_zone' => 'site', 'the_page' => 'hidden'));
             $rows[] = array('the_zone' => 'staff', 'the_page' => 'closed');
             foreach (array('first', 'second', 'third') as $page) {
                 $rows[] = array('the_zone' => 'site', 'the_page' => $page);
@@ -86,6 +95,23 @@ tc('visible page count and offset across batches', function () {
     $rows = (new NuEngine())->get_search_rows($db, 'cpages_v2_fulltext_index', 'cms_comcode_pages r', array('the_page' => 'i_page_name', 'the_zone' => 'i_zone_name'), '', '', 'alpha', true, false, false, 1, 1, 'relevance', 'DESC');
     ck(array_column($rows, 'the_page') === array('second'), 'offset counts visible rows only');
     ck($GLOBALS['TOTAL_SEARCH_RESULTS'] === 10, 'add three visible pages to existing count');
+});
+
+tc('forum index language follows content mode', function () {
+    reset_nu();
+    $GLOBALS['fixture_lang'] = 'ES';
+    try {
+        foreach (array(false, true) as $multi) {
+            $GLOBALS['fixture_multi'] = $multi;
+            foreach (array('f_p_v2_fulltext_index', 'f_pt_v2_fulltext_index', 'ce_v2_fulltext_index') as $table) {
+                $lang = ($multi || ($table === 'ce_v2_fulltext_index')) ? 'ES' : 'EN';
+                (new NuEngine())->get_search_rows(new NuDB(), $table, 'cms_content r', array('id' => 'i_id'), '', '', 'alpha', true, false, false, 10, 0, 'relevance', 'DESC');
+                ck(str_contains($GLOBALS['LAST_SEARCH_QUERY'], "i0.i_lang='" . $lang . "'"), $table . ' ' . $lang);
+            }
+        }
+    } finally {
+        unset($GLOBALS['fixture_lang'], $GLOBALS['fixture_multi']);
+    }
 });
 
 tc('no category access',function(){reset_nu();$db=new NuDB();$r=(new NuEngine())->get_search_rows($db,'fixture_fulltext_index','cms_content r',array('id'=>'i_id'),'','','alpha',true,false,false,10,0,'relevance','DESC','forums','i_forum');ck($r===array()&&count($db->events)===1,'deny after captured category access lookup');});

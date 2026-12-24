@@ -216,7 +216,10 @@ class Composr_fulltext_engine
             $use_imprecise_ordering = (get_value('fulltext_use_imprecise_ordering', '1', true) == '1');
         }
 
-        $lang = user_lang();
+        // Forum hooks pass a null language while indexing. On single-language
+        // sites they store one copy, irrespective of the viewer's interface.
+        $forum_index = ($index_table === 'f_p_v2_fulltext_index') || ($index_table === 'f_pt_v2_fulltext_index');
+        $lang = ($forum_index && !multi_lang_content()) ? get_site_default_lang() : user_lang();
 
         $tokeniser = self::get_tokeniser($lang);
         $stemmer = self::get_stemmer($lang);
@@ -446,7 +449,8 @@ class Composr_fulltext_engine
             $t_count = 0;
             $offset = 0;
             do {
-                $batch = $db->query($t_rows_sql, 100, $offset);
+                // One count window avoids repeatedly sorting the same matches.
+                $batch = $db->query($t_rows_sql, 1000, $offset);
                 $offset += count($batch);
                 foreach ($batch as $row) {
                     if (($row['the_zone'] === '!') || !has_zone_access(get_member(), $row['the_zone']) || !has_page_access(get_member(), $row['the_page'], $row['the_zone'])) {
@@ -457,7 +461,7 @@ class Composr_fulltext_engine
                     }
                     $t_count++;
                 }
-            } while ((count($batch) === 100) && (($t_count < 1000) || (($max === null) || (count($t_rows) < $max))));
+            } while ((count($batch) === 1000) && (($t_count < 1000) || (($max === null) || (count($t_rows) < $max))));
             $t_count = min(1000, $t_count);
         } else {
             $t_rows = $db->query($t_rows_sql, $max, $start);
