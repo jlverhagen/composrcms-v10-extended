@@ -48,10 +48,7 @@ And change to use query_to_search_tokens
 
 9) Alter get_search_rows parameter naming and order to be sane and consistent with Composr_fulltext_engine->get_search_rows
 
-10) Change db_meta_indices primary key:
-$GLOBALS['SITE_DB']->change_primary_key('db_meta_indices', array('i_table', 'i_name'));
-$GLOBALS['SITE_DB']->alter_table_field('db_meta_indices', 'i_fields', 'LONG_TEXT');
-And change create_table code
+10) Keep index field lists within the v10 db_meta_indices.i_fields limit (80 characters).
 
 11) Documentation for Composr fast custom index:
  Generally review existing documentation

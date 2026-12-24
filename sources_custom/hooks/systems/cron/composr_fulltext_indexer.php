@@ -33,11 +33,8 @@ class Hook_cron_composr_fulltext_indexer
         $last_cron_time = ($_last_cron_time === null) ? null : intval($_last_cron_time);
 
         if (!$GLOBALS['SITE_DB']->table_exists('ft_index_commonality')) {
-            $GLOBALS['SITE_DB']->change_primary_key('db_meta_indices', array('i_table', 'i_name'));
-            $GLOBALS['SITE_DB']->alter_table_field('db_meta_indices', 'i_fields', 'LONG_TEXT');
-
-            //$GLOBALS['SITE_DB']->drop_table_if_exists('ft_index_commonality');
-
+            // The v10 index definitions fit the stock 80-character i_fields column.
+            // Leave both stock and previously widened Core metadata schemas intact.
             $GLOBALS['SITE_DB']->create_table('ft_index_commonality', array(
                 'id' => '*AUTO',
                 'c_ngram' => 'SHORT_TEXT',
