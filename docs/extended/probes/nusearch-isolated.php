@@ -7,7 +7,9 @@ function tc($s,$f){++$GLOBALS['cases'];try{$f();}catch(Throwable $e){$GLOBALS['f
 function actual_fn($name){$s=file_get_contents($GLOBALS['root'].'/sources/global3.php');$start=strpos($s,'function '.$name.'(');ck($start!==false,'actual language source');$out='';$depth=0;$started=false;foreach(array_slice(token_get_all('<?php '.substr($s,$start)),1)as $t){$out.=is_array($t)?$t[1]:$t;if($t==='{'||(is_array($t)&&in_array($t[0],array(T_CURLY_OPEN,T_DOLLAR_OPEN_CURLY_BRACES)))){++$depth;$started=true;}if($t==='}'&&--$depth===0&&$started){break;}}eval($out);}
 function get_charset(){return 'utf-8';}function _local_ctype_hack($x){}function disable_iconv(){return false;}
 function get_value($k,$default=null,$cache=false){return $GLOBALS['values'][$k]??$default;}
-function set_value($k,$v,$cache=false){$GLOBALS['saved'][$k]=$v;}
+function get_value_newer_than($key,$cutoff,$elective=false){return $GLOBALS['values'][$key]??null;}
+function delete_value($key,$elective=false){unset($GLOBALS['values'][$key]);}
+function set_value($k,$v,$cache=false){$GLOBALS['values'][$k]=$GLOBALS['saved'][$k]=$v;}
 function get_option($k){return $k==='minimum_autocomplete_length'?'3':'10';}
 function cms_version_number(){return 10.0;}function user_lang(){return 'EN';}function fallback_lang(){return 'EN';}function get_site_default_lang(){return 'EN';}
 function get_file_base(){return $GLOBALS['root'];}function in_safe_mode(){return false;}function cron_installed(){return $GLOBALS['cron'];}

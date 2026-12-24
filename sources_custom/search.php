@@ -151,7 +151,8 @@ function can_use_composr_fulltext_engine($hook, $query = null, $has_heavy_filter
  */
 function nusearch_has_index($db, $table)
 {
-    return (intval(get_value('last_composr_fulltext_indexer_v2_time', '0', true)) > 0)
+    return (get_value_newer_than('nusearch_v2_in_progress', 0, true) === null)
+        && (intval(get_value_newer_than('last_composr_fulltext_indexer_v2_time', 0, true)) > 0)
         && $db->table_exists($table)
         && $GLOBALS['SITE_DB']->table_exists('ft_index_commonality')
         && ($db->query_select_value_if_there($table, 'i_ngram') !== null);

@@ -28,9 +28,54 @@ class Hook_cron_composr_fulltext_indexer
      */
     public function run()
     {
-        $time = time();
-        $_last_cron_time = get_value('last_composr_fulltext_indexer_v2_time', null, true);
-        $last_cron_time = ($_last_cron_time === null) ? null : intval($_last_cron_time);
+        // Serialize workers using this installation. The OS releases the lock
+        // on process death, but the database marker must survive it.
+        $lock = @fopen(__FILE__, 'rb');
+        if ($lock === false) {
+            return;
+        }
+        try {
+            if (!flock($lock, LOCK_EX | LOCK_NB)) {
+                return;
+            }
+
+            $marker = 'nusearch_v2_in_progress';
+            $cursor = 'last_composr_fulltext_indexer_v2_time';
+            $subhook = get_param_string('limit_subhook', null);
+            // Elective get_value() caches the first read for the request.
+            $recovering = (get_value_newer_than($marker, 0, true) !== null);
+            if ($recovering && ($subhook !== null)) {
+                return; // A limited pass cannot finish a previous worker's recovery.
+            }
+
+            $time = time();
+            $since = intval(get_value_newer_than($cursor, 0, true));
+            if (!$recovering) {
+                set_value($marker, strval($time), true);
+                if (get_value_newer_than($marker, 0, true) !== strval($time)) {
+                    return; // Do not start writing without a durable fallback signal.
+                }
+            }
+
+            $this->index_pass(($recovering || ($since <= 0)) ? null : $since, $subhook);
+            if ($subhook === null) {
+                set_value($cursor, strval($time), true);
+                if (get_value_newer_than($cursor, 0, true) !== strval($time)) {
+                    return;
+                }
+            }
+            // Intentionally outside finally. Failed passes leave Core search active.
+            delete_value($marker, true);
+        } finally {
+            fclose($lock);
+        }
+    }
+
+    /**
+     * Run under the writer lock. A null cursor replays all source records.
+     */
+    protected function index_pass($last_cron_time, $subhook)
+    {
 
         if (!$GLOBALS['SITE_DB']->table_exists('ft_index_commonality')) {
             // The v10 index definitions fit the stock 80-character i_fields column.
@@ -55,7 +100,6 @@ class Hook_cron_composr_fulltext_indexer
 
         require_code('search');
 
-        $subhook = get_param_string('limit_subhook', null);
         $hooks = find_all_hooks('modules', 'search'); // TODO: Change in v11
         foreach (array_keys($hooks) as $hook) {
             if (($subhook !== null) && ($subhook !== $hook)) {
@@ -111,8 +155,6 @@ class Hook_cron_composr_fulltext_indexer
                 }
             }
         }
-
-        set_value('last_composr_fulltext_indexer_v2_time', strval($time), true);
     }
 
     /**
