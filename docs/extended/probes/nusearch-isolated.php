@@ -9,7 +9,11 @@ function get_charset(){return 'utf-8';}function _local_ctype_hack($x){}function 
 function get_value($k,$default=null,$cache=false){return $GLOBALS['values'][$k]??$default;}
 function get_value_newer_than($key,$cutoff,$elective=false){return $GLOBALS['values'][$key]??null;}
 function delete_value($key,$elective=false){unset($GLOBALS['values'][$key]);}
-function set_value($k,$v,$cache=false){$GLOBALS['values'][$k]=$GLOBALS['saved'][$k]=$v;}
+function set_value($k,$v,$cache=false){
+    if (($GLOBALS['failed_write'] ?? null) !== $k) {
+        $GLOBALS['values'][$k]=$GLOBALS['saved'][$k]=$v;
+    }
+}
 function get_option($k){return $k==='minimum_autocomplete_length'?'3':'10';}
 function cms_version_number(){return 10.0;}function user_lang(){return 'EN';}function fallback_lang(){return 'EN';}function get_site_default_lang(){return 'EN';}
 function get_file_base(){return $GLOBALS['root'];}function in_safe_mode(){return false;}function cron_installed(){return $GLOBALS['cron'];}
@@ -107,6 +111,50 @@ foreach (array('cns_posts', 'cns_own_pt', 'catalogue_entries', 'comcode_pages') 
         throw new RuntimeException('No index definitions captured');
     });
 }
+class NuInterruptedWorker extends Hook_cron_composr_fulltext_indexer
+{
+    protected function index_pass($since, $subhook)
+    {
+        ck(isset($GLOBALS['values']['nusearch_v2_in_progress']), 'durable marker before writes');
+        ck(!nusearch_has_index($GLOBALS['SITE_DB'], 'fixture'), 'hold reads while writing');
+        throw new RuntimeException('fixture stop');
+    }
+}
+
+tc('interrupted worker and retry', function () {
+    reset_nu();
+    $cursor = 'last_composr_fulltext_indexer_v2_time';
+    $marker = 'nusearch_v2_in_progress';
+    $GLOBALS['values'][$cursor] = '123';
+    $GLOBALS['hooks'] = array('fixture_index' => 'sources_custom');
+    $worker = new Hook_cron_composr_fulltext_indexer();
+    $GLOBALS['failed_write'] = $marker;
+    $worker->run();
+    ck(empty($GLOBALS['indexed']), 'failed marker stops writes');
+    unset($GLOBALS['failed_write']);
+    try {
+        (new NuInterruptedWorker())->run();
+    } catch (RuntimeException $e) {
+        ck($e->getMessage() === 'fixture stop', 'expected interruption');
+    }
+    ck(!nusearch_has_index($GLOBALS['SITE_DB'], 'fixture'), 'old cursor held');
+    $GLOBALS['params']['limit_subhook'] = 'fixture_index';
+    $worker->run();
+    ck(empty($GLOBALS['indexed']) && isset($GLOBALS['values'][$marker]), 'limited retry cannot publish');
+    unset($GLOBALS['params']['limit_subhook']);
+    $GLOBALS['failed_write'] = $cursor;
+    $worker->run();
+    ck(isset($GLOBALS['values'][$marker]), 'failed cursor leaves fallback active');
+    unset($GLOBALS['failed_write']);
+    $worker->run();
+    ck($GLOBALS['indexed'] === array(null, null), 'both retries replay from source');
+    ck(nusearch_has_index($GLOBALS['SITE_DB'], 'fixture'), 'successful recovery releases reads');
+    $complete = $GLOBALS['values'][$cursor];
+    $GLOBALS['params']['limit_subhook'] = 'fixture_index';
+    $worker->run();
+    ck($GLOBALS['values'][$cursor] === $complete && !isset($GLOBALS['values'][$marker]), 'successful limited pass preserves cursor');
+});
+
 tc('index availability', function () {
     reset_nu();
     $forum = $GLOBALS['FORUM_DB'];
