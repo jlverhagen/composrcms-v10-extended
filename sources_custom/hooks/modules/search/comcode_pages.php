@@ -305,10 +305,6 @@ class Hook_search_comcode_pages extends FieldsSearchHook
                 $out[$out_i]['orderer'] = $row[$remapped_orderer];
             }
 
-            if (!has_page_access(get_member(), $row['the_page'], $row['the_zone'])) {
-                $out[$out_i]['restricted'] = true;
-            }
-
             $out_i++; // The database search already counted these matches.
         }
 
