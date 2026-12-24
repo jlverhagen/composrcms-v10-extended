@@ -146,6 +146,21 @@ function can_use_composr_fulltext_engine($hook, $query = null, $has_heavy_filter
 }
 
 /**
+ * Record translation-only saves without altering the owning content's edit history.
+ * Each save replaces the token so a worker cannot acknowledge a later edit.
+ *
+ * @param array $ids Translation IDs
+ */
+function nusearch_queue_translations($ids)
+{
+    foreach ($ids as $id) {
+        if ($id > 0) {
+            set_value('nusearchtrans' . strval($id), bin2hex(random_bytes(12)), true);
+        }
+    }
+}
+
+/**
  * Discovery never provisions tables. A limited first pass can already have rows
  * before the indexer has completed a global pass. Keep using Core until then.
  */
@@ -573,6 +588,18 @@ class Composr_fulltext_engine
                         $where_clause = $field . '>=' . strval($since);
                     }
                     $where_clauses[] = $where_clause;
+                }
+
+                // The content translation editor does not touch parent dates.
+                if (!empty($GLOBALS['NUSEARCH_TRANSLATION_IDS'])) {
+                    $ids = implode(',', array_map('intval', $GLOBALS['NUSEARCH_TRANSLATION_IDS']));
+                    if (($index_table === 'f_p_v2_fulltext_index') || ($index_table === 'f_pt_v2_fulltext_index')) {
+                        $where_clauses[] = 'p.p_post IN (' . $ids . ')';
+                    } elseif ($index_table === 'ce_v2_fulltext_index') {
+                        foreach (array('short_trans', 'long_trans') as $type) {
+                            $where_clauses[] = 'r.id IN (SELECT ce_id FROM ' . $db->get_table_prefix() . 'catalogue_efv_' . $type . ' WHERE cv_value IN (' . $ids . '))';
+                        }
+                    }
                 }
 
                 // We nullify $statistics_map as it's useless if we're not doing a full indexing

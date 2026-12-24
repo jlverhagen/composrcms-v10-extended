@@ -556,6 +556,13 @@ class Module_admin_lang
             }
         }
 
+        if ((!empty($changed_translations)) && multi_lang_content() && addon_installed('nusearch', true)) {
+            require_code('search');
+            if (function_exists('nusearch_queue_translations')) {
+                nusearch_queue_translations($changed_translations);
+            }
+        }
+
         if ((!empty($changed_translations)) && multi_lang_content() && addon_installed('news') && $GLOBALS['SITE_DB']->table_exists('news_search_text')) {
             require_code('news2');
             $ids = '(' . implode(',', $changed_translations) . ')';
