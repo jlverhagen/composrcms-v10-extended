@@ -109,6 +109,12 @@ tc('index availability', function () {
     reset_nu();
     $forum = $GLOBALS['FORUM_DB'];
     $site = $GLOBALS['SITE_DB'];
+    ck(!nusearch_has_index($forum, 'fixture'), 'partial first build');
+    $GLOBALS['values']['last_composr_fulltext_indexer_time'] = '123';
+    ck(!nusearch_has_index($forum, 'fixture'), 'legacy cursor cannot activate v2');
+    $GLOBALS['values']['last_composr_fulltext_indexer_v2_time'] = '0';
+    ck(!nusearch_has_index($forum, 'fixture'), 'zero cursor');
+    $GLOBALS['values']['last_composr_fulltext_indexer_v2_time'] = '456';
     $forum->table = false;
     ck(!nusearch_has_index($forum, 'fixture'), 'absent forum index');
     $forum->table = true;

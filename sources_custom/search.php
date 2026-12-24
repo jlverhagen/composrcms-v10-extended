@@ -146,12 +146,13 @@ function can_use_composr_fulltext_engine($hook, $query = null, $has_heavy_filter
 }
 
 /**
- * Discovery never provisions tables. A paused or empty index needs Core search
- * even when filters or an explicit preference request the custom engine.
+ * Discovery never provisions tables. A limited first pass can already have rows
+ * before the indexer has completed a global pass. Keep using Core until then.
  */
 function nusearch_has_index($db, $table)
 {
-    return $db->table_exists($table)
+    return (intval(get_value('last_composr_fulltext_indexer_v2_time', '0', true)) > 0)
+        && $db->table_exists($table)
         && $GLOBALS['SITE_DB']->table_exists('ft_index_commonality')
         && ($db->query_select_value_if_there($table, 'i_ngram') !== null);
 }
