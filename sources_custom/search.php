@@ -528,7 +528,24 @@ class Composr_fulltext_engine
 
         require_code('catalogues');
 
-        $map = get_catalogue_entry_field_values($c_name, $id, null, null, false, 'PAGE', $lang);
+        if (multi_lang_content()) {
+            // Load ordered definitions only. Rendering an uncached translation
+            // can reparse it in the worker's language and write to the source.
+            $map = get_catalogue_entry_field_values($c_name, $id, array(), null, false, 'PAGE', $lang);
+            foreach ($map as $index => $field) {
+                $hook = get_fields_hook($field['cf_type']);
+                list($type) = $hook->get_field_value_row_bits($field);
+                $type = $type ?? $field['cf_type'];
+                if (($type === 'short_trans') || ($type === 'long_trans')) {
+                    $value = _get_catalogue_entry_field($field['id'], $id, 'short_trans');
+                    $map[$index]['effective_value_pure'] = ($value['cv_value'] === null) ? '' : $this->read_index_translation(intval($value['cv_value']), $GLOBALS['SITE_DB'], $lang);
+                } else {
+                    _resolve_catalogue_entry_field($field, $id, null, $map[$index], $lang);
+                }
+            }
+        } else {
+            $map = get_catalogue_entry_field_values($c_name, $id, null, null, false, 'PAGE', $lang);
+        }
         $i = 0;
         foreach ($map as $field) {
             if (is_string($field['effective_value_pure'])) {
@@ -537,6 +554,18 @@ class Composr_fulltext_engine
             }
             $i++;
         }
+    }
+
+    // Indexing must not create missing translation rows or populate rendering caches.
+    protected function read_index_translation($id, $db, $lang)
+    {
+        foreach (array_unique(array($lang, get_site_default_lang())) as $language) {
+            $text = $db->query_select_value_if_there('translate', 'text_original', array('id' => $id, 'language' => $language));
+            if ($text !== null) {
+                return $text;
+            }
+        }
+        return '';
     }
 
     /**
@@ -670,7 +699,7 @@ class Composr_fulltext_engine
     {
         $combined_text = '';
         foreach ($fields_to_index as $field) {
-            $text = is_integer($content_fields[$field]) ? get_translated_text($content_fields[$field], $db, $lang) : $content_fields[$field];
+            $text = is_integer($content_fields[$field]) ? $this->read_index_translation($content_fields[$field], $db, $lang) : $content_fields[$field];
             $combined_text .= ' ' . $text;
         }
 
