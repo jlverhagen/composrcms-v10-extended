@@ -83,3 +83,23 @@ Deploy the Core Admin Zone language module and matching NuSearch package togethe
 To reproduce on the private fixture above, first advance the cursor beyond the parent dates. Save a distinct Spanish term for all three database translations through Module_admin_lang::set_lang_content. Run a limited pass, check three pending IDs, then run unrestricted. Check the new term against the three database IDs and the old term against only the page. Repeat for Tamil and restore both languages. Check English after each edit. For a concurrent-save simulation, requeue one ID after index_pass but before acknowledgment and verify one token survives until the next run.
 
 The private HTTP harness invoked the save handler with synthetic member context, without browser form or login testing. The 100-ID limit bounds queue consumption only. It does not cap the backlog, matched content, SQL scans or total worker time. Check pending rows while indexing is paused. Rebuild after direct database edits, imports bypassing this handler, changes predating deployment or edits while relevant hooks were disabled. This does not establish incremental refresh for translated metadata or hidden custom fields. File-backed pages retain their existing path. Core rendering is tracked separately in #344.
+
+## Read-only operations check
+
+Use [nusearch-status.sql](probes/nusearch-status.sql) against a selected MySQL/MariaDB site database with read access. Substitute its actual table prefix first. For separate forum storage, check the two forum tables in the forum database with its prefix. The queries report aggregate state without invoking Composr or starting a worker. Take several readings alongside scheduler and PHP logs. Each query is a separate observation, especially with MyISAM.
+
+| Observation | Interpretation and next check |
+| --- | --- |
+| Zero cursor or absent tables | Check whether an unrestricted build has completed, which hooks are enabled and which tables the database account can see. A first search should not provision tables. |
+| Marker present | Indexed reads fall back to Core. A live worker and an interrupted one can look identical. Verify the process, logs and storage before scheduling an unrestricted retry. Leave the marker intact. |
+| No marker and unchanged cursor | Check for paused scheduling, a busy file lock, a limited run or two runs within the same second. A normal return alone does not prove progress. |
+| Queue grows or ages | Compare several unrestricted passes. Allow at least one pass per 100 distinct queued IDs, assuming no new edits. Repeated saves replace tokens and reset their age. Compare prefix rows with expected numeric keys. Unexpected keys can occupy batch slots. |
+| Falling free space or repeated resource failures | Pause further attempts, preserve logs and take a consistent backup. Rehearse with representative data and measured disk headroom on a private restore before retrying. |
+
+A positive cursor cannot certify fresh results for a particular record. Check known IDs and counts for each language and viewer. Read table sizes in bytes. Row counts may be estimates, DATA_FREE is not filesystem free space, and totals omit temporary work, backups, the queue and any legacy indexes. Check free space on the actual database and temporary volumes. The status queries may scan a large queue. Avoid tight polling.
+
+### Private operations rehearsal
+
+With the stock manual installer, packaged NuSearch and a socket-only MariaDB 10.5.29 MyISAM database, compare ordered dumps of values_elective, translate and the five derived tables around the diagnostic. They stayed identical. Holding the hook lock during a second invocation also left those dumps and the status output unchanged. A test subclass threw at index_pass entry with 205 synthetic queue IDs. A limited retry retained the marker, cursor and all IDs. Three unrestricted passes left 105, 5 and 0 IDs respectively, with the marker cleared after the first successful recovery. These were queue entries without matching content. This measures queue handling only.
+
+No scheduling changes are implied. A time budget, resumable record checkpoints and storage quotas require separate design. In particular, simply stopping a worker early can cause a full replay or an incorrect cursor. Keep the shared indexer paused until an explicit rollout decision.
