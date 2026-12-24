@@ -2,7 +2,7 @@
 
 For #184 and the first populated-page checks in #291. Install the complete addon together. Updating Core alone does not update existing addon files.
 
-The four search hooks now create their v2 tables only during indexing. Discovery is read-only with respect to index schema. The existing engine selector still decides whether to request NuSearch. A requested hook also needs its own nonempty index and the site's commonality table. Otherwise the hook takes its existing Core path, including when the request explicitly prefers NuSearch. This check does not certify freshness, completion, per-language coverage or the consistency of a partially rebuilt index. Pausing scheduling alone does not disable existing populated indexes.
+The four search hooks now create their v2 tables only during indexing. Discovery is read-only with respect to index schema. The existing engine selector still decides whether to request NuSearch. A requested hook also needs a positive v2 completion timestamp, its own nonempty index and the site's commonality table. Otherwise the hook takes its existing Core path, including when the request explicitly prefers NuSearch. This check does not certify freshness, completion, per-language coverage or the consistency of a partially rebuilt index. Pausing scheduling alone does not disable existing populated indexes.
 
 ## Isolated verification
 
@@ -29,4 +29,4 @@ PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 returned all five matches before and after
 
 ## Operational limits
 
-Keep shared indexing paused. First explicit indexing still changes the global db_meta_indices key and field type when commonality is absent. No rollout, rollback or uninstall migration is approved here. Empty catalogues can have no index until entries exist. Earlier synthetic permission results are documented in [the lifecycle review](php-w15-nusearch-109.md). This pass does not establish browser permission coverage, stable ranking, full multilingual query parity or crash recovery.
+Keep shared indexing paused. NuSearch now preserves the existing Core metadata schema. See the [migration and rollback rehearsal](nusearch-migration-184.md) before considering a rollout. Empty catalogues can have no index until entries exist. Earlier synthetic permission results are documented in [the lifecycle review](php-w15-nusearch-109.md). This pass does not establish browser permission coverage, stable ranking, full multilingual query parity or crash recovery.
