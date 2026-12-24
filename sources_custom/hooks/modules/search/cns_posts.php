@@ -38,6 +38,63 @@ class Hook_search_cns_posts extends FieldsSearchHook
             $member_id = get_member();
         }
 
+        if (get_forum_type() != 'cns') {
+            return null;
+        }
+
+        if ($check_permissions) {
+            if (!has_actual_page_access($member_id, 'topicview')) {
+                return false;
+            }
+        }
+
+        if ($GLOBALS['FORUM_DRIVER']->get_num_forum_posts() == 0) {
+            return null;
+        }
+
+        require_lang('cns');
+
+        $info = array();
+        $info['lang'] = do_lang_tempcode('FORUM_POSTS');
+        $info['default'] = false;
+        $info['special_on'] = array();
+        $info['special_off'] = array('open' => do_lang_tempcode('POST_SEARCH_OPEN'), 'closed' => do_lang_tempcode('POST_SEARCH_CLOSED'), 'pinned' => do_lang_tempcode('POST_SEARCH_PINNED'));
+        if ((has_privilege($member_id, 'see_unvalidated')) && (addon_installed('unvalidated'))) {
+            $info['special_off']['unvalidated'] = do_lang_tempcode('POST_SEARCH_UNVALIDATED');
+        }
+        if (can_use_composr_fulltext_engine('cns_posts') && nusearch_has_index($GLOBALS['FORUM_DB'], 'f_p_v2_fulltext_index')) {
+            $info['special_on']['starter'] = do_lang_tempcode('POST_SEARCH_STARTER');
+        } else {
+            $info['special_off']['starter'] = do_lang_tempcode('POST_SEARCH_STARTER');
+        }
+        $info['category'] = 'p_cache_forum_id';
+        $info['integer_category'] = true;
+        $info['extra_sort_fields'] = $this->_get_extra_sort_fields('_post');
+
+        $info['permissions'] = array(
+            array(
+                'type' => 'zone',
+                'zone_name' => get_module_zone('topicview'),
+            ),
+            array(
+                'type' => 'page',
+                'zone_name' => get_module_zone('topicview'),
+                'page_name' => 'topicview',
+            ),
+        );
+
+        return $info;
+    }
+
+    /**
+     * Perform indexing using the Composr fast custom index.
+     *
+     * @param  ?TIME $since Only index records newer than this (null: no limit)
+     * @param  ?integer $total_singular_ngram_tokens Write into a count of singular ngrams (typically, words) in here (null: do not count)
+     * @param  ?array $statistics_map Write into this map of singular ngram (typically, words) to number of occurrences (null: do not maintain a map)
+     */
+    public function index_for_search($since = null, &$total_singular_ngram_tokens = null, &$statistics_map = null)
+    {
         if (!$GLOBALS['FORUM_DB']->table_exists('f_p_v2_fulltext_index')) {
             //$GLOBALS['FORUM_DB']->drop_table_if_exists('f_p_v2_fulltext_index');
 
@@ -81,63 +138,6 @@ class Hook_search_cns_posts extends FieldsSearchHook
             ));
         }
 
-        if (get_forum_type() != 'cns') {
-            return null;
-        }
-
-        if ($check_permissions) {
-            if (!has_actual_page_access($member_id, 'topicview')) {
-                return false;
-            }
-        }
-
-        if ($GLOBALS['FORUM_DRIVER']->get_num_forum_posts() == 0) {
-            return null;
-        }
-
-        require_lang('cns');
-
-        $info = array();
-        $info['lang'] = do_lang_tempcode('FORUM_POSTS');
-        $info['default'] = false;
-        $info['special_on'] = array();
-        $info['special_off'] = array('open' => do_lang_tempcode('POST_SEARCH_OPEN'), 'closed' => do_lang_tempcode('POST_SEARCH_CLOSED'), 'pinned' => do_lang_tempcode('POST_SEARCH_PINNED'));
-        if ((has_privilege($member_id, 'see_unvalidated')) && (addon_installed('unvalidated'))) {
-            $info['special_off']['unvalidated'] = do_lang_tempcode('POST_SEARCH_UNVALIDATED');
-        }
-        if (can_use_composr_fulltext_engine('cns_posts')) {
-            $info['special_on']['starter'] = do_lang_tempcode('POST_SEARCH_STARTER');
-        } else {
-            $info['special_off']['starter'] = do_lang_tempcode('POST_SEARCH_STARTER');
-        }
-        $info['category'] = 'p_cache_forum_id';
-        $info['integer_category'] = true;
-        $info['extra_sort_fields'] = $this->_get_extra_sort_fields('_post');
-
-        $info['permissions'] = array(
-            array(
-                'type' => 'zone',
-                'zone_name' => get_module_zone('topicview'),
-            ),
-            array(
-                'type' => 'page',
-                'zone_name' => get_module_zone('topicview'),
-                'page_name' => 'topicview',
-            ),
-        );
-
-        return $info;
-    }
-
-    /**
-     * Perform indexing using the Composr fast custom index.
-     *
-     * @param  ?TIME $since Only index records newer than this (null: no limit)
-     * @param  ?integer $total_singular_ngram_tokens Write into a count of singular ngrams (typically, words) in here (null: do not count)
-     * @param  ?array $statistics_map Write into this map of singular ngram (typically, words) to number of occurrences (null: do not maintain a map)
-     */
-    public function index_for_search($since = null, &$total_singular_ngram_tokens = null, &$statistics_map = null)
-    {
         $engine = new Composr_fulltext_engine();
 
         $index_table = 'f_p_v2_fulltext_index';
@@ -285,7 +285,7 @@ class Hook_search_cns_posts extends FieldsSearchHook
 
         // Calculate and perform query
         $permissions_module = 'forums';
-        if (can_use_composr_fulltext_engine('cns_posts', $content, $cutoff !== null || $author != '' || ($search_under != '-1' && $search_under != '!') || get_param_integer('option_cns_posts_starter', 0) == 1)) {
+        if (can_use_composr_fulltext_engine('cns_posts', $content, $cutoff !== null || $author != '' || ($search_under != '-1' && $search_under != '!') || get_param_integer('option_cns_posts_starter', 0) == 1) && nusearch_has_index($GLOBALS['FORUM_DB'], 'f_p_v2_fulltext_index')) {
             // This search hook implements the Composr fast custom index, which we use where possible...
 
             $table = 'f_posts r JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_topics s ON s.id=r.p_topic_id';

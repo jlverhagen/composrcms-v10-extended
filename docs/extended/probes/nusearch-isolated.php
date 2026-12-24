@@ -65,4 +65,33 @@ foreach(array('cns_posts','cns_own_pt','catalogue_entries','comcode_pages')as $h
 foreach(array(false,true)as $fresh){tc('cron captured '.(int)$fresh,function()use($fresh){reset_nu();$GLOBALS['SITE_DB']->table=!$fresh;if(!$fresh){$GLOBALS['values']['last_composr_fulltext_indexer_v2_time']='100';}$GLOBALS['hooks']=array('fixture_index'=>'sources_custom');(new Hook_cron_composr_fulltext_indexer())->run();ck($GLOBALS['indexed']===array($fresh?null:100),'cron index cursor');ck(isset($GLOBALS['saved']['last_composr_fulltext_indexer_v2_time']),'cursor saved');$inserts=array_values(array_filter($GLOBALS['SITE_DB']->events,function($e){return $e[0]==='insert';}));ck(count($inserts)===1&&$inserts[0][1][1]['c_ngram']==='word'&&$inserts[0][1][1]['c_commonality']===0.2,'commonality excludes numeric token');ck(($GLOBALS['SITE_DB']->events[0][0]==='pk')===$fresh,'schema migration only captured when fresh');});}
 foreach(array('new_entry','non_string','new_language','reused_content')as $mode){tc('catalogue helper reset '.$mode,function()use($mode){reset_nu();$GLOBALS['catalogue_enabled']=true;$fields=array('meta_keywords'=>2,'field_schema'=>3);$first=array('id'=>1,'meta_keywords'=>'metadata','field_schema'=>'permanent');$map=function($values){return array_map(function($value){return array('effective_value_pure'=>$value);},$values);};$GLOBALS['catalogue_maps']=array(1=>array('EN'=>$map(array('alpha','beta','gamma')),'ES'=>$map(array('titulo'))),2=>array('EN'=>$map($mode==='non_string'?array('title',null,array()):array('title'))));$engine=new NuEngine();$engine->get_content_fields_from_catalogue_entry($first,$fields,'fixture',1,'EN');ck(isset($fields['field_0'],$fields['field_1'],$fields['field_2']),'initial generated fields');$next=$mode==='reused_content'?$first:array('id'=>2,'meta_keywords'=>'metadata','field_schema'=>'permanent');$engine->get_content_fields_from_catalogue_entry($next,$fields,'fixture',$mode==='new_language'?1:2,$mode==='new_language'?'ES':'EN');ck($fields===array('meta_keywords'=>2,'field_schema'=>3,'field_0'=>1),'current fields only');ck(!isset($next['field_1'])&&!isset($next['field_2']),'old content fields removed');ck($next['field_schema']==='permanent'&&$next['meta_keywords']==='metadata','non-generated fields preserved');$n=0;$stats=array();$db=new NuDB();$engine->index_for_search($db,'fixture_fulltext_index',$next,$fields,array('id'=>'i_id'),array(),$n,$stats,'EN',true);ck($n>0&&count($db->events)>0,'subsequent indexing executes without missing-key warning');});}
 tc('catalogue shorter entry actual indexing warning regression',function(){reset_nu();$GLOBALS['catalogue_enabled']=true;$GLOBALS['catalogue_maps']=array(1=>array('EN'=>array(array('effective_value_pure'=>'alpha'),array('effective_value_pure'=>'body'))),2=>array('EN'=>array(array('effective_value_pure'=>'title'))));$fields=array();$first=array('id'=>1);$second=array('id'=>2);$engine=new NuEngine();$engine->get_content_fields_from_catalogue_entry($first,$fields,'fixture',1,'EN');$engine->get_content_fields_from_catalogue_entry($second,$fields,'fixture',2,'EN');$n=0;$stats=array();$engine->index_for_search(new NuDB(),'fixture_fulltext_index',$second,$fields,array('id'=>'i_id'),array(),$n,$stats,'EN',true);ck($n===1,'one current title token');});
+tc('index availability', function () {
+    reset_nu();
+    $forum = $GLOBALS['FORUM_DB'];
+    $site = $GLOBALS['SITE_DB'];
+    $forum->table = false;
+    ck(!nusearch_has_index($forum, 'fixture'), 'absent forum index');
+    $forum->table = true;
+    $site->table = false;
+    ck(!nusearch_has_index($forum, 'fixture'), 'absent commonality table');
+    $site->table = true;
+    $forum->existing = false;
+    ck(!nusearch_has_index($forum, 'fixture'), 'empty index');
+    $forum->existing = true;
+    ck(nusearch_has_index($forum, 'fixture'), 'populated index');
+    ck(!$forum->events && !$site->events, 'read-only availability');
+});
+foreach (array('cns_posts', 'cns_own_pt', 'catalogue_entries', 'comcode_pages') as $hook) {
+    tc('schema ownership ' . $hook, function () use ($hook) {
+        foreach (array('info', 'index_for_search', 'run') as $method) {
+            $ref = new ReflectionMethod('Hook_search_' . $hook, $method);
+            $body = implode('', array_slice(file($ref->getFileName()), $ref->getStartLine() - 1, $ref->getEndLine() - $ref->getStartLine() + 1));
+            ck(str_contains($body, '->create_table(') === ($method === 'index_for_search'), $method . ' table creation');
+            ck(str_contains($body, '->create_index(') === ($method === 'index_for_search'), $method . ' index creation');
+            if ($method === 'run') {
+                ck(str_contains($body, 'nusearch_has_index('), 'guard custom search');
+            }
+        }
+    });
+}
 echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual addon tokeniser/engine/cron/four search-hook declarations, actual Core FieldsSearchHook and language wrapper bodies; named config/DB/forum/permissions/language/SQL services capture effects. UTF-8 lowercasing follows installed PHP extensions. No actual SQL/index-schema/content/cron/CMS override loader/install/diagnostic benchmark/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensively executed.'))."\n";exit($failures?1:0);

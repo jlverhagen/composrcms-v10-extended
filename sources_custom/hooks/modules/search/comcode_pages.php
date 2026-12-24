@@ -34,6 +34,29 @@ class Hook_search_comcode_pages extends FieldsSearchHook
             $member_id = get_member();
         }
 
+        require_lang('zones');
+
+        $info = array();
+        $info['lang'] = do_lang_tempcode('PAGES');
+        $info['default'] = false;
+        $info['category'] = 'the_zone';
+        $info['integer_category'] = false;
+        $info['extra_sort_fields'] = $this->_get_extra_sort_fields('_comcode_page');
+
+        $info['permissions'] = array();
+
+        return $info;
+    }
+
+    /**
+     * Perform indexing using the Composr fast custom index.
+     *
+     * @param  ?TIME $since Only index records newer than this (null: no limit)
+     * @param  ?integer $total_singular_ngram_tokens Write into a count of singular ngrams (typically, words) in here (null: do not count)
+     * @param  ?array $statistics_map Write into this map of singular ngram (typically, words) to number of occurrences (null: do not maintain a map)
+     */
+    public function index_for_search($since = null, &$total_singular_ngram_tokens = null, &$statistics_map = null)
+    {
         if (!$GLOBALS['SITE_DB']->table_exists('cpages_v2_fulltext_index')) {
             //$GLOBALS['SITE_DB']->drop_table_if_exists('cpages_v2_fulltext_index');
 
@@ -64,29 +87,6 @@ class Hook_search_comcode_pages extends FieldsSearchHook
             ));
         }
 
-        require_lang('zones');
-
-        $info = array();
-        $info['lang'] = do_lang_tempcode('PAGES');
-        $info['default'] = false;
-        $info['category'] = 'the_zone';
-        $info['integer_category'] = false;
-        $info['extra_sort_fields'] = $this->_get_extra_sort_fields('_comcode_page');
-
-        $info['permissions'] = array();
-
-        return $info;
-    }
-
-    /**
-     * Perform indexing using the Composr fast custom index.
-     *
-     * @param  ?TIME $since Only index records newer than this (null: no limit)
-     * @param  ?integer $total_singular_ngram_tokens Write into a count of singular ngrams (typically, words) in here (null: do not count)
-     * @param  ?array $statistics_map Write into this map of singular ngram (typically, words) to number of occurrences (null: do not maintain a map)
-     */
-    public function index_for_search($since = null, &$total_singular_ngram_tokens = null, &$statistics_map = null)
-    {
         $engine = new Composr_fulltext_engine();
 
         $index_table = 'cpages_v2_fulltext_index';
@@ -207,7 +207,7 @@ class Hook_search_comcode_pages extends FieldsSearchHook
         require_lang('zones');
 
         // Calculate and perform query
-        $composr_fulltext_engine = can_use_composr_fulltext_engine('comcode_pages', $content, $cutoff !== null || $author != '' || ($search_under != '-1' && $search_under != '!'));
+        $composr_fulltext_engine = can_use_composr_fulltext_engine('comcode_pages', $content, $cutoff !== null || $author != '' || ($search_under != '-1' && $search_under != '!')) && nusearch_has_index($GLOBALS['SITE_DB'], 'cpages_v2_fulltext_index');
         if ($composr_fulltext_engine) {
             // This search hook implements the Composr fast custom index, which we use where possible...
 
