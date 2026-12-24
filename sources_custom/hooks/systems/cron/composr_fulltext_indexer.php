@@ -57,7 +57,16 @@ class Hook_cron_composr_fulltext_indexer
                 }
             }
 
-            $this->index_pass(($recovering || ($since <= 0)) ? null : $since, $subhook);
+            // Keep batch query settings local to this worker, even on failure.
+            $previous = array_intersect_key($GLOBALS, array('NO_QUERY_LIMIT' => true, 'NO_DB_SCOPE_CHECK' => true));
+            try {
+                $this->index_pass(($recovering || ($since <= 0)) ? null : $since, $subhook);
+            } finally {
+                unset($GLOBALS['NO_QUERY_LIMIT'], $GLOBALS['NO_DB_SCOPE_CHECK']);
+                foreach ($previous as $key => $value) {
+                    $GLOBALS[$key] = $value;
+                }
+            }
             if ($subhook === null) {
                 set_value($cursor, strval($time), true);
                 if (get_value_newer_than($cursor, 0, true) !== strval($time)) {
@@ -87,10 +96,7 @@ class Hook_cron_composr_fulltext_indexer
             ));
         }
 
-        if ($last_cron_time === null) {
-            disable_php_memory_limit();
-        }
-
+        // Respect the configured PHP memory limit during full and incremental passes.
         $GLOBALS['NO_QUERY_LIMIT'] = true; // TODO: Change in v11
 
         $GLOBALS['NO_DB_SCOPE_CHECK'] = true; // For small performance gain

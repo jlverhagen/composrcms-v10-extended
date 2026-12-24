@@ -240,34 +240,20 @@ class Composr_fulltext_engine
             $and = $and + $fuzzy_and;
             $fuzzy_and = array();
         }
-        $search_token_sets = array(
-            'fuzzy_and' => $fuzzy_and,
-            'and' => $and,
-            'not' => $not,
-        );
-
-        // Load commonalities so we can scale by them
-        if (((!empty($fuzzy_and)) || (!empty($and))) && ($scale_by_commonality)) {
-            $commonalities = $this->load_commonalities($db, array_keys($fuzzy_and + $and));
-
-            // Order search terms by commonality
-            $_fuzzy_and = array();
-            foreach ($commonalities as $ngram => $commonality) {
-                if (isset($fuzzy_and[$ngram])) {
-                    $_fuzzy_and[$ngram] = $fuzzy_and[$ngram];
-                }
-            }
-            $fuzzy_and = $_fuzzy_and;
-            $_and = array();
-            foreach ($commonalities as $ngram => $commonality) {
-                if (isset($and[$ngram])) {
-                    $_and[$ngram] = $and[$ngram];
-                }
-            }
-            $and = $_and;
-        } else {
-            $commonalities = null;
+        if (empty($fuzzy_and) && empty($and)) {
+            return array(); // An exclusion alone cannot select content.
         }
+
+        // Prefer rare terms, retaining numeric and previously unseen words.
+        $commonalities = array();
+        if ($scale_by_commonality) {
+            $commonalities = $this->load_commonalities($db, array_keys($fuzzy_and + $and));
+            asort($commonalities, SORT_NUMERIC);
+            $ordered = array_fill_keys(array_keys($commonalities), true);
+            $fuzzy_and = array_replace(array_intersect_key($ordered, $fuzzy_and), $fuzzy_and);
+            $and = array_replace(array_intersect_key($ordered, $and), $and);
+        }
+        $search_token_sets = array('and' => $and, 'fuzzy_and' => $fuzzy_and, 'not' => $not);
 
         // Code for considering permissions
         if (($permissions_module !== null) && (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member()))) {
@@ -311,9 +297,12 @@ class Composr_fulltext_engine
         $order_by_occurrence_rates = '';
         $is_all_hard_joins = true;
         $i = 0;
-        $open_brackets = 0;
         foreach ($search_token_sets as $set_type => $search_tokens) {
+            if (($set_type === 'not') && ($i === 0)) {
+                return array(); // All positive terms were stop words.
+            }
             foreach ($search_tokens as $ngram => $is_singular_ngram) {
+                $ngram = strval($ngram);
                 if ($is_singular_ngram) {
                     if ($this->singular_ngram_is_stop_word($ngram, $lang)) {
                         continue;
@@ -330,11 +319,7 @@ class Composr_fulltext_engine
                     if ($key_i != 0) {
                         $join_condition .= ' AND ';
                     }
-                    if ($i == 0) {
-                        $join_condition .= 'i' . strval($i) . '.' . $index_table_field . '=r.' . $content_table_field;
-                    } else {
-                        $join_condition .= 'i' . strval($i) . '.' . $index_table_field . '=i0.' . $index_table_field;
-                    }
+                    $join_condition .= 'i' . strval($i) . '.' . $index_table_field . '=r.' . $content_table_field;
                     $key_i++;
                 }
                 $join_condition .= ' AND i' . strval($i) . '.i_ngram=' . strval($this->crc($ngram));
@@ -360,8 +345,8 @@ class Composr_fulltext_engine
                         $where_clause .= ' AND i' . strval($i) . '.i_ngram IS NULL';
                     }
                 } else {
-                    $where_clause .= ' AND ' . (($set_type == 'and') ? 'EXISTS' : 'NOT EXISTS') . ' (SELECT * FROM ' . $db->get_table_prefix() . $index_table . ' i' . strval($i) . ' WHERE ' . $join_condition;
-                    $open_brackets++; // We keep opening up more brackets to stop the MySQL query optimiser doing wacky things, partly executing random subqueries into temporary tables before the first join
+                    $where_clause .= ' AND ' . (($set_type == 'and') ? 'EXISTS' : 'NOT EXISTS') . ' (SELECT * FROM ' . $db->get_table_prefix() . $index_table . ' i' . strval($i) . ' WHERE ' . $join_condition . ')';
+                    continue; // Subquery aliases are not visible to the outer score.
                 }
 
                 if (($set_type != 'not') && ($order_by_total_ngrams_matched != '')) {
@@ -386,11 +371,6 @@ class Composr_fulltext_engine
                 $i++;
             }
         }
-        while ($open_brackets > 0) {
-            $open_brackets--;
-            $where_clause .= ')';
-        }
-
         if ($i == 0) {
             // This is important - if there are no words to index against, then security will not have run either
             return array();
@@ -426,10 +406,11 @@ class Composr_fulltext_engine
 
         $t_rows_sql = 'SELECT ' . $select . ' FROM ' . $join . ' WHERE 1=1' . $where_clause . ' ORDER BY ' . $order . ' ' . $direction;
 
-        if (get_param_integer('keep_show_query', 0) == 1) {
+        $diagnostics = $GLOBALS['FORUM_DRIVER']->is_super_admin(get_member());
+        if ($diagnostics && (get_param_integer('keep_show_query', 0) == 1)) {
             attach_message($t_rows_sql, 'inform');
         }
-        if (get_param_integer('keep_just_show_query', 0) == 1) {
+        if ($diagnostics && (get_param_integer('keep_just_show_query', 0) == 1)) {
             safe_ini_set('ocproducts.xss_detect', '0');
             header('Content-type: text/plain; charset=' . get_charset());
             exit($t_rows_sql);
@@ -474,7 +455,7 @@ class Composr_fulltext_engine
         }
         $GLOBALS['TOTAL_SEARCH_RESULTS'] += $t_count;
 
-        if ((get_param_integer('keep_show_query', 0) == 1) && (($GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) || ($GLOBALS['IS_ACTUALLY_ADMIN']))) {
+        if ($diagnostics && (get_param_integer('keep_show_query', 0) == 1)) {
             if ((array_key_exists(0, $t_rows)) && (array_key_exists('id', $t_rows[0]))) {
                 $results = var_export(array_unique(collapse_1d_complexity('id', $t_rows)), true);
             } else {
@@ -883,7 +864,7 @@ class Composr_fulltext_engine
     {
         static $tokeniser = array();
         if (!array_key_exists($lang, $tokeniser)) {
-            if (((is_file(get_file_base() . '/sources/lang_tokeniser_' . $lang . '.php')) || (is_file(get_file_base() . '/sources_custom/tokeniser_' . $lang . '.php'))) && (!in_safe_mode())) {
+            if (((is_file(get_file_base() . '/sources/lang_tokeniser_' . $lang . '.php')) || (is_file(get_file_base() . '/sources_custom/lang_tokeniser_' . $lang . '.php'))) && (!in_safe_mode())) {
                 require_code('lang_tokeniser_' . $lang);
                 $tokeniser[$lang] = object_factory('LangTokeniser_' . $lang);
             } else {
