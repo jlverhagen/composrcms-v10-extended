@@ -15,12 +15,12 @@ function set_value($k,$v,$cache=false){
     }
 }
 function get_option($k){return $k==='minimum_autocomplete_length'?'3':'10';}
-function cms_version_number(){return 10.0;}function user_lang(){return 'EN';}function fallback_lang(){return 'EN';}function get_site_default_lang(){return 'EN';}
+function cms_version_number(){return 10.0;}function user_lang(){return $GLOBALS['fixture_lang']??'EN';}function fallback_lang(){return 'EN';}function get_site_default_lang(){return 'EN';}
 function get_file_base(){return $GLOBALS['root'];}function in_safe_mode(){return false;}function cron_installed(){return $GLOBALS['cron'];}
 function require_code($s){$GLOBALS['requires'][]=$s;}function object_factory($s){return new $s();}
 function get_param_integer($k,$default=null){return $GLOBALS['params'][$k]??$default;}function get_param_string($k,$default=null){return $GLOBALS['params'][$k]??$default;}
 function read_text_file($s,$lang){ck($s==='too_common_words','stop words adapter');return "the\nand\n";}
-function multi_lang_content(){return false;}function get_translated_text($s,$db,$lang){return 'translated words';}
+function multi_lang_content(){return $GLOBALS['fixture_multi']??false;}function get_translated_text($s,$db,$lang){return 'translated words';}
 function get_table_prefix(){return 'cms_';}function db_escape_string($s){return str_replace("'","''",$s);}function db_string_equal_to($k,$v){return $k."='".db_escape_string($v)."'";}
 function get_db_type(){return 'mysqli';}function float_to_raw_string($n,$p){return (string)$n;}function db_function($f,$args){return $f.'('.implode(',',$args).')';}
 function fatal_exit($s){throw new RuntimeException($s);}function get_member(){return 2;}function _get_where_clause_groups($m){return 'group_id=3';}
@@ -95,6 +95,23 @@ tc('visible page count and offset across batches', function () {
     $rows = (new NuEngine())->get_search_rows($db, 'cpages_v2_fulltext_index', 'cms_comcode_pages r', array('the_page' => 'i_page_name', 'the_zone' => 'i_zone_name'), '', '', 'alpha', true, false, false, 1, 1, 'relevance', 'DESC');
     ck(array_column($rows, 'the_page') === array('second'), 'offset counts visible rows only');
     ck($GLOBALS['TOTAL_SEARCH_RESULTS'] === 10, 'add three visible pages to existing count');
+});
+
+tc('forum index language follows content mode', function () {
+    reset_nu();
+    $GLOBALS['fixture_lang'] = 'ES';
+    try {
+        foreach (array(false, true) as $multi) {
+            $GLOBALS['fixture_multi'] = $multi;
+            foreach (array('f_p_v2_fulltext_index', 'f_pt_v2_fulltext_index', 'ce_v2_fulltext_index') as $table) {
+                $lang = ($multi || ($table === 'ce_v2_fulltext_index')) ? 'ES' : 'EN';
+                (new NuEngine())->get_search_rows(new NuDB(), $table, 'cms_content r', array('id' => 'i_id'), '', '', 'alpha', true, false, false, 10, 0, 'relevance', 'DESC');
+                ck(str_contains($GLOBALS['LAST_SEARCH_QUERY'], "i0.i_lang='" . $lang . "'"), $table . ' ' . $lang);
+            }
+        }
+    } finally {
+        unset($GLOBALS['fixture_lang'], $GLOBALS['fixture_multi']);
+    }
 });
 
 tc('no category access',function(){reset_nu();$db=new NuDB();$r=(new NuEngine())->get_search_rows($db,'fixture_fulltext_index','cms_content r',array('id'=>'i_id'),'','','alpha',true,false,false,10,0,'relevance','DESC','forums','i_forum');ck($r===array()&&count($db->events)===1,'deny after captured category access lookup');});

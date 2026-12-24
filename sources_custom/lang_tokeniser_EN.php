@@ -284,7 +284,7 @@ class LangTokeniser_EN
         if ($utf === null) {
             $utf = (get_charset() == 'utf-8');
             $word = $utf ? '[\w\p{M}]' : '\w';
-            $word_regexp = "#$word++(?:'$word++)*#" . ($utf ? 'u' : '');
+            $word_regexp = "#($word'$word|$word)+#" . ($utf ? 'u' : '');
         }
 
         $matches = array();

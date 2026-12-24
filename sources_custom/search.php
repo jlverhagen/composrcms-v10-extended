@@ -216,7 +216,10 @@ class Composr_fulltext_engine
             $use_imprecise_ordering = (get_value('fulltext_use_imprecise_ordering', '1', true) == '1');
         }
 
-        $lang = user_lang();
+        // Forum hooks pass a null language while indexing. On single-language
+        // sites they store one copy, irrespective of the viewer's interface.
+        $forum_index = ($index_table === 'f_p_v2_fulltext_index') || ($index_table === 'f_pt_v2_fulltext_index');
+        $lang = ($forum_index && !multi_lang_content()) ? get_site_default_lang() : user_lang();
 
         $tokeniser = self::get_tokeniser($lang);
         $stemmer = self::get_stemmer($lang);
