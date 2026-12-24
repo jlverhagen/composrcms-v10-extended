@@ -66,6 +66,28 @@ tc('overlapping title and metadata',function(){
 foreach(array(null,0,10)as $initial){foreach(array(false,true)as $clean){tc('index optional counter '.json_encode(array($initial,$clean)),function()use($initial,$clean){reset_nu();$db=new NuDB();$n=$initial;$stats=array();$e=new NuEngine();$e->index_for_search($db,'fixture_fulltext_index',array('id'=>10,'title'=>'alpha beta','body'=>'gamma delta','forum'=>7),array('title'=>1,'body'=>3),array('id'=>'i_id'),array('forum'=>'i_forum'),$n,$stats,'EN',$clean);$inserts=array_values(array_filter($db->events,function($e){return $e[0]==='insert';}));ck(count($inserts)===1,'one resource insert');ck($inserts[0][1][1]['i_ac']===array(1,1,3,3),'title and body contexts');ck($n===($initial===null?null:$initial+4),'optional/cumulative counter');foreach($inserts as $event){$fields=$event[1][1];ck(count($fields['i_ngram'])>0&&$fields['i_id']===array_fill(0,count($fields['i_ngram']),10)&&$fields['i_forum']===array_fill(0,count($fields['i_ngram']),7),'key/filter columns align with collision-coalesced ngrams');foreach($fields['i_occurrence_rate']as $rate){ck($rate===0.5,'each word occurs once per two-word context regardless of prior totals');}}ck(($db->events[0][0]==='delete')===!$clean,'clean scan deletion policy');$e->delete_from_index($db,'fixture_fulltext_index',array('i_id'=>10));ck(end($db->events)[0]==='delete','captured delete helper');});}}
 foreach(array(null,100)as $since){foreach(array(false,true)as $existing){tc('since '.json_encode(array($since,$existing)),function()use($since,$existing){$db=new NuDB();$db->existing=$existing;$stats=array();$s=(new NuEngine())->generate_since_where_clause($db,'fixture_fulltext_index',array('created'=>false,'edited'=>true),$since,$stats);ck(($s!=='')===($since!==null&&$existing),'recency condition');ck(($stats===null)===($since!==null&&$existing),'partial statistics disabled');});}}
 foreach(array('alpha','+alpha -beta','the','')as $query){foreach(array(false,true)as $meta){tc('search query '.json_encode(array($query,$meta)),function()use($query,$meta){reset_nu();$db=new NuDB();$r=(new NuEngine())->get_search_rows($db,'fixture_fulltext_index','cms_content r',array('id'=>'i_id'),'','',$query,true,$meta,false,10,0,'relevance','DESC');if($query===''||$query==='the'){ck($r===array()&&$db->events===array(),'no useful token no query');}else{ck($r===array(array('id'=>10))&&count($db->events)===2,'captured query/count');ck(strpos($GLOBALS['LAST_SEARCH_QUERY'],'cms_fixture_fulltext_index')!==false,'index table');ck((strpos($GLOBALS['LAST_SEARCH_QUERY'],'i_ac=2')!==false)===$meta,'metadata appearance filter');}});}}
+function has_zone_access($member, $zone) { return $zone === 'site'; }
+function has_page_access($member, $page, $zone) { return $page !== 'hidden'; }
+
+tc('visible page count and offset across batches', function () {
+    reset_nu();
+    $db = new class extends NuDB {
+        public function query($sql, ...$args)
+        {
+            $rows = array_fill(0, 99, array('the_zone' => 'site', 'the_page' => 'hidden'));
+            $rows[] = array('the_zone' => 'staff', 'the_page' => 'closed');
+            foreach (array('first', 'second', 'third') as $page) {
+                $rows[] = array('the_zone' => 'site', 'the_page' => $page);
+            }
+            return array_slice($rows, $args[1], $args[0]);
+        }
+    };
+    $GLOBALS['TOTAL_SEARCH_RESULTS'] = 7;
+    $rows = (new NuEngine())->get_search_rows($db, 'cpages_v2_fulltext_index', 'cms_comcode_pages r', array('the_page' => 'i_page_name', 'the_zone' => 'i_zone_name'), '', '', 'alpha', true, false, false, 1, 1, 'relevance', 'DESC');
+    ck(array_column($rows, 'the_page') === array('second'), 'offset counts visible rows only');
+    ck($GLOBALS['TOTAL_SEARCH_RESULTS'] === 10, 'add three visible pages to existing count');
+});
+
 tc('no category access',function(){reset_nu();$db=new NuDB();$r=(new NuEngine())->get_search_rows($db,'fixture_fulltext_index','cms_content r',array('id'=>'i_id'),'','','alpha',true,false,false,10,0,'relevance','DESC','forums','i_forum');ck($r===array()&&count($db->events)===1,'deny after captured category access lookup');});
 foreach(array('cns_posts','cns_own_pt','catalogue_entries','comcode_pages')as $h){tc('Core parent '.$h,function()use($h){$name='Hook_search_'.$h;$o=new $name();ck($o instanceof FieldsSearchHook,'actual Core parent declaration');ck(method_exists($o,'index_for_search')&&method_exists($o,'run'),'index/search methods');if($h!=='comcode_pages'){ck($o->info()===null,'absent addon gate');}});}
 foreach(array(false,true)as $fresh){tc('cron captured '.(int)$fresh,function()use($fresh){reset_nu();$GLOBALS['SITE_DB']->table=!$fresh;if(!$fresh){$GLOBALS['values']['last_composr_fulltext_indexer_v2_time']='100';}$GLOBALS['hooks']=array('fixture_index'=>'sources_custom');(new Hook_cron_composr_fulltext_indexer())->run();ck($GLOBALS['indexed']===array($fresh?null:100),'cron index cursor');ck(isset($GLOBALS['saved']['last_composr_fulltext_indexer_v2_time']),'cursor saved');$inserts=array_values(array_filter($GLOBALS['SITE_DB']->events,function($e){return $e[0]==='insert';}));ck(count($inserts)===1&&$inserts[0][1][1]['c_ngram']==='word'&&$inserts[0][1][1]['c_commonality']===0.2,'commonality excludes numeric token');$events=array_column($GLOBALS['SITE_DB']->events,0);
