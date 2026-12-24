@@ -17,4 +17,42 @@ foreach(array('max','max_rows','forum_max','maximum','not_pagination_maximum','M
 foreach(array(array('max=1000',array('max'=>'100')),array('max=1&max=1000',array('max'=>'100')),array('max%5B%5D=1000',array('max'=>array('1000'))),array('max=%2B101',array('max'=>'100')),array('MAX=1000&start=1000',array('MAX'=>'1000','start'=>'1000')),array('max_rows=101&forum_max=250',array('max_rows'=>'100','forum_max'=>'100')),array('123=999',array(123=>'999')))as $fixture){tc('native parse '.$fixture[0],function()use($fixture){parse_str($fixture[0],$_GET);(new Hook_startup_param_restrict())->run();ck($_GET===$fixture[1],'native parsed query result');});}
 foreach(array(array('101',100),array('100.9',100),array('101/',101),array('101#x',101),array('1e2',100),array('-10',-10),array('',25))as $pair){tc('actual Core getter '.$pair[0],function()use($pair){$_GET=array('max'=>$pair[0]);(new Hook_startup_param_restrict())->run();ck(get_param_integer('max',25)===$pair[1],'Core getter after cap');});}
 tc('empty GET',function(){$_GET=array();(new Hook_startup_param_restrict())->run();ck($_GET===array(),'empty unchanged');});
-echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual unchanged addon registry/startup hook and extracted actual Core get_param_integer body with explicit __param/error/dependency fixtures. Native parse_str and PHP scalar/numeric/array conversions. Core startup three-argument call shape exercised directly; no actual CMS startup ordering/parser cache/HTTP/POST enforcement/SQL/result-limit/auth/install/FPM/browser/security acceptance. Known broad lowercase max substring/GET-only scope and Core slash/hash parsing behavior preserved.'))."\n";exit($failures?1:0);
+// Synthetic routes. Exercise the opt-in path separately from the legacy matrix.
+function running_script($name){return $name === $GLOBALS['script186'];}
+function get_zone_name(){return 'forum';}
+function get_page_name(){return 'topicview';}
+$GLOBALS['script186'] = 'index';
+$rules = array('topic_max' => 5);
+foreach (array(
+    array('3', '3'), array('005', '5'), array('6', '5'), array('12/', '5'),
+    array('12#abc', '5'), array('3.99', '3'), array('12e8', '5'), array('1e500', '5'),
+    array('0', '1'), array('-2', '1'), array('', '1'), array('abc', '1'), array(array('88'), '1'),
+) as $pair) {
+    tc('configured ' . json_encode($pair), function () use ($pair, $rules) {
+        $GLOBALS['SITE_INFO']['pagination_protection_limits'] = array('forum:topicview' => $rules);
+        $_GET = array('topic_max' => $pair[0], 'max_thread_depth' => '205', 'max' => '190');
+        $_POST = $_REQUEST = $_GET;
+        (new Hook_startup_param_restrict())->run(false, false, 0);
+        ck(get_param_integer('topic_max') === intval($pair[1]), 'Core integer value');
+        ck($_GET === array('topic_max' => $pair[1], 'max_thread_depth' => '205', 'max' => '190'), 'exact keys');
+        ck($_POST['topic_max'] === $pair[0] && $_REQUEST === $_POST, 'other inputs unchanged');
+    });
+}
+foreach (array(
+    array('index', 'site:topicview', $rules, '100'),
+    array('index', 'forum:topicview', array(), '250'),
+    array('index', 'forum:topicview', array('topic_max' => 0), '100'),
+    array('index', 'forum:topicview', array('topic_max' => '5'), '100'),
+    array('index', 'forum:topicview', $rules + array('max_views' => 7), '100'),
+    array('index', 'forum:topicview', array('topic_max' => 200), '200'),
+    array('other', 'forum:topicview', $rules, '100'),
+) as $case) {
+    tc('routing ' . json_encode($case), function () use ($case) {
+        $GLOBALS['script186'] = $case[0];
+        $GLOBALS['SITE_INFO']['pagination_protection_limits'] = array($case[1] => $case[2]);
+        $_GET = array('topic_max' => '250');
+        (new Hook_startup_param_restrict())->run();
+        ck($_GET === array('topic_max' => $case[3]), 'route, validation or exemption');
+    });
+}
+echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual addon registry/startup hook and extracted actual Core get_param_integer body with explicit __param/error/dependency fixtures. Native parse_str and PHP scalar/numeric/array conversions. Core startup three-argument call shape exercised directly; no actual CMS startup ordering/parser cache/HTTP/POST enforcement/SQL/result-limit/auth/install/FPM/browser/security acceptance. Legacy GET behavior preserved. Configured page cases use synthetic routing.'))."\n";exit($failures?1:0);
