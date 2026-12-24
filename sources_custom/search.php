@@ -645,10 +645,11 @@ class Composr_fulltext_engine
             $combined_text .= ' ' . $text;
         }
 
-        $count_for_occurrence = ($total_singular_ngram_tokens === null) ? 0 : $total_singular_ngram_tokens;
+        // Rank each appearance context independently of earlier records and hooks.
+        $count_for_occurrence = 0;
         $ngrams = $this->tokenise_text($combined_text, $lang, $ngrams_exclude, $count_for_occurrence, $statistics_map);
         if ($total_singular_ngram_tokens !== null) {
-            $total_singular_ngram_tokens = $count_for_occurrence;
+            $total_singular_ngram_tokens += $count_for_occurrence;
         }
 
         $fields = $key_map;
