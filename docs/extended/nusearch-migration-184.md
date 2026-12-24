@@ -1,0 +1,37 @@
+# NuSearch migration and rollback rehearsal
+
+Core #184. This covers disposable installations only. Keep the shared indexer paused. Install all nine addon files together in a private copy when validating a future package.
+
+## Metadata
+
+The previous indexer changed the primary key of Core's db_meta_indices from (i_table, i_name, i_fields) to (i_table, i_name) and widened i_fields from VARCHAR(80) to LONGTEXT when ft_index_commonality was absent. The active v10 index definitions already fit the stock column. The new indexer leaves Core's key and column untouched. It still provisions its own missing tables.
+
+| Hook | Main field list length | Content ID field list length |
+| --- | ---: | ---: |
+| Catalogue entries | 74 | 20 |
+| Comcode pages | 37 | 23 |
+| Public forum posts | 59 | 9 |
+| Private topics | 48 | 9 |
+
+These are lengths of comma-separated metadata strings. The byte limits on physical database indexes are a separate constraint. Run `php docs/extended/probes/nusearch-isolated.php "$PWD"` from the checkout to exercise the active field lists and verify that the indexer requests no global key or type changes.
+
+Do not shrink previously widened columns or reconstruct keys automatically. Other addons may have longer definitions or different assumptions. A previously changed schema needs independent review against its original backup.
+
+## Readiness
+
+A limited pass can populate a table before global statistics and the v2 completion timestamp exist. Search stays on Core until the indexer records a positive last_composr_fulltext_indexer_v2_time. The legacy timestamp alone is insufficient. The hook must also have rows and the site's commonality table must exist.
+
+The timestamp is a minimum check. It cannot identify a partially replaced index if an older positive timestamp survives. Pausing the scheduler does not disable indexed reads. This change does not provide atomic rebuilds, live rollback or concurrent writer coordination.
+
+## Private reproduction
+
+1. Use a fresh socket-only MyISAM database, matching site files and synthetic accounts. Disable outgoing mail and external scheduling. Install the release package at 45a271fb and verify the payload. Use the [hook fixture](probes/nusearch-hook-fixture.sh) as a guide for catalogue, private topic, public forum and page data. Include a matching comcode_pages record, four legacy marker tables and a legacy timestamp.
+2. Take a consistent offline snapshot of all tables and files before first indexing. On a second disposable copy run the previous NuSearch hook directly and snapshot the resulting widened schema, indexes and cursor. Save the ordered index rows, source data and commonality values as controls.
+3. Install the candidate on independent restores of both states. Compare SHOW CREATE TABLE for db_meta_indices, existing unrelated index metadata, source tables, legacy markers and the page file before and after indexing. Verify the four v2 tables and a positive v2 timestamp. Compare sorted dumps of all four v2 tables with the release control.
+4. For a rebuild rehearsal only, with disposable copies offline, clear the four derived v2 tables, derived commonality rows and the v2 timestamp together. Verify Core fallback. Invoke only the NuSearch hook and check result identity, selected path, index rows and commonality pairs. Never apply this fixture reset to a shared installation.
+5. On another stock restore run only the Comcode pages subhook. Verify populated page rows, absent v2 timestamp and Core fallback. Run the unrestricted NuSearch hook and verify indexed results. Check the existing schema again.
+6. Rehearse rollback with the matching previous addon and full database snapshots restored into new empty targets. Compare ordered logical dumps before the first request. Search for the fixture on both targets. Never overlay a backup on a running database. Restoring a snapshot discards later changes unless separately reconciled.
+
+## Scope
+
+PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 were exercised with private loopback requests. The stock and widened snapshots reproduced byte for byte using ordered MariaDB dumps without comments. The previous package found the synthetic page through Core on the stock restore and through NuSearch on the populated restore. The limited first pass and the widened-schema rebuild both returned the fixture via Core before completion and via NuSearch afterwards on all four runtimes. A PHP 8.5 restore with only the primary key change applied also retained its two-column key and VARCHAR(80) field during indexing. The fixture was quiescent. This does not certify production recovery, interrupted physical DDL, arbitrary custom schemas, ranking or permissions.
