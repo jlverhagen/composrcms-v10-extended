@@ -63,7 +63,7 @@ class Hook_cron_composr_fulltext_indexer
             try {
                 $GLOBALS['NUSEARCH_TRANSLATION_IDS'] = array();
                 if (($subhook === null) && multi_lang_content()) {
-                    $rows = $GLOBALS['SITE_DB']->query_select('values_elective', array('the_name', 'the_value'), "the_name LIKE 'nusearchtrans%'", 'ORDER BY date_and_time,the_name', 100);
+                    $rows = $GLOBALS['SITE_DB']->query_select('values_elective', array('the_name', 'the_value'), null, "WHERE the_name LIKE 'nusearchtrans%' ORDER BY date_and_time,the_name", 100);
                     foreach ($rows as $row) {
                         if (preg_match('/^nusearchtrans([1-9][0-9]*)$/D', $row['the_name'], $matches)) {
                             $GLOBALS['NUSEARCH_TRANSLATION_IDS'][] = intval($matches[1]);
