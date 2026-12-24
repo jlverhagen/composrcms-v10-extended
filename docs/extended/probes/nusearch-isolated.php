@@ -71,6 +71,40 @@ foreach(array(false,true)as $fresh){tc('cron captured '.(int)$fresh,function()us
 });}
 foreach(array('new_entry','non_string','new_language','reused_content')as $mode){tc('catalogue helper reset '.$mode,function()use($mode){reset_nu();$GLOBALS['catalogue_enabled']=true;$fields=array('meta_keywords'=>2,'field_schema'=>3);$first=array('id'=>1,'meta_keywords'=>'metadata','field_schema'=>'permanent');$map=function($values){return array_map(function($value){return array('effective_value_pure'=>$value);},$values);};$GLOBALS['catalogue_maps']=array(1=>array('EN'=>$map(array('alpha','beta','gamma')),'ES'=>$map(array('titulo'))),2=>array('EN'=>$map($mode==='non_string'?array('title',null,array()):array('title'))));$engine=new NuEngine();$engine->get_content_fields_from_catalogue_entry($first,$fields,'fixture',1,'EN');ck(isset($fields['field_0'],$fields['field_1'],$fields['field_2']),'initial generated fields');$next=$mode==='reused_content'?$first:array('id'=>2,'meta_keywords'=>'metadata','field_schema'=>'permanent');$engine->get_content_fields_from_catalogue_entry($next,$fields,'fixture',$mode==='new_language'?1:2,$mode==='new_language'?'ES':'EN');ck($fields===array('meta_keywords'=>2,'field_schema'=>3,'field_0'=>1),'current fields only');ck(!isset($next['field_1'])&&!isset($next['field_2']),'old content fields removed');ck($next['field_schema']==='permanent'&&$next['meta_keywords']==='metadata','non-generated fields preserved');$n=0;$stats=array();$db=new NuDB();$engine->index_for_search($db,'fixture_fulltext_index',$next,$fields,array('id'=>'i_id'),array(),$n,$stats,'EN',true);ck($n>0&&count($db->events)>0,'subsequent indexing executes without missing-key warning');});}
 tc('catalogue shorter entry actual indexing warning regression',function(){reset_nu();$GLOBALS['catalogue_enabled']=true;$GLOBALS['catalogue_maps']=array(1=>array('EN'=>array(array('effective_value_pure'=>'alpha'),array('effective_value_pure'=>'body'))),2=>array('EN'=>array(array('effective_value_pure'=>'title'))));$fields=array();$first=array('id'=>1);$second=array('id'=>2);$engine=new NuEngine();$engine->get_content_fields_from_catalogue_entry($first,$fields,'fixture',1,'EN');$engine->get_content_fields_from_catalogue_entry($second,$fields,'fixture',2,'EN');$n=0;$stats=array();$engine->index_for_search(new NuDB(),'fixture_fulltext_index',$second,$fields,array('id'=>'i_id'),array(),$n,$stats,'EN',true);ck($n===1,'one current title token');});
+// Capture the active index lists (including v10-specific omissions), then
+// stop at the first content read. The Core metadata format is comma-separated.
+class NuSchemaCaptured extends RuntimeException {}
+class NuSchemaDB extends NuDB
+{
+    public $definitions = array();
+    public function create_index($table, $name, $fields)
+    {
+        $this->definitions[$name] = implode(',', $fields);
+    }
+    public function query_select_value_if_there(...$args)
+    {
+        throw new NuSchemaCaptured();
+    }
+}
+foreach (array('cns_posts', 'cns_own_pt', 'catalogue_entries', 'comcode_pages') as $hook) {
+    tc('stock metadata width ' . $hook, function () use ($hook) {
+        reset_nu();
+        $db = new NuSchemaDB();
+        $db->table = false;
+        $GLOBALS['SITE_DB'] = $GLOBALS['FORUM_DB'] = $db;
+        $class = 'Hook_search_' . $hook;
+        try {
+            (new $class())->index_for_search();
+        } catch (NuSchemaCaptured $expected) {
+            ck(isset($db->definitions['main'], $db->definitions['content_id']), 'expected indexes');
+            foreach ($db->definitions as $name => $fields) {
+                ck(strlen($fields) <= 80, $name . ' exceeds db_meta_indices.i_fields');
+            }
+            return;
+        }
+        throw new RuntimeException('No index definitions captured');
+    });
+}
 tc('index availability', function () {
     reset_nu();
     $forum = $GLOBALS['FORUM_DB'];
