@@ -44,4 +44,12 @@ On a private populated restore, use a synthetic page older than the positive cur
 
 At 2f873633 the page remained missing after an ordinary incremental retry. With the recovery change on PHP 8.2 through 8.5 the competing worker left progress unchanged. Searches found the page via Core during interruption and after the limited retry, then via NuSearch after replay. The clean build and source comparisons passed. PHP 8.5 also passed after interrupting a limited worker, emptying derived commonality rows and interrupting the first unrestricted retry.
 
-These tests cover process termination with an injected partial state. In-flight reads, physical database failure and concurrent edits are outside this test. Separately, the earlier package produced two different occurrence rates for the same page between full and incremental runs. Ranking consistency remains open under #184.
+These tests cover process termination with an injected partial state. In-flight reads, physical database failure and concurrent edits are outside this test. Separately, the earlier package produced two different occurrence rates for the same page between full and incremental runs. The ranking change below addresses this difference.
+
+## Ranking and access checks
+
+The occurrence denominator now counts tokens in one language and appearance context of one record. Global commonality still accumulates across contexts. The English tokeniser continues to coalesce identical ngrams. Existing stored weights stay unchanged until each record is reindexed. Plan an offline full rebuild on a private restore before comparing scores. An incremental pass alone can leave a mix of old and new weights.
+
+For a repeatable check, add three synthetic Comcode pages containing "elephant", "test elephant" and "elephant forest grassland desert". Compare the body weights (1, 0.5 and 0.25) and descending relevance order across a full build and an incremental pass after touching the first file. Deny guests the first and third pages. With a page size of one, guests should see the middle page and a total of one. A member with access to all three should see the middle page at offset one and a total of three.
+
+Indexed Comcode searches check current zone and page access in ordered batches of 100 before counting and slicing. This can cost extra queries for broad searches. The existing 1,000-result count cap remains. Check visible identities against Core fallback, allowing a different relevance order. Include both participants and a nonparticipant for a private topic, a restricted forum post and a category-limited catalogue entry. Use unrelated posts as controls so the MyISAM full-text frequency threshold does not mask positive matches.

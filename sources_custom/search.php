@@ -436,13 +436,38 @@ class Composr_fulltext_engine
         global $LAST_SEARCH_QUERY, $LAST_COUNT_QUERY;
 
         $LAST_SEARCH_QUERY = $t_rows_sql;
-        $t_rows = $db->query($t_rows_sql, $max, $start);
+        if ($index_table === 'cpages_v2_fulltext_index') {
+            // Apply Core's current page permissions before counting or taking a slice.
+            // Break relevance ties consistently across successive batches.
+            $t_rows_sql .= ', r.the_zone, r.the_page';
+            $LAST_SEARCH_QUERY = $t_rows_sql;
+            $LAST_COUNT_QUERY = null;
+            $t_rows = array();
+            $t_count = 0;
+            $offset = 0;
+            do {
+                $batch = $db->query($t_rows_sql, 100, $offset);
+                $offset += count($batch);
+                foreach ($batch as $row) {
+                    if (($row['the_zone'] === '!') || !has_zone_access(get_member(), $row['the_zone']) || !has_page_access(get_member(), $row['the_page'], $row['the_zone'])) {
+                        continue;
+                    }
+                    if (($t_count >= $start) && (($max === null) || (count($t_rows) < $max))) {
+                        $t_rows[] = $row;
+                    }
+                    $t_count++;
+                }
+            } while ((count($batch) === 100) && (($t_count < 1000) || (($max === null) || (count($t_rows) < $max))));
+            $t_count = min(1000, $t_count);
+        } else {
+            $t_rows = $db->query($t_rows_sql, $max, $start);
 
-        $t_count_sql = '(SELECT COUNT(*) FROM (';
-        $t_count_sql .= 'SELECT 1 FROM ' . $join . ' WHERE 1=1' . $where_clause;
-        $t_count_sql .= ' LIMIT 1000) counter)';
-        $LAST_COUNT_QUERY = $t_count_sql;
-        $t_count = $db->query_value_if_there($t_count_sql);
+            $t_count_sql = '(SELECT COUNT(*) FROM (';
+            $t_count_sql .= 'SELECT 1 FROM ' . $join . ' WHERE 1=1' . $where_clause;
+            $t_count_sql .= ' LIMIT 1000) counter)';
+            $LAST_COUNT_QUERY = $t_count_sql;
+            $t_count = $db->query_value_if_there($t_count_sql);
+        }
         $GLOBALS['TOTAL_SEARCH_RESULTS'] += $t_count;
 
         if ((get_param_integer('keep_show_query', 0) == 1) && (($GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) || ($GLOBALS['IS_ACTUALLY_ADMIN']))) {
@@ -645,10 +670,11 @@ class Composr_fulltext_engine
             $combined_text .= ' ' . $text;
         }
 
-        $count_for_occurrence = ($total_singular_ngram_tokens === null) ? 0 : $total_singular_ngram_tokens;
+        // Rank each appearance context independently of earlier records and hooks.
+        $count_for_occurrence = 0;
         $ngrams = $this->tokenise_text($combined_text, $lang, $ngrams_exclude, $count_for_occurrence, $statistics_map);
         if ($total_singular_ngram_tokens !== null) {
-            $total_singular_ngram_tokens = $count_for_occurrence;
+            $total_singular_ngram_tokens += $count_for_occurrence;
         }
 
         $fields = $key_map;
