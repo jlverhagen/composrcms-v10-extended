@@ -114,9 +114,35 @@ tc('forum index language follows content mode', function () {
     }
 });
 
+tc('query constraints and frequency ordering', function () {
+    reset_nu();
+    $GLOBALS['SEARCH_CONFIG_OVERRIDE']['fulltext_scale_by_commonality'] = '1';
+    $db = new class extends NuDB {
+        public function query($sql, ...$args)
+        {
+            if (str_contains($sql, 'ft_index_commonality')) {
+                return array(array('c_ngram' => 'commonword', 'c_commonality' => 0.2), array('c_ngram' => 'rareword', 'c_commonality' => 0.01));
+            }
+            return parent::query($sql, ...$args);
+        }
+    };
+    $engine = new NuEngine();
+    $run = function ($query) use ($engine, $db) {
+        return $engine->get_search_rows($db, 'fixture_fulltext_index', 'cms_content r', array('id' => 'i_id'), '', '', $query, true, false, false, 10, 0, 'relevance', 'DESC');
+    };
+    ck($run('-alpha') === array() && empty($db->events), 'no negative-only scan');
+    ck($run('the -alpha') === array(), 'stop word cannot anchor exclusions');
+    $run('commonword rareword 12345 -winter -summer');
+    $sql = $GLOBALS['LAST_SEARCH_QUERY'];
+    ck(strpos($sql, '/*rareword*/') < strpos($sql, '/*commonword*/'), 'rare first');
+    ck(str_contains($sql, '/*12345*/'), 'missing frequencies retain numeric terms');
+    ck(substr_count($sql, 'NOT EXISTS') === 2, 'independent exclusions');
+    ck(!str_contains(explode(' FROM ', $sql)[0], 'i1.'), 'subquery alias not in outer score');
+});
+
 tc('no category access',function(){reset_nu();$db=new NuDB();$r=(new NuEngine())->get_search_rows($db,'fixture_fulltext_index','cms_content r',array('id'=>'i_id'),'','','alpha',true,false,false,10,0,'relevance','DESC','forums','i_forum');ck($r===array()&&count($db->events)===1,'deny after captured category access lookup');});
 foreach(array('cns_posts','cns_own_pt','catalogue_entries','comcode_pages')as $h){tc('Core parent '.$h,function()use($h){$name='Hook_search_'.$h;$o=new $name();ck($o instanceof FieldsSearchHook,'actual Core parent declaration');ck(method_exists($o,'index_for_search')&&method_exists($o,'run'),'index/search methods');if($h!=='comcode_pages'){ck($o->info()===null,'absent addon gate');}});}
-foreach(array(false,true)as $fresh){tc('cron captured '.(int)$fresh,function()use($fresh){reset_nu();$GLOBALS['SITE_DB']->table=!$fresh;if(!$fresh){$GLOBALS['values']['last_composr_fulltext_indexer_v2_time']='100';}$GLOBALS['hooks']=array('fixture_index'=>'sources_custom');(new Hook_cron_composr_fulltext_indexer())->run();ck($GLOBALS['indexed']===array($fresh?null:100),'cron index cursor');ck(isset($GLOBALS['saved']['last_composr_fulltext_indexer_v2_time']),'cursor saved');$inserts=array_values(array_filter($GLOBALS['SITE_DB']->events,function($e){return $e[0]==='insert';}));ck(count($inserts)===1&&$inserts[0][1][1]['c_ngram']==='word'&&$inserts[0][1][1]['c_commonality']===0.2,'commonality excludes numeric token');$events=array_column($GLOBALS['SITE_DB']->events,0);
+foreach(array(false,true)as $fresh){tc('cron captured '.(int)$fresh,function()use($fresh){reset_nu();$GLOBALS['SITE_DB']->table=!$fresh;if(!$fresh){$GLOBALS['values']['last_composr_fulltext_indexer_v2_time']='100';}$GLOBALS['hooks']=array('fixture_index'=>'sources_custom');(new Hook_cron_composr_fulltext_indexer())->run();ck(empty($GLOBALS['memory_disabled']),'respect PHP memory limit');ck($GLOBALS['indexed']===array($fresh?null:100),'cron index cursor');ck(isset($GLOBALS['saved']['last_composr_fulltext_indexer_v2_time']),'cursor saved');$inserts=array_values(array_filter($GLOBALS['SITE_DB']->events,function($e){return $e[0]==='insert';}));ck(count($inserts)===1&&$inserts[0][1][1]['c_ngram']==='word'&&$inserts[0][1][1]['c_commonality']===0.2,'commonality excludes numeric token');$events=array_column($GLOBALS['SITE_DB']->events,0);
     ck(!array_intersect(array('pk','alter'),$events),'leave Core metadata intact');
     ck(in_array('create',$events,true)===$fresh,'only provision missing commonality');
     if ($fresh) {
@@ -165,6 +191,8 @@ class NuInterruptedWorker extends Hook_cron_composr_fulltext_indexer
     {
         ck(isset($GLOBALS['values']['nusearch_v2_in_progress']), 'durable marker before writes');
         ck(!nusearch_has_index($GLOBALS['SITE_DB'], 'fixture'), 'hold reads while writing');
+        $GLOBALS['NO_QUERY_LIMIT'] = true;
+        $GLOBALS['NO_DB_SCOPE_CHECK'] = true;
         throw new RuntimeException('fixture stop');
     }
 }
@@ -180,10 +208,13 @@ tc('interrupted worker and retry', function () {
     $worker->run();
     ck(empty($GLOBALS['indexed']), 'failed marker stops writes');
     unset($GLOBALS['failed_write']);
+    $GLOBALS['NO_QUERY_LIMIT'] = false;
+    unset($GLOBALS['NO_DB_SCOPE_CHECK'], $GLOBALS['memory_disabled']);
     try {
         (new NuInterruptedWorker())->run();
     } catch (RuntimeException $e) {
         ck($e->getMessage() === 'fixture stop', 'expected interruption');
+        ck(($GLOBALS['NO_QUERY_LIMIT'] === false) && !isset($GLOBALS['NO_DB_SCOPE_CHECK']), 'restore worker settings');
     }
     ck(!nusearch_has_index($GLOBALS['SITE_DB'], 'fixture'), 'old cursor held');
     $GLOBALS['params']['limit_subhook'] = 'fixture_index';
