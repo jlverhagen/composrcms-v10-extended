@@ -5,7 +5,7 @@ SELECT
     DATABASE() AS site_database,
     COALESCE(MAX(CASE WHEN the_name = 'last_composr_fulltext_indexer_v2_time'
         THEN CAST(the_value AS UNSIGNED) END), 0) AS cursor_epoch,
-    MAX(CASE WHEN the_name = 'nusearch_v2_in_progress' THEN 1 ELSE 0 END) AS marker_present,
+    COUNT(CASE WHEN the_name = 'nusearch_v2_in_progress' THEN 1 END) AS marker_present,
     MAX(CASE WHEN the_name = 'nusearch_v2_in_progress'
         THEN UNIX_TIMESTAMP() - date_and_time END) AS marker_age_s
 FROM cms_values_elective
