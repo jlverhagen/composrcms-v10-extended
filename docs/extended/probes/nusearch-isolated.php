@@ -50,6 +50,15 @@ tc('registry',function()use($root){$r=new Hook_addon_registry_nusearch();$files=
 tc('Core initializer',function(){init__search();non_overridden__init__search();ck(defined('MINIMUM_AUTOCOMPLETE_LENGTH')&&MINIMUM_AUTOCOMPLETE_LENGTH===3,'Core autocomplete constants preserved');ck(APPEARANCE_CONTEXT_body===3,'custom constants');});
 $t=new LangTokeniser_EN();
 foreach(array('','hello','+hello -world','"hello world"',"don't stop",'Café déjà','123 456',str_repeat('alpha ',40))as $q){foreach(array(false,true)as $boolean){tc('query tokens '.json_encode(array($q,$boolean)),function()use($t,$q,$boolean){$r=$t->query_to_search_tokens($q,$boolean,5);ck(count($r)===3,'token tuple');ck(count($r[0])+count($r[1])+count($r[2])<=5,'token cap');foreach($r as $set){foreach($set as $word=>$single){ck(is_bool($single)&&is_scalar($word),'ngram types');}}});}}
+tc('Unicode combining marks in queries and indexed text', function () use ($t) {
+    foreach (array('பால்', 'புல்', 'தமிழ்', 'pingüino', "cafe\u{0301}") as $word) {
+        $n = 0;
+        $terms = $t->text_to_ngrams($word, 1, $n);
+        ck(($n === 1) && ($terms === array($word => true)), 'one complete indexed word ' . $word);
+        ck($t->query_to_search_tokens($word)[0] === $terms, 'matching query token ' . $word);
+    }
+});
+
 tc('Boolean contract',function()use($t){$r=$t->query_to_search_tokens('+alpha -beta "hello world"');ck($r[1]===array('alpha'=>true)&&$r[2]===array('beta'=>true)&&$r[0]===array('hello world'=>false),'operators and phrase');});
 foreach(array('','alpha beta','hello. world!',"don't stop",'123 alpha','Café déjà')as $s){foreach(array(1,2,3)as $max){tc('index tokens '.json_encode(array($s,$max)),function()use($t,$s,$max){$n=0;$r=$t->text_to_ngrams($s,$max,$n);ck(is_int($n)&&$n>=0,'word count');foreach($r as $word=>$single){ck(is_bool($single),'ngram flags');}if($s==='alpha beta'&&$max>1){ck(isset($r['alpha beta'])&&!$r['alpha beta'],'phrase ngram');}});}}
 foreach(array('', '123456789','alpha','Café')as $s){tc('CRC '.json_encode($s),function()use($s){$c=(new NuEngine())->checksum($s);ck(is_int($c)&&$c>=0&&$c<=0xffffff,'24bit CRC');ck($c===(new NuEngine())->checksum($s),'CRC deterministic');});}
@@ -74,7 +83,7 @@ tc('visible page count and offset across batches', function () {
     $db = new class extends NuDB {
         public function query($sql, ...$args)
         {
-            $rows = array_fill(0, 99, array('the_zone' => 'site', 'the_page' => 'hidden'));
+            $rows = array_fill(0, 999, array('the_zone' => 'site', 'the_page' => 'hidden'));
             $rows[] = array('the_zone' => 'staff', 'the_page' => 'closed');
             foreach (array('first', 'second', 'third') as $page) {
                 $rows[] = array('the_zone' => 'site', 'the_page' => $page);

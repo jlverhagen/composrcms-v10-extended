@@ -446,7 +446,8 @@ class Composr_fulltext_engine
             $t_count = 0;
             $offset = 0;
             do {
-                $batch = $db->query($t_rows_sql, 100, $offset);
+                // One count window avoids repeatedly sorting the same matches.
+                $batch = $db->query($t_rows_sql, 1000, $offset);
                 $offset += count($batch);
                 foreach ($batch as $row) {
                     if (($row['the_zone'] === '!') || !has_zone_access(get_member(), $row['the_zone']) || !has_page_access(get_member(), $row['the_page'], $row['the_zone'])) {
@@ -457,7 +458,7 @@ class Composr_fulltext_engine
                     }
                     $t_count++;
                 }
-            } while ((count($batch) === 100) && (($t_count < 1000) || (($max === null) || (count($t_rows) < $max))));
+            } while ((count($batch) === 1000) && (($t_count < 1000) || (($max === null) || (count($t_rows) < $max))));
             $t_count = min(1000, $t_count);
         } else {
             $t_rows = $db->query($t_rows_sql, $max, $start);

@@ -74,7 +74,8 @@ class LangTokeniser_EN
 
         $has_ctype = function_exists('ctype_alnum');
         $utf = (get_charset() == 'utf-8');
-        $word_char_regexp = '#\w#' . ($utf ? 'u' : '');
+        // Keep combining vowel signs and viramas with the same words as the indexer.
+        $word_char_regexp = $utf ? '#[\w\p{M}]#u' : '#\w#';
 
         $c = null;
         $past_c = null;
@@ -282,7 +283,8 @@ class LangTokeniser_EN
 
         if ($utf === null) {
             $utf = (get_charset() == 'utf-8');
-            $word_regexp = "#(\w'\w|\w)+#" . ($utf ? 'u' : '');
+            $word = $utf ? '[\w\p{M}]' : '\w';
+            $word_regexp = "#$word++(?:'$word++)*#" . ($utf ? 'u' : '');
         }
 
         $matches = array();
