@@ -21,7 +21,9 @@ Do not shrink previously widened columns or reconstruct keys automatically. Othe
 
 A limited pass can populate a table before global statistics and the v2 completion timestamp exist. Search stays on Core until the indexer records a positive last_composr_fulltext_indexer_v2_time. The legacy timestamp alone is insufficient. The hook must also have rows and the site's commonality table must exist.
 
-The timestamp is a minimum check. It cannot identify a partially replaced index if an older positive timestamp survives. Pausing the scheduler does not disable indexed reads. This change does not provide atomic rebuilds, live rollback or concurrent writer coordination.
+Pausing scheduling alone does not disable indexed reads. The recovery change uses an elective nusearch_v2_in_progress marker during every pass, including incremental updates. New searches use Core while it is present. An unrestricted retry with a surviving marker ignores the old cursor and replays all hooks. Allow time for a full pass. A limited retry cannot clear a pending recovery. A successful limited pass leaves the global cursor alone.
+
+The worker takes a nonblocking exclusive lock on the open hook file. A busy or unavailable lock skips the run. Use one stable local hook file and stop workers before replacing files. Separate copies or hosts do not share this guarantee. The marker is checked before index writes and the unrestricted cursor is checked before marker removal. If recovery stalls, keep scheduling paused and inspect logs, lock support and database writes on a private restore. Do not clear the marker to force indexed reads. Older interrupted builds without a marker cannot be detected this way.
 
 ## Private reproduction
 
@@ -35,3 +37,11 @@ The timestamp is a minimum check. It cannot identify a partially replaced index 
 ## Scope
 
 PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 were exercised with private loopback requests. The stock and widened snapshots reproduced byte for byte using ordered MariaDB dumps without comments. The previous package found the synthetic page through Core on the stock restore and through NuSearch on the populated restore. The limited first pass and the widened-schema rebuild both returned the fixture via Core before completion and via NuSearch afterwards on all four runtimes. A PHP 8.5 restore with only the primary key change applied also retained its two-column key and VARCHAR(80) field during indexing. The fixture was quiescent. This does not certify production recovery, interrupted physical DDL, arbitrary custom schemas, ranking or permissions.
+
+## Interrupted worker rehearsal
+
+On a private populated restore, use a synthetic page older than the positive cursor. Save a clean unrestricted build for comparison. In a test subclass pause at prune_deleted_pages after page indexing, removing only that fixture's derived page rows to simulate partial replacement. While paused, search from another process and invoke a competing worker. Check marker and cursor directly. Terminate only the paused test worker, then try a limited pass and search again. Finish with an unrestricted pass and compare sorted rows across four indexes, ngram/commonality pairs, source records, page file and Core metadata.
+
+At 2f873633 the page remained missing after an ordinary incremental retry. With the recovery change on PHP 8.2 through 8.5 the competing worker left progress unchanged. Searches found the page via Core during interruption and after the limited retry, then via NuSearch after replay. The clean build and source comparisons passed. PHP 8.5 also passed after interrupting a limited worker, emptying derived commonality rows and interrupting the first unrestricted retry.
+
+These tests cover process termination with an injected partial state. In-flight reads, physical database failure and concurrent edits are outside this test. Separately, the earlier package produced two different occurrence rates for the same page between full and incremental runs. Ranking consistency remains open under #184.
