@@ -38,45 +38,6 @@ class Hook_search_catalogue_entries extends FieldsSearchHook
             $member_id = get_member();
         }
 
-        if (!$GLOBALS['SITE_DB']->table_exists('ce_v2_fulltext_index')) {
-            //$GLOBALS['SITE_DB']->drop_table_if_exists('ce_v2_fulltext_index');
-
-            $GLOBALS['SITE_DB']->create_table('ce_v2_fulltext_index', array(
-                'i_catalogue_entry_id' => '*AUTO_LINK',
-
-                'i_lang' => '*LANGUAGE_NAME',
-                'i_ngram' => '*INTEGER',
-                'i_ac' => '*INTEGER',
-
-                'i_occurrence_rate' => 'REAL',
-
-                // De-normalised stuff from main content tables for any major filters that shape the results provided
-                //  (other stuff will come in via join back to the main content table)
-                'i_add_time' => 'TIME',
-                'i_c_name' => 'ID_TEXT',
-                'i_category_id' => 'AUTO_LINK',
-                'i_submitter' => 'MEMBER',
-            ));
-
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('ce_v2_fulltext_index', 'content_id');
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('ce_v2_fulltext_index', 'main');
-
-            $GLOBALS['SITE_DB']->create_index('ce_v2_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
-                'i_catalogue_entry_id',
-            ));
-
-            $GLOBALS['SITE_DB']->create_index('ce_v2_fulltext_index', 'main', array(
-                'i_lang',
-                'i_ngram',
-                'i_ac',
-                'i_add_time',
-                //Disabled in v10 due to index key limit 'i_c_name',
-                'i_category_id',
-                'i_submitter',
-                'i_occurrence_rate', // For sorting
-            ));
-        }
-
         if (!module_installed('catalogues')) {
             return null;
         }
@@ -131,6 +92,45 @@ class Hook_search_catalogue_entries extends FieldsSearchHook
      */
     public function index_for_search($since = null, &$total_singular_ngram_tokens = null, &$statistics_map = null)
     {
+        if (!$GLOBALS['SITE_DB']->table_exists('ce_v2_fulltext_index')) {
+            //$GLOBALS['SITE_DB']->drop_table_if_exists('ce_v2_fulltext_index');
+
+            $GLOBALS['SITE_DB']->create_table('ce_v2_fulltext_index', array(
+                'i_catalogue_entry_id' => '*AUTO_LINK',
+
+                'i_lang' => '*LANGUAGE_NAME',
+                'i_ngram' => '*INTEGER',
+                'i_ac' => '*INTEGER',
+
+                'i_occurrence_rate' => 'REAL',
+
+                // De-normalised stuff from main content tables for any major filters that shape the results provided
+                //  (other stuff will come in via join back to the main content table)
+                'i_add_time' => 'TIME',
+                'i_c_name' => 'ID_TEXT',
+                'i_category_id' => 'AUTO_LINK',
+                'i_submitter' => 'MEMBER',
+            ));
+
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('ce_v2_fulltext_index', 'content_id');
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('ce_v2_fulltext_index', 'main');
+
+            $GLOBALS['SITE_DB']->create_index('ce_v2_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
+                'i_catalogue_entry_id',
+            ));
+
+            $GLOBALS['SITE_DB']->create_index('ce_v2_fulltext_index', 'main', array(
+                'i_lang',
+                'i_ngram',
+                'i_ac',
+                'i_add_time',
+                //Disabled in v10 due to index key limit 'i_c_name',
+                'i_category_id',
+                'i_submitter',
+                'i_occurrence_rate', // For sorting
+            ));
+        }
+
         $engine = new Composr_fulltext_engine();
 
         $index_table = 'ce_v2_fulltext_index';
@@ -284,7 +284,7 @@ class Hook_search_catalogue_entries extends FieldsSearchHook
         require_lang('catalogues');
 
         // Calculate and perform query
-        if (can_use_composr_fulltext_engine('catalogue_entries', $content, $cutoff !== null || $author != '' || ($search_under != '-1' && $search_under != '!'))) {
+        if (can_use_composr_fulltext_engine('catalogue_entries', $content, $cutoff !== null || $author != '' || ($search_under != '-1' && $search_under != '!')) && nusearch_has_index($GLOBALS['SITE_DB'], 'ce_v2_fulltext_index')) {
             // This search hook implements the Composr fast custom index, which we use where possible...
 
             $table = 'catalogue_entries r';

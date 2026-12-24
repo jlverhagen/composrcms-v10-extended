@@ -38,45 +38,6 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
             $member_id = get_member();
         }
 
-        if (!$GLOBALS['FORUM_DB']->table_exists('f_pt_v2_fulltext_index')) {
-            //$GLOBALS['FORUM_DB']->drop_table_if_exists('f_pt_v2_fulltext_index');
-
-            $GLOBALS['FORUM_DB']->create_table('f_pt_v2_fulltext_index', array(
-                'i_post_id' => '*AUTO_LINK',
-                'i_for' => '*MEMBER',
-
-                'i_lang' => '*LANGUAGE_NAME',
-                'i_ngram' => '*INTEGER',
-                'i_ac' => '*INTEGER',
-
-                'i_occurrence_rate' => 'REAL',
-
-                // De-normalised stuff from main content tables for any major filters that shape the results provided
-                //  (other stuff will come in via join back to the main content table)
-                'i_add_time' => 'TIME',
-                'i_poster_id' => 'MEMBER',
-                'i_starter' => 'BINARY',
-            ));
-
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_pt_v2_fulltext_index', 'content_id');
-            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_pt_v2_fulltext_index', 'main');
-
-            $GLOBALS['FORUM_DB']->create_index('f_pt_v2_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
-                'i_post_id',
-            ));
-
-            $GLOBALS['FORUM_DB']->create_index('f_pt_v2_fulltext_index', 'main', array(
-                'i_lang',
-                'i_ngram',
-                'i_ac',
-                'i_add_time',
-                /*Disabled in v10 due to index key limit 'i_poster_id',
-                'i_starter',
-                'i_for',*/
-                'i_occurrence_rate', // For sorting
-            ));
-        }
-
         if (get_forum_type() != 'cns') {
             return null;
         }
@@ -130,6 +91,45 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
      */
     public function index_for_search($since = null, &$total_singular_ngram_tokens = null, &$statistics_map = null)
     {
+        if (!$GLOBALS['FORUM_DB']->table_exists('f_pt_v2_fulltext_index')) {
+            //$GLOBALS['FORUM_DB']->drop_table_if_exists('f_pt_v2_fulltext_index');
+
+            $GLOBALS['FORUM_DB']->create_table('f_pt_v2_fulltext_index', array(
+                'i_post_id' => '*AUTO_LINK',
+                'i_for' => '*MEMBER',
+
+                'i_lang' => '*LANGUAGE_NAME',
+                'i_ngram' => '*INTEGER',
+                'i_ac' => '*INTEGER',
+
+                'i_occurrence_rate' => 'REAL',
+
+                // De-normalised stuff from main content tables for any major filters that shape the results provided
+                //  (other stuff will come in via join back to the main content table)
+                'i_add_time' => 'TIME',
+                'i_poster_id' => 'MEMBER',
+                'i_starter' => 'BINARY',
+            ));
+
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_pt_v2_fulltext_index', 'content_id');
+            //$GLOBALS['SITE_DB']->delete_index_if_exists('f_pt_v2_fulltext_index', 'main');
+
+            $GLOBALS['FORUM_DB']->create_index('f_pt_v2_fulltext_index', 'content_id', array( // Used for cleanouts and potentially optimising some JOINs if query planner decides to start at the content table
+                'i_post_id',
+            ));
+
+            $GLOBALS['FORUM_DB']->create_index('f_pt_v2_fulltext_index', 'main', array(
+                'i_lang',
+                'i_ngram',
+                'i_ac',
+                'i_add_time',
+                /*Disabled in v10 due to index key limit 'i_poster_id',
+                'i_starter',
+                'i_for',*/
+                'i_occurrence_rate', // For sorting
+            ));
+        }
+
         $engine = new Composr_fulltext_engine();
 
         $index_table = 'f_pt_v2_fulltext_index';
@@ -224,7 +224,7 @@ class Hook_search_cns_own_pt extends FieldsSearchHook
         require_lang('cns');
 
         // Calculate and perform query
-        if (can_use_composr_fulltext_engine('cns_own_pt', $content, $cutoff !== null || $author != '' || ($search_under != '-1' && $search_under != '!') || get_param_integer('option_cns_own_pt_starter', 0) == 1)) {
+        if (can_use_composr_fulltext_engine('cns_own_pt', $content, $cutoff !== null || $author != '' || ($search_under != '-1' && $search_under != '!') || get_param_integer('option_cns_own_pt_starter', 0) == 1) && nusearch_has_index($GLOBALS['FORUM_DB'], 'f_pt_v2_fulltext_index')) {
             // This search hook implements the Composr fast custom index, which we use where possible...
 
             $table = 'f_posts r JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_topics s ON s.id=r.p_topic_id';
