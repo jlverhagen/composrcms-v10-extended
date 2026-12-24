@@ -58,11 +58,23 @@ class Hook_cron_composr_fulltext_indexer
             }
 
             // Keep batch query settings local to this worker, even on failure.
-            $previous = array_intersect_key($GLOBALS, array('NO_QUERY_LIMIT' => true, 'NO_DB_SCOPE_CHECK' => true));
+            $previous = array_intersect_key($GLOBALS, array('NO_QUERY_LIMIT' => true, 'NO_DB_SCOPE_CHECK' => true, 'NUSEARCH_TRANSLATION_IDS' => true));
+            $pending = array();
             try {
+                $GLOBALS['NUSEARCH_TRANSLATION_IDS'] = array();
+                if (($subhook === null) && multi_lang_content()) {
+                    $rows = $GLOBALS['SITE_DB']->query_select('values_elective', array('the_name', 'the_value'), null, "WHERE the_name LIKE 'nusearchtrans%' ORDER BY date_and_time,the_name", 100);
+                    foreach ($rows as $row) {
+                        if (preg_match('/^nusearchtrans([1-9][0-9]*)$/D', $row['the_name'], $matches)) {
+                            $GLOBALS['NUSEARCH_TRANSLATION_IDS'][] = intval($matches[1]);
+                            $pending[] = $row;
+                        }
+                    }
+                }
+
                 $this->index_pass(($recovering || ($since <= 0)) ? null : $since, $subhook);
             } finally {
-                unset($GLOBALS['NO_QUERY_LIMIT'], $GLOBALS['NO_DB_SCOPE_CHECK']);
+                unset($GLOBALS['NUSEARCH_TRANSLATION_IDS'], $GLOBALS['NO_QUERY_LIMIT'], $GLOBALS['NO_DB_SCOPE_CHECK']);
                 foreach ($previous as $key => $value) {
                     $GLOBALS[$key] = $value;
                 }
@@ -71,6 +83,10 @@ class Hook_cron_composr_fulltext_indexer
                 set_value($cursor, strval($time), true);
                 if (get_value_newer_than($cursor, 0, true) !== strval($time)) {
                     return;
+                }
+                // Match both name and token. A newer save must stay queued.
+                foreach ($pending as $row) {
+                    $GLOBALS['SITE_DB']->query_delete('values_elective', $row, '', 1);
                 }
             }
             // Intentionally outside finally. Failed passes leave Core search active.
