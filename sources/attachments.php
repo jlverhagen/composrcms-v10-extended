@@ -198,6 +198,11 @@ function attachments_script()
     }
 
     if (!$has_no_restricts) {
+        // Require a fresh permission check on subsequent requests, including ranges and thumbnails.
+        header('Cache-Control: private, no-store');
+        header('Pragma: no-cache');
+        header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
+
         // Permission
         if (substr($myrow['a_url'], 0, 20) == 'uploads/attachments/') {
             if (!has_attachment_access(get_member(), $id, $connection)) {
@@ -254,10 +259,11 @@ function attachments_script()
 
     header('Accept-Ranges: bytes');
 
-    // Caching
-    header('Pragma: private');
-    header('Cache-Control: private');
-    header('Expires: ' . gmdate('D, d M Y H:i:s', time() + 60 * 60 * 24 * 365) . ' GMT');
+    if ($has_no_restricts) {
+        header('Pragma: private');
+        header('Cache-Control: private');
+        header('Expires: ' . gmdate('D, d M Y H:i:s', time() + 60 * 60 * 24 * 365) . ' GMT');
+    }
     header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $myrow['a_add_time']) . ' GMT');
 
     // Default to no resume
