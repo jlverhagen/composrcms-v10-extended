@@ -86,10 +86,7 @@ class Hook_addon_registry_password_censor
      */
     public function get_description()
     {
-        return 'Regularly wipe old passwords posted in private on your website, in case it is ever hacked.
-
-In detail:
-This is a scheduler script that regularly censors anything looking like a password stored in support ticket posts over 60 days old to limit the potential fallout if your ticket system ever got compromised.';
+        return 'Super-administrators can review counts of posts marked [self_destruct] in mapped root tickets and private topics at data_custom/password_censor.php. The minimum age defaults to 30 days and can be configured with password_censor_review_days. Posts are never automatically rewritten or deleted by this addon.';
     }
 
     /**

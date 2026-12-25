@@ -22,42 +22,9 @@ function init__password_censor()
 
 function password_censor($auto = false, $display = true, $days_ago = 30)
 {
-    if ($display) {
+    // Preserve the legacy signature, but never run a background scan or edit posts.
+    if (!$auto && $display) {
         password_censor_review();
-        return;
-    }
-    if ((get_forum_type() != 'cns') || (!isset($GLOBALS['FORUM_DB']))) {
-        return;
-    }
-
-    $_forum = get_option('ticket_forum_name');
-    if (is_numeric($_forum)) {
-        $forum_id = intval($_forum);
-    } else {
-        $forum_id = $GLOBALS['FORUM_DRIVER']->forum_id_from_name($_forum);
-    }
-
-    $sql = 'SELECT p.id,p_post FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_posts p';
-    $sql .= ' WHERE (' . $GLOBALS['SITE_DB']->translate_field_ref('p_post') . ' LIKE \'%password%\' OR ' . $GLOBALS['SITE_DB']->translate_field_ref('p_post') . ' LIKE \'%Password%\')';
-    $sql .= ' AND (p_cache_forum_id=' . strval($forum_id) . ' OR p_cache_forum_id IS NULL OR p_intended_solely_for IS NOT NULL)';
-    $sql .= ' AND p_time<=' . strval(time() - 60 * 60 * 24 * $days_ago);
-
-    $rows = $GLOBALS['FORUM_DB']->query($sql, null, null, false, false, array('p_post' => 'LONG_TRANS__COMCODE'));
-
-    foreach ($rows as $row) {
-        $text_start = get_translated_text($row['p_post'], $GLOBALS['FORUM_DB']);
-        $text_after = _password_censor($text_start, PASSWORD_CENSOR__TIMEOUT_SCAN);
-        if ($text_after != $text_start) {
-            if (multi_lang_content()) {
-                $update_query = 'UPDATE ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'translate SET text_original=\'' . db_escape_string($text_after) . '\',text_parsed=\'\' WHERE id=' . strval($row['p_post']);
-            } else {
-                $update_query = 'UPDATE ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_posts SET p_post=\'' . db_escape_string($text_after) . '\',p_post__text_parsed=\'\' WHERE id=' . strval($row['id']);
-            }
-
-            if ($auto) {
-                $GLOBALS['FORUM_DB']->query($update_query, null, null, false, true);
-            }
-        }
     }
 }
 

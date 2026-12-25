@@ -1,5 +1,5 @@
 <div class="box"><div class="box_inner">
-	<h3>(This content will self-destruct after 30 days)</h3>
+	<h3>Marked for review. This content does not expire automatically.</h3>
 
 	{CONTENT}
 </div></div>

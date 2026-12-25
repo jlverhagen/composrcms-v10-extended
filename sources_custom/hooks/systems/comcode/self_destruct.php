@@ -26,9 +26,9 @@ class Hook_comcode_self_destruct
     public function get_tag()
     {
         return array(
-            'tag_title' => 'Self-destruct',
-            'tag_description' => 'The contents will not appear in notifications, and, for private topic and support ticket posts, will self-destruct after 30 days.',
-            'tag_example' => '[self_destruct]Text to self-destruct[/self_destruct]',
+            'tag_title' => 'Mark for review',
+            'tag_description' => 'Mark content for possible manual review in mapped support tickets and private topics. Content remains visible and does not expire.',
+            'tag_example' => '[self_destruct]Text for review[/self_destruct]',
             'tag_tag' => 'self_destruct',
             'tag_replace' => file_get_contents(get_file_base() . '/themes/default/templates_custom/COMCODE_SELF_DESTRUCT.tpl'),
             'tag_parameters' => '',
