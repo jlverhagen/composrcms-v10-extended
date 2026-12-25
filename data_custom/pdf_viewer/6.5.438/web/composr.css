@@ -1,0 +1,7 @@
+/* Composr PDF viewer. Keep native toolbar controls and focus indicators. */
+#toolbarContainer {
+    border-block-start: 3px solid light-dark(#176477, #60ced9);
+    background-color: light-dark(#edf6f7, #203138);
+}
+#viewerContainer { background-color: light-dark(#dbe5e8, #17262d); }
+#toolbarViewer :focus-visible { outline: 2px solid light-dark(#136176, #9cecff); }
