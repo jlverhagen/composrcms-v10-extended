@@ -55,3 +55,6 @@
 *.kbd binary
 *.aiml binary
 *.alias binary
+
+# Preserve the upstream PDF.js distribution byte for byte.
+data_custom/pdf_viewer/** -text
