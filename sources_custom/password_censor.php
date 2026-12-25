@@ -22,14 +22,12 @@ function init__password_censor()
 
 function password_censor($auto = false, $display = true, $days_ago = 30)
 {
-    if ((get_forum_type() != 'cns') || (!isset($GLOBALS['FORUM_DB']))) {
+    if ($display) {
+        password_censor_review();
         return;
     }
-
-    if ($display) {
-        if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
-            exit('Permission denied');
-        }
+    if ((get_forum_type() != 'cns') || (!isset($GLOBALS['FORUM_DB']))) {
+        return;
     }
 
     $_forum = get_option('ticket_forum_name');
@@ -45,9 +43,6 @@ function password_censor($auto = false, $display = true, $days_ago = 30)
     $sql .= ' AND p_time<=' . strval(time() - 60 * 60 * 24 * $days_ago);
 
     $rows = $GLOBALS['FORUM_DB']->query($sql, null, null, false, false, array('p_post' => 'LONG_TRANS__COMCODE'));
-    if ($display) {
-        header('Content-type: text/plain; charset=' . get_charset());
-    }
 
     foreach ($rows as $row) {
         $text_start = get_translated_text($row['p_post'], $GLOBALS['FORUM_DB']);
@@ -63,11 +58,95 @@ function password_censor($auto = false, $display = true, $days_ago = 30)
                 $GLOBALS['FORUM_DB']->query($update_query, null, null, false, true);
             }
 
-            if ($display) {
-                echo $text_start . "\n\n-------->\n\n" . $text_after . "\n\n-------------\n\n" . $update_query . "\n\n<-----------\n\n\n\n\n";
+        }
+    }
+}
+
+/**
+ * Count posts with explicit tag pairs, without loading message text into PHP.
+ * The cursor walks all posts so even sparse matches have bounded batches.
+ */
+function password_censor_review()
+{
+    if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+        http_response_code(403);
+        exit('Permission denied');
+    }
+    header('Content-Type: text/plain; charset=utf-8');
+    header('Cache-Control: private, no-store');
+    if ((get_forum_type() !== 'cns') || (!isset($GLOBALS['FORUM_DB']))) {
+        echo "This report requires Conversr.\n";
+        return;
+    }
+
+    $db = $GLOBALS['FORUM_DB'];
+    $prefix = $db->get_table_prefix();
+    $after = max(0, get_param_integer('after', 0));
+    $days = $GLOBALS['SITE_INFO']['password_censor_review_days'] ?? 30;
+    if ((!is_int($days)) || ($days < 1) || ($days > 36500)) {
+        $days = 30;
+    }
+    $cutoff = time() - $days * 86400;
+    $rows = $db->query('SELECT id,p_time,p_topic_id FROM ' . $prefix . 'f_posts WHERE id>' . strval($after) . ' ORDER BY id', 101);
+    $more = count($rows) > 100;
+    if ($more) {
+        array_pop($rows);
+    }
+
+    $ticket_forum = null;
+    if (addon_installed('tickets') && $GLOBALS['SITE_DB']->table_exists('tickets')) {
+        $name = trim(strval(get_option('ticket_forum_name', true)));
+        if ($name !== '') {
+            $where = ctype_digit($name) ? array('id' => intval($name)) : array('f_name' => $name);
+            $forums = $db->query_select('f_forums', array('id'), $where, '', 2);
+            if (count($forums) === 1) {
+                $ticket_forum = intval($forums[0]['id']);
             }
         }
     }
+
+    $topics = array();
+    $posts = array();
+    foreach ($rows as $row) {
+        $after = intval($row['id']);
+        if ($row['p_time'] <= $cutoff) {
+            $posts[] = $after;
+            $topics[] = intval($row['p_topic_id']);
+        }
+    }
+
+    $tickets = 0;
+    $private = 0;
+    if (!empty($posts)) {
+        $mapped = array();
+        if ($ticket_forum !== null) {
+            $sql = 'SELECT DISTINCT topic_id FROM ' . get_table_prefix() . 'tickets WHERE forum_id=' . strval($ticket_forum) . ' AND topic_id IN (' . implode(',', $topics) . ')';
+            foreach ($GLOBALS['SITE_DB']->query($sql, 100) as $ticket) {
+                $mapped[$ticket['topic_id']] = true;
+            }
+        }
+
+        $pattern = " LIKE '%[self!_destruct]%[/self!_destruct]%' ESCAPE '!'";
+        $match = multi_lang_content()
+            ? 'EXISTS (SELECT 1 FROM ' . $prefix . 'translate tr WHERE tr.id=p.p_post AND LOWER(tr.text_original)' . $pattern . ')'
+            : 'LOWER(p.p_post)' . $pattern;
+        $sql = 'SELECT p.p_topic_id,t.t_forum_id,t.t_pt_from,t.t_pt_to FROM ' . $prefix . 'f_posts p JOIN ' . $prefix . 'f_topics t ON t.id=p.p_topic_id'
+            . ' WHERE p.id IN (' . implode(',', $posts) . ') AND p.p_time<=' . strval($cutoff) . ' AND ' . $match;
+        foreach ($db->query($sql, 100) as $post) {
+            if (($post['t_forum_id'] === null) && ($post['t_pt_from'] !== null) && ($post['t_pt_to'] !== null)) {
+                $private++;
+            } elseif (isset($mapped[$post['p_topic_id']]) && ($post['t_forum_id'] !== null) && (intval($post['t_forum_id']) === $ticket_forum)) {
+                $tickets++;
+            }
+        }
+    }
+
+    echo "Read-only self_destruct review. No changes made.\n";
+    echo 'Minimum post age in days = ' . strval($days) . "\n";
+    echo 'Posts examined in batch = ' . strval(count($rows)) . "\n";
+    echo 'Tagged posts in mapped root tickets = ' . (($ticket_forum === null) ? 'unavailable' : strval($tickets)) . "\n";
+    echo 'Tagged private-topic posts = ' . strval($private) . "\n";
+    echo $more ? 'Continue with ?after=' . strval($after) . "\n" : "End of report.\n";
 }
 
 function _password_censor($text, $scan_type = 1, $explicit_only = false)
