@@ -37,6 +37,12 @@ def stage(archive, output):
                 marker = b"</head>"
                 if data.count(marker) != 1:
                     raise ValueError("Unexpected viewer markup")
+                # Keep document redirects under the same origin policy as the wrapper.
+                policy = b"connect-src * blob: data:;"
+                if data.count(policy) != 1:
+                    raise ValueError("Unexpected viewer connection policy")
+                data = data.replace(policy, b"connect-src 'self' blob: data:;")
+                data = data.replace(marker, b'<meta name="referrer" content="no-referrer">\n' + marker)
                 data = data.replace(marker, b'<link rel="stylesheet" href="composr.css">\n</head>')
             write(versioned / item.filename, data)
     write(versioned / "web/composr.css", (HERE / "composr.css").read_bytes())

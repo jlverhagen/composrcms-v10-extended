@@ -32,7 +32,16 @@
         options.set("disablePreferences", true);
         options.set("enableScripting", false);
         options.set("enableXfa", false);
-        main.hidden = true;
+        const app = frame.contentWindow.PDFViewerApplication;
+        const unavailable = ({ message } = {}) => {
+            frame.remove();
+            main.replaceChildren(message || "PDF preview unavailable.", " ", link);
+            main.hidden = false;
+        };
+        app.initializedPromise.then(() => {
+            app.eventBus.on("documenterror", unavailable);
+            main.hidden = true;
+        }).catch(() => unavailable());
     });
     frame.src = viewer.href;
     document.body.append(frame);

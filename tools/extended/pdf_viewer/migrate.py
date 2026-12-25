@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline, opt-in rehearsal for the two reviewed PDF viewer archives only."""
+"""Offline, opt-in rehearsal for reviewed PDF viewer archives only."""
 import argparse
 import fcntl
 import hashlib
@@ -13,10 +13,11 @@ import tarfile
 from check_transition import installed, inventory
 from check_ownership import audit, read_owners
 
-ARCHIVES = (
+LEGACY, PREVIOUS = (
     "0e0427817c36cdab0db111b450f2973dc467d9017b9ec5b85f6c610882688120",
     "cbc65d224ee147f8f8888e100d99f6d57e4d50c511358f74cd9afcc51c4f6972",
 )
+CURRENT = "2e363d74fd232016169b28d8b57724786172567ca9f83271e527a21dc530dd29"
 
 
 def require(condition, reason):
@@ -57,12 +58,15 @@ class Migration:
         require(args.table.endswith("addons_files"), "Expected addons_files table")
         self.table = args.table
         self.plan = self.vault / "plan.json"
-        for path, expected in zip((args.old, args.new), ARCHIVES):
-            require(sha(path.read_bytes()) == expected, "Unreviewed TAR: " + str(path))
+        candidate = sha(args.new.read_bytes())
+        require(sha(args.old.read_bytes()) == LEGACY, "Unreviewed legacy TAR")
+        # Existing recovery plans retain their original digest binding.
+        require(candidate == CURRENT or (args.action != "plan" and candidate == PREVIOUS),
+                "Unreviewed candidate for this operation")
         self.old, self.new = inventory(args.old), inventory(args.new)
         self.retired = sorted(self.old.keys() - self.new.keys())
         require(len(self.retired) == 400 and len(self.new) == 419, "Unexpected inventory")
-        self.identity = dict(version=1, archives=list(ARCHIVES), site=str(self.site),
+        self.identity = dict(version=1, archives=[LEGACY, candidate], site=str(self.site),
                              vault=str(self.vault), database=args.database, table=self.table,
                              socket=str(args.socket.resolve()), datadir=self.sql("SELECT @@datadir"))
 
