@@ -29,7 +29,21 @@ foreach(array('', 'a',str_repeat('x',117),str_repeat('x',118),str_repeat('x',240
 foreach(array(array(),array('x'),array(1=>'fixture-pass'),array(null,'fixture-pass'),array(array(),'fixture-pass'),array('x',array()),array('x',''))as $params){tc('malformed DECRYPT '.json_encode($params),function()use($params){reset_censor();ck((new Hook_symbol_DECRYPT())->run($params)==='','malformed symbol ignored');ck($GLOBALS['messages']===array(),'no decrypt attempt warnings');});}
 tc('startup POST scope and idempotence',function(){reset_censor();$_POST=array('post'=>'[encrypt]fixture[/encrypt]','ordinary'=>'password: Abc123!','array'=>array('[encrypt]x[/encrypt]'),123=>'[encrypt]numeric field[/encrypt]');$h=new Hook_startup_password_censor();$h->run(false,false,0);ck($_POST['ordinary']==='password: Abc123!'&&is_array($_POST['array']),'only scalar explicit tags processed');if($GLOBALS['mode']!=='disabled'){$once=$_POST;$h->run(true,true,0);ck($_POST===$once,'native already encrypted content stable');}});
 foreach(array('none','missing_db')as $gate){tc('external scan gate '.$gate,function()use($gate){reset_censor();if($gate==='none'){$GLOBALS['forum']='none';}else{unset($GLOBALS['FORUM_DB']);}password_censor(true,false);(new Hook_cron_password_censor())->run();ck($GLOBALS['saved']===array(),'no external cron cursor');ck(!isset($GLOBALS['FORUM_DB'])||$GLOBALS['FORUM_DB']->events===array(),'no external queries');});}
-foreach(array(false,true)as $auto){foreach(array(false,true)as $multi){tc('captured scan '.json_encode(array($auto,$multi)),function()use($auto,$multi){reset_censor();$GLOBALS['multilang']=$multi;$GLOBALS['translations'][50]='password: Abc123!';$GLOBALS['rows']=array(array('id'=>10,'p_post'=>$multi?50:'password: Abc123!'));password_censor($auto,false);$events=$GLOBALS['FORUM_DB']->events;ck(count($events)===($auto?2:1),'dry-run versus update');ck(strpos($events[0][0],'p_time<=')!==false&&strpos($events[0][0],'p_cache_forum_id=7')!==false,'retention and ticket filter captured');if($auto){ck(strpos($events[1][0],$multi?'UPDATE cms_translate':'UPDATE cms_f_posts')===0&&strpos($events[1][0],'(auto-censored)')!==false,'captured censored SQL branch');}});}}
-foreach(array(null,'0',(string)time())as $last){tc('cron schedule '.json_encode($last),function()use($last){reset_censor();$GLOBALS['last']=$last;(new Hook_cron_password_censor())->run();$due=$last===null||$last==='0';ck(isset($GLOBALS['saved']['last_password_censor_time'])===$due,'twelve-hour gate');ck(count($GLOBALS['FORUM_DB']->events)===($due?1:0),'scan only due');});}
+foreach (array(false, true) as $multi) {
+    foreach (array(null, '0', (string)time(), '2147483647') as $last) {
+        tc('review only ' . json_encode(array($multi, $last)), function () use ($multi, $last) {
+            reset_censor();
+            $GLOBALS['multilang'] = $multi;
+            $GLOBALS['last'] = $last;
+            (new Hook_cron_password_censor())->run();
+            password_censor(true, false, 0);
+            password_censor(true);
+            password_censor(false, false);
+            ck($GLOBALS['saved'] === array(), 'preserve scheduler state');
+            ck($GLOBALS['FORUM_DB']->events === array(), 'no forum scan or write');
+            ck($GLOBALS['SITE_DB']->events === array(), 'no site scan or write');
+        });
+    }
+}
 foreach(array('cns_new_pt','ticket_new_staff','ticket_reply','ticket_reply_staff','cns_topic','news')as $code){foreach(array(false,true)as $private){tc('captured notification '.$code.(int)$private,function()use($code,$private){reset_censor();$GLOBALS['private_topic']=$private;dispatch_notification($code,'10','fixture subject','password: Abc123!');ck(count($GLOBALS['notifications'])===1,'one captured dispatcher');$want=in_array($code,array('cns_new_pt','ticket_new_staff','ticket_reply','ticket_reply_staff'))||($code==='cns_topic'&&$private);ck($GLOBALS['notifications'][0][3]===($want?'password: (auto-censored)':'password: Abc123!'),'patched private/ticket body classification');});}}
 echo json_encode(array('php'=>PHP_VERSION,'checks'=>$checks,'cases'=>$cases,'failures'=>$failures,'crypto_mode'=>$mode,'limits'=>'Actual addon helpers/hooks/templates, actual Core encryption/override replacement and patched dispatch_notification function with captured dispatcher/DB/forum/config/language/POST services. Native OpenSSL uses owned ephemeral1024-bit legacy-format fixture keys and synthetic text only; this is not recommended key strength or crypto/security acceptance. No real posts/keys/mail/notifications/SQL/cron/site bootstrap/override-loader/Tempcode/JS/install/FPM/browser/retention/detection completeness acceptance.'))."\n";exit($failures?1:0);

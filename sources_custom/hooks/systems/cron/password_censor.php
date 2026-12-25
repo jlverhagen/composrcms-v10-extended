@@ -19,20 +19,10 @@
 class Hook_cron_password_censor
 {
     /**
-     * Run function for CRON hooks. Searches for tasks to perform.
+     * Compatibility hook for existing installations and cached hook lists.
      */
     public function run()
     {
-        if ((get_forum_type() != 'cns') || (!isset($GLOBALS['FORUM_DB']))) {
-            return;
-        }
-
-        $last = get_value('last_password_censor_time');
-        if ((is_null($last)) || (intval($last) < time() - 60 * 60 * 12)) {
-            set_value('last_password_censor_time', strval(time()));
-
-            require_code('password_censor');
-            password_censor(true, false);
-        }
+        // Manual review only. Leave the legacy scheduler timestamp untouched.
     }
 }

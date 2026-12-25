@@ -19,7 +19,7 @@
    $ck(_password_censor('password: Abc123!',$scan,true)==='password: Abc123!','explicit_only_'.$scan);++$cases;
   }
   require_code('notifications');$ck(function_exists('non_overridden__init__notifications'),'native_notifications_override_loaded_only');
-  require_code('hooks/systems/cron/password_censor');$ck(get_value('last_password_censor_time')==='2147483647','scheduler_paused_before');(new Hook_cron_password_censor())->run();$ck(get_value('last_password_censor_time')==='2147483647','native_cron_not_due_gate');++$cases;
+  require_code('hooks/systems/cron/password_censor');$ck(get_value('last_password_censor_time')==='2147483647','scheduler_paused_before');(new Hook_cron_password_censor())->run();$ck(get_value('last_password_censor_time')==='2147483647','native_cron_preserves_pause');++$cases;
   require_code('hooks/systems/symbols/DECRYPT');foreach(array(array(),array('owned'),array('owned',''),array(array(),'owned'),array('owned',array()))as$i=>$params){$ck((new Hook_symbol_DECRYPT())->run($params)==='','malformed_decrypt_'.$i);++$cases;}
   if($method==='POST'){
    $ck(!empty($GLOBALS['CSRF_TOKENS'])&&post_param_string('csrf_token','')!=='','native_csrf_enabled_token_present');
@@ -28,7 +28,7 @@
    $ck(($_POST['w15_array']??null)===array('[encrypt]owned array[/encrypt]'),'native_startup_array_unchanged');
    $ck(($_REQUEST['w15_encrypt']??null)==='[encrypt]owned synthetic marker[/encrypt]','native_request_keeps_original');++$cases;
   }else{$ck($method==='GET'&&!isset($_POST['w15_encrypt']),'ordinary_get_no_post');}
-  require_code('comcode');$render=comcode_to_tempcode('[self_destruct]owned visible marker[/self_destruct]')->evaluate();$ck(strpos($render,'owned visible marker')!==false&&strpos($render,'30 days')!==false,'native_self_destruct_comcode');++$cases;
+  require_code('comcode');$render=comcode_to_tempcode('[self_destruct]owned visible marker[/self_destruct]')->evaluate();$ck(strpos($render,'owned visible marker')!==false&&strpos($render,'does not expire automatically')!==false,'native_self_destruct_comcode');++$cases;
   $encrypted=comcode_to_tempcode('[encrypt]owned-opaque-fixture[/encrypt]')->evaluate();$ck(strpos($encrypted,'Encrypted text')!==false&&strpos($encrypted,'decrypt_data')!==false,'native_encrypt_comcode_idle');++$cases;
   $GLOBALS['W15_NUSEARCH_HELPER_PHASE']='accept';$p=require '/home/composr/w15-newsletter-multipart-reconcile-v2-live-20261212/preservation.php';$ck(!in_array(false,$p['checks'],true),'full76_after');$r['checks']=$checks;$r['cases']=$cases;
  }catch(Throwable$e){$r+=array('error'=>get_class($e),'message'=>$e->getMessage(),'checks'=>$checks,'cases'=>$cases);}

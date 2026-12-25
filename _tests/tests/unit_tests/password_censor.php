@@ -18,7 +18,7 @@
  */
 class password_censor_test_set extends cms_test_case
 {
-    public function testCensorWorks()
+    public function testAutomaticCensorPreservesPosts()
     {
         require_code('cns_topics');
         require_code('cns_posts');
@@ -49,6 +49,6 @@ class password_censor_test_set extends cms_test_case
 
         $text = get_translated_text($GLOBALS['FORUM_DB']->query_select_value('f_posts', 'p_post', array('id' => $post_id)), $GLOBALS['FORUM_DB']);
 
-        $this->assertTrue(strpos($text, $test_password) === false);
+        $this->assertTrue($text === 'Password: ' . $test_password);
     }
 }
