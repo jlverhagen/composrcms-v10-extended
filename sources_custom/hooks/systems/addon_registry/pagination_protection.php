@@ -86,7 +86,7 @@ class Hook_addon_registry_pagination_protection
      */
     public function get_description()
     {
-        return 'Apply a maximum pagination value of 100, preventing people manipulating URLs to get out more data than the interface normally allows.';
+        return 'Cap numeric GET fields containing lowercase max at 100 by default. Optional page-specific limits are available for selected pagination fields. This does not control access to records.';
     }
 
     /**
