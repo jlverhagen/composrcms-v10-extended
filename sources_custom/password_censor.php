@@ -57,7 +57,6 @@ function password_censor($auto = false, $display = true, $days_ago = 30)
             if ($auto) {
                 $GLOBALS['FORUM_DB']->query($update_query, null, null, false, true);
             }
-
         }
     }
 }
