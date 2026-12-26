@@ -20,7 +20,13 @@ function generate_resource_fs_moniker(...$args) { $GLOBALS['effects']['monikers'
 function notify_sitemap_node_add(...$args) { $GLOBALS['effects']['sitemap'][] = $args; }
 function get_member() { throw new RuntimeException('Purrrr must explicitly supply its guest submitter'); }
 class ForumFixture { public function get_guest_id() { return 13; } }
+function get_custom_file_base() { return $GLOBALS['root']; }
+function db_encode_like($value) { return addcslashes($value, '_%'); }
 class DatabaseFixture {
+    public function query_select($table, $fields, $filters, $where) {
+        ck($table === 'iotd' && $fields === array('url', 'thumb_url') && strpos($where, 'thumb_url LIKE') !== false, 'check either image path');
+        return $this->rows;
+    }
     public $rows = array();
     public function query_insert($table, $map, $return_id = false) { ck($table === 'iotd' && $return_id === true, 'only captured IOTD insert'); $this->rows[] = $map; return count($this->rows); }
 }
@@ -68,7 +74,7 @@ foreach (array(false, true) as $commandr) { foreach (array(false, true) as $inst
         ck($GLOBALS['effects']['sitemap'][$index] === array('_SEARCH:iotds:view:' . ($index + 1), null, null, SITEMAP_IMPORTANCE_LOW, 'never', false), 'sitemap mapping');
     }
     ck(count(array_unique($urls)) === 40, 'unique seed originals');
-    ck($current === 3, 'preserved existing three current flags; policy deferred #196');
+    ck($current === 0, 'no current seed');
     ck(count($GLOBALS['effects']['monikers']) === ($commandr && !$installer && !$mass ? 40 : 0), 'Core Commandr context gate');
     $seed_current_counts[] = $current;
 } } }
@@ -76,6 +82,16 @@ reset_fixture(); $r->add_iotds('fixture.jpg', 'thumb.jpg', 'Title', 'Caption', '
 ck($row['url'] === 'fixture.jpg' && $row['thumb_url'] === 'thumb.jpg' && $row['i_title'] === 'Title' && $row['caption'] === 'Caption' && $row['notes'] === 'notes', 'actual wrapper argument order');
 ck($row['allow_rating'] === 1 && $row['allow_comments'] === 2 && $row['allow_trackbacks'] === 1 && $row['is_current'] === 0 && $row['submitter'] === 13, 'wrapper flags');
 reset_fixture(); $r->add_iotds(); ck(count($GLOBALS['SITE_DB']->rows) === 1 && $GLOBALS['SITE_DB']->rows[0]['url'] === '', 'legacy default helper call shape');
-reset_fixture(); $r->install(); $first = $GLOBALS['SITE_DB']->rows; $r->install(); ck(count($GLOBALS['SITE_DB']->rows) === 80, 'repeated fresh seed behavior preserved, not idempotency acceptance');
+reset_fixture(); $r->install(); $first = $GLOBALS['SITE_DB']->rows; $r->install(); ck($GLOBALS['SITE_DB']->rows === $first, 'repeat install leaves every row intact');
+$GLOBALS['SITE_DB']->rows[0]['is_current'] = 1;
+$GLOBALS['SITE_DB']->rows[0]['caption'] = 'Local caption';
+$GLOBALS['SITE_DB']->rows[0]['url'] = 'uploads/local.jpg';
+$GLOBALS['SITE_DB']->rows[1]['thumb_url'] = 'uploads/local-thumb.jpg';
+$edited = $GLOBALS['SITE_DB']->rows;
+$r->install();
+ck($GLOBALS['SITE_DB']->rows === $edited, 'either retained path protects edits and current selection');
+array_pop($GLOBALS['SITE_DB']->rows);
+$r->install();
+ck(count($GLOBALS['SITE_DB']->rows) === 40 && array_slice($GLOBALS['SITE_DB']->rows, 0, 39) === array_slice($edited, 0, 39), 'resume after an interrupted install');
 $snapshot = array($GLOBALS['SITE_DB']->rows, $GLOBALS['effects']); $r->uninstall(); ck($snapshot === array($GLOBALS['SITE_DB']->rows, $GLOBALS['effects']), 'empty uninstall preserves rows/effects');
-echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'native_image_headers' => count($images), 'images' => $images, 'seed_rows_per_install' => 40, 'seed_current_flags' => 3, 'repeat_fresh_seed_rows' => 80, 'uninstall' => 'no captured DB/effect change', 'diagnostics' => array(), 'limits' => 'Actual unchanged addon registry/install/wrapper and actual Core add_iotd with captured DB/translation/double-submit/log/sitemap/Commandr/forum/dependency services. Native PHP file/image-header/hash/time checks only. No real SQL/language storage/deduplication/resource FS/sitemap/CMS addon install/uninstall/file deletion/loader/FPM/browser/display/security or image-rights acceptance. Seed lifecycle/current flags/provenance remain #196.')) . "\n";
+echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'cases' => $cases, 'native_image_headers' => count($images), 'images' => $images, 'seed_rows_per_install' => 40, 'seed_current_flags' => 0, 'repeat_fresh_seed_rows' => 40, 'uninstall' => 'no captured DB/effect change', 'diagnostics' => array(), 'limits' => 'Actual addon registry/install/wrapper and actual Core add_iotd with captured DB/translation/double-submit/log/sitemap/Commandr/forum/dependency services. Native PHP file/image-header/hash/time checks only. No real SQL/language storage/deduplication/resource FS/sitemap/CMS addon install/uninstall/file deletion/loader/FPM/browser/display/security or image-rights acceptance. See #196 for installed evidence and provenance limitations.')) . "\n";
