@@ -141,6 +141,11 @@ function assign_referral_awards($referee, $trigger, $event_id = null)
 function referral_claim_event($scheme_name, $referee, $trigger, $event_id, $single)
 {
     $db = $GLOBALS['SITE_DB'];
+    // Direct calls and database-backed hooks can represent the same ID
+    // as an integer or a decimal string. Both must compete for one claim.
+    $referee = intval($referee);
+    $scheme_name = strval($scheme_name);
+    $event_id = ($event_id === null) ? null : strval($event_id);
     $identity = $single ? array('single', $scheme_name, $referee) : array('event', $scheme_name, $referee, $trigger, $event_id);
     $key = array('r_key' => hash('sha256', serialize($identity)));
     if ($db->query_select_value_if_there('referral_events', 'r_owner', $key) !== null) {
