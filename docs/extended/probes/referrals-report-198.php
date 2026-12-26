@@ -175,4 +175,7 @@ expect198($observed, array(array(1, 1, false), array(2, 1, true), array(3, 1, tr
 expect198($s->query('SELECT COUNT(*) FROM test_referral_events WHERE r_done=1')->fetchColumn(), 3);
 expect198(is_array(referral_claim_event('single', 11, 'misc_purchase', 'order:3', false)), true);
 expect198(referral_claim_event('single', 11, 'misc_purchase', 'order:3', false), null);
+expect198(referral_claim_event('single', '11', 'misc_purchase', 'order:3', false), null);
+expect198(is_array(referral_claim_event('single', 11, 'other', 123, false)), true);
+expect198(referral_claim_event('single', 11, 'other', '123', false), null);
 echo PHP_VERSION . ' PASS ' . $checks . " checks\n";
