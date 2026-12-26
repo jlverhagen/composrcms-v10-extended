@@ -526,7 +526,7 @@ function referral_report_page($member_id, $scheme_name, $start, $max)
             }
         }
         foreach ($invites as $ref) {
-            $events = ($ref['qualified'] == 1) ? ($actions[$ref['inviter_id']][$ref['referee_id']] ?? array()) : array();
+            $events = (($ref['qualified'] == 1) && ($ref['referee_id'] !== null)) ? ($actions[$ref['inviter_id']][$ref['referee_id']] ?? array()) : array();
             $ref['qualified'] = (count($events) == 0) ? 0 : 1;
             $length = count($events) + 1; // Actions followed by the invitation itself
             $first = max(0, $start - $total);
