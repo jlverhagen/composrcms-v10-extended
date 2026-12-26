@@ -1,0 +1,14 @@
+--- a/sources/upgrade.php
++++ b/sources/upgrade.php
+@@ -142,6 +142,11 @@
+     $parts = explode("'" . $current . "'", file_get_contents($base . '/' . $version_path));
+     if (count($parts) !== 2 || !preg_match('#\A' . preg_quote($parts[0], '#') . "'([^']+)'" . preg_quote($parts[1], '#') . '\z#', $version['data'], $matches)) {
+         return false;
++    }
++    // One transition only. All normal archive, ownership and API checks above still apply.
++    if ($current === '2026.12.1-alpha.43' && $matches[1] === '2026.12.1-alpha.44') {
++        $policy = tar_get_file($archive, 'sources/addon_install_policy.php');
++        return hash('sha256', $policy['data']) === 'ed7286e694bbfa3e3cfbfb0c3e7ec334edff34cb6288f9247e2f4cfc6aff393d';
+     }
+     return preg_match($format, $matches[1]) && in_array($matches[1], ExtendedAddonPolicy::CORE_VERSIONS, true)
+         && version_compare($matches[1], $current, '>=');
