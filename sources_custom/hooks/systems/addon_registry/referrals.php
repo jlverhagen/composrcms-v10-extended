@@ -36,7 +36,7 @@ class Hook_addon_registry_referrals
      */
     public function get_version()
     {
-        return cms_version_number();
+        return 10.01;
     }
 
     /**
@@ -166,6 +166,7 @@ Allows people to specify who referred them when they join your site or other con
      */
     public function uninstall()
     {
+        $GLOBALS['SITE_DB']->drop_table_if_exists('referral_events');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referrer_override');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referees_qualified_for');
     }
@@ -177,6 +178,17 @@ Allows people to specify who referred them when they join your site or other con
      */
     public function install($upgrade_from = null)
     {
+        if (!$GLOBALS['SITE_DB']->table_exists('referral_events')) {
+            $GLOBALS['SITE_DB']->create_table('referral_events', array(
+                'r_key' => '*ID_TEXT',
+                'r_owner' => 'ID_TEXT',
+                'r_scheme' => 'ID_TEXT',
+                'r_referee' => 'MEMBER',
+                'r_trigger' => 'ID_TEXT',
+                'r_time' => 'TIME',
+                'r_done' => 'BINARY',
+            ));
+        }
         if (is_null($upgrade_from)) {
             $GLOBALS['SITE_DB']->create_table('referrer_override', array(
                 'o_referrer' => '*MEMBER',
