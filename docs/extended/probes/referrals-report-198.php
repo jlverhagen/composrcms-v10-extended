@@ -1,0 +1,120 @@
+<?php
+// CLI only. Use two independent in-memory SQLite databases, never a CMS configuration.
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+error_reporting(E_ALL);
+set_error_handler(function ($level, $message) { throw new ErrorException($message, 0, $level); });
+if (!function_exists('referral_report_page')) {
+    require dirname(__DIR__, 3) . '/sources_custom/referrals.php';
+}
+
+class ReferralProbeDb
+{
+    public $db;
+
+    public function __construct()
+    {
+        $this->db = new PDO('sqlite::memory:');
+    }
+
+    public function get_table_prefix()
+    {
+        return 'test_';
+    }
+
+    public function query($sql, $max, $start)
+    {
+        return $this->db->query($sql . ' LIMIT ' . $max . ' OFFSET ' . $start)->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function query_select($table, $fields, $where, $end = '')
+    {
+        $sql = 'SELECT ' . implode(',', $fields) . ' FROM test_' . $table . ' WHERE 1=1';
+        foreach ($where as $key => $value) {
+            $sql .= ' AND ' . $key . '=?';
+        }
+        $stmt = $this->db->prepare($sql . $end);
+        $stmt->execute(array_values($where));
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function query_select_value($table, $field, $where)
+    {
+        return $this->query_select($table, array($field), $where)[0][$field];
+    }
+
+    public function query_select_value_if_there($table, $field, $where)
+    {
+        return $this->query_select($table, array($field), $where)[0][$field] ?? null;
+    }
+}
+
+function db_string_not_equal_to($field, $value)
+{
+    return $field . " <> ''";
+}
+
+function expect198($actual, $expected)
+{
+    if ($actual !== $expected) {
+        throw new RuntimeException(var_export(array($actual, $expected), true));
+    }
+    $GLOBALS['checks']++;
+}
+
+$checks = 0;
+$FORUM_DRIVER = new class {
+    public function get_guest_id() { return 1; }
+};
+$FORUM_DB = new ReferralProbeDb();
+$SITE_DB = new ReferralProbeDb();
+$f = $FORUM_DB->db;
+$s = $SITE_DB->db;
+$f->exec("CREATE TABLE test_f_members (id INTEGER PRIMARY KEY, m_username TEXT, m_email_address TEXT);
+    CREATE TABLE test_f_invites (i_inviter INTEGER, i_email_address TEXT, i_time INTEGER, i_taken INTEGER);
+    INSERT INTO test_f_members VALUES (2,'A','a'),(3,'B','b'),(4,'C','c'),(5,'D','d'),(6,'E','d');
+    INSERT INTO test_f_invites VALUES (2,'c',30,1),(3,'c',30,1),(2,'c',31,0),(2,'missing',20,0),(2,'d',10,1),(1,'c',60,1)");
+$s->exec("CREATE TABLE test_referees_qualified_for (id INTEGER PRIMARY KEY, q_referrer INTEGER, q_referee INTEGER, q_scheme_name TEXT, q_action TEXT, q_time INTEGER);
+    CREATE TABLE test_referrer_override (o_referrer INTEGER, o_scheme_name TEXT, o_referrals_dif INTEGER);
+    INSERT INTO test_referees_qualified_for VALUES (1,2,4,'x','join',40),(2,2,4,'x','second',40),(3,3,4,'x','other',50),(4,2,4,'y','wrong',60),(5,3,2,'x','incoming',70);
+    INSERT INTO test_referrer_override VALUES (2,'x',3),(3,'x',-2)");
+expect198(get_referral_scheme_stats_for(2, 'x', true), array(2, 3));
+expect198(get_referral_scheme_stats_for(2, 'x'), array(5, 3));
+expect198(get_referral_scheme_stats_for(3, 'x'), array(0, 1));
+expect198(get_referral_scheme_stats_for(2, 'y'), array(1, 3));
+
+function report198($member, $start, $max, $total)
+{
+    list($page, $count, $dif) = referral_report_page($member, 'x', $start, $max);
+    expect198($count, $total);
+    $out = array();
+    foreach ($page as $row) {
+        foreach ($row['events'] as $event) {
+            $out[] = $event['q_action'];
+        }
+        if ($row['show_invite']) {
+            $out[] = $row['inviter_id'] . '-' . $row['referee_email'] . '-' . ($row['referee_id'] ?? '?') . '-' . $row['qualified'];
+        }
+    }
+    if ($dif !== null) {
+        $out = array_merge($out, ($dif < 0) ? array($dif) : array_fill(0, $dif, '+'));
+    }
+    return $out;
+}
+$expected = array('second', 'join', '2-c-4-1', '2-missing-?-0', '2-d-?-0', '+', '+', '+');
+foreach (array(1, 2, 3, 5, 8, 10) as $size) {
+    for ($start = 0; $start <= 9; $start++) {
+        expect198(report198(2, $start, $size, 8), array_slice($expected, $start, $size));
+    }
+}
+expect198(report198(3, 0, 10, 3), array('other', '3-c-4-1', -2));
+expect198(report198(null, 0, 10, 7), array('second', 'join', '2-c-4-1', 'other', '3-c-4-1', '2-missing-?-0', '2-d-?-0'));
+expect198(report198(9, 0, 2, 0), array());
+for ($i = 1; $i <= 205; $i++) {
+    $f->exec("INSERT INTO test_f_invites VALUES (9,'new$i',$i,0)");
+}
+expect198(report198(9, 199, 3, 205), array('9-new6-?-0', '9-new5-?-0', '9-new4-?-0'));
+$s->exec("UPDATE test_referrer_override SET o_referrals_dif=1000000 WHERE o_referrer=2");
+expect198(report198(2, 1000004, 20, 1000005), array('+'));
+echo PHP_VERSION . ' PASS ' . $checks . " checks\n";
