@@ -88,7 +88,7 @@ class Hook_addon_registry_purrrr
      */
     public function get_description()
     {
-        return 'Add up to 40 LOLCAT image pairs as unselected Images of the Day. Review captions and reuse permissions before choosing an image. Removing Purrrr retains gallery entries and their media.';
+        return 'Add up to 40 LOLCAT image pairs as unselected Images of the Day. Unused images may appear in the archive. Review captions and reuse permissions before installing. Removing Purrrr retains gallery entries and their media.';
     }
 
     /**
