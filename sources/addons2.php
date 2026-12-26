@@ -915,7 +915,22 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
                 warn_exit(do_lang_tempcode('ADDON_MANAGED_REVIEW'));
             }
         } else {
-            tar_extract_to_folder($tar, '', true, $files, true);
+            $extract_files = $files;
+            if ($addon === 'purrrr') {
+                // Reinstall must not replace retained or locally edited gallery media.
+                $extract_files = array();
+                foreach ($directory as $entry) {
+                    $path = $entry['path'];
+                    if (($files !== null) && !in_array($path, $files, true)) {
+                        continue;
+                    }
+                    if (purrrr_gallery_file($path) && file_exists(get_custom_file_base() . '/' . $path)) {
+                        continue;
+                    }
+                    $extract_files[] = $path;
+                }
+            }
+            tar_extract_to_folder($tar, '', true, $extract_files, true);
         }
     }
 
@@ -1102,6 +1117,15 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
 }
 
 /**
+ * Purrrr images become site content. Old packages have no ownership
+ * records for individual gallery rows, edits or other references.
+ */
+function purrrr_gallery_file($path)
+{
+    return preg_match('#^data_custom/images/lolcats/(thumbs/)?(index\\.html|[^/]+\\.jpg)$#D', $path) === 1;
+}
+
+/**
  * Limit ordinary custom addon removal and its backup to owned registry paths.
  * Leave bundled, managed and legacy unregistered addons on their existing paths.
  *
@@ -1153,6 +1177,9 @@ function uninstall_addon($addon, $clear_caches = true)
     $last = array();
     $zones_gone = array();
     foreach ($addon_info['files'] as $filename) {
+        if (($addon === 'purrrr') && purrrr_gallery_file($filename)) {
+            continue;
+        }
         if (file_exists(get_file_base() . '/' . $filename)) {
             $test = $GLOBALS['SITE_DB']->query_select_value('addons_files', 'COUNT(*)', array('filename' => $filename));
             if ($test == 0) { // uninstall_addon_soft already removed this addon's ownership
@@ -1597,6 +1624,9 @@ function inform_about_addon_uninstall($addon, $also_uninstalling = null, $addon_
         $loopable = explode("\n", $addon_info['files']);
     }
     foreach ($loopable as $i => $filename) {
+        if (($addon === 'purrrr') && purrrr_gallery_file($filename)) {
+            continue;
+        }
         $files->attach(do_template('ADDON_INSTALL_FILES', array('_GUID' => '235d09a3cc041cea03f5421f639e8edf', 'I' => strval($i), 'DISABLED' => true, 'PATH' => make_string_tempcode($filename))));
     }
 
