@@ -18,15 +18,19 @@ class ReferralProbeDb
         $this->db = new PDO('sqlite::memory:');
     }
 
-    public function query_insert($table, $row)
+    public function query_insert($table, $row, $ret = false, $fail_ok = false)
     {
         $columns = implode(',', array_keys($row));
         $marks = implode(',', array_fill(0, count($row), '?'));
         $this->db->prepare("INSERT INTO test_$table ($columns) VALUES ($marks)")->execute(array_values($row));
     }
 
-    public function query_update($table, $set, $where, $end, $limit)
+    public function query_update($table, $set, $where, $end = '', $limit = null)
     {
+        if ($table === 'referral_events') {
+            $this->db->prepare("UPDATE test_referral_events SET r_done=1 WHERE r_key=? AND r_owner=?")->execute(array_values($where));
+            return;
+        }
         expect198(array($table, $set, $where, $end, $limit), array('f_invites', array('i_taken' => 1), array('i_email_address' => 'single'), '', 1));
         $this->db->exec("UPDATE test_f_invites SET i_taken=1 WHERE i_email_address='single'");
     }
@@ -150,11 +154,25 @@ $s->exec('ALTER TABLE test_referrer_override ADD o_is_qualified INTEGER');
 $s->exec("INSERT INTO test_referrer_override VALUES (10,'single',0,0)");
 $f->exec("INSERT INTO test_f_invites VALUES (10,'single',100,0)");
 $scheme = array('name' => 'single', 'referral_trigger__join' => '1', 'notify_staff_if_non_qualified' => '0');
+$s->exec('CREATE TABLE test_referral_events (r_key TEXT PRIMARY KEY, r_owner TEXT, r_scheme TEXT, r_referee INTEGER, r_trigger TEXT, r_time INTEGER, r_done INTEGER)');
 $observed = array();
 foreach (array(false, true) as $already) {
     list($credits, $invites) = get_referral_scheme_stats_for(10, 'single');
     _assign_referral_awards('join', 'single', $scheme, 11, 'Recipient', 'Recipient', 'single', $already, 10, 'Sender', 'Sender', 'sender', $credits, $invites);
     expect198(get_referral_scheme_stats_for(10, 'single'), array(1, 1));
 }
-expect198($observed, array(array(1, 1, false), array(1, 1, true)));
+expect198($observed, array(array(1, 1, false)));
+// A stale pre-read and a second delivery must both lose to the existing claim.
+expect198(referral_claim_event('single', 11, 'join', null, true), null);
+$scheme['one_trigger_per_referee'] = '0';
+$scheme['referral_trigger__misc_purchase'] = '1';
+foreach (array('order:1', 'order:1', 'order:2') as $event) {
+    list($credits, $invites) = get_referral_scheme_stats_for(10, 'single');
+    _assign_referral_awards('misc_purchase', 'single', $scheme, 11, 'Recipient', 'Recipient', 'single', true, 10, 'Sender', 'Sender', 'sender', $credits, $invites, $event);
+}
+expect198(get_referral_scheme_stats_for(10, 'single'), array(3, 1));
+expect198($observed, array(array(1, 1, false), array(2, 1, true), array(3, 1, true)));
+expect198($s->query('SELECT COUNT(*) FROM test_referral_events WHERE r_done=1')->fetchColumn(), 3);
+expect198(is_array(referral_claim_event('single', 11, 'misc_purchase', 'order:3', false)), true);
+expect198(referral_claim_event('single', 11, 'misc_purchase', 'order:3', false), null);
 echo PHP_VERSION . ' PASS ' . $checks . " checks\n";
