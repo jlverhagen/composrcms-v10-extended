@@ -18,6 +18,19 @@ class ReferralProbeDb
         $this->db = new PDO('sqlite::memory:');
     }
 
+    public function query_insert($table, $row)
+    {
+        $columns = implode(',', array_keys($row));
+        $marks = implode(',', array_fill(0, count($row), '?'));
+        $this->db->prepare("INSERT INTO test_$table ($columns) VALUES ($marks)")->execute(array_values($row));
+    }
+
+    public function query_update($table, $set, $where, $end, $limit)
+    {
+        expect198(array($table, $set, $where, $end, $limit), array('f_invites', array('i_taken' => 1), array('i_email_address' => 'single'), '', 1));
+        $this->db->exec("UPDATE test_f_invites SET i_taken=1 WHERE i_email_address='single'");
+    }
+
     public function get_table_prefix()
     {
         return 'test_';
@@ -117,4 +130,31 @@ for ($i = 1; $i <= 205; $i++) {
 expect198(report198(9, 199, 3, 205), array('9-new6-?-0', '9-new5-?-0', '9-new4-?-0'));
 $s->exec("UPDATE test_referrer_override SET o_referrals_dif=1000000 WHERE o_referrer=2");
 expect198(report198(2, 1000004, 20, 1000005), array('+'));
+// Exercise the real trigger twice, with a recording hook and no mail delivery.
+function find_script($name) { return $name; }
+function is_guest($id) { return false; }
+function find_all_hooks($type, $name) { return array('record' => true); }
+function require_code($name) {}
+function object_factory($name, $strict)
+{
+    return new class {
+        public function fire_referral(...$args)
+        {
+            $GLOBALS['observed'][] = array_slice($args, 5);
+        }
+    };
+}
+
+$s->exec('ALTER TABLE test_referees_qualified_for ADD q_email_address TEXT');
+$s->exec('ALTER TABLE test_referrer_override ADD o_is_qualified INTEGER');
+$s->exec("INSERT INTO test_referrer_override VALUES (10,'single',0,0)");
+$f->exec("INSERT INTO test_f_invites VALUES (10,'single',100,0)");
+$scheme = array('name' => 'single', 'referral_trigger__join' => '1', 'notify_staff_if_non_qualified' => '0');
+$observed = array();
+foreach (array(false, true) as $already) {
+    list($credits, $invites) = get_referral_scheme_stats_for(10, 'single');
+    _assign_referral_awards('join', 'single', $scheme, 11, 'Recipient', 'Recipient', 'single', $already, 10, 'Sender', 'Sender', 'sender', $credits, $invites);
+    expect198(get_referral_scheme_stats_for(10, 'single'), array(1, 1));
+}
+expect198($observed, array(array(1, 1, false), array(1, 1, true)));
 echo PHP_VERSION . ' PASS ' . $checks . " checks\n";
