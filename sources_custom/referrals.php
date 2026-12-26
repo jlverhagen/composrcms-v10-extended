@@ -44,7 +44,7 @@ function get_referral_schemes()
 function get_referral_scheme_stats_for($referrer, $scheme_name, $raw = false)
 {
     $num_total_by_referrer = count($GLOBALS['FORUM_DB']->query_select('f_invites', array('DISTINCT i_email_address'), array('i_inviter' => $referrer)));
-    $num_total_qualified_by_referrer = $GLOBALS['SITE_DB']->query_select_value('referees_qualified_for', 'COUNT(*)', array('q_referee' => $referrer, 'q_scheme_name' => $scheme_name));
+    $num_total_qualified_by_referrer = $GLOBALS['SITE_DB']->query_select_value('referees_qualified_for', 'COUNT(*)', array('q_referrer' => $referrer, 'q_scheme_name' => $scheme_name));
 
     if (!$raw) {
         $dif = $GLOBALS['SITE_DB']->query_select_value_if_there('referrer_override', 'o_referrals_dif', array('o_referrer' => $referrer, 'o_scheme_name' => $scheme_name));
@@ -475,6 +475,80 @@ function referrer_is_qualified($scheme, $member_id)
     }
 }
 
+/**
+ * Page the expanded report, including individual actions and adjustments.
+ * Forum and site data may live on different connections. Read one batch
+ * at a time and keep only the requested slice, even for large adjustments.
+ */
+function referral_report_page($member_id, $scheme_name, $start, $max)
+{
+    $forum = $GLOBALS['FORUM_DB'];
+    $site = $GLOBALS['SITE_DB'];
+    $prefix = $forum->get_table_prefix();
+    $where = db_string_not_equal_to('i_email_address', '') . ' AND i_inviter<>' . strval($GLOBALS['FORUM_DRIVER']->get_guest_id());
+    if ($member_id !== null) {
+        $where .= ' AND i_inviter=' . strval($member_id);
+    }
+
+    // One invitation per inviter/address. Never choose an arbitrary member
+    // when the same address appears on several accounts.
+    $sql = 'SELECT i.invite_time AS time, i.i_inviter AS inviter_id, i.i_email_address AS referee_email, i.taken AS qualified,
+                   referrer.id AS referrer_id, referrer.m_username AS referrer, referrer.m_email_address AS referrer_email,
+                   referee.id AS referee_id, referee.m_username AS referee
+            FROM (SELECT i_inviter, i_email_address, MIN(i_time) AS invite_time, MAX(i_taken) AS taken
+                  FROM ' . $prefix . 'f_invites WHERE ' . $where . ' GROUP BY i_inviter, i_email_address) i
+            LEFT JOIN ' . $prefix . 'f_members referrer ON referrer.id=i.i_inviter
+            LEFT JOIN ' . $prefix . 'f_members referee ON referee.m_email_address=i.i_email_address
+                AND NOT EXISTS (SELECT 1 FROM ' . $prefix . 'f_members other_member
+                    WHERE other_member.m_email_address=i.i_email_address AND other_member.id<>referee.id)
+            ORDER BY i.invite_time DESC, i.i_inviter, i.i_email_address';
+
+    $page = array();
+    $total = 0;
+    $batch = 200;
+    for ($offset = 0; ; $offset += $batch) {
+        $invites = $forum->query($sql, $batch, $offset);
+        $ids = array();
+        foreach ($invites as $ref) {
+            if (($ref['qualified'] == 1) && ($ref['referee_id'] !== null)) {
+                $ids[$ref['referee_id']] = strval(intval($ref['referee_id']));
+            }
+        }
+        $actions = array();
+        if (count($ids) != 0) {
+            $filter = ' AND q_referee IN (' . implode(',', $ids) . ')';
+            if ($member_id !== null) {
+                $filter .= ' AND q_referrer=' . strval($member_id);
+            }
+            $rows = $site->query_select('referees_qualified_for', array('q_referrer', 'q_referee', 'q_time', 'q_action'), array('q_scheme_name' => $scheme_name), $filter . ' ORDER BY q_time DESC, id DESC');
+            foreach ($rows as $row) {
+                $actions[$row['q_referrer']][$row['q_referee']][] = $row;
+            }
+        }
+        foreach ($invites as $ref) {
+            $events = ($ref['qualified'] == 1) ? ($actions[$ref['inviter_id']][$ref['referee_id']] ?? array()) : array();
+            $ref['qualified'] = (count($events) == 0) ? 0 : 1;
+            $length = count($events) + 1; // Actions followed by the invitation itself
+            $first = max(0, $start - $total);
+            $end = min($length, $start - $total + $max);
+            if ($first < $end) {
+                $ref['events'] = array_slice($events, $first, $end - $first);
+                $ref['show_invite'] = ($end == $length);
+                $page[] = $ref;
+            }
+            $total += $length;
+        }
+        if (count($invites) < $batch) {
+            break;
+        }
+    }
+
+    $dif = ($member_id === null) ? 0 : intval($site->query_select_value_if_there('referrer_override', 'o_referrals_dif', array('o_referrer' => $member_id, 'o_scheme_name' => $scheme_name)));
+    $adjustments = ($dif < 0) ? 1 : $dif;
+    $visible = max(0, min($adjustments, $start - $total + $max) - max(0, $start - $total));
+    return array($page, $total + $adjustments, ($visible == 0) ? null : (($dif < 0) ? $dif : $visible));
+}
+
 function referrer_report_script($ret = false)
 {
     $scheme_name = get_param_string('scheme', 'standard_scheme');
@@ -502,33 +576,10 @@ function referrer_report_script($ret = false)
     require_lang('referrals');
     $csv = (get_param_integer('csv', 0) == 1);
 
-    $where = db_string_not_equal_to('i_email_address', '') . ' AND i_inviter<>' . strval($GLOBALS['FORUM_DRIVER']->get_guest_id());
-    if ($member_id !== null) {
-        $where .= ' AND referrer.id=' . strval($member_id);
-    }
-
-    $max = get_param_integer('max', $csv ? 10000 : 30);
-    $start = get_param_integer('start', 0);
-
-    $dif = $GLOBALS['SITE_DB']->query_select_value_if_there('referrer_override', 'o_referrals_dif', array('o_referrer' => $member_id, 'o_scheme_name' => $scheme_name));
-    if ($dif == 0) {
-        $dif = null;
-    }
-
-    // Show records
+    $max = max(1, get_param_integer('max', $csv ? 10000 : 30));
+    $start = max(0, get_param_integer('start', 0));
+    list($referrals, $max_rows, $dif) = referral_report_page($member_id, $scheme_name, $start, $max);
     $data = array();
-    $table = 'f_invites i LEFT JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members referrer ON referrer.id=i_inviter LEFT JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members referee ON referee.m_email_address=i_email_address';
-    $referrals = $GLOBALS['FORUM_DB']->query(
-        'SELECT i_time AS time,referrer.id AS referrer_id,referrer.m_username AS referrer,referrer.m_email_address AS referrer_email,referee.id AS referee_id,referee.m_username AS referee,i_email_address AS referee_email,i_taken AS qualified
-        FROM ' .
-        $GLOBALS['FORUM_DB']->get_table_prefix() . $table .
-        ' WHERE ' .
-        $where .
-        (can_arbitrary_groupby() ? ' GROUP BY i_email_address' : '') . ' ORDER BY i_time DESC',
-        $max,
-        $start
-    );
-    $max_rows = $GLOBALS['FORUM_DB']->query_select_value('referees_qualified_for', 'COUNT(*)', ($member_id !== null) ? array('q_referrer' => $member_id) : null) * 2;
     if ((count($referrals) == 0) && (is_null($dif))) {
         inform_exit(do_lang_tempcode('NO_ENTRIES'), true);
     }
@@ -552,13 +603,7 @@ function referrer_report_script($ret = false)
             }
         }
 
-        $qualifications = array();
-        if (($ref['qualified'] == 1) && (!is_null($ref['referee_id']))) { // Clarify, are they really qualified?
-            $qualifications = $GLOBALS['SITE_DB']->query_select('referees_qualified_for', array('q_time', 'q_action'), array('q_referee' => $ref['referee_id'], 'q_scheme_name' => $scheme_name));
-            if (count($qualifications) == 0) {
-                $ref['qualified'] = 0; // Not actually qualified for this scheme
-            }
-        }
+        $qualifications = $ref['events'];
 
         $deleted = false;
         if (is_null($ref['referee'])) {
@@ -595,7 +640,9 @@ function referrer_report_script($ret = false)
                 $data[] = $data_row_x;
             }
 
-            $data[] = $data_row;
+            if ($ref['show_invite']) {
+                $data[] = $data_row;
+            }
         }
     }
 
