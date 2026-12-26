@@ -2,7 +2,7 @@
 class Hook_addon_registry_member_xlsx_export
 {
     public function get_chmod_array($runtime = false) { return array(); }
-    public function get_version() { return 10.01; }
+    public function get_version() { return 10.02; }
     public function get_description() { return 'Export member IDs and usernames to XLSX'; }
     public function get_applicable_tutorials() { return array(); }
     public function get_dependencies() { return array(); }
