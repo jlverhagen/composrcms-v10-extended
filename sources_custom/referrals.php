@@ -56,7 +56,11 @@ function get_referral_scheme_stats_for($referrer, $scheme_name, $raw = false)
     return array($num_total_qualified_by_referrer, $num_total_by_referrer);
 }
 
-function assign_referral_awards($referee, $trigger)
+/**
+ * The caller supplies a stable, server-side event reference for repeatable
+ * purchases. A join has one identity per member, even in repeatable schemes.
+ */
+function assign_referral_awards($referee, $trigger, $event_id = null)
 {
     $ini_file = get_referral_schemes();
     if ($ini_file === array()) {
@@ -122,11 +126,40 @@ function assign_referral_awards($referee, $trigger)
                 $referee, $referee_username, $referee_displayname, $referee_email, $one_trigger_already,
                 $referrer, $referrer_username, $referrer_displayname, $referrer_email,
 
-                $num_total_qualified_by_referrer, $num_total_by_referrer
+                $num_total_qualified_by_referrer, $num_total_by_referrer, $event_id
             );
             //if ($qualified_trigger) break; // Only do the first qualified scheme, not multiple schemes    ACTUALLY we will allow multiple; no actual harm
         }
     }
+}
+
+/**
+ * A primary-key insert chooses one worker even on MyISAM. A failed insert
+ * must never be mistaken for ownership. Keep interrupted claims for review:
+ * replaying them could resend a notification or repeat an external effect.
+ */
+function referral_claim_event($scheme_name, $referee, $trigger, $event_id, $single)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $identity = $single ? array('single', $scheme_name, $referee) : array('event', $scheme_name, $referee, $trigger, $event_id);
+    $key = array('r_key' => hash('sha256', serialize($identity)));
+    if ($db->query_select_value_if_there('referral_events', 'r_owner', $key) !== null) {
+        return null;
+    }
+    $owner = bin2hex(random_bytes(16));
+    $db->query_insert('referral_events', $key + array(
+        'r_owner' => $owner,
+        'r_scheme' => $scheme_name,
+        'r_referee' => $referee,
+        'r_trigger' => $trigger,
+        'r_time' => time(),
+        'r_done' => 0,
+    ), false, true);
+    $winner = $db->query_select_value_if_there('referral_events', 'r_owner', $key);
+    if ($winner === null) {
+        throw new RuntimeException('Could not record referral event');
+    }
+    return ($winner === $owner) ? ($key + array('r_owner' => $owner)) : null;
 }
 
 function _assign_referral_awards(
@@ -138,7 +171,7 @@ function _assign_referral_awards(
     $referee, $referee_username, $referee_displayname, $referee_email, $one_trigger_already,
     $referrer, $referrer_username, $referrer_displayname, $referrer_email,
 
-    $num_total_qualified_by_referrer, $num_total_by_referrer
+    $num_total_qualified_by_referrer, $num_total_by_referrer, $event_id = null
 ) {
     $scheme_title = isset($scheme['title']) ? $scheme['title'] : $scheme_name;
 
@@ -150,130 +183,98 @@ function _assign_referral_awards(
     $notify_staff_if_non_qualified = (!isset($scheme['notify_staff_if_non_qualified'])) || ($scheme['notify_staff_if_non_qualified'] == '1');
 
     $qualified_trigger = (isset($scheme['referral_trigger__' . $trigger])) && ($scheme['referral_trigger__' . $trigger] == '1');
+    $single = $qualified_trigger && ((!isset($scheme['one_trigger_per_referee'])) || ($scheme['one_trigger_per_referee'] == '1'));
+    if ($single && $one_trigger_already) {
+        return false; // Covers qualifications predating event tracking
+    }
+    if ($trigger === 'join') {
+        $event_id = null;
+        if ($qualified_trigger && !$single && $one_trigger_already && ($GLOBALS['SITE_DB']->query_select_value_if_there('referees_qualified_for', 'id', array('q_scheme_name' => $scheme_name, 'q_referee' => $referee, 'q_action' => 'join')) !== null)) {
+            return false;
+        }
+    }
+    $claim = referral_claim_event($scheme_name, $referee, $trigger, $event_id, $single);
+    if ($claim === null) {
+        return false;
+    }
+
     if ($qualified_trigger) { // Valid referral
-        $one_trigger_per_referee = (!isset($scheme['one_trigger_per_referee'])) || ($scheme['one_trigger_per_referee'] == '1');
+        $GLOBALS['SITE_DB']->query_insert('referees_qualified_for', array(
+            'q_referee' => $referee,
+            'q_referrer' => $referrer,
+            'q_scheme_name' => $scheme_name,
+            'q_email_address' => $referee_email,
+            'q_time' => time(),
+            'q_action' => $trigger,
+        ));
+        $GLOBALS['FORUM_DB']->query_update('f_invites', array('i_taken' => 1), array('i_email_address' => $referee_email), '', 1);
+        $num_total_qualified_by_referrer++;
+        // The invitation already counted towards the distinct address total.
+        // Taking it changes qualification status, not invitation volume.
 
-        if ((!$one_trigger_per_referee) || (!$one_trigger_already)) {
-            $GLOBALS['SITE_DB']->query_insert('referees_qualified_for', array(
-                'q_referee' => $referee,
-                'q_referrer' => $referrer,
-                'q_scheme_name' => $scheme_name,
-                'q_email_address' => $referee_email,
-                'q_time' => time(),
-                'q_action' => $trigger,
-            ));
-            $GLOBALS['FORUM_DB']->query_update('f_invites', array('i_taken' => 1), array('i_email_address' => $referee_email), '', 1);
-            $num_total_qualified_by_referrer++;
-            // The invitation already counted towards the distinct address total.
-            // Taking it changes qualification status, not invitation volume.
-
-            // Tell staff (referrer just completed a level)
-            if (array_key_exists('level_' . strval($num_total_qualified_by_referrer), $scheme)) {
-                $level_description = $scheme['level_' . strval($num_total_qualified_by_referrer)];
-                if (($referrer_is_qualified) || ($notify_staff_if_non_qualified)) {
-                    $subject_lang_string = $referrer_is_qualified ? 'MAIL_REFERRALS__QUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_AWARD_SUBJECT' : 'MAIL_REFERRALS__NONQUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_AWARD_SUBJECT';
-                    if (do_lang($subject_lang_string . '__' . $scheme_name, null, null, null, null, false) !== null) {
-                        $subject_lang_string .= '__' . $scheme_name;
-                    }
-                    $subject = do_lang(
-                        $subject_lang_string,
-                        $level_description,
-                        $referrer_username,
-                        array(
-                            $referee_username,
-                            $scheme_title,
-                            $referee_displayname,
-                            $referrer_displayname,
-                        )
-                    );
-                    $body_lang_string = $referrer_is_qualified ? 'MAIL_REFERRALS__QUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_AWARD_BODY' : 'MAIL_REFERRALS__NONQUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_AWARD_BODY';
-                    if (do_lang($body_lang_string . '__' . $scheme_name, null, null, null, null, false) !== null) {
-                        $body_lang_string .= '__' . $scheme_name;
-                    }
-                    $body = do_notification_lang(
-                        $body_lang_string,
-                        comcode_escape($level_description),
-                        comcode_escape($referrer_username),
-                        array(
-                            comcode_escape(integer_format($num_total_qualified_by_referrer)),
-                            comcode_escape($referee_username),
-                            $report_url,
-                            comcode_escape(integer_format($num_total_by_referrer)),
-                            comcode_escape($scheme_title),
-                            comcode_escape($referee_displayname),
-                            comcode_escape($referrer_displayname)
-                        )
-                    );
-                    dispatch_notification(
-                        'referral_staff',
-                        null,
-                        $subject,
-                        $body,
-                        null,
-                        A_FROM_SYSTEM_PRIVILEGED
-                    );
-                }
-            } else { // Tell staff (referrer is between levels / no level hit yet)
-                if (($referrer_is_qualified) || ($notify_staff_if_non_qualified)) {
-                    $subject_lang_string = $referrer_is_qualified ? 'MAIL_REFERRALS__QUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_SUBJECT' : 'MAIL_REFERRALS__NONQUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_SUBJECT';
-                    if (do_lang($subject_lang_string . '__' . $scheme_name, null, null, null, null, false) !== null) {
-                        $subject_lang_string .= '__' . $scheme_name;
-                    }
-                    $subject = do_lang(
-                        $subject_lang_string,
-                        $referrer_username,
-                        $referee_username,
-                        array(
-                            $scheme_title,
-                            $referee_displayname,
-                            $referrer_displayname
-                        )
-                    );
-                    $body_lang_string = $referrer_is_qualified ? 'MAIL_REFERRALS__QUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_BODY' : 'MAIL_REFERRALS__NONQUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_BODY';
-                    if (do_lang($body_lang_string . '__' . $scheme_name, null, null, null, null, false) !== null) {
-                        $body_lang_string .= '__' . $scheme_name;
-                    }
-                    $body = do_notification_lang(
-                        $body_lang_string,
-                        comcode_escape($referrer_username),
-                        comcode_escape(integer_format($num_total_qualified_by_referrer)),
-                        array(
-                            comcode_escape($referee_username),
-                            $report_url,
-                            comcode_escape(integer_format($num_total_by_referrer)),
-                            comcode_escape($scheme_title),
-                            comcode_escape($referee_displayname),
-                            comcode_escape($referrer_displayname)
-                        )
-                    );
-                    dispatch_notification(
-                        'referral_staff',
-                        null,
-                        $subject,
-                        $body,
-                        null,
-                        $referrer
-                    );
-                }
-            }
-
-            // Tell referrer they got a referrer, but don't mention any awards explicitly regardless if achieved yet (because the staff will do this when they're ready with the award)
-            if (($referrer_is_qualified) || ($notify_if_non_qualified)) {
-                $subject_lang_string = $referrer_is_qualified ? 'MAIL_REFERRALS__QUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOREFERRER_SUBJECT' : 'MAIL_REFERRALS__NONQUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOREFERRER_SUBJECT';
+        // Tell staff (referrer just completed a level)
+        if (array_key_exists('level_' . strval($num_total_qualified_by_referrer), $scheme)) {
+            $level_description = $scheme['level_' . strval($num_total_qualified_by_referrer)];
+            if (($referrer_is_qualified) || ($notify_staff_if_non_qualified)) {
+                $subject_lang_string = $referrer_is_qualified ? 'MAIL_REFERRALS__QUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_AWARD_SUBJECT' : 'MAIL_REFERRALS__NONQUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_AWARD_SUBJECT';
                 if (do_lang($subject_lang_string . '__' . $scheme_name, null, null, null, null, false) !== null) {
                     $subject_lang_string .= '__' . $scheme_name;
                 }
                 $subject = do_lang(
                     $subject_lang_string,
-                    $referee_username,
-                    $scheme_title,
+                    $level_description,
+                    $referrer_username,
                     array(
+                        $referee_username,
+                        $scheme_title,
                         $referee_displayname,
-                        $referrer_username,
+                        $referrer_displayname,
+                    )
+                );
+                $body_lang_string = $referrer_is_qualified ? 'MAIL_REFERRALS__QUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_AWARD_BODY' : 'MAIL_REFERRALS__NONQUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_AWARD_BODY';
+                if (do_lang($body_lang_string . '__' . $scheme_name, null, null, null, null, false) !== null) {
+                    $body_lang_string .= '__' . $scheme_name;
+                }
+                $body = do_notification_lang(
+                    $body_lang_string,
+                    comcode_escape($level_description),
+                    comcode_escape($referrer_username),
+                    array(
+                        comcode_escape(integer_format($num_total_qualified_by_referrer)),
+                        comcode_escape($referee_username),
+                        $report_url,
+                        comcode_escape(integer_format($num_total_by_referrer)),
+                        comcode_escape($scheme_title),
+                        comcode_escape($referee_displayname),
+                        comcode_escape($referrer_displayname)
+                    )
+                );
+                dispatch_notification(
+                    'referral_staff',
+                    null,
+                    $subject,
+                    $body,
+                    null,
+                    A_FROM_SYSTEM_PRIVILEGED
+                );
+            }
+        } else { // Tell staff (referrer is between levels / no level hit yet)
+            if (($referrer_is_qualified) || ($notify_staff_if_non_qualified)) {
+                $subject_lang_string = $referrer_is_qualified ? 'MAIL_REFERRALS__QUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_SUBJECT' : 'MAIL_REFERRALS__NONQUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_SUBJECT';
+                if (do_lang($subject_lang_string . '__' . $scheme_name, null, null, null, null, false) !== null) {
+                    $subject_lang_string .= '__' . $scheme_name;
+                }
+                $subject = do_lang(
+                    $subject_lang_string,
+                    $referrer_username,
+                    $referee_username,
+                    array(
+                        $scheme_title,
+                        $referee_displayname,
                         $referrer_displayname
                     )
                 );
-                $body_lang_string = $referrer_is_qualified ? 'MAIL_REFERRALS__QUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOREFERRER_BODY' : 'MAIL_REFERRALS__NONQUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOREFERRER_BODY';
+                $body_lang_string = $referrer_is_qualified ? 'MAIL_REFERRALS__QUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_BODY' : 'MAIL_REFERRALS__NONQUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_BODY';
                 if (do_lang($body_lang_string . '__' . $scheme_name, null, null, null, null, false) !== null) {
                     $body_lang_string .= '__' . $scheme_name;
                 }
@@ -283,6 +284,7 @@ function _assign_referral_awards(
                     comcode_escape(integer_format($num_total_qualified_by_referrer)),
                     array(
                         comcode_escape($referee_username),
+                        $report_url,
                         comcode_escape(integer_format($num_total_by_referrer)),
                         comcode_escape($scheme_title),
                         comcode_escape($referee_displayname),
@@ -290,14 +292,56 @@ function _assign_referral_awards(
                     )
                 );
                 dispatch_notification(
-                    'referral',
+                    'referral_staff',
                     null,
                     $subject,
                     $body,
-                    array($referrer),
-                    A_FROM_SYSTEM_PRIVILEGED
+                    null,
+                    $referrer
                 );
             }
+        }
+
+        // Tell referrer they got a referrer, but don't mention any awards explicitly regardless if achieved yet (because the staff will do this when they're ready with the award)
+        if (($referrer_is_qualified) || ($notify_if_non_qualified)) {
+            $subject_lang_string = $referrer_is_qualified ? 'MAIL_REFERRALS__QUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOREFERRER_SUBJECT' : 'MAIL_REFERRALS__NONQUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOREFERRER_SUBJECT';
+            if (do_lang($subject_lang_string . '__' . $scheme_name, null, null, null, null, false) !== null) {
+                $subject_lang_string .= '__' . $scheme_name;
+            }
+            $subject = do_lang(
+                $subject_lang_string,
+                $referee_username,
+                $scheme_title,
+                array(
+                    $referee_displayname,
+                    $referrer_username,
+                    $referrer_displayname
+                )
+            );
+            $body_lang_string = $referrer_is_qualified ? 'MAIL_REFERRALS__QUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOREFERRER_BODY' : 'MAIL_REFERRALS__NONQUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOREFERRER_BODY';
+            if (do_lang($body_lang_string . '__' . $scheme_name, null, null, null, null, false) !== null) {
+                $body_lang_string .= '__' . $scheme_name;
+            }
+            $body = do_notification_lang(
+                $body_lang_string,
+                comcode_escape($referrer_username),
+                comcode_escape(integer_format($num_total_qualified_by_referrer)),
+                array(
+                    comcode_escape($referee_username),
+                    comcode_escape(integer_format($num_total_by_referrer)),
+                    comcode_escape($scheme_title),
+                    comcode_escape($referee_displayname),
+                    comcode_escape($referrer_displayname)
+                )
+            );
+            dispatch_notification(
+                'referral',
+                null,
+                $subject,
+                $body,
+                array($referrer),
+                A_FROM_SYSTEM_PRIVILEGED
+            );
         }
     } else {
         if ($trigger == 'join') { // Ready for FUTURE qualification
@@ -396,6 +440,7 @@ function _assign_referral_awards(
         }
     }
 
+    $GLOBALS['SITE_DB']->query_update('referral_events', array('r_done' => 1), $claim);
     return $qualified_trigger;
 }
 
