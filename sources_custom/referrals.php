@@ -164,7 +164,8 @@ function _assign_referral_awards(
             ));
             $GLOBALS['FORUM_DB']->query_update('f_invites', array('i_taken' => 1), array('i_email_address' => $referee_email), '', 1);
             $num_total_qualified_by_referrer++;
-            $num_total_by_referrer++;
+            // The invitation already counted towards the distinct address total.
+            // Taking it changes qualification status, not invitation volume.
 
             // Tell staff (referrer just completed a level)
             if (array_key_exists('level_' . strval($num_total_qualified_by_referrer), $scheme)) {
