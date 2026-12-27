@@ -50,6 +50,7 @@ class RemoteContentGrabber
             'local_save_path' => 'uploads/website_specific',
             'has_subdirs' => true,
             'trusted_hosts' => array(),
+            'journal_dir' => null,
 
             'url_patterns' => array(
                 '^' . preg_quote('http://example.com/', '#') . '.*$',
@@ -277,10 +278,6 @@ REGEX;
     {
         $o = $this->opts;
         $field = $o['content_field'];
-        if (strlen($after) > $this->capacity) {
-            $this->log('Content too long - retained files for row ' . $id);
-            return;
-        }
         // A case-insensitive or space-padding collation is insufficient for edits.
         // Keep the original filters separate so even an ID predicate is preserved.
         $guard = ' AND ' . $o['id_field'] . '=' . $id . ' AND HEX(' . $field . ")='" . strtoupper(bin2hex($before)) . "'";
@@ -289,13 +286,178 @@ REGEX;
             $where[$o['id_field']] = $id;
         }
         $count = $o['db']->query_update($o['table'], array($field => $after), $where, $guard, 1, null, true);
-        if ($count === 0) {
-            $this->log('Conflict - retained files for row ' . $id);
-        } elseif ($count === 1) {
-            $this->log('Done ' . $id);
-        } else {
+        if (($count !== 0) && ($count !== 1)) {
             throw new RuntimeException('Unknown update outcome for row ' . $id);
         }
+        return $count === 1;
+    }
+
+    private function journal_root()
+    {
+        $root = $this->opts['journal_dir'];
+        clearstatcache(true);
+        if (!is_string($root) || ($root === '') || !function_exists('fsync') || !function_exists('link')
+            || (realpath($root) !== $root) || !is_dir($root) || (fileperms($root) & 0077)) {
+            throw new InvalidArgumentException('Provide a canonical private journal directory');
+        }
+        $bases = array(get_custom_file_base());
+        if (function_exists('get_file_base')) {
+            $bases[] = get_file_base();
+        }
+        if (!empty($_SERVER['DOCUMENT_ROOT'])) {
+            $bases[] = $_SERVER['DOCUMENT_ROOT'];
+        }
+        foreach ($bases as $base) {
+            $path = realpath($base);
+            if (($path === false) || str_starts_with($root . '/', rtrim($path, '/') . '/')) {
+                throw new InvalidArgumentException('Journal must be outside the site');
+            }
+        }
+        return $root;
+    }
+
+    private function journal_scope()
+    {
+        $o = $this->opts;
+        $identity = $o['db']->query('SELECT DATABASE() AS db_name, @@hostname AS db_host');
+        if (empty($identity[0]['db_name']) || empty($identity[0]['db_host'])) {
+            throw new RuntimeException('Cannot identify database');
+        }
+        return hash('sha256', serialize(array($identity[0], $o['db']->get_table_prefix(), $o['table'],
+            $o['id_field'], $o['content_field'], $o['where'], $o['local_save_path'], $o['has_subdirs'],
+            realpath(get_custom_file_base()), get_custom_base_url())));
+    }
+
+    // Called only at durable boundaries. The CLI probe terminates its own child here.
+    protected function checkpoint($phase)
+    {
+    }
+
+    private function file_matches($path, $entry)
+    {
+        clearstatcache(true);
+        $stat = @lstat($path);
+        return ($stat !== false) && (($stat['mode'] & 0170000) === 0100000)
+            && ($stat['dev'] === $entry['dev']) && ($stat['ino'] === $entry['ino'])
+            && ($stat['size'] === $entry['size']) && (@hash_file('sha256', $path) === $entry['digest']);
+    }
+
+    private function publish_files($journal, $allow_link)
+    {
+        $r = $journal->record;
+        $relative = $this->opts['local_save_path'] . ($this->opts['has_subdirs'] ? '/' . $r['id'] : '');
+        if (($relative !== $r['relative']) || !preg_match('~\Auploads(?:/[a-zA-Z0-9_-]{1,80})+\z~', $relative) || !$r['files']) {
+            throw new RuntimeException('Invalid journal destination');
+        }
+        $dir = $this->directory($relative);
+        if ($dir === null) {
+            return false;
+        }
+        foreach ($r['files'] as $name => $entry) {
+            if (!$this->valid_leaf($name)) {
+                throw new RuntimeException('Invalid journal filename');
+            }
+            $target = $dir . '/' . $name;
+            $stage = $journal->path . '/' . $name . '.part';
+            clearstatcache(true);
+            if ($allow_link && (@lstat($target) === false)) {
+                if (!$this->file_matches($stage, $entry) || !@link($stage, $target)) {
+                    return false;
+                }
+                RemoteGrabJournal::sync_directory($dir);
+                $this->checkpoint('linked');
+            }
+            if (!$this->file_matches($target, $entry)) {
+                return false;
+            }
+            if ($allow_link && $this->file_matches($stage, $entry)) {
+                if (!unlink($stage)) {
+                    throw new RuntimeException('Staging cleanup failed');
+                }
+                RemoteGrabJournal::sync_directory($journal->path);
+            }
+        }
+        return true;
+    }
+
+    private function apply_journal($journal)
+    {
+        $r = $journal->record;
+        if (!$this->publish_files($journal, $r['state'] === 'prepared')) {
+            return $journal->save('file_conflict');
+        }
+        $journal->save('applying');
+        $this->checkpoint('applying');
+        $result = $this->update_if_unchanged($r['id'], base64_decode($r['before'], true), base64_decode($r['after'], true));
+        $this->checkpoint('updated');
+        return $journal->save($result ? 'applied' : 'conflict');
+    }
+
+    public function recover($key)
+    {
+        return $this->resume($key, false);
+    }
+
+    public function rollback($key)
+    {
+        return $this->resume($key, true);
+    }
+
+    private function resume($key, $rollback)
+    {
+        $o = $this->opts;
+        if ($o['testing_mode']) {
+            throw new LogicException('Recovery requires explicit live mode');
+        }
+        $this->check_live_table();
+        $journal = new RemoteGrabJournal($this->journal_root(), $this->journal_scope(), $key);
+        $r = $journal->record;
+        $id = $this->checked_id($r['id']);
+        if (($id < $o['start_from_id']) || (($o['end_before_id'] !== null) && ($id >= $o['end_before_id']))) {
+            throw new InvalidArgumentException('Operation outside selected range');
+        }
+        $state = $r['state'];
+        if ($state === 'collecting') {
+            // No public file link or UPDATE can precede prepared.
+            return $journal->save('abandoned');
+        }
+        if (!in_array($state, array('prepared', 'applying', 'applied', 'reverting'), true)) {
+            return $state;
+        }
+        $before = base64_decode($r['before'], true);
+        $after = base64_decode($r['after'], true);
+        if (!is_string($before) || !is_string($after) || ($before === $after)
+            || (max(strlen($before), strlen($after)) > $this->capacity)) {
+            throw new RuntimeException('Invalid journal content');
+        }
+        $where = $o['where'] ?? array();
+        $end = ($where ? ' AND ' : 'WHERE ') . $o['id_field'] . '=' . $id;
+        $rows = $o['db']->query_select($o['table'], array($o['content_field']), $where, $end, 1);
+        $current = $rows[0][$o['content_field']] ?? null;
+        if ($state === 'reverting' && $current === $before) {
+            return $journal->save('reverted');
+        }
+        if ($state === 'prepared' || ($state === 'applying' && $current === $before)) {
+            if ($current !== $before) {
+                return $journal->save('conflict');
+            }
+            return $rollback ? $journal->save('cancelled') : $this->apply_journal($journal);
+        }
+        if ($current !== $after) {
+            return $journal->save('conflict');
+        }
+        if (!$rollback && $state !== 'reverting') {
+            if (!$this->publish_files($journal, false)) {
+                return 'file_review';
+            }
+            return ($state === 'applied') ? $state : $journal->save('applied');
+        }
+        // Restore the row only. Other content may already reference these files.
+        $journal->save('reverting');
+        $this->checkpoint('reverting');
+        $restored = $this->update_if_unchanged($id, $after, $before);
+        $this->checkpoint('restored');
+        return $journal->save($restored ? 'reverted' : 'conflict');
     }
 
     protected function process_row($row)
@@ -354,19 +516,37 @@ REGEX;
         if (!preg_match('~\Ahttps?://[^\s<>"\x27?#\[\]]+\z~i', $base) || !preg_match('//u', $base)) {
             throw new InvalidArgumentException('Expected a plain HTTP(S) site base');
         }
+        $root = $this->journal_root();
+        $journal = null;
         $mappings = array();
         foreach ($referenced_urls as $source) {
             if (str_starts_with($source, $base . '/uploads/')) {
                 continue;
             }
-            $name = $this->save_image($source, $relative);
-            if ($name === null) {
+            $image = $this->fetch_image($source, $relative);
+            if ($image === null) {
+                $this->log('Skipped image in row ' . $_id);
+                continue;
+            }
+            list($name, $dir, $data) = $image;
+            if ($journal === null) {
+                $key = bin2hex(random_bytes(16));
+                $journal = new RemoteGrabJournal($root, $this->journal_scope(), $key, array(
+                    'id'=>$this->checked_id($id), 'relative'=>$relative, 'before'=>base64_encode($content),
+                ));
+                $this->log('Journal ' . $key . ' for row ' . $_id);
+                $this->checkpoint('collecting');
+            }
+            if (isset($journal->record['files'][$name]) || !$this->stage_file($journal, $dir, $name, $data)) {
                 $this->log('Skipped image in row ' . $_id);
                 continue;
             }
             $mappings[$source] = $base . '/' . $relative . '/' . $name;
         }
         if (!$mappings) {
+            if ($journal !== null) {
+                $journal->save('abandoned');
+            }
             return;
         }
 
@@ -378,7 +558,16 @@ REGEX;
                 $content = substr_replace($content, $value, $offset, $length);
             }
         }
-        $this->update_if_unchanged($this->checked_id($id), $row[$opts['content_field']], $content);
+        if (strlen($content) > $this->capacity) {
+            $journal->save('oversize');
+            $this->log('Content too long - retained files for row ' . $_id);
+            return;
+        }
+        $journal->record['after'] = base64_encode($content);
+        $journal->save('prepared');
+        $this->checkpoint('prepared');
+        $state = $this->apply_journal($journal);
+        $this->log(($state === 'applied') ? 'Done ' . $_id : 'Conflict - retained files for row ' . $_id);
     }
 
     private function valid_leaf($name)
@@ -405,7 +594,7 @@ REGEX;
         return $host . ':443:' . $ip;
     }
 
-    private function save_image($source, $relative)
+    private function fetch_image($source, $relative)
     {
         if ($this->origin($source) === null) {
             return null;
@@ -437,7 +626,7 @@ REGEX;
             return null;
         }
         $dir = $this->directory($relative);
-        return (($dir !== null) && $this->publish($dir, $name, $data)) ? $name : null;
+        return (($dir !== null) && (@lstat($dir . '/' . $name) === false)) ? array($name, $dir, $data) : null;
     }
 
     private $requests = 0;
@@ -555,8 +744,11 @@ REGEX;
             if (($check_leaf !== null) && (@lstat($dir) === false)) {
                 return $dir;
             }
-            if (!is_dir($dir) && !@mkdir($dir, 0750) && !is_dir($dir)) {
-                return null;
+            if (!is_dir($dir)) {
+                if (!@mkdir($dir, 0750) && !is_dir($dir)) {
+                    return null;
+                }
+                RemoteGrabJournal::sync_directory(dirname($dir));
             }
             if (is_link($dir) || (realpath($dir) !== $dir) || (fileperms($dir) & 0002)) {
                 return null;
@@ -573,33 +765,34 @@ REGEX;
         return (@fwrite($stream, $data) === strlen($data)) && @fflush($stream) && @fsync($stream);
     }
 
-    private function publish($dir, $name, $data)
+    private function stage_file($journal, $dir, $name, $data)
     {
-        $target = $dir . '/' . $name;
-        if ((@lstat($target) !== false) || !function_exists('link') || !function_exists('fsync')) {
-            return false;
+        if (stat($dir)['dev'] !== stat($journal->path)['dev']) {
+            throw new RuntimeException('Private journal and uploads must share a filesystem');
         }
-        $stage = $dir . '/.grab-' . bin2hex(random_bytes(16)) . '.part';
-        $stream = @fopen($stage, 'xb');
+        $stage = $journal->path . '/' . $name . '.part';
+        $stream = fopen($stage, 'xb');
         if (!$stream) {
             return false;
         }
         try {
-            if (!@chmod($stage, 0600) || !$this->write_stage($stream, $data) || !@fclose($stream)) {
+            if (!chmod($stage, 0600) || !$this->write_stage($stream, $data) || !fclose($stream)) {
                 return false;
             }
             $digest = hash('sha256', $data);
-            if ((@hash_file('sha256', $stage) !== $digest) || !@chmod($stage, 0640) || !@link($stage, $target)) {
+            if ((hash_file('sha256', $stage) !== $digest) || !chmod($stage, 0640)) {
                 return false;
             }
-            clearstatcache(true);
-            return !is_link($target) && (@hash_file('sha256', $target) === $digest);
+            $stat = lstat($stage);
+            $journal->record['files'][$name] = array('dev'=>$stat['dev'], 'ino'=>$stat['ino'],
+                'size'=>strlen($data), 'digest'=>$digest);
+            return true;
         } finally {
             if (is_resource($stream)) {
                 fclose($stream);
             }
-            if (!@unlink($stage)) {
-                throw new RuntimeException('Could not remove owned staging file');
+            if (!isset($journal->record['files'][$name])) {
+                unlink($stage);
             }
         }
     }
@@ -607,5 +800,82 @@ REGEX;
     protected function log($message)
     {
         echo $message . "\n";
+    }
+}
+
+/**
+ * One directory per operation. A stable directory lock survives snapshot replacement.
+ * The directory is private trusted storage. A checksum detects accidental damage.
+ */
+final class RemoteGrabJournal
+{
+    public $path;
+    public $record;
+    private $lock;
+
+    public static function sync_directory($path)
+    {
+        $stream = fopen($path, 'r');
+        if (!$stream || !fsync($stream)) {
+            throw new RuntimeException('Directory sync failed');
+        }
+        fclose($stream);
+    }
+
+    public function __construct($root, $scope, $key, $initial = null)
+    {
+        if (!is_string($key) || !preg_match('/\A[a-f0-9]{32}\z/', $key)) {
+            throw new InvalidArgumentException('Invalid operation ID');
+        }
+        $this->path = $root . '/' . $key;
+        if ($initial !== null) {
+            if (!mkdir($this->path, 0700)) {
+                throw new RuntimeException('Journal creation failed');
+            }
+            self::sync_directory($root);
+        }
+        clearstatcache(true);
+        if ((realpath($this->path) !== $this->path) || !is_dir($this->path) || (fileperms($this->path) & 0077)) {
+            throw new RuntimeException('Missing or unsafe journal');
+        }
+        $this->lock = fopen($this->path, 'r');
+        if (!$this->lock || !flock($this->lock, LOCK_EX | LOCK_NB)) {
+            throw new RuntimeException('Journal busy');
+        }
+        if ($initial !== null) {
+            $this->record = array('version'=>1, 'key'=>$key, 'scope'=>$scope, 'files'=>array()) + $initial;
+            $this->save('collecting');
+            return;
+        }
+
+        $file = $this->path . '/state.json';
+        if (is_link($file) || !is_file($file) || (fileperms($file) & 0077)) {
+            throw new RuntimeException('Journal requires manual review');
+        }
+        $bytes = file_get_contents($file);
+        $body = substr($bytes, 65);
+        if (!hash_equals(hash('sha256', $body) . "\n", substr($bytes, 0, 65))) {
+            throw new RuntimeException('Journal checksum mismatch');
+        }
+        $r = json_decode($body, true, 32, JSON_THROW_ON_ERROR);
+        if (($r['version'] !== 1) || ($r['key'] !== $key) || ($r['scope'] !== $scope)) {
+            throw new RuntimeException('Journal scope mismatch');
+        }
+        $this->record = $r;
+    }
+
+    public function save($state)
+    {
+        $this->record['state'] = $state;
+        $body = json_encode($this->record, JSON_THROW_ON_ERROR);
+        $bytes = hash('sha256', $body) . "\n" . $body;
+        $temp = $this->path . '/' . bin2hex(random_bytes(12)) . '.tmp';
+        $stream = fopen($temp, 'xb');
+        if (!$stream || !chmod($temp, 0600) || (fwrite($stream, $bytes) !== strlen($bytes))
+            || !fflush($stream) || !fsync($stream) || !fclose($stream)
+            || !rename($temp, $this->path . '/state.json') || !fsync($this->lock)) {
+            throw new RuntimeException('Could not persist journal');
+        }
+        return $state;
     }
 }

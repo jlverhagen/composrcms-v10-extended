@@ -11,6 +11,7 @@ $root = $argv[1];
 $port = intval($argv[2]);
 $base = $root . '/' . PHP_VERSION;
 mkdir($base, 0700);
+mkdir($base . '-journals', 0700);
 $png = file_get_contents($root . '/original.png');
 $checks = 0;
 function check200($ok, $label) {
@@ -49,7 +50,7 @@ class PrivateGrabber extends RemoteContentGrabber
             }
         }
         if ($this->mode === 'race') {
-            $dir = dirname(stream_get_meta_data($stream)['uri']);
+            $dir = get_custom_file_base() . '/uploads/website_specific/7';
             file_put_contents($dir . '/race.png', 'competitor');
         }
         return parent::write_stage($stream, $data);
@@ -60,6 +61,9 @@ $FORUM_DB = new class {
     public $writes = array();
     public function get_table_prefix() { return 'cms_'; }
     public function query($sql) {
+        if (str_starts_with($sql, 'SELECT DATABASE()')) {
+            return array(array('db_name'=>'fixture', 'db_host'=>'private'));
+        }
         return array(array('Field'=>'id','Key'=>'PRI','Type'=>'int'), array('Field'=>'p_post','Key'=>'','Type'=>'text'));
     }
     public function query_update($table, $map, $where, $end, $limit, $start, $affected) {
@@ -70,7 +74,7 @@ $FORUM_DB = new class {
 };
 function make200($options = array()) {
     return new PrivateGrabber($options + array(
-        'testing_mode'=>false, 'table'=>'raw_posts', 'trusted_hosts'=>array('images.invalid'=>'8.8.8.8'),
+        'testing_mode'=>false, 'journal_dir'=>get_custom_file_base() . '-journals', 'table'=>'raw_posts', 'trusted_hosts'=>array('images.invalid'=>'8.8.8.8'),
         'url_patterns'=>array('^.*$'),
     ));
 }

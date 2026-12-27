@@ -82,6 +82,7 @@ with http.server.HTTPServer(('127.0.0.1',0), Handler) as server:
                             str(root),str(server.server_port),os.environ['GRAB200_SOCKET']],check=True)
             assert requests.count('/one.png') == 1 and '/one.png?variant=2' not in requests
             assert requests.count('/stale.png') == 2 and requests.count('/worker.png') == 5
+            assert requests.count('/journal.png') == 16 and requests.count('/second.png') == 15, requests
             assert requests.count('/mix.png?a=1&b=2') == 1, requests
             assert requests.count('/raw.png?a=1&amp;b=2') == 1, requests
             assert not any('blocked' in u for u in requests)
