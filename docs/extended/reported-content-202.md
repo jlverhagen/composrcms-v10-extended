@@ -111,10 +111,21 @@ The isolated MyISAM fixture used the alpha.45 Core archive with the candidate me
 - A synthetic member session rejected missing and wrong tokens. Valid submission redirected with HTTP 302 and recorded exactly one member vote in round 1. Replaying the submission returned an error with no additional effects. An initial login harness omitted the redirect and received HTTP 400 despite establishing a session. Repeating with the full stock login action returned HTTP 302 and rendered the member form.
 - Reapply the candidate archive on PHP 8.4 with populated reports. Sorted row digests were identical before and after for all six report tables, f_posts, f_topics and news. Module version 6, five file registrations and the custom threshold remained intact.
 
-This is server-side integration coverage. The connected browser could not reach the loopback forward during this run. Interactive login, JavaScript submission, image presentation and custom template links still need browser verification. No signed archive or shared installation was used.
+The server-side checks above used no signed archive or shared installation.
+
+## Interactive browser acceptance - December 27, 2026
+
+After the SSH forward became available, the connected browser exercised the retained private PHP 8.5 installation following the version 3 to 6 package upgrade and reapplication. The loopback test server initially omitted Core's script and stylesheet routes. We enabled them and reloaded before member submission. The fixture also enabled the autosave and audio routes during guest testing. No production files changed.
+
+- Sign in through the stock login form as ordinary member 6. Open the report page for news 3 directly. The form included the canonical article link and displayed the customized threshold of five. Submit with the original link and a synthetic note. The success message appeared on news 3. The private topic and post were recorded against the member, with one vote in round 1 and no outstanding reservation. Reopening the form produced the duplicate warning.
+- Sign out and open the report page for news 4. The guest notice explicitly excluded the report from automatic unvalidation. A wrong image answer triggered the invalid-code message and created no report. Decline restoration of the synthetic draft and submit the displayed answer from the earlier seeded challenge. The browser returned to news 4. Reopening the form in that session was refused.
+- Repeat on news 5 with native image generation. Two misread answers were rejected with no audit rows for the item. Clear only the disposable challenge record and reload for Core to generate a replacement. Enter the visible answer without seeding a value. The browser returned to news 5 with the success message and refused a second report in the same session.
+- Check the database after both guest submissions. Each had one completed guest_review, one linked private topic and post, and no member entry. All five news items remained validated. The error log retained its original 17-byte header. The private listener, PHP pools and database were stopped and the disposable installation removed after saving compact evidence.
+
+These tests exercised the native news reporting route directly. They did not test site-specific template links, audio playback or a signed distribution package.
 
 ## Outstanding review
 
 - Review user deletion and retention policy, including ownership after removal.
-- Complete authenticated browser and guest CAPTCHA presentation checks, including custom template integration. Check the matched distribution packages before release.
+- Check administrator-provided template links where applicable and verify matched distribution packages before release.
 - Reconcile historical #203 probes and review staff procedures for indeterminate operations before deployment.
