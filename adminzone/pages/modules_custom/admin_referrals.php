@@ -48,6 +48,7 @@ class Module_admin_referrals
     {
         $entries = array('browse' => array('REFERRALS', 'menu/referrals'));
         if ((!$check_perms) || $GLOBALS['FORUM_DRIVER']->is_super_admin(($member_id === null) ? get_member() : $member_id)) {
+            $entries['payments'] = array('REF_PAYMENT_TITLE', 'menu/referrals');
             $entries['reconcile'] = array('REFERRAL_UNFINISHED', 'menu/referrals');
         }
         return $entries;
@@ -75,6 +76,12 @@ class Module_admin_referrals
             $this->title = get_screen_title('REFERRALS');
         }
 
+        if (($type === 'payments') || ($type === '_payment')) {
+            if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+                access_denied('ADMIN_ONLY');
+            }
+            $this->title = get_screen_title('REF_PAYMENT_TITLE');
+        }
         if ($type == 'reconcile') {
             if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
                 access_denied('ADMIN_ONLY');
@@ -118,6 +125,9 @@ class Module_admin_referrals
         if ($type == 'reconcile') {
             return $this->reconcile();
         }
+        if (($type === 'payments') || ($type === '_payment')) {
+            return $this->payments($type);
+        }
         if ($type == 'adjust') {
             return $this->adjust();
         }
@@ -142,9 +152,98 @@ class Module_admin_referrals
         $out = new Tempcode();
         $out->attach($this->title);
         if ($GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+            $out->attach(paragraph(hyperlink(build_url(array('page' => '_SELF', 'type' => 'payments'), '_SELF'), do_lang_tempcode('REF_PAYMENT_TITLE'))));
             $out->attach(paragraph(hyperlink(build_url(array('page' => '_SELF', 'type' => 'reconcile'), '_SELF'), do_lang_tempcode('REFERRAL_UNFINISHED'))));
         }
         $out->attach($table);
+        return $out;
+    }
+
+    private function payments($type)
+    {
+        if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+            access_denied('ADMIN_ONLY');
+        }
+        $db = $GLOBALS['SITE_DB'];
+        $out = new Tempcode();
+        $out->attach($this->title);
+        if (!$db->table_exists('referral_payments') || !$db->table_exists('referral_decisions')) {
+            $out->attach(paragraph(do_lang_tempcode('REFERRAL_RECEIPTS_UNAVAILABLE')));
+            return $out;
+        }
+        if ($type === '_payment') {
+            if (($_SERVER['REQUEST_METHOD'] !== 'POST') || (post_param_string('csrf_token', '') === '')) {
+                access_denied('ADMIN_ONLY');
+            }
+            require_code('csrf_filter');
+            if (empty($GLOBALS['CSRF_TOKENS'])) {
+                check_csrf_token(post_param_string('csrf_token'));
+            }
+            $credit = post_param_integer('credit');
+            if (!referral_approve_payment($credit, post_param_string('snapshot'), post_param_string('decision_reason'))) {
+                warn_exit(do_lang_tempcode('REF_PAYMENT_CHANGED'));
+            }
+            return redirect_screen($this->title, build_url(array('page' => '_SELF', 'type' => 'payments', 'credit' => $credit), '_SELF'), do_lang_tempcode('SUCCESS'));
+        }
+
+        require_code('templates_results_table');
+        $out->attach(paragraph(do_lang_tempcode('REF_PAYMENT_HELP')));
+        $credit = get_param_integer('credit', null);
+        $start = ($credit === null) ? max(0, get_param_integer('start', 0)) : 0;
+        $where = ($credit === null) ? null : array('p_credit' => $credit);
+        $total = $db->query_select_value('referral_payments', 'COUNT(*)', $where);
+        $rows = $db->query_select('referral_payments', array('p_credit'), $where, ' ORDER BY p_credit DESC', 20, $start);
+        if (!$rows) {
+            $out->attach(paragraph(do_lang_tempcode('REF_PAYMENT_EMPTY')));
+            return $out;
+        }
+        $titles = results_field_title(array(do_lang('REF_PAYMENT_ID'), do_lang('REFERRAL_CLAIM_SCHEME'), do_lang('REF_PAYMENT_OWNER'),
+            do_lang('REFERRAL_CLAIM_TRIGGER'), do_lang('REF_PAYMENT_TXN'), do_lang('REF_PAYMENT_AMOUNT'), do_lang('REF_PAYMENT_STATUS'), do_lang('REF_PAYMENT_TARGET')));
+        $fields = new Tempcode();
+        foreach ($rows as $row) {
+            $review = referral_payment_review($row['p_credit']);
+            $p = $review['p'];
+            $url = build_url(array('page' => '_SELF', 'type' => 'payments', 'credit' => $p['p_credit']), '_SELF');
+            $fields->attach(results_entry(array(hyperlink($url, strval($p['p_credit'])), $p['p_scheme'], strval($p['p_referrer']),
+                $p['p_trigger'], $p['p_via'] . ' / ' . $p['p_txn'], $p['p_amount'] . ' ' . $p['p_currency'],
+                do_lang('REF_PAYMENT_' . strtoupper($review['prior'])),
+                do_lang('REF_PAYMENT_' . (($review['target'] === $review['prior']) ? 'KEEP' : strtoupper($review['target'])))), true));
+        }
+        $out->attach(results_table(do_lang('REF_PAYMENT_TITLE'), $start, 'start', 20, 'max', $total, $titles, $fields));
+        if ($credit === null) {
+            return $out;
+        }
+
+        $out->attach(paragraph(hyperlink(build_url(array('page' => '_SELF', 'type' => 'payments'), '_SELF'), do_lang_tempcode('REF_PAYMENT_TITLE'))));
+        $out->attach(paragraph(do_lang_tempcode($review['manual'] ? 'REF_PAYMENT_MANUAL' : 'REF_PAYMENT_ONLY')));
+        $out->attach(paragraph(escape_html(do_lang('REF_PAYMENT_PURCHASE') . ' ' . $p['p_purchase'] . ' / ' . $p['p_product'] . ' / ' . do_lang('REFERRAL_CLAIM_MEMBER') . ' ' . strval($p['p_referee']))));
+        if ($review['evidence']) {
+            $titles = results_field_title(array(do_lang('REF_PAYMENT_EVIDENCE'), do_lang('REF_PAYMENT_STATUS'), do_lang('REF_PAYMENT_AMOUNT'), do_lang('REF_PAYMENT_DATE')));
+            $fields = new Tempcode();
+            foreach ($review['evidence'] as $notice) {
+                $fields->attach(results_entry(array($notice[0], $notice[1], $notice[2] . ' ' . $notice[3], get_timezoned_date($notice[4])), true));
+            }
+            $out->attach(results_table(do_lang('REF_PAYMENT_NOTICE'), 0, 'notice_start', count($review['evidence']), 'notice_max', count($review['evidence']), $titles, $fields));
+        }
+        if ($review['history']) {
+            $titles = results_field_title(array(do_lang('REF_PAYMENT_DATE'), do_lang('REF_PAYMENT_ADMIN'), do_lang('REF_PAYMENT_STATUS'), do_lang('REF_PAYMENT_REASON'), do_lang('REF_PAYMENT_EVIDENCE')));
+            $fields = new Tempcode();
+            foreach ($review['history'] as $decision) {
+                $ids = array_column(json_decode($decision['a_evidence'], true), 0);
+                $fields->attach(results_entry(array(get_timezoned_date($decision['a_time']), strval($decision['a_admin']),
+                    $decision['a_before'] . ' -> ' . $decision['a_after'], $decision['a_reason'], implode(', ', $ids)), true));
+            }
+            $out->attach(results_table(do_lang('REF_PAYMENT_HISTORY'), 0, 'history_start', count($review['history']), 'history_max', count($review['history']), $titles, $fields));
+        }
+        if ($review['allowed']) {
+            require_code('form_templates');
+            $hidden = form_input_hidden('credit', strval($credit));
+            $hidden->attach(form_input_hidden('snapshot', $review['token']));
+            $fields = form_input_line(do_lang_tempcode('REF_PAYMENT_REASON'), do_lang_tempcode('REF_PAYMENT_EXPLAIN'), 'decision_reason', '', true);
+            $out->attach(do_template('FORM_SCREEN', array('_GUID' => 'd259d4bba9a34620b09b285ed83a8e09', 'TITLE' => new Tempcode(),
+                'HIDDEN' => $hidden, 'TEXT' => '', 'FIELDS' => $fields, 'SUBMIT_ICON' => 'buttons__save', 'SUBMIT_NAME' => do_lang_tempcode('REF_PAYMENT_APPROVE'),
+                'URL' => build_url(array('page' => '_SELF', 'type' => '_payment'), '_SELF'))));
+        }
         return $out;
     }
 
@@ -235,7 +334,7 @@ class Module_admin_referrals
         list($old_referrals_count) = get_referral_scheme_stats_for($member_id, $scheme);
         list($num_total_qualified_by_referrer) = get_referral_scheme_stats_for($member_id, $scheme, true);
         $referrals_count = post_param_integer('referrals_count');
-        $referrals_dif = $referrals_count - $num_total_qualified_by_referrer;
+        $referrals_dif = $referrals_count - $num_total_qualified_by_referrer - referral_payment_delta($member_id, $scheme);
         $is_qualified = post_param_integer('is_qualified', null);
 
         // Save
