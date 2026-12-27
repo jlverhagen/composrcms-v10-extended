@@ -87,6 +87,7 @@ function expect198($actual, $expected)
 
 $checks = 0;
 $FORUM_DRIVER = new class {
+    public function get_members_groups($member) { return array(4, '7', 9); }
     public function get_guest_id() { return 1; }
 };
 $FORUM_DB = new ReferralProbeDb();
@@ -384,6 +385,50 @@ expect198(referral_csv_text("\t=1\r\n"), "' =1  ");
 expect198(referral_csv_text("a\0b"), 'a b');
 expect198(referral_csv_text('Café, "two"'), 'Café, "two"');
 expect198(referral_csv_text(0), '0');
+// Forum membership and site-side shopping/calendar eligibility are independent.
+function addon_installed($name) { return !empty($GLOBALS['installed198'][$name]); }
+function cns_get_member_primary_group($id) { return 4; }
+function eligible198($rules, $logic = 'OR')
+{
+    $scheme = array('name' => 'eligibility', 'referrer_qualification_logic' => $logic);
+    foreach ($rules as $rule => $enabled) {
+        $scheme['referrer_qualified_for__' . $rule] = strval($enabled);
+    }
+    return referrer_is_qualified($scheme, 10);
+}
+$installed198 = array('shopping' => true, 'calendar' => true);
+expect198(eligible198(array(), 'AND'), false);
+expect198(eligible198(array('group_7' => 1, 'primary_group_4' => 1), 'AND'), true);
+expect198(eligible198(array('group_8' => 1, 'primary_group_4' => 1), 'AND'), false);
+expect198(eligible198(array('group_7' => 1, 'primary_group_7' => 1), 'AND'), false);
+expect198(eligible198(array('group_7' => 1, 'primary_group_7' => 1)), true);
+expect198(eligible198(array('all' => 1, 'group_8' => 1), 'AND'), false);
+expect198(eligible198(array('all' => 1), 'invalid'), false);
+expect198(eligible198(array('event' => 1)), false);
+expect198(eligible198(array('purchase_4' => 1)), false);
+$s->exec("CREATE TABLE test_calendar_events(id INTEGER, e_submitter INTEGER, e_member_calendar INTEGER, validated INTEGER);
+    INSERT INTO test_calendar_events VALUES (1,10,NULL,0),(2,11,11,1);
+    CREATE TABLE test_shopping_order(id INTEGER, c_member INTEGER, order_status TEXT);
+    CREATE TABLE test_shopping_order_details(order_id INTEGER, p_id INTEGER, p_quantity INTEGER);
+    INSERT INTO test_shopping_order VALUES (1,10,'ORDER_STATUS_awaiting_payment'),(2,11,'ORDER_STATUS_dispatched');
+    INSERT INTO test_shopping_order_details VALUES (1,4,1),(2,4,1),(1,5,0)");
+expect198(eligible198(array('event' => 1)), false);
+$s->exec("UPDATE test_calendar_events SET e_member_calendar=10 WHERE id=2");
+expect198(eligible198(array('event' => 1)), true);
+foreach (array('awaiting_payment', 'cancelled', 'returned', 'onhold', 'payment_received', 'dispatched') as $status) {
+    $s->exec("UPDATE test_shopping_order SET order_status='ORDER_STATUS_" . $status . "' WHERE id=1");
+    $paid = in_array($status, array('payment_received', 'dispatched'), true);
+    expect198(eligible198(array('misc_purchase' => 1)), $paid);
+    expect198(eligible198(array('purchase_4' => 1)), $paid);
+    expect198(eligible198(array('purchase_5' => 1)), false);
+    expect198(eligible198(array('purchase_4' => 0)), false);
+    expect198(eligible198(array('purchase_4' => 1, 'purchase_5' => 0, 'event' => 1), 'AND'), $paid);
+}
+$installed198 = array();
+expect198(eligible198(array('purchase_4' => 1, 'event' => 1)), false);
+expect198(eligible198(array('event' => 1, 'group_7' => 1), 'AND'), false);
+expect198(eligible198(array('misc_purchase' => 1, 'group_7' => 1)), true);
+
 // A delegated administrator must not gain access through the page dispatcher,
 // profile hooks or standalone export even if zone access has been granted.
 require_once dirname(__DIR__, 3) . '/adminzone/pages/modules_custom/admin_referrals.php';
