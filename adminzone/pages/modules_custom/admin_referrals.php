@@ -152,8 +152,8 @@ class Module_admin_referrals
         $out = new Tempcode();
         $out->attach($this->title);
         if ($GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
-            $out->attach(paragraph(hyperlink(build_url(array('page' => '_SELF', 'type' => 'payments'), '_SELF'), do_lang_tempcode('REF_PAYMENT_TITLE'))));
-            $out->attach(paragraph(hyperlink(build_url(array('page' => '_SELF', 'type' => 'reconcile'), '_SELF'), do_lang_tempcode('REFERRAL_UNFINISHED'))));
+            $out->attach(paragraph(hyperlink(build_url(array('page' => '_SELF', 'type' => 'payments'), '_SELF'), do_lang_tempcode('REF_PAYMENT_TITLE'), false, false)));
+            $out->attach(paragraph(hyperlink(build_url(array('page' => '_SELF', 'type' => 'reconcile'), '_SELF'), do_lang_tempcode('REFERRAL_UNFINISHED'), false, false)));
         }
         $out->attach($table);
         return $out;
@@ -181,7 +181,9 @@ class Module_admin_referrals
             }
             $credit = post_param_integer('credit');
             if (!referral_approve_payment($credit, post_param_string('snapshot'), post_param_string('decision_reason'))) {
-                warn_exit(do_lang_tempcode('REF_PAYMENT_CHANGED'));
+                $out->attach(paragraph(do_lang_tempcode('REF_PAYMENT_CHANGED')));
+                $out->attach(paragraph(hyperlink(build_url(array('page' => '_SELF', 'type' => 'payments', 'credit' => $credit), '_SELF'), do_lang_tempcode('REF_PAYMENT_TITLE'), false, false)));
+                return $out;
             }
             return redirect_screen($this->title, build_url(array('page' => '_SELF', 'type' => 'payments', 'credit' => $credit), '_SELF'), do_lang_tempcode('SUCCESS'));
         }
@@ -204,7 +206,7 @@ class Module_admin_referrals
             $review = referral_payment_review($row['p_credit']);
             $p = $review['p'];
             $url = build_url(array('page' => '_SELF', 'type' => 'payments', 'credit' => $p['p_credit']), '_SELF');
-            $fields->attach(results_entry(array(hyperlink($url, strval($p['p_credit'])), $p['p_scheme'], strval($p['p_referrer']),
+            $fields->attach(results_entry(array(hyperlink($url, strval($p['p_credit']), false, true), $p['p_scheme'], strval($p['p_referrer']),
                 $p['p_trigger'], $p['p_via'] . ' / ' . $p['p_txn'], $p['p_amount'] . ' ' . $p['p_currency'],
                 do_lang('REF_PAYMENT_' . strtoupper($review['prior'])),
                 do_lang('REF_PAYMENT_' . (($review['target'] === $review['prior']) ? 'KEEP' : strtoupper($review['target'])))), true));
@@ -214,14 +216,14 @@ class Module_admin_referrals
             return $out;
         }
 
-        $out->attach(paragraph(hyperlink(build_url(array('page' => '_SELF', 'type' => 'payments'), '_SELF'), do_lang_tempcode('REF_PAYMENT_TITLE'))));
+        $out->attach(paragraph(hyperlink(build_url(array('page' => '_SELF', 'type' => 'payments'), '_SELF'), do_lang_tempcode('REF_PAYMENT_TITLE'), false, false)));
         $out->attach(paragraph(do_lang_tempcode($review['manual'] ? 'REF_PAYMENT_MANUAL' : 'REF_PAYMENT_ONLY')));
         $out->attach(paragraph(escape_html(do_lang('REF_PAYMENT_PURCHASE') . ' ' . $p['p_purchase'] . ' / ' . $p['p_product'] . ' / ' . do_lang('REFERRAL_CLAIM_MEMBER') . ' ' . strval($p['p_referee']))));
         if ($review['evidence']) {
             $titles = results_field_title(array(do_lang('REF_PAYMENT_EVIDENCE'), do_lang('REF_PAYMENT_STATUS'), do_lang('REF_PAYMENT_AMOUNT'), do_lang('REF_PAYMENT_DATE')));
             $fields = new Tempcode();
             foreach ($review['evidence'] as $notice) {
-                $fields->attach(results_entry(array($notice[0], $notice[1], $notice[2] . ' ' . $notice[3], get_timezoned_date($notice[4])), true));
+                $fields->attach(results_entry(array($notice[0] . ' / ' . $notice[5], $notice[1], $notice[2] . ' ' . $notice[3], get_timezoned_date($notice[4])), true));
             }
             $out->attach(results_table(do_lang('REF_PAYMENT_NOTICE'), 0, 'notice_start', count($review['evidence']), 'notice_max', count($review['evidence']), $titles, $fields));
         }
