@@ -67,7 +67,7 @@ class RewriteProbe extends RemoteContentGrabber
         return $ch;
     }
 }
-$prefix = 'p' . PHP_VERSION_ID . '_';
+$prefix = 'p' . PHP_VERSION_ID . '_' . bin2hex(random_bytes(3)) . '_';
 $FORUM_DB = new OwnedConnector($sql, $prefix);
 $table = $prefix . 'owned';
 $sql->query("CREATE TABLE $table (id INT PRIMARY KEY, active INT NOT NULL, body TEXT NULL) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
@@ -83,12 +83,17 @@ foreach (array('badkey'=>'id int, body text', 'composite'=>'id int, b int, body 
     try { (new RewriteProbe(array('table'=>$name)+$options))->run(); throw new RuntimeException('invalid schema allowed'); }
     catch (InvalidArgumentException $e) { verify200(true, $name); }
 }
+foreach (array(array('table'=>'f_posts'), array('table'=>'translate'), array('where'=>array('missing'=>1))) as $bad) {
+    try { (new RewriteProbe($bad+$options))->run(); throw new RuntimeException('unsupported table or filter'); }
+    catch (InvalidArgumentException $e) { verify200(true, 'guarded table or filter'); }
+}
 $id = 1;
 $raw = 'https://images.invalid/mix.png?a=1&b=2';
 $encoded = str_replace('&','&amp;', $raw);
 $literal = 'https://images.invalid/raw.png?a=1&amp;b=2';
 $blocked = '<img src="https://images.invalid/blocked.png">';
 $keep = "Café 🌲 O'Reilly \\ " . $raw . ' <!--' . $blocked . '-->[code]' . $blocked . '[/code]<pre>' . $blocked . '</pre>'
+    . '[codebox]' . $blocked . '[/codebox][no_parse]' . $blocked . '[/no_parse]'
     . '<img data-src="' . $raw . '" alt=\' src="' . $raw . '"\'>';
 $body = $keep . "<IMG title='a > b' SRC = '$encoded' />" . '<img src="' . str_replace('&','&#38;', $raw) . '">'
     . '[img thumb="1"] ' . $raw . ' [/img][img]' . $literal . '[/img]';
@@ -132,4 +137,48 @@ foreach (array(2=>'case',3=>'space',4=>'filter',5=>'delete',6=>'other') as $id=>
     $g->run();
     verify200($read($id) === $expected && $FORUM_DB->updates === $id, 'conflict replay ' . $case);
 }
+// A successful prefix must not replace another failed source, or plain text.
+$id = 7;
+$one = 'https://images.invalid/one.png';
+$other = $one . '?variant=2';
+$tail = ' <img src="' . $other . '"> ' . $one;
+$body = '[img]' . $one . '[/img]' . $tail;
+$insert->execute();
+$options['start_from_id'] = 7;
+$options['end_before_id'] = 8;
+$g = new RewriteProbe($options);
+$g->run();
+$expected = '[img]' . get_custom_base_url() . '/uploads/website_specific/7/one.png[/img]' . $tail;
+verify200($read(7) === $expected && $FORUM_DB->updates === 7, 'partial success and collision');
+$g->run();
+verify200($read(7) === $expected && $FORUM_DB->updates === 7, 'partial success replay');
+
+// Two independently read versions compete with separate file destinations.
+$id = 8;
+$body = '[img]https://images.invalid/stale.png[/img]';
+$insert->execute();
+$options['start_from_id'] = 8;
+$options['end_before_id'] = 9;
+$FORUM_DB->before_update = function () use ($options,$FORUM_DB) {
+    $FORUM_DB->before_update = null;
+    (new RewriteProbe(array('local_save_path'=>'uploads/winner')+$options))->run();
+};
+$g = new RewriteProbe($options);
+$g->run();
+$winner = '[img]' . get_custom_base_url() . '/uploads/winner/8/stale.png[/img]';
+verify200($read(8) === $winner && str_starts_with(end($g->messages), 'Conflict'), 'stale worker loses');
+verify200(is_file($base . '/uploads/winner/8/stale.png') && is_file($base . '/uploads/website_specific/8/stale.png'), 'both publications retained');
+verify200($FORUM_DB->updates === 9, 'two guarded attempts');
+$g->run();
+verify200($read(8) === $winner && $FORUM_DB->updates === 9, 'local winner remains local');
+
+// Reject oversized replacement without relying on server truncation settings.
+$sql->query("CREATE TABLE {$prefix}smallbody (id INT PRIMARY KEY, active INT, body TINYTEXT) ENGINE=MyISAM");
+$body = str_repeat('x', 200) . '[img]https://images.invalid/size.png[/img]';
+$stmt = $sql->prepare("INSERT INTO {$prefix}smallbody VALUES (8,1,?)");
+$stmt->bind_param('s', $body);
+$stmt->execute();
+$g = new RewriteProbe(array('table'=>'smallbody')+$options);
+$g->run();
+verify200($sql->query("SELECT body FROM {$prefix}smallbody")->fetch_row()[0] === $body && $FORUM_DB->updates === 9 && str_starts_with(end($g->messages),'Content too long'), 'size limit');
 echo PHP_VERSION . ' PASS ' . $checks . " rewrite checks\n";

@@ -191,7 +191,7 @@ REGEX;
         while (($found = preg_match($token, $text, $m, PREG_OFFSET_CAPTURE, $offset)) === 1) {
             list($tag, $start) = $m[0];
             $offset = $start + strlen($tag);
-            if (preg_match('~^(<|\[)(/?)(code|pre|script|style|textarea|title|template|noscript|xmp|iframe|no_parse|noparse|tt)(?=[\s=>\]])~i', $tag, $block)) {
+            if (preg_match('~^(<|\[)(/?)(code|codebox|pre|script|style|textarea|title|template|noscript|xmp|iframe|no_parse|noparse|tt)(?=[\s=>\]])~i', $tag, $block)) {
                 $key = $block[1] . strtolower($block[3]);
                 if ($block[2] === '') {
                     $opaque[] = $key;
@@ -264,6 +264,11 @@ REGEX;
             || !isset($limits[$body['Type'] ?? '']) || !empty($body['Extra'])
             || isset($columns[$o['content_field'] . '_parsed'])) {
             throw new InvalidArgumentException('Expected a single integer primary key and independent text column');
+        }
+        foreach (array_keys($o['where'] ?? array()) as $key) {
+            if (!isset($columns[$key])) {
+                throw new InvalidArgumentException('Unknown filter column');
+            }
         }
         $this->capacity = $limits[$body['Type']];
     }
@@ -346,12 +351,12 @@ REGEX;
             $this->check_live_table();
         }
         $base = rtrim(get_custom_base_url(), '/');
-        if (!preg_match('~\Ahttps?://[^\s<>"\x27?#\[\]]+\z~i', $base)) {
+        if (!preg_match('~\Ahttps?://[^\s<>"\x27?#\[\]]+\z~i', $base) || !preg_match('//u', $base)) {
             throw new InvalidArgumentException('Expected a plain HTTP(S) site base');
         }
         $mappings = array();
         foreach ($referenced_urls as $source) {
-            if (str_starts_with($source, $base . '/' . $opts['local_save_path'] . '/')) {
+            if (str_starts_with($source, $base . '/uploads/')) {
                 continue;
             }
             $name = $this->save_image($source, $relative);
