@@ -45,13 +45,13 @@ class ReferralProbeDb
         return $this->db->query($sql . ' LIMIT ' . $max . ' OFFSET ' . $start)->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function query_select($table, $fields, $where, $end = '')
+    public function query_select($table, $fields, $where, $end = '', $max = null, $start = 0)
     {
         $sql = 'SELECT ' . implode(',', $fields) . ' FROM test_' . $table . ' WHERE 1=1';
         foreach ($where as $key => $value) {
             $sql .= ' AND ' . $key . '=?';
         }
-        $stmt = $this->db->prepare($sql . $end);
+        $stmt = $this->db->prepare($sql . $end . (($max === null) ? '' : ' LIMIT ' . intval($max) . ' OFFSET ' . intval($start)));
         $stmt->execute(array_values($where));
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -178,4 +178,21 @@ expect198(referral_claim_event('single', 11, 'misc_purchase', 'order:3', false),
 expect198(referral_claim_event('single', '11', 'misc_purchase', 'order:3', false), null);
 expect198(is_array(referral_claim_event('single', 11, 'other', 123, false)), true);
 expect198(referral_claim_event('single', 11, 'other', '123', false), null);
+// Two unfinished events and several possible credits. No event-to-credit link exists.
+$s->exec("UPDATE test_referral_events SET r_time=100 WHERE r_done=0");
+$s->exec("UPDATE test_referees_qualified_for SET q_time=100 WHERE q_action='misc_purchase' AND q_referee=11");
+$s->exec('PRAGMA query_only=ON');
+list($count, $rows) = referral_unfinished_page(0, 100);
+expect198($count, 2);
+expect198(count($rows), 2);
+expect198(referral_unfinished_page(1, 1), array(2, array($rows[1])));
+expect198(referral_unfinished_page(2, 1), array(2, array()));
+expect198(referral_unfinished_page(-1, 0), array(2, array($rows[0])));
+foreach ($rows as $row) {
+    expect198(strlen($row['reference']), 16);
+    expect198(array_intersect(array_keys($row), array('r_owner', 'r_key', 'q_email_address')), array());
+    $related = ($row['trigger'] === 'misc_purchase') ? 2 : 0;
+    expect198($row['related'], $related);
+    expect198($row['same_second'], $related);
+}
 echo PHP_VERSION . ' PASS ' . $checks . " checks\n";
