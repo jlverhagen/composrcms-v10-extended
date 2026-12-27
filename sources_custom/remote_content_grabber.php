@@ -51,12 +51,13 @@ class RemoteContentGrabber
         $this->opts = array(
             'local_save_path' => 'uploads/website_specific',
             'has_subdirs' => true,
+            'trusted_hosts' => array(),
 
             'url_patterns' => array(
                 '^' . preg_quote('http://example.com/', '#') . '.*$',
             ),
             'url_modifier' => function($url) { return $url; }, // TODO: Against coding standards to have a function directly on an array item
-            'filename_extractor' => function($url) { return preg_replace('#\?.*$#', '', basename($url)); }, // TODO: Against coding standards to have a function directly on an array item
+            'filename_extractor' => function($url) { return basename(parse_url($url, PHP_URL_PATH)); }, // TODO: Against coding standards to have a function directly on an array item
 
             'db' => $GLOBALS['FORUM_DB'],
             'table' => 'f_posts',
@@ -189,17 +190,22 @@ class RemoteContentGrabber
         }
 
         $referenced_urls = array();
+        $spans = array();
         foreach ($this->url_context_regexps as $content_regexp) {
-            if (preg_match_all('#' . $content_regexp . '#i', $content, $matches_context) === false) {
+            if (preg_match_all('#' . $content_regexp . '#i', $content, $matches_context, PREG_OFFSET_CAPTURE) === false) {
                 throw new RuntimeException('Image context matching failed');
             }
-            foreach ($matches_context[1] as $source) {
+            foreach ($matches_context[1] as list($source, $offset)) {
                 foreach ($opts['url_patterns'] as $url_regexp) {
                     $matched = preg_match('#' . $url_regexp . '#', $source, $matches_urls);
                     if ($matched === false) {
                         throw new RuntimeException('URL matching failed');
                     }
                     if (($matched === 1) && ($matches_urls[0] !== '')) {
+                        if (!$opts['testing_mode'] && ($source !== $matches_urls[0])) {
+                            continue;
+                        }
+                        $spans[$offset] = $source;
                         $referenced_urls[$matches_urls[0]] = $matches_urls[0];
                     }
                 }
@@ -213,91 +219,248 @@ class RemoteContentGrabber
             return count($referenced_urls);
         }
 
-        // Work out save position
-        if ($opts['has_subdirs']) {
-            $_path_base = $opts['local_save_path'] . '/' . $_id;
-        } else {
-            $_path_base = $opts['local_save_path'];
+        if (!$referenced_urls) {
+            return;
         }
-        $path_base = get_custom_file_base() . '/' . $_path_base;
-        $url_base = get_custom_base_url() . '/' . $_path_base;
+        $relative = $opts['local_save_path'];
+        if (!is_string($relative) || !preg_match('~\Auploads(?:/[a-zA-Z0-9_-]{1,80})+\z~', $relative)) {
+            throw new InvalidArgumentException('Expected a dedicated path below uploads');
+        }
+        if ($opts['has_subdirs']) {
+            $relative .= '/' . $this->checked_id($id);
+        }
 
-        // Download referenced URLs
-        $downloaded_urls = array();
-        foreach ($referenced_urls as $referenced_url) {
-            $download_url = call_user_func($opts['url_modifier'], $referenced_url);
-            // Find target filename
-            if ($opts['filename_extractor'] === null) {
-                // No extractor function, so we need to do a HEAD request...
-
-                $test = http_download_file($download_url, 0, false);
-                if ($test === null) {
-                    $this->log('Could not touch URL ' . $referenced_url . ' (while processing ' . $_id . ')');
-                    continue;
-                }
-
-                global $HTTP_FILENAME;
-                $filename = $HTTP_FILENAME;
-
-                if ($filename === null) {
-                    $this->log('Could not find filename for ' . $referenced_url . ' (while processing ' . $_id . ')');
-                    continue;
-                }
-            } else {
-                $filename = call_user_func($opts['filename_extractor'], $referenced_url);
-            }
-
-            if (empty($filename)) {
-                $this->log('Empty filename for ' . $referenced_url . ' (while processing ' . $_id . ')');
+        $mappings = array();
+        foreach ($referenced_urls as $source) {
+            $name = $this->save_image($source, $relative);
+            if ($name === null) {
+                $this->log('Skipped image in row ' . $_id);
                 continue;
             }
-
-            // Where it will be saved to
-            $file_path = $path_base . '/' . $filename;
-            $file_url = $url_base . '/' . $filename;
-
-            // Download if not currently there
-            if (is_file($file_path)) {
-                $this->log('Already downloaded URL ' . $referenced_url . ' as ' . $filename . ' (while processing ' . $_id . ')');
-            } else {
-                $data = http_download_file($download_url, null, false);
-                if (empty($data)) {
-                    $this->log('Could not download URL ' . $referenced_url . ' (while processing ' . $_id . ')');
-                    continue;
-                } else {
-                    $this->log('Downloaded URL ' . $referenced_url . ' as ' . $filename . ' (while processing ' . $_id . ')');
-                }
-
-                // Make directory if missing
-                @mkdir($path_base, 0777, true);
-
-                // Save
-                file_put_contents($file_path, $data);
-                fix_permissions($file_path);
-                sync_file($file_path);
-            }
-
-            // Note mappings
-            $downloaded_urls[$referenced_url] = $file_url;
+            $mappings[$source] = get_custom_base_url() . '/' . $relative . '/' . $name;
         }
-
-        // No changes?
-        if (count($downloaded_urls) == 0) {
+        if (!$mappings) {
             return;
         }
 
-        // Alter content
-        foreach ($downloaded_urls as $referenced_url => $file_url) {
-            $content = str_replace($referenced_url, $file_url, $content);
+        // Never replace a failed URL just because it contains a successful URL.
+        krsort($spans, SORT_NUMERIC);
+        foreach ($spans as $offset => $source) {
+            if (isset($mappings[$source])) {
+                $content = substr_replace($content, $mappings[$source], $offset, strlen($source));
+            }
         }
-
-        // Save content
-        if (!$opts['testing_mode']) {
-            $opts['db']->query_update($opts['table'], array($opts['content_field'] => $content), array($opts['id_field'] => $id), '', 1);
-        }
-
-        // Log
+        $opts['db']->query_update($opts['table'], array($opts['content_field'] => $content), array($opts['id_field'] => $id), '', 1);
         $this->log('Done ' . $_id);
+    }
+
+    private function valid_leaf($name)
+    {
+        return is_string($name)
+            && preg_match('/\A[a-z0-9][a-z0-9_-]{0,95}\.(?:png|jpe?g|gif|webp)\z/i', $name)
+            && !preg_match('/\A(?:con|prn|aux|nul|com[0-9]|lpt[0-9])\./i', $name);
+    }
+
+    // Require an explicit DNS name and pinned global IPv4. No DNS fallback,
+    // credentials, alternate ports, fragment, proxy or redirect processing.
+    private function origin($url)
+    {
+        if (!is_string($url) || (strlen($url) > 4096) || !preg_match('/\Ahttps:\/\/([a-z0-9.-]+)\/[!-~]*\z/', $url, $matches)) {
+            return null;
+        }
+        $host = $matches[1];
+        $ip = $this->opts['trusted_hosts'][$host] ?? null;
+        if (!is_string($ip) || !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_GLOBAL_RANGE)
+            || !filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)
+            || !preg_match('/\.[a-z]{2,63}\z/', $host) || (strpbrk($url, "\\#\"<>") !== false)) {
+            return null;
+        }
+        return $host . ':443:' . $ip;
+    }
+
+    private function save_image($source, $relative)
+    {
+        if ($this->origin($source) === null) {
+            return null;
+        }
+        $url = call_user_func($this->opts['url_modifier'], $source);
+        $pin = $this->origin($url);
+        if ($pin === null) {
+            return null;
+        }
+        $extract = $this->opts['filename_extractor'];
+        if ($extract !== null) {
+            $name = call_user_func($extract, $source);
+            if (!$this->valid_leaf($name)) {
+                return null;
+            }
+        }
+        $response = $this->download($url, $pin);
+        if ($response === null) {
+            return null;
+        }
+        list($data, $type, $disposition) = $response;
+        if ($extract === null) {
+            if (!preg_match('/\A(?:attachment|inline);\s*filename=(?:"([^"]+)"|([^\s";]+))\z/i', $disposition, $parts)) {
+                return null;
+            }
+            $name = $parts[3] ?? $parts[1];
+        }
+        if (!$this->valid_leaf($name) || !$this->valid_image($name, $type, $data)) {
+            return null;
+        }
+        $dir = $this->directory($relative);
+        return (($dir !== null) && $this->publish($dir, $name, $data)) ? $name : null;
+    }
+
+    private $requests = 0;
+    private $bytes = 0;
+    private $deadline = null;
+
+    protected function new_handle()
+    {
+        return curl_init();
+    }
+
+    private function download($url, $pin)
+    {
+        $this->deadline ??= hrtime(true) + 60000000000;
+        $remaining = (int)(($this->deadline - hrtime(true)) / 1000000);
+        if (($remaining < 1) || ($this->requests >= 32) || ($this->bytes >= 33554432)
+            || !function_exists('curl_init') || !function_exists('imagecreatefromstring')) {
+            return null;
+        }
+        $this->requests++;
+        $data = '';
+        $headers = array();
+        $header_bytes = 0;
+        $handle = $this->new_handle();
+        if (!$handle || !curl_setopt_array($handle, array(
+            CURLOPT_URL => $url,
+            CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+            CURLOPT_RESOLVE => array($pin),
+            CURLOPT_PROXY => '',
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_SSL_VERIFYHOST => 2,
+            CURLOPT_CONNECTTIMEOUT_MS => min(3000, $remaining),
+            CURLOPT_TIMEOUT_MS => min(10000, $remaining),
+            CURLOPT_HEADERFUNCTION => function ($ch, $line) use (&$headers, &$header_bytes) {
+                $length = strlen($line);
+                $header_bytes += $length;
+                if (($header_bytes > 16384) || preg_match('/^[ \t]/', $line)) {
+                    return 0;
+                }
+                $pair = explode(':', $line, 2);
+                if (count($pair) === 2) {
+                    $key = strtolower(trim($pair[0]));
+                    if (in_array($key, array('content-type', 'content-disposition', 'content-encoding', 'content-length'), true)) {
+                        if (isset($headers[$key])) {
+                            return 0;
+                        }
+                        $headers[$key] = trim($pair[1], " \t\r\n");
+                    }
+                }
+                return $length;
+            },
+            CURLOPT_WRITEFUNCTION => function ($ch, $chunk) use (&$data) {
+                $length = strlen($chunk);
+                $this->bytes += $length;
+                if (($this->bytes > 33554432) || (strlen($data) + $length > 5242880)) {
+                    return 0;
+                }
+                $data .= $chunk;
+                return $length;
+            },
+        ))) {
+            return null;
+        }
+        if (!curl_exec($handle) || (curl_getinfo($handle, CURLINFO_RESPONSE_CODE) !== 200)
+            || ($data === '') || isset($headers['content-encoding'])
+            || (isset($headers['content-length']) && ($headers['content-length'] !== strval(strlen($data))))) {
+            return null;
+        }
+        return array($data, strtolower($headers['content-type'] ?? ''), $headers['content-disposition'] ?? '');
+    }
+
+    private function valid_image($name, $type, $data)
+    {
+        $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        if ($type !== 'image/' . (($ext === 'jpg') ? 'jpeg' : $ext)) {
+            return false;
+        }
+        // Treat decoder warnings (including partially decoded images) as failures.
+        $warning = false;
+        set_error_handler(function () use (&$warning) {
+            $warning = true;
+            return true;
+        });
+        try {
+            $info = getimagesizefromstring($data);
+            if (!$info || ($info['mime'] !== $type) || ($info[0] * $info[1] > 8000000)) {
+                return false;
+            }
+            $image = imagecreatefromstring($data);
+            return !$warning && ($image !== false) && (imagesx($image) === $info[0]) && (imagesy($image) === $info[1]);
+        } finally {
+            restore_error_handler();
+        }
+    }
+
+    // The custom base and all ancestors must be controlled by the operator.
+    private function directory($relative)
+    {
+        $dir = realpath(get_custom_file_base());
+        if ($dir === false) {
+            return null;
+        }
+        foreach (explode('/', $relative) as $component) {
+            $dir .= '/' . $component;
+            clearstatcache(true);
+            if (!is_dir($dir) && !@mkdir($dir, 0750) && !is_dir($dir)) {
+                return null;
+            }
+            if (is_link($dir) || (realpath($dir) !== $dir) || (fileperms($dir) & 0002)) {
+                return null;
+            }
+        }
+        return $dir;
+    }
+
+    protected function write_stage($stream, $data)
+    {
+        return (@fwrite($stream, $data) === strlen($data)) && @fflush($stream) && @fsync($stream);
+    }
+
+    private function publish($dir, $name, $data)
+    {
+        $target = $dir . '/' . $name;
+        if ((@lstat($target) !== false) || !function_exists('link') || !function_exists('fsync')) {
+            return false;
+        }
+        $stage = $dir . '/.grab-' . bin2hex(random_bytes(16)) . '.part';
+        $stream = @fopen($stage, 'xb');
+        if (!$stream) {
+            return false;
+        }
+        try {
+            if (!@chmod($stage, 0640) || !$this->write_stage($stream, $data) || !@fclose($stream)) {
+                return false;
+            }
+            $digest = hash('sha256', $data);
+            if ((@hash_file('sha256', $stage) !== $digest) || !@link($stage, $target)) {
+                return false;
+            }
+            clearstatcache(true);
+            return !is_link($target) && (@hash_file('sha256', $target) === $digest);
+        } finally {
+            if (is_resource($stream)) {
+                fclose($stream);
+            }
+            if (!@unlink($stage)) {
+                throw new RuntimeException('Could not remove owned staging file');
+            }
+        }
     }
 
     protected function log($message)

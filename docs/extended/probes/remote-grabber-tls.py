@@ -1,0 +1,65 @@
+"""Run only with a new scratch directory. The server binds only to loopback."""
+import base64
+import http.server
+import pathlib
+import ssl
+import subprocess
+import sys
+import threading
+
+root = pathlib.Path(sys.argv[1]).resolve()
+root.mkdir(mode=0o700)
+cert = root / 'cert.pem'
+key = root / 'key.pem'
+subprocess.run(['openssl','req','-new','-newkey','rsa:2048','-nodes','-x509','-days','1',
+                '-subj','/CN=images.invalid','-addext','subjectAltName=DNS:images.invalid',
+                '-keyout',str(key),'-out',str(cert)],check=True,stderr=subprocess.DEVNULL)
+png = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=')
+(root / 'original.png').write_bytes(png)
+requests = []
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        requests.append(self.path)
+        assert self.headers['Host'] == 'images.invalid'
+        assert not any(k in self.headers for k in ('Cookie','Authorization','Proxy-Authorization'))
+        case = self.path.split('?')[0][1:].split('.')[0]
+        data = {'zero':b'0', 'empty':b'', 'truncated':png[:32], 'text':b'not an image'}.get(case, png)
+        if case in ('big','total'):
+            data = b'x' * (5242881 if case == 'big' else 5242880)
+        self.send_response({'redirect':302, 'error':404, 'partial':206}.get(case, 200))
+        if case == 'redirect':
+            self.send_header('Location','https://images.invalid/forbidden.png')
+        self.send_header('Content-Type','image/jpeg' if case == 'mime' else 'image/png')
+        self.send_header('Content-Length',str(len(data) + int(case == 'short')))
+        if case != 'missing':
+            name = {'reserved':'CON.png','double':'x.php.png','path':'dir/a.png','wrong':'a.jpg'}.get(case,'header.png')
+            self.send_header('Content-Disposition','attachment; filename="' + name + '"')
+        if case == 'duplicate':
+            self.send_header('Content-Disposition','attachment; filename="another.png"')
+        if case == 'long':
+            self.send_header('X-Padding','X'*17000)
+        self.end_headers()
+        try:
+            self.wfile.write(data)
+        except (ConnectionError, ssl.SSLError):
+            pass
+
+ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+ctx.load_cert_chain(cert, key)
+with http.server.HTTPServer(('127.0.0.1',0), Handler) as server:
+    server.socket = ctx.wrap_socket(server.socket, server_side=True)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    for php in sys.argv[2:]:
+        requests.clear()
+        subprocess.run([php, str(pathlib.Path(__file__).with_name('remote-grabber-download.php')),
+                        str(root),str(server.server_port)],check=True)
+        assert '/forbidden.png' not in requests
+        assert requests.count('/budget.png') == 32 and requests.count('/total.png') == 7
+        assert requests.count('/ok.png?secret=1') == 1
+        assert not any('blocked' in u for u in requests)
+        print(php, len(requests), 'loopback GETs, budgets and destinations verified', flush=True)
+    server.shutdown()

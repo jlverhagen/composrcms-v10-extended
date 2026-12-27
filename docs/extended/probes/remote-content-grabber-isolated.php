@@ -81,53 +81,11 @@ foreach (array('[img]URL[/img]', '[img thumb="1"]URL[/img]', '<img src="URL">', 
                 assert_plan_untouched();
                 return;
             }
-            ck($GLOBALS['http'] === array(array($url, null)), 'one captured download'); ck(file_get_contents(local_path($sub)) === "fixture\0image", 'native binary save');
-            ck(count($GLOBALS['permissions']) === 1 && $GLOBALS['sync'] === $GLOBALS['permissions'], 'permission/sync service');
-            ck(count($GLOBALS['FORUM_DB']->writes) === ($test ? 0 : 1), 'live database update');
-            if (!$test) { ck($GLOBALS['FORUM_DB']->writes[0] === array('f_posts', array('p_post' => str_replace($url, local_url($sub), $content)), array('id' => 7), '', 1), 'captured rewrite projection'); }
-            ck(count($g->messages) === 2 && $g->messages[1] === 'Done 7', 'success logs');
+            ck(!$GLOBALS['http'] && !$GLOBALS['FORUM_DB']->writes && !is_file(local_path($sub)), 'no default network authority');
         });
     } }
 }
-tc('duplicate contexts and overlapping patterns', function () {
-    reset_fixture(); $url = 'http://example.com/a.png?x=1'; $g = grabber(array('testing_mode' => false, 'url_patterns' => array('^http://example\.com/.*$', '^http://.*$'), 'url_modifier' => function ($s) { return $s . '&original=1'; }));
-    $g->row(row_data(image($url) . '<img src="' . $url . '">' . $url));
-    ck($GLOBALS['http'] === array(array($url . '&original=1', null)), 'deduplicated modified URL');
-    ck(file_get_contents(local_path()) === "fixture\0image", 'query stripped filename');
-    ck(substr_count($GLOBALS['FORUM_DB']->writes[0][1]['p_post'], local_url()) === 3, 'current global replacement preserved');
-});
-foreach (array('success', 'head_fail', 'no_filename', 'empty_filename', 'download_fail', 'empty_download', 'zero_download') as $mode) {
-    tc('HEAD ' . $mode, function () use ($mode) {
-        reset_fixture(); $g = grabber(array('filename_extractor' => null, 'testing_mode' => false));
-        if ($mode === 'head_fail') { $GLOBALS['head_data'] = null; }
-        if ($mode === 'no_filename') { $GLOBALS['head_filename'] = null; }
-        if ($mode === 'empty_filename') { $GLOBALS['head_filename'] = ''; }
-        if ($mode === 'download_fail') { $GLOBALS['download_data'] = null; }
-        if ($mode === 'empty_download') { $GLOBALS['download_data'] = ''; }
-        if ($mode === 'zero_download') { $GLOBALS['download_data'] = '0'; }
-        $g->row(row_data(image('http://example.com/a.png')));
-        ck(count($GLOBALS['http']) === (in_array($mode, array('head_fail', 'no_filename', 'empty_filename'), true) ? 1 : 2), 'HEAD/download calls');
-        ck($GLOBALS['http'][0][1] === 0, 'zero-byte HEAD adapter request');
-        ck(count($GLOBALS['FORUM_DB']->writes) === ($mode === 'success' ? 1 : 0), 'failed downloads no rewrite');
-        ck(is_file(local_path(true, 'header.png')) === ($mode === 'success'), 'only success saved');
-        ck(count($g->messages) === ($mode === 'success' ? 2 : 1), 'failure logs');
-    });
-}
-foreach (array(null, '', '0') as $filename) { tc('empty custom filename ' . json_encode($filename), function () use ($filename) {
-    reset_fixture(); $g = grabber(array('testing_mode' => false, 'filename_extractor' => function ($url) use ($filename) { return $filename; })); $g->row(row_data(image('http://example.com/a.png')));
-    ck($GLOBALS['http'] === array() && count($g->messages) === 1 && strpos($g->messages[0], 'Empty filename') === 0, 'empty extractor no download');
-}); }
-tc('existing native file reused without overwrite', function () {
-    reset_fixture(); mkdir(dirname(local_path()), 0700, true); file_put_contents(local_path(), 'already-owned'); $g = grabber(array('testing_mode' => false)); $g->row(row_data(image('http://example.com/a.png')));
-    ck(file_get_contents(local_path()) === 'already-owned' && $GLOBALS['http'] === array(), 'existing bytes unchanged/no HTTP');
-    ck($GLOBALS['permissions'] === array() && $GLOBALS['sync'] === array(), 'existing no sync'); ck(count($GLOBALS['FORUM_DB']->writes) === 1, 'existing file mapped');
-});
-tc('multiple downloads with one missing', function () {
-    reset_fixture(); $g = grabber(array('testing_mode' => false, 'filename_extractor' => function ($url) { return strpos($url, 'missing') !== false ? '' : basename($url); }));
-    $g->row(row_data(image('http://example.com/a.png') . image('http://example.com/b.png') . image('http://example.com/missing.png')));
-    ck(count($GLOBALS['http']) === 2 && file_get_contents(local_path(true, 'b.png')) === "fixture\0image", 'two successful files');
-    ck(strpos($GLOBALS['FORUM_DB']->writes[0][1]['p_post'], '[img]http://example.com/missing.png[/img]') !== false, 'failed URL unchanged');
-});
+// Live download cases now use real cURL and a disposable TLS fixture in remote-grabber-download.php.
 foreach (array(null, array(), array('category' => 1)) as $where) { foreach (array(null, 104) as $end) {
     tc('pagination captured SQL ' . json_encode(array($where, $end)), function () use ($where, $end) {
         reset_fixture(); $db = $GLOBALS['FORUM_DB']; for ($i = 1; $i <= 105; ++$i) { $db->rows[] = array('id' => $i, 'p_post' => '', 'category' => 1); }
@@ -211,5 +169,5 @@ tc('interruption and resume', function () {
     ck(grabber(array('start_from_id'=>'8'))->run() === array('rows'=>1, 'candidates'=>0), 'resume');
     assert_plan_untouched();
 });
-echo json_encode(array('php' => PHP_VERSION, 'assertions' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual addon source, captured HTTP/DB/permission/sync services, native owned disposable files only. No real network/SQL/CMS/FPM/browser/provider/security, installed dry-run or migration acceptance. Legacy live empty-zero and global replacement behavior preserved; see #200.'), JSON_PRETTY_PRINT) . "\n";
+echo json_encode(array('php' => PHP_VERSION, 'assertions' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual addon source, captured HTTP/DB/permission/sync services, native owned disposable files only. No real network/SQL/CMS/FPM/browser/provider/security, installed dry-run or migration acceptance. Live transport is covered separately; see #200.'), JSON_PRETTY_PRINT) . "\n";
 exit(count($failures) === 0 ? 0 : 1);
