@@ -82,23 +82,27 @@ function denied_round($callback, $reason) {
 $checks = 0;
 $SITE_DB = $DB_STATIC_OBJECT = $a = new RoundFixture();
 $b = new RoundFixture();
-foreach (array('reported_content', 'report_rounds', 'report_entries', 'news') as $fixture) {
+foreach (array('reported_content', 'report_rounds', 'report_entries', 'report_guest_review', 'news') as $fixture) {
     if ($a->table_exists($fixture)) throw new RuntimeException('Requires fresh fixture prefix');
 }
 $module = new RoundWorker();
 $module->install();
-verify_round($module->info()['version'] === 4, 'module version');
+verify_round($module->info()['version'] === 5, 'module version');
 $legacy = array('r_session_id'=>'old', 'r_content_type'=>'news', 'r_content_id'=>'5', 'r_counts'=>1);
 $a->query_insert('reported_content', $legacy);
 $a->create_table('news', array('id'=>'*AUTO_LINK', 'validated'=>'BINARY', 'news_category'=>'INTEGER'));
 $a->query_insert('news', array('id'=>5, 'validated'=>1, 'news_category'=>4));
 // Reproduce a populated v3 installation by removing only the empty fixture tables.
-foreach (array('report_rounds', 'report_entries') as $table) {
+foreach (array('report_rounds', 'report_entries', 'report_guest_review') as $table) {
     if ($a->query_select($table)) throw new RuntimeException('Expected empty fixture');
     $a->sql->query('DROP TABLE ' . $a->table_prefix . $table);
 }
 $module->install(3);
-$module->install(3);
+if ($a->query_select('report_guest_review')) throw new RuntimeException('Expected empty guest table');
+$a->sql->query('DROP TABLE ' . $a->table_prefix . 'report_guest_review');
+$module->install(4);
+$module->install(4);
+verify_round($a->table_exists('report_guest_review'), 'v4 upgrade');
 verify_round($a->table_exists('report_rounds') && $a->table_exists('report_entries'), 'v3 upgrade');
 $target = 'news';
 $item = '5';
@@ -121,8 +125,34 @@ denied_round(fn() => $module->form(), 'ALREADY_REPORTED_CONTENT');
 $_POST = array('anonymous'=>0);
 denied_round(fn() => $module->actualiser(), 'ALREADY_REPORTED_CONTENT');
 $guest = true;
-denied_round(fn() => $module->actualiser(), 'REPORT_SIGN_IN');
+$session = '';
+denied_round(fn() => $module->actualiser(), 'REPORT_SESSION_REQUIRED');
+$session = 'guest-a';
+$mode = 'member';
+denied_round(fn() => $module->actualiser(), 'REPORT_NOT_READY');
+$mode = 'review';
+$module->form();
+verify_round($rendered_mode === 'review', 'guest mode');
+$other = $module->snapshot('5');
+$module->actualiser();
+verify_round($effects === array('topic', false), 'guest sent for review');
+$effects = array();
+$SITE_DB = $a;
+denied_round(fn() => $module->claim($other), 'REPORT_NOT_READY');
+denied_round(fn() => $module->actualiser(), 'ALREADY_REPORTED_CONTENT');
+verify_round(!$effects, 'no duplicate guest post');
+$SITE_DB = $b;
+$session = 'guest-b';
+$module->actualiser();
+$reviews = $a->query_select('report_guest_review');
+verify_round(count($reviews) === 2 && $reviews[0]['r_stage'] === 2 && $reviews[1]['r_stage'] === 2 && !str_contains(json_encode($reviews), 'guest-'), 'review only and no raw session');
+verify_round($a->query_select_value('report_rounds','r_total') === 1 && $a->query_select_value('news','validated') === 1, 'guest churn cannot reach threshold');
+$effects = array();
 $guest = false;
+$account = 15;
+denied_round(fn() => $module->actualiser(), 'REPORT_NOT_READY');
+unset($mode);
+$account = 14;
 verify_round(!$effects, 'rejections before forum effects');
 $entries = $a->query_select('report_entries');
 verify_round(count($entries) === 1 && $entries[0]['r_reporter'] === 14 && $entries[0]['r_post'] === 10 && $entries[0]['r_topic'] === 9, 'identity');
@@ -142,10 +172,15 @@ verify_round(!$effects, 'stale form');
 $module->form();
 verify_round($rendered_round === 2, 'new form');
 $round = '2';
+$guest = true;
+$module->actualiser();
+verify_round($a->query_select_value('report_rounds','r_total') === 0 && count($a->query_select('report_guest_review')) === 3, 'guest fresh round never counts');
+$guest = false;
 $module->actualiser();
 verify_round(count($a->query_select('report_entries')) === 4, 're-report and history');
 $module->uninstall();
 $module->install();
+verify_round(count($a->query_select('report_guest_review')) === 3, 'reviews retained');
 denied_round(fn() => $module->actualiser(), 'ALREADY_REPORTED_CONTENT');
 verify_round($a->query_select('reported_content') === array($legacy), 'legacy preserved');
 $account = 17;
