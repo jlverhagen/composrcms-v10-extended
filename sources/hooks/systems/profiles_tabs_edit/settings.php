@@ -263,7 +263,16 @@ class Hook_profiles_tabs_edit_settings
                 attach_message(do_lang_tempcode('SUCCESS_SAVE'), 'inform');
             }
         } elseif (post_param_integer('validated', 0) == 1) { // Special support for just approving
+            if (!has_privilege($member_id_viewing, 'member_maintenance')) {
+                access_denied('I_PRIVILEGE', 'member_maintenance');
+            }
             $GLOBALS['FORUM_DB']->query_update('f_members', array('m_validated' => 1), array('id' => $member_id_of), '', 1);
+            if (addon_installed('referrals')) {
+                require_code('referrals');
+                if (function_exists('referral_validated')) {
+                    referral_validated($member_id_of, 'staff');
+                }
+            }
 
             require_code('mail');
             $_login_url = build_url(array('page' => 'login'), get_module_zone('login'), null, false, false, true);
