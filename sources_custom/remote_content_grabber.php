@@ -270,7 +270,7 @@ class RemoteContentGrabber
         }
         $host = $matches[1];
         $ip = $this->opts['trusted_hosts'][$host] ?? null;
-        if (!is_string($ip) || !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_GLOBAL_RANGE)
+        if (!is_string($ip) || (intval($ip) >= 224) || !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_GLOBAL_RANGE)
             || !filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)
             || !preg_match('/\.[a-z]{2,63}\z/', $host) || (strpbrk($url, "\\#\"<>") !== false)) {
             return null;
@@ -291,7 +291,7 @@ class RemoteContentGrabber
         $extract = $this->opts['filename_extractor'];
         if ($extract !== null) {
             $name = call_user_func($extract, $source);
-            if (!$this->valid_leaf($name)) {
+            if (!$this->valid_leaf($name) || ($this->directory($relative, $name) === null)) {
                 return null;
             }
         }
@@ -389,6 +389,13 @@ class RemoteContentGrabber
         if ($type !== 'image/' . (($ext === 'jpg') ? 'jpeg' : $ext)) {
             return false;
         }
+        // Some decoders accept truncated streams or ignore trailing bytes.
+        if ((($ext === 'png') && !str_ends_with($data, "\x00\x00\x00\x00IEND\xaeB\x60\x82"))
+            || (($type === 'image/jpeg') && !str_ends_with($data, "\xff\xd9"))
+            || (($ext === 'gif') && !str_ends_with($data, "\x3b"))
+            || (($ext === 'webp') && ((strlen($data) < 12) || (unpack('V', substr($data, 4, 4))[1] !== strlen($data) - 8)))) {
+            return false;
+        }
         // Treat decoder warnings (including partially decoded images) as failures.
         $warning = false;
         set_error_handler(function () use (&$warning) {
@@ -408,7 +415,7 @@ class RemoteContentGrabber
     }
 
     // The custom base and all ancestors must be controlled by the operator.
-    private function directory($relative)
+    private function directory($relative, $check_leaf = null)
     {
         $dir = realpath(get_custom_file_base());
         if ($dir === false) {
@@ -417,12 +424,19 @@ class RemoteContentGrabber
         foreach (explode('/', $relative) as $component) {
             $dir .= '/' . $component;
             clearstatcache(true);
+            // Preflight known names without creating empty directories.
+            if (($check_leaf !== null) && (@lstat($dir) === false)) {
+                return $dir;
+            }
             if (!is_dir($dir) && !@mkdir($dir, 0750) && !is_dir($dir)) {
                 return null;
             }
             if (is_link($dir) || (realpath($dir) !== $dir) || (fileperms($dir) & 0002)) {
                 return null;
             }
+        }
+        if (($check_leaf !== null) && (@lstat($dir . '/' . $check_leaf) !== false)) {
+            return null;
         }
         return $dir;
     }
@@ -444,11 +458,11 @@ class RemoteContentGrabber
             return false;
         }
         try {
-            if (!@chmod($stage, 0640) || !$this->write_stage($stream, $data) || !@fclose($stream)) {
+            if (!@chmod($stage, 0600) || !$this->write_stage($stream, $data) || !@fclose($stream)) {
                 return false;
             }
             $digest = hash('sha256', $data);
-            if ((@hash_file('sha256', $stage) !== $digest) || !@link($stage, $target)) {
+            if ((@hash_file('sha256', $stage) !== $digest) || !@chmod($stage, 0640) || !@link($stage, $target)) {
                 return false;
             }
             clearstatcache(true);

@@ -30,7 +30,7 @@ class PrivateGrabber extends RemoteContentGrabber
         $ch = curl_init();
         check200(curl_setopt_array($ch, array(
             CURLOPT_CONNECT_TO => array('images.invalid:443:127.0.0.1:' . $GLOBALS['port']),
-            CURLOPT_CAINFO => $GLOBALS['root'] . '/cert.pem',
+            CURLOPT_CAINFO => ($this->mode === 'untrusted') ? '/dev/null' : $GLOBALS['root'] . '/cert.pem',
         )), 'loopback only');
         return $ch;
     }
@@ -38,6 +38,15 @@ class PrivateGrabber extends RemoteContentGrabber
         if ($this->mode === 'short') { fwrite($stream, 'x'); return false; }
         if ($this->mode === 'corrupt') { return parent::write_stage($stream, 'x'); }
         if ($this->mode === 'interrupt') { throw new RuntimeException('interrupted'); }
+        if ($this->mode === 'parallel') {
+            $base = get_custom_file_base();
+            touch($base . '/ready-' . getmypid());
+            $until = microtime(true) + 5;
+            while (count(glob($base . '/ready-*')) !== 2) {
+                if (microtime(true) > $until) { throw new RuntimeException('barrier timeout'); }
+                usleep(10000);
+            }
+        }
         if ($this->mode === 'race') {
             $dir = dirname(stream_get_meta_data($stream)['uri']);
             file_put_contents($dir . '/race.png', 'competitor');
@@ -73,7 +82,7 @@ check200(file_get_contents($dir . '/2/header.png') === $png, 'header leaf');
 $success = count($FORUM_DB->writes);
 check200($success === 2, 'two successful mappings');
 
-foreach (array('reserved','double','path','wrong','missing','duplicate','redirect','mime','partial','short','error','zero','empty','big','truncated','text','long') as $case) {
+foreach (array('reserved','double','path','wrong','missing','duplicate','redirect','mime','partial','short','error','zero','empty','big','truncated','tail','text','long') as $case) {
     $head->row(3, img200($case . '.png'));
     check200(!file_exists($dir . '/3') && count($FORUM_DB->writes) === $success, $case);
 }
@@ -84,7 +93,7 @@ foreach (array('http://images.invalid','https://other.invalid','https://images.i
     make200()->row(4, '[img]' . $url . '/blocked.png[/img]');
 }
 make200(array('url_modifier'=>function () { return 'https://other.invalid/blocked.png'; }))->row(4, img200('blocked.png'));
-foreach (array('127.0.0.1','192.168.0.1','bad','::1') as $addr) {
+foreach (array('127.0.0.1','192.168.0.1','bad','::1','224.0.0.1') as $addr) {
     make200(array('trusted_hosts'=>array('images.invalid'=>$addr)))->row(4, img200('blocked.png'));
 }
 check200(!file_exists($dir . '/4'), 'blocked before transfer');
@@ -121,4 +130,28 @@ foreach (array('budget'=>35,'total'=>10) as $name=>$n) {
     for ($i=0; $i<$n; $i++) { $g->row(2, img200($name . '.png')); }
 }
 check200(count($FORUM_DB->writes) === $success, 'failed or occupied targets never mapped');
+$g = make200();
+$g->mode = 'untrusted';
+$g->row(8, img200('blocked.png'));
+check200(!is_dir($dir . '/8') && count($FORUM_DB->writes) === $success, 'TLS verification required');
+$children = array();
+for ($i=0; $i<2; $i++) {
+    $pid = pcntl_fork();
+    if ($pid === -1) { throw new RuntimeException('fork failed'); }
+    if ($pid === 0) {
+        $g = make200();
+        $g->mode = 'parallel';
+        $g->row(9, img200('parallel.png'));
+        exit(count($FORUM_DB->writes) === $success ? 0 : 42);
+    }
+    $children[] = $pid;
+}
+$outcomes = array();
+foreach ($children as $pid) {
+    check200(pcntl_waitpid($pid, $status) === $pid && pcntl_wifexited($status), 'worker stopped');
+    $outcomes[] = pcntl_wexitstatus($status);
+}
+sort($outcomes);
+check200($outcomes === array(0,42) && count(glob($base . '/ready-*')) === 2, 'exactly one concurrent mapping');
+check200(file_get_contents($dir . '/9/parallel.png') === $png && !glob($dir . '/9/.grab-*'), 'parallel publication');
 echo PHP_VERSION . ' PASS ' . $checks . " checks\n";

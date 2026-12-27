@@ -27,7 +27,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         assert self.headers['Host'] == 'images.invalid'
         assert not any(k in self.headers for k in ('Cookie','Authorization','Proxy-Authorization'))
         case = self.path.split('?')[0][1:].split('.')[0]
-        data = {'zero':b'0', 'empty':b'', 'truncated':png[:32], 'text':b'not an image'}.get(case, png)
+        data = {'zero':b'0', 'empty':b'', 'tail':png[:-1], 'truncated':png[:32], 'text':b'not an image'}.get(case, png)
         if case in ('big','total'):
             data = b'x' * (5242881 if case == 'big' else 5242880)
         self.send_response({'redirect':302, 'error':404, 'partial':206}.get(case, 200))
@@ -60,6 +60,8 @@ with http.server.HTTPServer(('127.0.0.1',0), Handler) as server:
         assert '/forbidden.png' not in requests
         assert requests.count('/budget.png') == 32 and requests.count('/total.png') == 7
         assert requests.count('/ok.png?secret=1') == 1
+        assert requests.count('/parallel.png') == 2
+        assert not set(requests).intersection({'/identical.png','/partialfile.png','/old.png','/leaf.png','/other.png'})
         assert not any('blocked' in u for u in requests)
         print(php, len(requests), 'loopback GETs, budgets and destinations verified', flush=True)
     server.shutdown()
