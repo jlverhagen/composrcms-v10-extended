@@ -36,7 +36,7 @@ class Hook_addon_registry_referrals
      */
     public function get_version()
     {
-        return 10.04;
+        return 10.05;
     }
 
     /**
@@ -166,6 +166,7 @@ Allows people to specify who referred them when they join your site or other con
      */
     public function uninstall()
     {
+        $GLOBALS['SITE_DB']->drop_table_if_exists('referral_pending_joins');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referral_origins');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referral_levels');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referral_decisions');
@@ -183,6 +184,12 @@ Allows people to specify who referred them when they join your site or other con
     public function install($upgrade_from = null)
     {
         $db = $GLOBALS['SITE_DB'];
+        if (!$db->table_exists('referral_pending_joins')) {
+            $db->create_table('referral_pending_joins', array(
+                'p_member' => '*MEMBER', 'p_sender' => 'MEMBER', 'p_invite' => 'ID_TEXT',
+                'p_email' => 'BINARY', 'p_staff' => 'BINARY', 'p_schemes' => 'LONG_TEXT', 'p_time' => 'TIME',
+            ));
+        }
         if (!$db->table_exists('referral_origins')) {
             $db->create_table('referral_origins', array(
                 'o_recipient' => '*MEMBER', 'o_sender' => 'MEMBER',
