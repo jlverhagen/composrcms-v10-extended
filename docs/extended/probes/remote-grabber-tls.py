@@ -17,6 +17,12 @@ subprocess.run(['openssl','req','-new','-newkey','rsa:2048','-nodes','-x509','-d
 png = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=')
 (root / 'original.png').write_bytes(png)
 requests = []
+subprocess.run([sys.argv[2], '-r', '''
+$image = imagecreatetruecolor(2, 2);
+imagejpeg($image, $argv[1] . '/test.jpg');
+imagegif($image, $argv[1] . '/test.gif');
+imagewebp($image, $argv[1] . '/test.webp');
+''',str(root)],check=True)
 
 class Handler(http.server.BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -28,12 +34,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
         assert not any(k in self.headers for k in ('Cookie','Authorization','Proxy-Authorization'))
         case = self.path.split('?')[0][1:].split('.')[0]
         data = {'zero':b'0', 'empty':b'', 'tail':png[:-1], 'truncated':png[:32], 'text':b'not an image'}.get(case, png)
+        mime = 'image/png'
+        if case == 'format':
+            ext = self.path.split('.')[-1]
+            mime = 'image/' + ('jpeg' if ext == 'jpg' else ext)
+            data = (root / ('test.' + ext)).read_bytes()
         if case in ('big','total'):
             data = b'x' * (5242881 if case == 'big' else 5242880)
         self.send_response({'redirect':302, 'error':404, 'partial':206}.get(case, 200))
         if case == 'redirect':
             self.send_header('Location','https://images.invalid/forbidden.png')
-        self.send_header('Content-Type','image/jpeg' if case == 'mime' else 'image/png')
+        self.send_header('Content-Type','image/jpeg' if case == 'mime' else mime)
         self.send_header('Content-Length',str(len(data) + int(case == 'short')))
         if case != 'missing':
             name = {'reserved':'CON.png','double':'x.php.png','path':'dir/a.png','wrong':'a.jpg'}.get(case,'header.png')

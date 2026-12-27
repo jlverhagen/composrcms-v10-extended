@@ -154,4 +154,15 @@ foreach ($children as $pid) {
 sort($outcomes);
 check200($outcomes === array(0,42) && count(glob($base . '/ready-*')) === 2, 'exactly one concurrent mapping');
 check200(file_get_contents($dir . '/9/parallel.png') === $png && !glob($dir . '/9/.grab-*'), 'parallel publication');
+foreach (array('jpg','gif','webp') as $ext) {
+    $g = make200(array('has_subdirs'=>false));
+    $g->row(10, img200('format.' . $ext));
+    check200(file_get_contents($dir . '/format.' . $ext) === file_get_contents($root . '/test.' . $ext), 'preserved ' . $ext);
+}
+check200(count($FORUM_DB->writes) === $success + 3, 'flat image mappings');
+$g = make200();
+$deadline = new ReflectionProperty(RemoteContentGrabber::class, 'deadline');
+$deadline->setValue($g, hrtime(true) - 1);
+$g->row(11, img200('blocked.png'));
+check200(!file_exists($dir . '/11'), 'expired run cannot download');
 echo PHP_VERSION . ' PASS ' . $checks . " checks\n";
