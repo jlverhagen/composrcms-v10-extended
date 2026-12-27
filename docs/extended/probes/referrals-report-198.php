@@ -376,4 +376,12 @@ foreach (array('0', '-1', '1.001', '1e4', '9,999.00', '9999999999') as $bad) {
     expect198(referral_payment_units($bad), null);
 }
 expect198(referral_payment_units('5.2'), 520);
+// Headers and data use the same conversion before CSV quoting.
+foreach (array('=1', '+1', '-1', '@item', ' =1', "\u{feff}=1", "\u{a0}+1", '＝1', '＋1', '－1', '＠item') as $text) {
+    expect198(referral_csv_text($text), "'" . $text);
+}
+expect198(referral_csv_text("\t=1\r\n"), "' =1  ");
+expect198(referral_csv_text("a\0b"), 'a b');
+expect198(referral_csv_text('Café, "two"'), 'Café, "two"');
+expect198(referral_csv_text(0), '0');
 echo PHP_VERSION . ' PASS ' . $checks . " checks\n";
