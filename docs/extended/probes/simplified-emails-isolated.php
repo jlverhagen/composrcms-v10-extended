@@ -79,7 +79,8 @@ foreach (array(false, true) as $dev) { foreach (array('EN', 'AR', 'PT_BR') as $l
         ck(strpos($out, 'charset=utf-8') !== false && strpos($out, '<title>' . htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</title>') !== false, 'charset/title escaped');
         ck(strpos($out, "\t\t" . $content . "\n") !== false, 'trusted content retained without reparse/escaping');
         ck(strpos($out, 'unused-logo.png') === false && strpos($out, 'email_logo') === false && strpos($out, 'email_footer') === false, 'branding/footer absent');
-        ck(substr_count($out, 'font-size: 12px') === 2, 'existing inline styling retained');
+        ck(strpos($out, 'font-size: 100%; line-height: 1.5') !== false && strpos($out, 'font-size: 12px') === false, 'relative body size and line height');
+        ck(strpos($out, 'word-wrap: break-word; overflow-wrap: anywhere') !== false, 'long link wrapping');
         if ($css !== '') { ck(strpos($out, '{CSS}') !== false, 'CSS sentinel retained for caller'); $replaced = str_replace('{CSS}', '<style>p { color: #123456; }</style>', $out); ck(strpos($replaced, '<style>p { color: #123456; }</style>') !== false && strpos($replaced, '{CSS}') === false, 'caller substitution analogue only'); }
         $text = $plain->bind($params, 'W15_SIMPLE_MAIL_TEXT')->evaluate($lang);
         ck($text === str_replace('{CONTENT}', $content, $text_source), 'plain exact bytes/content only');
@@ -88,6 +89,18 @@ foreach (array(false, true) as $dev) { foreach (array('EN', 'AR', 'PT_BR') as $l
         ck(strpos($again, '<title>Second &lt;title&gt;</title>') !== false && strpos($again, 'Second body') !== false, 'fresh binding independent');
     });
 } } } } }
+tc('recipient language differs from current language', function () use ($html_source) {
+    $GLOBALS['fixture_lang'] = 'EN';
+    $GLOBALS['DEV_MODE'] = false;
+    $html = template_to_tempcode($html_source, 0, false, 'W15_MAIL_RECIPIENT', 'default', 'AR');
+    $params = array('_GUID' => 'fixture-recipient', 'TITLE' => 'Test', 'CSS' => '', 'CONTENT' => 'Message', 'LANG' => 'AR');
+    $out = $html->bind($params, 'W15_MAIL_RECIPIENT')->evaluate('AR');
+    ck(strpos($out, '<html lang="ar" dir="rtl">') !== false, 'explicit recipient language');
+    unset($params['LANG']);
+    $fallback = template_to_tempcode($html_source, 0, false, 'W15_MAIL_FALLBACK', 'default', 'EN');
+    $out = $fallback->bind($params, 'W15_MAIL_FALLBACK')->evaluate('EN');
+    ck(strpos($out, '<html lang="en" dir="ltr">') !== false, 'omitted language fallback');
+});
 tc('native Tempcode object content/CSS', function () use ($html_source) {
     $GLOBALS['fixture_lang'] = 'EN'; $GLOBALS['DEV_MODE'] = false;
     $compiled = template_to_tempcode($html_source, 0, false, 'W15_SIMPLE_MAIL_OBJECT', 'default', 'EN');
