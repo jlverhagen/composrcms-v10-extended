@@ -385,6 +385,7 @@ expect198(referral_csv_text("\t=1\r\n"), "' =1  ");
 expect198(referral_csv_text("a\0b"), 'a b');
 expect198(referral_csv_text('Café, "two"'), 'Café, "two"');
 expect198(referral_csv_text(0), '0');
+$SITE_DB->db = $s; // Restore the referral fixture after isolated transaction tests.
 // Forum membership and site-side shopping/calendar eligibility are independent.
 function addon_installed($name) { return !empty($GLOBALS['installed198'][$name]); }
 function cns_get_member_primary_group($id) { return 4; }
