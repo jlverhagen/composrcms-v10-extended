@@ -241,4 +241,42 @@ expect198($transactions->query("SELECT t_status FROM test_transactions WHERE id=
 $transactions->exec("INSERT INTO test_transactions (id,t_time,t_type_code,t_purchase_id,t_status,t_via,t_currency,t_amount) VALUES ('sale',2,'CART_ORDER','401','Completed','paypal','USD','5.00')");
 notice198('ambiguous', 'sale', 'Refunded', '-2.00');
 expect198(reviews198()[7]['t_pending_reason'], 'Adjustment review required - unmatched parent');
+
+// Payment decisions must be derived from the complete notice set.
+$link = array('p_amount' => '5.00', 'p_currency' => 'USD', 'p_purchase' => '401', 'p_txn' => 'sale',
+    'p_product' => 'CART_ORDER', 'p_trigger' => 'misc_purchase', 'p_via' => 'paypal');
+$full = $reviews[1];
+$part = $reviews[2];
+$part['t_memo'] = 'Provider adjustment [part] test';
+$rest = $part;
+$rest['t_memo'] = 'Provider adjustment [other] test';
+$rest['t_amount'] = '-3.00';
+$reverse = $reviews[3];
+$cancel = $reviews[4];
+$cancel['t_memo'] = 'Provider adjustment [cancel] test';
+expect198(referral_payment_target($link, array(), 'active'), 'active');
+expect198(referral_payment_target($link, array($full), 'active'), 'withdrawn');
+expect198(referral_payment_target($link, array($part), 'active'), 'active');
+expect198(referral_payment_target($link, array($part, $rest), 'active'), 'withdrawn');
+expect198(referral_payment_target($link, array($rest, $part), 'active'), 'withdrawn');
+expect198(referral_payment_target($link, array($full, $part), 'active'), 'hold');
+expect198(referral_payment_target($link, array($part, $part), 'active'), 'hold');
+expect198(referral_payment_target($link, array($reverse), 'active'), 'suspended');
+expect198(referral_payment_target($link, array($reverse, $cancel), 'suspended'), 'active');
+expect198(referral_payment_target($link, array($cancel, $reverse), 'active'), 'active');
+expect198(referral_payment_target($link, array($cancel), 'active'), 'hold');
+expect198(referral_payment_target($link, array($reverse, $part), 'active'), 'hold');
+expect198(referral_payment_target($link, array($reverse, $cancel), 'withdrawn'), 'withdrawn');
+expect198(referral_payment_target($link, array(), 'suspended'), 'hold');
+expect198(referral_payment_target($link, array($first[0]), 'active'), 'hold');
+foreach (array('t_currency' => 'EUR', 't_amount' => '-1.234', 't_parent_txn_id' => 'other', 't_purchase_id' => '500', 't_via' => 'manual', 't_status' => 'Pending') as $field => $bad) {
+    expect198(referral_payment_target($link, array(array($field => $bad) + $full), 'active'), 'hold');
+}
+$link['p_trigger'] = 'purchase_99';
+expect198(referral_payment_target($link, array($part), 'active'), 'hold');
+expect198(referral_payment_target($link, array($full), 'active'), 'withdrawn');
+foreach (array('0', '-1', '1.001', '1e4', '9,999.00', '9999999999') as $bad) {
+    expect198(referral_payment_units($bad), null);
+}
+expect198(referral_payment_units('5.2'), 520);
 echo PHP_VERSION . ' PASS ' . $checks . " checks\n";
