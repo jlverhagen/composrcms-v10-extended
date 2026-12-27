@@ -13,6 +13,131 @@
  * @package    referrals
  */
 
+// User-supplied names are suggestions, never a replacement for an invite.
+// Numeric IDs are accepted only in visible referral links, not as POST IDs.
+function referral_candidate($value, $link = false)
+{
+    $value = trim($value);
+    if ($value === '') {
+        return null;
+    }
+    $forum = $GLOBALS['FORUM_DB'];
+    if ($link && preg_match('/^[1-9][0-9]*$/D', $value)) {
+        if (strval(intval($value)) !== $value) {
+            return null;
+        }
+        $rows = $forum->query_select('f_members', array('id', 'm_username'), array('id' => intval($value)), '', 1);
+    } else {
+        $rows = $forum->query_select('f_members', array('id', 'm_username'), array('m_username' => $value), '', 2);
+        if (!$link) {
+            $emails = $forum->query_select('f_members', array('id', 'm_username'), array('m_email_address' => $value), '', 2);
+            foreach ($emails as $row) {
+                if (!$rows || ($rows[0]['id'] !== $row['id'])) {
+                    $rows[] = $row;
+                }
+            }
+        }
+    }
+    if ((count($rows) !== 1) || is_guest($rows[0]['id'])) {
+        return null;
+    }
+    return $rows[0];
+}
+
+function referral_account_ready($id)
+{
+    $rows = $GLOBALS['FORUM_DB']->query_select('f_members', array('m_validated', 'm_is_perm_banned', 'm_validated_email_confirm_code'), array('id' => $id), '', 1);
+    return $rows && ($rows[0]['m_validated'] == 1) && ($rows[0]['m_is_perm_banned'] == 0)
+        && (strval($rows[0]['m_validated_email_confirm_code']) === '');
+}
+
+function referral_parties($referee, $referrer)
+{
+    if (($referee <= 0) || ($referrer <= 0) || (intval($referee) === intval($referrer)) || is_guest($referee) || is_guest($referrer)) {
+        return null;
+    }
+    $forum = $GLOBALS['FORUM_DB'];
+    $members = array();
+    foreach (array($referee, $referrer) as $id) {
+        $rows = $forum->query_select('f_members', array('m_email_address', 'm_join_time'), array('id' => $id), '', 1);
+        if (!$rows || (trim($rows[0]['m_email_address']) === '')) {
+            return null;
+        }
+        $members[] = $rows[0];
+    }
+    $email = $members[0]['m_email_address'];
+    if (strcasecmp(trim($email), trim($members[1]['m_email_address'])) === 0) {
+        return null;
+    }
+    $owners = $forum->query_select('f_members', array('id'), array('m_email_address' => $email), '', 2);
+    return (count($owners) === 1 && intval($owners[0]['id']) === intval($referee)) ? $members : null;
+}
+
+// Resolve ongoing awards by account identity, never by ownership of an
+// invitation email today. Legacy accounts need consistent ID-based credits.
+function referral_origin($referee)
+{
+    $site = $GLOBALS['SITE_DB'];
+    $links = $site->table_exists('referral_origins') ? $site->query_select('referral_origins', array('*'), array('o_recipient' => $referee), '', 1) : array();
+    if ($links) {
+        $link = $links[0];
+        $pair = referral_parties($referee, $link['o_sender']);
+        if (($pair === null) || ($pair[0]['m_join_time'] != $link['o_recipient_join']) || ($pair[1]['m_join_time'] != $link['o_sender_join'])) {
+            return null;
+        }
+        return $link['o_sender'];
+    }
+    $prior = $site->query_select('referees_qualified_for', array('DISTINCT q_referrer'), array('q_referee' => $referee), '', 2);
+    if (count($prior) !== 1) {
+        return null;
+    }
+    $id = $prior[0]['q_referrer'];
+    $pair = referral_parties($referee, $id);
+    if ($pair === null) {
+        return null;
+    }
+    $first = $site->query_select_value_if_there('referees_qualified_for', 'MIN(q_time)', array('q_referee' => $referee));
+    return ($first >= max($pair[0]['m_join_time'], $pair[1]['m_join_time'])) ? $id : null;
+}
+
+// Called only for a newly created account. Retain the CMS invitation gate,
+// including consumption of a real invitation when no credit can be assigned.
+function referral_register_origin($member, $email, $suggestion)
+{
+    $forum = $GLOBALS['FORUM_DB'];
+    $site = $GLOBALS['SITE_DB'];
+    if (($member <= 0) || is_guest($member) || (trim($email) === '') || !$site->table_exists('referral_origins')) {
+        return;
+    }
+    if ($site->query_select('referral_origins', array('o_recipient'), array('o_recipient' => $member), '', 1)) {
+        return;
+    }
+    $where = array('i_email_address' => $email);
+    $invites = $forum->query_select('f_invites', array('i_inviter', 'i_taken'), $where, ' ORDER BY i_time', 2);
+    if ($invites) {
+        $forum->query_update('f_invites', array('i_taken' => 1), $where + array('i_taken' => 0), '', 1);
+        if ((count($invites) !== 1) || ($invites[0]['i_taken'] != 0)) {
+            return;
+        }
+        $sender = $invites[0]['i_inviter'];
+    } else {
+        $candidate = referral_candidate($suggestion);
+        if ($candidate === null) {
+            return;
+        }
+        $sender = $candidate['id'];
+    }
+    $pair = referral_parties($member, $sender);
+    if (($pair === null) || ($pair[0]['m_email_address'] !== $email)) {
+        return;
+    }
+    $site->query_insert('referral_origins', array('o_recipient' => $member, 'o_sender' => $sender,
+        'o_recipient_join' => $pair[0]['m_join_time'], 'o_sender_join' => $pair[1]['m_join_time']));
+    if (!$invites) {
+        $forum->query_insert('f_invites', $where + array('i_inviter' => $sender, 'i_time' => time(), 'i_taken' => 1));
+    }
+}
+
 /** Read configured sections safely, retaining legacy top-level global flags. */
 function get_referral_schemes()
 {
@@ -75,10 +200,15 @@ function assign_referral_awards($referee, $trigger, $event_id = null, $payment =
         return; // Weird situation! Somehow the member has no email address defined and hence we can't lookup the referral, can't normally happen
     }
 
+    // Do not dispatch rewards on behalf of pending or banned accounts.
+    // Approval does not by itself replay any past event.
+    if (!referral_account_ready($referee)) {
+        return;
+    }
     require_lang('referrals');
     require_code('notifications');
 
-    $referrer = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_invites', 'i_inviter', array('i_email_address' => $referee_email), 'ORDER BY i_time');
+    $referrer = referral_origin($referee);
     if (is_null($referrer)) { // Was not actually a referral, member joined site on own accord
         if ((isset($ini_file['global']['notify_if_join_but_no_referral'])) && ($ini_file['global']['notify_if_join_but_no_referral'] == '1')) {
             dispatch_notification(
@@ -99,6 +229,9 @@ function assign_referral_awards($referee, $trigger, $event_id = null, $payment =
             );
         }
 
+        return;
+    }
+    if (!referral_account_ready($referrer)) {
         return;
     }
     $referrer_username = $GLOBALS['FORUM_DRIVER']->get_username($referrer);
@@ -211,6 +344,10 @@ function _assign_referral_awards(
 
     $num_total_qualified_by_referrer, $num_total_by_referrer, $event_id = null, $payment = null
 ) {
+    if ((intval($referrer) === intval($referee)) || is_guest($referrer) || is_guest($referee)
+        || ((trim($referee_email) !== '') && (strcasecmp(trim($referee_email), trim($referrer_email)) === 0))) {
+        return false;
+    }
     $scheme_title = isset($scheme['title']) ? $scheme['title'] : $scheme_name;
 
     $report_url = find_script('referrer_report') . '?scheme=' . urlencode($scheme_name) . '&csv=1';
@@ -250,7 +387,6 @@ function _assign_referral_awards(
         if (($payment !== null) && ($credit > 0)) {
             referral_link_payment($credit, $claim['r_key'], $scheme_name, $referrer, $referee, $trigger, $payment);
         }
-        $GLOBALS['FORUM_DB']->query_update('f_invites', array('i_taken' => 1), array('i_email_address' => $referee_email), '', 1);
         $num_total_qualified_by_referrer++;
         // The invitation already counted towards the distinct address total.
         // Taking it changes qualification status, not invitation volume.
