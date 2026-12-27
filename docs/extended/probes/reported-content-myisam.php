@@ -64,6 +64,16 @@ class RoundFixture extends DatabaseConnector
 
 class RoundWorker extends Module_report_content
 {
+    public $stop = '';
+    public $last;
+    public $now = 1800000000;
+    protected function report_time() { return $this->now; }
+    protected function audit_report(&$op, $step, $action) {
+        parent::audit_report($op, $step, $action);
+        $this->last = $op['r_op'];
+        if ($this->stop === $action) throw new RuntimeException('interrupted');
+    }
+    public function limit($entry) { $this->admit_report($entry); }
     public function snapshot($id) { return $this->report_state('news', $id); }
     public function claim($snapshot) { return $this->reserve_report(...$snapshot); }
 }
@@ -82,16 +92,16 @@ function denied_round($callback, $reason) {
 $checks = 0;
 $SITE_DB = $DB_STATIC_OBJECT = $a = new RoundFixture();
 $b = new RoundFixture();
-foreach (array('reported_content', 'report_rounds', 'report_entries', 'report_guest_review', 'news') as $fixture) {
+foreach (array('reported_content', 'report_rounds', 'report_entries', 'report_guest_review', 'report_audit', 'report_limits', 'news', 'download_downloads') as $fixture) {
     if ($a->table_exists($fixture)) throw new RuntimeException('Requires fresh fixture prefix');
 }
 $module = new RoundWorker();
 $module->install();
-verify_round($module->info()['version'] === 5, 'module version');
+verify_round($module->info()['version'] === 6, 'module version');
 $legacy = array('r_session_id'=>'old', 'r_content_type'=>'news', 'r_content_id'=>'5', 'r_counts'=>1);
 $a->query_insert('reported_content', $legacy);
-$a->create_table('news', array('id'=>'*AUTO_LINK', 'validated'=>'BINARY', 'news_category'=>'INTEGER'));
-$a->query_insert('news', array('id'=>5, 'validated'=>1, 'news_category'=>4));
+$a->create_table('news', array('id'=>'*AUTO_LINK', 'validated'=>'BINARY', 'news_category'=>'INTEGER', 'submitter'=>'INTEGER', 'date_and_time'=>'TIME', 'edit_date'=>'TIME'));
+$a->query_insert('news', array('id'=>5, 'validated'=>1, 'news_category'=>4, 'submitter'=>55, 'date_and_time'=>100, 'edit_date'=>200));
 // Reproduce a populated v3 installation by removing only the empty fixture tables.
 foreach (array('report_rounds', 'report_entries', 'report_guest_review') as $table) {
     if ($a->query_select($table)) throw new RuntimeException('Expected empty fixture');
@@ -102,6 +112,13 @@ if ($a->query_select('report_guest_review')) throw new RuntimeException('Expecte
 $a->sql->query('DROP TABLE ' . $a->table_prefix . 'report_guest_review');
 $module->install(4);
 $module->install(4);
+foreach (array('report_audit','report_limits') as $table) {
+    if ($a->query_select($table)) throw new RuntimeException('Expected empty fixture');
+    $a->sql->query('DROP TABLE ' . $a->table_prefix . $table);
+}
+$module->install(5);
+$module->install(5);
+verify_round($a->table_exists('report_audit') && $a->table_exists('report_limits'), 'v5 upgrade');
 verify_round($a->table_exists('report_guest_review'), 'v4 upgrade');
 verify_round($a->table_exists('report_rounds') && $a->table_exists('report_entries'), 'v3 upgrade');
 $target = 'news';
@@ -199,17 +216,147 @@ verify_round($b->query_select_value('report_rounds','r_busy', array('r_item'=>6)
 verify_round(count($b->query_select('report_entries')) === 4, 'interruption not counted');
 // A competing editor moves the item after the final preflight.
 $threshold = '2';
+$module->actualiser();
+verify_round($a->query_select_value('news','validated') === 1, 'floor of three');
+$account = 18;
 $b->move_before_update = true;
 $effects = array();
 denied_round(fn() => $module->actualiser(), 'REPORT_NOT_READY');
 verify_round($effects === array('topic', false), 'one forum post before competing change');
 verify_round($a->query_select_value('news','validated') === 1 && $a->query_select_value('news','news_category') === 8, 'editor wins');
 $held = $a->query_select('report_rounds', array('*'), array('r_item'=>5))[0];
-verify_round($held['r_round'] === 2 && $held['r_total'] === 1 && $held['r_busy'] === 17, 'failed transition held');
-verify_round(count($a->query_select('report_entries')) === 5, 'submitted report retained');
+verify_round($held['r_round'] === 2 && $held['r_total'] === 2 && $held['r_busy'] === 18, 'failed transition held');
+verify_round(count($a->query_select('report_entries')) === 6, 'submitted report retained');
 $a->query_update('news', array('news_category'=>4), array('id'=>5));
 $effects = array();
 denied_round(fn() => $module->actualiser(), 'REPORT_NOT_READY');
 verify_round(!$effects, 'no replay of uncertain report');
-verify_round($module->snapshot('7')[2]['r_reporter'] === 17, 'unrelated targets remain available');
+verify_round($module->snapshot('7')[2]['r_reporter'] === 18, 'unrelated targets remain available');
+denied_round(fn() => $module->report_history('news', 5, 2), 'ACCESS_DENIED');
+denied_round(fn() => $module->recover_report($module->last), 'ACCESS_DENIED');
+$account = 999;
+verify_round($module->recover_report($module->last) === 'content_conflict', 'conflict sticky');
+$log = $module->report_history('news', 5, 2);
+verify_round(in_array('content_conflict', array_column($log, 'r_action')), 'staff audit');
+verify_round(!str_contains(json_encode($log), 'guest-a'), 'no session in log');
+
+$round = '1';
+$threshold = '3';
+function fresh_item($id) {
+    global $a, $item, $module, $effects;
+    $item = strval($id);
+    $effects = array();
+    $module->now += 600;
+    $a->query_insert('news', array('id'=>$id, 'validated'=>1, 'news_category'=>4, 'submitter'=>55, 'date_and_time'=>100, 'edit_date'=>200));
+}
+function stop_report($phase) {
+    global $module;
+    $module->stop = $phase;
+    try { $module->actualiser(); throw new RuntimeException('Did not interrupt'); }
+    catch (RuntimeException $e) { if ($e->getMessage() !== 'interrupted') throw $e; }
+    $module->stop = '';
+    return $module->last;
+}
+foreach (array('reserved'=>'cancelled', 'sending'=>'review', 'topic'=>'review', 'posted'=>'counted', 'recorded'=>'counted',
+               'unvalidating'=>'review', 'unvalidated'=>'round_reset') as $phase=>$expected) {
+    fresh_item($id = ($id ?? 19) + 1);
+    if (str_starts_with($phase, 'unvalidat')) {
+        foreach (array(21,22) as $account) $module->actualiser();
+    }
+    $account = 23;
+    $op = stop_report($phase);
+    $prior = $effects;
+    $account = 999;
+    $SITE_DB = $a;
+    $reopen = new RoundWorker();
+    verify_round($reopen->recover_report($op) === $expected, 'recover ' . $phase);
+    verify_round($reopen->recover_report($op) === $expected && $effects === $prior, 'repeat ' . $phase);
+    $after = $a->query_select('report_rounds', array('*'), array('r_item'=>$id))[0];
+    verify_round($after['r_busy'] === ($expected === 'review' ? 23 : 0), 'reservation ' . $phase);
+    verify_round($after['r_round'] === ($expected === 'round_reset' ? 2 : 1), 'round ' . $phase);
+    $SITE_DB = $b;
+}
+fresh_item(40);
+$guest = true;
+$session = 'private-guest';
+$op = stop_report('posted');
+$guest = false;
+$account = 999;
+$fault = 'missing_post';
+verify_round($module->recover_report($op) === 'review', 'missing forum evidence');
+$fault = '';
+verify_round($module->recover_report($op) === 'guest_review' && !$a->query_select('report_rounds', array('*'), array('r_item'=>40)), 'guest recovery');
+fresh_item(41);
+$threshold = '4';
+foreach (array(20,21,22) as $account) $module->actualiser();
+verify_round($a->query_select_value('news', 'validated', array('id'=>41)) === 1, 'higher threshold preserved');
+$edited = 300;
+$a->query_update('news', array('edit_date'=>300), array('id'=>41));
+$account = 23;
+denied_round(fn() => $module->actualiser(), 'REPORT_NOT_READY');
+verify_round($a->query_select_value('news', 'validated', array('id'=>41)) === 1, 'votes across revisions held');
+unset($edited);
+fresh_item(42);
+$threshold = '3';
+$account = 22;
+$op = stop_report('recorded');
+$threshold = '4';
+$account = 999;
+denied_round(fn() => $module->recover_report($op), 'REPORT_NOT_READY');
+verify_round($module->recover_report($op) === 'count_or_policy_conflict', 'changed policy');
+fresh_item(43);
+$threshold = '3';
+$account = 24;
+$op = stop_report('recorded');
+$a->query_update('report_entries', array('r_reporter'=>1), array('r_item'=>43));
+$account = 999;
+verify_round($module->recover_report($op) === 'review', 'changed entry');
+fresh_item(44);
+foreach (array(26,27) as $account) $module->actualiser();
+$a->query_update('report_entries', array('r_post'=>1000), array('r_item'=>44,'r_reporter'=>26));
+$account = 28;
+denied_round(fn() => $module->actualiser(), 'REPORT_NOT_READY');
+verify_round($a->query_select_value('news', 'validated', array('id'=>44)) === 1, 'equal totals with mismatched forum evidence');
+fresh_item(45);
+foreach (array(29,30) as $account) $module->actualiser();
+$account = 31;
+$op = stop_report('recorded');
+$a->query_update('report_rounds', array('r_busy'=>1000), array('r_item'=>45));
+$account = 999;
+denied_round(fn() => $module->recover_report($op), 'REPORT_NOT_READY');
+verify_round($a->query_select_value('news', 'validated', array('id'=>45)) === 1, 'changed reservation before recovery');
+$a->create_table('download_downloads', array('id'=>'*AUTO_LINK', 'validated'=>'BINARY', 'category_id'=>'INTEGER', 'submitter'=>'INTEGER', 'add_date'=>'TIME', 'edit_date'=>'TIME'));
+$a->query_insert('download_downloads', array('id'=>45, 'validated'=>1, 'category_id'=>4, 'submitter'=>55, 'add_date'=>100, 'edit_date'=>200));
+$target = 'download';
+$threshold = '1';
+foreach (array(31,32) as $account) $module->actualiser();
+verify_round($a->query_select_value('download_downloads', 'validated') === 1, 'download threshold floor');
+$account = 33;
+$module->actualiser();
+verify_round($a->query_select_value('download_downloads', 'validated') === 0 && $a->query_select_value('news', 'validated', array('id'=>45)) === 1, 'download round isolated');
+$member = array('r_reporter'=>77);
+for ($i=0; $i<5; $i++) $module->limit($member);
+denied_round(fn() => $module->limit($member), 'REPORT_RATE_LIMIT');
+$module->now += 600;
+$module->limit($member);
+$guest = true;
+$review = array('r_key'=>'unused');
+for ($i=0; $i<3; $i++) $module->limit($review);
+denied_round(fn() => $module->limit($review), 'REPORT_RATE_LIMIT');
+for ($i=0; $i<6; $i++) {
+    $session = 'rotated' . $i;
+    $module->limit($review);
+}
+$session = 'another';
+denied_round(fn() => $module->limit($review), 'REPORT_RATE_LIMIT');
+$session = 'rotated5'; // Reuse both existing scopes so no new counter offsets the deletion.
+$before = count($a->query_select('report_limits'));
+$module->now += 90000;
+$module->limit($review);
+$after = count($a->query_select('report_limits'));
+verify_round($before > 22 && $after === $before - 20, 'bounded expired counter cleanup');
+$module->limit($review);
+verify_round(count($a->query_select('report_limits')) === 2, 'expired counter cleanup');
+$module->limit($review);
+denied_round(fn() => $module->limit($review), 'REPORT_RATE_LIMIT');
 echo 'PASS ', PHP_VERSION, ' ', $checks, " MyISAM lifecycle checks\n";

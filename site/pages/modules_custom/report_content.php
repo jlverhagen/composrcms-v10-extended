@@ -30,7 +30,7 @@ class Module_report_content
         $info['organisation'] = 'ocProducts';
         $info['hacked_by'] = null;
         $info['hack_version'] = null;
-        $info['version'] = 5;
+        $info['version'] = 6;
         $info['update_require_upgrade'] = true;
         $info['locked'] = false;
         return $info;
@@ -99,6 +99,22 @@ class Module_report_content
                 'r_post' => 'INTEGER',
                 'r_time' => 'TIME',
             ));
+        }
+        if (is_null($upgrade_from) || ($upgrade_from < 6)) {
+            if (!$db->table_exists('report_limits', true)) {
+                $db->create_table('report_limits', array('r_scope' => '*ID_TEXT', 'r_window' => 'TIME', 'r_hits' => 'INTEGER'));
+            }
+            if (!$db->table_exists('report_audit', true)) {
+                $db->create_table('report_audit', array(
+                    'r_op' => '*ID_TEXT', 'r_step' => '*INTEGER', 'r_action' => 'ID_TEXT',
+                    'r_time' => 'TIME', 'r_actor' => 'INTEGER', 'r_type' => 'ID_TEXT', 'r_item' => 'AUTO_LINK',
+                    'r_round' => 'INTEGER', 'r_total' => 'INTEGER', 'r_reporter' => 'INTEGER',
+                    'r_guest' => 'ID_TEXT', 'r_forum' => 'INTEGER', 'r_topic' => 'INTEGER', 'r_post' => 'INTEGER',
+                    'r_threshold' => 'INTEGER', 'r_category' => 'INTEGER', 'r_created' => 'TIME',
+                    'r_edited' => 'INTEGER', 'r_author' => 'INTEGER',
+                ));
+                $db->create_index('report_audit', 'report_item', array('r_type', 'r_item', 'r_round'));
+            }
         }
     }
 
@@ -313,37 +329,266 @@ class Module_report_content
         return $target + $owner + $state;
     }
 
-    // Keep an uncertain reservation for reconciliation. Never replay a forum
-    // write or reset a round just because a worker went away.
-    protected function finish_report($claim, $entry, $forum, $topic, $post, $metadata, $row, $threshold)
+    protected function report_threshold()
+    {
+        $value = get_option('reported_times');
+        if (!is_string($value) || !preg_match('/^[1-9][0-9]*$/D', $value) || ((int)$value > 2147483647)) {
+            return 0;
+        }
+        return max(3, (int)$value);
+    }
+
+    protected function report_time()
+    {
+        return time();
+    }
+
+    // Fixed ten-minute windows. Never store a raw session identifier or address.
+    protected function take_slot($scope, $limit)
     {
         $db = $GLOBALS['SITE_DB'];
-        if (!is_int($topic) || !is_int($post) || ($topic < 1) || ($post < 1)) {
-            warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
-        }
-        if (isset($entry['r_key'])) {
-            $completed = array('r_stage' => 2, 'r_forum' => $forum, 'r_topic' => $topic, 'r_post' => $post);
-            if ($db->query_update('report_guest_review', $completed, $claim, '', 1, null, true) !== 1) {
-                warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+        $window = intdiv($this->report_time(), 600) * 600;
+        $key = array('r_scope' => hash_hmac('sha256', 'report:' . $scope, get_site_salt()));
+        for ($attempt = 0; $attempt < 4; $attempt++) {
+            $rows = $db->query_select('report_limits', array('r_window', 'r_hits'), $key, '', 1);
+            if (!$rows) {
+                $db->query_insert('report_limits', $key + array('r_window' => $window, 'r_hits' => 0), false, true);
+                continue;
             }
+            $old = $rows[0];
+            $hits = ($old['r_window'] === $window) ? $old['r_hits'] : 0;
+            if (($old['r_window'] > $window) || ($hits >= $limit) || ($hits < 0)) {
+                return false;
+            }
+            if ($db->query_update('report_limits', array('r_window' => $window, 'r_hits' => $hits + 1), $key + $old, '', 1, null, true) === 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    protected function admit_report($entry)
+    {
+        require_code('crypt');
+        if (isset($entry['r_key'])) {
+            $address = get_ip_address(3);
+            $ok = ($address !== '') && $this->take_slot('network:' . $address, 10)
+                && $this->take_slot('guest:' . get_session_id(true), 3);
+        } else {
+            $ok = $this->take_slot('member:' . strval($entry['r_reporter']), 5);
+        }
+        if (!$ok) {
+            warn_exit(do_lang_tempcode('REPORT_RATE_LIMIT'));
+        }
+        // Bound cleanup cost and keep active counters through the full window.
+        $GLOBALS['SITE_DB']->query_delete('report_limits', null, 'WHERE r_window<' . strval($this->report_time() - 86400), 20);
+    }
+
+    // Immutable snapshots. The (operation, step) key fences repeated transitions.
+    protected function audit_report(&$op, $step, $action)
+    {
+        $op['r_step'] = $step;
+        $op['r_action'] = $action;
+        $op['r_time'] = $this->report_time();
+        $op['r_actor'] = is_guest() ? 0 : get_member();
+        $GLOBALS['SITE_DB']->query_insert('report_audit', $op);
+    }
+
+    protected function review_report(&$op, $reason)
+    {
+        $this->audit_report($op, 90, $reason);
+        warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+    }
+
+    protected function begin_report($state, $entry, $forum, $row, $threshold)
+    {
+        $news = $entry['r_type'] === 'news';
+        $op = array(
+            'r_op' => bin2hex(random_bytes(16)), 'r_type' => $entry['r_type'], 'r_item' => $entry['r_item'],
+            'r_round' => $state['r_round'], 'r_total' => $state['r_total'], 'r_reporter' => $entry['r_reporter'] ?? 0,
+            'r_guest' => $entry['r_key'] ?? '-', 'r_forum' => $forum, 'r_topic' => 0, 'r_post' => 0,
+            'r_threshold' => $threshold, 'r_category' => $row[$news ? 'news_category' : 'category_id'],
+            'r_created' => $row[$news ? 'date_and_time' : 'add_date'], 'r_author' => $row['submitter'],
+            'r_edited' => $row['edit_date'] ?? -1,
+        );
+        $this->audit_report($op, 1, 'requested');
+        return $op;
+    }
+
+    protected function target_where($op)
+    {
+        $news = $op['r_type'] === 'news';
+        return array(
+            'id' => $op['r_item'], ($news ? 'news_category' : 'category_id') => $op['r_category'],
+            ($news ? 'date_and_time' : 'add_date') => $op['r_created'], 'submitter' => $op['r_author'],
+            'edit_date' => $op['r_edited'] === -1 ? null : $op['r_edited'],
+        );
+    }
+
+    protected function clear_report_caches($type)
+    {
+        decache('main_staff_checklist');
+        if ($type === 'news') {
+            foreach (array('main_news', 'main_image_fader_news', 'side_news', 'side_news_archive', 'bottom_news', 'side_news_categories') as $block) {
+                decache($block);
+            }
+        }
+    }
+
+    // Called only with confirmed post IDs. No recovery path creates a forum post.
+    protected function finish_report(&$op)
+    {
+        $db = $GLOBALS['SITE_DB'];
+        $target = array('r_type' => $op['r_type'], 'r_item' => $op['r_item']);
+        $round = $target + array('r_round' => $op['r_round']);
+        $link = array('r_forum' => $op['r_forum'], 'r_topic' => $op['r_topic'], 'r_post' => $op['r_post']);
+        if ($op['r_reporter'] === 0) {
+            $guest = $round + array('r_key' => $op['r_guest']);
+            if (($db->query_update('report_guest_review', $link + array('r_stage' => 2), $guest + array('r_stage' => 1), '', 1, null, true) !== 1)
+                && !$db->query_select('report_guest_review', array('r_stage'), $guest + $link + array('r_stage' => 2), '', 1)) {
+                $this->review_report($op, 'guest_conflict');
+            }
+            $this->clear_report_caches('');
+            $this->audit_report($op, 80, 'guest_review');
             return;
         }
-        $db->query_insert('report_entries', $entry + array(
-            'r_forum' => $forum, 'r_topic' => $topic, 'r_post' => $post, 'r_time' => time(),
-        ));
-        $next = array('r_busy' => 0, 'r_total' => $claim['r_total'] + 1);
-        if ($next['r_total'] >= $threshold) {
-            $category = $metadata['category_field'];
-            $where = array('id' => $entry['r_item'], 'validated' => 1, $category => $row[$category]);
-            if ($metadata['connection']->query_update($metadata['table'], array('validated' => 0), $where, '', 1, null, true) !== 1) {
-                warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+
+        $claim = $round + array('r_busy' => $op['r_reporter'], 'r_total' => $op['r_total']);
+        $entry = $round + array('r_reporter' => $op['r_reporter']);
+        $total = $op['r_total'] + 1;
+        $hide = $total >= $op['r_threshold'];
+        $next = array('r_busy' => 0, 'r_total' => $hide ? 0 : $total, 'r_round' => $op['r_round'] + ($hide ? 1 : 0));
+        $table = ($op['r_type'] === 'news') ? 'news' : 'download_downloads';
+        $where = $this->target_where($op);
+        if ($op['r_step'] === 5) {
+            if (!$db->query_select('report_rounds', array('r_busy'), $claim, '', 1)) {
+                $this->review_report($op, 'owner_conflict');
             }
-            $next['r_round'] = $claim['r_round'] + 1;
-            $next['r_total'] = 0;
+            if (!$db->query_select('report_entries', array('r_post'), $entry, '', 1)) {
+                $db->query_insert('report_entries', $entry + $link + array('r_time' => $op['r_time']));
+            }
+            if (!$db->query_select('report_entries', array('r_post'), $entry + $link, '', 1)) {
+                $this->review_report($op, 'entry_conflict');
+            }
+            $this->audit_report($op, 6, 'recorded');
         }
-        if ($db->query_update('report_rounds', $next, $claim, '', 1, null, true) !== 1) {
-            warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+        if ($op['r_step'] === 6) {
+            $count = $db->query_select_value('report_entries', 'COUNT(DISTINCT r_reporter)', $round, ' AND r_reporter>0 AND r_reporter<>' . strval($GLOBALS['FORUM_DRIVER']->get_guest_id()));
+            if (((int)$count !== $total) || ($op['r_threshold'] < 3) || ($this->report_threshold() !== $op['r_threshold'])) {
+                $this->review_report($op, 'count_or_policy_conflict');
+            }
+            if ($hide) {
+                if (!addon_installed('unvalidated')) {
+                    $this->review_report($op, 'validation_unavailable');
+                }
+                // All votes must refer to the same revision. A v5 vote without a
+                // revision witness is deliberately insufficient for automatic action.
+                $revision = array_intersect_key($op, array_flip(array('r_category', 'r_created', 'r_author', 'r_edited')));
+                if (!$db->query_select('report_rounds', array('r_busy'), $claim, '', 1)) {
+                    $this->review_report($op, 'owner_conflict');
+                }
+                $join = 'report_entries e INNER JOIN ' . $db->get_table_prefix() . 'report_audit a ON '
+                    . 'a.r_type=e.r_type AND a.r_item=e.r_item AND a.r_round=e.r_round AND a.r_reporter=e.r_reporter '
+                    . 'AND a.r_forum=e.r_forum AND a.r_topic=e.r_topic AND a.r_post=e.r_post';
+                $proof = array('a.r_step' => 6, 'a.r_action' => 'recorded', 'a.r_forum' => $op['r_forum']);
+                foreach ($round + $revision as $field => $value) {
+                    $proof['a.' . $field] = $value;
+                }
+                $verified = $db->query_select_value($join, 'COUNT(DISTINCT e.r_reporter)', $proof,
+                    ' AND e.r_reporter>0 AND e.r_reporter<>' . strval($GLOBALS['FORUM_DRIVER']->get_guest_id()));
+                if ((int)$verified !== $total) {
+                    $this->review_report($op, 'revision_conflict');
+                }
+                $this->audit_report($op, 7, 'unvalidating');
+                if ($db->query_update($table, array('validated' => 0), $where + array('validated' => 1), '', 1, null, true) !== 1) {
+                    $this->review_report($op, 'content_conflict');
+                }
+                $this->audit_report($op, 8, 'unvalidated');
+            }
         }
+        if ($hide && !$db->query_select($table, array('id'), $where + array('validated' => 0), '', 1)) {
+            $this->review_report($op, 'validation_conflict');
+        }
+        if (($db->query_update('report_rounds', $next, $claim, '', 1, null, true) !== 1)
+            && !$db->query_select('report_rounds', array('r_busy'), $target + $next, '', 1)) {
+            $this->review_report($op, 'round_conflict');
+        }
+        $this->clear_report_caches($hide ? $op['r_type'] : '');
+        $this->audit_report($op, 80, $hide ? 'round_reset' : 'counted');
+    }
+
+    // Private maintenance API only. Stop submission workers first. There is no
+    // HTTP route for history or recovery, and no caller-supplied actor ID.
+    protected function require_report_admin()
+    {
+        if ((PHP_SAPI !== 'cli') || is_guest() || !$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+            warn_exit(do_lang_tempcode('ACCESS_DENIED'));
+        }
+    }
+
+    public function report_history($type, $id, $round)
+    {
+        $this->require_report_admin();
+        return $GLOBALS['SITE_DB']->query_select('report_audit', array('*'), array(
+            'r_type' => $type, 'r_item' => (int)$id, 'r_round' => (int)$round,
+        ), 'ORDER BY r_time DESC,r_op,r_step DESC', 500);
+    }
+
+    public function recover_report($operation)
+    {
+        $this->require_report_admin();
+        if (!is_string($operation) || !preg_match('/^[a-f0-9]{32}$/D', $operation)) {
+            return 'review';
+        }
+        $db = $GLOBALS['SITE_DB'];
+        $rows = $db->query_select('report_audit', array('*'), array('r_op' => $operation), 'ORDER BY r_step DESC', 1);
+        if (!$rows) {
+            return 'review';
+        }
+        $op = $rows[0];
+        if ($op['r_step'] >= 80) {
+            return $op['r_action'];
+        }
+        if (!in_array($op['r_type'], array('news', 'download'), true)) {
+            return 'review';
+        }
+        $round = array('r_type' => $op['r_type'], 'r_item' => $op['r_item'], 'r_round' => $op['r_round']);
+        if ($op['r_step'] === 2) {
+            // Step 3 is the exclusive decision to send or cancel.
+            $this->audit_report($op, 3, 'cancelling');
+            if ($op['r_reporter'] === 0) {
+                $key = $round + array('r_key' => $op['r_guest'], 'r_stage' => 1, 'r_topic' => 0, 'r_post' => 0);
+                $db->query_delete('report_guest_review', $key, '', 1);
+                if ($db->query_select('report_guest_review', array('r_key'), array('r_key' => $op['r_guest']), '', 1)) {
+                    $this->review_report($op, 'cancel_conflict');
+                }
+            } else {
+                $claim = $round + array('r_busy' => $op['r_reporter'], 'r_total' => $op['r_total']);
+                if ($db->query_update('report_rounds', array('r_busy' => 0), $claim, '', 1, null, true) !== 1) {
+                    $this->review_report($op, 'cancel_conflict');
+                }
+            }
+            $this->audit_report($op, 80, 'cancelled');
+            return 'cancelled';
+        }
+        // Lost confirmation of topic/post creation or unvalidation is not
+        // proof of failure. Never infer ownership from a title or a hidden row.
+        if (!in_array($op['r_step'], array(5, 6, 8), true)) {
+            return 'review';
+        }
+        if (($op['r_forum'] !== $this->get_report_forum_id())
+            || !$GLOBALS['FORUM_DB']->query_select('f_topics', array('id'), array('id' => $op['r_topic'], 't_forum_id' => $op['r_forum']), '', 1)
+            || !$GLOBALS['FORUM_DB']->query_select('f_posts', array('id'), array('id' => $op['r_post'], 'p_topic_id' => $op['r_topic']), '', 1)) {
+            return 'review';
+        }
+        if ($op['r_step'] >= 6) {
+            $proof = $round + array('r_reporter' => $op['r_reporter'], 'r_forum' => $op['r_forum'], 'r_topic' => $op['r_topic'], 'r_post' => $op['r_post']);
+            if (!$db->query_select('report_entries', array('r_post'), $proof, '', 1)) {
+                return 'review';
+            }
+        }
+        $this->finish_report($op);
+        return $op['r_action'];
     }
 
     public function form()
@@ -378,7 +623,10 @@ class Module_report_content
 
         $hidden_fields = build_keep_form_fields('', true);
 
-        $text = paragraph(do_lang_tempcode(is_guest() ? 'GUEST_REPORT_REVIEW' : 'DESCRIPTION_REPORT_CONTENT', escape_html($content_title), escape_html(integer_format(intval(get_option('reported_times'))))));
+        if (!is_guest() && ($this->report_threshold() === 0)) {
+            warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+        }
+        $text = paragraph(do_lang_tempcode(is_guest() ? 'GUEST_REPORT_REVIEW' : 'DESCRIPTION_REPORT_CONTENT', escape_html($content_title), escape_html(integer_format($this->report_threshold()))));
 
         url_default_parameters__enable();
 
@@ -432,8 +680,8 @@ class Module_report_content
             || (get_param_string('report_mode', '') !== (is_guest() ? 'review' : 'member'))) {
             warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
         }
-        $threshold = (int)get_option('reported_times');
-        if (!is_guest() && (($threshold < 1) || ($threshold > 2147483647) || (strval($threshold) !== get_option('reported_times')))) {
+        $threshold = $this->report_threshold();
+        if (!is_guest() && ($threshold === 0)) {
             warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
         }
         $post = post_param_string('post');
@@ -458,19 +706,32 @@ class Module_report_content
         if ((is_guest() !== isset($entry['r_key'])) || (!is_guest() && (get_member() !== $entry['r_reporter']))) {
             warn_exit(do_lang_tempcode('ACCESS_DENIED'));
         }
-        $claim = $this->reserve_report($target, $state, $entry, $first);
+        if (!isset($row['submitter'], $row[($content_type === 'news') ? 'date_and_time' : 'add_date']) || !array_key_exists('edit_date', $row)) {
+            warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+        }
+        $this->admit_report($entry);
+        $op = $this->begin_report($state, $entry, $forum_id, $row, $threshold);
+        $this->reserve_report($target, $state, $entry, $first);
+        $this->audit_report($op, 2, 'reserved');
         if (isset($entry['r_key'])) {
             $content_title = do_lang('GUEST_REVIEW_TITLE', $content_title);
         }
+        $this->audit_report($op, 3, 'sending');
         $topic_id = cns_make_topic($forum_id, '', '', 1, 1, 0, 0, 0, null, null, false);
         if (!is_int($topic_id) || ($topic_id < 1)) {
             warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
         }
+        $op['r_topic'] = $topic_id;
+        $this->audit_report($op, 4, 'topic');
         $topic_title = do_lang('REPORTED_CONTENT_TITLE', $content_title);
         $post_id = cns_make_post($topic_id, $content_title, $post, 0, true, 1, 0, null, null, null, null, null, null, null, false, true, $forum_id, true, $topic_title, 0, null, $anonymous == 1);
 
-        $this->finish_report($claim, $entry, $forum_id, $topic_id, $post_id, $cma_info, $row, $threshold);
-        decache('main_staff_checklist');
+        if (!is_int($post_id) || ($post_id < 1)) {
+            $this->review_report($op, 'post_uncertain');
+        }
+        $op['r_post'] = $post_id;
+        $this->audit_report($op, 5, 'posted');
+        $this->finish_report($op);
 
         // Return only to the canonical content link built by Core.
         return redirect_screen($this->title, $content_url, do_lang_tempcode('SUCCESS'));

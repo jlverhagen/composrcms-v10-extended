@@ -20,12 +20,17 @@ class Tempcode
 class CaptureReport
 {
     public function forum_id_from_name($name) { return 7; }
+    public function is_super_admin($id) { return $id === 999; }
+    public function query_delete(...$args) {}
     public function get_guest_id() { return 1; }
     public function query_select($table, $fields, $where, $extra = '', $limit = null)
     {
         global $fault, $reads;
         $reads[] = $table;
-        if ($table === 'report_rounds') return array();
+        if ($table === 'report_limits') return array(array('r_window'=>0, 'r_hits'=>0));
+        if ($table === 'report_rounds') return isset($where['r_busy']) ? array($where) : array();
+        if ($table === 'report_entries') return isset($where['r_post']) ? array($where) : array();
+        if ($table === 'f_topics' || $table === 'f_posts') return ($fault === 'missing_post') ? array() : array($where);
         if (($table === 'news' || $table === 'download_downloads') !== ($this === $GLOBALS['SITE_DB'])) throw new RuntimeException('Wrong connection');
         switch ($table) {
             case 'f_forums':
@@ -64,11 +69,13 @@ class CaptureReport
         if ($table === 'report_entries') $GLOBALS['effects'][] = 'insert';
     }
     public function query_update($table, $changes, ...$args) {
-        if (is_guest() && $table !== 'report_guest_review') throw new RuntimeException('Guest touched member state');
+        if (is_guest() && !in_array($table, array('report_limits', 'report_guest_review'), true)) throw new RuntimeException('Guest touched member state');
         if (($changes['r_stage'] ?? null) === 2) $GLOBALS['effects'][] = 'review';
         return 1;
     }
 }
+function get_site_salt() { return 'private-fixture'; }
+function get_ip_address($amount) { return $GLOBALS['network'] ?? '192.0.2.*'; }
 function get_member() { return is_guest() ? 1 : ($GLOBALS['account'] ?? 14); }
 function get_zone_name() { return 'site'; }
 function get_module_zone($page) { return $GLOBALS['fault'] === 'nozone' ? null : 'site'; }
@@ -99,7 +106,7 @@ function get_session_id($even_if_shy = false) {
     return $GLOBALS['session'] ?? 'owned-session';
 }
 function cms_srv($key) { return $_SERVER[$key]; }
-function addon_installed($name) { return $name === 'captcha' ? $GLOBALS['submit'] : (in_array($name, array('news', 'downloads', 'cns_reported_posts'), true) && $GLOBALS['fault'] !== 'dependency'); }
+function addon_installed($name) { return $name === 'captcha' ? $GLOBALS['submit'] : (in_array($name, array('news', 'downloads', 'unvalidated', 'cns_reported_posts'), true) && $GLOBALS['fault'] !== 'dependency'); }
 function enforce_captcha() { if (!$GLOBALS['captcha']) throw new RejectedReport('captcha'); }
 function get_content_object($type) {
     if ($GLOBALS['fault'] === 'nohook') return null;
@@ -112,7 +119,7 @@ function content_get_details($type, $id) {
     global $fault, $reads;
     $reads[] = 'details';
     $info = get_content_object($type)->info();
-    $row = array('id'=>$fault === 'wrongid' ? 6 : 5, 'validated'=>$fault === 'changedvalidation' ? 0 : 1, $info['category_field']=>$fault === 'moved' ? 8 : 4);
+    $row = array('submitter'=>55, 'date_and_time'=>100, 'add_date'=>100, 'edit_date'=>$GLOBALS['edited'] ?? 200, 'id'=>$fault === 'wrongid' ? 6 : (int)$GLOBALS['item'], 'validated'=>$fault === 'changedvalidation' ? 0 : 1, $info['category_field']=>$fault === 'moved' ? 8 : 4);
     return array('Owned', null, $info, $row, $GLOBALS['link']);
 }
 function is_guest() { return $GLOBALS['guest']; }

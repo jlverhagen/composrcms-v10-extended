@@ -48,10 +48,44 @@ The first database run exposed a missing CAPTCHA fixture function. The corrected
 
 To repeat, use a private checkout under /var/tmp/rc202-XXXXXX owned by an unprivileged fixture user. Use a fresh MariaDB running as nobody with networking disabled, datadir db, socket db.sock and PID file test.pid in that root. Create only the empty rc202 database for socket authentication as nobody. Run docs/extended/probes/reported-content-myisam.php once for each PHP binary. The probe requires mysqli and isolated fixture prefixes. Stop the private server before removing the disposable tree.
 
+## Recovery, moderation policy and audit (module version 6)
+
+This checkpoint supersedes the provisional threshold and recovery instructions above. The additive v6 upgrade creates report_audit and report_limits. Retain the original tables. Back up both databases and verify a writer-consistent connection before deployment. Earlier operations without v6 snapshots cannot be recovered or attributed automatically.
+
+### Policy
+
+Automatic unvalidation requires at least three distinct member IDs. A larger reported_times value wins. Values 1 and 2 use the floor without rewriting the saved option. Malformed, zero or out-of-range values block member submission. Guests are always outside the count and may still submit for review. The unvalidated addon must be installed for the change. An operation in progress holds for staff when policy or counts disagree.
+
+Each vote must match a recorded audit event by member, type, item, round, forum, topic and post. The revision check compares creation and edit times, submitter and category. The final conditional update also requires the item to remain validated. Existing votes without matching evidence cannot authorize a change. The revision test cannot detect edits that leave all those fields unchanged. Direct news and download updates are limited to the reviewed metadata contracts. The staff checklist and news blocks are invalidated as applicable. Integrated cache, notification and hook behavior still needs installed verification.
+
+The initial limits per fixed ten-minute window are five accepted attempts per member and three per guest session, with a shared ceiling of ten guest attempts per Core network bucket. The network counter is checked first, so a subsequent session refusal can consume network capacity. These are attempt limits before reservation. Concurrent losers can consume capacity. The window boundary permits adjacent bursts. Check Core address normalization and proxy configuration before deployment. Scope keys use a site-salted HMAC. No raw address or session is written to these tables. Up to twenty counters older than one day are pruned per admission. History is retained separately.
+
+### Private staff maintenance
+
+Only a CLI process with an authenticated Core super-admin context can call report_history(type, integer ID, round) and recover_report(operation ID) on Module_report_content. No public controller, automatic job or Admin Zone screen is added. History returns up to 500 recent snapshots for that item and round. Treat records as private, including reporter IDs for anonymous posts. Each event records the operation, step, acting account, reporter or guest digest, timestamp, target revision, threshold and known forum references. The module appends events and does not retain report text there. This is operational history, not tamper-proof storage or a log of rejected requests.
+
+Before recovery, stop report workers, confirm no active submission, preserve the databases and inspect the history and current forum evidence. Use one maintenance worker. Do not clear markers based on age.
+
+| Last recorded state | Action |
+| --- | --- |
+| requested | Inspect manually. Reservation ownership may be uncertain. |
+| reserved | Cancel before dispatch. Release only the matching unused reservation. |
+| sending, topic, cancelling or unvalidating | Review manually. The subsequent write may already have happened. |
+| posted | Verify private forum, topic and post, then finish guest registration or record the member entry. |
+| recorded | Verify the entry and evaluate the guarded count and threshold transition. |
+| unvalidated | Verify the same hidden revision and finish the round without hiding again. |
+| completed or conflict | Return the stored outcome. Conflicts require staff reconciliation. |
+
+Recovery never sends a forum post, guesses from titles, deletes published reports or automatically revalidates content. A review result requires manual investigation. There is no transaction across the forum and site databases.
+
+### Private results
+
+PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14 each passed lint, 431 request cases and 100 MyISAM lifecycle checks (2,124 executions). The socket-only MariaDB fixture used real Core SQL builders, two connections and simulated schema translation and forum services. Controlled exceptions and a new worker exercised interruption and replay, including guest completion, missing forum evidence, staff-only access, competing edits, owner and policy changes, matching totals with different post evidence, higher thresholds, separate news and download targets, counter churn and expiry. The enlarged fixture initially assumed a single cleanup emptied all expired counters, then counted a newly created scope against the deletion total. The corrected check reuses both scopes, verifies exactly twenty deletions and checks that subsequent cleanup preserves the active limit. Disposable servers and data were removed.
+
+This does not establish abrupt host failure recovery, full CMS installation or upgrade, live notifications, authenticated browser behavior or concurrent load capacity.
+
 ## Outstanding review
 
-- Verify native session, CSRF, CAPTCHA, staff notification recipients, forum permissions and cache behavior on a private installed CMS. Review additional content integrations individually.
-- Verify native schema management, account deletion and retention policy. Design staff reconciliation for interrupted reservations.
-- Verify retained topic and post references on installed Conversr, including moved or removed topics.
-- Review the configured threshold, rate limits, competing submissions and partial writes across site and forum connections. MyISAM cannot rely on transaction rollback. Use metadata connection and key contracts, including composite IDs. Verify validation hooks, cache invalidation, staff audit and notification side effects.
-- Reconcile historical #203 fixture expectations with the new contract before installed acceptance. Do not run submissions on shared data.
+- Confirm native upgrades and retained table ownership, user deletion and retention policy.
+- Verify CSRF, CAPTCHA, permissions, cache invalidation, moderation notifications and template links on a disposable installed CMS.
+- Reconcile historical #203 probes and review staff procedures for indeterminate operations before deployment.
