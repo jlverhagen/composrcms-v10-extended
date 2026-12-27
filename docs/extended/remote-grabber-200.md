@@ -2,7 +2,7 @@
 
 ## Read-only inventory
 
-This is a developer utility. Use the default `testing_mode => true` with a trusted read-only adapter and a private copy of the data. The Photobucket sample always inventories, including when CLI bounds are supplied. Only boolean false requests the legacy live path. Do not run that path on real data.
+This is a developer utility. Use the default `testing_mode => true` with a trusted read-only adapter and a private copy of the data. The Photobucket sample always inventories, including when CLI bounds are supplied. Only boolean false requests the live path. Do not run that path on real data.
 
 ```php
 $grabber = new RemoteContentGrabber(array(
@@ -23,15 +23,39 @@ The log identifies matching rows and counts. The return array has rows and candi
 
 Repeat the same range after interruption, or resume at a known row. There is no saved cursor or snapshot. Concurrent edits can change subsequent inventories. The provider sample recognizes direct HTTP(S) references and single URL-encoded local proxy references for photobucket.com and subdomains. It makes no claim of current provider availability.
 
-## Live path review and remaining acceptance
+## Private live transfer policy
 
-The historical W15 records and #201 describe the earlier build. Preserve those results. The following items still block real migration use.
+The developer must explicitly set testing_mode to false, use complete URL matches and configure trusted_hosts as a map from exact lower-case DNS names to operator-verified global IPv4 strings. The empty default denies all transfers. Both the source and the result of the trusted modifier must pass. Use only trusted callbacks. HTTPS port 443 is implicit. Credentials, proxies, redirects, alternate ports, fragments and HTTP are excluded. cURL pins the address, checks TLS and uses a fresh handle. No CMS session or HTTP helper state is forwarded.
 
-- **Source policy.** Pattern selection alone cannot authorize a transfer. Validate the final modified URL against explicitly trusted origins. Default to no redirects. Require bounded requests, elapsed time, streamed bytes per file and total bytes per run, with matching rules for HEAD. Never forward site credentials. Keep provider support inventory-only pending separate verification.
-- **Destination and bytes.** Treat header names and callback names identically. Require a single portable leaf, reject reserved names and executable or ambiguous extensions, check image type and size independently of extension, and keep paths inside a trusted non-executable upload root without following links. Distinguish transport failure, empty bytes and the one-byte string 0 before image validation. Avoid raw URL logging.
-- **Preservation.** Existing is_file checks cannot prove ownership or completeness. Skip unknown, partial, stale or conflicting files. Stage exclusively on the same filesystem, check lengths, permissions, flush and sync outcomes, then publish without replacing any path. Verify final bytes before recording a mapping. Never remove pre-existing files.
-- **Rewrite.** Replace only captured image source spans, preserving unrelated plain text, captions, markup and longer URLs. Handle HTML entities separately from Comcode, encode destination segments once and escape for the output context. Test quoted attributes, opaque code, repeated and overlapping URLs, mixed success and replay.
-- **Database and recovery.** Verify schema, key uniqueness, translation ownership and cache consequences. Guard updates with the original bytes and filters, check affected rows and preserve concurrent edits. MyISAM cannot roll back filesystem and SQL changes together. Require a durable private journal of original bytes, staged file identity, verified publication and row outcome before enabling a migration workflow. Test interruption at each boundary, competing workers, missing journal data and conditional restoration. Keep ambiguous files for review. No engine changes are required.
+One GET must return status 200. When filename_extractor is null, the only supported name source is a single simple Content-Disposition filename on that GET. There is no HEAD fallback. Use a 1-96 character ASCII stem starting with an alphanumeric character, then alphanumerics, hyphens or underscores. Device names and multiple dots are excluded. The allowed extensions are png, jpg, jpeg, gif and webp. The exact image MIME type, container ending or size, dimensions and GD decoding must agree. A one-byte 0 body reaches validation and fails as an invalid image. Original bytes are retained. This does not sanitize images or prove they are safe to serve as executable content.
+
+| Limit | Value |
+| --- | --- |
+| Requests per instance | 32 attempts |
+| Body per response | 5 MiB |
+| Cumulative body | 32 MiB including rejected chunks |
+| Headers per response | 16 KiB |
+| Image area | 8 million pixels |
+| Connection / request | 3 / 10 seconds |
+| Transfer window | 60 seconds from first download attempt |
+
+The limits govern accepted callback data. The transport may receive a final chunk before aborting. Reusing an instance retains its budgets. A new instance starts a new budget.
+
+Use a dedicated operator-controlled non-executable uploads subtree on a local filesystem supporting hard links and fsync. Keep its ancestors stable and inaccessible to untrusted writers. Directory checks cannot prevent a privileged concurrent parent swap. Confirm that the serving process can read mode 0640 files and traverse new 0750 directories under the configured umask. There is no external sync or permission hook.
+
+Known occupied names are skipped before transfer when the leaf is known. Header-derived names require the GET first. Even identical existing files are never adopted, repaired or replaced. The helper creates a random exclusive sibling, checks the write length, flushes, syncs and verifies its digest, then links without replacement and verifies the destination before mapping it. Normal and exception exits remove only the owned staging name. Failed publication may leave empty directories. A process kill or power failure can leave a staging file or a complete unreferenced image. Preserve these for review. No directory durability or cross-resource transaction is implied.
+
+## Remaining acceptance
+
+- Review mixed Comcode and HTML, entities, encoding, quotes and opaque contexts. Live replacements now use matched byte offsets for complete sources in the two legacy contexts. This is still a regex scanner.
+- Verify schema, key uniqueness, translation ownership and cache consequences. Guard updates with the original bytes and filters, check affected rows and preserve concurrent edits. MyISAM cannot roll back filesystem and SQL changes together. Require a durable private journal of original bytes, staged file identity, verified publication and row outcome before enabling a migration workflow. Test interruption at each boundary, competing workers, missing journal data and conditional restoration. Keep ambiguous files for review. No engine changes are required.
+- The legacy installed observer and collector assume earlier HEAD, rewrite and trust behavior. Replace those expectations before a new private installed run. The historical W15 reports and #201 describe earlier builds.
+
+## Private transfer evidence, December 27, 2026
+
+Tested eae003f6 on PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14. Each runtime passed lint, 325 isolated assertions across 40 cases and 115 transfer checks. The new transfer probe replaces the historical simulated live HTTP cases. The server counted 68 loopback GETs per runtime and independently checked request counts, rejected destinations and redirect handling. The private subclass uses cURL CONNECT_TO for loopback and a disposable test certificate. The real public routing of a production pin was deliberately untested. Database updates were captured.
+
+Run the CLI-only remote-grabber-tls.py with Python 3.11, a new scratch path followed by PHP executable names, OpenSSL, GD, cURL and pcntl. The fixture exercises all four image types, invalid names and headers, certificate rejection, response and cumulative budgets, an expired deadline, truncated bodies, occupied paths, links, short and corrupt writes, thrown exceptions and concurrent publishers. Two workers waited at the staging boundary. Exactly one mapped the shared destination on each runtime. Remove the disposable scratch tree including its test key after retaining results.
 
 ## Private evidence, December 27, 2026
 
