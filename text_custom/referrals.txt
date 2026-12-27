@@ -63,7 +63,7 @@ referral_trigger__misc_purchase=0
 ; or some specific item number (e.g. product #4)
 referral_trigger__purchase_4=1
 
-; Whether to restrict a particular referee to only being able to provide on referral, no matter how many qualifying actions they make
+; Whether to restrict a particular referee to only being able to provide one credit per scheme, no matter how many qualifying actions they make
 one_trigger_per_referee=1
 
 ;; ----------------------
@@ -73,7 +73,10 @@ one_trigger_per_referee=1
 ; If a referrer is not themselves qualified to be in the referral system, no notifications will be sent out as their referrals come in.
 ; If they later become a qualified referrer, the referrals count retroactively from the point of the next referral happening.
 
-; Can be 'AND' or 'OR'. If 'AND' then all rules must pass
+; OR requires at least one enabled rule to pass. AND requires every enabled rule.
+; Missing addons cannot satisfy a rule. Empty rule sets and invalid logic do not qualify.
+; Groups are independent rules. Use OR for alternative primary groups.
+; Shopping requires this member's paid or dispatched order. Specific products require positive quantities.
 referrer_qualification_logic=OR
 
 ; add settings like this to define what usergroup IDs qualify a referrer. Below we have configured everyone in the default rank set to qualify.
@@ -93,7 +96,7 @@ referrer_qualified_for__misc_purchase=1
 ; or some specific item number (e.g. product #4)
 referrer_qualified_for__purchase_4=1
 
-; If you just want everyone to be a qualified referrer (default 0)
+; Universal rule. Use OR for unconditional qualification (default 0).
 referrer_qualified_for__all=0
 
 
