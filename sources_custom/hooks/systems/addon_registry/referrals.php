@@ -36,7 +36,7 @@ class Hook_addon_registry_referrals
      */
     public function get_version()
     {
-        return 10.02;
+        return 10.03;
     }
 
     /**
@@ -166,6 +166,7 @@ Allows people to specify who referred them when they join your site or other con
      */
     public function uninstall()
     {
+        $GLOBALS['SITE_DB']->drop_table_if_exists('referral_levels');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referral_decisions');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referral_payments');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referral_events');
@@ -181,6 +182,12 @@ Allows people to specify who referred them when they join your site or other con
     public function install($upgrade_from = null)
     {
         $db = $GLOBALS['SITE_DB'];
+        if (!$db->table_exists('referral_levels')) {
+            $db->create_table('referral_levels', array(
+                'l_scheme' => '*ID_TEXT', 'l_referrer' => '*MEMBER', 'l_level' => '*INTEGER',
+                'l_initial' => 'INTEGER', 'l_event' => 'ID_TEXT', 'l_owner' => 'ID_TEXT', 'l_time' => 'TIME',
+            ));
+        }
         if (!$db->table_exists('referral_payments')) {
             $db->create_table('referral_payments', array(
                 'p_credit' => '*INTEGER', 'p_event' => 'ID_TEXT', 'p_scheme' => 'ID_TEXT',
