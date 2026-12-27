@@ -25,6 +25,7 @@ class CaptureReport
     {
         global $fault, $reads;
         $reads[] = $table;
+        if ($table === 'report_rounds') return array();
         if (($table === 'news' || $table === 'download_downloads') !== ($this === $GLOBALS['SITE_DB'])) throw new RuntimeException('Wrong connection');
         switch ($table) {
             case 'f_forums':
@@ -53,15 +54,18 @@ class CaptureReport
     }
     public function query_select_value_if_there($table, ...$args) {
         if ($table === 'f_forums' && $args === array('f_allows_anonymous_posts', array('id'=>7))) return (int)$GLOBALS['allow'];
-        if ($table !== 'reported_content') throw new RuntimeException('Unexpected topic lookup');
+        if ($table !== 'report_entries') throw new RuntimeException('Unexpected topic lookup');
         $GLOBALS['reads'][] = 'duplicate';
         return $GLOBALS['fault'] === 'duplicate' ? 1 : null;
     }
     public function query_select_value(...$args) { return 1; }
     public function get_table_prefix() { return 'owned_'; }
-    public function query_insert(...$args) { $GLOBALS['effects'][] = 'insert'; }
+    public function query_insert($table, ...$args) {
+        if ($table === 'report_entries') $GLOBALS['effects'][] = 'insert';
+    }
+    public function query_update(...$args) { return 1; }
 }
-function get_member() { return is_guest() ? 1 : 14; }
+function get_member() { return is_guest() ? 1 : ($GLOBALS['account'] ?? 14); }
 function get_zone_name() { return 'site'; }
 function get_module_zone($page) { return $GLOBALS['fault'] === 'nozone' ? null : 'site'; }
 function has_actual_page_access($member, $page, $zone) {
@@ -85,8 +89,8 @@ function cns_check_post($post) {
 }
 function require_code($name) {}
 function get_forum_type() { return 'cns'; }
-function get_option($name) { return $name === 'reported_times' ? '3' : ($GLOBALS['fault'] === 'numeric' ? '7' : 'reports'); }
-function get_session_id() { return 'owned'; }
+function get_option($name) { return $name === 'reported_times' ? ($GLOBALS['threshold'] ?? '3') : ($GLOBALS['fault'] === 'numeric' ? '7' : 'reports'); }
+function get_session_id() { throw new RuntimeException('Session used as identity'); }
 function cms_srv($key) { return $_SERVER[$key]; }
 function addon_installed($name) { return $name === 'captcha' ? $GLOBALS['submit'] : (in_array($name, array('news', 'downloads', 'cns_reported_posts'), true) && $GLOBALS['fault'] !== 'dependency'); }
 function enforce_captcha() { if (!$GLOBALS['captcha']) throw new RejectedReport('captcha'); }
@@ -108,7 +112,7 @@ function is_guest() { return $GLOBALS['guest']; }
 function cns_make_topic(...$args) { if ($args[0] !== 7) throw new RuntimeException('Wrong forum'); $GLOBALS['effects'][] = 'topic'; return 9; }
 function cns_make_post(...$args) { if ($args[0] !== 9 || !$args[4] || $args[16] !== 7) throw new RuntimeException('Wrong topic'); $GLOBALS['effects'][] = end($args); return 10; }
 function decache($name) {}
-function get_param_string($name) { return post_param_string($name); }
+function get_param_string($name, $default = null) { return $name === 'report_round' ? ($GLOBALS['round'] ?? '1') : post_param_string($name); }
 function post_param_string($name) { return array('content_type'=>$GLOBALS['target'], 'content_id'=>$GLOBALS['item'], 'post'=>'Owned')[$name]; }
 function post_param_integer($name, $default) { return $_POST[$name] ?? $default; }
 function warn_exit($reason) { throw new RejectedReport($reason); }
@@ -122,7 +126,7 @@ function integer_format($n) { return (string)$n; }
 function url_default_parameters__enable() {}
 function url_default_parameters__disable() {}
 function form_input_various_ticks(...$args) {}
-function build_url(...$args) { return new Tempcode(); }
+function build_url($args, ...$rest) { $GLOBALS['rendered_round'] = $args['report_round']; return new Tempcode(); }
 function get_posting_form(...$args) {}
 function do_template($name, $args) {
     if ($name === 'REPORTED_CONTENT_FCOMCODE') $GLOBALS['form_link'] = $args['URL'];
@@ -150,7 +154,8 @@ foreach (array('GET', 'POST') as $method) {
         $submit = true;
         $expected = 'ACCESS_DENIED';
         if ($method === 'POST') {
-            if (!$captcha) $expected = 'captcha';
+            if ($guest) $expected = 'REPORT_SIGN_IN';
+            elseif (!$captcha) $expected = 'captcha';
             elseif (!$link || $link->is_empty()) $expected = 'MISSING_RESOURCE';
             elseif (!$anonymous || ($anonymous === 1 && !$guest && $allow)) $expected = $canonical;
         }
@@ -162,6 +167,7 @@ foreach (array('GET', 'POST') as $method) {
     }
 }
 $submit = false;
+$guest = false;
 $_SERVER['REQUEST_METHOD'] = 'GET';
 foreach (array(null, new Tempcode(), new Tempcode($canonical)) as $link) {
     $form_link = null;
@@ -186,7 +192,7 @@ foreach (array('news', 'download') as $kind) {
             $success = true;
             try { $submit ? $module->actualiser() : $module->form(); }
             catch (RejectedReport $e) { $success = false; }
-            if ($success !== in_array($case, array('', 'numeric'), true)
+            if ($success !== (!$guest && in_array($case, array('', 'numeric'), true))
                 || $effects !== (($submit && $success) ? array('topic', false, 'insert') : array())
                 || $form_link !== ((!$submit && $success) ? $canonical : null)
                 || (!$success && $case !== 'duplicate' && in_array('duplicate', $reads))

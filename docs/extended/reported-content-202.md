@@ -22,10 +22,30 @@ The module runs the post check and repeats the destination, anonymity and target
 
 The same CLI probe now loads Core's reporting privilege and forum anonymity helpers and both real content metadata hooks. PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14 each passed lint and 431 cases (1,724 executions). The matrix retains the original 195 cases and adds 232 form and submission combinations for guests and members plus four late refusals. These include a forum becoming public, post validation failure, content withdrawal and anonymity revocation. Access decisions, row reads, URL construction, CAPTCHA, posting and database effects use controlled fixtures. A first fixture run accidentally enabled Points. Restricting it to the intended dependencies corrected the harness. The final unprivileged worker removed its private files.
 
+## Account identity and reporting rounds (module version 4)
+
+This checkpoint supersedes guest eligibility in the preceding matrix. The branch requires a signed-in Conversr account with reporting permission. Guests cannot open the form or submit. Display anonymity remains subject to the forum setting. The reporter ID is still stored privately, and the form explains this distinction. Never expose these tables as a public report list.
+
+The additive upgrade leaves reported_content session rows untouched. They have no verified account identity, so they neither count nor block a new submission. No session, IP address, posted member field or displayed author is used as the new identity. report_entries has a composite key over content type, item, round and member ID. It retains the private forum, topic, post and timestamp. Each successful submission still creates its own topic. Module removal retains all three tables. Back up both databases before an eventual upgrade. Reverting the PHP cannot reconstruct session records from new entries.
+
+Form display reads the current round without creating it. The form action carries that round. Submitting a stale form fails. The first submission initializes report_rounds. A conditional update checks the round, total and idle marker before reserving it for the account. A losing request must reload. The per-item marker protects nontransactional MyISAM writes. It does not make the forum and site databases one transaction.
+
+Only completed reports advance the count. A positive canonical configured threshold is required. Reaching it starts the next round only after a conditional change from validated to unvalidated for the same ID and category affects exactly one row. Revalidation then permits a new report, including from a previous reporter. An independent manual hide and restore does not by itself reset the round. Prior entries remain available. This assumes stable, non-recycled member and content IDs.
+
+A nonzero r_busy may mean an active worker or an interrupted operation. No timed takeover, automatic repost or destructive cleanup is attempted. After an interruption preserve the row, entries, content and forum evidence for staff reconciliation. The recorded total may lag an entry when the validation update failed. Unrelated items stay available. Automated recovery is still pending.
+
+### Private verification
+
+PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14 each passed syntax checks, 431 request cases and 33 MyISAM checks. The CLI fixture uses two connections to a new socket-only MariaDB, with deterministic interleaving of competing snapshots. It exercises the actual module and Core SQL builders. Schema translation, CMS bootstrap, user identity, access decisions and forum effects are simulated. It does not establish installed upgrades, concurrent load behavior or notification privacy.
+
+The first database run exposed a missing CAPTCHA fixture function. The corrected matrix passed. Checks include v3 data preservation, upgrade replay, removal and reinstall, anonymous attribution, a changed display choice, a forged reporter field, threshold crossing, stale forms, re-reporting, and a competing category move before the final update. The latter preserved the editor's change and held the target without a second forum post. All disposable databases and workers were cleaned up.
+
+To repeat, use a private checkout under /var/tmp/rc202-XXXXXX owned by an unprivileged fixture user. Use a fresh MariaDB running as nobody with networking disabled, datadir db, socket db.sock and PID file test.pid in that root. Create only the empty rc202 database for socket authentication as nobody. Run docs/extended/probes/reported-content-myisam.php once for each PHP binary. The probe requires mysqli and isolated fixture prefixes. Stop the private server before removing the disposable tree.
+
 ## Outstanding review
 
 - Verify native session, CSRF, CAPTCHA, staff notification recipients, forum permissions and cache behavior on a private installed CMS. Review additional content integrations individually.
-- Separate durable reporter identity from visible anonymity. Decide guest and counting policy before replacing the session key. Preserve older rows without assigning guessed identities. Define reset and re-report behavior.
-- Bind new discussions to verified content type and ID. Keep legacy topics separate when the only evidence is a matching title.
+- Verify native schema management, account deletion and retention policy. Design staff reconciliation for interrupted reservations.
+- Verify retained topic and post references on installed Conversr, including moved or removed topics.
 - Review the configured threshold, rate limits, competing submissions and partial writes across site and forum connections. MyISAM cannot rely on transaction rollback. Use metadata connection and key contracts, including composite IDs. Verify validation hooks, cache invalidation, staff audit and notification side effects.
 - Reconcile historical #203 fixture expectations with the new contract before installed acceptance. Do not run submissions on shared data.

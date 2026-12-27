@@ -30,7 +30,7 @@ class Module_report_content
         $info['organisation'] = 'ocProducts';
         $info['hacked_by'] = null;
         $info['hack_version'] = null;
-        $info['version'] = 3;
+        $info['version'] = 4;
         $info['update_require_upgrade'] = true;
         $info['locked'] = false;
         return $info;
@@ -41,7 +41,7 @@ class Module_report_content
      */
     public function uninstall()
     {
-        $GLOBALS['SITE_DB']->drop_table_if_exists('reported_content');
+        // Retain legacy reports, rounds and durable reporter history on removal.
     }
 
     /**
@@ -52,18 +52,40 @@ class Module_report_content
      */
     public function install($upgrade_from = null, $upgrade_from_hack = null)
     {
-        if (is_null($upgrade_from)) {
-            $GLOBALS['SITE_DB']->create_table('reported_content', array(
+        $db = $GLOBALS['SITE_DB'];
+        // Preserve historical session rows without guessing a member or giving
+        // them a vote in a new round. Reinstall also preserves the audit trail.
+        if (is_null($upgrade_from) && !$db->table_exists('reported_content', true)) {
+            $db->create_table('reported_content', array(
                 'r_session_id' => '*ID_TEXT',
                 'r_content_type' => '*ID_TEXT',
                 'r_content_id' => '*ID_TEXT',
-                'r_counts' => 'BINARY', // If the content is marked unvalidated, r_counts is set to 0 for each row for it, so if it's revalidated the counts apply elsewhere
+                'r_counts' => 'BINARY',
             ));
-            $GLOBALS['SITE_DB']->create_index('reported_content', 'reported_already', array('r_content_type', 'r_content_id'));
+            $db->create_index('reported_content', 'reported_already', array('r_content_type', 'r_content_id'));
         }
-
-        if ((!is_null($upgrade_from)) && ($upgrade_from < 3)) {
-            $GLOBALS['SITE_DB']->alter_table_field('reported_content', 'r_session_id', 'ID_TEXT');
+        if (!is_null($upgrade_from) && ($upgrade_from < 3)) {
+            $db->alter_table_field('reported_content', 'r_session_id', 'ID_TEXT');
+        }
+        if (is_null($upgrade_from) || ($upgrade_from < 4)) {
+            $target = array('r_type' => '*ID_TEXT', 'r_item' => '*AUTO_LINK');
+            if (!$db->table_exists('report_rounds', true)) {
+                $db->create_table('report_rounds', $target + array(
+                    'r_round' => 'INTEGER',
+                    'r_total' => 'INTEGER',
+                    'r_busy' => 'INTEGER',
+                ));
+            }
+            if (!$db->table_exists('report_entries', true)) {
+                $db->create_table('report_entries', $target + array(
+                    'r_round' => '*INTEGER',
+                    'r_reporter' => '*INTEGER',
+                    'r_forum' => 'AUTO_LINK',
+                    'r_topic' => 'AUTO_LINK',
+                    'r_post' => 'AUTO_LINK',
+                    'r_time' => 'TIME',
+                ));
+            }
         }
     }
 
@@ -137,6 +159,9 @@ class Module_report_content
     {
         if ((get_forum_type() != 'cns') || !isset($GLOBALS['FORUM_DB']) || !addon_installed('cns_reported_posts')) {
             warn_exit(do_lang_tempcode('cns:NO_REPORTED_POST_FORUM'));
+        }
+        if (is_guest() || !is_int(get_member()) || (get_member() < 1)) {
+            warn_exit(do_lang_tempcode('REPORT_SIGN_IN'));
         }
         require_code('cns_forums');
         require_code('cns_topics');
@@ -216,6 +241,68 @@ class Module_report_content
         return $details;
     }
 
+    // No form-time writes. Use the authenticated account even when the public
+    // author of the forum post will be anonymous.
+    protected function report_state($type, $id)
+    {
+        $db = $GLOBALS['SITE_DB'];
+        $target = array('r_type' => $type, 'r_item' => (int)$id);
+        $rows = $db->query_select('report_rounds', array('r_round', 'r_total', 'r_busy'), $target, '', 2);
+        $state = $rows[0] ?? array('r_round' => 1, 'r_total' => 0, 'r_busy' => 0);
+        if ((count($rows) > 1) || ($state['r_busy'] !== 0)
+            || !is_int($state['r_round']) || ($state['r_round'] < 1) || ($state['r_round'] >= 2147483647)
+            || !is_int($state['r_total']) || ($state['r_total'] < 0) || ($state['r_total'] >= 2147483647)) {
+            warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+        }
+        $entry = $target + array('r_round' => $state['r_round'], 'r_reporter' => get_member());
+        if ($db->query_select_value_if_there('report_entries', 'r_post', $entry) !== null) {
+            warn_exit(do_lang_tempcode('ALREADY_REPORTED_CONTENT'));
+        }
+        return array($target, $state, $entry, empty($rows));
+    }
+
+    // A single conditional write serializes reporters even on MyISAM. A
+    // competing completion changes the total or round, invalidating our read.
+    protected function reserve_report($target, $state, $entry, $first)
+    {
+        $db = $GLOBALS['SITE_DB'];
+        if ($first) {
+            // Another worker may initialize this primary key concurrently.
+            $db->query_insert('report_rounds', $target + $state, false, true);
+        }
+        $owner = array('r_busy' => $entry['r_reporter']);
+        if ($db->query_update('report_rounds', $owner, $target + $state, '', 1, null, true) !== 1) {
+            warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+        }
+        return $target + $owner + $state;
+    }
+
+    // Keep an uncertain reservation for reconciliation. Never replay a forum
+    // write or reset a round just because a worker went away.
+    protected function finish_report($claim, $entry, $forum, $topic, $post, $metadata, $row, $threshold)
+    {
+        $db = $GLOBALS['SITE_DB'];
+        if (!is_int($topic) || !is_int($post) || ($topic < 1) || ($post < 1)) {
+            warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+        }
+        $db->query_insert('report_entries', $entry + array(
+            'r_forum' => $forum, 'r_topic' => $topic, 'r_post' => $post, 'r_time' => time(),
+        ));
+        $next = array('r_busy' => 0, 'r_total' => $claim['r_total'] + 1);
+        if ($next['r_total'] >= $threshold) {
+            $category = $metadata['category_field'];
+            $where = array('id' => $entry['r_item'], 'validated' => 1, $category => $row[$category]);
+            if ($metadata['connection']->query_update($metadata['table'], array('validated' => 0), $where, '', 1, null, true) !== 1) {
+                warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+            }
+            $next['r_round'] = $claim['r_round'] + 1;
+            $next['r_total'] = 0;
+        }
+        if ($db->query_update('report_rounds', $next, $claim, '', 1, null, true) !== 1) {
+            warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+        }
+    }
+
     public function form()
     {
         require_code('form_templates');
@@ -228,14 +315,7 @@ class Module_report_content
         require_code('content');
 
         list($content_title, $poster_id, $cma_info, , $content_url) = $this->get_report_target($content_type, $content_id);
-        if (!is_null($GLOBALS['SITE_DB']->query_select_value_if_there('reported_content', 'r_counts', array(
-            'r_session_id' => get_session_id(),
-            'r_content_type' => $content_type,
-            'r_content_id' => $content_id,
-        )))
-        ) {
-            warn_exit(do_lang_tempcode('ALREADY_REPORTED_CONTENT'));
-        }
+        list($target, $state, $entry, $first) = $this->report_state($content_type, $content_id);
 
         if ($content_title == '') {
             $content_title = $content_type . ' #' . $content_id;
@@ -259,16 +339,11 @@ class Module_report_content
 
         url_default_parameters__enable();
 
-        $specialisation = new Tempcode();
-        if (!is_guest()) {
-            $options = array();
-            if (cns_forum_allows_anonymous_posts($forum_id)) {
-                $options[] = array(do_lang_tempcode('_MAKE_ANONYMOUS_POST'), 'anonymous', false, do_lang_tempcode('MAKE_ANONYMOUS_POST_DESCRIPTION'));
-            }
-            $specialisation = form_input_various_ticks($options, '');
-        } else {
-            $specialisation = new Tempcode();
+        $options = array();
+        if (cns_forum_allows_anonymous_posts($forum_id)) {
+            $options[] = array(do_lang_tempcode('_MAKE_ANONYMOUS_POST'), 'anonymous', false, do_lang_tempcode('MAKE_ANONYMOUS_POST_DESCRIPTION'));
         }
+        $specialisation = form_input_various_ticks($options, '');
         if (addon_installed('captcha')) {
             require_code('captcha');
             if (use_captcha()) {
@@ -277,15 +352,7 @@ class Module_report_content
             }
         }
 
-        if (addon_installed('points')) {
-            $login_url = build_url(array('page' => 'login', 'type' => 'browse', 'redirect' => get_self_url(true, true)), get_module_zone('login'));
-            $_login_url = escape_html($login_url->evaluate());
-            if ((is_guest()) && ((get_forum_type() != 'cns') || (has_actual_page_access(get_member(), 'join')))) {
-                $text->attach(paragraph(do_lang_tempcode('NOT_LOGGED_IN_NO_CREDIT', $_login_url)));
-            }
-        }
-
-        $post_url = build_url(array('page' => '_SELF', 'type' => 'actual'), '_SELF');
+        $post_url = build_url(array('page' => '_SELF', 'type' => 'actual', 'report_round' => $state['r_round']), '_SELF');
 
         $post = do_template('REPORTED_CONTENT_FCOMCODE', array('_GUID' => 'cb40aa1900eefcd24a0786b9d980fef6', 'URL' => $content_url->evaluate(), 'CONTENT_ID' => $content_id, 'MEMBER' => $member, 'CONTENT_TITLE' => $content_title, 'POSTER' => $poster));
         $posting_form = get_posting_form(do_lang('REPORT_CONTENT'), 'buttons__send', $post->evaluate(), $post_url, $hidden_fields, $specialisation, '', '', null, null, null, null, true, false, true);
@@ -316,15 +383,15 @@ class Module_report_content
         $content_id = post_param_string('content_id');
 
         list($content_title, $poster_id, $cma_info, , $content_url) = $this->get_report_target($content_type, $content_id);
-        if (!is_null($GLOBALS['SITE_DB']->query_select_value_if_there('reported_content', 'r_counts', array(
-            'r_session_id' => get_session_id(),
-            'r_content_type' => $content_type,
-            'r_content_id' => $content_id,
-        )))
-        ) {
-            warn_exit(do_lang_tempcode('ALREADY_REPORTED_CONTENT'));
-        }
+        list($target, $state, $entry, $first) = $this->report_state($content_type, $content_id);
 
+        if (get_param_string('report_round', '') !== strval($state['r_round'])) {
+            warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+        }
+        $threshold = (int)get_option('reported_times');
+        if (($threshold < 1) || ($threshold > 2147483647) || (strval($threshold) !== get_option('reported_times'))) {
+            warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+        }
         $post = post_param_string('post');
         $anonymous = post_param_integer('anonymous', 0);
         if (($anonymous !== 0) && (($anonymous !== 1) || is_guest() || !cns_forum_allows_anonymous_posts($forum_id))) {
@@ -343,39 +410,20 @@ class Module_report_content
         if (($anonymous === 1) && !cns_forum_allows_anonymous_posts($forum_id)) {
             warn_exit(do_lang_tempcode('ACCESS_DENIED'));
         }
-        $this->get_report_target($content_type, $content_id);
+        list($content_title, , $cma_info, $row, $content_url) = $this->get_report_target($content_type, $content_id);
+        if (get_member() !== $entry['r_reporter']) {
+            warn_exit(do_lang_tempcode('ACCESS_DENIED'));
+        }
+        $claim = $this->reserve_report($target, $state, $entry, $first);
         $topic_id = cns_make_topic($forum_id, '', '', 1, 1, 0, 0, 0, null, null, false);
+        if (!is_int($topic_id) || ($topic_id < 1)) {
+            warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+        }
         $topic_title = do_lang('REPORTED_CONTENT_TITLE', $content_title);
         $post_id = cns_make_post($topic_id, $content_title, $post, 0, true, 1, 0, null, null, null, null, null, null, null, false, true, $forum_id, true, $topic_title, 0, null, $anonymous == 1);
 
+        $this->finish_report($claim, $entry, $forum_id, $topic_id, $post_id, $cma_info, $row, $threshold);
         decache('main_staff_checklist');
-
-        // Add to reported_content table
-        $GLOBALS['SITE_DB']->query_insert('reported_content', array(
-            'r_session_id' => get_session_id(),
-            'r_content_type' => $content_type,
-            'r_content_id' => $content_id,
-            'r_counts' => 1,
-        ));
-
-        // If hit threshold, mark down r_counts and unvalidate the content
-        $count = $GLOBALS['SITE_DB']->query_select_value('reported_content', 'COUNT(*)', array(
-            'r_content_type' => $content_type,
-            'r_content_id' => $content_id,
-            'r_counts' => 1,
-        ));
-        if ($count >= intval(get_option('reported_times'))) {
-            // Mark as unvalidated
-            if ((!is_null($cma_info['validated_field'])) && (strpos($cma_info['table'], '(') === false)) {
-                $db = $cma_info['connection'];
-                $db->query_update($cma_info['table'], array($cma_info['validated_field'] => 0), get_content_where_for_str_id($content_id, $cma_info));
-            }
-
-            $GLOBALS['SITE_DB']->query_update('reported_content', array('r_counts' => 0), array(
-                'r_content_type' => $content_type,
-                'r_content_id' => $content_id,
-            ));
-        }
 
         // Return only to the canonical content link built by Core.
         return redirect_screen($this->title, $content_url, do_lang_tempcode('SUCCESS'));
