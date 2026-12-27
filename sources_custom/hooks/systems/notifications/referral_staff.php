@@ -18,6 +18,29 @@
  */
 class Hook_notification_referral_staff extends Hook_notification__Staff
 {
+    // Preserve subscriptions and pagination, but recheck current authority
+    // when a queued notice is actually dispatched.
+    public function list_members_who_have_enabled($notification_code, $category = null, $to_member_ids = null, $start = 0, $max = 300)
+    {
+        list($members, $more) = parent::list_members_who_have_enabled($notification_code, $category, $to_member_ids, $start, $max);
+        foreach (array_keys($members) as $member) {
+            if (!$GLOBALS['FORUM_DRIVER']->is_super_admin($member)) {
+                unset($members[$member]);
+            }
+        }
+        return array($members, $more);
+    }
+
+    public function member_could_potentially_enable($notification_code, $member_id, $category = null)
+    {
+        return $GLOBALS['FORUM_DRIVER']->is_super_admin($member_id) && parent::member_could_potentially_enable($notification_code, $member_id, $category);
+    }
+
+    public function member_has_enabled($notification_code, $member_id, $category = null)
+    {
+        return $GLOBALS['FORUM_DRIVER']->is_super_admin($member_id) && parent::member_has_enabled($notification_code, $member_id, $category);
+    }
+
     /**
      * Find the initial setting that members have for a notification code (only applies to the member_could_potentially_enable members).
      *
@@ -39,7 +62,7 @@ class Hook_notification_referral_staff extends Hook_notification__Staff
     public function list_handled_codes()
     {
         $list = array();
-        $list['referral_staff'] = array(do_lang('MEMBERS'), do_lang('NOTIFICATION_TYPE_referral_staff'));
+        $list['referral_staff'] = array(do_lang('MEMBERS'), do_lang('referrals:NOTIFICATION_TYPE_referral_staff'));
         return $list;
     }
 }
