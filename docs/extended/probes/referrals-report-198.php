@@ -384,4 +384,32 @@ expect198(referral_csv_text("\t=1\r\n"), "' =1  ");
 expect198(referral_csv_text("a\0b"), 'a b');
 expect198(referral_csv_text('Café, "two"'), 'Café, "two"');
 expect198(referral_csv_text(0), '0');
+// A delegated administrator must not gain access through the page dispatcher,
+// profile hooks or standalone export even if zone access has been granted.
+require_once dirname(__DIR__, 3) . '/adminzone/pages/modules_custom/admin_referrals.php';
+require_once dirname(__DIR__, 3) . '/sources_custom/hooks/modules/members/referrals.php';
+function get_member() { return 27; }
+function has_zone_access($member, $zone) { return true; }
+function get_param_integer($name, $default = null) { return $GLOBALS['probe_subject']; }
+function access_denied($reason) { throw new DomainException($reason); }
+$FORUM_DRIVER = new class {
+    public function is_super_admin($member) { return $member === 2; }
+};
+$module = new Module_admin_referrals();
+$profile = new Hook_members_referrals();
+expect198($module->get_entry_points(), array());
+expect198(array_keys($module->get_entry_points(true, 2)), array('browse', 'payments', 'reconcile'));
+expect198($profile->run(28), array());
+expect198($profile->get_tracking_details(28), array());
+foreach (array(array($module, 'pre_run'), array($module, 'run'), 'referrer_report_script') as $call) {
+    foreach (array(null, 28) as $probe_subject) {
+        try {
+            call_user_func($call);
+            throw new RuntimeException('Expected administrative access denial');
+        } catch (DomainException $e) {
+            expect198($e->getMessage(), 'ADMIN_ONLY');
+        }
+    }
+}
+
 echo PHP_VERSION . ' PASS ' . $checks . " checks\n";
