@@ -20,17 +20,13 @@ class Hook_startup_referrals
 {
     public function run()
     {
-        // Store referrer in cookie
-        $by_url = get_param_string('keep_referrer', '');
-        if ($by_url != '') {
-            require_code('referrals');
-            $ini_file = get_referral_schemes();
-            if ($ini_file === array()) {
-                return;
-            }
-            if ((!isset($ini_file['global']['referrer_cookies'])) || ($ini_file['global']['referrer_cookies'] == '1')) {
-                require_code('users_active_actions');
-                cms_setcookie('referrer', $by_url);
+        // A referral URL and an administrator flag are not user consent.
+        // Retire the old value at the same scope at which Core wrote it.
+        if (isset($_COOKIE['referrer'])) {
+            unset($_COOKIE['referrer']);
+            if (!headers_sent()) {
+                setcookie('referrer', '', array('expires' => time() - 86400, 'path' => get_cookie_path(),
+                    'domain' => get_cookie_domain(), 'httponly' => true, 'samesite' => 'Lax'));
             }
         }
     }

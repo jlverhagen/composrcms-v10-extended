@@ -282,6 +282,12 @@ class Module_join
 
         // Activate user
         $GLOBALS['FORUM_DB']->query_update('f_members', array('m_validated_email_confirm_code' => ''), array('id' => $id), '', 1);
+        if (addon_installed('referrals')) {
+            require_code('referrals');
+            if (function_exists('referral_validated')) {
+                referral_validated($id, 'email');
+            }
+        }
 
         decache('main_members');
 

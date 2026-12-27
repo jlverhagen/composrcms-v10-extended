@@ -25,6 +25,25 @@ function extended_browser_compatibility_issue($source, $addon)
     if (in_array($id, ['excel_support', 'sheet72_pack'], true)) {
         return 'Excluded spreadsheet addon';
     }
+    if ($id === 'referrals' && ($addon['version'] ?? null) !== '10') {
+        try {
+            if (!function_exists('referrals_package_requirements')) {
+                require_code('addons2');
+            }
+            $requirements = referrals_package_requirements();
+            $contract = $addon['extended_compatibility'] ?? null;
+            if (!is_array($contract) || count($contract) !== 3
+                || ($contract['distribution'] ?? null) !== $requirements['extended_distribution']
+                || ($contract['minimum'] ?? null) !== $requirements['min_cms_version']
+                || ($contract['install_api'] ?? null) !== $requirements['extended_install_api']
+                || !addon_package_version_supported(['name' => $id, 'version' => $addon['version'] ?? null] + $requirements)) {
+                return 'Requires compatible Extended Core ' . $requirements['min_cms_version'] . ' or later';
+            }
+            return null;
+        } catch (Throwable $error) {
+            return 'Extended installer support unavailable';
+        }
+    }
     if ($id !== 'member_xlsx_export') {
         return array_key_exists('extended_compatibility', $addon) ? 'Unknown Extended requirements' : null;
     }

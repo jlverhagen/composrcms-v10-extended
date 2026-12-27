@@ -36,7 +36,23 @@ class Hook_addon_registry_referrals
      */
     public function get_version()
     {
-        return cms_version_number();
+        return 10.05;
+    }
+
+    /**
+     * The legacy disk-only installer compares numeric CMS majors and never reads addon.inf.
+     * Use its incompatible-major signal if this Core cannot process 10.05.
+     *
+     * @return float Minimum CMS major for the legacy compatibility check
+     */
+    public function get_min_cms_version()
+    {
+        require_code('addons2');
+        if (!function_exists('referrals_package_requirements')) {
+            return 11.0;
+        }
+        $info = array('name' => 'referrals', 'version' => '10.05') + referrals_package_requirements();
+        return addon_package_version_supported($info) ? 10.0 : 11.0;
     }
 
     /**
@@ -166,6 +182,12 @@ Allows people to specify who referred them when they join your site or other con
      */
     public function uninstall()
     {
+        $GLOBALS['SITE_DB']->drop_table_if_exists('referral_pending_joins');
+        $GLOBALS['SITE_DB']->drop_table_if_exists('referral_origins');
+        $GLOBALS['SITE_DB']->drop_table_if_exists('referral_levels');
+        $GLOBALS['SITE_DB']->drop_table_if_exists('referral_decisions');
+        $GLOBALS['SITE_DB']->drop_table_if_exists('referral_payments');
+        $GLOBALS['SITE_DB']->drop_table_if_exists('referral_events');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referrer_override');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referees_qualified_for');
     }
@@ -177,6 +199,55 @@ Allows people to specify who referred them when they join your site or other con
      */
     public function install($upgrade_from = null)
     {
+        $db = $GLOBALS['SITE_DB'];
+        if (!$db->table_exists('referral_pending_joins')) {
+            $db->create_table('referral_pending_joins', array(
+                'p_member' => '*MEMBER', 'p_sender' => 'MEMBER', 'p_invite' => 'ID_TEXT',
+                'p_email' => 'BINARY', 'p_staff' => 'BINARY', 'p_schemes' => 'LONG_TEXT', 'p_time' => 'TIME',
+            ));
+        }
+        if (!$db->table_exists('referral_origins')) {
+            $db->create_table('referral_origins', array(
+                'o_recipient' => '*MEMBER', 'o_sender' => 'MEMBER',
+                'o_recipient_join' => 'TIME', 'o_sender_join' => 'TIME', 'o_invite' => 'ID_TEXT',
+            ));
+            $db->create_index('referral_origins', 'by_invite', array('o_invite'));
+        }
+        if (!$db->table_exists('referral_levels')) {
+            $db->create_table('referral_levels', array(
+                'l_scheme' => '*ID_TEXT', 'l_referrer' => '*MEMBER', 'l_level' => '*INTEGER',
+                'l_initial' => 'INTEGER', 'l_event' => 'ID_TEXT', 'l_owner' => 'ID_TEXT', 'l_time' => 'TIME',
+            ));
+        }
+        if (!$db->table_exists('referral_payments')) {
+            $db->create_table('referral_payments', array(
+                'p_credit' => '*INTEGER', 'p_event' => 'ID_TEXT', 'p_scheme' => 'ID_TEXT',
+                'p_referrer' => 'MEMBER', 'p_referee' => 'MEMBER', 'p_trigger' => 'ID_TEXT',
+                'p_txn' => 'ID_TEXT', 'p_via' => 'ID_TEXT', 'p_purchase' => 'ID_TEXT',
+                'p_product' => 'ID_TEXT', 'p_currency' => 'ID_TEXT', 'p_amount' => 'SHORT_TEXT', 'p_time' => 'TIME',
+            ));
+        }
+        if (!$db->table_exists('referral_decisions')) {
+            $db->create_table('referral_decisions', array(
+                'a_credit' => '*INTEGER', 'a_seq' => '*INTEGER', 'a_scheme' => 'ID_TEXT',
+                'a_referrer' => 'MEMBER', 'a_admin' => 'MEMBER', 'a_time' => 'TIME',
+                'a_before' => 'ID_TEXT', 'a_after' => 'ID_TEXT', 'a_delta' => 'INTEGER',
+                'a_reason' => 'SHORT_TEXT', 'a_txn' => 'ID_TEXT', 'a_evidence' => 'LONG_TEXT',
+                'a_token' => 'ID_TEXT',
+            ));
+            $db->create_index('referral_decisions', 'by_referrer', array('a_referrer', 'a_scheme'));
+        }
+        if (!$GLOBALS['SITE_DB']->table_exists('referral_events')) {
+            $GLOBALS['SITE_DB']->create_table('referral_events', array(
+                'r_key' => '*ID_TEXT',
+                'r_owner' => 'ID_TEXT',
+                'r_scheme' => 'ID_TEXT',
+                'r_referee' => 'MEMBER',
+                'r_trigger' => 'ID_TEXT',
+                'r_time' => 'TIME',
+                'r_done' => 'BINARY',
+            ));
+        }
         if (is_null($upgrade_from)) {
             $GLOBALS['SITE_DB']->create_table('referrer_override', array(
                 'o_referrer' => '*MEMBER',
@@ -195,31 +266,8 @@ Allows people to specify who referred them when they join your site or other con
                 'q_action' => 'ID_TEXT',
             ));
 
-            if (get_forum_type() == 'cns') {
-                // Populate from current invites
-                $rows = $GLOBALS['FORUM_DB']->query_select('f_invites', array('i_email_address', 'i_time', 'i_inviter'), array('i_taken' => 1));
-                foreach ($rows as $row) {
-                    $member_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_members', 'id', array('m_email_address' => $row['i_email_address']));
-                    if (!is_null($member_id)) {
-                        require_code('referrals');
-                        $ini_file = get_referral_schemes();
-
-                        foreach (array_keys($ini_file) as $scheme_name) {
-                            if ($scheme_name === 'global') {
-                                continue;
-                            }
-                            $GLOBALS['SITE_DB']->query_insert('referees_qualified_for', array(
-                                'q_referee' => $member_id,
-                                'q_referrer' => $row['i_inviter'],
-                                'q_scheme_name' => $scheme_name,
-                                'q_email_address' => $row['i_email_address'],
-                                'q_time' => $row['i_time'],
-                                'q_action' => '',
-                            ));
-                        }
-                    }
-                }
-            }
+            // A taken invitation contains an address but no recipient ID.
+            // Do not fabricate historical credits for today's address owner.
         }
     }
 }

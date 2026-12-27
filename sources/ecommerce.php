@@ -568,6 +568,71 @@ function ecommerce_pointstore_adjustment($event, $item_name)
 }
 
 /**
+ * Log a verified PayPal adjustment without invoking product or award hooks.
+ * Keep the original provider ID visible even when it overlaps a sale or
+ * another status. Never derive identity from mutable parent lookup results.
+ *
+ * @param  array $event Transaction fields
+ */
+function ecommerce_record_adjustment_review($event)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $identity = array();
+    foreach (array('t_via', 'id', 't_parent_txn_id', 't_status', 't_purchase_id', 't_amount', 't_currency') as $field) {
+        $identity[] = (string)$event[$field];
+    }
+    $key = hash('sha256', serialize($identity));
+    $id = 'adjust-' . $key;
+    $parent = $event['t_parent_txn_id'];
+
+    // The primary key includes receipt time. Serialise the lookup and insert
+    // across workers even for MyISAM, using the writer for both reads.
+    $mysql = (strpos(get_db_type(), 'mysql') !== false);
+    $lock = null;
+    if ($mysql) {
+        $rows = $db->query("SELECT GET_LOCK('" . $key . "', 5) AS acquired", null, null, false, false, array(), '', false, true);
+        if (intval($rows[0]['acquired'] ?? 0) !== 1) {
+            throw new RuntimeException('Adjustment review lock unavailable');
+        }
+    } else {
+        // Other backends require workers sharing the same source file.
+        $lock = fopen(__FILE__, 'rb');
+        if (!$lock || !flock($lock, LOCK_EX)) {
+            throw new RuntimeException('Adjustment review lock unavailable');
+        }
+    }
+    try {
+        $table = $db->get_table_prefix() . 'transactions';
+        if ($db->query('SELECT id FROM ' . $table . ' WHERE ' . db_string_equal_to('id', $id), 1, null, false, false, array(), '', false, true)) {
+            return;
+        }
+
+        $reason = 'Adjustment review required - unmatched parent';
+        if (!in_array(trim($parent), array('', '-1'), true)) {
+            $charges = $db->query('SELECT * FROM ' . $table . ' WHERE ' . db_string_equal_to('id', $parent) . ' AND ' . db_string_equal_to('t_status', 'Completed'), 2, null, false, false, array(), '', false, true);
+            if ((count($charges) === 1) && ($charges[0]['id'] === $parent) && ($charges[0]['t_via'] === $event['t_via'])
+                && ($charges[0]['t_currency'] === $event['t_currency']) && ($charges[0]['t_purchase_id'] === $event['t_purchase_id'])) {
+                $reason = 'Adjustment review required - parent ' . $charges[0]['t_type_code'];
+            }
+        }
+        if (in_array(trim($event['id']), array('', '-1'), true) || ($event['id'] === $parent)) {
+            $reason = 'Adjustment review required - invalid adjustment ID';
+        }
+        $event['t_pending_reason'] = $reason;
+        $event['t_type_code'] = 'ADJUSTMENT_REVIEW';
+        $event['t_memo'] = 'Provider adjustment [' . $event['id'] . '] ' . $event['t_memo'];
+        $event['id'] = $id;
+        $db->query_insert('transactions', $event);
+    } finally {
+        if ($mysql) {
+            $db->query("SELECT RELEASE_LOCK('" . $key . "') AS released", null, null, false, false, array(), '', false, true);
+        } else {
+            fclose($lock);
+        }
+    }
+}
+
+/**
  * Handle IPN's that have been confirmed as backed up by real money.
  *
  * @param  ID_TEXT $purchase_id The ID of the purchase-type (meaning depends on item_name)
@@ -605,7 +670,11 @@ function handle_confirmed_transaction($purchase_id, $item_name, $payment_status,
 
     if (in_array($payment_status, array('Refunded', 'Reversed', 'Canceled_Reversal'), true)) {
         $adjusted = ecommerce_pointstore_adjustment($event, $item_name);
-        if (($adjusted !== null) || ($via === 'paypal')) {
+        if (($adjusted === null) && ($via === 'paypal')) {
+            ecommerce_record_adjustment_review($event);
+            return null;
+        }
+        if ($adjusted !== null) {
             return $adjusted;
         }
     }

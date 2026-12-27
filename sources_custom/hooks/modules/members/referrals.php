@@ -26,7 +26,8 @@ class Hook_members_referrals
      */
     public function run($member_id)
     {
-        if ((!has_zone_access(get_member(), 'adminzone')) && ($member_id !== get_member())) {
+        $admin = $GLOBALS['FORUM_DRIVER']->is_super_admin(get_member());
+        if (is_guest(get_member()) || (!$admin && ($member_id !== get_member()))) {
             return array();
         }
 
@@ -51,7 +52,7 @@ class Hook_members_referrals
 
                 $scheme_title = isset($scheme['title']) ? $scheme['title'] : $ini_file_section_name;
 
-                if (has_zone_access(get_member(), 'adminzone')) {
+                if ($admin) {
                     $ret[] = array(
                         'views',
                         do_lang_tempcode('MANUALLY_ADJUST_SCHEME_SETTINGS', escape_html($scheme_title)),
@@ -84,7 +85,8 @@ class Hook_members_referrals
      */
     public function get_tracking_details($member_id)
     {
-        if ((!has_zone_access(get_member(), 'adminzone')) && ($member_id !== get_member())) {
+        $admin = $GLOBALS['FORUM_DRIVER']->is_super_admin(get_member());
+        if (is_guest(get_member()) || (!$admin && ($member_id !== get_member()))) {
             return array();
         }
 
@@ -112,7 +114,7 @@ class Hook_members_referrals
                 $qualified = referrer_is_qualified($scheme, $member_id);
                 if ($qualified) {
                     list($num_total_qualified_by_referrer, $num_total_by_referrer) = get_referral_scheme_stats_for($member_id, $scheme_name);
-                    $scheme_text = do_lang_tempcode('MEMBER_SCHEME_SUMMARY_LINE', escape_html(integer_format($num_total_by_referrer)), escape_html(integer_format($num_total_qualified_by_referrer)));
+                    $scheme_text = do_lang_tempcode('REF_OWN_TOTALS', escape_html(integer_format($num_total_by_referrer)), escape_html(integer_format($num_total_qualified_by_referrer)));
                 } else {
                     $scheme_text = do_lang_tempcode('MEMBER_SCHEME_SUMMARY_LINE_UNQUALIFIED');
                 }
@@ -121,16 +123,16 @@ class Hook_members_referrals
             }
         }
 
-        if (has_privilege(get_member(), 'member_maintenance')) {
+        if ($admin) {
             $username = $GLOBALS['FORUM_DRIVER']->get_username($member_id);
-            $referrer = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_invites', 'i_inviter', array('i_email_address' => $GLOBALS['FORUM_DRIVER']->get_member_email_address($member_id)));
+            $referrer = referral_origin($member_id);
             if (!is_null($referrer)) {
                 $referrer_username = $GLOBALS['FORUM_DRIVER']->get_username($referrer);
                 if (is_null($referrer_username)) {
                     $referrer_username = do_lang('DELETED');
                 }
                 $referrer_url = $GLOBALS['FORUM_DRIVER']->member_profile_url($referrer);
-                $test = $GLOBALS['SITE_DB']->query_select_value_if_there('referees_qualified_for', 'id', array('q_referee' => $member_id));
+                $test = $GLOBALS['SITE_DB']->query_select_value_if_there('referees_qualified_for', 'id', array('q_referee' => $member_id, 'q_referrer' => $referrer));
                 $link = do_lang_tempcode(is_null($test) ? 'MEMBER_REFERRED_BY_NONQUALIFIED' : 'MEMBER_REFERRED_BY_QUALIFIED', escape_html($username), escape_html($referrer_username), escape_html($referrer_url));
                 $ret[do_lang('TYPE_REFERRER')] = $link;
             } else {
