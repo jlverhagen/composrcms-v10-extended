@@ -46,9 +46,11 @@ class Module_admin_referrals
      */
     public function get_entry_points($check_perms = true, $member_id = null, $support_crosslinks = true, $be_deferential = false)
     {
-        return array(
-            'browse' => array('REFERRALS', 'menu/referrals'),
-        );
+        $entries = array('browse' => array('REFERRALS', 'menu/referrals'));
+        if ((!$check_perms) || $GLOBALS['FORUM_DRIVER']->is_super_admin(($member_id === null) ? get_member() : $member_id)) {
+            $entries['reconcile'] = array('REFERRAL_UNFINISHED', 'menu/referrals');
+        }
+        return $entries;
     }
 
     public $title;
@@ -71,6 +73,13 @@ class Module_admin_referrals
 
         if ($type == 'browse') {
             $this->title = get_screen_title('REFERRALS');
+        }
+
+        if ($type == 'reconcile') {
+            if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+                access_denied('ADMIN_ONLY');
+            }
+            $this->title = get_screen_title('REFERRAL_UNFINISHED');
         }
 
         if ($type == 'adjust' || $type == '_adjust') {
@@ -106,6 +115,9 @@ class Module_admin_referrals
         if ($type == 'browse') {
             return $this->browse();
         }
+        if ($type == 'reconcile') {
+            return $this->reconcile();
+        }
         if ($type == 'adjust') {
             return $this->adjust();
         }
@@ -129,7 +141,47 @@ class Module_admin_referrals
 
         $out = new Tempcode();
         $out->attach($this->title);
+        if ($GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+            $out->attach(paragraph(hyperlink(build_url(array('page' => '_SELF', 'type' => 'reconcile'), '_SELF'), do_lang_tempcode('REFERRAL_UNFINISHED'))));
+        }
         $out->attach($table);
+        return $out;
+    }
+
+    /** Review only. There is no write, replay, export or repair route. */
+    private function reconcile()
+    {
+        if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+            access_denied('ADMIN_ONLY');
+        }
+        $out = new Tempcode();
+        $out->attach($this->title);
+        if (!$GLOBALS['SITE_DB']->table_exists('referral_events')) {
+            $out->attach(paragraph(do_lang_tempcode('REFERRAL_RECEIPTS_UNAVAILABLE')));
+            return $out;
+        }
+
+        $start = max(0, get_param_integer('start', 0));
+        $max = min(50, max(1, get_param_integer('max', 25)));
+        list($total, $rows) = referral_unfinished_page($start, $max);
+        if ($total == 0) {
+            $out->attach(paragraph(do_lang_tempcode('REFERRAL_NONE_UNFINISHED')));
+            return $out;
+        }
+        require_code('templates_results_table');
+        $out->attach(paragraph(do_lang_tempcode('REFERRAL_UNFINISHED_HELP')));
+        $titles = results_field_title(array(
+            do_lang('REFERRAL_RECEIPT_REF'), do_lang('REFERRAL_CLAIM_TIME'), do_lang('REFERRAL_CLAIM_SCHEME'),
+            do_lang('REFERRAL_CLAIM_MEMBER'), do_lang('REFERRAL_CLAIM_TRIGGER'), do_lang('REFERRAL_RELATED'), do_lang('REFERRAL_SAME_SECOND'),
+        ));
+        $fields = new Tempcode();
+        foreach ($rows as $row) {
+            $fields->attach(results_entry(array(
+                $row['reference'], get_timezoned_date($row['time'], true, true, false, true), $row['scheme'],
+                strval($row['member']), $row['trigger'], integer_format($row['related']), integer_format($row['same_second']),
+            ), true));
+        }
+        $out->attach(results_table(do_lang('REFERRAL_UNFINISHED'), $start, 'start', $max, 'max', $total, $titles, $fields));
         return $out;
     }
 
