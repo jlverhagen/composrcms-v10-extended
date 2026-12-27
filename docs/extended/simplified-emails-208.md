@@ -47,4 +47,19 @@ A second disposable MyISAM installation used the alpha.45 base, candidate Core f
 
 ## Scope limits
 
-The browser stress cases added content to offline copies. These checks do not establish native dark mode, graphical mailbox compatibility, screen-reader behavior, SMTP delivery or a general accessibility certification. Client CSS support, theme overrides and arbitrary message content may affect reflow. Before distribution, confirm actual package hashes and reconcile the historical #209 Hub assertions that expected two 12px declarations.
+The browser stress cases added content to offline copies. These checks do not establish native dark mode, graphical mailbox compatibility, screen-reader behavior, SMTP delivery or a general accessibility certification. Client CSS support, theme overrides and arbitrary message content may affect reflow. Before distribution, confirm actual package hashes against the chosen release commit.
+
+## Closure review and Core #209 compatibility
+
+The historical Core #209 audit ran in Hub against the old templates. Its two inline 12px declarations describe that revision only. The companion Hub test change accepts either the complete historical payload or the exact three files reviewed at Core 51d9de46. It rejects mixed revisions. The registry and HTML changed together. Plain text is byte-identical. Each Core checkout supplies its own native probe. The new probe checks relative sizing, wrapping, an explicit AR recipient under an English session and the missing-language fallback.
+
+Private network-isolated runs used Hub 2703c358 with the updated runner and sparse Core checkouts. The candidate included the revised probe. Each row covers PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14.
+
+| Core source | Cases | Assertions | Syntax checks | Identical three-file packages |
+| --- | ---: | ---: | ---: | ---: |
+| Hub pin 9f0fca28 | 776 | 13,928 | 32 | 4/4 |
+| Candidate 51d9de46 | 780 | 14,744 | 32 | 4/4 |
+
+Both runs compared every extracted payload with its source. TAR timestamps depend on the Core revision. Rebuild for the final pin and compare with the full unsigned catalogue before publishing. Keep the existing Hub pin and its historical manifest note until that distribution review. Confirm the target site has the Core preservation checks before offering the revised package and review upgrade detection for the unchanged 10.x version.
+
+Close only after integration checks for the verified scope. Retain the stock-wrapper fallback and the separate backups described above. No change to administrator permissions, mail transport, database engines or theme selection is required.
