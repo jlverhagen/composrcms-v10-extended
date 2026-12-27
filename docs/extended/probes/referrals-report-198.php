@@ -201,6 +201,58 @@ foreach ($rows as $row) {
     expect198($row['same_second'], $related);
 }
 
+// Simulate the legacy hook and staff notifier without sending mail. Three
+// existing credits predate the level table. The next new award is level four.
+define('A_FROM_SYSTEM_PRIVILEGED', 1);
+function do_lang($code, ...$args) { return $code; }
+function do_notification_lang($code, ...$args) { return $code; }
+function comcode_escape($text) { return $text; }
+function integer_format($number) { return strval($number); }
+function dispatch_notification($code, $category, $subject, ...$args)
+{
+    if (strpos($subject, 'TOSTAFF_AWARD_SUBJECT') !== false) {
+        $GLOBALS['awards']++;
+    }
+}
+$s->exec('PRAGMA query_only=OFF');
+$s->exec('CREATE TABLE test_referral_levels (l_scheme TEXT, l_referrer INTEGER, l_level INTEGER, l_initial INTEGER, l_event TEXT, l_owner TEXT, l_time INTEGER, PRIMARY KEY(l_scheme,l_referrer,l_level))');
+$scheme += array('level_3' => 'Legacy', 'level_4' => 'Four', 'level_5' => 'Five');
+$scheme['notify_staff_if_non_qualified'] = '1';
+$awards = 0;
+$observed = array();
+function purchase198($order)
+{
+    global $scheme;
+    list($credits, $invites) = get_referral_scheme_stats_for(10, 'single');
+    _assign_referral_awards('misc_purchase', 'single', $scheme, 11, 'Recipient', 'Recipient', 'single', true, 10, 'Sender', 'Sender', 'sender', $credits, $invites, 'order:' . $order);
+}
+purchase198(4);
+purchase198(4);
+expect198($awards, 1);
+expect198(referral_initial_level('single', 10, 99), 3);
+$s->exec("UPDATE test_referrer_override SET o_referrals_dif=-1 WHERE o_referrer=10");
+purchase198(5);
+expect198($awards, 1);
+expect198(count($observed), 1);
+$s->exec("UPDATE test_referrer_override SET o_referrals_dif=-3 WHERE o_referrer=10");
+purchase198(6);
+expect198($awards, 1);
+purchase198(7);
+purchase198(8);
+expect198($awards, 2);
+expect198(array_column($observed, 0), array(4, 5));
+expect198(get_referral_scheme_stats_for(10, 'single', true)[0], 8);
+expect198(referral_reserve_level('single', '10', 4, 0, 'retry'), false);
+expect198(referral_reserve_level('other', 10, 4, 0, 'other'), true);
+expect198(referral_reserve_level('single', 12, 4, 0, 'other'), true);
+expect198(referral_reserve_level('single', 10, 6, 3, 'interrupted'), true);
+$scheme['level_6'] = 'Six';
+purchase198(9);
+expect198($awards, 2);
+expect198(count($observed), 2);
+purchase198(10);
+expect198(array_column($observed, 0), array(4, 5, 7));
+
 // Exercise the real dispatcher with a separate, empty transaction log.
 // No product or fulfilment stubs are supplied. Falling through must fail.
 require dirname(__DIR__, 3) . '/sources/ecommerce.php';
