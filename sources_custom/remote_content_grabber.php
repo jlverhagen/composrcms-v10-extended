@@ -267,8 +267,8 @@ REGEX;
             throw new InvalidArgumentException('Expected a single integer primary key and independent text column');
         }
         foreach (array_keys($o['where'] ?? array()) as $key) {
-            if (!isset($columns[$key])) {
-                throw new InvalidArgumentException('Unknown filter column');
+            if (!isset($columns[$key]) || ($key === $o['content_field'])) {
+                throw new InvalidArgumentException('Filter must use an independent column');
             }
         }
         $this->capacity = $limits[$body['Type']];
@@ -349,7 +349,7 @@ REGEX;
         if (($relative !== $r['relative']) || !preg_match('~\Auploads(?:/[a-zA-Z0-9_-]{1,80})+\z~', $relative) || !$r['files']) {
             throw new RuntimeException('Invalid journal destination');
         }
-        $dir = $this->directory($relative);
+        $dir = $this->directory($relative, null, $allow_link);
         if ($dir === null) {
             return false;
         }
@@ -371,6 +371,8 @@ REGEX;
                 return false;
             }
             if ($allow_link && $this->file_matches($stage, $entry)) {
+                // Also covers death after link() but before the previous directory sync.
+                RemoteGrabJournal::sync_directory($dir);
                 if (!unlink($stage)) {
                     throw new RuntimeException('Staging cleanup failed');
                 }
@@ -437,7 +439,7 @@ REGEX;
         if ($state === 'reverting' && $current === $before) {
             return $journal->save('reverted');
         }
-        if ($state === 'prepared' || ($state === 'applying' && $current === $before)) {
+        if (($state === 'prepared') || (($state === 'applying') && ($current === $before))) {
             if ($current !== $before) {
                 return $journal->save('conflict');
             }
@@ -731,7 +733,7 @@ REGEX;
     }
 
     // The custom base and all ancestors must be controlled by the operator.
-    private function directory($relative, $check_leaf = null)
+    private function directory($relative, $check_leaf = null, $create = true)
     {
         $dir = realpath(get_custom_file_base());
         if ($dir === false) {
@@ -745,7 +747,7 @@ REGEX;
                 return $dir;
             }
             if (!is_dir($dir)) {
-                if (!@mkdir($dir, 0750) && !is_dir($dir)) {
+                if (!$create || (!@mkdir($dir, 0750) && !is_dir($dir))) {
                     return null;
                 }
                 RemoteGrabJournal::sync_directory(dirname($dir));

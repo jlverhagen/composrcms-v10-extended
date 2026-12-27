@@ -25,7 +25,7 @@ function verify200($result, $what) {
     if (!$result) { throw new RuntimeException($what); }
 }
 function connect200($socket) {
-    $db = new mysqli('localhost', 'root', '', 'grab200', 0, $socket);
+    $db = new mysqli('localhost', getenv('GRAB200_USER') ?: 'root', '', 'grab200', 0, $socket);
     verify200(realpath($db->query('SELECT @@datadir')->fetch_row()[0]) === realpath(dirname($socket)), 'disposable instance only');
     $db->set_charset('utf8mb4');
     return $db;
@@ -188,7 +188,11 @@ class InterruptedProbe extends RewriteProbe
     public $stop;
     protected function checkpoint($phase) {
         if ($phase === $this->stop) {
-            posix_kill(getmypid(), 9);
+            if (function_exists('posix_kill')) {
+                posix_kill(getmypid(), 9);
+            } else {
+                pcntl_exec('/usr/bin/kill', array('-KILL', strval(getmypid())));
+            }
             throw new RuntimeException('Worker did not stop');
         }
     }
@@ -267,7 +271,7 @@ foreach (array(20=>'collecting',21=>'prepared',22=>'linked',23=>'applying',24=>'
         verify200(file_get_contents($dir . '/' . $name) === file_get_contents($argv[1] . '/original.png'), 'rollback preserves file');
     }
 }
-foreach (array(30=>'edit',31=>'filter',32=>'race',33=>'damage',34=>'cancel',35=>'occupied',36=>'stage',37=>'guard',38=>'deleted') as $id=>$case) {
+foreach (array(30=>'edit',31=>'filter',32=>'race',33=>'damage',34=>'cancel',35=>'occupied',36=>'stage',37=>'guard',38=>'deleted',39=>'file_review') as $id=>$case) {
     $body = $original;
     $insert->execute();
     $opts = scope200($options, $id);
@@ -288,6 +292,10 @@ foreach (array(30=>'edit',31=>'filter',32=>'race',33=>'damage',34=>'cancel',35=>
         $path = ($case === 'stage') ? $op . '/journal.png.part' : $dest;
         file_put_contents($path, 'other bytes');
         verify200($worker->recover($key) === 'file_conflict' && $read($id) === $original && file_get_contents($path) === 'other bytes', 'file conflict');
+    } elseif ($case === 'file_review') {
+        file_put_contents($dest, 'later version');
+        verify200($worker->recover($key) === 'file_review' && $read($id) === $rewritten, 'applied file review');
+        verify200($worker->rollback($key) === 'reverted' && file_get_contents($dest) === 'later version', 'rollback retains later file');
     } elseif ($case === 'damage') {
         file_put_contents($op . '/state.json', 'truncated');
         reject200(fn()=>$worker->rollback($key), 'checksum');

@@ -13,7 +13,7 @@ function get_custom_file_base() { throw new RuntimeException('Unexpected destina
 function get_custom_base_url() { throw new RuntimeException('Unexpected URL resolution'); }
 function http_download_file() { throw new RuntimeException('Unexpected HTTP'); }
 
-$sql = new mysqli('localhost', 'root', '', 'grab200', 0, $argv[1]);
+$sql = new mysqli('localhost', getenv('GRAB200_USER') ?: 'root', '', 'grab200', 0, $argv[1]);
 if (realpath($sql->query('SELECT @@datadir')->fetch_row()[0]) !== realpath(dirname($argv[1]))) {
     throw new RuntimeException('Use the disposable instance');
 }
