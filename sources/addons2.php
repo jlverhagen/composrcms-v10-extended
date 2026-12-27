@@ -838,6 +838,46 @@ function managed_addon_change_begin($addon)
 }
 
 /**
+ * Check the default overrides and registry before changing Simplified Emails.
+ * A matching file alone does not imply ownership. Keep unknown revisions for
+ * manual review, even if their paths are registered to the addon.
+ *
+ * @return ?PATH First file requiring review (null: no conflict)
+ */
+function simplified_emails_file_conflict()
+{
+    $known = array(
+        'themes/default/templates_custom/MAIL.tpl' => array(
+            '85123cdb539d6b2404c4271cab3c69806cce15fc395c3aa4790a04a335cb37eb',
+            'd25fcd034794f4dc39dd1df188e525e18bd60b706a168022822433930c80570e',
+        ),
+        'themes/default/text_custom/MAIL.txt' => array(
+            'a471b36f73bfe0fbd61308b90d1a64e3fe8ffcbed58dd670d441d2ead4dfa091',
+        ),
+        'sources_custom/hooks/systems/addon_registry/simplified_emails.php' => array(
+            'bc0644fa9badeb2a6c184e870653decda5314693006d3075496bcc1a005dbb93',
+            '86cba95a33c3f063eeb8c3f8779c163ad9f562b4d9ac1552af7e6fd04bda5a82',
+        ),
+    );
+    foreach ($known as $path => $hashes) {
+        $local = get_custom_file_base() . '/' . $path;
+        clearstatcache(true, $local);
+        if (is_link($local)) {
+            return $path;
+        }
+        if (!file_exists($local)) {
+            continue;
+        }
+        $owners = $GLOBALS['SITE_DB']->query_select('addons_files', array('addon_name'), array('filename' => $path), '', 2);
+        if ((count($owners) !== 1) || ($owners[0]['addon_name'] !== 'simplified_emails')
+            || !is_file($local) || !is_readable($local) || !in_array(@hash_file('sha256', $local), $hashes, true)) {
+            return $path;
+        }
+    }
+    return null;
+}
+
+/**
  * Install an addon.
  *
  * @param  string $file Name of the addon TAR file
@@ -916,6 +956,15 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
         tar_close($tar);
         require_lang('addons');
         warn_exit(do_lang_tempcode('ADDON_INSTALL_EXCLUSION', escape_html($addon), escape_html($conflict)));
+    }
+
+    if (($addon === 'simplified_emails') && $do_files) {
+        $conflict = simplified_emails_file_conflict();
+        if ($conflict !== null) {
+            tar_close($tar);
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('SIMPLIFIED_EMAILS_FILE_CONFLICT', escape_html($conflict)));
+        }
     }
 
     site_maintenance_lock_engage();
@@ -1182,6 +1231,13 @@ function uninstall_addon($addon, $clear_caches = true)
     if ($refusal !== null) {
         require_lang('addons');
         warn_exit(do_lang_tempcode($refusal));
+    }
+    if ($addon === 'simplified_emails') {
+        $conflict = simplified_emails_file_conflict();
+        if ($conflict !== null) {
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('SIMPLIFIED_EMAILS_FILE_CONFLICT', escape_html($conflict)));
+        }
     }
     $addon_info = addon_info_for_removal($addon);
 

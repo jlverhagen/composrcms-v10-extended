@@ -86,7 +86,7 @@ class Hook_addon_registry_simplified_emails
      */
     public function get_description()
     {
-        return 'Simplifies mail templates, so no logo is shown. If you don\'t want to have to style your emails at all, use this addon.';
+        return 'Removes the default logo, visible heading and footer from standard email wrappers. HTML mail still uses theme CSS and formatted message content. The plain-text wrapper contains just the message. Back up any existing default-theme MAIL overrides before installing.';
     }
 
     /**
