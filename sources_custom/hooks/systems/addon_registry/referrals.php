@@ -36,7 +36,7 @@ class Hook_addon_registry_referrals
      */
     public function get_version()
     {
-        return 10.03;
+        return 10.04;
     }
 
     /**
@@ -166,6 +166,7 @@ Allows people to specify who referred them when they join your site or other con
      */
     public function uninstall()
     {
+        $GLOBALS['SITE_DB']->drop_table_if_exists('referral_origins');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referral_levels');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referral_decisions');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referral_payments');
@@ -182,6 +183,12 @@ Allows people to specify who referred them when they join your site or other con
     public function install($upgrade_from = null)
     {
         $db = $GLOBALS['SITE_DB'];
+        if (!$db->table_exists('referral_origins')) {
+            $db->create_table('referral_origins', array(
+                'o_recipient' => '*MEMBER', 'o_sender' => 'MEMBER',
+                'o_recipient_join' => 'TIME', 'o_sender_join' => 'TIME',
+            ));
+        }
         if (!$db->table_exists('referral_levels')) {
             $db->create_table('referral_levels', array(
                 'l_scheme' => '*ID_TEXT', 'l_referrer' => '*MEMBER', 'l_level' => '*INTEGER',
@@ -235,31 +242,8 @@ Allows people to specify who referred them when they join your site or other con
                 'q_action' => 'ID_TEXT',
             ));
 
-            if (get_forum_type() == 'cns') {
-                // Populate from current invites
-                $rows = $GLOBALS['FORUM_DB']->query_select('f_invites', array('i_email_address', 'i_time', 'i_inviter'), array('i_taken' => 1));
-                foreach ($rows as $row) {
-                    $member_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_members', 'id', array('m_email_address' => $row['i_email_address']));
-                    if (!is_null($member_id)) {
-                        require_code('referrals');
-                        $ini_file = get_referral_schemes();
-
-                        foreach (array_keys($ini_file) as $scheme_name) {
-                            if ($scheme_name === 'global') {
-                                continue;
-                            }
-                            $GLOBALS['SITE_DB']->query_insert('referees_qualified_for', array(
-                                'q_referee' => $member_id,
-                                'q_referrer' => $row['i_inviter'],
-                                'q_scheme_name' => $scheme_name,
-                                'q_email_address' => $row['i_email_address'],
-                                'q_time' => $row['i_time'],
-                                'q_action' => '',
-                            ));
-                        }
-                    }
-                }
-            }
+            // A taken invitation contains an address but no recipient ID.
+            // Do not fabricate historical credits for today's address owner.
         }
     }
 }
