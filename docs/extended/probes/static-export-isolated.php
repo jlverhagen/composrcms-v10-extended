@@ -77,6 +77,8 @@ function __request_page($page, $zone, $type, $lang) {
     return array($GLOBALS['deny'] === 'module' ? 'MODULES' : 'HTML_CUSTOM', $zone, $page, $GLOBALS['deny'] === 'fallback' ? 'FR' : $lang, $path);
 }
 function cms_ob_end_clean() {}
+function get_base_url($https, $zone) { return 'https://fixture.invalid/' . $zone; }
+function http_response_code($code) { $GLOBALS['response_code'] = $code; }
 function headers_sent() { return false; }
 function header($s) { $GLOBALS['headers'][] = $s; }
 function run_entry() {
@@ -94,6 +96,8 @@ function reset_fixture() {
     $_POST = $_FILES = $_GET = array();
     $_COOKIE = array('fixture' => 'private-session');
     $_SERVER['REQUEST_METHOD'] = 'GET';
+    unset($_SERVER['HTTP_RANGE']);
+    $GLOBALS['response_code'] = 200;
     $GLOBALS['options'] = array('url_scheme' => '<unsafe>');
     $GLOBALS['member'] = 7;
     $GLOBALS['deny'] = '';
@@ -219,6 +223,28 @@ tc('filesystem and scope', function () {
     refused(function () { static_export_snapshot(static_export_review_selection(':welcome', '')); });
     refused(function () { static_export_raster('invalid', 'png'); });
 });
+foreach (array('GET', 'HEAD', 'range', 'wrong route') as $case) {
+    tc('interrupted download ' . $case, function () use ($case) {
+        reset_fixture();
+        if ($case !== 'wrong route') {
+            $_GET['export_download'] = '1';
+        }
+        if ($case === 'range' || $case === 'wrong route') {
+            prepare_approval();
+            if ($case === 'range') {
+                $_SERVER['HTTP_RANGE'] = 'bytes=512-';
+            }
+        } else {
+            $_SERVER['REQUEST_METHOD'] = $case;
+        }
+        ck(run_entry() === '' && $GLOBALS['response_code'] === 410, 'no HTML or TAR on retry');
+        ck(in_array('Content-Length: 0', $GLOBALS['headers'], true), 'empty retry response');
+        ck(in_array('Cache-Control: private, no-store', $GLOBALS['headers'], true), 'not cacheable');
+        foreach ($GLOBALS['SITE_DB']->tokens as $token) {
+            ck($token['usage_tally'] === 0, 'invalid route does not claim ticket');
+        }
+    });
+}
 tc('UI approval and download', function () {
     reset_fixture();
     prepare_approval();
@@ -230,7 +256,10 @@ tc('UI approval and download', function () {
         $_POST[$field] = $m[1];
     }
     $_POST['static_action'] = 'download';
+    ck(strpos($html, 'action="https://fixture.invalid/adminzone/index.php?page=static_export&amp;export_download=1"') !== false, 'dedicated download route');
+    $_GET['export_download'] = '1';
     $tar = run_entry();
+    ck(in_array('Accept-Ranges: none', $GLOBALS['headers'], true), 'no resume');
     ck(in_array('Content-Type: application/x-tar', $GLOBALS['headers'], true), 'tar response');
     ck(strpos($tar, 'href="page-2.htm"') !== false && strpos($tar, 'src="image-1.png"') !== false, 'local links');
     ck(strpos($tar, 'unwanted-metadata') === false && strpos($tar, 'mailer.php') === false, 'no metadata or mailer');

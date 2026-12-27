@@ -23,6 +23,19 @@ if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
 
 require_code('static_export');
 $GLOBALS['STATIC_CACHE_ENABLED'] = false;
+// A browser may retry a broken POST attachment as a GET. Never return the review
+// screen (or another attachment) from the one-use download URL on that retry.
+$download_url = (get_param_string('export_download', '') === '1');
+$download_post = (isset($_POST['static_action']) && ($_POST['static_action'] === 'download'));
+if (($download_url !== $download_post) || ($download_url && (($_SERVER['REQUEST_METHOD'] !== 'POST') || isset($_SERVER['HTTP_RANGE'])))) {
+    cms_ob_end_clean();
+    http_response_code(410);
+    header('Cache-Control: private, no-store');
+    header('Accept-Ranges: none');
+    header('Content-Length: 0');
+    exit;
+}
+
 $approval = null;
 if (isset($_POST['static_action'])) {
     try {
@@ -37,6 +50,7 @@ if (isset($_POST['static_action'])) {
             return;
         }
         cms_ob_end_clean();
+        header('Accept-Ranges: none');
         header('Content-Type: application/x-tar');
         header('Content-Disposition: attachment; filename="static-export.tar"');
         header('X-Content-Type-Options: nosniff');
@@ -55,7 +69,8 @@ if ($approval !== null) {
     foreach ($approval['manifest'] as $file => $item) {
         echo '<li><code>' . escape_html($item[0]) . '</code> to <code>' . escape_html($file) . '</code> (' . strval($item[3]) . ' bytes) SHA-256 <code>' . escape_html($item[4]) . '</code></li>';
     }
-    echo '</ul><form method="post">';
+    $target = get_base_url(null, 'adminzone') . '/index.php?page=static_export&export_download=1';
+    echo '</ul><form method="post" action="' . escape_html($target) . '">';
     static_export_fields($approval['selection'], 'download');
     echo '<input type="hidden" name="issued" value="' . strval($approval['issued']) . '" />';
     echo '<input type="hidden" name="approval" value="' . escape_html($approval['nonce']) . '" />';
