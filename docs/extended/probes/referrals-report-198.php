@@ -42,7 +42,7 @@ class ReferralProbeDb
 
     public function query($sql, $max, $start)
     {
-        return $this->db->query($sql . ' LIMIT ' . $max . ' OFFSET ' . $start)->fetchAll(PDO::FETCH_ASSOC);
+        return $this->db->query($sql . ' LIMIT ' . $max . ' OFFSET ' . intval($start))->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function query_select($table, $fields, $where, $end = '', $max = null, $start = 0)
@@ -195,4 +195,45 @@ foreach ($rows as $row) {
     expect198($row['related'], $related);
     expect198($row['same_second'], $related);
 }
+
+// Exercise the real dispatcher with a separate, empty transaction log.
+// No product or fulfilment stubs are supplied. Falling through must fail.
+require dirname(__DIR__, 3) . '/sources/ecommerce.php';
+function get_db_type() { return 'sqlite'; }
+function db_string_equal_to($field, $value) { return $field . '=' . $GLOBALS['SITE_DB']->db->quote($value); }
+$SITE_DB = new ReferralProbeDb();
+$transactions = $SITE_DB->db;
+$transactions->exec('CREATE TABLE test_transactions (id TEXT, t_time INTEGER, t_type_code TEXT, t_purchase_id TEXT, t_status TEXT, t_via TEXT, t_currency TEXT, t_amount TEXT, t_parent_txn_id TEXT, t_memo TEXT, t_pending_reason TEXT, t_reason TEXT, PRIMARY KEY(id,t_time))');
+function notice198($id, $parent, $status, $amount, $memo = '')
+{
+    expect198(handle_confirmed_transaction('401', '_CART_ORDER', $status, '', '', $memo, $amount, 'USD', $id, $parent, '', 'paypal'), null);
+}
+function reviews198()
+{
+    return $GLOBALS['SITE_DB']->db->query("SELECT * FROM test_transactions WHERE t_type_code='ADJUSTMENT_REVIEW' ORDER BY rowid")->fetchAll(PDO::FETCH_ASSOC);
+}
+notice198('early', 'sale', 'Refunded', '-1.00');
+$first = reviews198();
+expect198(count($first), 1);
+expect198($first[0]['t_pending_reason'], 'Adjustment review required - unmatched parent');
+$transactions->exec("INSERT INTO test_transactions (id,t_time,t_type_code,t_purchase_id,t_status,t_via,t_currency,t_amount) VALUES ('sale',1,'CART_ORDER','401','Completed','paypal','USD','5.00')");
+notice198('early', 'sale', 'Refunded', '-1.00', 'retry after parent arrived');
+expect198(reviews198(), $first);
+foreach (array('first', 'retry') as $memo) {
+    notice198('shared', 'sale', 'Refunded', '-5.00', $memo);
+    notice198('shared', 'sale', 'Refunded', '-2.00', $memo);
+    notice198('shared', 'sale', 'Reversed', '-5.00', $memo);
+    notice198('shared', 'sale', 'Canceled_Reversal', '5.00', $memo);
+    notice198('sale', 'sale', 'Refunded', '-5.00', $memo);
+    notice198('', '', 'Refunded', '-5.00', $memo);
+    expect198(count(reviews198()), 7);
+}
+$reviews = reviews198();
+expect198($reviews[1]['t_pending_reason'], 'Adjustment review required - parent CART_ORDER');
+expect198($reviews[1]['t_memo'], 'Provider adjustment [shared] first');
+expect198($reviews[5]['t_pending_reason'], 'Adjustment review required - invalid adjustment ID');
+expect198($transactions->query("SELECT t_status FROM test_transactions WHERE id='sale'")->fetchColumn(), 'Completed');
+$transactions->exec("INSERT INTO test_transactions (id,t_time,t_type_code,t_purchase_id,t_status,t_via,t_currency,t_amount) VALUES ('sale',2,'CART_ORDER','401','Completed','paypal','USD','5.00')");
+notice198('ambiguous', 'sale', 'Refunded', '-2.00');
+expect198(reviews198()[7]['t_pending_reason'], 'Adjustment review required - unmatched parent');
 echo PHP_VERSION . ' PASS ' . $checks . " checks\n";
