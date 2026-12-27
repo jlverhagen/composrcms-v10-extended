@@ -227,11 +227,101 @@ function get_referral_scheme_stats_for($referrer, $scheme_name, $raw = false)
     return array($num_total_qualified_by_referrer, $num_total_by_referrer);
 }
 
+// Only an attributed new signup can create pending work. Never scan old
+// accounts or convert a later validation into a new purchase or refund.
+function referral_signup($member)
+{
+    if (referral_account_ready($member)) {
+        assign_referral_awards($member, 'join');
+        return;
+    }
+    $db = $GLOBALS['SITE_DB'];
+    if (!$db->table_exists('referral_pending_joins')) {
+        return;
+    }
+    $sender = referral_origin($member);
+    if (($sender === null) || !referral_account_ready($sender)) {
+        return;
+    }
+    $row = $GLOBALS['FORUM_DB']->query_select('f_members', array('m_email_address', 'm_validated', 'm_is_perm_banned', 'm_validated_email_confirm_code'), array('id' => $member), '', 1);
+    if (!$row || $row[0]['m_is_perm_banned']) {
+        return;
+    }
+    $schemes = array();
+    foreach (get_referral_schemes() as $name => $scheme) {
+        if (($name !== 'global') && (($scheme['referral_trigger__join'] ?? '0') === '1')) {
+            $schemes[$name] = hash('sha256', serialize($scheme));
+        }
+    }
+    if ($schemes) {
+        $db->query_insert('referral_pending_joins', array(
+            'p_member' => $member, 'p_sender' => $sender, 'p_invite' => referral_invite_key($sender, $row[0]['m_email_address']),
+            'p_email' => (strval($row[0]['m_validated_email_confirm_code']) === '') ? 0 : 1,
+            'p_staff' => $row[0]['m_validated'] ? 0 : 1, 'p_schemes' => json_encode($schemes, JSON_THROW_ON_ERROR), 'p_time' => time(),
+        ));
+    }
+}
+
+function referral_pending_join($member)
+{
+    $db = $GLOBALS['SITE_DB'];
+    if (!$db->table_exists('referral_pending_joins')) {
+        return null;
+    }
+    $rows = $db->query_select('referral_pending_joins', array('*'), array('p_member' => $member), '', 1);
+    return $rows[0] ?? null;
+}
+
+// Called after a successful confirmation or staff approval. Consume only
+// that requirement. The ordinary per-scheme event claims arbitrate races.
+function referral_validated($member, $gate, $old_join = null, $new_join = null)
+{
+    $pending = referral_pending_join($member);
+    if (!$pending || !in_array($gate, array('email', 'staff'), true)) {
+        return;
+    }
+    $db = $GLOBALS['SITE_DB'];
+    $sender = $pending['p_sender'];
+    $row = $GLOBALS['FORUM_DB']->query_select('f_members', array('m_email_address', 'm_join_time', 'm_validated', 'm_is_perm_banned', 'm_validated_email_confirm_code'), array('id' => $member), '', 1);
+    if (!$row || $row[0]['m_is_perm_banned'] || ($pending['p_invite'] !== referral_invite_key($sender, $row[0]['m_email_address']))) {
+        return;
+    }
+    if ($gate === 'staff') {
+        if (!$row[0]['m_validated']) {
+            return;
+        }
+        // A full CNS approval resets join time for welcome mail. Match the
+        // old identity and the exact new value supplied by that transition.
+        if ($pending['p_staff'] && ($old_join !== null) && ($new_join !== null) && ($row[0]['m_join_time'] == $new_join)) {
+            $db->query_update('referral_origins', array('o_recipient_join' => $new_join), array(
+                'o_recipient' => $member, 'o_sender' => $sender, 'o_recipient_join' => $old_join, 'o_invite' => $pending['p_invite'],
+            ));
+        }
+    } elseif (strval($row[0]['m_validated_email_confirm_code']) !== '') {
+        return;
+    }
+    if (referral_origin($member) != $sender) {
+        return;
+    }
+    $key = array('p_member' => $member, 'p_sender' => $sender, 'p_invite' => $pending['p_invite']);
+    $db->query_update('referral_pending_joins', array('p_' . $gate => 0), $key);
+    $ready = referral_pending_join($member);
+    if (!$ready || $ready['p_email'] || $ready['p_staff'] || !referral_account_ready($member) || !referral_account_ready($sender)) {
+        return;
+    }
+    $original = json_decode($ready['p_schemes'], true);
+    if (!is_array($original) || !$original) {
+        return;
+    }
+    assign_referral_awards($member, 'join', null, null, $original);
+    $db->query_delete('referral_pending_joins', $key + array('p_email' => 0, 'p_staff' => 0));
+}
+
 /**
  * The caller supplies a stable, server-side event reference for repeatable
  * purchases. A join has one identity per member, even in repeatable schemes.
  */
-function assign_referral_awards($referee, $trigger, $event_id = null, $payment = null)
+function assign_referral_awards($referee, $trigger, $event_id = null, $payment = null, $signup_schemes = null)
 {
     $ini_file = get_referral_schemes();
     if ($ini_file === array()) {
@@ -246,7 +336,7 @@ function assign_referral_awards($referee, $trigger, $event_id = null, $payment =
     }
 
     // Do not dispatch rewards on behalf of pending or banned accounts.
-    // Approval does not by itself replay any past event.
+    // Delayed joins must come through the validation gate.
     if (!referral_account_ready($referee)) {
         return;
     }
@@ -291,6 +381,9 @@ function assign_referral_awards($referee, $trigger, $event_id = null, $payment =
 
     foreach ($ini_file as $ini_file_section_name => $ini_file_section) {
         if ($ini_file_section_name != 'global') {
+            if (($signup_schemes !== null) && (($signup_schemes[$ini_file_section_name] ?? '') !== hash('sha256', serialize($ini_file_section)))) {
+                continue;
+            }
             $ini_file_section['name'] = $ini_file_section_name;
 
             list($num_total_qualified_by_referrer, $num_total_by_referrer) = get_referral_scheme_stats_for($referrer, $ini_file_section_name);
