@@ -947,7 +947,16 @@ function referral_payment_review($credit)
     }
     $evidence = array();
     foreach ($notices as $row) {
-        $evidence[] = array($row['id'], $row['t_status'], $row['t_amount'], $row['t_currency'], $row['t_time']);
+        $provider_id = preg_match('/^Provider adjustment \[([A-Za-z0-9_-]{1,80})\] /', $row['t_memo'], $matches) ? $matches[1] : '';
+        $evidence[] = array($row['id'], $row['t_status'], $row['t_amount'], $row['t_currency'], $row['t_time'], $provider_id);
+    }
+    // A restoration requires the very reversal that was approved, even
+    // if transaction logs were pruned or replaced in the meantime.
+    if (($prior === 'suspended') && ($target === 'active')) {
+        $previous = json_decode(end($history)['a_evidence'], true);
+        if (!is_array($previous) || (count($previous) !== 1) || !in_array($previous[0], $evidence, true)) {
+            $target = 'hold';
+        }
     }
     $seq = count($history) + 1;
     $token = hash('sha256', serialize(array($p, $seq, $prior, $target, $evidence, $manual)));
