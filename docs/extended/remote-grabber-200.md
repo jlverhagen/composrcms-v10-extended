@@ -99,9 +99,28 @@ The optional GRAB200_SOCKET environment variable enables remote-grabber-rewrite.
 
 A second connection changed case, trailing whitespace, eligibility, row existence and content before the guarded update. A second worker also completed a competing rewrite between the first worker's read and write. All winning values survived. Tests covered mixed encoded and literal references, same-name collisions, retained conflict files, oversize refusal and replay on reused and fresh helpers.
 
-## Remaining acceptance
+## Installed acceptance, December 27, 2026
 
-- The legacy installed observer and collector assume earlier HEAD, rewrite and trust behavior. Replace those expectations before a new private installed run. The historical W15 reports and #201 describe earlier builds.
+Tested Core candidate d1c70a01 on a fresh, multilingual alpha.45 installation. The private site used the verified alpha.45 Core archive plus the branch installer, the ten-step installer over direct FastCGI, MyISAM and a separate MariaDB 10.5.29 instance with networking disabled. PHP-FPM operated on private Unix sockets in a loopback-only network namespace. No shared site files, database, cron tasks or provider endpoints participated.
+
+The local Hub packaging tool built an unsigned development TAR. Both PHP payloads compared byte for byte with the candidate before installation and after reinstallation. Native install_addon registered the two files on PHP 8.5. Native uninstall_addon removed both files and registrations. The PHP 8.2 reinstall restored both payloads. Five synthetic tables containing 530 rows (including one early harness fixture), eight published images and four journals compared unchanged across removal and reinstallation. The additional retained fixture file was an early harness diagnostic.
+
+| PHP-FPM | Controlled interruption | Follow-up |
+| --- | --- | --- |
+| 8.2.37 | First file linked | Resume publication, interrupt restoration, finish and repeat rollback |
+| 8.3.38 | SQL updated before journal confirmation | Recognize update, keep later editor change |
+| 8.4.29 | First file linked | Resume publication, keep later editor change |
+| 8.5.14 | SQL updated before journal confirmation | Recognize update, interrupt restoration, finish and repeat rollback |
+
+The final matrix used 28 FastCGI requests and eight loopback GETs. Each runtime used its own 106-row fixture, scanned 103 rows in range and left the out-of-range reference intact. Plan created no destination or journal entries and made no GET. Separate requests recovered and replayed without extra downloads. Two images retained the original bytes. The journal contained only state.json. Independent SQL checks compared the complete synthetic contents of f_posts, f_members, f_groups, f_group_members, addons and addons_files before and after each runtime. All six tables matched. The installed class loaded through require_code and used the real CMS database connector.
+
+Initial harness setup required the abstract file manager during install, a correction to generated PHP and explicit initialization of the root zone. The corrected lifecycle and final matrix added no PHP diagnostics. The CMS error log remained at its initial header. Separate guest requests returned HTTP 200 on the homepage and HTTP 401 with a login form in the Admin Zone on all four runtimes. Authenticated browser navigation, signed distribution and live post migration are outside these results.
+
+### Repeating the private matrix
+
+Use the installed-fpm and installed-matrix probes in place of the earlier W15 observer and collector, which describe the old transport. Keep a fresh private directory named fresh-rg200.XXXXXX outside the document root. Place the installed site in its site child, the MariaDB data directory in db, and its private db.sock in the parent. Use the isolated fresh_rehearsal database with prefix cms_ and a disposable local fixture account. The site base must be http://fresh.invalid. Install the candidate through Core first. Keep the PHP-FPM sockets named 82.sock through 85.sock beside db.sock. Use only disposable local instances, no web listener, and isolate the network to loopback.
+
+Copy remote-grabber-installed-fpm.php to probe.php in that parent and remote-grabber-installed-matrix.py to native.py beside it. Run python3.11 native.py 82 83 84 85 there as the fixture owner inside the same isolated network namespace as PHP-FPM. The driver requires cgi-fcgi, mariadb, OpenSSL and Python assertions. It generates private TLS materials, synthetic tables, images and journals. Keep compact results and remove the disposable instance afterwards. The stop points raise controlled exceptions. The separate CLI suite covers abrupt worker death.
 
 ## Private transfer evidence, December 27, 2026
 
