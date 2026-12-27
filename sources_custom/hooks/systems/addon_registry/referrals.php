@@ -186,8 +186,9 @@ Allows people to specify who referred them when they join your site or other con
         if (!$db->table_exists('referral_origins')) {
             $db->create_table('referral_origins', array(
                 'o_recipient' => '*MEMBER', 'o_sender' => 'MEMBER',
-                'o_recipient_join' => 'TIME', 'o_sender_join' => 'TIME',
+                'o_recipient_join' => 'TIME', 'o_sender_join' => 'TIME', 'o_invite' => 'ID_TEXT',
             ));
+            $db->create_index('referral_origins', 'by_invite', array('o_invite'));
         }
         if (!$db->table_exists('referral_levels')) {
             $db->create_table('referral_levels', array(
