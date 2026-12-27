@@ -631,6 +631,9 @@ function create_addon($file, $files, $addon, $incompatibilities, $dependencies, 
         'incompatibilities' => $incompatibilities,
         'dependencies' => $dependencies,
     );
+    if ($addon === 'referrals' && (string)$version === '10.05') {
+        $settings += referrals_package_requirements();
+    }
     foreach ($settings as $setting_name => $setting_value) {
         $addon_inf .= $setting_name . '="' . str_replace("\n", '\n', str_replace('"', '\'', $setting_value)) . '"' . "\n";
     }
@@ -709,6 +712,15 @@ function addon_reserved_name($name)
     return in_array(strtolower($name), array('member_xlsx_export', 'excel_support', 'sheet72_pack'), true);
 }
 
+function referrals_package_requirements()
+{
+    return array(
+        'min_cms_version' => '2026.12.1-alpha.45',
+        'extended_distribution' => 'composrcms-v10-extended',
+        'extended_install_api' => 'referrals-1',
+    );
+}
+
 function addon_package_version_supported($info)
 {
     require_code('version');
@@ -716,6 +728,30 @@ function addon_package_version_supported($info)
     $name = $info['name'] ?? '';
     if (isset($info['spreadsheet_install_api'])) {
         return false;
+    }
+    if (strtolower($name) === 'referrals' && ($info['version'] ?? null) !== '10') {
+        if ($name !== 'referrals' || ($info['version'] ?? null) !== '10.05' || PHP_VERSION_ID < 80200
+            || cms_version_number() != 10.0 || cms_version_minor() !== '0.52' || isset($info['member_csv_stream_api'])) {
+            return false;
+        }
+        foreach (referrals_package_requirements() as $key => $value) {
+            if (($info[$key] ?? null) !== $value) {
+                return false;
+            }
+        }
+        $version = get_file_base() . '/sources_custom/extended_version.php';
+        if (!is_readable($version)) {
+            return false;
+        }
+        try {
+            require_once $version;
+            $installed = extended_distribution_version();
+            return extended_distribution_id() === $info['extended_distribution']
+                && is_string($installed) && preg_match('#^[0-9]{4}\.(0[1-9]|1[0-2])\.[1-9][0-9]*(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?$#D', $installed)
+                && version_compare($installed, $minimum, '>=');
+        } catch (Throwable $error) {
+            return false;
+        }
     }
     if (!addon_reserved_name($name)) {
         return !isset($info['extended_install_api']) && !isset($info['member_csv_stream_api'])
@@ -915,7 +951,18 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
                 warn_exit(do_lang_tempcode('ADDON_MANAGED_REVIEW'));
             }
         } else {
-            tar_extract_to_folder($tar, '', true, $files, true);
+            $extract_files = $files;
+            if ($addon === 'referrals') {
+                // Only replace the published v10 defaults. Keep the original selection for registration and two-pass installs.
+                $settings_path = 'text_custom/referrals.txt';
+                $local = get_custom_file_base() . '/' . $settings_path;
+                clearstatcache(true, $local);
+                if (is_link($local) || (file_exists($local) && (!is_file($local) || !is_readable($local)
+                    || @hash_file('sha256', $local) !== '5855cdf7960e5077490fa299bf9acf3519506d36db1a926ae318fb04f54ed012'))) {
+                    $extract_files = array_values(array_diff($files ?? array_column($directory, 'path'), array($settings_path)));
+                }
+            }
+            tar_extract_to_folder($tar, '', true, $extract_files, true);
         }
     }
 
