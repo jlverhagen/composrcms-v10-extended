@@ -47,6 +47,7 @@ function get_referral_scheme_stats_for($referrer, $scheme_name, $raw = false)
     $num_total_qualified_by_referrer = $GLOBALS['SITE_DB']->query_select_value('referees_qualified_for', 'COUNT(*)', array('q_referrer' => $referrer, 'q_scheme_name' => $scheme_name));
 
     if (!$raw) {
+        $num_total_qualified_by_referrer += referral_payment_delta($referrer, $scheme_name);
         $dif = $GLOBALS['SITE_DB']->query_select_value_if_there('referrer_override', 'o_referrals_dif', array('o_referrer' => $referrer, 'o_scheme_name' => $scheme_name));
         if (!is_null($dif)) {
             $num_total_qualified_by_referrer += $dif;
@@ -60,7 +61,7 @@ function get_referral_scheme_stats_for($referrer, $scheme_name, $raw = false)
  * The caller supplies a stable, server-side event reference for repeatable
  * purchases. A join has one identity per member, even in repeatable schemes.
  */
-function assign_referral_awards($referee, $trigger, $event_id = null)
+function assign_referral_awards($referee, $trigger, $event_id = null, $payment = null)
 {
     $ini_file = get_referral_schemes();
     if ($ini_file === array()) {
@@ -126,7 +127,7 @@ function assign_referral_awards($referee, $trigger, $event_id = null)
                 $referee, $referee_username, $referee_displayname, $referee_email, $one_trigger_already,
                 $referrer, $referrer_username, $referrer_displayname, $referrer_email,
 
-                $num_total_qualified_by_referrer, $num_total_by_referrer, $event_id
+                $num_total_qualified_by_referrer, $num_total_by_referrer, $event_id, $payment
             );
             //if ($qualified_trigger) break; // Only do the first qualified scheme, not multiple schemes    ACTUALLY we will allow multiple; no actual harm
         }
@@ -176,7 +177,7 @@ function _assign_referral_awards(
     $referee, $referee_username, $referee_displayname, $referee_email, $one_trigger_already,
     $referrer, $referrer_username, $referrer_displayname, $referrer_email,
 
-    $num_total_qualified_by_referrer, $num_total_by_referrer, $event_id = null
+    $num_total_qualified_by_referrer, $num_total_by_referrer, $event_id = null, $payment = null
 ) {
     $scheme_title = isset($scheme['title']) ? $scheme['title'] : $scheme_name;
 
@@ -204,14 +205,17 @@ function _assign_referral_awards(
     }
 
     if ($qualified_trigger) { // Valid referral
-        $GLOBALS['SITE_DB']->query_insert('referees_qualified_for', array(
+        $credit = $GLOBALS['SITE_DB']->query_insert('referees_qualified_for', array(
             'q_referee' => $referee,
             'q_referrer' => $referrer,
             'q_scheme_name' => $scheme_name,
             'q_email_address' => $referee_email,
             'q_time' => time(),
             'q_action' => $trigger,
-        ));
+        ), true);
+        if (($payment !== null) && ($credit > 0)) {
+            referral_link_payment($credit, $claim['r_key'], $scheme_name, $referrer, $referee, $trigger, $payment);
+        }
         $GLOBALS['FORUM_DB']->query_update('f_invites', array('i_taken' => 1), array('i_email_address' => $referee_email), '', 1);
         $num_total_qualified_by_referrer++;
         // The invitation already counted towards the distinct address total.
@@ -595,6 +599,9 @@ function referral_report_page($member_id, $scheme_name, $start, $max)
     }
 
     $dif = ($member_id === null) ? 0 : intval($site->query_select_value_if_there('referrer_override', 'o_referrals_dif', array('o_referrer' => $member_id, 'o_scheme_name' => $scheme_name)));
+    if ($member_id !== null) {
+        $dif += referral_payment_delta($member_id, $scheme_name);
+    }
     $adjustments = ($dif < 0) ? 1 : $dif;
     $visible = max(0, min($adjustments, $start - $total + $max) - max(0, $start - $total));
     return array($page, $total + $adjustments, ($visible == 0) ? null : (($dif < 0) ? $dif : $visible));
@@ -803,4 +810,171 @@ function referrer_report_script($ret = false)
     }
 
     return null;
+}
+
+// The original qualification and the administrator override are independent
+// of payment decisions. A single append is the entire state change on MyISAM.
+function referral_payment_delta($member, $scheme)
+{
+    $db = $GLOBALS['SITE_DB'];
+    if (!$db->table_exists('referral_decisions')) {
+        return 0;
+    }
+    return intval($db->query_select_value_if_there('referral_decisions', 'SUM(a_delta)', array('a_referrer' => $member, 'a_scheme' => $scheme)));
+}
+
+function referral_charge($txn, $purchase, $product)
+{
+    $db = $GLOBALS['SITE_DB'];
+    if (in_array(trim($txn), array('', '-1'), true) || in_array(trim($purchase), array('', '-1'), true)) {
+        return null;
+    }
+    $rows = $db->query_select('transactions', array('*'), array('id' => $txn, 't_status' => 'Completed'), '', 2);
+    if ((count($rows) !== 1) || ($rows[0]['id'] !== $txn) || ($rows[0]['t_purchase_id'] !== $purchase)
+        || ($rows[0]['t_type_code'] !== $product) || ($rows[0]['t_status'] !== 'Completed') || (trim($rows[0]['t_via']) === '')) {
+        return null;
+    }
+    $sale = $rows[0];
+    return array('p_txn' => $txn, 'p_via' => $sale['t_via'], 'p_purchase' => $purchase, 'p_product' => $product,
+        'p_currency' => $sale['t_currency'], 'p_amount' => $sale['t_amount'], 'p_time' => $sale['t_time']);
+}
+
+function referral_link_payment($credit, $event, $scheme, $referrer, $referee, $trigger, $payment)
+{
+    $db = $GLOBALS['SITE_DB'];
+    if (!$db->table_exists('referral_payments')) {
+        return;
+    }
+    $sale = referral_charge(strval($payment[0]), strval($payment[1]), strval($payment[2]));
+    if ($sale !== null) {
+        $db->query_insert('referral_payments', $sale + array('p_credit' => $credit, 'p_event' => $event, 'p_scheme' => $scheme,
+            'p_referrer' => $referrer, 'p_referee' => $referee, 'p_trigger' => $trigger));
+    }
+}
+
+// Exact fixed-point comparison. Unsupported precision and zero stay in review.
+function referral_payment_units($value)
+{
+    if (!preg_match('/^([0-9]{1,9})(?:\.([0-9]{1,2}))?$/D', $value, $parts) || (PHP_INT_SIZE < 8)) {
+        return null;
+    }
+    $units = intval($parts[1]) * 100 + intval(str_pad($parts[2] ?? '', 2, '0'));
+    return ($units > 0) ? $units : null;
+}
+
+// Never guess how to allocate a partial basket refund. Multiple reversals or
+// contradictory notices need independent reconciliation before any action.
+function referral_payment_target($link, $notices, $state)
+{
+    $paid = referral_payment_units($link['p_amount']);
+    if (($paid === null) || ($link['p_via'] !== 'paypal') || !preg_match('/^[A-Z]{3}$/D', $link['p_currency'])) {
+        return 'hold';
+    }
+    $refunded = 0;
+    $reversed = 0;
+    $cancelled = 0;
+    $seen = array();
+    foreach ($notices as $row) {
+        $status = $row['t_status'];
+        if (($row['t_type_code'] !== 'ADJUSTMENT_REVIEW') || ($row['t_via'] !== $link['p_via'])
+            || ($row['t_parent_txn_id'] !== $link['p_txn']) || ($row['t_purchase_id'] !== $link['p_purchase'])
+            || ($row['t_currency'] !== $link['p_currency']) || ($row['t_pending_reason'] !== 'Adjustment review required - parent ' . $link['p_product'])
+            || !preg_match('/^Provider adjustment \[([A-Za-z0-9_-]{1,80})\] /', $row['t_memo'], $match)) {
+            return 'hold';
+        }
+        $provider_id = $match[1];
+        if (isset($seen[$provider_id]) || ($provider_id === $link['p_txn']) || ($provider_id === '-1')) {
+            return 'hold';
+        }
+        $seen[$provider_id] = true;
+        $amount = $row['t_amount'];
+        if ($status === 'Canceled_Reversal') {
+            if (referral_payment_units($amount) !== $paid) {
+                return 'hold';
+            }
+            $cancelled++;
+            continue;
+        }
+        $units = (substr($amount, 0, 1) === '-') ? referral_payment_units(substr($amount, 1)) : null;
+        if ($units === null) {
+            return 'hold';
+        }
+        if ($status === 'Refunded') {
+            $refunded += $units;
+        } elseif (($status === 'Reversed') && ($units === $paid)) {
+            $reversed++;
+        } else {
+            return 'hold';
+        }
+    }
+    if (($refunded > $paid) || ($reversed > 1) || ($cancelled > $reversed) || ($reversed && $refunded)) {
+        return 'hold';
+    }
+    if ($state === 'withdrawn') {
+        return 'withdrawn';
+    }
+    if ($reversed) {
+        return $cancelled ? 'active' : 'suspended';
+    }
+    if (($state === 'suspended') || (($refunded > 0) && ($refunded < $paid) && (strpos($link['p_trigger'], 'purchase_') === 0))) {
+        return 'hold';
+    }
+    return ($refunded === $paid) ? 'withdrawn' : 'active';
+}
+
+function referral_payment_review($credit)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $links = $db->query_select('referral_payments', array('*'), array('p_credit' => $credit));
+    if (!$links) {
+        return null;
+    }
+    $p = $links[0];
+    $history = $db->query_select('referral_decisions', array('*'), array('a_credit' => $credit), ' ORDER BY a_seq');
+    $prior = empty($history) ? 'active' : end($history)['a_after'];
+    $scheme = get_referral_schemes()[$p['p_scheme']] ?? array();
+    $manual = (($scheme['refund_mode'] ?? '') === 'manual');
+    $notices = array();
+    $target = 'hold';
+    if ($db->table_exists('transactions')) {
+        $charge = referral_charge($p['p_txn'], $p['p_purchase'], $p['p_product']);
+        $notices = $db->query_select('transactions', array('*'), array('t_parent_txn_id' => $p['p_txn']), ' ORDER BY id,t_time');
+        if (($charge !== null) && !array_diff_assoc($charge, $p)
+            && $db->query_select('referral_events', array('r_key'), array('r_key' => $p['p_event'], 'r_done' => 1, 'r_scheme' => $p['p_scheme'], 'r_referee' => $p['p_referee'], 'r_trigger' => $p['p_trigger']))
+            && $db->query_select('referees_qualified_for', array('id'), array('id' => $credit, 'q_scheme_name' => $p['p_scheme'], 'q_referrer' => $p['p_referrer'], 'q_referee' => $p['p_referee'], 'q_action' => $p['p_trigger']))) {
+            $target = referral_payment_target($p, $notices, $prior);
+        }
+    }
+    $evidence = array();
+    foreach ($notices as $row) {
+        $evidence[] = array($row['id'], $row['t_status'], $row['t_amount'], $row['t_currency'], $row['t_time']);
+    }
+    $seq = count($history) + 1;
+    $token = hash('sha256', serialize(array($p, $seq, $prior, $target, $evidence, $manual)));
+    $allowed = $manual && ($target !== 'hold') && ($target !== $prior);
+    return compact('p', 'history', 'prior', 'target', 'manual', 'evidence', 'seq', 'token', 'allowed');
+}
+
+function referral_approve_payment($credit, $token, $reason)
+{
+    if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member()) || (trim($reason) === '') || (strlen($reason) > 200)) {
+        return false;
+    }
+    $review = referral_payment_review($credit);
+    if (!$review || !$review['allowed'] || !hash_equals($review['token'], $token)) {
+        return false;
+    }
+    $p = $review['p'];
+    $key = array('a_credit' => $credit, 'a_seq' => $review['seq']);
+    $owner = bin2hex(random_bytes(16));
+    $db = $GLOBALS['SITE_DB'];
+    // The composite primary key arbitrates concurrent approvals. Never
+    // update the credit or call any reward hooks, even on restoration.
+    $db->query_insert('referral_decisions', $key + array(
+        'a_scheme' => $p['p_scheme'], 'a_referrer' => $p['p_referrer'], 'a_admin' => get_member(), 'a_time' => time(),
+        'a_before' => $review['prior'], 'a_after' => $review['target'], 'a_delta' => ($review['target'] === 'active') ? 1 : -1,
+        'a_reason' => trim($reason), 'a_txn' => $p['p_txn'], 'a_evidence' => json_encode($review['evidence'], JSON_THROW_ON_ERROR),
+        'a_token' => $owner,
+    ), false, true);
+    return $db->query_select_value_if_there('referral_decisions', 'a_token', $key) === $owner;
 }
