@@ -389,7 +389,7 @@ function assign_referral_awards($referee, $trigger, $event_id = null, $payment =
             list($num_total_qualified_by_referrer, $num_total_by_referrer) = get_referral_scheme_stats_for($referrer, $ini_file_section_name);
             $one_trigger_already = !is_null($GLOBALS['SITE_DB']->query_select_value_if_there('referees_qualified_for', 'q_referee', array('q_scheme_name' => $ini_file_section_name, 'q_referee' => $referee)));
 
-            $qualified_trigger = _assign_referral_awards(
+            _assign_referral_awards(
                 $trigger,
 
                 $ini_file_section_name,
@@ -400,7 +400,6 @@ function assign_referral_awards($referee, $trigger, $event_id = null, $payment =
 
                 $num_total_qualified_by_referrer, $num_total_by_referrer, $event_id, $payment
             );
-            //if ($qualified_trigger) break; // Only do the first qualified scheme, not multiple schemes    ACTUALLY we will allow multiple; no actual harm
         }
     }
 }
@@ -776,70 +775,62 @@ function referrer_is_qualified($scheme, $member_id)
         return ($is_qualified_override == 1);
     }
 
-    if ((isset($scheme['referrer_qualified_for__all'])) && ($scheme['referrer_qualified_for__all'] == '1')) {
-        return true;
+    $logic = strtoupper(trim($scheme['referrer_qualification_logic'] ?? 'OR'));
+    if (!in_array($logic, array('AND', 'OR'), true)) {
+        return false;
     }
 
-    require_code('cns_members');
-    $primary_group = cns_get_member_primary_group($member_id);
-
-    $groups = $GLOBALS['FORUM_DRIVER']->get_members_groups($member_id);
-
-    $positive = 0;
-    $negative = 0;
-
-    foreach ($groups as $group_id) {
-        if ((isset($scheme['referrer_qualified_for__group_' . strval($group_id)])) && ($scheme['referrer_qualified_for__group_' . strval($group_id)] == '1')) {
-            $positive++;
-        } else {
-            $negative++;
+    // Evaluate enabled rules, including those for groups the member lacks.
+    $db = $GLOBALS['SITE_DB'];
+    $prefix = $db->get_table_prefix();
+    $groups = null;
+    $found = false;
+    foreach ($scheme as $key => $value) {
+        if ((substr($key, 0, 24) !== 'referrer_qualified_for__') || (strval($value) !== '1')) {
+            continue;
         }
-
-        if ((isset($scheme['referrer_qualified_for__primary_group_' . strval($group_id)])) && ($scheme['referrer_qualified_for__primary_group_' . strval($group_id)] == '1')) {
-            if ($group_id == $primary_group) {
-                $positive++;
+        $found = true;
+        $rule = substr($key, 24);
+        $matches = array();
+        $pass = false;
+        if ($rule === 'all') {
+            $pass = true;
+        } elseif (preg_match('/^(primary_group|group)_([1-9][0-9]*)$/D', $rule, $matches)) {
+            if ($matches[1] === 'primary_group') {
+                require_code('cns_members');
+                $pass = (strval(cns_get_member_primary_group($member_id)) === $matches[2]);
             } else {
-                $negative++;
-            }
-        }
-    }
-
-    if ((isset($scheme['referrer_qualified_for__event'])) && ($scheme['referrer_qualified_for__event'] == '1')) {
-        if (!is_null($GLOBALS['SITE_DB']->query_value_if_there('SELECT id FROM ' . get_table_prefix() . 'calendar_events WHERE (e_submitter=' . strval($member_id) . ' OR e_member_calendar=' . strval($member_id) . ') AND validated=1'))) {
-            $positive++;
-        } else {
-            $negative++;
-        }
-    }
-
-    if (addon_installed('shopping')) {
-        if ((isset($scheme['referrer_qualified_for__misc_purchase'])) && ($scheme['referrer_qualified_for__misc_purchase'] == '1')) {
-            if (!is_null($GLOBALS['SITE_DB']->query_value_if_there('SELECT id FROM ' . get_table_prefix() . 'shopping_order WHERE c_member=' . strval($member_id) . ' AND ' . (db_string_equal_to('order_status', 'payment_received') . ' OR ' . db_string_equal_to('order_status', 'dispatched'))))) {
-                $positive++;
-            } else {
-                $negative++;
-            }
-        }
-
-        foreach (array_keys($scheme) as $key) {
-            $matches = array();
-
-            if (preg_match('#^referrer\_qualified\_for\_\_purchase\_(\d+)$#', $key, $matches) != 0) {
-                if (!is_null($GLOBALS['SITE_DB']->query_value_if_there('SELECT o.id FROM ' . get_table_prefix() . 'shopping_order o JOIN ' . get_table_prefix() . 'shopping_order_details d ON o.id=d.order_id WHERE p_id=' . strval(intval($matches[1])) . ' AND c_member=' . strval($member_id) . ' AND ' . (db_string_equal_to('order_status', 'payment_received') . ' OR ' . db_string_equal_to('order_status', 'dispatched'))))) {
-                    $positive++;
-                } else {
-                    $negative++;
+                if ($groups === null) {
+                    $groups = array_map('strval', $GLOBALS['FORUM_DRIVER']->get_members_groups($member_id));
                 }
+                $pass = in_array($matches[2], $groups, true);
+            }
+        } elseif ($rule === 'event') {
+            if (addon_installed('calendar') && $db->table_exists('calendar_events')) {
+                $member = strval(intval($member_id));
+                $pass = (bool)$db->query('SELECT id FROM ' . $prefix . 'calendar_events WHERE validated=1 AND (e_submitter=' . $member . ' OR e_member_calendar=' . $member . ')', 1);
+            }
+        } elseif (($rule === 'misc_purchase') || preg_match('/^purchase_([1-9][0-9]*)$/D', $rule, $matches)) {
+            $specific = ($rule !== 'misc_purchase');
+            if (addon_installed('shopping') && $db->table_exists('shopping_order') && (!$specific || $db->table_exists('shopping_order_details'))) {
+                $sql = 'SELECT o.id FROM ' . $prefix . 'shopping_order o';
+                if ($specific) {
+                    $sql .= ' JOIN ' . $prefix . 'shopping_order_details d ON d.order_id=o.id AND d.p_quantity>0 AND d.p_id=' . strval(intval($matches[1]));
+                }
+                $sql .= ' WHERE o.c_member=' . strval(intval($member_id)) . ' AND ('
+                    . db_string_equal_to('o.order_status', 'ORDER_STATUS_payment_received') . ' OR '
+                    . db_string_equal_to('o.order_status', 'ORDER_STATUS_dispatched') . ')';
+                $pass = (bool)$db->query($sql, 1);
             }
         }
+        if (($logic === 'AND') && !$pass) {
+            return false;
+        }
+        if (($logic === 'OR') && $pass) {
+            return true;
+        }
     }
-
-    $referrer_qualification_logic = isset($scheme['referrer_qualification_logic']) ? $scheme['referrer_qualification_logic'] : 'OR';
-    if ($referrer_qualification_logic == 'OR') {
-        return ($positive > 0);
-    } else {
-        return ($negative == 0);
-    }
+    return $found && ($logic === 'AND');
 }
 
 /**
