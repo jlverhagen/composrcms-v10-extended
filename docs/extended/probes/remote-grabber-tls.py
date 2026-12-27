@@ -1,6 +1,7 @@
 """Run only with a new scratch directory. The server binds only to loopback."""
 import base64
 import http.server
+import os
 import pathlib
 import ssl
 import subprocess
@@ -75,4 +76,12 @@ with http.server.HTTPServer(('127.0.0.1',0), Handler) as server:
         assert not set(requests).intersection({'/identical.png','/partialfile.png','/old.png','/leaf.png','/other.png'})
         assert not any('blocked' in u for u in requests)
         print(php, len(requests), 'loopback GETs, budgets and destinations verified', flush=True)
+        if os.environ.get('GRAB200_SOCKET'):
+            requests.clear()
+            subprocess.run([php, str(pathlib.Path(__file__).with_name('remote-grabber-rewrite.php')),
+                            str(root),str(server.server_port),os.environ['GRAB200_SOCKET']],check=True)
+            assert requests.count('/mix.png?a=1&b=2') == 1, requests
+            assert requests.count('/raw.png?a=1&amp;b=2') == 1, requests
+            assert not any('blocked' in u for u in requests)
+            print(php, len(requests), 'rewrite GETs verified', flush=True)
     server.shutdown()

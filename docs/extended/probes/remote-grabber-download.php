@@ -19,6 +19,7 @@ function check200($ok, $label) {
 }
 function get_custom_file_base() { return $GLOBALS['base']; }
 function get_custom_base_url() { return 'https://local.invalid'; }
+function get_db_type() { return 'mysqli'; }
 function db_get_first_id() { return 1; }
 
 class PrivateGrabber extends RemoteContentGrabber
@@ -57,13 +58,19 @@ class PrivateGrabber extends RemoteContentGrabber
 }
 $FORUM_DB = new class {
     public $writes = array();
-    public function query_update($table, $map, $where, $end, $limit) {
+    public function get_table_prefix() { return 'cms_'; }
+    public function query($sql) {
+        return array(array('Field'=>'id','Key'=>'PRI','Type'=>'int'), array('Field'=>'p_post','Key'=>'','Type'=>'text'));
+    }
+    public function query_update($table, $map, $where, $end, $limit, $start, $affected) {
+        check200($affected && $limit === 1 && str_contains($end, 'HEX(p_post)'), 'conditional write');
         $this->writes[] = $map['p_post'];
+        return 1;
     }
 };
 function make200($options = array()) {
     return new PrivateGrabber($options + array(
-        'testing_mode'=>false, 'trusted_hosts'=>array('images.invalid'=>'8.8.8.8'),
+        'testing_mode'=>false, 'table'=>'raw_posts', 'trusted_hosts'=>array('images.invalid'=>'8.8.8.8'),
         'url_patterns'=>array('^.*$'),
     ));
 }

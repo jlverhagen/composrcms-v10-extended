@@ -69,10 +69,10 @@ foreach (array(false, true) as $allow) { tc('constructor permission ' . (int)$al
     ck($o['db'] === $GLOBALS['FORUM_DB'] && $o['url_modifier']('u') === 'u' && $o['filename_extractor']('http://example.com/a.png?x=1') === 'a.png', 'default callbacks/db');
     ck($GLOBALS['http'] === array() && $GLOBALS['FORUM_DB']->writes === array(), 'constructor no IO');
 }); }
-foreach (array(null, '', 'plain text', '0', '<img src="https://other.example.invalid/a.png">', '<img src=\'http://example.com/a.png\'>') as $content) {
+foreach (array(null, '', 'plain text', '0', '<img src="https://other.example.invalid/a.png">') as $content) {
     tc('no matching content ' . json_encode($content), function () use ($content) { reset_fixture(); $g = grabber(); $g->row(row_data($content)); ck($GLOBALS['http'] === array() && $GLOBALS['FORUM_DB']->writes === array() && $g->messages === array(), 'no-match no effects'); });
 }
-foreach (array('[img]URL[/img]', '[img thumb="1"]URL[/img]', '<img src="URL">', '<IMG class="x" SRC="URL">') as $form) {
+foreach (array('[img]URL[/img]', '[img thumb="1"]URL[/img]', '<img src="URL">', '<IMG class="x" SRC="URL">', "<img src='URL'>" ) as $form) {
     foreach (array(true, false) as $test) { foreach (array(true, false) as $sub) {
         tc('matching context ' . $form . ' ' . json_encode(array($test, $sub)), function () use ($form, $test, $sub) {
             reset_fixture(); $url = 'http://example.com/a.png'; $content = str_replace('URL', $url, $form); $g = grabber(array('testing_mode' => $test, 'has_subdirs' => $sub)); $g->row(row_data($content));
@@ -98,6 +98,18 @@ foreach (array(null, array(), array('category' => 1)) as $where) { foreach (arra
         ck($db->writes === array() && $GLOBALS['http'] === array(), 'plain rows no writes');
     });
 } }
+tc('opaque contexts and exact source matching', function () {
+    reset_fixture();
+    $url = 'http://example.com/test.png';
+    $img = '<img src="' . $url . '">';
+    $db = $GLOBALS['FORUM_DB'];
+    $db->rows = array(row_data('<!--' . $img . '--><code>' . $img . '</code>[code]' . image($url) . '[/code]'
+        . '<script>' . $img . '</script><style>' . $img . '</style><textarea>' . $img . '</textarea>'
+        . '<img data-src="' . $url . '"><img src="' . $url . '" src="other"><img alt=\' src="' . $url . '"\'>'
+        . '<img src="' . $url . '?other">[imgx]' . $url . '[/imgx]'));
+    ck(grabber(array('url_patterns'=>array(preg_quote($url, '#'))))->run()['candidates'] === 0, 'no partial or opaque match');
+    assert_plan_untouched();
+});
 tc('empty database', function () { reset_fixture(); grabber()->run(); ck(count($GLOBALS['FORUM_DB']->queries) === 1 && $GLOBALS['http'] === array(), 'one empty page'); });
 foreach (array(array('probe'), array('probe', '5'), array('probe', '5', '8')) as $args) { tc('Photobucket sample ' . json_encode($args), function () use ($args) {
     reset_fixture(); $db = $GLOBALS['FORUM_DB']; $id = isset($args[1]) ? 5 : 1;

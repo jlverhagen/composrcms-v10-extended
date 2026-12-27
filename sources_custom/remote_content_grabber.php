@@ -42,8 +42,6 @@ function grab_photobucket_content()
 
 class RemoteContentGrabber
 {
-    protected $url_context_regexps = array();
-
     protected $opts = array();
 
     public function __construct($opts)
@@ -68,11 +66,6 @@ class RemoteContentGrabber
             'end_before_id' => null,
 
             'testing_mode' => true,
-        );
-
-        $this->url_context_regexps = array(
-            '\[img[^\[\]]*\]([^\[\]]*)\[\/img\]',
-            '<img[^<>]*\ssrc="([^"]*)"',
         );
 
         $this->opts = $opts + $this->opts;
@@ -129,6 +122,9 @@ class RemoteContentGrabber
     {
         $opts = &$this->opts;
 
+        if (!$opts['testing_mode']) {
+            $this->check_live_table();
+        }
         $max = 100;
 
         $scanned = 0;
@@ -178,6 +174,125 @@ class RemoteContentGrabber
         }
     }
 
+    // Keep source byte offsets. Re-serializing HTML can change unrelated content.
+    private function image_spans($text)
+    {
+        $token = <<<'REGEX'
+~
+    <!-- .*? (?: --> | \z )
+  | < (?=[a-z!/?]) (?: [^"'<>]++ | "[^"]*" | '[^']*' )*+ >
+  | \[img(?=[\s=\]]) [^\[\]]* \] (?<body>[^\[\]<>]*) \[/img\]
+  | \[ /? [a-z_]+ (?: [=\s] [^\[\]]* )? \]
+  | < (?=[a-z!/?]) .* \z
+~isx
+REGEX;
+        $offset = 0;
+        $opaque = array();
+        while (($found = preg_match($token, $text, $m, PREG_OFFSET_CAPTURE, $offset)) === 1) {
+            list($tag, $start) = $m[0];
+            $offset = $start + strlen($tag);
+            if (preg_match('~^(<|\[)(/?)(code|pre|script|style|textarea|title|template|noscript|xmp|iframe|no_parse|noparse|tt)(?=[\s=>\]])~i', $tag, $block)) {
+                $key = $block[1] . strtolower($block[3]);
+                if ($block[2] === '') {
+                    $opaque[] = $key;
+                } elseif (end($opaque) === $key) {
+                    array_pop($opaque);
+                }
+                continue;
+            }
+            if ($opaque) {
+                continue;
+            }
+            if (isset($m['body'])) {
+                list($raw, $pos) = $m['body'];
+                $value = trim($raw, " \t\r\n");
+                yield array($pos + strlen($raw) - strlen(ltrim($raw, " \t\r\n")), $value, false);
+            } elseif (preg_match('/^<img\s/i', $tag) && str_ends_with($tag, '>')) {
+                $span = $this->html_source($tag, $start);
+                if ($span !== null) {
+                    yield $span;
+                }
+            }
+        }
+        if ($found === false) {
+            throw new RuntimeException('Image context matching failed');
+        }
+    }
+
+    private function html_source($tag, $start)
+    {
+        $attribute = <<<'REGEX'
+~\G\s+([a-z_:][a-z0-9_.:-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?~i
+REGEX;
+        $offset = 4;
+        $span = null;
+        while (preg_match($attribute, $tag, $a, PREG_OFFSET_CAPTURE | PREG_UNMATCHED_AS_NULL, $offset)) {
+            $offset += strlen($a[0][0]);
+            if (strcasecmp($a[1][0], 'src') !== 0) {
+                continue;
+            }
+            // An ambiguous or unquoted src makes the entire tag ineligible.
+            if (($span !== null) || (($a[2][0] === null) && ($a[3][0] === null))) {
+                return null;
+            }
+            list($raw, $position) = ($a[2][0] === null) ? $a[3] : $a[2];
+            $span = array($start + $position, $raw, true);
+        }
+        return preg_match('~\G\s*/?>\z~', $tag, $unused, 0, $offset) ? $span : null;
+    }
+
+    private $capacity = null;
+
+    private function check_live_table()
+    {
+        $o = $this->opts;
+        $db = $o['db'];
+        if (!in_array(get_db_type(), array('mysql', 'mysqli'), true)
+            || in_array(strtolower($o['table']), array('f_posts', 'translate'), true)
+            || in_array(strtolower($o['content_field']), array('begin_num', 'end_num'), true)) {
+            throw new InvalidArgumentException('Live updates require an independent MySQL raw text table');
+        }
+        $table = $db->get_table_prefix() . $o['table'];
+        $this->check_identifier($table);
+        $columns = array_column($db->query('SHOW COLUMNS FROM ' . $table), null, 'Field');
+        $id = $columns[$o['id_field']] ?? array();
+        $body = $columns[$o['content_field']] ?? array();
+        $limits = array('tinytext'=>255, 'text'=>65535, 'mediumtext'=>16777215, 'longtext'=>4294967295);
+        $primary = array_filter($columns, function ($column) { return $column['Key'] === 'PRI'; });
+        if ((count($primary) !== 1) || (($id['Key'] ?? '') !== 'PRI')
+            || !preg_match('/^(tiny|small|medium|big)?int\b/i', $id['Type'])
+            || !isset($limits[$body['Type'] ?? '']) || !empty($body['Extra'])
+            || isset($columns[$o['content_field'] . '_parsed'])) {
+            throw new InvalidArgumentException('Expected a single integer primary key and independent text column');
+        }
+        $this->capacity = $limits[$body['Type']];
+    }
+
+    private function update_if_unchanged($id, $before, $after)
+    {
+        $o = $this->opts;
+        $field = $o['content_field'];
+        if (strlen($after) > $this->capacity) {
+            $this->log('Content too long - retained files for row ' . $id);
+            return;
+        }
+        // A case-insensitive or space-padding collation is insufficient for edits.
+        // Keep the original filters separate so even an ID predicate is preserved.
+        $guard = ' AND ' . $o['id_field'] . '=' . $id . ' AND HEX(' . $field . ")='" . strtoupper(bin2hex($before)) . "'";
+        $where = $o['where'] ?? array();
+        if (!$where) {
+            $where[$o['id_field']] = $id;
+        }
+        $count = $o['db']->query_update($o['table'], array($field => $after), $where, $guard, 1, null, true);
+        if ($count === 0) {
+            $this->log('Conflict - retained files for row ' . $id);
+        } elseif ($count === 1) {
+            $this->log('Done ' . $id);
+        } else {
+            throw new RuntimeException('Unknown update outcome for row ' . $id);
+        }
+    }
+
     protected function process_row($row)
     {
         $opts = &$this->opts;
@@ -191,23 +306,20 @@ class RemoteContentGrabber
 
         $referenced_urls = array();
         $spans = array();
-        foreach ($this->url_context_regexps as $content_regexp) {
-            if (preg_match_all('#' . $content_regexp . '#i', $content, $matches_context, PREG_OFFSET_CAPTURE) === false) {
-                throw new RuntimeException('Image context matching failed');
+        foreach ($this->image_spans($content) as list($offset, $raw, $html)) {
+            $source = $html ? html_entity_decode($raw, ENT_QUOTES | ENT_HTML5, 'UTF-8') : $raw;
+            if ($source === '') {
+                continue;
             }
-            foreach ($matches_context[1] as list($source, $offset)) {
-                foreach ($opts['url_patterns'] as $url_regexp) {
-                    $matched = preg_match('#' . $url_regexp . '#', $source, $matches_urls);
-                    if ($matched === false) {
-                        throw new RuntimeException('URL matching failed');
-                    }
-                    if (($matched === 1) && ($matches_urls[0] !== '')) {
-                        if (!$opts['testing_mode'] && ($source !== $matches_urls[0])) {
-                            continue;
-                        }
-                        $spans[$offset] = $source;
-                        $referenced_urls[$matches_urls[0]] = $matches_urls[0];
-                    }
+            foreach ($opts['url_patterns'] as $pattern) {
+                $matched = preg_match('#' . $pattern . '#', $source, $matches);
+                if ($matched === false) {
+                    throw new RuntimeException('URL matching failed');
+                }
+                if (($matched === 1) && ($matches[0] === $source)) {
+                    $spans[$offset] = array($source, strlen($raw), $html);
+                    $referenced_urls[$source] = $source;
+                    break;
                 }
             }
         }
@@ -219,7 +331,7 @@ class RemoteContentGrabber
             return count($referenced_urls);
         }
 
-        if (!$referenced_urls) {
+        if (!$referenced_urls || empty($opts['trusted_hosts'])) {
             return;
         }
         $relative = $opts['local_save_path'];
@@ -230,14 +342,24 @@ class RemoteContentGrabber
             $relative .= '/' . $this->checked_id($id);
         }
 
+        if ($this->capacity === null) {
+            $this->check_live_table();
+        }
+        $base = rtrim(get_custom_base_url(), '/');
+        if (!preg_match('~\Ahttps?://[^\s<>"\x27?#\[\]]+\z~i', $base)) {
+            throw new InvalidArgumentException('Expected a plain HTTP(S) site base');
+        }
         $mappings = array();
         foreach ($referenced_urls as $source) {
+            if (str_starts_with($source, $base . '/' . $opts['local_save_path'] . '/')) {
+                continue;
+            }
             $name = $this->save_image($source, $relative);
             if ($name === null) {
                 $this->log('Skipped image in row ' . $_id);
                 continue;
             }
-            $mappings[$source] = get_custom_base_url() . '/' . $relative . '/' . $name;
+            $mappings[$source] = $base . '/' . $relative . '/' . $name;
         }
         if (!$mappings) {
             return;
@@ -245,13 +367,13 @@ class RemoteContentGrabber
 
         // Never replace a failed URL just because it contains a successful URL.
         krsort($spans, SORT_NUMERIC);
-        foreach ($spans as $offset => $source) {
+        foreach ($spans as $offset => list($source, $length, $html)) {
             if (isset($mappings[$source])) {
-                $content = substr_replace($content, $mappings[$source], $offset, strlen($source));
+                $value = $html ? htmlspecialchars($mappings[$source], ENT_QUOTES | ENT_HTML5, 'UTF-8') : $mappings[$source];
+                $content = substr_replace($content, $value, $offset, $length);
             }
         }
-        $opts['db']->query_update($opts['table'], array($opts['content_field'] => $content), array($opts['id_field'] => $id), '', 1);
-        $this->log('Done ' . $_id);
+        $this->update_if_unchanged($this->checked_id($id), $row[$opts['content_field']], $content);
     }
 
     private function valid_leaf($name)
