@@ -13,6 +13,50 @@
  * @package    referrals
  */
 
+function referral_invite_key($sender, $address)
+{
+    return hash('sha256', strval(intval($sender)) . ':' . strtolower(trim($address)));
+}
+
+// Resolve an invitation batch on the site connection, then verify membership
+// on the forum connection. Never expose a replacement address owner's identity.
+function referral_report_origins(&$invites)
+{
+    $site = $GLOBALS['SITE_DB'];
+    if (!$invites || !$site->table_exists('referral_origins')) {
+        return;
+    }
+    $keys = array();
+    foreach ($invites as $i => $row) {
+        $keys[$i] = referral_invite_key($row['inviter_id'], $row['referee_email']);
+    }
+    $matches = array();
+    $ids = array();
+    $sql = 'SELECT * FROM ' . $site->get_table_prefix() . "referral_origins WHERE o_invite IN ('" . implode("','", $keys) . "')";
+    foreach ($site->query($sql) as $origin) {
+        $matches[$origin['o_invite']][] = $origin;
+        $ids[] = strval(intval($origin['o_recipient']));
+    }
+    $members = array();
+    if ($ids) {
+        $forum = $GLOBALS['FORUM_DB'];
+        foreach ($forum->query('SELECT id,m_username,m_join_time FROM ' . $forum->get_table_prefix() . 'f_members WHERE id IN (' . implode(',', $ids) . ')') as $member) {
+            $members[$member['id']] = $member;
+        }
+    }
+    foreach ($keys as $i => $key) {
+        $links = $matches[$key] ?? array();
+        if (!$links) {
+            continue; // Legacy report rows are checked against credits below.
+        }
+        $member = $members[$links[0]['o_recipient']] ?? null;
+        $valid = (count($links) === 1) && ($member !== null) && ($member['m_join_time'] == $links[0]['o_recipient_join']);
+        $invites[$i]['referee_id'] = $valid ? $member['id'] : null;
+        $invites[$i]['referee'] = $valid ? $member['m_username'] : null;
+        $invites[$i]['linked'] = true;
+    }
+}
+
 // User-supplied names are suggestions, never a replacement for an invite.
 // Numeric IDs are accepted only in visible referral links, not as POST IDs.
 function referral_candidate($value, $link = false)
@@ -113,7 +157,7 @@ function referral_register_origin($member, $email, $suggestion)
         return;
     }
     $where = array('i_email_address' => $email);
-    $invites = $forum->query_select('f_invites', array('i_inviter', 'i_taken'), $where, ' ORDER BY i_time', 2);
+    $invites = $forum->query_select('f_invites', array('i_inviter', 'i_taken', 'i_email_address'), $where, ' ORDER BY i_time', 2);
     if ($invites) {
         $forum->query_update('f_invites', array('i_taken' => 1), $where + array('i_taken' => 0), '', 1);
         if ((count($invites) !== 1) || ($invites[0]['i_taken'] != 0)) {
@@ -132,6 +176,7 @@ function referral_register_origin($member, $email, $suggestion)
         return;
     }
     $site->query_insert('referral_origins', array('o_recipient' => $member, 'o_sender' => $sender,
+        'o_invite' => referral_invite_key($sender, $invites ? $invites[0]['i_email_address'] : $email),
         'o_recipient_join' => $pair[0]['m_join_time'], 'o_sender_join' => $pair[1]['m_join_time']));
     if (!$invites) {
         $forum->query_insert('f_invites', $where + array('i_inviter' => $sender, 'i_time' => time(), 'i_taken' => 1));
@@ -735,8 +780,10 @@ function referral_report_page($member_id, $scheme_name, $start, $max)
     $page = array();
     $total = 0;
     $batch = 200;
+    $track_origins = $site->table_exists('referral_origins');
     for ($offset = 0; ; $offset += $batch) {
         $invites = $forum->query($sql, $batch, $offset);
+        referral_report_origins($invites);
         $ids = array();
         foreach ($invites as $ref) {
             if (($ref['qualified'] == 1) && ($ref['referee_id'] !== null)) {
@@ -756,6 +803,10 @@ function referral_report_page($member_id, $scheme_name, $start, $max)
         }
         foreach ($invites as $ref) {
             $events = (($ref['qualified'] == 1) && ($ref['referee_id'] !== null)) ? ($actions[$ref['inviter_id']][$ref['referee_id']] ?? array()) : array();
+            if (empty($ref['linked']) && !$events && $track_origins) {
+                $ref['referee_id'] = null;
+                $ref['referee'] = null;
+            }
             $ref['qualified'] = (count($events) == 0) ? 0 : 1;
             $length = count($events) + 1; // Actions followed by the invitation itself
             $first = max(0, $start - $total);
