@@ -143,13 +143,26 @@ expect198(report198(2, 1000004, 20, 1000005), array('+'));
 // Exercise the real trigger twice, with a recording hook and no mail delivery.
 function find_script($name) { return $name; }
 function is_guest($id) { return false; }
-function find_all_hooks($type, $name) { return array('record' => true); }
+function find_all_hooks($type, $name) { return array('record' => true, 'dual' => true); }
 function require_code($name) {}
 function object_factory($name, $strict)
 {
+    if ($name === 'Hook_referrals_dual') {
+        return new class {
+            public function fire_referral(...$args) { throw new RuntimeException('Duplicate fallback'); }
+            public function fire_referral_for_scheme($scheme, ...$args)
+            {
+                expect198($scheme, 'single');
+                expect198($args, $GLOBALS['legacy_args']);
+                $GLOBALS['dual_calls']++;
+            }
+        };
+    }
     return new class {
         public function fire_referral(...$args)
         {
+            expect198(count($args), 8);
+            $GLOBALS['legacy_args'] = $args;
             $GLOBALS['observed'][] = array_slice($args, 5);
         }
     };
@@ -161,6 +174,7 @@ $s->exec("INSERT INTO test_referrer_override VALUES (10,'single',0,0)");
 $f->exec("INSERT INTO test_f_invites VALUES (10,'single',100,0)");
 $scheme = array('name' => 'single', 'referral_trigger__join' => '1', 'notify_staff_if_non_qualified' => '0');
 $s->exec('CREATE TABLE test_referral_events (r_key TEXT PRIMARY KEY, r_owner TEXT, r_scheme TEXT, r_referee INTEGER, r_trigger TEXT, r_time INTEGER, r_done INTEGER)');
+$dual_calls = 0;
 $observed = array();
 foreach (array(false, true) as $already) {
     list($credits, $invites) = get_referral_scheme_stats_for(10, 'single');
@@ -205,12 +219,21 @@ foreach ($rows as $row) {
 // Simulate the legacy hook and staff notifier without sending mail. Three
 // existing credits predate the level table. The next new award is level four.
 define('A_FROM_SYSTEM_PRIVILEGED', 1);
-function do_lang($code, ...$args) { return $code; }
-function do_notification_lang($code, ...$args) { return $code; }
+function do_lang($code, ...$args) {
+    if (strpos($code, 'MAIL_REFERRALS__') === 0) {
+        expect198(preg_match('/Sender|Recipient/', serialize($args)), 0);
+    }
+    return $code;
+}
+function do_notification_lang($code, ...$args) {
+    expect198(preg_match('/Sender|Recipient/', serialize($args)), 0);
+    return $code;
+}
 function comcode_escape($text) { return $text; }
 function integer_format($number) { return strval($number); }
 function dispatch_notification($code, $category, $subject, ...$args)
 {
+    expect198(array_slice($args, 1), array($code === 'referral' ? array(10) : null, A_FROM_SYSTEM_PRIVILEGED, 3, false, true));
     if (strpos($subject, 'TOSTAFF_AWARD_SUBJECT') !== false) {
         $GLOBALS['awards']++;
     }
@@ -253,6 +276,7 @@ expect198($awards, 2);
 expect198(count($observed), 2);
 purchase198(10);
 expect198(array_column($observed, 0), array(4, 5, 7));
+expect198($dual_calls, 6);
 
 // Distinct site and forum databases. Only recorded member IDs can carry
 // attribution across a change of address.
