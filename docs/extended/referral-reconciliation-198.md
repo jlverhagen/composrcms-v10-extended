@@ -20,7 +20,7 @@ Four fresh Core alpha.44 MyISAM copies used private PHP-FPM and MariaDB sockets 
 - Across four copies, known synthetic order references identified eight claims interrupted before credit and eight interrupted inside the callback. All 16 had six related credits each and one to four same-second candidates. Even the known pre-credit interruptions had same-second candidates.
 - Ordered snapshots of receipts, qualification rows, overrides and invitations matched before and after report reads and after adjustment tests. No PHP diagnostics were observed. Both approved batches were removed after verification, retaining checksummed evidence and unresolved cases.
 
-## Refund lifecycle review
+## Original refund lifecycle review before the adjustment recorder
 
 The private tests called `handle_confirmed_transaction` in `sources/ecommerce.php` directly with synthetic PayPal-labelled data. They did not authenticate live provider messages or exercise a checkout. Each fixture used synthetic completed parents for a cart order, a group subscription and a custom Pointstore product. Each full refund, partial refund, reversal and canceled reversal was delivered twice for each parent. Three additional notices per fixture referenced a missing cart parent.
 
@@ -32,6 +32,31 @@ The private tests called `handle_confirmed_transaction` in `sources/ecommerce.ph
 
 The dispatcher first calls `ecommerce_pointstore_adjustment` for `Refunded`, `Reversed` and `Canceled_Reversal`. A PayPal notice returns from that branch even when the helper does not recognize a Pointstore product. This bypasses the usual transaction insert and product callback. The tested cart and subscription adjustments therefore leave a gap in the local transaction log. Pointstore permission-grant revocation has separate conditions and was outside this test. Other providers can take a different route. Subscription cancellation is distinct from a payment refund.
 
-## Recommended follow-up
+## Original recommendation
 
 Preserve non-Pointstore adjustments as review-only records with provider, adjustment and parent identifiers. Test duplicate and conflicting IDs, missing parents, partial amounts and reversal cancellation before enabling that change. Define an explicit credit policy for each case. Do not infer a revocation from an email, timestamp, or order total. New credits need an explicit event link before automated reconciliation can be reliable. Historical rows and unfinished claims should remain intact.
+
+## Current candidate for integration review
+
+Use the matching Core and referrals 10.05 database update. The [payment review workflow](referral-payment-reviews-198.md) supersedes the original refund recommendation above. Only explicit per-scheme manual approval can change the effective payment credit. Leave the setting unset for review only. A reward or notification already delivered cannot be retracted by a balance change.
+
+### Notification privacy
+
+- Only current super-administrators with enabled referral staff notifications should receive staff notices. The default is off. Existing settings remain stored. Ordinary notifications target the referrer and respect their notification settings.
+- Notifications use the system sender and request no CC. Stock notices show scheme activity and totals without member names, addresses or payment identifiers. Staff notices can link to the protected report. A signup without a referral can generate an optional staff notice only on the join trigger.
+- Existing scheme-specific language keys retain positional arguments. Account names and display names are replaced with a generic member label before translation. Check custom text, scheme titles and level descriptions for embedded personal data. Review previously queued messages separately.
+- The opt-in staff alert is a review prompt. Confirm eligibility and consult the restricted report before fulfilling a reward.
+
+### Reward callbacks
+
+Legacy systems/referrals hooks still receive eight positional arguments in fire_referral. In order these are trigger, referrer ID, referrer eligibility, referred member ID, qualifying trigger flag, adjusted credit count, distinct invitation count and prior credit flag. The invitation count covers all schemes.
+
+A hook can implement fire_referral_for_scheme with the scheme name followed by those same eight arguments. When both methods are public the dispatcher selects the scheme-aware method once. Hooks run per scheme, and a legacy hook cannot distinguish schemes from its arguments. Check eligibility and the qualifying trigger before granting anything. Keep a separate fulfillment record keyed by scheme, referrer and reward level when granting external benefits.
+
+A duplicate claim or a repeated reward threshold does not re-run the callback. An exception may leave a credit and notification in place with an unfinished event. Later hooks may not have run. Verify external fulfillment before intervening. Do not clear the claim to force a retry.
+
+### Private verification
+
+At 0ae7f7eb07c88a43305fc800747b2da527270df4, PHP 8.2 through 8.5 each passed 356 CLI checks and an installed alpha.44 MyISAM run. Synthetic registrations, direct purchase events, local web notification records, opt-outs, replay, legacy and dual-method recording hooks, and a controlled callback exception were checked. The exception left one expected unfinished event per fixture. No retry issued a second credit. External delivery, arbitrary third-party hooks and production benefits were outside the test.
+
+Before distribution, verify the matching Hub package and upgrade from the published addon on a disposable installation. Preserve custom settings and confirm the new tables exist before processing events. Back up the addon files and database together. Uninstall removes the referral tables and is unsuitable for rollback.
