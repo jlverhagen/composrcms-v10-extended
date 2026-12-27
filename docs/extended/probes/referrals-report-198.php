@@ -45,9 +45,9 @@ class ReferralProbeDb
         return 'test_';
     }
 
-    public function query($sql, $max, $start)
+    public function query($sql, $max = null, $start = 0)
     {
-        return $this->db->query($sql . ' LIMIT ' . $max . ' OFFSET ' . intval($start))->fetchAll(PDO::FETCH_ASSOC);
+        return $this->db->query($sql . (($max === null) ? '' : ' LIMIT ' . $max . ' OFFSET ' . intval($start)))->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function query_select($table, $fields, $where, $end = '', $max = null, $start = 0)
@@ -252,6 +252,51 @@ expect198($awards, 2);
 expect198(count($observed), 2);
 purchase198(10);
 expect198(array_column($observed, 0), array(4, 5, 7));
+
+// Distinct site and forum databases. Only recorded member IDs can carry
+// attribution across a change of address.
+$f->exec("ALTER TABLE test_f_members ADD m_join_time INTEGER DEFAULT 1;
+    ALTER TABLE test_f_members ADD m_validated INTEGER DEFAULT 1;
+    ALTER TABLE test_f_members ADD m_is_perm_banned INTEGER DEFAULT 0;
+    ALTER TABLE test_f_members ADD m_validated_email_confirm_code TEXT DEFAULT '';
+    INSERT INTO test_f_members (id,m_username,m_email_address) VALUES (21,'Alice','alice@example.com'),(22,'Bob','bob@example.com'),(23,'Cara','cara@example.com'),(24,'Dave','dave@example.com')");
+$s->exec("CREATE TABLE test_referral_origins (o_recipient INTEGER PRIMARY KEY, o_sender INTEGER, o_recipient_join INTEGER, o_sender_join INTEGER, o_invite TEXT)");
+expect198(referral_candidate('21', true)['m_username'], 'Alice');
+expect198(referral_candidate('21'), null);
+expect198(referral_candidate('21e0', true), null);
+expect198(referral_candidate('alice@example.com', true), null);
+expect198(referral_candidate('alice@example.com')['id'], 21);
+expect198(referral_candidate('d'), null);
+expect198(referral_parties(21, '21'), null);
+expect198(referral_parties(21, 9999), null);
+expect198(referral_parties(5, 2), null);
+expect198(referral_origin(4), null);
+expect198(referral_origin(2), 3);
+expect198(referral_account_ready(21), true);
+$f->exec("UPDATE test_f_members SET m_validated_email_confirm_code='pending' WHERE id=21");
+expect198(referral_account_ready(21), false);
+$f->exec("UPDATE test_f_members SET m_validated_email_confirm_code='',m_is_perm_banned=1 WHERE id=21");
+expect198(referral_account_ready(21), false);
+$f->exec("UPDATE test_f_members SET m_is_perm_banned=0 WHERE id=21");
+referral_register_origin(21, 'alice@example.com', 'Alice');
+expect198(referral_origin(21), null);
+referral_register_origin(23, 'cara@example.com', 'Alice');
+expect198(referral_origin(23), 21);
+referral_register_origin(23, 'cara@example.com', 'Bob');
+expect198(referral_origin(23), 21);
+$f->exec("UPDATE test_f_members SET m_email_address='new@example.com' WHERE id=23;
+    UPDATE test_f_members SET m_email_address='cara@example.com' WHERE id=24");
+expect198(referral_origin(23), 21);
+expect198(referral_origin(24), null);
+$batch = array(array('inviter_id' => 21, 'referee_email' => 'cara@example.com', 'referee_id' => 24));
+referral_report_origins($batch);
+expect198($batch[0]['referee_id'], 23);
+$f->exec("UPDATE test_f_members SET m_join_time=999 WHERE id=23");
+expect198(referral_origin(23), null);
+referral_report_origins($batch);
+expect198($batch[0]['referee_id'], null);
+expect198(_assign_referral_awards('join', 'single', $scheme, 10, 'A', 'A', 'a', false, 10, 'B', 'B', 'b', 0, 0), false);
+expect198(_assign_referral_awards('join', 'single', $scheme, 11, 'A', 'A', 'A', false, 10, 'B', 'B', 'a', 0, 0), false);
 
 // Exercise the real dispatcher with a separate, empty transaction log.
 // No product or fulfilment stubs are supplied. Falling through must fail.
