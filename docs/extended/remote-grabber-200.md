@@ -43,7 +43,35 @@ The limits govern accepted callback data. The transport may receive a final chun
 
 Use a dedicated operator-controlled non-executable uploads subtree on a local filesystem supporting hard links and fsync. Keep its ancestors stable and inaccessible to untrusted writers. Directory checks cannot prevent a privileged concurrent parent swap. Confirm that the serving process can read mode 0640 files and traverse new 0750 directories under the configured umask. There is no external sync or permission hook.
 
-Known occupied names are skipped before transfer when the leaf is known. Header-derived names require the GET first. Even identical existing files are never adopted, repaired or replaced. The helper creates a random exclusive sibling, checks the write length, flushes, syncs and verifies its digest, then links without replacement and verifies the destination before mapping it. Normal and exception exits remove only the owned staging name. Failed publication may leave empty directories. A process kill or power failure can leave a staging file or a complete unreferenced image. Preserve these for review. No directory durability or cross-resource transaction is implied.
+Known occupied names are skipped before transfer when the leaf is known. Header-derived names require the GET first. Even identical existing files are never adopted, repaired or replaced. Private staging and publication follow the protocol below.
+
+## Recovery and rollback
+
+For live work supply `journal_dir` as an existing canonical absolute directory with mode 0700. Place it outside the site, all web roots and aliases, on the same local filesystem as uploads. The operator must control the directory, ancestors and server configuration. The helper checks the known site roots and filesystem identity. It cannot discover every web alias. Use a private backup policy and reserve space for the original and replacement rows plus staged media. Base64 preserves bytes and provides no confidentiality. Checksums detect accidental damage. Treat the journal as trusted private input.
+
+Each row with a valid download gets a random 32-character operation ID. Capture the "Journal" line in private output. The directory name also identifies the operation if the worker lost its output. The snapshot records the original row, proposed row, file identities and phase. It is written to an exclusive temporary file, flushed, synced, renamed and directory-synced while holding a nonblocking exclusive directory lock. An incomplete collection cannot authorize publication. A staging file is published by creating a hard link without replacement. Identity checks compare the filesystem device, inode, size and SHA-256. The helper removes a verified private staging link after publication. It never deletes a public destination during recovery or rollback.
+
+Use the same live configuration, database host and name, prefix, site, table, fields, ordered predicates and destination. Keep the row in the selected range. Use a writer-consistent connection. Reopen the operation explicitly after a crash. A new scan will not adopt or overwrite occupied files.
+
+```php
+$worker = new RemoteContentGrabber($live_options);
+$status = $worker->recover($operation_id);
+```
+
+To request restoration instead, use `$worker->rollback($operation_id)`. Both methods require explicit live mode. Neither makes HTTP requests. The recovery unit is a single row. Review these operations before resuming a range.
+
+| Saved phase | Recovery | Conditional rollback |
+| --- | --- | --- |
+| collecting | Mark abandoned and retain private evidence. A fresh run may retry. | Same |
+| prepared | Verify the original row, finish verified links, then apply the guarded change. | Cancel while the row is unchanged. Retain any links already made. |
+| applying | Compare exact bytes. Retry from the original, or verify the files and recognize an already applied rewrite. | Cancel an unchanged original or restore the recorded rewrite. |
+| applied | Verify current row and files without another update. | Restore the original only if the ID, predicates and complete rewritten bytes still match. |
+| reverting | Recognize the restored original or retry the conditional restoration. | Same |
+| reverted, cancelled, abandoned, oversize, conflict, file_conflict | Return the recorded result without further edits. | Same |
+
+A file_review response signals missing or changed media for a rewritten row. Preserve the operation for investigation. Neither a conflict nor a failed verification authorizes overwriting a file. Missing, corrupt, out-of-scope or busy journals must not be reconstructed from a filename. Retry a busy operation only after its owner finishes. Keep interrupted snapshot temporaries, unreferenced images and partial private files for review. There is no automatic purge.
+
+An observed match after a lost SQL response establishes current values only. It cannot distinguish a separate writer producing identical bytes. Use stable keys and reviewed predicates. This protocol does not provide an atomic transaction across MyISAM and the filesystem. Maintain independent backups. The interruption tests cover process death with a running database, not power loss, database corruption or restoring a journal onto another host.
 
 ## Image source and database contract
 
@@ -55,17 +83,24 @@ Live use is restricted to independent raw text fields on MySQL-compatible instal
 
 The final conditional UPDATE includes the selected ID, original filters and the original content in hexadecimal, so case-only changes and trailing spaces matter even under a case-insensitive collation. Only one affected row counts as success. Zero means a conflict or no change. An unknown count stops the run. This guards the observed content and eligibility at update time. It does not identify a deleted and recreated row with identical values or an intervening edit that was reverted. A revision predicate can be included in the filter when available.
 
+## Private recovery evidence, December 27, 2026
+
+Candidate a6963acb passed on PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14. Each runtime passed 351 isolated assertions, 120 transfer checks and 196 rewrite and recovery checks. The independent loopback server counted 68 transfer GETs and 44 rewrite GETs per runtime, including the expected original downloads for interrupted rows. Recovery added no media requests. Each plan probe retained 106 MyISAM rows over two scans.
+
+The fixture stops a dedicated child at collection, preparation, first link, prior to the guarded update, after that update, before restoration and after restoration. Another three stops per runtime exercise cancellation, occupied targets and damaged stages. A new worker reopens the journal. Assertions cover repeated recovery, exact restoration, post-apply file changes, competing edits during rollback, deleted rows, changed filters, private file mode, locks, scope mismatches and missing or damaged records. The CLI harness uses pcntl and either posix_kill or a self-directed exec of /usr/bin/kill. The addon does not require these process-control functions.
+
+The first server-side count identified a redundant request for a second URL with a reserved filename. Preflight now checks the operation's pending names too. The final run used a socket-only MariaDB and disposable TLS fixture under an unprivileged account. This verifies the Core SQL builders and a native mysqli execution adapter with installed CMS hooks still pending.
+
 ## Private rewrite evidence, December 27, 2026
 
 Tested d202a7ad on PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14. Each passed 351 isolated assertions, 120 transfer checks and 53 rewrite checks. Each private server run counted 68 transfer and 11 rewrite GETs. The separate plan probe preserved 106 rows across two scans per runtime.
 
-The optional GRAB200_SOCKET environment variable enables remote-grabber-rewrite.php from the TLS runner. Use only a new socket-only disposable MariaDB instance with a test.pid beside the socket, root socket authentication and an empty grab200 database. It creates synthetic MyISAM tables. Destroy the disposable instance after testing. The probe uses Core's DatabaseConnector SQL builders and a narrow mysqli execution adapter. It does not load the complete CMS runtime.
+The optional GRAB200_SOCKET environment variable enables remote-grabber-rewrite.php from the TLS runner. Use only a new socket-only disposable MariaDB instance with a test.pid beside the socket, socket authentication and an empty grab200 database. Set GRAB200_USER to the disposable socket account, defaulting to root. It creates synthetic MyISAM tables. Destroy the disposable instance after testing. The probe uses Core's DatabaseConnector SQL builders and a narrow mysqli execution adapter. It does not load the complete CMS runtime.
 
 A second connection changed case, trailing whitespace, eligibility, row existence and content before the guarded update. A second worker also completed a competing rewrite between the first worker's read and write. All winning values survived. Tests covered mixed encoded and literal references, same-name collisions, retained conflict files, oversize refusal and replay on reused and fresh helpers.
 
 ## Remaining acceptance
 
-- Design a durable private journal for interrupted publication, conditional rollback and review of unreferenced files. MyISAM cannot atomically commit both SQL and filesystem changes.
 - The legacy installed observer and collector assume earlier HEAD, rewrite and trust behavior. Replace those expectations before a new private installed run. The historical W15 reports and #201 describe earlier builds.
 
 ## Private transfer evidence, December 27, 2026
