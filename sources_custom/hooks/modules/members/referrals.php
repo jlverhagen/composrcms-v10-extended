@@ -26,7 +26,8 @@ class Hook_members_referrals
      */
     public function run($member_id)
     {
-        if ((!has_zone_access(get_member(), 'adminzone')) && ($member_id !== get_member())) {
+        $admin = $GLOBALS['FORUM_DRIVER']->is_super_admin(get_member());
+        if (is_guest(get_member()) || (!$admin && ($member_id !== get_member()))) {
             return array();
         }
 
@@ -51,7 +52,7 @@ class Hook_members_referrals
 
                 $scheme_title = isset($scheme['title']) ? $scheme['title'] : $ini_file_section_name;
 
-                if (has_zone_access(get_member(), 'adminzone')) {
+                if ($admin) {
                     $ret[] = array(
                         'views',
                         do_lang_tempcode('MANUALLY_ADJUST_SCHEME_SETTINGS', escape_html($scheme_title)),
@@ -84,7 +85,8 @@ class Hook_members_referrals
      */
     public function get_tracking_details($member_id)
     {
-        if ((!has_zone_access(get_member(), 'adminzone')) && ($member_id !== get_member())) {
+        $admin = $GLOBALS['FORUM_DRIVER']->is_super_admin(get_member());
+        if (is_guest(get_member()) || (!$admin && ($member_id !== get_member()))) {
             return array();
         }
 
@@ -112,7 +114,7 @@ class Hook_members_referrals
                 $qualified = referrer_is_qualified($scheme, $member_id);
                 if ($qualified) {
                     list($num_total_qualified_by_referrer, $num_total_by_referrer) = get_referral_scheme_stats_for($member_id, $scheme_name);
-                    $scheme_text = do_lang_tempcode('MEMBER_SCHEME_SUMMARY_LINE', escape_html(integer_format($num_total_by_referrer)), escape_html(integer_format($num_total_qualified_by_referrer)));
+                    $scheme_text = do_lang_tempcode('REF_OWN_TOTALS', escape_html(integer_format($num_total_by_referrer)), escape_html(integer_format($num_total_qualified_by_referrer)));
                 } else {
                     $scheme_text = do_lang_tempcode('MEMBER_SCHEME_SUMMARY_LINE_UNQUALIFIED');
                 }
@@ -121,7 +123,7 @@ class Hook_members_referrals
             }
         }
 
-        if (has_privilege(get_member(), 'member_maintenance')) {
+        if ($admin) {
             $username = $GLOBALS['FORUM_DRIVER']->get_username($member_id);
             $referrer = referral_origin($member_id);
             if (!is_null($referrer)) {
