@@ -953,11 +953,55 @@ function referral_unfinished_page($start, $max)
     return array($total, $out);
 }
 
+// Protect every heading and value before Core quotes and doubles CSV quotes.
+function referral_csv_text($value)
+{
+    $text = preg_replace('/[\x00-\x1f\x7f]/', ' ', strval($value));
+    $formula = preg_match('/^[\p{Z}\p{Cf}\s]*[=+@＝＋－＠-]/u', $text);
+    if ($formula === false) {
+        $formula = preg_match('/^[\x00-\x20\x80-\xff]*[=+@-]/', $text);
+    }
+    return $formula ? "'" . $text : $text;
+}
+
+function referral_download_csv($rows)
+{
+    require_code('files2');
+    header('X-Content-Type-Options: nosniff');
+    // Preserve column order even when two sanitized labels are identical.
+    $labels = array_map('referral_csv_text', array_keys($rows[0]));
+    $data = array();
+    foreach ($rows as $row) {
+        $line = array();
+        foreach (array_values($row) as $i => $value) {
+            $label = $labels[$i];
+            while (isset($line[$label])) {
+                $label .= ' ';
+            }
+            $line[$label] = referral_csv_text($value);
+        }
+        $data[] = $line;
+    }
+    make_csv($data, 'referrals.csv');
+}
+
 function referrer_report_script($ret = false)
 {
+    $member_id = get_param_integer('member_id', null);
+    $viewer = get_member();
+    $admin = $GLOBALS['FORUM_DRIVER']->is_super_admin($viewer);
+    $is_self = ($member_id === $viewer);
+    if (is_guest($viewer) || (!$admin && (!$is_self || $ret))) {
+        access_denied('ADMIN_ONLY');
+    }
+    if (!headers_sent()) {
+        header('Cache-Control: private, no-store');
+        header('Referrer-Policy: no-referrer');
+    }
+    require_lang('referrals');
     $scheme_name = get_param_string('scheme', 'standard_scheme');
     $ini_file = get_referral_schemes();
-    if (!isset($ini_file[$scheme_name])) {
+    if (($scheme_name === 'global') || !isset($ini_file[$scheme_name])) {
         warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
     }
     $scheme = $ini_file[$scheme_name];
@@ -965,22 +1009,30 @@ function referrer_report_script($ret = false)
 
     $scheme_title = isset($scheme['title']) ? $scheme['title'] : $scheme_name;
 
-    $member_id = get_param_integer('member_id', null);
-    $is_self = ($member_id === get_member());
-    if ((!has_zone_access(get_member(), 'adminzone')) && (!$is_self)) {
-        access_denied('ZONE_ACCESS', 'adminzone');
-    }
-
     if (!is_null($member_id)) {
         if (!referrer_is_qualified($scheme, $member_id)) {
             warn_exit(do_lang_tempcode($is_self ? '_MEMBER_NOT_ON_REFERRAL_SCHEME' : 'MEMBER_NOT_ON_REFERRAL_SCHEME', escape_html($scheme_title)));
         }
     }
 
-    require_lang('referrals');
     $csv = (get_param_integer('csv', 0) == 1);
 
-    $max = max(1, get_param_integer('max', $csv ? 10000 : 30));
+    if (!$admin) {
+        // Do not load the detailed report for self-service requests.
+        list($credits, $invites) = get_referral_scheme_stats_for($viewer, $scheme_name);
+        if ($csv) {
+            referral_download_csv(array(array(do_lang('REF_INVITE_COUNT') => $invites, do_lang('QUALIFIED_REFERRALS_COUNT') => $credits)));
+            return null;
+        }
+        $out = new Tempcode();
+        $out->attach(get_screen_title('_REFERRALS', true, array(escape_html($scheme_title))));
+        $out->attach(paragraph(do_lang_tempcode('REF_OWN_TOTALS', integer_format($invites), integer_format($credits))));
+        $out = globalise($out, null, '', true);
+        $out->evaluate_echo();
+        return null;
+    }
+
+    $max = min($csv ? 10000 : 100, max(1, get_param_integer('max', $csv ? 10000 : 30)));
     $start = max(0, get_param_integer('start', 0));
     list($referrals, $max_rows, $dif) = referral_report_page($member_id, $scheme_name, $start, $max);
     $data = array();
@@ -991,15 +1043,7 @@ function referrer_report_script($ret = false)
         $data_row = array();
         $data_row[do_lang('DATE_TIME')] = get_timezoned_date($ref['time'], true, true, false, true);
         if (is_null($member_id)) {
-            if ($csv) {
-                $deleted = true;
-                $data_row[do_lang('TYPE_REFERRER')] = is_null($ref['referrer']) ? do_lang($deleted ? 'REFEREE_DELETED' : 'REFEREE_NOT_SIGNED_UP') : $ref['referrer'];
-            } else {
-                $data_row[do_lang('TYPE_REFERRER')] = is_null($ref['referrer_id']) ? '' : strval($ref['referrer_id']);
-            }
-            if (has_privilege(get_member(), 'member_maintenance')) {
-                $data_row[do_lang('TYPE_REFERRER') . ' (' . do_lang('EMAIL_ADDRESS') . ')'] = $ref['referrer_email'];
-            }
+            $data_row[do_lang('TYPE_REFERRER')] = is_null($ref['referrer_id']) ? '' : strval($ref['referrer_id']);
             if (is_null($ref['referrer_id'])) {
                 $data_row[do_lang('QUALIFIED_REFERRER', $scheme_title)] = do_lang('NA');
             } else {
@@ -1009,19 +1053,7 @@ function referrer_report_script($ret = false)
 
         $qualifications = $ref['events'];
 
-        $deleted = false;
-        if (is_null($ref['referee'])) {
-            $deleted = !is_null($GLOBALS['SITE_DB']->query_select_value_if_there('actionlogs', 'id', array('the_type' => 'DELETE_MEMBER', 'param_a' => strval($ref['referee']))));
-        }
-        if ($csv) {
-            $data_row[do_lang('REFEREE')] = is_null($ref['referee']) ? do_lang($deleted ? 'REFEREE_DELETED' : 'REFEREE_NOT_SIGNED_UP') : $ref['referee'];
-        } else {
-            $data_row[do_lang('REFEREE')] = is_null($ref['referee_id']) ? '' : strval($ref['referee_id']);
-        }
-        if (has_privilege(get_member(), 'member_maintenance')) {
-            $data_row[do_lang('REFEREE') . ' (' . do_lang('EMAIL_ADDRESS') . ')'] = is_null($ref['referee_email']) ? '' : $ref['referee_email'];
-        }
-
+        $data_row[do_lang('REFEREE')] = is_null($ref['referee_id']) ? '' : strval($ref['referee_id']);
         $data_row[do_lang('QUALIFIED_REFERRAL', $scheme_name)] = do_lang(($ref['qualified'] == 1) ? 'YES' : 'NO');
 
         $data_row[do_lang('ACTION')] = do_lang('cns:JOINED');
@@ -1058,17 +1090,11 @@ function referrer_report_script($ret = false)
         if (is_null($member_id)) {
             $data_row[do_lang('TYPE_REFERRER')] = '';
 
-            if (has_privilege(get_member(), 'member_maintenance')) {
-                $data_row[do_lang('TYPE_REFERRER') . ' (' . do_lang('EMAIL_ADDRESS') . ')'] = '';
-            }
 
-            $data_row[do_lang('QUALIFIED_REFERRER', $scheme_name)] = do_lang('YES');
+            $data_row[do_lang('QUALIFIED_REFERRER', $scheme_title)] = do_lang('YES');
         }
 
         $data_row[do_lang('REFEREE')] = '';
-        if (has_privilege(get_member(), 'member_maintenance')) {
-            $data_row[do_lang('REFEREE') . ' (' . do_lang('EMAIL_ADDRESS') . ')'] = do_lang('NA');
-        }
 
         $data_row[do_lang('QUALIFIED_REFERRAL', $scheme_name)] = do_lang('NA');
 
@@ -1087,8 +1113,7 @@ function referrer_report_script($ret = false)
 
     // Show results
     if ($csv) {
-        require_code('files2');
-        make_csv($data, (is_null($member_id) ? get_site_name() : $GLOBALS['FORUM_DRIVER']->get_username($member_id)) . ' referrals.csv');
+        referral_download_csv($data);
     } else {
         require_code('templates_results_table');
 
