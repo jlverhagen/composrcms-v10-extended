@@ -48,7 +48,7 @@ function init__cns_join($in = null)
             \$settings = get_referral_schemes();
             \$visible = ((\$settings['global']['visible_referrer_field'] ?? '1') === '1');
             referral_register_origin(\$member_id, \$email_address, \$visible ? post_param_string('referrer', '') : '');
-            assign_referral_awards(\$member_id, 'join');
+            referral_signup(\$member_id);
         }",
         $in
     );
