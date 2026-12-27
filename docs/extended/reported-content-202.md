@@ -1,5 +1,7 @@
 # Reported content - Core #202
 
+For the current decision and operating procedure, see [Closure review](#closure-review). Earlier checkpoints describe the behavior at that stage.
+
 ## Request handling checkpoint
 
 Private CLI verification of e7fdfbbc on December 27, 2026. Run `php docs/extended/probes/reported-content-request.php` from a private checkout. The test loads the real module and substitutes in-memory services. No bootstrap, session, database, public listener or mail transport is involved.
@@ -124,8 +126,29 @@ After the SSH forward became available, the connected browser exercised the reta
 
 These tests exercised the native news reporting route directly. They did not test site-specific template links, audio playback or a signed distribution package.
 
-## Outstanding review
+## Closure review
 
-- Review user deletion and retention policy, including ownership after removal.
-- Check administrator-provided template links where applicable and verify matched distribution packages before release.
-- Reconcile historical #203 probes and review staff procedures for indeterminate operations before deployment.
+### Identity and retention
+
+Conversr's cns_delete_member in sources/cns_members_action2.php removes the account and its sessions. It does not rewrite the addon ledger. A name change does not create a new vote. A different ID with the old name cannot inherit a report. Never recycle account or content IDs. Restoring a database under different ID mappings requires manual reconciliation before enabling reporting.
+
+- Keep completed reports, original numeric reporter and actor IDs, revision evidence, guest digests and forum references. Do not transfer them to another account or the guest user. Old session-based reported_content rows remain sensitive and excluded from current rounds.
+- Below threshold the total reflects recorded reports, including historical reporters. Before automatic unvalidation, check all recorded IDs against f_members through FORUM_DB in batches of at most 100. A missing reporter records reporter_missing and holds the round for staff. This applies to recovery before the hide as well. It does not reverse a completed hide. The check establishes presence at read time, not continued eligibility or protection against a simultaneous deletion on another connection.
+- Report text lives in the private forum. The audit contains identifiers even when a forum post is anonymous. Restrict both databases, backups and exports accordingly. Account deletion and addon removal do not erase this history. The addon has no automatic retention deadline for evidence. Short-lived rate counters are separate and cleaned in bounded batches. The history API's 500-row read limit does not delete older events.
+- No purge period was selected. Before any separate erasure or retention change, inventory the private posts, legacy rows, current entries, guest records, audit and backups together. Preserve pending and disputed operations. Removing an isolated row can invalidate evidence or change repeat-report behavior.
+
+### Moderator and administrator procedure
+
+1. Moderators review the private forum. Record the content type, ID, round and relevant topic and post IDs privately. Escalate interrupted or disputed actions to a super-admin. Do not post reporter IDs in public replies.
+2. Stop new report submissions and confirm workers have finished. Back up the site and forum databases together, including the content revision and validation state. Use one trusted CLI worker with an authenticated super-admin context and writer-consistent reads. The maintenance API has no web route or scheduled retry.
+3. Use report_history with the exact target and round. Identify the operation by its full r_op and group events by operation, not by timestamp or the largest step for the item. If the limited history lacks evidence, inspect the preserved records privately. Check the forum is still private and the post belongs to the recorded topic. Compare the reservation, entries, current revision, reporter presence and policy.
+4. Follow the recovery table above. Use recover_report only for a verified operation. A first conflict can exit with REPORT_NOT_READY after writing step 90. Read back the audit. A terminal conflict, a review result, a missing snapshot or an ambiguous write requires manual adjudication. A requested event alone cannot establish whether reservation succeeded. Do not resubmit, clear a busy marker, alter history, reassign an account or reconstruct a post by title.
+5. Confirm one outcome, no extra post, correct count and round, current visibility and cache invalidation. A terminal conflict may deliberately retain the reservation. Keep that item on hold while staff handle the content through normal moderation. There is no blanket unlock operation. If a repair is needed, prepare a separate reviewed plan against a disposable restore. Reopen unaffected submissions once the evidence is safe.
+
+### Test boundary and merge scope
+
+The #203 [historical Hub matrix](https://github.com/jlverhagen/composrcms-v10-extended-hub/actions/runs/47030581153) captured the old session, URL, threshold, topic reuse and connection behavior. Those expectations are superseded by the #202 request and MyISAM probes for this module. Keep the historical run as compatibility evidence only. Do not restore its former behavior to satisfy an old snapshot.
+
+The final private run passed lint, 432 request checks and 121 MyISAM checks on each of PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14 (2,212 checks). A separate forum connection and table prefix modeled deletion by removing synthetic member rows before threshold and before recovery. Both retained evidence and left content visible. A 101-member fixture checked the page boundary. The database and scratch files were removed. The earlier installed and browser exercises preceded this last guard. No real account deletion or full installed account-removal flow was performed.
+
+Scope is the developer addon with direct news and download links, private Conversr review, and the matching Core mention helper. No default links or public recovery tools are added. Before distribution verify the matched packages, Core-first deployment and any site-specific template links. A merge does not authorize publication or a shared-site change.

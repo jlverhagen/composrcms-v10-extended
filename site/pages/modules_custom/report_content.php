@@ -441,6 +441,30 @@ class Module_report_content
         }
     }
 
+    // The forum may use a separate connection. Keep historical entries intact
+    // but hold the round if any account has disappeared since reporting.
+    protected function reporters_present($round, $total)
+    {
+        $last = 0;
+        while ($total > 0) {
+            $size = min(100, $total);
+            $rows = $GLOBALS['SITE_DB']->query_select('report_entries', array('r_reporter'), $round,
+                ' AND r_reporter>' . strval($last) . ' ORDER BY r_reporter', $size);
+            if (count($rows) !== $size) {
+                return false;
+            }
+            $ids = array_map('intval', array_column($rows, 'r_reporter'));
+            $members = $GLOBALS['FORUM_DB']->query_select('f_members', array('id'), null,
+                'WHERE id IN (' . implode(',', $ids) . ')', $size);
+            if (count($members) !== $size) {
+                return false;
+            }
+            $last = end($ids);
+            $total -= $size;
+        }
+        return true;
+    }
+
     // Called only with confirmed post IDs. No recovery path creates a forum post.
     protected function finish_report(&$op)
     {
@@ -504,6 +528,9 @@ class Module_report_content
                     ' AND e.r_reporter>0 AND e.r_reporter<>' . strval($GLOBALS['FORUM_DRIVER']->get_guest_id()));
                 if ((int)$verified !== $total) {
                     $this->review_report($op, 'revision_conflict');
+                }
+                if (!$this->reporters_present($round, $total)) {
+                    $this->review_report($op, 'reporter_missing');
                 }
                 $this->audit_report($op, 7, 'unvalidating');
                 if ($db->query_update($table, array('validated' => 0), $where + array('validated' => 1), '', 1, null, true) !== 1) {

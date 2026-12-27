@@ -73,6 +73,7 @@ class RoundWorker extends Module_report_content
         $this->last = $op['r_op'];
         if ($this->stop === $action) throw new RuntimeException('interrupted');
     }
+    public function present($round, $total) { return $this->reporters_present($round, $total); }
     public function limit($entry) { $this->admit_report($entry); }
     public function snapshot($id) { return $this->report_state('news', $id); }
     public function claim($snapshot) { return $this->reserve_report(...$snapshot); }
@@ -95,6 +96,23 @@ $b = new RoundFixture();
 foreach (array('reported_content', 'report_rounds', 'report_entries', 'report_guest_review', 'report_audit', 'report_limits', 'news', 'download_downloads') as $fixture) {
     if ($a->table_exists($fixture)) throw new RuntimeException('Requires fresh fixture prefix');
 }
+// Exercise the forum lookup on its own connection, independent of SITE_DB.
+class ReporterForum extends CaptureReport
+{
+    public function __construct(public $connection) {}
+    public function query_select($table, $fields, $where, $extra = '', $limit = null)
+    {
+        if ($table === 'f_members') {
+            return $this->connection->query_select($table, $fields, $where, $extra, $limit);
+        }
+        return parent::query_select($table, $fields, $where, $extra, $limit);
+    }
+}
+$forum = new RoundFixture();
+$forum->table_prefix .= 'forum_';
+$forum->create_table('f_members', array('id'=>'*AUTO_LINK'));
+foreach (range(2, 140) as $mid) $forum->query_insert('f_members', array('id'=>$mid));
+$FORUM_DB = new ReporterForum($forum);
 $module = new RoundWorker();
 $module->install();
 verify_round($module->info()['version'] === 6, 'module version');
@@ -322,6 +340,28 @@ $a->query_update('report_entries', array('r_post'=>1000), array('r_item'=>44,'r_
 $account = 28;
 denied_round(fn() => $module->actualiser(), 'REPORT_NOT_READY');
 verify_round($a->query_select_value('news', 'validated', array('id'=>44)) === 1, 'equal totals with mismatched forum evidence');
+// A deleted reporter must neither disappear from history nor trigger a hide.
+foreach (array(46, 47) as $id) {
+    fresh_item($id);
+    foreach (array(35, 36) as $account) $module->actualiser();
+    $account = 37;
+    if ($id === 47) $op = stop_report('recorded');
+    $forum->query_delete('f_members', array('id'=>35));
+    if ($id === 46) {
+        denied_round(fn() => $module->actualiser(), 'REPORT_NOT_READY');
+        $op = $module->last;
+        $account = 999;
+    } else {
+        $account = 999;
+        denied_round(fn() => $module->recover_report($op), 'REPORT_NOT_READY');
+    }
+    $prior = $effects;
+    verify_round($module->recover_report($op) === 'reporter_missing' && $effects === $prior, 'sticky missing reporter');
+    verify_round($a->query_select_value('news', 'validated', array('id'=>$id)) === 1, 'missing reporter held');
+    verify_round(count($a->query_select('report_entries', array('*'), array('r_item'=>$id))) === 3, 'entries preserved');
+    verify_round(in_array(35, array_column($module->report_history('news', $id, 1), 'r_reporter'), true), 'historical ID preserved');
+    $forum->query_insert('f_members', array('id'=>35)); // Restore disposable fixture only.
+}
 fresh_item(45);
 foreach (array(29,30) as $account) $module->actualiser();
 $account = 31;
@@ -343,6 +383,13 @@ $account = 33;
 $module->actualiser();
 verify_round($evicted === array('main_staff_checklist', 'main_content', 'main_multi_content', 'main_awards'), 'hidden download cache');
 verify_round($a->query_select_value('download_downloads', 'validated') === 0 && $a->query_select_value('news', 'validated', array('id'=>45)) === 1, 'download round isolated');
+$large = array('r_type'=>'news', 'r_item'=>48, 'r_round'=>1);
+foreach (range(2, 102) as $mid) {
+    $a->query_insert('report_entries', $large + array('r_reporter'=>$mid, 'r_forum'=>7, 'r_topic'=>9, 'r_post'=>10, 'r_time'=>100));
+}
+verify_round($module->present($large, 101), 'member lookup crosses page boundary');
+$forum->query_delete('f_members', array('id'=>102));
+verify_round(!$module->present($large, 101), 'missing last member on second page');
 $member = array('r_reporter'=>77);
 for ($i=0; $i<5; $i++) $module->limit($member);
 denied_round(fn() => $module->limit($member), 'REPORT_RATE_LIMIT');
