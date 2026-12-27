@@ -46,12 +46,35 @@ class Module_admin_referrals
      */
     public function get_entry_points($check_perms = true, $member_id = null, $support_crosslinks = true, $be_deferential = false)
     {
-        $entries = array('browse' => array('REFERRALS', 'menu/referrals'));
-        if ((!$check_perms) || $GLOBALS['FORUM_DRIVER']->is_super_admin(($member_id === null) ? get_member() : $member_id)) {
-            $entries['payments'] = array('REF_PAYMENT_TITLE', 'menu/referrals');
-            $entries['reconcile'] = array('REFERRAL_UNFINISHED', 'menu/referrals');
+        if ($check_perms && !$GLOBALS['FORUM_DRIVER']->is_super_admin(($member_id === null) ? get_member() : $member_id)) {
+            return array();
         }
+        $entries = array('browse' => array('REFERRALS', 'menu/referrals'));
+        $entries['payments'] = array('REF_PAYMENT_TITLE', 'menu/referrals');
+        $entries['reconcile'] = array('REFERRAL_UNFINISHED', 'menu/referrals');
         return $entries;
+    }
+
+    private function require_admin()
+    {
+        if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+            access_denied('ADMIN_ONLY');
+        }
+        if (!headers_sent()) {
+            header('Cache-Control: private, no-store');
+            header('Referrer-Policy: no-referrer');
+        }
+    }
+
+    private function require_submission()
+    {
+        if (($_SERVER['REQUEST_METHOD'] !== 'POST') || (post_param_string('csrf_token', '') === '')) {
+            access_denied('ADMIN_ONLY');
+        }
+        require_code('csrf_filter');
+        if (empty($GLOBALS['CSRF_TOKENS'])) {
+            check_csrf_token(post_param_string('csrf_token'));
+        }
     }
 
     public $title;
@@ -66,6 +89,7 @@ class Module_admin_referrals
      */
     public function pre_run()
     {
+        $this->require_admin();
         i_solemnly_declare(I_UNDERSTAND_SQL_INJECTION | I_UNDERSTAND_XSS | I_UNDERSTAND_PATH_INJECTION);
 
         $type = get_param_string('type', 'browse');
@@ -77,15 +101,9 @@ class Module_admin_referrals
         }
 
         if (($type === 'payments') || ($type === '_payment')) {
-            if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
-                access_denied('ADMIN_ONLY');
-            }
             $this->title = get_screen_title('REF_PAYMENT_TITLE');
         }
         if ($type == 'reconcile') {
-            if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
-                access_denied('ADMIN_ONLY');
-            }
             $this->title = get_screen_title('REFERRAL_UNFINISHED');
         }
 
@@ -115,6 +133,7 @@ class Module_admin_referrals
      */
     public function run()
     {
+        $this->require_admin();
         require_code('referrals');
 
         $type = get_param_string('type', 'browse');
@@ -143,7 +162,7 @@ class Module_admin_referrals
      *
      * @return Tempcode The UI
      */
-    public function browse()
+    private function browse()
     {
         require_lang('referrals');
 
@@ -172,13 +191,7 @@ class Module_admin_referrals
             return $out;
         }
         if ($type === '_payment') {
-            if (($_SERVER['REQUEST_METHOD'] !== 'POST') || (post_param_string('csrf_token', '') === '')) {
-                access_denied('ADMIN_ONLY');
-            }
-            require_code('csrf_filter');
-            if (empty($GLOBALS['CSRF_TOKENS'])) {
-                check_csrf_token(post_param_string('csrf_token'));
-            }
+            $this->require_submission();
             $credit = post_param_integer('credit');
             if (!referral_approve_payment($credit, post_param_string('snapshot'), post_param_string('decision_reason'))) {
                 $out->attach(paragraph(do_lang_tempcode('REF_PAYMENT_CHANGED')));
@@ -291,7 +304,7 @@ class Module_admin_referrals
      *
      * @return Tempcode The UI
      */
-    public function adjust()
+    private function adjust()
     {
         $scheme = $this->scheme;
         $ini_file = $this->ini_file;
@@ -325,8 +338,9 @@ class Module_admin_referrals
      *
      * @return Tempcode The UI
      */
-    public function _adjust()
+    private function _adjust()
     {
+        $this->require_submission();
         $scheme = $this->scheme;
         $ini_file = $this->ini_file;
         $scheme_title = $this->scheme_title;
@@ -339,6 +353,9 @@ class Module_admin_referrals
         $referrals_dif = $referrals_count - $num_total_qualified_by_referrer - referral_payment_delta($member_id, $scheme);
         $is_qualified = post_param_integer('is_qualified', null);
 
+        if (($referrals_count < 0) || !in_array($is_qualified, array(null, 0, 1), true) || is_guest($member_id) || ($GLOBALS['FORUM_DRIVER']->get_username($member_id) === null)) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
         if ($referrals_count < $old_referrals_count) {
             if (referral_initial_level($scheme, $member_id, $old_referrals_count) === null) {
                 warn_exit(do_lang_tempcode('REFERRAL_RECEIPTS_UNAVAILABLE'));
