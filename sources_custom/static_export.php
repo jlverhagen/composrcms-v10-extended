@@ -14,6 +14,47 @@
  */
 
 /**
+ * Parse suggestions for review only. Never use the result as an access grant or file list.
+ * No filesystem, content, URL or permission lookups occur here.
+ *
+ * @param string $pages Comma-separated zone:page names
+ * @param string $assets Comma-separated theme image names
+ * @return array All candidates, or a single error and an empty selection
+ */
+function static_export_review_selection($pages, $assets)
+{
+    $empty = array('pages' => array(), 'assets' => array(), 'error' => '');
+    $plan = $empty;
+    foreach (array('pages' => $pages, 'assets' => $assets) as $group => $input) {
+        if ($input === '') {
+            continue;
+        }
+        if ((strlen($input) > 1024) || (substr_count($input, ',') >= 20)) {
+            $empty['error'] = 'Use at most 20 entries and 1024 bytes per list.';
+            return $empty;
+        }
+        $seen = array();
+        foreach (explode(',', $input) as $raw) {
+            $name = trim($raw, ' ');
+            if ($group === 'pages') {
+                $valid = preg_match('#\A(?:[a-z][a-z0-9_-]*)?:[a-z][a-z0-9_-]*\z#D', $name)
+                    && !in_array(explode(':', $name)[0], array('adminzone', 'cms'), true)
+                    && !in_array(explode(':', $name)[1], array('static_export', 'login', 'logout', 'join'), true);
+            } else {
+                $valid = preg_match('#\Athemes/[a-zA-Z0-9_-]+/images(?:_custom)?/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(?:png|gif|jpe?g|webp)\z#D', $name);
+            }
+            if (!$valid || (strlen($name) > 160) || isset($seen[strtolower($name)])) {
+                $empty['error'] = 'Review stopped. Check both lists for unsupported names, duplicates or entries over 160 bytes.';
+                return $empty;
+            }
+            $seen[strtolower($name)] = true;
+            $plan[$group][] = $name;
+        }
+    }
+    return $plan;
+}
+
+/**
  * Callback for saving a page-link into static output.
  *
  * @param  array $node The Sitemap node.

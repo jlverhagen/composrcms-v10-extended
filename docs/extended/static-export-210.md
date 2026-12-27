@@ -1,0 +1,11 @@
+# Static Export review checkpoint
+
+The Admin Zone Tools entry is a super-administrator preview. Legacy stream and directory links now reach the same review. It does not change configuration, start a guest session, crawl content, call external services, alter runtime limits or create a TAR. No PHP mailer is generated. Existing archives, deployed handlers and administrator customizations remain in place. Review old deployments separately.
+
+Enter only public candidate names. GET fields appear in browser history and may appear in access logs. Each list accepts at most 20 comma-separated entries of up to 160 bytes each, with 1024 bytes total per field. Examples include `:start`, `site:news` and `themes/default/images/banner.png`. The parser rejects malformed or duplicate entries as one selection. No candidate is verified or approved by this step. The preview deliberately limits suggestions to simple page names and theme raster images.
+
+The private PHP 8.2-8.5 fixture matrix passed 272 cases and 1,436 assertions including the earlier isolated helper checks. The entry tests cover access denial, repeated review, site closure, legacy flags, settings, escaping and absence of side effects. No installed CMS, guest visibility or deployment acceptance is implied. The legacy rendering helpers remain disconnected from the entry. Their fixture results do not authorize calling them from a future exporter.
+
+## Remaining scope
+
+Before enabling execution, verify public visibility for each selected item in an isolated guest context, without changing the administrator session or opening a site. Bind the reviewed selection and source state to a fresh authorized confirmation with CSRF protection. Recheck permissions and content at execution. Refuse stale approvals, ambiguous paths, symlinks, mixed origins, unsafe markup and unapproved dependencies. Define language, base paths, dates, link and asset rewriting, resource limits and collision handling. Stage a complete bounded TAR privately, verify its contents and handle interruption before offering a download. No directory extraction, generated PHP, mail handler or automatic upload traversal. Test privately against synthetic installations before deployment.

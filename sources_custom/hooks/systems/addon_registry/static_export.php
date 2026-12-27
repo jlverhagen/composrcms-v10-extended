@@ -86,7 +86,7 @@ class Hook_addon_registry_static_export
      */
     public function get_description()
     {
-        return 'Export a static copy of your website, as it would be seen by Guests. It is useful if you do not need any dynamic features and want to deploy on a server without a database. You\'ll find it linked from your tools menu.';
+        return 'Review site settings and exclusions before planning a static export. Super-administrators can inspect the plan in Tools. Export execution is disabled.';
     }
 
     /**
@@ -107,7 +107,7 @@ class Hook_addon_registry_static_export
     public function get_dependencies()
     {
         return array(
-            'requires' => array('staff_messaging'),
+            'requires' => array(),
             'recommends' => array(),
             'conflicts_with' => array()
         );
