@@ -6,7 +6,7 @@
 {CSS}
 </head>
 <body style="font-size: 100%; line-height: 1.5" class="email_body">
-	<div>
+	<div style="word-wrap: break-word; overflow-wrap: anywhere">
 		{CONTENT}
 	</div>
 </body>

@@ -850,6 +850,7 @@ function simplified_emails_file_conflict()
         'themes/default/templates_custom/MAIL.tpl' => array(
             '85123cdb539d6b2404c4271cab3c69806cce15fc395c3aa4790a04a335cb37eb',
             'd25fcd034794f4dc39dd1df188e525e18bd60b706a168022822433930c80570e',
+            '97729e1cf0b682f570e945bf73c5eac3a5d0a6e27d543a5b164bd7c68d0292a9',
         ),
         'themes/default/text_custom/MAIL.txt' => array(
             'a471b36f73bfe0fbd61308b90d1a64e3fe8ffcbed58dd670d441d2ead4dfa091',

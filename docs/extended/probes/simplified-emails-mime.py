@@ -28,6 +28,7 @@ def verify(path, language, direction, attachment=False):
     check('&lt;tag&gt;' in html and '<tag>' not in html, 'Title escaping')
     check('font-size: 100%' in html and 'line-height: 1.5' in html, 'Relative sizing missing')
     body = html.split('<body', 1)[-1]
+    check('word-wrap: break-word' in body and 'overflow-wrap: anywhere' in body, 'Missing long-link wrapping')
     check('Owned 208 café' in body and 'Format' in body, 'Missing message')
     check(not re.search(r'email_logo|email_footer', body), 'Unexpected branding')
     files = [(p.get_filename(), p.get_payload(decode=True)) for p in parts if p.is_attachment()]

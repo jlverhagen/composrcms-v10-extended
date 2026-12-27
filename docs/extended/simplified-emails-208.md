@@ -34,6 +34,17 @@ python3 docs/extended/probes/simplified-emails-mime.py attachment85.eml en --att
 python3 docs/extended/probes/simplified-emails-mime.py rtl85.eml ar
 ```
 
-## Remaining acceptance
+## Offline client and Admin Zone acceptance, December 27, 2026
 
-Open synthetic messages offline in representative mail clients. Inspect long titles, RTL text, narrow screens, zoom, dark mode, link readability, image blocking and the plain alternative. Confirm actual distributed package hashes and reconcile the historical #209 Hub assertions that expected two 12px declarations. Check the Admin Zone conflict workflow and partial selections before deployment. No SMTP, deliverability, assistive technology or real mail-client claim is made.
+A second disposable MyISAM installation used the alpha.45 base, candidate Core files and a private TAR built from the branch payload. The bridge bound only to loopback. The private CMS and database ran without external networking. A synthetic administrator used the ordinary Admin Zone confirmation forms.
+
+- An unowned HTML override blocked installation even when unchecked. Its bytes remained intact and the addon stayed unregistered. After setting the synthetic override aside, selecting only the registry and HTML installed and registered exactly those two files. Uninstall rebuilt the local archive with those two files and metadata. Keep a separate complete package if you plan to reinstall all files.
+- Restaging the full archive installed all three paths. Editing MAIL.txt after opening the uninstall confirmation blocked removal, preserving the edit and all three ownership records. After backing up the edit and restoring the original bytes, removal succeeded and the Addons page remained available. Full installation, edit refusal and clean removal passed again with the final wrapping change.
+- A long unbroken URL originally caused horizontal scrolling at 320 CSS pixels. The container now supplies word-wrap and overflow-wrap. The guard retains the prior template digests. The updated MIME probe passed all 16 combinations of PHP 8.2-8.5, EN and synthetic AR, with and without the attachment. Match the fixture address to a member before testing direction. An unmapped address fell back to English.
+- Mutt 2.2.6 opened the captures offline in a read-only test Maildir at 40 and 80 columns. Plain mode showed the Unicode subject, café and literal `**Format**` emphasis. With multipart/related preferred and text/html autoview through Lynx, a viewer marker confirmed HTML selection and the rendered text retained café and Format. Both attachment views listed fixture.txt. Preferring text/html alone selected plain text for this nested MIME structure.
+- Browser previews used the decoded HTML with remote resources blocked. For stress cases add an Arabic or English descriptive link and a visible URL with 96 unbroken path characters. In 320px frames both directions wrapped without a horizontal scrollbar, including at 200% root font size. Body size and line height went from 16/24 to 32/48 CSS pixels. Links were underlined, had accessible names and showed a keyboard focus outline. The default palette measured 16.6:1 for text and 8.5:1 for links. A simulated dark palette measured 15.3:1 and 10.5:1. The wrapper needed no images.
+- No mail was delivered. The final queue had zero pending messages. The temporary services and fixture were removed after retaining compact evidence and synthetic backups.
+
+## Scope limits
+
+The browser stress cases added content to offline copies. These checks do not establish native dark mode, graphical mailbox compatibility, screen-reader behavior, SMTP delivery or a general accessibility certification. Client CSS support, theme overrides and arbitrary message content may affect reflow. Before distribution, confirm actual package hashes and reconcile the historical #209 Hub assertions that expected two 12px declarations.
