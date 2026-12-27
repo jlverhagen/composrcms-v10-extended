@@ -339,6 +339,12 @@ class Module_admin_referrals
         $referrals_dif = $referrals_count - $num_total_qualified_by_referrer - referral_payment_delta($member_id, $scheme);
         $is_qualified = post_param_integer('is_qualified', null);
 
+        if ($referrals_count < $old_referrals_count) {
+            if (referral_initial_level($scheme, $member_id, $old_referrals_count) === null) {
+                warn_exit(do_lang_tempcode('REFERRAL_RECEIPTS_UNAVAILABLE'));
+            }
+        }
+
         // Save
         $GLOBALS['SITE_DB']->query_delete('referrer_override', array(
             'o_referrer' => $member_id,
