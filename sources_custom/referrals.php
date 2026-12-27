@@ -344,23 +344,14 @@ function assign_referral_awards($referee, $trigger, $event_id = null, $payment =
     require_code('notifications');
 
     $referrer = referral_origin($referee);
-    if (is_null($referrer)) { // Was not actually a referral, member joined site on own accord
-        if ((isset($ini_file['global']['notify_if_join_but_no_referral'])) && ($ini_file['global']['notify_if_join_but_no_referral'] == '1')) {
+    if (is_null($referrer)) {
+        if (($trigger === 'join') && (($ini_file['global']['notify_if_join_but_no_referral'] ?? '0') === '1')) {
+            $anonymous = do_lang('REF_PRIVATE_MEMBER');
             dispatch_notification(
-                'referral_staff',
-                null,
-                do_lang(
-                    'MAIL_REFERRALS__NONREFERRAL__TOSTAFF_SUBJECT',
-                    $referee_username,
-                    $referee_displayname
-                ),
-                do_notification_lang(
-                    'MAIL_REFERRALS__NONREFERRAL__TOSTAFF_BODY',
-                    comcode_escape($referee_username),
-                    comcode_escape($referee_displayname)
-                ),
-                null,
-                A_FROM_SYSTEM_PRIVILEGED
+                'referral_staff', null,
+                do_lang('MAIL_REFERRALS__NONREFERRAL__TOSTAFF_SUBJECT', $anonymous, $anonymous),
+                do_notification_lang('MAIL_REFERRALS__NONREFERRAL__TOSTAFF_BODY', $anonymous, $anonymous),
+                null, A_FROM_SYSTEM_PRIVILEGED, 3, false, true
             );
         }
 
@@ -487,6 +478,9 @@ function _assign_referral_awards(
     }
     $scheme_title = isset($scheme['title']) ? $scheme['title'] : $scheme_name;
 
+    // Preserve the positional language contract for scheme-specific templates,
+    // but never pass account names into a subject, body or deferred translation.
+    $referee_username = $referee_displayname = $referrer_username = $referrer_displayname = do_lang('REF_PRIVATE_MEMBER');
     $report_url = find_script('referrer_report') . '?scheme=' . urlencode($scheme_name) . '&csv=1';
 
     $referrer_is_qualified = referrer_is_qualified($scheme, $referrer);
@@ -573,7 +567,7 @@ function _assign_referral_awards(
                     $subject,
                     $body,
                     null,
-                    A_FROM_SYSTEM_PRIVILEGED
+                    A_FROM_SYSTEM_PRIVILEGED, 3, false, true
                 );
             }
         } else { // Tell staff (referrer is between levels / no level hit yet)
@@ -615,7 +609,7 @@ function _assign_referral_awards(
                     $subject,
                     $body,
                     null,
-                    $referrer
+                    A_FROM_SYSTEM_PRIVILEGED, 3, false, true
                 );
             }
         }
@@ -658,7 +652,7 @@ function _assign_referral_awards(
                 $subject,
                 $body,
                 array($referrer),
-                A_FROM_SYSTEM_PRIVILEGED
+                A_FROM_SYSTEM_PRIVILEGED, 3, false, true
             );
         }
     } else {
@@ -702,7 +696,7 @@ function _assign_referral_awards(
                     $subject,
                     $body,
                     null,
-                    A_FROM_SYSTEM_PRIVILEGED
+                    A_FROM_SYSTEM_PRIVILEGED, 3, false, true
                 );
             }
             if (($referrer_is_qualified) || ($notify_if_non_qualified)) {
@@ -742,7 +736,7 @@ function _assign_referral_awards(
                     $subject,
                     $body,
                     array($referrer),
-                    A_FROM_SYSTEM_PRIVILEGED
+                    A_FROM_SYSTEM_PRIVILEGED, 3, false, true
                 );
             }
         }
@@ -755,7 +749,13 @@ function _assign_referral_awards(
     foreach (array_keys($hooks) as $hook) {
         require_code('hooks/systems/referrals/' . $hook);
         $ob = object_factory('Hook_referrals_' . $hook, true);
-        if ($ob !== null) {
+        if ($ob === null) {
+            continue;
+        }
+        // Opt-in scheme context. Invoke exactly one method per hook and event.
+        if (method_exists($ob, 'fire_referral_for_scheme') && is_callable(array($ob, 'fire_referral_for_scheme'))) {
+            $ob->fire_referral_for_scheme($scheme_name, $trigger, $referrer, $referrer_is_qualified, $referee, $qualified_trigger, $num_total_qualified_by_referrer, $num_total_by_referrer, $one_trigger_already);
+        } else {
             $ob->fire_referral($trigger, $referrer, $referrer_is_qualified, $referee, $qualified_trigger, $num_total_qualified_by_referrer, $num_total_by_referrer, $one_trigger_already);
         }
     }
