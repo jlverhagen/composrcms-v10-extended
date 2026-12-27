@@ -40,6 +40,22 @@ class Hook_addon_registry_referrals
     }
 
     /**
+     * The legacy disk-only installer compares numeric CMS majors and never reads addon.inf.
+     * Use its incompatible-major signal if this Core cannot process 10.05.
+     *
+     * @return float Minimum CMS major for the legacy compatibility check
+     */
+    public function get_min_cms_version()
+    {
+        require_code('addons2');
+        if (!function_exists('referrals_package_requirements')) {
+            return 11.0;
+        }
+        $info = array('name' => 'referrals', 'version' => '10.05') + referrals_package_requirements();
+        return addon_package_version_supported($info) ? 10.0 : 11.0;
+    }
+
+    /**
      * Get the addon category
      *
      * @return string The category
