@@ -36,7 +36,7 @@ class Hook_addon_registry_referrals
      */
     public function get_version()
     {
-        return 10.01;
+        return 10.02;
     }
 
     /**
@@ -166,6 +166,8 @@ Allows people to specify who referred them when they join your site or other con
      */
     public function uninstall()
     {
+        $GLOBALS['SITE_DB']->drop_table_if_exists('referral_decisions');
+        $GLOBALS['SITE_DB']->drop_table_if_exists('referral_payments');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referral_events');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referrer_override');
         $GLOBALS['SITE_DB']->drop_table_if_exists('referees_qualified_for');
@@ -178,6 +180,25 @@ Allows people to specify who referred them when they join your site or other con
      */
     public function install($upgrade_from = null)
     {
+        $db = $GLOBALS['SITE_DB'];
+        if (!$db->table_exists('referral_payments')) {
+            $db->create_table('referral_payments', array(
+                'p_credit' => '*INTEGER', 'p_event' => 'ID_TEXT', 'p_scheme' => 'ID_TEXT',
+                'p_referrer' => 'MEMBER', 'p_referee' => 'MEMBER', 'p_trigger' => 'ID_TEXT',
+                'p_txn' => 'ID_TEXT', 'p_via' => 'ID_TEXT', 'p_purchase' => 'ID_TEXT',
+                'p_product' => 'ID_TEXT', 'p_currency' => 'ID_TEXT', 'p_amount' => 'SHORT_TEXT', 'p_time' => 'TIME',
+            ));
+        }
+        if (!$db->table_exists('referral_decisions')) {
+            $db->create_table('referral_decisions', array(
+                'a_credit' => '*INTEGER', 'a_seq' => '*INTEGER', 'a_scheme' => 'ID_TEXT',
+                'a_referrer' => 'MEMBER', 'a_admin' => 'MEMBER', 'a_time' => 'TIME',
+                'a_before' => 'ID_TEXT', 'a_after' => 'ID_TEXT', 'a_delta' => 'INTEGER',
+                'a_reason' => 'SHORT_TEXT', 'a_txn' => 'ID_TEXT', 'a_evidence' => 'LONG_TEXT',
+                'a_token' => 'ID_TEXT',
+            ));
+            $db->create_index('referral_decisions', 'by_referrer', array('a_referrer', 'a_scheme'));
+        }
         if (!$GLOBALS['SITE_DB']->table_exists('referral_events')) {
             $GLOBALS['SITE_DB']->create_table('referral_events', array(
                 'r_key' => '*ID_TEXT',
