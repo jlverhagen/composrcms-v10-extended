@@ -1113,8 +1113,20 @@ function cns_edit_member($member_id, $email_address, $preview_posts, $dob_day, $
             }
         }
     }
+    $pending_referral = null;
     if (!is_null($validated)) {
-        $update['m_validated_email_confirm_code'] = '';
+        if (addon_installed('referrals')) {
+            require_code('referrals');
+            if (function_exists('referral_pending_join')) {
+                $pending_referral = referral_pending_join($member_id);
+            }
+        }
+        // Staff approval is not evidence of email confirmation. Do not
+        // carry an old confirmation code over to a changed address.
+        if (!$pending_referral || !$pending_referral['p_email'] || (($email_address !== null)
+            && ($email_address !== $GLOBALS['FORUM_DB']->query_select_value('f_members', 'm_email_address', array('id' => $member_id))))) {
+            $update['m_validated_email_confirm_code'] = '';
+        }
         if (addon_installed('unvalidated')) {
             $update['m_validated'] = $validated;
 
@@ -1143,6 +1155,9 @@ function cns_edit_member($member_id, $email_address, $preview_posts, $dob_day, $
     $join_time = $GLOBALS['FORUM_DRIVER']->get_member_row_field($member_id, 'm_join_time');
 
     $GLOBALS['FORUM_DB']->query_update('f_members', $update, array('id' => $member_id), '', 1);
+    if ($pending_referral && ($validated == 1) && isset($update['m_validated'])) {
+        referral_validated($member_id, 'staff', $join_time, $update['m_join_time'] ?? null);
+    }
 
     if (get_member() != $member_id) {
         log_it('EDIT_MEMBER_PROFILE', strval($member_id), $username);
