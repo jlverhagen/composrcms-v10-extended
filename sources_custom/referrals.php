@@ -600,6 +600,34 @@ function referral_report_page($member_id, $scheme_name, $start, $max)
     return array($page, $total + $adjustments, ($visible == 0) ? null : (($dif < 0) ? $dif : $visible));
 }
 
+/**
+ * Unfinished receipts may still be running. Credit rows have no event key.
+ * Count related rows as context only, without inferring a completed award.
+ */
+function referral_unfinished_page($start, $max)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $where = array('r_done' => 0);
+    $total = $db->query_select_value('referral_events', 'COUNT(*)', $where);
+    $rows = $db->query_select('referral_events', array('r_key', 'r_time', 'r_scheme', 'r_referee', 'r_trigger'), $where, ' ORDER BY r_time ASC, r_key ASC', min(50, max(1, $max)), max(0, $start));
+    $out = array();
+    foreach ($rows as $row) {
+        $match = array('q_scheme_name' => $row['r_scheme'], 'q_referee' => $row['r_referee'], 'q_action' => $row['r_trigger']);
+        $count = $db->query_select_value('referees_qualified_for', 'COUNT(*)', $match);
+        $same_second = $db->query_select_value('referees_qualified_for', 'COUNT(*)', $match + array('q_time' => $row['r_time']));
+        $out[] = array(
+            'reference' => substr($row['r_key'], 0, 16),
+            'time' => $row['r_time'],
+            'scheme' => $row['r_scheme'],
+            'member' => $row['r_referee'],
+            'trigger' => $row['r_trigger'],
+            'related' => $count,
+            'same_second' => $same_second,
+        );
+    }
+    return array($total, $out);
+}
+
 function referrer_report_script($ret = false)
 {
     $scheme_name = get_param_string('scheme', 'standard_scheme');
