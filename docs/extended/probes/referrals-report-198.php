@@ -35,6 +35,11 @@ class ReferralProbeDb
         $this->db->exec("UPDATE test_f_invites SET i_taken=1 WHERE i_email_address='single'");
     }
 
+    public function table_exists($table)
+    {
+        return (bool)$this->db->query("SELECT 1 FROM sqlite_master WHERE type='table' AND name='test_" . $table . "'")->fetchColumn();
+    }
+
     public function get_table_prefix()
     {
         return 'test_';
