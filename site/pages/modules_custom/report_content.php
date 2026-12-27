@@ -153,7 +153,6 @@ class Module_report_content
 
         $forum_id = $this->get_report_forum_id();
 
-        $url = get_param_string('url', false, true);
         $content_type = get_param_string('content_type'); // Equates to a content_meta_aware hook
         $content_id = get_param_string('content_id');
 
@@ -168,8 +167,8 @@ class Module_report_content
             warn_exit(do_lang_tempcode('ALREADY_REPORTED_CONTENT'));
         }
 
-        list($content_title, $poster_id, $cma_info) = content_get_details($content_type, $content_id);
-        if (is_null($cma_info)) {
+        list($content_title, $poster_id, $cma_info, , $content_url) = content_get_details($content_type, $content_id);
+        if (is_null($cma_info) || is_null($content_url) || $content_url->is_empty()) {
             warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
         }
         if ($content_title == '') {
@@ -222,7 +221,7 @@ class Module_report_content
 
         $post_url = build_url(array('page' => '_SELF', 'type' => 'actual'), '_SELF');
 
-        $post = do_template('REPORTED_CONTENT_FCOMCODE', array('_GUID' => 'cb40aa1900eefcd24a0786b9d980fef6', 'URL' => $url, 'CONTENT_ID' => $content_id, 'MEMBER' => $member, 'CONTENT_TITLE' => $content_title, 'POSTER' => $poster));
+        $post = do_template('REPORTED_CONTENT_FCOMCODE', array('_GUID' => 'cb40aa1900eefcd24a0786b9d980fef6', 'URL' => $content_url->evaluate(), 'CONTENT_ID' => $content_id, 'MEMBER' => $member, 'CONTENT_TITLE' => $content_title, 'POSTER' => $poster));
         $posting_form = get_posting_form(do_lang('REPORT_CONTENT'), 'buttons__send', $post->evaluate(), $post_url, $hidden_fields, $specialisation, '', '', null, null, null, null, true, false, true);
 
         url_default_parameters__disable();
@@ -232,6 +231,11 @@ class Module_report_content
 
     public function actualiser()
     {
+        // Core checks the form token at bootstrap. Require a real POST here too.
+        if (cms_srv('REQUEST_METHOD') !== 'POST') {
+            warn_exit(do_lang_tempcode('ACCESS_DENIED'));
+        }
+
         $forum_id = $this->get_report_forum_id();
 
         // Test CAPTCHA
@@ -254,7 +258,7 @@ class Module_report_content
             warn_exit(do_lang_tempcode('ALREADY_REPORTED_CONTENT'));
         }
         list($content_title, , $cma_info, , $content_url) = content_get_details($content_type, $content_id);
-        if (is_null($cma_info)) {
+        if (is_null($cma_info) || is_null($content_url) || $content_url->is_empty()) {
             warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
         }
 
@@ -262,6 +266,9 @@ class Module_report_content
         // See if post already reported...
         $post = post_param_string('post');
         $anonymous = post_param_integer('anonymous', 0);
+        if (($anonymous !== 0) && (($anonymous !== 1) || is_guest() || !cns_forum_allows_anonymous_posts($forum_id))) {
+            warn_exit(do_lang_tempcode('ACCESS_DENIED'));
+        }
         $topic_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_topics t LEFT JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_posts p ON p.id=t.t_cache_first_post_id', 't.id', array('p.p_title' => $content_title, 't.t_forum_id' => $forum_id));
         require_code('cns_topics_action');
         require_code('cns_topics_action2');
@@ -306,11 +313,7 @@ class Module_report_content
             ));
         }
 
-        // Done
-        $_url = post_param_string('url', '', true);
-        if ($_url != '') {
-            $content_url = make_string_tempcode($_url);
-        }
+        // Return only to the canonical content link built by Core.
         return redirect_screen($this->title, $content_url, do_lang_tempcode('SUCCESS'));
     }
 }
