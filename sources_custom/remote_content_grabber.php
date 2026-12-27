@@ -523,7 +523,7 @@ REGEX;
             if (str_starts_with($source, $base . '/uploads/')) {
                 continue;
             }
-            $image = $this->fetch_image($source, $relative);
+            $image = $this->fetch_image($source, $relative, $journal);
             if ($image === null) {
                 $this->log('Skipped image in row ' . $_id);
                 continue;
@@ -594,7 +594,7 @@ REGEX;
         return $host . ':443:' . $ip;
     }
 
-    private function fetch_image($source, $relative)
+    private function fetch_image($source, $relative, $journal)
     {
         if ($this->origin($source) === null) {
             return null;
@@ -607,7 +607,7 @@ REGEX;
         $extract = $this->opts['filename_extractor'];
         if ($extract !== null) {
             $name = call_user_func($extract, $source);
-            if (!$this->valid_leaf($name) || ($this->directory($relative, $name) === null)) {
+            if (!$this->valid_leaf($name) || isset($journal->record['files'][$name]) || ($this->directory($relative, $name) === null)) {
                 return null;
             }
         }
