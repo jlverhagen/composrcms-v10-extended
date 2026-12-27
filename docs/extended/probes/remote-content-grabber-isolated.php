@@ -76,9 +76,14 @@ foreach (array('[img]URL[/img]', '[img thumb="1"]URL[/img]', '<img src="URL">', 
     foreach (array(true, false) as $test) { foreach (array(true, false) as $sub) {
         tc('matching context ' . $form . ' ' . json_encode(array($test, $sub)), function () use ($form, $test, $sub) {
             reset_fixture(); $url = 'http://example.com/a.png'; $content = str_replace('URL', $url, $form); $g = grabber(array('testing_mode' => $test, 'has_subdirs' => $sub)); $g->row(row_data($content));
+            if ($test) {
+                ck($g->messages === array('Plan only - row 7, candidate URLs 1'), 'plan inventory');
+                assert_plan_untouched();
+                return;
+            }
             ck($GLOBALS['http'] === array(array($url, null)), 'one captured download'); ck(file_get_contents(local_path($sub)) === "fixture\0image", 'native binary save');
             ck(count($GLOBALS['permissions']) === 1 && $GLOBALS['sync'] === $GLOBALS['permissions'], 'permission/sync service');
-            ck(count($GLOBALS['FORUM_DB']->writes) === ($test ? 0 : 1), 'test flag database gate only');
+            ck(count($GLOBALS['FORUM_DB']->writes) === ($test ? 0 : 1), 'live database update');
             if (!$test) { ck($GLOBALS['FORUM_DB']->writes[0] === array('f_posts', array('p_post' => str_replace($url, local_url($sub), $content)), array('id' => 7), '', 1), 'captured rewrite projection'); }
             ck(count($g->messages) === 2 && $g->messages[1] === 'Done 7', 'success logs');
         });
@@ -109,7 +114,7 @@ foreach (array('success', 'head_fail', 'no_filename', 'empty_filename', 'downloa
     });
 }
 foreach (array(null, '', '0') as $filename) { tc('empty custom filename ' . json_encode($filename), function () use ($filename) {
-    reset_fixture(); $g = grabber(array('filename_extractor' => function ($url) use ($filename) { return $filename; })); $g->row(row_data(image('http://example.com/a.png')));
+    reset_fixture(); $g = grabber(array('testing_mode' => false, 'filename_extractor' => function ($url) use ($filename) { return $filename; })); $g->row(row_data(image('http://example.com/a.png')));
     ck($GLOBALS['http'] === array() && count($g->messages) === 1 && strpos($g->messages[0], 'Empty filename') === 0, 'empty extractor no download');
 }); }
 tc('existing native file reused without overwrite', function () {
@@ -141,11 +146,57 @@ foreach (array(array('probe'), array('probe', '5'), array('probe', '5', '8')) as
     $db->rows = array(array('id' => $id, 'p_post' => image('http://i.photobucket.com/album/sample.png?x=1')));
     $old = $_SERVER['argv']; $_SERVER['argv'] = $args; ob_start();
     try { grab_photobucket_content(); $log = ob_get_contents(); } finally { ob_end_clean(); $_SERVER['argv'] = $old; }
-    ck($GLOBALS['http'] === array(array('http://i.photobucket.com/album/sample.png?x=1~original', null)), 'current sample modifier captured');
-    ck(file_get_contents(get_custom_file_base() . '/uploads/pbextract/' . $id . '/sample.png') === "fixture\0image", 'sample native disposable save');
-    ck(count($db->writes) === 1 && strpos($log, 'Done ' . $id) !== false, 'sample explicitly database-enabled');
+    assert_plan_untouched();
+    ck(str_contains($log, 'Plan only - row ' . $id . ', candidate URLs 1'), 'sample plan');
     ck(strpos($db->queries[0][3], 'id>=' . $id) !== false, 'sample CLI start');
     ck((count($args) === 3) === (strpos($db->queries[0][3], 'id<8') !== false), 'sample CLI end');
 }); }
-echo json_encode(array('php' => PHP_VERSION, 'assertions' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual addon source, captured HTTP/DB/permission/sync services, native owned disposable files only. No real network/SQL/CMS/FPM/browser/provider/security, safe dry-run or migration acceptance. Known current empty-zero and global replacement behavior preserved; see #200.'), JSON_PRETTY_PRINT) . "\n";
+function assert_plan_untouched() {
+    ck($GLOBALS['http'] === array(), 'no HEAD or GET');
+    ck($GLOBALS['permissions'] === array() && $GLOBALS['sync'] === array(), 'no permission or sync');
+    ck($GLOBALS['FORUM_DB']->writes === array(), 'no SQL changes');
+    ck(scandir(get_custom_file_base()) === array('.', '..'), 'no destination created');
+}
+foreach (array(null, 'custom') as $mode) {
+    tc('read-only replay ' . $mode, function () use ($mode) {
+        reset_fixture();
+        $trap = function () { throw new RuntimeException('callback during plan'); };
+        $db = $GLOBALS['FORUM_DB'];
+        $url = 'http://example.com/a.png?private=123';
+        $db->rows = array(row_data(image($url) . '<img src="' . $url . '">' . image('http://example.com/b.png')));
+        $g = grabber(array('url_patterns' => array('^http://.*$', '^http://example\.com/.*$'), 'url_modifier' => $trap, 'filename_extractor' => $mode === null ? null : $trap));
+        ck($g->run() === array('rows' => 1, 'candidates' => 2), 'unique per row');
+        assert_plan_untouched();
+        mkdir(dirname(local_path()), 0700, true);
+        file_put_contents(local_path(), 'preserve');
+        $before = stat(local_path());
+        $log = $g->messages;
+        $g->messages = array();
+        ck($g->run() === array('rows' => 1, 'candidates' => 2), 'repeat inventory');
+        clearstatcache();
+        ck(stat(local_path()) === $before && file_get_contents(local_path()) === 'preserve', 'existing file preserved');
+        ck(scandir(dirname(local_path())) === array('.', '..', 'a.png'), 'no sibling created');
+        ck($g->messages === $log && !str_contains(implode('', $log), 'private'), 'stable private output');
+        ck(!$db->writes && !$GLOBALS['http'] && !$GLOBALS['permissions'] && !$GLOBALS['sync'], 'repeat no effects');
+    });
+}
+tc('invalid options fail before selecting', function () {
+    reset_fixture();
+    foreach (array(array('testing_mode'=>0), array('testing_mode'=>null), array('testing_mode'=>'false'), array('table'=>'two tables'), array('content_field'=>'id'), array('id_field'=>'a.b'), array('where'=>array('begin_num'=>'x')), array('start_from_id'=>-1), array('end_before_id'=>'5x'), array('start_from_id'=>4,'end_before_id'=>3)) as $opts) {
+        try { grabber($opts)->run(); throw new RuntimeException('accepted invalid options'); } catch (InvalidArgumentException $e) {}
+    }
+    ck(!$GLOBALS['FORUM_DB']->queries, 'no invalid query');
+    assert_plan_untouched();
+});
+tc('interruption and resume', function () {
+    reset_fixture();
+    $db = $GLOBALS['FORUM_DB'];
+    $db->rows = array(row_data(image('http://example.com/a.png')), row_data(null));
+    try { grabber()->run(); throw new RuntimeException('accepted duplicate ID'); } catch (UnexpectedValueException $e) {}
+    assert_plan_untouched();
+    $db->rows[1]['id'] = '8';
+    ck(grabber(array('start_from_id'=>'8'))->run() === array('rows'=>1, 'candidates'=>0), 'resume');
+    assert_plan_untouched();
+});
+echo json_encode(array('php' => PHP_VERSION, 'assertions' => $checks, 'cases' => $cases, 'failures' => $failures, 'limits' => 'Actual addon source, captured HTTP/DB/permission/sync services, native owned disposable files only. No real network/SQL/CMS/FPM/browser/provider/security, installed dry-run or migration acceptance. Legacy live empty-zero and global replacement behavior preserved; see #200.'), JSON_PRETTY_PRINT) . "\n";
 exit(count($failures) === 0 ? 0 : 1);
