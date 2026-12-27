@@ -99,8 +99,22 @@ A fresh, network-isolated alpha.45 installation used the Core installer, socket-
 
 Final lint and regression runs passed on PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14 with 432 request checks and 109 MyISAM checks per runtime (2,164 total). The stopped private installation and test databases were removed. Queue assertions do not establish external delivery. The controlled interruptions do not simulate loss of the host.
 
+## Private package upgrade and HTTP request checks - December 27, 2026
+
+The isolated MyISAM fixture used the alpha.45 Core archive with the candidate member_mentions service from a674b98e. Both local unsigned TARs used a private manifest and the five addon files. Version numbers below are module schema versions, not catalogue releases. Tests used Core's install_addon with file and database work enabled.
+
+- Install the release module at version 3. Seed one counted news row and one inactive download row in reported_content. Set reported_times to 5 as an administrator customization.
+- Upgrade on PHP 8.5 to module version 6. All five installed files matched the candidate. Five ownership records, both legacy rows and the configured value of 5 remained. All six report tables used MyISAM. No historic entry became a vote.
+- Exercise the stock site/index.php front controller using FastCGI requests with separate cookie jars, the rendered form action and Core-generated CSRF tokens. The fixture allowed guest site access. No handler was called directly for these submissions.
+- Guest requests with a missing token, unrecognized token, aged token removed by expiry cleanup, missing CAPTCHA or incorrect CAPTCHA produced no change in audit, guest review, entries, limits, topics or posts. The expired token was reported as unrecognized. Missing CAPTCHA returned HTTP 400. Other negative requests produced CMS error screens with HTTP 500.
+- Set a deterministic challenge only in the synthetic fixture. With CAPTCHA enabled and a valid form token the correct answer redirected with HTTP 302, creating one topic, one post and one completed guest_review with no vote. This tests the verifier, not a person reading the image.
+- A synthetic member session rejected missing and wrong tokens. Valid submission redirected with HTTP 302 and recorded exactly one member vote in round 1. Replaying the submission returned an error with no additional effects. An initial login harness omitted the redirect and received HTTP 400 despite establishing a session. Repeating with the full stock login action returned HTTP 302 and rendered the member form.
+- Reapply the candidate archive on PHP 8.4 with populated reports. Sorted row digests were identical before and after for all six report tables, f_posts, f_topics and news. Module version 6, five file registrations and the custom threshold remained intact.
+
+This is server-side integration coverage. The connected browser could not reach the loopback forward during this run. Interactive login, JavaScript submission, image presentation and custom template links still need browser verification. No signed archive or shared installation was used.
+
 ## Outstanding review
 
-- Confirm native upgrades and retained table ownership, user deletion and retention policy.
-- Verify authenticated browser routing, CSRF, successful CAPTCHA and custom template integration. Check the matched packaged Core and addon before distribution.
+- Review user deletion and retention policy, including ownership after removal.
+- Complete authenticated browser and guest CAPTCHA presentation checks, including custom template integration. Check the matched distribution packages before release.
 - Reconcile historical #203 probes and review staff procedures for indeterminate operations before deployment.
