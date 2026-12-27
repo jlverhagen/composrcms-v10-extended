@@ -19,6 +19,28 @@
  */
 
 /**
+ * Run a private operation without collecting mentions for later dispatch.
+ * Keep the caller's pending mentions separate, including on nested calls.
+ *
+ * @param  callable $callback Operation to perform
+ * @return mixed Operation result
+ */
+function without_member_mention_notifications(callable $callback)
+{
+    global $MEMBER_MENTIONS_IN_COMCODE, $SUPPRESS_MEMBER_MENTIONS;
+    $pending = $MEMBER_MENTIONS_IN_COMCODE;
+    $previous = $SUPPRESS_MEMBER_MENTIONS;
+    $MEMBER_MENTIONS_IN_COMCODE = array();
+    $SUPPRESS_MEMBER_MENTIONS = true;
+    try {
+        return $callback();
+    } finally {
+        $MEMBER_MENTIONS_IN_COMCODE = $pending;
+        $SUPPRESS_MEMBER_MENTIONS = $previous;
+    }
+}
+
+/**
  * Dispatch any pending member mention notifications ("mentions").
  *
  * @param  ID_TEXT $content_type The content type
@@ -27,6 +49,11 @@
  */
 function dispatch_member_mention_notifications($content_type, $content_id, $submitter = null)
 {
+    if (!empty($GLOBALS['SUPPRESS_MEMBER_MENTIONS'])) {
+        $GLOBALS['MEMBER_MENTIONS_IN_COMCODE'] = array();
+        return;
+    }
+
     if (get_mass_import_mode()) {
         return;
     }

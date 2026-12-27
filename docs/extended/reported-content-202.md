@@ -84,8 +84,23 @@ PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14 each passed lint, 431 request cases and 10
 
 This does not establish abrupt host failure recovery, full CMS installation or upgrade, live notifications, authenticated browser behavior or concurrent load capacity.
 
+## Installed acceptance - December 27, 2026
+
+A fresh, network-isolated alpha.45 installation used the Core installer, socket-only MariaDB and six MyISAM report tables. Core installed a private unsigned addon archive. The final module and Core mention service were then overlaid in this disposable copy. PHP-FPM 8.2 through 8.5 handled requests against the same database. A fixture supplied synthetic identities and form fields after bootstrap and called the installed module directly. CLI recovery ran separately with workers quiescent. Outbound mail was disabled.
+
+### Reproduction and outcomes
+
+1. Subscribe the administrator, a super-moderator and four ordinary accounts to the private reports forum. Enable web mentions for the moderator and an ordinary account. Include both names as @mentions. Before the fix CNS queued separate topic and post mentions. The topic identified the anonymous reporter and both used the reporter as sender. Ordinary accounts received neither.
+2. Use the matching Core member_mentions service with this addon. Report processing isolates pending Comcode mentions and discards report-specific mentions, including on exceptions. This preserves the report text and regular private forum topic alerts. A missing helper stopped submission with zero audit rows on the older Core. Deploy Core first and check custom overrides. No installation or permission settings are changed by this fix.
+3. In the final run, anonymous and named news reports, a guest report and three download reports produced seven topics and fourteen web alerts. Only the two staff recipients received each alert. No mention alerts were queued. The anonymous notification used the guest sender and omitted the reporter username. The private audit retained the account. No claim of anonymity from privileged audit access is intended.
+4. Seed cache rows for the staff checklist, six news blocks, main_content, main_multi_content, main_awards and an unrelated control. Check after two members and again after three. Only the checklist cleared below threshold. A hidden download cleared mixed listings and preserved news blocks. Recovery after a news hide cleared both sets and preserved the control. An interruption after the guarded hide can leave stale cache rows until recovery. These checks cover database cache entries, not reverse proxies or custom blocks.
+5. Interrupt after reservation, topic creation, confirmed posting and unvalidation. Use the exact operation ID for each recovery, never the highest step across reports. Repeated recovery cancelled an unused reservation, returned review for an uncertain topic, counted a confirmed report once and completed the hidden item's round once. The uncertain operation stayed reserved without a second topic. Ordinary moderator history and recovery were denied. A CLI super-admin recorded the completion under their own ID. Staff should reconcile uncertain writes before reopening submissions.
+6. Stock guest site-zone access was denied. Grant access only in the fixture. The form rendered and a missing CAPTCHA submission failed with no guest record. With CAPTCHA disabled temporarily in the isolated fixture, restore the option after posting and recover the confirmed guest post twice. The review entry completed with zero member entries and the item stayed validated. Guest reporting never grants site access.
+
+Final lint and regression runs passed on PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14 with 432 request checks and 109 MyISAM checks per runtime (2,164 total). The stopped private installation and test databases were removed. Queue assertions do not establish external delivery. The controlled interruptions do not simulate loss of the host.
+
 ## Outstanding review
 
 - Confirm native upgrades and retained table ownership, user deletion and retention policy.
-- Verify CSRF, CAPTCHA, permissions, cache invalidation, moderation notifications and template links on a disposable installed CMS.
+- Verify authenticated browser routing, CSRF, successful CAPTCHA and custom template integration. Check the matched packaged Core and addon before distribution.
 - Reconcile historical #203 probes and review staff procedures for indeterminate operations before deployment.

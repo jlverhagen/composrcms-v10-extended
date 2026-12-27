@@ -5,6 +5,7 @@ error_reporting(E_ALL);
 set_error_handler(function ($level, $message) { throw new ErrorException($message, 0, $level); });
 require dirname(__DIR__, 3) . '/site/pages/modules_custom/report_content.php';
 
+require dirname(__DIR__, 3) . '/sources/member_mentions.php';
 require dirname(__DIR__, 3) . '/sources/cns_topics.php';
 require dirname(__DIR__, 3) . '/sources/cns_forums.php';
 require dirname(__DIR__, 3) . '/sources/hooks/systems/content_meta_aware/news.php';
@@ -123,9 +124,14 @@ function content_get_details($type, $id) {
     return array('Owned', null, $info, $row, $GLOBALS['link']);
 }
 function is_guest() { return $GLOBALS['guest']; }
-function cns_make_topic(...$args) { if ($args[0] !== 7) throw new RuntimeException('Wrong forum'); $GLOBALS['effects'][] = 'topic'; return 9; }
-function cns_make_post(...$args) { if ($args[0] !== 9 || !$args[4] || $args[16] !== 7) throw new RuntimeException('Wrong topic'); $GLOBALS['effects'][] = end($args); return 10; }
-function decache($name) {}
+function simulate_report_mention($type) {
+    $GLOBALS['MEMBER_MENTIONS_IN_COMCODE'][] = 17;
+    dispatch_member_mention_notifications($type, '9');
+    if ($GLOBALS['MEMBER_MENTIONS_IN_COMCODE']) throw new RuntimeException('Pending private mention');
+}
+function cns_make_topic(...$args) { simulate_report_mention('topic'); if ($args[0] !== 7) throw new RuntimeException('Wrong forum'); $GLOBALS['effects'][] = 'topic'; return 9; }
+function cns_make_post(...$args) { simulate_report_mention('post'); if ($args[0] !== 9 || !$args[4] || $args[16] !== 7) throw new RuntimeException('Wrong topic'); $GLOBALS['effects'][] = end($args); return 10; }
+function decache($name) { $GLOBALS['evicted'][] = $name; }
 function get_param_string($name, $default = null) { if ($name === 'report_mode') return $GLOBALS['mode'] ?? (is_guest() ? 'review' : 'member'); return $name === 'report_round' ? ($GLOBALS['round'] ?? '1') : post_param_string($name); }
 function post_param_string($name) { return array('content_type'=>$GLOBALS['target'], 'content_id'=>$GLOBALS['item'], 'post'=>'Owned')[$name]; }
 function post_param_integer($name, $default) { return $_POST[$name] ?? $default; }
@@ -156,6 +162,17 @@ $FORUM_DB = $FORUM_DRIVER = new CaptureReport();
 $module = new Module_report_content();
 $canonical = 'https://owned.invalid/news/5';
 $cases = 0;
+$MEMBER_MENTIONS_IN_COMCODE = array(42);
+try {
+    without_member_mention_notifications(function () {
+        simulate_report_mention('topic');
+        without_member_mention_notifications(function () { simulate_report_mention('post'); });
+        simulate_report_mention('post');
+        throw new RejectedReport();
+    });
+} catch (RejectedReport $e) {}
+if (!empty($SUPPRESS_MEMBER_MENTIONS) || $MEMBER_MENTIONS_IN_COMCODE !== array(42)) throw new RuntimeException('Mention scope');
+$cases++;
 foreach (array('GET', 'POST') as $method) {
     $_SERVER['REQUEST_METHOD'] = $method;
     foreach (array(false, true) as $guest)
@@ -228,4 +245,5 @@ foreach (array('changed','badpost','withdrawn','revoked') as $fault) {
     if ($effects) throw new RuntimeException('Early write');
     $cases++;
 }
+if (!empty($SUPPRESS_MEMBER_MENTIONS) || $MEMBER_MENTIONS_IN_COMCODE !== array(42)) throw new RuntimeException('Report mention scope');
 echo 'PASS ', PHP_VERSION, ' ', $cases, " report request cases\n";

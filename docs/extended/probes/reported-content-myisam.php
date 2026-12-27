@@ -268,9 +268,14 @@ foreach (array('reserved'=>'cancelled', 'sending'=>'review', 'topic'=>'review', 
     $prior = $effects;
     $account = 999;
     $SITE_DB = $a;
+    $evicted = array();
     $reopen = new RoundWorker();
     verify_round($reopen->recover_report($op) === $expected, 'recover ' . $phase);
     verify_round($reopen->recover_report($op) === $expected && $effects === $prior, 'repeat ' . $phase);
+    $wanted = ($expected === 'round_reset')
+        ? array('main_staff_checklist', 'main_content', 'main_multi_content', 'main_awards', 'main_news', 'main_image_fader_news', 'side_news', 'side_news_archive', 'bottom_news', 'side_news_categories')
+        : (($expected === 'counted') ? array('main_staff_checklist') : array());
+    verify_round($evicted === $wanted, 'recovery invalidation ' . $phase);
     $after = $a->query_select('report_rounds', array('*'), array('r_item'=>$id))[0];
     verify_round($after['r_busy'] === ($expected === 'review' ? 23 : 0), 'reservation ' . $phase);
     verify_round($after['r_round'] === ($expected === 'round_reset' ? 2 : 1), 'round ' . $phase);
@@ -327,12 +332,16 @@ denied_round(fn() => $module->recover_report($op), 'REPORT_NOT_READY');
 verify_round($a->query_select_value('news', 'validated', array('id'=>45)) === 1, 'changed reservation before recovery');
 $a->create_table('download_downloads', array('id'=>'*AUTO_LINK', 'validated'=>'BINARY', 'category_id'=>'INTEGER', 'submitter'=>'INTEGER', 'add_date'=>'TIME', 'edit_date'=>'TIME'));
 $a->query_insert('download_downloads', array('id'=>45, 'validated'=>1, 'category_id'=>4, 'submitter'=>55, 'add_date'=>100, 'edit_date'=>200));
+$evicted = array();
 $target = 'download';
 $threshold = '1';
 foreach (array(31,32) as $account) $module->actualiser();
+verify_round($evicted === array('main_staff_checklist', 'main_staff_checklist'), 'visible download cache');
+$evicted = array();
 verify_round($a->query_select_value('download_downloads', 'validated') === 1, 'download threshold floor');
 $account = 33;
 $module->actualiser();
+verify_round($evicted === array('main_staff_checklist', 'main_content', 'main_multi_content', 'main_awards'), 'hidden download cache');
 verify_round($a->query_select_value('download_downloads', 'validated') === 0 && $a->query_select_value('news', 'validated', array('id'=>45)) === 1, 'download round isolated');
 $member = array('r_reporter'=>77);
 for ($i=0; $i<5; $i++) $module->limit($member);

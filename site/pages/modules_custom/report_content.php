@@ -428,6 +428,12 @@ class Module_report_content
     protected function clear_report_caches($type)
     {
         decache('main_staff_checklist');
+        if (($type === 'news') || ($type === 'download')) {
+            // Mixed listings can contain either type, including per-member variants.
+            decache('main_content');
+            decache('main_multi_content');
+            decache('main_awards');
+        }
         if ($type === 'news') {
             foreach (array('main_news', 'main_image_fader_news', 'side_news', 'side_news_archive', 'bottom_news', 'side_news_categories') as $block) {
                 decache($block);
@@ -660,6 +666,19 @@ class Module_report_content
             warn_exit(do_lang_tempcode('ACCESS_DENIED'));
         }
 
+        // CNS parses the report before creating its topic. Topic mentions
+        // would attribute an anonymous report to the signed-in member.
+        require_code('member_mentions');
+        if (!function_exists('without_member_mention_notifications')) {
+            warn_exit(do_lang_tempcode('REPORT_NOT_READY'));
+        }
+        return without_member_mention_notifications(function () {
+            return $this->submit_report();
+        });
+    }
+
+    private function submit_report()
+    {
         $forum_id = $this->get_report_forum_id();
 
         // Test CAPTCHA
