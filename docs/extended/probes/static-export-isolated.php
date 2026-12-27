@@ -9,15 +9,6 @@ function ck($v, $s) { ++$GLOBALS['checks']; if (!$v) { throw new \RuntimeExcepti
 function tc($s, $f) { ++$GLOBALS['cases']; $l = ob_get_level(); try { $f(); } catch (\Throwable $e) { while (ob_get_level() > $l) { ob_end_clean(); } $GLOBALS['failures'][] = array('case' => $s, 'error' => get_class($e) . ': ' . $e->getMessage()); } }
 class StreamStop extends \Exception {} class WarnStop extends \Exception {}
 class Tempcode { public $text; public function __construct($s = '') { $this->text = $s; } public function evaluate() { return $this->text; } public function evaluate_echo() { echo $this->text; } }
-class DatabaseFixture {
-    public $calls = array(); public $missing = false;
-    public function query_select($table, $fields, $where, $extra, $max) {
-        $this->calls[] = array($table, $fields, $where); if ($this->missing) { return array(); }
-        if ($table === 'attachments') { return array(array('id' => 4, 'a_url' => 'uploads/file.bin', 'a_thumb_url' => 'uploads/thumb.bin', 'a_original_filename' => "caf\xc3\xa9.bin")); }
-        return array(array('id' => 4, 'url' => $GLOBALS['remote_file'] ? 'https://remote.invalid/file.bin' : 'uploads/file.bin', 'original_filename' => "caf\xc3\xa9.bin"));
-    }
-}
-class ForumFixture { public function is_super_admin($id) { return $id === 7; } public function get_theme($s) { return $GLOBALS['theme']; } public function get_guest_id() { return 0; } }
 function load_source($path, $entry = false) {
     $code = ''; foreach (token_get_all(file_get_contents($path)) as $t) {
         if (is_array($t) && $t[0] === T_OPEN_TAG) { continue; }
@@ -25,130 +16,140 @@ function load_source($path, $entry = false) {
     }
     eval('namespace ' . __NAMESPACE__ . ';' . $code);
 }
+
+if (file_exists($argv[2]) || is_link($argv[2]) || !mkdir($argv[2], 0700, true)) {
+    throw new \RuntimeException('Use a fresh private scratch directory');
+}
+define('I_UNDERSTAND_SQL_INJECTION', 1);
+define('I_UNDERSTAND_XSS', 2);
+define('I_UNDERSTAND_PATH_INJECTION', 4);
+class ForumFixture {
+    public function get_guest_id() { return 0; }
+    public function is_super_admin($id) { return $id === 7 || $id === 9; }
+}
+class DatabaseFixture {
+    public $tokens = array();
+    public function query_select($table, $fields, $where, $extra, $limit) {
+        ck($table === 'zones' && $limit === 2, 'only zone lookup');
+        return array(array('zone_require_session' => (int)($GLOBALS['deny'] === 'session')));
+    }
+    public function query_insert($table, $row) {
+        ck($table === 'post_tokens' && !isset($this->tokens[$row['token']]), 'only fresh approval');
+        $this->tokens[$row['token']] = $row;
+    }
+    public function query_update($table, $update, $where, $extra, $limit, $start, $affected) {
+        ck($table === 'post_tokens' && $affected && $limit === 1 && $update === array('usage_tally' => 1), 'atomic claim');
+        if (($this->tokens[$where['token']] ?? null) !== $where) { return 0; }
+        $this->tokens[$where['token']]['usage_tally'] = 1;
+        return 1;
+    }
+}
 function cms_version_number() { return 10.0; }
 function i_solemnly_declare($x) { ck($x === 7, 'declaration'); }
-function disable_php_memory_limit() { $GLOBALS['effects']['limits'][] = true; }
-function php_function_allowed($s) { return false; }
-function require_code($s) { $GLOBALS['effects']['requires'][] = $s; }
-function require_lang($s) { $GLOBALS['effects']['langs'][] = $s; }
-function addon_installed($s) { return $GLOBALS['staff']; }
-function get_option($s) { return $GLOBALS['options'][$s] ?? ''; }
-function set_option($s, $v) { $GLOBALS['effects']['settings'][] = array($s, $v); }
-function get_param_integer($s, $default = 0) { return $GLOBALS['params'][$s] ?? $default; }
-function get_param_string($s, $default = '') { return $GLOBALS['params'][$s] ?? $default; }
+function get_member() { return $GLOBALS['member']; }
+function get_session_id() { return $_COOKIE['fixture'] ?? ''; }
+function get_session_cookie() { return 'fixture'; }
+function get_ip_address() { return '192.0.2.1'; }
+function get_page_zone(...$args) { return 'adminzone'; }
+function get_screen_title($s, $translate) { return new Tempcode($s); }
+function make_string_tempcode($s) { return new Tempcode($s); }
+function escape_html($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 function warn_exit($s) { throw new WarnStop($s); }
-function get_site_name() { return 'Fixture Site'; }
-function get_charset() { return 'UTF-8'; }
-function escape_html($s) { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
-function escape_header($s, $filename) { return $s; }
-function header($s) { $GLOBALS['effects']['headers'][] = $s; }
-function mixed() { return null; }
-function get_forum_type() { return $GLOBALS['forum_type']; }
-function get_base_url() { return 'https://fixture.invalid'; }
+function access_denied() { throw new WarnStop('denied'); }
+function get_param_integer($k, $d = 0) { return $_GET[$k] ?? $d; }
+function get_param_string($k, $d = '') { return $_GET[$k] ?? $d; }
+function post_param_string($k, $d = '') { return $_POST[$k] ?? $d; }
+function post_param_integer($k, $d = 0) { return intval($_POST[$k] ?? $d); }
+function require_code($s) { ck(in_array($s, array('static_export','csrf_filter','tar'), true), 'only reviewed dependencies'); }
+function get_option($key) { return $GLOBALS['options'][$key] ?? '0'; }
+function get_site_default_lang() { return 'EN'; }
+function in_safe_mode() { return false; }
+function find_all_hooks($type, $hook) { return $GLOBALS['deny'] === 'hook' ? array('custom') : array(); }
+function csrf_filter_active() { return $GLOBALS['deny'] !== 'csrf'; }
+function generate_csrf_token() { return 'fixture-token'; }
+function check_csrf_token($token) { if ($token !== generate_csrf_token()) { throw new \RuntimeException('csrf'); } }
 function get_file_base() { return $GLOBALS['scratch']; }
 function get_custom_file_base() { return $GLOBALS['scratch']; }
-function get_page_zone(...$args) { return 'adminzone'; }
-function make_string_tempcode($s) { return new Tempcode($s); }
-function static_evaluate_tempcode($s) { return $s->evaluate(); }
-function get_screen_title($s, $translate) { return new Tempcode($s); }
-function access_denied() { throw new WarnStop('denied'); }
-function get_member() { return $GLOBALS['member']; }
-function create_session($id) { $GLOBALS['effects']['sessions'][] = $id; $GLOBALS['member'] = $id; }
-function clear_permissions_runtime_cache() { $GLOBALS['effects']['permissions'][] = true; }
-function retrieve_sitemap_node(...$args) { $GLOBALS['effects']['sitemap'][] = $args; if ($GLOBALS['sitemap_throw']) { throw new \RuntimeException('fixture sitemap failure'); } _page_link_to_static(array('page_link' => ':start', 'extra_meta' => array('add_date' => 1, 'edit_date' => 2))); }
-function get_directory_contents($path, ...$args) {
-    if (strpos($path, '/lang_custom/') !== false) { return strpos($path, '/UT') !== false ? array('a') : array('a','b','c','d','e'); }
-    if (substr($path, -8) === '/uploads') { return array('images','downloads','attachments','attachments_thumbs','misc'); }
-    return array('fixture.css','fixture.js','not-exported.php');
+function has_zone_access($guest, $zone) { ck($guest === 0, 'guest zone'); return $GLOBALS['deny'] !== 'zone'; }
+function has_page_access($guest, $page, $zone, $now) { ck($guest === 0 && $now, 'guest page'); return $GLOBALS['deny'] !== 'page'; }
+function __request_page($page, $zone, $type, $lang) {
+    $path = ($zone === '' ? '' : $zone . '/') . 'pages/html_custom/EN/' . $page . '.htm';
+    return array($GLOBALS['deny'] === 'module' ? 'MODULES' : 'HTML_CUSTOM', $zone, $page, $GLOBALS['deny'] === 'fallback' ? 'FR' : $lang, $path);
 }
-function find_all_langs() { return $GLOBALS['langs']; }
-function fallback_lang() { return 'EN'; }
-function get_zone_default_page($zone) { return 'start'; }
-function page_link_decode($link) { $a = array('page' => 'start'); $parts = explode(':', $link); if (isset($parts[1]) && $parts[1] !== '') { $a['page'] = $parts[1]; } foreach ($parts as $p) { if (strpos($p, '=') !== false) { list($k,$v) = explode('=', $p, 2); $a[$k]=$v; } } return array('', $a, ''); }
-function _build_url($a, $zone, ...$rest) { return get_base_url() . '/' . $GLOBALS['target_path'] . ($GLOBALS['query_url'] ? '?dynamic=1' : (isset($a['keep_lang']) ? '?keep_lang=' . $a['keep_lang'] . '&max=10000' : '')); }
-function build_url($a, $zone, ...$rest) { return new Tempcode(get_base_url() . '/mailer_temp.htm'); }
-function get_session_cookie() { return 'fixture_session'; }
-function get_rand_password() { return 'synthetic-cookie'; }
-function http_download_file(...$args) { $GLOBALS['effects']['http'][] = $args; if (strpos($args[0], 'mailer_temp') !== false) { return $GLOBALS['mailer_fail'] ? null : '<html><head><title>Old</title></head><body>' . $GLOBALS['last_generated'] . '</body></html>'; } return $GLOBALS['http_data']; }
-function preg_replace_callback($pattern, $callback, $text) { return \preg_replace_callback($pattern, __NAMESPACE__ . '\\' . $callback, $text); }
-function url_is_local($s) { return strpos($s, 'http://') !== 0 && strpos($s, 'https://') !== 0; }
-function tar_open($path, $mode) { $GLOBALS['effects']['tar_open'][] = array($path,$mode); return array('directory' => array()); }
-function tar_add_file(&$tar, $path, $data, $mode, $mtime, $from_file, ...$rest) { $tar['directory'][] = array('path' => $path); $GLOBALS['effects']['files'][] = array($path,$data,$mode,$mtime,$from_file); }
-function tar_add_folder(...$args) { $GLOBALS['effects']['folders'][] = $args; }
-function tar_close($tar) { $GLOBALS['effects']['tar_close'][] = true; }
-function cms_tempnam() { return get_custom_file_base() . '/fixture-export.tar'; }
-function file_exists($path) { if (strpos($path, '/data_custom/sitemaps/') !== false) { return $GLOBALS['has_sitemap']; } return false; }
-function mkdir(...$args) { $GLOBALS['effects']['mkdir'][] = $args; return true; }
-function fix_permissions($s) { $GLOBALS['effects']['fix'][] = $s; }
-function sync_file($s) { $GLOBALS['effects']['sync'][] = $s; }
-function tar_extract_to_folder(...$args) { $GLOBALS['effects']['extract'][] = $args; }
-function unlink($s) { $GLOBALS['effects']['unlink'][] = $s; return true; }
-function cms_file_put_contents_safe($path, $data, $flags) { $GLOBALS['effects']['writes'][] = $path; $GLOBALS['last_generated'] = $data; $hash = sha1($data); if (!isset($GLOBALS['generated'][$hash])) { $p = $GLOBALS['scratch'] . '/generated-' . $hash . '.php'; \file_put_contents($p, $data); $GLOBALS['generated'][$hash] = $p; } }
-function do_lang($s, ...$args) { if ($s === 'UNKNOWN') { return 'Unknown'; } if ($s === 'CONTACT_US_NOTIFICATION_SUBJECT') { return 'Contact xxx'; } if ($s === 'CONTACT_US_NOTIFICATION_MESSAGE') { return 'From aaa: bbb'; } return $s; }
-function comcode_to_clean_text($s) { return $s; }
-foreach (array('I_UNDERSTAND_SQL_INJECTION'=>1,'I_UNDERSTAND_XSS'=>2,'I_UNDERSTAND_PATH_INJECTION'=>4,'SITEMAP_GATHER_TIMES'=>1,'SITEMAP_GEN_CHECK_PERMS'=>2,'FILE_WRITE_FIX_PERMISSIONS'=>1) as $k=>$v) { define($k,$v); }
-load_source($GLOBALS['root'] . '/sources_custom/static_export.php');
-load_source($GLOBALS['root'] . '/sources_custom/hooks/systems/addon_registry/static_export.php');
-load_source($GLOBALS['root'] . '/sources_custom/hooks/systems/page_groupings/static_export.php');
+function cms_ob_end_clean() {}
+function headers_sent() { return false; }
+function header($s) { $GLOBALS['headers'][] = $s; }
+function run_entry() {
+    ob_start();
+    try { load_source($GLOBALS['root'] . '/adminzone/pages/minimodules_custom/static_export.php', true); }
+    catch (StreamStop $e) {}
+    finally { $out = ob_get_clean(); }
+    return $out;
+}
+function refused($fn) {
+    try { $fn(); } catch (\RuntimeException | WarnStop $e) { return; }
+    throw new \LogicException('required refusal missing');
+}
 function reset_fixture() {
-    $GLOBALS['effects'] = array_fill_keys(array('limits','requires','langs','settings','headers','sessions','permissions','sitemap','http','tar_open','files','folders','tar_close','mkdir','fix','sync','extract','unlink','writes'), array());
-    $GLOBALS['SITE_DB'] = new DatabaseFixture(); $GLOBALS['FORUM_DRIVER'] = new ForumFixture(); $GLOBALS['STATIC_EXPORT_TAR'] = array('directory'=>array()); $GLOBALS['STATIC_EXPORT_WARNINGS'] = array();
-    $GLOBALS['params'] = array('do__headers'=>0); $GLOBALS['staff'] = true; $GLOBALS['options'] = array('url_scheme'=>'HTM','staff_address'=>'staff@example.invalid','website_email'=>'site@example.invalid','detect_lang_browser'=>'1');
-    $GLOBALS['langs'] = array('EN'=>true); $GLOBALS['theme']='default'; $GLOBALS['forum_type']='none'; $GLOBALS['member']=7; $GLOBALS['sitemap_throw']=false; $GLOBALS['query_url']=false; $GLOBALS['target_path']='docs/browse.htm'; $GLOBALS['remote_file']=false; $GLOBALS['mailer_fail']=false; $GLOBALS['has_sitemap']=false;
-    $GLOBALS['http_data']='<html><head><base href="https://fixture.invalid/" /></head><body><form action="x.php" method="post"></form><script src="https://fixture.invalid/ajax.js"></script></body></html>';
+    $_POST = $_FILES = $_GET = array();
+    $_COOKIE = array('fixture' => 'private-session');
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+    $GLOBALS['options'] = array('url_scheme' => '<unsafe>');
+    $GLOBALS['member'] = 7;
+    $GLOBALS['deny'] = '';
+    $GLOBALS['headers'] = $GLOBALS['PAGE_ACCESS_CACHE_MATCH_KEYS'] = array();
+    $GLOBALS['SITE_DB'] = new DatabaseFixture();
+    $GLOBALS['FORUM_DRIVER'] = new ForumFixture();
 }
-function run_entry() { ob_start(); try { load_source($GLOBALS['root'] . '/adminzone/pages/minimodules_custom/static_export.php', true); } catch (StreamStop $e) {} finally { $out=ob_get_clean(); } return $out; }
-function own_files() { if (!\is_dir($GLOBALS['scratch'] . '/uploads/catalogues')) { \mkdir($GLOBALS['scratch'] . '/uploads/catalogues',0700,true); } foreach (array('uploads/file.bin','uploads/thumb.bin','uploads/catalogues/item.bin') as $p) { \file_put_contents($GLOBALS['scratch'].'/'.$p,'owned fixture'); } }
-function files_named($name) { return array_values(array_filter($GLOBALS['effects']['files'],function($f)use($name){return $f[0]===$name;})); }
-tc('registry/menu',function(){reset_fixture();$r=new Hook_addon_registry_static_export();ck(count($r->get_file_list())===4,'four payloads');ck($r->get_dependencies()['requires']===array(),'no mailer dependency');ck($r->get_version()===10.0 && $r->get_chmod_array()===array(),'metadata');foreach(array('get_author','get_category','get_description','get_licence','get_default_icon')as$m){ck($r->$m()!=='','metadata text');}$links=(new Hook_page_groupings_static_export())->run();ck(count($links)===1 && $links[0][2][1]===array(),'review menu only');});
-foreach(array('','abc',"a\x00\x1f\x7f\x80\xc3\xa9.txt")as$name){tc('ascii '.bin2hex($name),function()use($name){$out=_static_export_make_ascii($name);ck(strlen($out)===strlen($name),'byte count retained');for($i=0;$i<strlen($name);$i++){ck($out[$i]===((ord($name[$i])<32||ord($name[$i])>127)?'_':$name[$i]),'native byte boundary');}});}
-foreach(array('attachment','dload','catalogue_file')as$type){foreach(array(false,true)as$save){foreach(array('existing','missing_row','missing_file','remote')as$mode){tc('dependency '.json_encode(array($type,$save,$mode)),function()use($type,$save,$mode){reset_fixture();own_files();$GLOBALS['params']['save__deps_files']=$save?1:0;$GLOBALS['SITE_DB']->missing=$mode==='missing_row';$GLOBALS['remote_file']=$mode==='remote';if($mode==='missing_file'){\unlink($GLOBALS['scratch'].'/uploads/file.bin');\unlink($GLOBALS['scratch'].'/uploads/catalogues/item.bin');}$url='https://fixture.invalid/'.$type.'.php?id=4';$m=array('"'.$url.'"',$url,$type,$type==='catalogue_file'?'item.bin':'4','original.bin');$out=_static_export_scriptrep_callback($m);$missing=($mode==='missing_row'&&$type!=='catalogue_file')||($mode==='missing_file'&&$save);if($missing){ck($out==='"'.$url.'"'&&$GLOBALS['effects']['files']===array(),'unresolved source preserved');}elseif($mode==='remote'&&$type==='dload'){ck($out==='"https://remote.invalid/file.bin"'&&$GLOBALS['effects']['files']===array(),'remote retained');}else{ck(strpos($out,'/'.$type.'.php')===false,'dependency URL rewritten');ck(count($GLOBALS['effects']['files'])===($save?1:0),'archive capture gate');if($save){ck($GLOBALS['effects']['files'][0][4]===true && \is_file($GLOBALS['effects']['files'][0][1]),'owned source path archived');}}});}}}
-tc('attachment thumbnail',function(){reset_fixture();own_files();$u='https://fixture.invalid/attachment.php?id=4&thumb=1';$out=_static_export_scriptrep_callback(array('"'.$u.'"',$u,'attachment','4'));ck(strpos($out,'thumbnail__4__')!==false && substr($GLOBALS['effects']['files'][0][1],-9)==='thumb.bin','thumbnail selection');});
-foreach(array('null','self','filter','query','http_fail','duplicate','optional_dates','normal')as$mode){tc('sitemap callback '.$mode,function()use($mode){reset_fixture();$node=array('page_link'=>':start','extra_meta'=>array('add_date'=>1,'edit_date'=>2));if($mode==='null'){$node['page_link']=null;}if($mode==='self'){$node['page_link']='adminzone:static_export';}if($mode==='filter'){$GLOBALS['params']['only_page_links']=':other';}if($mode==='query'){$GLOBALS['query_url']=true;}if($mode==='http_fail'){$GLOBALS['http_data']=null;}if($mode==='duplicate'){$GLOBALS['STATIC_EXPORT_TAR']['directory'][]=array('path'=>'docs/browse.htm');}if($mode==='optional_dates'){unset($node['extra_meta']);}_page_link_to_static($node);$kept=in_array($mode,array('optional_dates','normal'),true);ck(count($GLOBALS['effects']['files'])===($kept?1:0),'callback no-op/filter/export');if($kept){$out=$GLOBALS['effects']['files'][0][1];ck(strpos($out,'<base ')===false&&strpos($out,'action="../mailer.php"')!==false,'actual regex form/base rewriting');ck(count($GLOBALS['STATIC_EXPORT_WARNINGS'])===2,'form/AJAX warnings');}});}
-foreach(array(0,1)as$dir){foreach(array(0,1)as$guess){tc('date mode '.$dir.$guess,function()use($dir,$guess){reset_fixture();$GLOBALS['params']+=array('dir'=>$dir,'guess_dates'=>$guess);_page_link_to_static(array('page_link'=>':start','extra_meta'=>array('add_date'=>1,'edit_date'=>2)));$mtime=$GLOBALS['effects']['files'][0][3];ck(($mtime===2)===($dir===0&&$guess===1),'current date semantics preserved');});}}
-function check_read_only() {
-    foreach ($GLOBALS['effects'] as $key => $calls) {
-        if ($key !== 'requires') {
-            ck($calls === array(), 'unexpected ' . $key);
-        }
-    }
-    ck($GLOBALS['SITE_DB']->calls === array(), 'no content queries');
-    ck($GLOBALS['generated'] === array(), 'no generated PHP');
+load_source($argv[1] . '/sources/tar.php');
+load_source($argv[1] . '/sources_custom/static_export.php');
+load_source($argv[1] . '/sources_custom/hooks/systems/addon_registry/static_export.php');
+load_source($argv[1] . '/sources_custom/hooks/systems/page_groupings/static_export.php');
+mkdir($argv[2] . '/sources');
+touch($argv[2] . '/sources/global.php');
+mkdir($argv[2] . '/pages/html_custom/EN', 0700, true);
+mkdir($argv[2] . '/site/pages/html_custom/EN', 0700, true);
+mkdir($argv[2] . '/themes/default/images', 0700, true);
+$asset = 'themes/default/images/banner.png';
+$first = $argv[2] . '/pages/html_custom/EN/welcome.htm';
+$second = $argv[2] . '/site/pages/html_custom/EN/news.htm';
+$body = '<p>Résumé <a href="/site/news.htm">News</a></p><img src="/themes/default/images/banner.png" alt="Snow &amp; ice">';
+file_put_contents($first, $body);
+file_put_contents($second, '<h1>Public news</h1>');
+file_put_contents($argv[2] . '/' . $asset, base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=') . 'unwanted-metadata');
+function prepare_approval() {
+    $_SERVER['REQUEST_METHOD'] = 'POST';
+    $_POST = array('static_action' => 'verify', 'csrf_token' => generate_csrf_token(), 'selected_pages' => ':welcome,site:news', 'selected_assets' => $GLOBALS['asset']);
+    $confirmation = static_export_submit();
+    ck(count($confirmation['manifest']) === 3 && !isset($confirmation['files']), 'three reviewed files only');
+    $_POST['static_action'] = 'download';
+    $_POST['issued'] = $confirmation['issued'];
+    $_POST['approval'] = $confirmation['nonce'];
+    $_POST['approve_static'] = 'yes';
 }
-foreach (array(0, 8) as $id) {
-    tc('review denied ' . $id, function () use ($id) {
-        reset_fixture();
-        $GLOBALS['member'] = $id;
+tc('registry and authorization', function () {
+    reset_fixture();
+    $r = new Hook_addon_registry_static_export();
+    ck(count($r->get_file_list()) === 4 && $r->get_dependencies()['requires'] === array(), 'no mailer dependency');
+    ck(count((new Hook_page_groupings_static_export())->run()) === 1, 'one entry');
+    foreach (array(0, 8) as $member) {
+        $GLOBALS['member'] = $member;
         ck((new Hook_page_groupings_static_export())->run() === array(), 'hidden menu');
-        try {
-            run_entry();
-            throw new \RuntimeException('missing refusal');
-        } catch (WarnStop $e) {
-            ck($e->getMessage() === 'denied', 'refused before output');
-        }
-        check_read_only();
-    });
-}
+        refused(function () { run_entry(); });
+    }
+});
 foreach (array(0, 1) as $dir) {
     foreach (array('0', '1') as $closed) {
-        foreach (array(false, true) as $staff) {
-            tc('review ' . json_encode(array($dir, $closed, $staff)), function () use ($dir, $closed, $staff) {
-                reset_fixture();
-                $GLOBALS['staff'] = $staff;
-                $GLOBALS['params'] = array('dir' => $dir, 'do__headers' => 1, 'save__mailer' => 1, 'save__uploads' => 1, 'save__pages' => 1, 'confirm' => 1,
-                    'review_pages' => ':start, site:news', 'review_assets' => 'themes/default/images/banner.png');
-                $GLOBALS['sitemap_throw'] = true;
-                $GLOBALS['options'] = array('site_closed' => $closed, 'url_scheme' => '<unsafe>', 'is_on_comments' => '1',
-                    'is_on_rating' => '1', 'is_on_trackbacks' => '1', 'enable_previews' => '1', 'show_inline_stats' => '1');
-                $before = $GLOBALS['options'];
-                $out = run_entry();
-                ck($out === run_entry(), 'repeatable review');
-                ck(strpos($out, 'Review only') !== false && strpos($out, '&lt;unsafe&gt;') !== false, 'escaped summary');
-                ck(strpos($out, 'Proposed pages (2)') !== false && strpos($out, 'Proposed images (1)') !== false, 'explicit candidates');
-                ck($before === $GLOBALS['options'] && $GLOBALS['member'] === 7, 'settings and identity preserved');
-                check_read_only();
-            });
-        }
+        tc('read-only legacy URL ' . $dir . $closed, function () use ($dir, $closed) {
+            reset_fixture();
+            $_GET = array('dir' => $dir, 'do__headers' => 1, 'save__mailer' => 1, 'save__uploads' => 1, 'confirm' => 1,
+                'review_pages' => ':welcome,site:news', 'review_assets' => $GLOBALS['asset']);
+            $GLOBALS['options']['site_closed'] = $closed;
+            $before = $GLOBALS['options'];
+            $out = run_entry();
+            ck($out === run_entry() && strpos($out, '&lt;unsafe&gt;') !== false && strpos($out, 'Proposed pages (2)') !== false, 'escaped repeat review');
+            ck($before === $GLOBALS['options'] && get_member() === 7 && empty($GLOBALS['SITE_DB']->tokens) && empty($GLOBALS['headers']), 'inert');
+        });
     }
 }
 foreach (array('adminzone:start', 'cms:news', ':login', ':static_export', ':start,:start', ':start,', ':start?x=1', '<tag>', str_repeat('a', 160) . ':b', str_repeat(':a,', 20) . ':b') as $invalid) {
@@ -163,7 +164,81 @@ foreach (array('uploads/a.png', 'themes/default/images/../a.png', 'themes/defaul
         ck($plan['error'] !== '' && !$plan['pages'] && !$plan['assets'], 'no partial selection');
     });
 }
+
+foreach (array('zone','page','session','hook','module','fallback','csrf','closed','permission_rule','method','member','account','cookie','approval','tamper','expired','csrf_token','selection','upload','source','moved') as $case) {
+    tc('reject ' . $case, function () use ($case) {
+        reset_fixture();
+        prepare_approval();
+        $GLOBALS['deny'] = $case;
+        switch ($case) {
+            case 'closed': $GLOBALS['options']['site_closed'] = '1'; break;
+            case 'permission_rule': $GLOBALS['PAGE_ACCESS_CACHE_MATCH_KEYS'][0][':welcome'] = array('rule' => false); break;
+            case 'method': $_SERVER['REQUEST_METHOD'] = 'GET'; break;
+            case 'member': $GLOBALS['member'] = 8; break;
+            case 'account': $GLOBALS['member'] = 9; break;
+            case 'cookie': $_COOKIE['fixture'] = 'other'; break;
+            case 'approval': unset($_POST['approve_static']); break;
+            case 'tamper': $_POST['approval'] = str_repeat('a', 64); break;
+            case 'expired': $_POST['issued'] -= 301; break;
+            case 'csrf_token': $_POST['csrf_token'] = 'wrong'; break;
+            case 'selection': $_POST['selected_pages'] = 'site:news,:welcome'; break;
+            case 'upload': $_FILES['file'] = array(); break;
+            case 'source': file_put_contents($GLOBALS['first'], $GLOBALS['body'] . 'edited'); break;
+            case 'moved': rename($GLOBALS['second'], $GLOBALS['second'] . '.old'); break;
+        }
+        try {
+            refused(function () { static_export_submit(); });
+            ck(empty($GLOBALS['headers']) && current($GLOBALS['SITE_DB']->tokens)['usage_tally'] === 0, 'no archive or claim on refusal');
+        } finally {
+            if ($case === 'source') { file_put_contents($GLOBALS['first'], $GLOBALS['body']); }
+            if ($case === 'moved') { rename($GLOBALS['second'] . '.old', $GLOBALS['second']); }
+        }
+    });
+}
+foreach (array('<form></form>', '<script></script>', '<p onclick="x">text</p>', '<img src="/uploads/a.png" alt="">', '<a href="/private.htm">Private</a>', '<p>', '{CONTENT}', '<!-- private -->', '<?php', str_repeat('x', 65537)) as $i => $unsafe) {
+    tc('unsupported markup ' . $i, function () use ($unsafe) {
+        reset_fixture();
+        file_put_contents($GLOBALS['first'], $unsafe);
+        try {
+            refused(function () { prepare_approval(); });
+            ck(empty($GLOBALS['SITE_DB']->tokens), 'no approval');
+        } finally {
+            file_put_contents($GLOBALS['first'], $GLOBALS['body']);
+        }
+    });
+}
+tc('filesystem and scope', function () {
+    reset_fixture();
+    $dir = $GLOBALS['scratch'];
+    symlink($GLOBALS['second'], $dir . '/link.htm');
+    refused(function () { static_export_read('link.htm', 65536); });
+    symlink($dir . '/pages', $dir . '/alias');
+    refused(function () { static_export_read('alias/html_custom/EN/welcome.htm', 65536); });
+    refused(function () { static_export_archive(array('../x.php' => 'x')); });
+    refused(function () { static_export_snapshot(static_export_review_selection('site:news', $GLOBALS['asset'])); });
+    refused(function () { static_export_snapshot(static_export_review_selection(':welcome', '')); });
+    refused(function () { static_export_raster('invalid', 'png'); });
+});
+tc('UI approval and download', function () {
+    reset_fixture();
+    prepare_approval();
+    $_POST['static_action'] = 'verify';
+    $html = run_entry();
+    ck(strpos($html, 'approve_static') !== false && strpos($html, 'page-1.htm') !== false, 'confirmation only');
+    foreach (array('approval', 'issued') as $field) {
+        ck(preg_match('#name="' . $field . '" value="([^"]+)"#', $html, $m) === 1, 'confirmation field');
+        $_POST[$field] = $m[1];
+    }
+    $_POST['static_action'] = 'download';
+    $tar = run_entry();
+    ck(in_array('Content-Type: application/x-tar', $GLOBALS['headers'], true), 'tar response');
+    ck(strpos($tar, 'href="page-2.htm"') !== false && strpos($tar, 'src="image-1.png"') !== false, 'local links');
+    ck(strpos($tar, 'unwanted-metadata') === false && strpos($tar, 'mailer.php') === false, 'no metadata or mailer');
+    refused(function () { static_export_submit(); });
+    ck(get_member() === 7 && get_session_id() === 'private-session', 'identity unchanged');
+    file_put_contents($GLOBALS['scratch'] . '/verified.tar', $tar);
+});
 echo json_encode(array('php' => PHP_VERSION, 'assertions' => $GLOBALS['checks'], 'cases' => $GLOBALS['cases'], 'failures' => $GLOBALS['failures'],
-    'review_only' => true, 'generated_mailer_files' => array_values($GLOBALS['generated']),
-    'limits' => 'Synthetic runtime only. Legacy helper tests are isolated from the review screen. No CMS installation, public visibility, live export or delivery acceptance.'), JSON_PRETTY_PRINT) . "\n";
+    'confirmed_tar' => true, 'generated_mailer_files' => array(),
+    'limits' => 'Real Core TAR writer and owned files. Synthetic permission, route, CSRF, session, approval storage and response services. No live CMS or mail.'), JSON_PRETTY_PRINT) . "\n";
 exit(count($GLOBALS['failures']) ? 1 : 0);

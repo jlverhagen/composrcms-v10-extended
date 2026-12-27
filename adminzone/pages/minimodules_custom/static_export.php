@@ -15,16 +15,56 @@
 
 i_solemnly_declare(I_UNDERSTAND_SQL_INJECTION | I_UNDERSTAND_XSS | I_UNDERSTAND_PATH_INJECTION);
 
-// A visit, bookmarked export URL or resubmitted request must never start an export.
+// The menu and legacy stream/directory URLs never initiate an export.
 if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
     access_denied();
     return;
 }
 
+require_code('static_export');
+$GLOBALS['STATIC_CACHE_ENABLED'] = false;
+$approval = null;
+if (isset($_POST['static_action'])) {
+    try {
+        $approval = static_export_submit();
+    } catch (\Throwable $e) {
+        warn_exit('Export stopped. Check public access, supported content and selection limits. Review again if the approval expired or anything changed.');
+        return;
+    }
+    if (is_string($approval)) {
+        if (headers_sent()) {
+            warn_exit('Export stopped because output already started.');
+            return;
+        }
+        cms_ob_end_clean();
+        header('Content-Type: application/x-tar');
+        header('Content-Disposition: attachment; filename="static-export.tar"');
+        header('X-Content-Type-Options: nosniff');
+        header('Cache-Control: private, no-store');
+        header('Content-Length: ' . strval(strlen($approval)));
+        echo $approval;
+        exit;
+    }
+}
+
 $title = get_screen_title('Static export review', false);
 $title->evaluate_echo();
 
-echo '<p><strong>Review only.</strong> Export execution is disabled. No files will be created, downloaded or replaced.</p>';
+if ($approval !== null) {
+    echo '<h2>Confirm guest-visible files</h2><p>All listed items will be included. Approval expires in five minutes and can be used once.</p><ul>';
+    foreach ($approval['manifest'] as $file => $item) {
+        echo '<li><code>' . escape_html($item[0]) . '</code> to <code>' . escape_html($file) . '</code> (' . strval($item[3]) . ' bytes) SHA-256 <code>' . escape_html($item[4]) . '</code></li>';
+    }
+    echo '</ul><form method="post">';
+    static_export_fields($approval['selection'], 'download');
+    echo '<input type="hidden" name="issued" value="' . strval($approval['issued']) . '" />';
+    echo '<input type="hidden" name="approval" value="' . escape_html($approval['nonce']) . '" />';
+    echo '<p><label><input type="checkbox" name="approve_static" value="yes" required="required" /> I approve these exact files for public export.</label></p>';
+    echo '<button type="submit">Download approved TAR</button></form>';
+    return;
+}
+
+echo '<p><strong>Review only.</strong> Browsing this page does not export files. A download requires separate verification and approval.</p>';
 echo '<h2>Current site settings</h2>';
 echo '<p>These values are informational. Leave the site closed if it is closed. No change is required for this review.</p>';
 echo '<dl>';
@@ -41,13 +81,13 @@ foreach (array(
 }
 echo '<dt>URL scheme</dt><dd>' . escape_html(get_option('url_scheme')) . '</dd></dl>';
 
-require_code('static_export');
 $plan = static_export_review_selection(get_param_string('review_pages', ''), get_param_string('review_assets', ''));
 
 echo '<h2>Export scope</h2>';
 echo '<p>No pages or assets have been approved. Guest visibility has not been checked. No guest session or sitemap scan is started.</p>';
 echo '<p>Uploads, attachments, downloads, catalogue files, form handlers, rewrite rules and robots.txt are excluded. Existing exports and mailer files are left in place.</p>';
 
+echo '<p>Only simple HTML fragments in the site default language and their explicitly listed theme images are supported. Images become still PNGs. Dynamic pages and unlisted dependencies stop the export.</p>';
 echo '<form method="get">';
 echo '<input type="hidden" name="page" value="static_export" />';
 echo '<p>Enter public identifiers only. This review uses the address bar and does not save a plan. Use commas to separate entries.</p>';
@@ -70,4 +110,10 @@ if ($plan['error'] !== '') {
             echo '</ul>';
         }
     }
+}
+
+if (($plan['error'] === '') && !empty($plan['pages']) && (get_option('site_closed') === '0')) {
+    echo '<form method="post">';
+    static_export_fields($plan, 'verify');
+    echo '<button type="submit">Verify guest access and review files</button></form>';
 }

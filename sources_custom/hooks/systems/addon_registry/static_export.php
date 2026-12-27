@@ -86,7 +86,7 @@ class Hook_addon_registry_static_export
      */
     public function get_description()
     {
-        return 'Review site settings and exclusions before planning a static export. Super-administrators can inspect the plan in Tools. Export execution is disabled.';
+        return 'Super-administrators can review and confirm a TAR of selected guest-visible static HTML fragments and referenced theme images. No dynamic pages, directory writes or PHP mailer.';
     }
 
     /**
