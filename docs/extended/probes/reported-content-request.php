@@ -5,6 +5,11 @@ error_reporting(E_ALL);
 set_error_handler(function ($level, $message) { throw new ErrorException($message, 0, $level); });
 require dirname(__DIR__, 3) . '/site/pages/modules_custom/report_content.php';
 
+require dirname(__DIR__, 3) . '/sources/cns_topics.php';
+require dirname(__DIR__, 3) . '/sources/cns_forums.php';
+require dirname(__DIR__, 3) . '/sources/hooks/systems/content_meta_aware/news.php';
+require dirname(__DIR__, 3) . '/sources/hooks/systems/content_meta_aware/download.php';
+
 class RejectedReport extends RuntimeException {}
 class Tempcode
 {
@@ -15,26 +20,96 @@ class Tempcode
 class CaptureReport
 {
     public function forum_id_from_name($name) { return 7; }
-    public function query_select_value_if_there(...$args) { return null; }
+    public function get_guest_id() { return 1; }
+    public function query_select($table, $fields, $where, $extra = '', $limit = null)
+    {
+        global $fault, $reads;
+        $reads[] = $table;
+        if (($table === 'news' || $table === 'download_downloads') !== ($this === $GLOBALS['SITE_DB'])) throw new RuntimeException('Wrong connection');
+        switch ($table) {
+            case 'f_forums':
+                if ($where !== ($fault === 'numeric' ? array('id'=>7) : array('f_name'=>'reports')) || $limit !== 2) throw new RuntimeException('Forum selector');
+                if ($fault === 'missing') return array();
+                $row = array('id'=>$fault === 'stale' ? 8 : 7, 'f_parent_forum'=>$fault === 'root' ? null : 1, 'f_redirection'=>$fault === 'redirect' ? 'elsewhere' : '');
+                return $fault === 'ambiguous' ? array($row, $row) : array($row);
+            case 'group_category_access':
+            case 'member_category_access':
+                if ($where !== array('module_the_name'=>'forums','category_name'=>'7')) throw new RuntimeException('ACL selector');
+                if ($table === 'member_category_access') {
+                    if (!str_contains($extra, 'active_until IS NULL OR active_until>')) throw new RuntimeException('Grant lifetime');
+                    return $fault === 'personal' ? array(array('member_id'=>19)) : array();
+                }
+                return array(array('group_id'=>2), array('group_id'=>3));
+            case 'f_groups':
+                if ($where['id'] === 2) return array(array('g_is_super_admin'=>1));
+                if ($fault === 'orphan') return array();
+                return array(array('g_is_super_moderator'=>($fault === 'public' ? 0 : 1)));
+            case 'news':
+            case 'download_downloads':
+                if ($where !== array('id'=>5)) throw new RuntimeException('Target selector');
+                return $fault === 'deleted' ? array() : array(array($table === 'news' ? 'news_category' : 'category_id'=>$fault === 'nocat' ? null : 4, 'validated'=>$fault === 'hidden' ? 0 : 1));
+        }
+        throw new RuntimeException($table);
+    }
+    public function query_select_value_if_there($table, ...$args) {
+        if ($table === 'f_forums' && $args === array('f_allows_anonymous_posts', array('id'=>7))) return (int)$GLOBALS['allow'];
+        if ($table !== 'reported_content') throw new RuntimeException('Unexpected topic lookup');
+        $GLOBALS['reads'][] = 'duplicate';
+        return $GLOBALS['fault'] === 'duplicate' ? 1 : null;
+    }
     public function query_select_value(...$args) { return 1; }
     public function get_table_prefix() { return 'owned_'; }
     public function query_insert(...$args) { $GLOBALS['effects'][] = 'insert'; }
 }
+function get_member() { return is_guest() ? 1 : 14; }
+function get_zone_name() { return 'site'; }
+function get_module_zone($page) { return $GLOBALS['fault'] === 'nozone' ? null : 'site'; }
+function has_actual_page_access($member, $page, $zone) {
+    return $member === get_member() && $zone === 'site' && $GLOBALS['fault'] !== $page;
+}
+function has_privilege($member, $privilege) {
+    return $member === get_member() && $privilege === 'may_report_post' && $GLOBALS['fault'] !== 'privilege';
+}
+function has_category_access($member, $module, $id) {
+    if ($module === 'forums') {
+        if ($member !== 1 || $id !== '7') throw new RuntimeException('Guest check');
+        return $GLOBALS['fault'] === 'guestread';
+    }
+    return $member === get_member() && $module === ($GLOBALS['target'] === 'news' ? 'news' : 'downloads') && $id === '4' && $GLOBALS['fault'] !== 'category';
+}
+function cns_check_post($post) {
+    if ($GLOBALS['fault'] === 'revoked') $GLOBALS['allow'] = false;
+    if ($GLOBALS['fault'] === 'badpost') throw new RejectedReport('badpost');
+    if ($GLOBALS['fault'] === 'withdrawn') $GLOBALS['fault'] = 'hidden';
+    if ($GLOBALS['fault'] === 'changed') $GLOBALS['fault'] = 'public';
+}
 function require_code($name) {}
 function get_forum_type() { return 'cns'; }
-function get_option($name) { return $name === 'reported_times' ? '3' : 'reports'; }
+function get_option($name) { return $name === 'reported_times' ? '3' : ($GLOBALS['fault'] === 'numeric' ? '7' : 'reports'); }
 function get_session_id() { return 'owned'; }
 function cms_srv($key) { return $_SERVER[$key]; }
-function addon_installed($name) { return $name === 'captcha' && $GLOBALS['submit']; }
+function addon_installed($name) { return $name === 'captcha' ? $GLOBALS['submit'] : (in_array($name, array('news', 'downloads', 'cns_reported_posts'), true) && $GLOBALS['fault'] !== 'dependency'); }
 function enforce_captcha() { if (!$GLOBALS['captcha']) throw new RejectedReport('captcha'); }
-function content_get_details(...$args) { return array('Owned', null, array(), array(), $GLOBALS['link']); }
+function get_content_object($type) {
+    if ($GLOBALS['fault'] === 'nohook') return null;
+    if ($GLOBALS['fault'] === 'wrongdb') return new class extends Hook_content_meta_aware_news {
+        public function info($zone = null, $get_extended_data = false) { return array('connection'=>$GLOBALS['FORUM_DB']) + parent::info(); }
+    };
+    return $type === 'news' ? new Hook_content_meta_aware_news() : new Hook_content_meta_aware_download();
+}
+function content_get_details($type, $id) {
+    global $fault, $reads;
+    $reads[] = 'details';
+    $info = get_content_object($type)->info();
+    $row = array('id'=>$fault === 'wrongid' ? 6 : 5, 'validated'=>$fault === 'changedvalidation' ? 0 : 1, $info['category_field']=>$fault === 'moved' ? 8 : 4);
+    return array('Owned', null, $info, $row, $GLOBALS['link']);
+}
 function is_guest() { return $GLOBALS['guest']; }
-function cns_forum_allows_anonymous_posts($forum) { return $forum === 7 && $GLOBALS['allow']; }
-function cns_make_topic(...$args) { $GLOBALS['effects'][] = 'topic'; return 9; }
-function cns_make_post(...$args) { $GLOBALS['effects'][] = end($args); return 10; }
+function cns_make_topic(...$args) { if ($args[0] !== 7) throw new RuntimeException('Wrong forum'); $GLOBALS['effects'][] = 'topic'; return 9; }
+function cns_make_post(...$args) { if ($args[0] !== 9 || !$args[4] || $args[16] !== 7) throw new RuntimeException('Wrong topic'); $GLOBALS['effects'][] = end($args); return 10; }
 function decache($name) {}
 function get_param_string($name) { return post_param_string($name); }
-function post_param_string($name) { return array('content_type'=>'news', 'content_id'=>'5', 'post'=>'Owned')[$name]; }
+function post_param_string($name) { return array('content_type'=>$GLOBALS['target'], 'content_id'=>$GLOBALS['item'], 'post'=>'Owned')[$name]; }
 function post_param_integer($name, $default) { return $_POST[$name] ?? $default; }
 function warn_exit($reason) { throw new RejectedReport($reason); }
 function do_lang_tempcode($name, ...$args) { return $name; }
@@ -54,7 +129,12 @@ function do_template($name, $args) {
     return new Tempcode();
 }
 
-$SITE_DB = $FORUM_DB = $FORUM_DRIVER = new CaptureReport();
+$target = 'news';
+$item = '5';
+$fault = '';
+$reads = array();
+$SITE_DB = new CaptureReport();
+$FORUM_DB = $FORUM_DRIVER = new CaptureReport();
 $module = new Module_report_content();
 $canonical = 'https://owned.invalid/news/5';
 $cases = 0;
@@ -89,6 +169,44 @@ foreach (array(null, new Tempcode(), new Tempcode($canonical)) as $link) {
         if ($e->getMessage() !== 'MISSING_RESOURCE' || ($link && !$link->is_empty())) throw $e;
     }
     if ($form_link !== (($link && !$link->is_empty()) ? $canonical : null)) throw new RuntimeException('Form link mismatch');
+    $cases++;
+}
+$captcha = true;
+$_POST = array();
+foreach (array(false, true) as $guest)
+foreach (array('news', 'download') as $kind) {
+    foreach (array(false, true) as $submit) {
+        $_SERVER['REQUEST_METHOD'] = $submit ? 'POST' : 'GET';
+        foreach (array('', 'numeric', 'report_content', 'dependency', 'privilege', 'guestread', 'personal', 'public', 'orphan', 'root', 'redirect', 'missing', 'ambiguous', 'stale', 'nozone', 'nohook', 'category', 'deleted', 'nocat', 'hidden', 'wrongid', 'changedvalidation', 'moved', 'duplicate', 'other', 'alias', 'overflow', 'wrongdb', $kind === 'news' ? 'news' : 'downloads') as $case) {
+            $fault = $case;
+            $target = $case === 'other' ? 'post' : $kind;
+            $item = $case === 'alias' ? '05' : ($case === 'overflow' ? '999999999999999999999' : '5');
+            $effects = $reads = array();
+            $form_link = null;
+            $success = true;
+            try { $submit ? $module->actualiser() : $module->form(); }
+            catch (RejectedReport $e) { $success = false; }
+            if ($success !== in_array($case, array('', 'numeric'), true)
+                || $effects !== (($submit && $success) ? array('topic', false, 'insert') : array())
+                || $form_link !== ((!$submit && $success) ? $canonical : null)
+                || (!$success && $case !== 'duplicate' && in_array('duplicate', $reads))
+                || (!$success && !in_array($case, array('duplicate','wrongid','changedvalidation','moved')) && in_array('details', $reads))) {
+                throw new RuntimeException('Authorization mismatch ' . $kind . '/' . $case);
+            }
+            $cases++;
+        }
+    }
+}
+$target = 'news';
+$item = '5';
+$submit = true;
+$guest = false;
+$allow = true;
+foreach (array('changed','badpost','withdrawn','revoked') as $fault) {
+    $_POST = array('anonymous'=>1);
+    $effects = array();
+    try { $module->actualiser(); throw new RuntimeException('Unexpected write'); } catch (RejectedReport $e) {}
+    if ($effects) throw new RuntimeException('Early write');
     $cases++;
 }
 echo 'PASS ', PHP_VERSION, ' ', $cases, " report request cases\n";

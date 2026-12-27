@@ -131,20 +131,89 @@ class Module_report_content
         return new Tempcode();
     }
 
+    // The reporter needs the reporting privilege, not general posting or reading
+    // rights in the private destination. Never grant forum access here.
     protected function get_report_forum_id()
     {
+        if ((get_forum_type() != 'cns') || !isset($GLOBALS['FORUM_DB']) || !addon_installed('cns_reported_posts')) {
+            warn_exit(do_lang_tempcode('cns:NO_REPORTED_POST_FORUM'));
+        }
         require_code('cns_forums');
+        require_code('cns_topics');
+        if (!has_actual_page_access(get_member(), 'report_content', get_zone_name()) || !cns_may_report_post()) {
+            warn_exit(do_lang_tempcode('ACCESS_DENIED'));
+        }
 
-        if ((get_forum_type() != 'cns') || (!isset($GLOBALS['FORUM_DB']))) {
+        $db = $GLOBALS['FORUM_DB'];
+        $name = get_option('reported_posts_forum');
+        if (!is_string($name) || (trim($name) === '') || (is_numeric($name) && ((string)(int)$name !== $name))) {
+            warn_exit(do_lang_tempcode('cns:NO_REPORTED_POST_FORUM'));
+        }
+        // The driver accepts unverified numeric IDs and returns the first name match.
+        $where = is_numeric($name) ? array('id' => (int)$name) : array('f_name' => $name);
+        $rows = $db->query_select('f_forums', array('id', 'f_redirection', 'f_parent_forum'), $where, '', 2);
+        if ((count($rows) !== 1) || !isset($rows[0]['f_parent_forum']) || (($rows[0]['f_redirection'] ?? null) !== '')
+            || ($rows[0]['id'] !== $GLOBALS['FORUM_DRIVER']->forum_id_from_name($name))) {
             warn_exit(do_lang_tempcode('cns:NO_REPORTED_POST_FORUM'));
         }
 
-        $forum_id = $GLOBALS['FORUM_DRIVER']->forum_id_from_name(get_option('reported_posts_forum'));
-        if (is_null($forum_id)) {
+        $forum_id = $rows[0]['id'];
+        $access = array('module_the_name' => 'forums', 'category_name' => strval($forum_id));
+        if (has_category_access($GLOBALS['FORUM_DRIVER']->get_guest_id(), 'forums', strval($forum_id))
+            || $db->query_select('member_category_access', array('member_id'), $access, ' AND (active_until IS NULL OR active_until>' . strval(time()) . ')', 1)) {
             warn_exit(do_lang_tempcode('cns:NO_REPORTED_POST_FORUM'));
+        }
+        // Inspect all grants, including groups unrelated to the current reporter.
+        foreach ($db->query_select('group_category_access', array('group_id'), $access) as $grant) {
+            $groups = $db->query_select('f_groups', array('g_is_super_admin', 'g_is_super_moderator'), array('id' => $grant['group_id']), '', 1);
+            if ((($groups[0]['g_is_super_admin'] ?? null) !== 1) && (($groups[0]['g_is_super_moderator'] ?? null) !== 1)) {
+                warn_exit(do_lang_tempcode('cns:NO_REPORTED_POST_FORUM'));
+            }
         }
 
         return $forum_id;
+    }
+
+    // Explicit contracts for the two documented integrations. A generic
+    // metadata hook alone cannot prove visibility of private or composite items.
+    protected function get_report_target($type, $id)
+    {
+        $contracts = array(
+            'news' => array('news', 'news', 'news_category', '_SEARCH:news:view:_WILD'),
+            'download' => array('downloads', 'download_downloads', 'category_id', '_SEARCH:downloads:entry:_WILD'),
+        );
+        if (!isset($contracts[$type]) || ((string)(int)$id !== $id) || ((int)$id < 1)) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
+        list($page, $table, $category, $pattern) = $contracts[$type];
+        $zone = get_module_zone($page, 'modules', null, 'php', false);
+        if (!addon_installed($page) || is_null($zone) || !has_actual_page_access(get_member(), $page, $zone)) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
+        $hook = get_content_object($type);
+        $info = is_object($hook) ? $hook->info() : null;
+        if ((($info['connection'] ?? null) !== $GLOBALS['SITE_DB']) || (($info['table'] ?? null) !== $table)
+            || (($info['id_field'] ?? null) !== 'id') || (($info['id_field_numeric'] ?? null) !== true)
+            || (($info['category_field'] ?? null) !== $category) || (($info['category_type'] ?? null) !== $page)
+            || (($info['validated_field'] ?? null) !== 'validated') || (($info['view_page_link_pattern'] ?? null) !== $pattern)) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
+
+        // Read eligibility directly before resolving titles, authors or duplicates.
+        $rows = $GLOBALS['SITE_DB']->query_select($table, array($category, 'validated'), array('id' => (int)$id), '', 1);
+        $cat = $rows[0][$category] ?? null;
+        if (!is_int($cat) || ($cat < 0) || (($rows[0]['validated'] ?? null) !== 1)
+            || !has_category_access(get_member(), $page, strval($cat))) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
+
+        $details = content_get_details($type, $id);
+        list(, , $metadata, $row, $url) = $details;
+        if (($metadata !== $info) || (($row['id'] ?? null) !== (int)$id) || (($row[$category] ?? null) !== $cat)
+            || (($row['validated'] ?? null) !== 1) || is_null($url) || $url->is_empty()) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
+        return $details;
     }
 
     public function form()
@@ -158,6 +227,7 @@ class Module_report_content
 
         require_code('content');
 
+        list($content_title, $poster_id, $cma_info, , $content_url) = $this->get_report_target($content_type, $content_id);
         if (!is_null($GLOBALS['SITE_DB']->query_select_value_if_there('reported_content', 'r_counts', array(
             'r_session_id' => get_session_id(),
             'r_content_type' => $content_type,
@@ -167,10 +237,6 @@ class Module_report_content
             warn_exit(do_lang_tempcode('ALREADY_REPORTED_CONTENT'));
         }
 
-        list($content_title, $poster_id, $cma_info, , $content_url) = content_get_details($content_type, $content_id);
-        if (is_null($cma_info) || is_null($content_url) || $content_url->is_empty()) {
-            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
-        }
         if ($content_title == '') {
             $content_title = $content_type . ' #' . $content_id;
         }
@@ -249,6 +315,7 @@ class Module_report_content
         $content_type = post_param_string('content_type'); // Equates to a content_meta_aware hook
         $content_id = post_param_string('content_id');
 
+        list($content_title, $poster_id, $cma_info, , $content_url) = $this->get_report_target($content_type, $content_id);
         if (!is_null($GLOBALS['SITE_DB']->query_select_value_if_there('reported_content', 'r_counts', array(
             'r_session_id' => get_session_id(),
             'r_content_type' => $content_type,
@@ -257,32 +324,29 @@ class Module_report_content
         ) {
             warn_exit(do_lang_tempcode('ALREADY_REPORTED_CONTENT'));
         }
-        list($content_title, , $cma_info, , $content_url) = content_get_details($content_type, $content_id);
-        if (is_null($cma_info) || is_null($content_url) || $content_url->is_empty()) {
-            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
-        }
 
-        // Create reported post...
-        // See if post already reported...
         $post = post_param_string('post');
         $anonymous = post_param_integer('anonymous', 0);
         if (($anonymous !== 0) && (($anonymous !== 1) || is_guest() || !cns_forum_allows_anonymous_posts($forum_id))) {
             warn_exit(do_lang_tempcode('ACCESS_DENIED'));
         }
-        $topic_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_topics t LEFT JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_posts p ON p.id=t.t_cache_first_post_id', 't.id', array('p.p_title' => $content_title, 't.t_forum_id' => $forum_id));
         require_code('cns_topics_action');
         require_code('cns_topics_action2');
         require_code('cns_posts_action');
         require_code('cns_posts_action2');
-        if (!is_null($topic_id)) {
-            // Already a topic
-            $new_topic = false;
-        } else { // New topic
-            $topic_id = cns_make_topic($forum_id, '', '', 1, 1, 0, 0, 0, null, null, false);
-            $new_topic = true;
+        // This is a mediated report, never a general-purpose reply. Do not
+        // attach private text to a pre-existing topic selected by its title.
+        cns_check_post($post);
+        if ($forum_id !== $this->get_report_forum_id()) {
+            warn_exit(do_lang_tempcode('cns:NO_REPORTED_POST_FORUM'));
         }
+        if (($anonymous === 1) && !cns_forum_allows_anonymous_posts($forum_id)) {
+            warn_exit(do_lang_tempcode('ACCESS_DENIED'));
+        }
+        $this->get_report_target($content_type, $content_id);
+        $topic_id = cns_make_topic($forum_id, '', '', 1, 1, 0, 0, 0, null, null, false);
         $topic_title = do_lang('REPORTED_CONTENT_TITLE', $content_title);
-        $post_id = cns_make_post($topic_id, $content_title, $post, 0, $new_topic, 1, 0, null, null, null, null, null, null, null, false, true, $forum_id, true, $topic_title, 0, null, $anonymous == 1);
+        $post_id = cns_make_post($topic_id, $content_title, $post, 0, true, 1, 0, null, null, null, null, null, null, null, false, true, $forum_id, true, $topic_title, 0, null, $anonymous == 1);
 
         decache('main_staff_checklist');
 
@@ -303,7 +367,7 @@ class Module_report_content
         if ($count >= intval(get_option('reported_times'))) {
             // Mark as unvalidated
             if ((!is_null($cma_info['validated_field'])) && (strpos($cma_info['table'], '(') === false)) {
-                $db = $GLOBALS[((substr($cma_info['table'], 0, 2) == 'f_') && (get_forum_type() == 'cns')) ? 'FORUM_DB' : 'SITE_DB'];
+                $db = $cma_info['connection'];
                 $db->query_update($cma_info['table'], array($cma_info['validated_field'] => 0), get_content_where_for_str_id($content_id, $cma_info));
             }
 
