@@ -168,6 +168,38 @@ function referral_claim_event($scheme_name, $referee, $trigger, $event_id, $sing
     return ($winner === $owner) ? ($key + array('r_owner' => $owner)) : null;
 }
 
+// Level zero records the adjusted balance before the first tracked change.
+// Treat existing levels conservatively without manufacturing historical awards.
+// A positive level is reserved before notifications or custom hooks run. Its
+// event receipt remains unfinished if delivery stops part-way through.
+function referral_reserve_level($scheme, $referrer, $level, $initial, $event)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $key = array('l_scheme' => strval($scheme), 'l_referrer' => intval($referrer), 'l_level' => intval($level));
+    $rows = $db->query_select('referral_levels', array('l_initial'), $key, '', 1);
+    if ($rows) {
+        return ($level === 0) ? intval($rows[0]['l_initial']) : false;
+    }
+    $owner = bin2hex(random_bytes(16));
+    $db->query_insert('referral_levels', $key + array(
+        'l_initial' => max(0, intval($initial)), 'l_event' => $event,
+        'l_owner' => $owner, 'l_time' => time(),
+    ), false, true);
+    $rows = $db->query_select('referral_levels', array('l_owner', 'l_initial'), $key, '', 1);
+    if (!$rows) {
+        throw new RuntimeException('Could not reserve referral reward level');
+    }
+    return ($level === 0) ? intval($rows[0]['l_initial']) : ($rows[0]['l_owner'] === $owner);
+}
+
+function referral_initial_level($scheme, $referrer, $balance)
+{
+    if (!$GLOBALS['SITE_DB']->table_exists('referral_levels')) {
+        return null; // Do not dispatch an unprotected threshold during upgrade.
+    }
+    return referral_reserve_level($scheme, $referrer, 0, $balance, '');
+}
+
 function _assign_referral_awards(
     $trigger,
 
@@ -204,7 +236,9 @@ function _assign_referral_awards(
         return false;
     }
 
+    $repeat_level = false;
     if ($qualified_trigger) { // Valid referral
+        $initial = referral_initial_level($scheme_name, $referrer, $num_total_qualified_by_referrer);
         $credit = $GLOBALS['SITE_DB']->query_insert('referees_qualified_for', array(
             'q_referee' => $referee,
             'q_referrer' => $referrer,
@@ -224,7 +258,9 @@ function _assign_referral_awards(
         // Tell staff (referrer just completed a level)
         if (array_key_exists('level_' . strval($num_total_qualified_by_referrer), $scheme)) {
             $level_description = $scheme['level_' . strval($num_total_qualified_by_referrer)];
-            if (($referrer_is_qualified) || ($notify_staff_if_non_qualified)) {
+            $repeat_level = ($initial === null) || ($num_total_qualified_by_referrer <= $initial)
+                || !referral_reserve_level($scheme_name, $referrer, $num_total_qualified_by_referrer, $initial, $claim['r_key']);
+            if (!$repeat_level && ($referrer_is_qualified || $notify_staff_if_non_qualified)) {
                 $subject_lang_string = $referrer_is_qualified ? 'MAIL_REFERRALS__QUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_AWARD_SUBJECT' : 'MAIL_REFERRALS__NONQUALIFIEDREFERRER_QUALIFIEDREFERRAL__TOSTAFF_AWARD_SUBJECT';
                 if (do_lang($subject_lang_string . '__' . $scheme_name, null, null, null, null, false) !== null) {
                     $subject_lang_string .= '__' . $scheme_name;
@@ -440,7 +476,9 @@ function _assign_referral_awards(
     }
 
     // Run any actioning code defined in hooks
-    $hooks = find_all_hooks('systems', 'referrals');
+    // The legacy hook can grant a reward based on count alone. A second
+    // crossing must not reach it. Other events retain their normal callbacks.
+    $hooks = $repeat_level ? array() : find_all_hooks('systems', 'referrals');
     foreach (array_keys($hooks) as $hook) {
         require_code('hooks/systems/referrals/' . $hook);
         $ob = object_factory('Hook_referrals_' . $hook, true);
@@ -974,6 +1012,10 @@ function referral_approve_payment($credit, $token, $reason)
         return false;
     }
     $p = $review['p'];
+    list($balance) = get_referral_scheme_stats_for($p['p_referrer'], $p['p_scheme']);
+    if (referral_initial_level($p['p_scheme'], $p['p_referrer'], $balance) === null) {
+        return false;
+    }
     $key = array('a_credit' => $credit, 'a_seq' => $review['seq']);
     $owner = bin2hex(random_bytes(16));
     $db = $GLOBALS['SITE_DB'];
