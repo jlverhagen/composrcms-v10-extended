@@ -151,6 +151,19 @@ foreach (array(array('probe'), array('probe', '5'), array('probe', '5', '8')) as
     ck(strpos($db->queries[0][3], 'id>=' . $id) !== false, 'sample CLI start');
     ck((count($args) === 3) === (strpos($db->queries[0][3], 'id<8') !== false), 'sample CLI end');
 }); }
+tc('legacy provider direct and encoded proxy inventory', function () {
+    reset_fixture();
+    $direct = 'https://s1.photobucket.com/album/a.png';
+    $proxy = find_script('external_url_proxy') . '?url=' . urlencode($direct);
+    $other = 'http://example.com/photobucket.com/a.png';
+    $GLOBALS['FORUM_DB']->rows = array(row_data(image($direct) . image($proxy) . image($other) . image('http://notphotobucket.com/a.png')));
+    $old = $_SERVER['argv'];
+    $_SERVER['argv'] = array('sample');
+    ob_start();
+    try { ck(grab_photobucket_content() === array('rows'=>1, 'candidates'=>2), 'only exact host and proxy'); }
+    finally { ob_end_clean(); $_SERVER['argv'] = $old; }
+    assert_plan_untouched();
+});
 function assert_plan_untouched() {
     ck($GLOBALS['http'] === array(), 'no HEAD or GET');
     ck($GLOBALS['permissions'] === array() && $GLOBALS['sync'] === array(), 'no permission or sync');

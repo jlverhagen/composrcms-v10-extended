@@ -16,11 +16,13 @@
 // Inventory legacy references only. This does not establish provider availability.
 function grab_photobucket_content()
 {
+    $host = '(?:[a-z0-9-]+\.)*photobucket\.com';
+    $proxy = preg_quote(find_script('external_url_proxy') . '?url=', '#');
     $opts = array(
         'local_save_path' => 'uploads/pbextract',
         'url_patterns' => array(
-            '^' . preg_quote('http://', '#') . '.*' . preg_quote('photobucket.com/', '#') . '.*$',
-            '^' . preg_quote(find_script('external_url_proxy') . '?url=', '#') . preg_quote(urlencode('http://'), '#') . '.*' . preg_quote(urlencode('photobucket.com/'), '#') . '.*$',
+            '(?i)\Ahttps?://' . $host . '/[^\s]*\z',
+            '(?i)\A' . $proxy . 'https?%3A%2F%2F' . $host . '%2F[^&\s]*\z',
         ),
         'testing_mode' => true,
         'start_from_id' => db_get_first_id(),
@@ -167,7 +169,6 @@ class RemoteContentGrabber
                 }
                 $start_from_id = $id + 1;
             }
-
         } while (count($rows) > 0);
 
         if ($opts['testing_mode']) {
