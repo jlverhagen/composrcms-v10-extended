@@ -17,9 +17,9 @@ $grabber = new RemoteContentGrabber(array(
 $summary = $grabber->run();
 ```
 
-The helper scans ascending unique nonnegative IDs in pages of 100. Start is inclusive and end exclusive. Use simple identifiers, a raw text column and equality predicates. Numeric strings for IDs must be canonical and fit PHP integers. Supply integer values for begin_num and end_num. Translated field IDs, joins, expressions and composite IDs are outside the contract. Confirm the physical schema first, especially for f_posts.p_post on multilingual sites.
+The helper scans ascending unique nonnegative IDs in pages of 100. Start is inclusive and end exclusive. Use simple identifiers, a raw text column and equality predicates. Numeric strings for IDs must be canonical and fit PHP integers. Supply integer values for begin_num and end_num. Translated field IDs, joins, expressions and composite IDs are outside the contract. The default f_posts.p_post selection supports inventory only. Numeric translation IDs are not resolved.
 
-The log identifies matching rows and counts. The return array has rows and candidates, deduplicated by exact matched string within each row. No raw source URLs appear in inventory messages. Counts describe existing pattern matches, including any partial matches from custom expressions. They do not predict successful downloads. No modifier, extractor, HEAD, GET, destination lookup, directory creation, file operation, permission change, sync or update is needed. Independent CMS bootstrap, query hooks, adapter logging and caller-supplied output handlers remain outside the helper's control.
+The log identifies matching rows and counts. The return array has rows and candidates, deduplicated by exact matched string within each row. No raw source URLs appear in inventory messages. Counts describe existing pattern matches, requiring complete source matches. They do not predict successful downloads. No modifier, extractor, HEAD, GET, destination lookup, directory creation, file operation, permission change, sync or update is needed. Independent CMS bootstrap, query hooks, adapter logging and caller-supplied output handlers remain outside the helper's control.
 
 Repeat the same range after interruption, or resume at a known row. There is no saved cursor or snapshot. Concurrent edits can change subsequent inventories. The provider sample recognizes direct HTTP(S) references and single URL-encoded local proxy references for photobucket.com and subdomains. It makes no claim of current provider availability.
 
@@ -45,10 +45,27 @@ Use a dedicated operator-controlled non-executable uploads subtree on a local fi
 
 Known occupied names are skipped before transfer when the leaf is known. Header-derived names require the GET first. Even identical existing files are never adopted, repaired or replaced. The helper creates a random exclusive sibling, checks the write length, flushes, syncs and verifies its digest, then links without replacement and verifies the destination before mapping it. Normal and exception exits remove only the owned staging name. Failed publication may leave empty directories. A process kill or power failure can leave a staging file or a complete unreferenced image. Preserve these for review. No directory durability or cross-resource transaction is implied.
 
+## Image source and database contract
+
+Both inventory and live mode require a match against the complete source. The scanner recognizes Comcode img bodies and quoted HTML img src attributes. For HTML it decodes named and numeric entities once before matching and deduplication. Comcode uses the literal trimmed URL. Reverse-order edits use the original byte lengths. HTML replacements escape the local URL once, and Comcode replacements keep it literal. The configured local base must already be URL encoded where necessary. Generated path components use a restricted character set.
+
+Plain text, other attributes, comments, code and preformatted blocks are preserved. Ambiguous duplicate or unquoted src attributes are skipped. This is a conservative scanner for the tested markup subset. It cannot guarantee browser-equivalent parsing of malformed, escaped or arbitrarily nested mixed markup. Inventory counts matching existing references even when a live download would be skipped. Live replay skips the site's uploads subtree and refuses occupied destinations. Failed URLs may be retried. Header-derived names may require another GET.
+
+Live use is restricted to independent raw text fields on MySQL-compatible installations using Core's MySQL or MySQLi adapter. Configure a dedicated table instead of using the default post inventory. The helper checks physical column metadata, an integer single-column primary key, filter names and TEXT-family capacity. It rejects f_posts, translate, numeric translation references, fields with a detected parsed companion and generated columns. The developer must still verify that the table is independent of translations, caches, hooks and other derived data. Use a stable schema, matching connection and storage encodings, and a writer-consistent connection.
+
+The final conditional UPDATE includes the selected ID, original filters and the original content in hexadecimal, so case-only changes and trailing spaces matter even under a case-insensitive collation. Only one affected row counts as success. Zero means a conflict or no change. An unknown count stops the run. This guards the observed content and eligibility at update time. It does not identify a deleted and recreated row with identical values or an intervening edit that was reverted. A revision predicate can be included in the filter when available.
+
+## Private rewrite evidence, December 27, 2026
+
+Tested d202a7ad on PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14. Each passed 351 isolated assertions, 120 transfer checks and 53 rewrite checks. Each private server run counted 68 transfer and 11 rewrite GETs. The separate plan probe preserved 106 rows across two scans per runtime.
+
+The optional GRAB200_SOCKET environment variable enables remote-grabber-rewrite.php from the TLS runner. Use only a new socket-only disposable MariaDB instance with a test.pid beside the socket, root socket authentication and an empty grab200 database. It creates synthetic MyISAM tables. Destroy the disposable instance after testing. The probe uses Core's DatabaseConnector SQL builders and a narrow mysqli execution adapter. It does not load the complete CMS runtime.
+
+A second connection changed case, trailing whitespace, eligibility, row existence and content before the guarded update. A second worker also completed a competing rewrite between the first worker's read and write. All winning values survived. Tests covered mixed encoded and literal references, same-name collisions, retained conflict files, oversize refusal and replay on reused and fresh helpers.
+
 ## Remaining acceptance
 
-- Review mixed Comcode and HTML, entities, encoding, quotes and opaque contexts. Live replacements now use matched byte offsets for complete sources in the two legacy contexts. This is still a regex scanner.
-- Verify schema, key uniqueness, translation ownership and cache consequences. Guard updates with the original bytes and filters, check affected rows and preserve concurrent edits. MyISAM cannot roll back filesystem and SQL changes together. Require a durable private journal of original bytes, staged file identity, verified publication and row outcome before enabling a migration workflow. Test interruption at each boundary, competing workers, missing journal data and conditional restoration. Keep ambiguous files for review. No engine changes are required.
+- Design a durable private journal for interrupted publication, conditional rollback and review of unreferenced files. MyISAM cannot atomically commit both SQL and filesystem changes.
 - The legacy installed observer and collector assume earlier HEAD, rewrite and trust behavior. Replace those expectations before a new private installed run. The historical W15 reports and #201 describe earlier builds.
 
 ## Private transfer evidence, December 27, 2026
