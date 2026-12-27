@@ -33,20 +33,32 @@ class DatabaseFixture {
     public function query_insert($table, $map, ...$args) { $this->calls[] = array('insert', $table, $map); $this->rows[$table][] = $map; return 77; }
     public function query_update($table, $map, $where, ...$args) { $this->calls[] = array('update', $table, $map, $where); }
     public function query_delete($table, $where, ...$args) { $this->calls[] = array('delete', $table, $where); }
-    public function query_select($table, $fields, $where = null, ...$args) { $this->calls[] = array('select', $table, $fields, $where); 
+    public function query_select($table, $fields, $where = null, ...$args)
+    {
+        $this->calls[] = array('select', $table, $fields, $where);
         if ($table === 'f_invites') { return $this->invites; }
         if (isset($this->rows[$table])) {
             return array_values(array_filter($this->rows[$table], function ($row) use ($where) {
                 return !$where || !array_diff_assoc($where, $row);
             }));
-        } if ($table === 'referees_qualified_for') { return $this->qualifications; } return array(); }
+        }
+        if ($table === 'referees_qualified_for') { return $this->qualifications; }
+        return array();
+    }
     public function query_select_value($table, $field, $where = null, ...$args) { $this->calls[] = array('value', $table, $field, $where); return $field === 'COUNT(*)' ? $this->qualified_count : 42; }
-    public function query_select_value_if_there($table, $field, $where = null, ...$args) { $this->calls[] = array('optional', $table, $field, $where); 
+    public function query_select_value_if_there($table, $field, $where = null, ...$args)
+    {
+        $this->calls[] = array('optional', $table, $field, $where);
         if ($table === 'referral_events') {
             $rows = $this->query_select($table, array($field), $where);
             return $rows[0][$field] ?? null;
         }
-        if ($table === 'f_invites') { return $this->inviter; } if ($table === 'f_members') { return 42; } if ($table === 'referrer_override') { return $field === 'o_is_qualified' ? $this->override : $this->difference; } if ($table === 'referees_qualified_for') { return $this->existing; } return null; }
+        if ($table === 'f_invites') { return $this->inviter; }
+        if ($table === 'f_members') { return 42; }
+        if ($table === 'referrer_override') { return $field === 'o_is_qualified' ? $this->override : $this->difference; }
+        if ($table === 'referees_qualified_for') { return $this->existing; }
+        return null;
+    }
     public function query_value_if_there($sql) { $this->calls[] = array('sql_value', $sql); return $this->sql_result; }
     public function query($sql, ...$args) { $this->calls[] = array('sql', $sql, $args); return $this->report; }
 }
