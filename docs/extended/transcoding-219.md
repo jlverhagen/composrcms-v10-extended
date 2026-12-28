@@ -1,8 +1,8 @@
 # Core #219 - replacement job identity checkpoint
 
-Base Core 65320e71908434269700b7378943bf16f4688108. The December 3 [exclusion decision](php-w15-transcoder-exclusion-2026-12-03.json) remains in effect. No change to existing CMS runtime code, installation data, exports, worker configuration or Hub publication policy. Keep #219 open.
+Base Core 65320e71908434269700b7378943bf16f4688108. The December 3 [exclusion decision](php-w15-transcoder-exclusion-2026-12-03.json) remains in effect. The native integration below changes runtime code only on the development branch. No deployment, scheduler, schema or Hub publication change. Keep #219 open.
 
-## Current contracts
+## Baseline contracts
 
 - The primary key of video_transcoding in install.sql is t_id. The local record ID can be null. Lookup by source URL alone cannot distinguish media records sharing that URL.
 - sources/galleries2.php supplies videos.id, url, video_width and video_height. sources/attachments2.php and sources/comcode_renderer.php supply attachments.id, a_url and a_original_filename.
@@ -22,7 +22,7 @@ Prefer an opt-in local worker under a separate service identity if deployments c
 
 ## Local worker checkpoint
 
-The approved direction is an opt-in local worker. The [CLI prototype](tools/local-video-worker.php) consumes an explicitly provisioned job on a single host. It has no public receiver, automated polling, cron registration or inline CMS execution. It has no database write operations. The previous provider paths and excluded addon are unchanged. Keep the worker and its private store outside the served site. This is a development candidate for disposable use.
+The approved direction is an opt-in local worker. The [CLI prototype](tools/local-video-worker.php) consumes an explicitly provisioned job on a single host. It has no public receiver, automated polling, cron registration or inline CMS execution. It has no database write operations. The excluded addon remains excluded. See the opt-in routing below. Keep the worker and its private store outside the served site. This is a development candidate for disposable use.
 
 ### Operator contract
 
@@ -45,7 +45,7 @@ Set COMPOSR_219_HOME to an absolute canonical directory owned by the service acc
 }
 ```
 
-Only an explicit boolean true enables processing. A future trusted producer must create a fresh video_transcoding record with t_id equal to extended219_ followed by 32 random lowercase hex digits. Set t_output_filename to the key plus .mp4, t_error to the empty string, t_local_id_field to id, and t_local_id and t_url to the exact current media identity. For videos set t_url_field to url, t_width_field to video_width, t_height_field to video_height and t_orig_filename_field to the empty string. For attachments use a_url, a_original_filename and empty dimension fields. No legacy row migration. Keep the producer's expected SHA-256 independent of the queue record. A database row by itself does not start a job.
+Only an explicit boolean true enables processing. The native producer creates a video_transcoding record with t_id equal to extended219_ followed by 32 lowercase hex digits derived from the media revision and source hash. Set t_output_filename to the key plus .mp4, t_error to the empty string, t_local_id_field to id, and t_local_id and t_url to the exact current media identity. For videos set t_url_field to url, t_width_field to video_width, t_height_field to video_height and t_orig_filename_field to the empty string. For attachments use a_url, a_original_filename and empty dimension fields. No legacy row migration. Keep the producer's expected SHA-256 independent of the queue record. A database row by itself does not start a job.
 
 Commands below show the interface, using the script path from a private checkout. KEY, ID and hashes are supplied by the trusted operator. Use attachments instead of videos for an attachment.
 
@@ -56,7 +56,7 @@ php "$WORKER" status "$KEY"
 php "$WORKER" ack "$KEY" "$RECEIVED_SHA256"
 ```
 
-Prepare checks the fixed mapping and current source and publishes a synced private snapshot. Run accepts one job at a time under a non-blocking store lock. Status reports the journal only. Ready means the local result exists under KEY/result.mp4. After independently reading and verifying the output, the operator can acknowledge its digest. Acknowledgment records a local receipt only. No CMS media URL, queue row, existing thumbnail or original is replaced or deleted.
+Prepare checks the fixed mapping and current source and publishes a synced private snapshot. Run accepts one job at a time under a non-blocking store lock. Status reports the journal only. Ready means the local result exists under KEY/result.mp4. After independently reading and verifying the output, the operator can acknowledge its digest. Acknowledgment records a local receipt only. The worker itself never writes to CMS storage. For native delivery always export first and acknowledge only after the CMS receipt.
 
 ### Processing and recovery
 
@@ -64,7 +64,7 @@ Prepare checks the fixed mapping and current source and publishes a synced priva
 - Every inspection and encode runs separately in Bubblewrap with isolated namespaces, no external network, dropped capabilities, a read-only root, system libraries and the encoder. Only inherited media descriptors are used by FFmpeg with protocol whitelist fd. No site, job-store or database socket mount. Per subprocess limits include 90 CPU seconds, 120 seconds wall time, 1.5 GiB address space and 64 open descriptors.
 - Full decoded frame reports must agree on dimensions, video frame count and selected stream presence, with per-stream duration differences at most 125 ms. The source, snapshot and job are checked again before readiness. Retain all failed inputs. Review format failures rather than adjusting the original.
 - Rerun the same key after interruption. A stopped encoding uses a fresh attempt directory. Three attempts maximum, including interrupted attempts. A verified stage is checked before creating a no-replace hard link. Interruption after linking reconciles that same inode without re-encoding. Treat both links as immutable. A ready or acknowledged run verifies the output again. Retry with the same receipt is idempotent. A mismatched row, source, stage or result requires review. Never delete a conflicting path to force progress.
-- No automatic cleanup. Back up the store before manual reconciliation, including interrupted preparing directories, journal fragments, reports and stages. There is no distributed transaction with other writers. A future CMS delivery step must recheck the binding and source before a conditional update. Acknowledgment alone grants no retention or deletion authority.
+- No automatic cleanup. Back up the store before manual reconciliation, including interrupted preparing directories, journal fragments, reports and stages. There is no distributed transaction with other writers. The CMS delivery step below rechecks the binding and source before a conditional update. Acknowledgment alone grants no retention or deletion authority.
 
 ### Private acceptance
 
@@ -73,3 +73,29 @@ Tested commit 95f0cb80bc1f466e4fb98cb7e9f5722c5a4d1a8d using the [integration ma
 Each PHP runtime (8.2.37, 8.3.38, 8.4.29, 8.5.14) passed 52 pure binding cases and a separate matrix of 70 CLI invocations. The PHP 8.5 installation lacked ext-posix and exercised the Linux UID fallback. The fixture used two-second 320 by 240 test patterns at 15 fps. MOV and MP4 included synthetic mono audio and the WebM attachment was silent. Independent decode checked H.264, AAC when present, dimensions, frame count, audio sample count and first/last frame luma differences. The private test copy exited during encoding, before linking and after linking. The matrix also checked busy workers, missing opt-in, repeated prepare/run/ack, altered files and records, conflicting output, corrupt input, bounded retry and original preservation.
 
 Reproduce only in a dedicated worker219.* disposable directory containing a core checkout, an allow-private-matrix marker, php82 through php85 CLI links, a private spool and site, synthetic sample.mov, sample.mp4 and silent.webm, and the isolated private219 database and socket checked by the probe. Run the matrix once per version using the disposable Python environment with PyAV. The fixture writes synthetic data and deliberately damages its own private copies. Never point it at an installed site. These tests do not establish power-loss recovery, installed CMS submission, automatic delivery, concurrent external edits or production-scale codec quality.
+
+
+## Native submission and delivery
+
+This is an opt-in single-host development path for a disposable CMS with Galleries installed. Leave local_video_jobs unset by default. To exercise it set `$SITE_INFO['local_video_jobs'] = '1';` and set `$SITE_INFO['local_video_stage']` to a canonical private directory outside the site, mode 0700, owned by the CMS operator, on the same filesystem as both upload directories. Use one stage per site. Keep the CLI scripts outside web access. Use separate CMS and read-only worker accounts with a trusted local supervisor. The pipe and operator-supplied SHA-256 are trusted inputs. There is no remote endpoint or independent authentication of a sender.
+
+With this switch, eligible gallery saves and native attachment transcoding requests submit local jobs. There is no legacy fallback for unsupported requests in this mode. The normal CMS save remains responsible for permissions. Submission hashes the file synchronously and logs skipped records. Only simple local MOV, MP4 and WebM names directly in the corresponding upload folder qualify, up to 128 MiB. Generated names are excluded. Legacy callbacks ignore the new key prefix. No existing job is converted.
+
+The [CMS CLI](tools/local-video-cms.php) boots the site at COMPOSR_219_SITE. Use the following sequence under the appropriate service identities. CMS and WORKER stand for the respective PHP CLI invocations. Pass the actual values returned at each step.
+
+1. Run `CMS submit KIND ID` for videos or attachments. This also looks up the identical queued revision or repairs a missing queue insert. Record key and source digest.
+2. Run `WORKER prepare KEY KIND ID SOURCE_SHA256`, then `WORKER run KEY`. Obtain OUTPUT_SHA256 from the ready result.
+3. Pipe `WORKER export KEY OUTPUT_SHA256` directly into `CMS deliver KEY OUTPUT_SHA256`. Check both exit codes and require the matching delivered receipt. The stream contains a manifest line followed by binary MP4, capped at 256 MiB on receipt.
+4. Only then run `WORKER ack KEY OUTPUT_SHA256`. After export the worker checks the installed URL and file digest before acknowledging. The earlier standalone acknowledgment path does not imply CMS delivery.
+
+The CMS stores a revision and delivery journal under local_video_KEY in values_elective. For a truncated receiving operation repeat step 3 with the same digest. For prepared output, a lost receipt or an interrupted database switch, run `CMS resume KEY OUTPUT_SHA256` first. This needs no stream. It verifies the staged or delivered file and reconciles the original and intended record states. A hard link publishes without overwriting an occupied path. The conditional write changes just the gallery URL and dimensions or attachment URL, byte count and display filename. On MySQL-family drivers it checks saved string bytes, queue fields and the journal in the same update. A zero-row conflict permits withdrawal only of a verified extra link unused by the target record. Preserve the stage on conflicts. Stop for review on changed records, foreign files or ambiguous state. Never restore an editor's prior values just to force a retry.
+
+Keep originals, journals, queue rows and worker copies. Back up all of them together. Disabling the switch stops CMS processing and does not undo delivered URLs. No automated retention, polling, thumbnail regeneration or cache refresh is included. File publication and MyISAM updates are separate operations. A crash can leave an unrecorded stage or a linked file pending reconciliation. External filesystem changes, deleted records, lost journals and power failure require operator review.
+
+### Private installed acceptance
+
+[Delivery probe](probes/transcoding-219-delivery.py) uses the worker fixture above with a full disposable install.sql MyISAM schema, closed CMS bootstrap, synthetic gallery saves and attachment records with references. It instruments only the disposable PHP copy at interruption and write boundaries. The worker database role has SELECT only. CMS and worker ran as the same unprivileged OS user in an isolated network namespace for this test. Separate service account permissions, browser uploads, live gallery edits and playback through cached pages remain unverified.
+
+At 5dd27d3f, PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14 each passed six native deliveries including a truncated stream retry, interruptions after staging, after linking and after the database update, and recovery after two simulated late conflicts. A case-only filename change and a queue hold both prevented the SQL switch. The probe restored its own synthetic changes before retry. Earlier editor changes and occupied destinations were preserved. It checked original hashes, metadata, attachment references, repeated receipts and premature acknowledgment refusal.
+
+Each version also passed the standalone 52 binding cases and 70 worker CLI calls across three media profiles on the installed schema.
