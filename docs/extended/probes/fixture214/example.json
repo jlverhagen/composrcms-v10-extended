@@ -1,0 +1,10 @@
+{
+  "instance": "synthetic-214",
+  "disposable": true,
+  "catalogues_installed": true,
+  "category": {"id": 81, "c_name": "sample"},
+  "fields": [
+    {"id": 73, "c_name": "sample", "cf_type": "long_text", "cf_options": ""},
+    {"id": 19, "c_name": "sample", "cf_type": "short_text", "cf_options": ""}
+  ]
+}
