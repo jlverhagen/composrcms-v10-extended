@@ -185,7 +185,7 @@ function thumbnail_editor_save($source, $target, $record, $revision, $crop)
         }
         $png = strtolower(pathinfo($destination, PATHINFO_EXTENSION)) === 'png';
         ob_start();
-        $ok = $png ? imagepng($crop) : imagejpeg($crop, 90);
+        $ok = $png ? imagepng($crop) : imagejpeg($crop, null, 90);
         $encoded = ob_get_clean();
         $info = @getimagesizefromstring($encoded);
         if (!$ok || !$info || $info[0] !== imagesx($crop) || $info[1] !== imagesy($crop) || $info[2] !== ($png ? IMAGETYPE_PNG : IMAGETYPE_JPEG)) {
