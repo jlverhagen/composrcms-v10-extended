@@ -54,7 +54,7 @@ function record(string $dir, array $state): void
 }
 
 // Only fixed identifiers enter SQL. The job and media IDs are independently supplied by the operator.
-function binding(array $cfg, array $job): array
+function binding(array $cfg, array $job, bool $receipt = false): array
 {
     $table = $job['kind'];
     $gallery = $table === 'videos';
@@ -82,7 +82,12 @@ function binding(array $cfg, array $job): array
     $stmt->execute([$job['id']]);
     $media = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     $db->close();
-    check(count($media) === 1 && $media[0]['id'] === $job['id'] && $media[0][$field] === $row['t_url'], 'media conflict');
+    check(count($media) === 1 && $media[0]['id'] === $job['id'], 'media conflict');
+    if ($media[0][$field] !== $row['t_url']) {
+        $target = ($gallery ? 'uploads/galleries/' : 'uploads/attachments/') . $job['key'] . '.mp4';
+        check($receipt && $media[0][$field] === $target &&
+            digest($cfg['site'] . '/' . $target, OUTPUT_LIMIT) === $job['output'], 'media conflict');
+    }
     $url = $row['t_url'];
     $base = $gallery ? 'uploads/galleries/' : 'uploads/attachments/';
     check(str_starts_with($url, $base) && preg_match('/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,159}\.(mov|mp4|webm)$/iD', substr($url, strlen($base))) === 1, 'unsupported source');
@@ -172,7 +177,7 @@ function process_job(array $cfg, string $home, array $args): array
     $key = $args[2] ?? '';
     check(preg_match('/^extended219_[a-f0-9]{32}$/D', $key) === 1, 'invalid key');
     check(count($args) === match ($action) {
-        'prepare' => 6, 'run', 'status' => 3, 'ack' => 4, default => -1,
+        'prepare' => 6, 'run', 'status' => 3, 'ack', 'export' => 4, default => -1,
     }, 'invalid command');
     $lockPath = $home . '/worker.lock';
     check(!is_link($lockPath) && (!file_exists($lockPath) || is_file($lockPath)), 'invalid worker lock');
@@ -220,7 +225,7 @@ function process_job(array $cfg, string $home, array $args): array
     if ($action === 'prepare') {
         check(array_intersect_key($job, $plan) === $plan && $job['url'] === $url, 'job already bound');
     }
-    binding($cfg, $job);
+    binding($cfg, $job, $action === 'ack' || $job['phase'] === 'acknowledged');
     check(digest($dir . '/input', INPUT_LIMIT) === $job['source'], 'snapshot changed');
     if ($action === 'prepare') {
         if (in_array($job['phase'], ['ready', 'acknowledged'], true)) {
@@ -228,7 +233,7 @@ function process_job(array $cfg, string $home, array $args): array
         }
         return $job;
     }
-    if ($action === 'ack') {
+    if ($action === 'ack' || $action === 'export') {
         check(in_array($job['phase'], ['ready', 'acknowledged'], true) && $job['output'] === $args[3], 'receipt mismatch');
     }
     if (in_array($job['phase'], ['queued', 'encoding', 'failed'], true)) {
@@ -278,6 +283,13 @@ function process_job(array $cfg, string $home, array $args): array
         record($dir, $job);
     }
     check(digest($output, OUTPUT_LIMIT) === $job['output'], 'result changed');
+    if ($action === 'export') {
+        check($job['phase'] === 'ready', 'already acknowledged');
+        echo json_encode(['key' => $key, 'output' => $job['output'], 'source' => $job['source'],
+            'size' => $job['media']['size']], JSON_THROW_ON_ERROR) . "\n";
+        check(readfile($output) === filesize($output), 'incomplete transfer');
+        exit(0);
+    }
     if ($action === 'ack' && $job['phase'] === 'ready') {
         $job['phase'] = 'acknowledged';
         record($dir, $job);

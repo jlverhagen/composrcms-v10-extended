@@ -35,6 +35,13 @@
  */
 function transcode_video($url, $table, $local_id, $local_id_field, $url_field, $orig_filename_field, $width_field, $height_field)
 {
+    if (($GLOBALS['SITE_INFO']['local_video_jobs'] ?? null) === '1') {
+        if (in_array($table, array('videos', 'attachments'), true) && is_int($local_id)) {
+            require_code('local_video_jobs');
+            local_video_after_save($table, $local_id);
+        }
+        return $url;
+    }
     $orig_url = $url;
 
     // If there is a locally uploaded file, that is not in a web-safe format, go convert it to such

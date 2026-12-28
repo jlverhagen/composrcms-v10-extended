@@ -962,9 +962,15 @@ function add_video($title, $cat, $description, $url, $thumb_url, $validated, $al
     }
 
     require_code('transcoding');
-    transcode_video($url, 'videos', $id, 'id', 'url', null, 'video_width', 'video_height');
+    if (($GLOBALS['SITE_INFO']['local_video_jobs'] ?? null) !== '1') {
+        transcode_video($url, 'videos', $id, 'id', 'url', null, 'video_width', 'video_height');
+    }
 
     reorganise_uploads__gallery_videos(array('id' => $id));
+    if (($GLOBALS['SITE_INFO']['local_video_jobs'] ?? null) === '1') {
+        require_code('local_video_jobs');
+        local_video_after_save('videos', $id);
+    }
 
     log_it('ADD_VIDEO', strval($id), $title);
 
@@ -1109,7 +1115,9 @@ function edit_video($id, $title, $cat, $description, $url, $thumb_url, $validate
     }
 
     require_code('transcoding');
-    transcode_video($url, 'videos', $id, 'id', 'url', null, 'video_width', 'video_height');
+    if (($GLOBALS['SITE_INFO']['local_video_jobs'] ?? null) !== '1') {
+        transcode_video($url, 'videos', $id, 'id', 'url', null, 'video_width', 'video_height');
+    }
 
     $self_url = build_url(array('page' => 'galleries', 'type' => 'video', 'id' => $id), get_module_zone('galleries'), null, false, false, true);
 
@@ -1129,6 +1137,10 @@ function edit_video($id, $title, $cat, $description, $url, $thumb_url, $validate
     }
 
     reorganise_uploads__gallery_videos(array('id' => $id));
+    if (($GLOBALS['SITE_INFO']['local_video_jobs'] ?? null) === '1') {
+        require_code('local_video_jobs');
+        local_video_after_save('videos', $id);
+    }
 
     log_it('EDIT_VIDEO', strval($id), $title);
 
