@@ -29,6 +29,39 @@ class Hook_cron_stealr
             return;
         }
 
+        if (!$GLOBALS['SITE_DB']->table_exists('stealr_history') || !$this->lock(true)) {
+            return;
+        }
+        try {
+            $this->weekly();
+        } finally {
+            $this->lock(false);
+        }
+    }
+
+    // Serialize live workers with recovery even when the ledger uses MyISAM.
+    // The persistent state still guards against a process dying mid-update.
+    private function lock($acquire)
+    {
+        if (strpos(get_db_type(), 'mysql') !== 0) {
+            return false;
+        }
+        $db = $GLOBALS['SITE_DB'];
+        $name = 'stealr_' . sha1(get_db_site() . '/' . $db->get_table_prefix());
+        $sql = $acquire ? "SELECT GET_LOCK('" . $name . "',0)" : "SELECT RELEASE_LOCK('" . $name . "')";
+        return (int)$db->query_value_if_there($sql, true, true) === 1;
+    }
+
+    private function record($state, $event, $actor = 0, $used = 0, $given = 0)
+    {
+        $GLOBALS['SITE_DB']->query_insert('stealr_history', array(
+            's_state' => $state, 's_event' => $event, 's_time' => time(),
+            's_actor' => $actor, 's_used' => $used, 's_given' => $given,
+        ));
+    }
+
+    private function weekly()
+    {
         $now = time();
         $db = $GLOBALS['SITE_DB'];
         // Read the authoritative rows, never the cached get_value() result.
@@ -71,6 +104,7 @@ class Hook_cron_stealr
         }
 
         $completed = 0;
+        $notices = array();
         foreach ($ids as $id) {
             $to = ($destination === self::GIVE) ? $this->recipient($id) : null;
             if ($destination === self::GIVE && ($to === null || $to === $id || !$this->eligible($to))) {
@@ -102,13 +136,19 @@ class Hook_cron_stealr
             if (!$this->transition($claim, $pending)) {
                 return;
             }
+            $this->record($pending, 'debit_started', 0, $used, $to === null ? 0 : $given);
             charge_member($id, $take, do_lang(($to === null) ? 'STEALR_REMOVED' : 'STEALR_GET', integer_format($take)));
             if ($to !== null) {
                 if (!$this->transition($pending, 'credit:' . $detail)) {
                     return;
                 }
                 $pending = 'credit:' . $detail;
+                $this->record($pending, 'credit_started', 0, $used, $given);
                 system_gift_transfer(do_lang('STEALR_GAVE_YOU', integer_format($take)), $take, $to);
+            }
+            $this->record($pending, ($to === null) ? 'removed' : 'transferred');
+            if ($to !== null) {
+                $notices[] = array($pending, $to, $take);
             }
             $completed++;
             $claim = 'run:' . $owner . ':' . $completed;
@@ -121,9 +161,133 @@ class Hook_cron_stealr
         if ($completed > 0) {
             $now = time();
             set_value('last_thieving_time', strval($now));
-            $this->transition($claim, 'done:' . $now);
+            if ($this->transition($claim, 'done:' . $now)) {
+                foreach ($notices as $notice) {
+                    $this->notify(...$notice);
+                }
+            }
         } else {
             $this->transition($claim, 'done:0');
+        }
+    }
+
+    // Delivery is best-effort after finalisation. A delivery failure must
+    // never cause another debit, another gift, or a retry of an uncertain send.
+    private function notify($state, $to, $amount)
+    {
+        try {
+            require_code('notifications');
+            $setting = $GLOBALS['SITE_DB']->query_select_value_if_there('notifications_enabled', 'l_setting',
+                array('l_member_id' => $to, 'l_notification_code' => 'received_points', 'l_code_category' => ''));
+            if (!$this->eligible($to) || empty($setting) || !notifications_enabled('received_points', null, $to)
+                || !has_page_access($to, 'points')) {
+                $this->record($state, 'notice_skipped');
+                return;
+            }
+            $this->record($state, 'notice_attempt');
+            dispatch_notification('received_points', null, do_notification_lang('STEALR_NOTICE_TITLE'),
+                do_notification_lang('STEALR_NOTICE_BODY', integer_format($amount)), array($to),
+                $GLOBALS['FORUM_DRIVER']->get_guest_id(), 3, false, true);
+        } catch (\Throwable $e) {
+            $this->record($state, 'notice_failed');
+        }
+    }
+
+    public function review()
+    {
+        if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+            return null;
+        }
+        $db = $GLOBALS['SITE_DB'];
+        $rows = $db->query_select('values', array('the_value', 'date_and_time'), array('the_name' => self::STATE_KEY), '', 1);
+        if (empty($rows)) {
+            return null;
+        }
+        $state = $rows[0]['the_value'];
+        if (!preg_match('/^(?:run:[a-f0-9]{24}(?::[0-9]{1,3})?|(?:debit|credit|repair|resolve):[a-f0-9]{24}:[0-9]{1,3}:[0-9]{1,10}:[0-9]{1,10}:[0-9]{1,10})$/D', $state)) {
+            return null;
+        }
+        $latest = $db->query_select('stealr_history', array('*'), null, 'ORDER BY id DESC', 1);
+        $event = $latest[0] ?? null;
+        $since = $rows[0]['date_and_time'];
+        $can_credit = ($event !== null && $event['s_event'] === 'credit_started' && $event['s_state'] === $state
+            && strpos($state, 'credit:') === 0 && $this->missing_credit($state, $event));
+        return array('state' => $state, 'since' => $since, 'credit' => $can_credit,
+            'version' => hash('sha256', serialize(array(get_member(), $state, $since, $event, $can_credit))));
+    }
+
+    private function missing_credit($state, $event)
+    {
+        if (get_forum_type() !== 'cns' || !addon_installed('points')) {
+            return false;
+        }
+        require_code('points');
+        list(, , , $source, $target, $amount) = explode(':', $state);
+        $id = $this->positive($source, 2147483647);
+        $to = $this->positive($target, 2147483647);
+        $take = $this->positive($amount, 2147483647);
+        if (!$take || $id === $to || !$this->eligible($id) || !$this->eligible($to)) {
+            return false;
+        }
+        $this->refresh($id);
+        $this->refresh($to);
+        $given = point_info($to)['points_gained_given'] ?? 0;
+        if (points_used($id) !== $event['s_used'] + $take || $given !== $event['s_given'] || $given > 2147483647 - $take) {
+            return false;
+        }
+        $db = $GLOBALS['SITE_DB'];
+        $start = $db->query_select('stealr_history', array('*'), array('s_state' => 'debit:' . substr($state, 7),
+            's_event' => 'debit_started'), 'ORDER BY id DESC', 2);
+        if (count($start) !== 1 || $start[0]['id'] >= $event['id'] || $start[0]['s_used'] !== $event['s_used']
+            || $start[0]['s_given'] !== $event['s_given']) {
+            return false;
+        }
+        // Core writes the gift log before changing the field. Even a log with
+        // no matching field change makes automatic completion ambiguous.
+        $window = 'AND date_and_time>=' . strval((int)$start[0]['s_time']);
+        $charges = $db->query_select('chargelog', array('amount'), array('member_id' => $id), $window, 2);
+        $gifts = $db->query_select('gifts', array('amount'), array('gift_to' => $to), $window, 1);
+        return count($charges) === 1 && $charges[0]['amount'] === $take && empty($gifts);
+    }
+
+    public function recover($action, $version)
+    {
+        if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member()) || !in_array($action, array('complete', 'reconciled'), true)
+            || !$this->lock(true)) {
+            return false;
+        }
+        try {
+            $review = $this->review();
+            if ($review === null || !hash_equals($review['version'], $version) || $review['since'] > time() - 300
+                || ($action === 'complete' && !$review['credit'])) {
+                return false;
+            }
+            $state = $review['state'];
+            $actor = get_member();
+            $complete = ($action === 'complete');
+            $next = $complete ? 'repair:' . substr($state, 7) : 'resolve:' . bin2hex(random_bytes(12)) . ':0:0:0:0';
+            $this->record($state, $complete ? 'repair_requested' : 'reconciliation_confirmed', $actor);
+            if (!$this->transition($state, $next)) {
+                return false;
+            }
+            if ($complete) {
+                list(, , , , $target, $amount) = explode(':', $state);
+                require_code('points2');
+                require_lang('stealr');
+                system_gift_transfer(do_lang('STEALR_GAVE_YOU', integer_format((int)$amount)), (int)$amount, (int)$target);
+            }
+            $this->record($state, $complete ? 'credit_completed' : 'closed_after_review', $actor);
+            $now = strval(time());
+            set_value('last_thieving_time', $now);
+            if (!$this->transition($next, 'done:' . $now)) {
+                return false;
+            }
+            if ($complete) {
+                $this->notify($state, (int)$target, (int)$amount);
+            }
+            return true;
+        } finally {
+            $this->lock(false);
         }
     }
 

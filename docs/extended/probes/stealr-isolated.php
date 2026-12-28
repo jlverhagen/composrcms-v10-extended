@@ -9,11 +9,30 @@ function ck($v,$s){++$GLOBALS['checks'];if(!$v){throw new \RuntimeException($s);
 function tc($s,$f){++$GLOBALS['cases'];try{$f();}catch(\Throwable$e){$GLOBALS['failures'][]=array('case'=>$s,'error'=>get_class($e).': '.$e->getMessage());}}
 function source($path){$code='';foreach(token_get_all(file_get_contents($path))as$t){if(is_array($t)&&$t[0]===T_OPEN_TAG){continue;}$code.=is_array($t)?$t[1]:$t;}eval('namespace '.__NAMESPACE__.';'.$code);}
 function core_function($path,$name){$ts=token_get_all(file_get_contents($path));for($i=0;$i<count($ts);$i++){if(!is_array($ts[$i])||$ts[$i][0]!==T_FUNCTION){continue;}$j=$i+1;while(is_array($ts[$j])&&$ts[$j][0]===T_WHITESPACE){$j++;}if(!is_array($ts[$j])||$ts[$j][1]!==$name){continue;}$c='';$d=0;$opened=false;for($j=$i;$j<count($ts);$j++){$t=$ts[$j];$c.=is_array($t)?$t[1]:$t;if($t==='{'){$d++;$opened=true;}if($t==='}'){$d--;if($opened&&$d===0){eval('namespace '.__NAMESPACE__.';'.$c);return;}}}}throw new \RuntimeException('missing Core helper');}
+function get_db_type(){return 'mysqli';}
+function get_db_site(){return 'fixture';}
+function get_member(){return $GLOBALS['actor']??88;}
+function has_page_access($id,$page){return empty($GLOBALS['deny_page']);}
+function notifications_enabled($code,$cat,$id){return empty($GLOBALS['disabled']);}
+function do_notification_lang($code,...$args){return do_lang($code,...$args);}
+function dispatch_notification(...$args){
+ $GLOBALS['effects']['notifications'][]=$args;
+ if(!empty($GLOBALS['fail_notice']))throw new \RuntimeException('delivery');
+}
 class DatabaseFixture{
+ public $history=[];
+ public $busy=false;
+ public $setting=0;
+ public function table_exists($t){return $t==='stealr_history';}
+ public function query_value_if_there($sql,...$args){
+  if($this->pdo)return $this->pdo->query($sql)->fetchColumn();
+  return $this->busy?0:1;
+ }
  public $state=null;
  public $pdo=null;
  public $excluded=array();
  public function query_select_value_if_there($table,$field,$where){
+  if($table==='notifications_enabled')return $this->setting;
   if($table==='f_members'){
    ck($where['m_validated']===1 && $where['m_is_perm_banned']===0 && $where['m_validated_email_confirm_code']==='','membership filter');
    return in_array($where['id'],$this->excluded,true)?null:$where['id'];
@@ -26,7 +45,8 @@ class DatabaseFixture{
   }
   return $this->state;
  }
- public function query_insert($table,$map,$ret,$fail){
+ public function query_insert($table,$map,$ret=false,$fail=false){
+  if($table==='stealr_history'){$this->history[]=['id'=>count($this->history)+1]+$map;return;}
   ck($table==='values' && $fail && $map['the_name']==='stealr_weekly_state','unique claim');
   if($this->pdo){
    $this->pdo->prepare('INSERT IGNORE INTO fixture_state VALUES(1,?)')->execute([$map['the_value']]);
@@ -46,7 +66,12 @@ class DatabaseFixture{
  public $calls=array();public $random_fail=false;public $recipient=99;public $primary=array(11,12);public $secondary=array(12,13);public $random=array(11,12,13);
  public function get_table_prefix(){return 'fixture_';}
  public function query($sql,$max=null,$start=null,$fail=false){$this->calls[]=array('sql',$sql,$max,$start,$fail);if(strpos($sql,' AND id<>0 AND')===false){return $this->recipient===null?array():array(array('id'=>$this->recipient));}if($this->random_fail){return null;}return array_map(function($id){return array('id'=>$id);},array_slice($this->random,0,max(0,$max)));}
- public function query_select($table,$fields,$where,...$rest){$this->calls[]=array('group',$table,$fields,$where);$ids=$table==='f_group_members'?$this->secondary:$this->primary;return array_map(function($id)use($table){return $table==='f_group_members'?array('gm_member_id'=>$id,'gm_validated'=>1):array('id'=>$id,'m_username'=>'User'.$id);},$ids);}
+ public function query_select($table,$fields,$where,...$rest){
+ if($table==='values')return [['the_value'=>$this->state,'date_and_time'=>2000000]];
+ if($table==='stealr_history')return array_values(array_filter(array_reverse($this->history),function($r)use($where){return !$where || !array_diff_assoc($where,$r);}));
+ if($table==='chargelog')return array_map(function($v){return ['amount'=>$v[1]];},$GLOBALS['effects']['charges']);
+ if($table==='gifts')return $GLOBALS['effects']['gifts'];
+ $this->calls[]=array('group',$table,$fields,$where);$ids=$table==='f_group_members'?$this->secondary:$this->primary;return array_map(function($id)use($table){return $table==='f_group_members'?array('gm_member_id'=>$id,'gm_validated'=>1):array('id'=>$id,'m_username'=>'User'.$id);},$ids);}
 }
 function points_used($id){return $GLOBALS['used']??0;}
 function point_info($id){return ['points_gained_given'=>$GLOBALS['given']??0];}
@@ -87,6 +112,7 @@ source($GLOBALS['root'].'/sources_custom/hooks/systems/addon_registry/stealr.php
 core_function($GLOBALS['root'].'/sources/cns_groups2.php','cns_get_group_members_raw');
 
 function reset_fixture(){
+ $GLOBALS['actor']=88;$GLOBALS['deny_page']=$GLOBALS['disabled']=$GLOBALS['fail_notice']=false;
  $GLOBALS['effects']=array_fill_keys(array('requires','langs','values','available','translations','charges','gifts','topics','posts','notifications'),array());$GLOBALS['FORUM_DB']=new DatabaseFixture();$GLOBALS['FORUM_DRIVER']=new ForumFixture();$GLOBALS['FORUM_DRIVER']->members=array(array('id'=>11,'m_last_visit_time'=>1),array('id'=>12,'m_last_visit_time'=>2),array('id'=>13,'m_last_visit_time'=>3));
  $GLOBALS['addons']=array('stealr','points');$GLOBALS['forum_type']='cns';$GLOBALS['now']=2000000;$GLOBALS['last']=null;$GLOBALS['options']=['stealr_number'=>'1','stealr_points'=>'10','stealr_type'=>types()[0],'stealr_destination'=>'Random eligible member'];
  $GLOBALS['SITE_DB']=new DatabaseFixture();
@@ -95,7 +121,7 @@ function reset_fixture(){
 }
 function victim_ids(){return array_map(function($a){return $a[0];},$GLOBALS['effects']['charges']);}
 function types(){return array('Members that are inactive, but has lots points','Members that are rich','Members that are random','Members that are in a certain usergroup');}
-tc('registry/config/language',function(){reset_fixture();$r=new Hook_addon_registry_stealr();ck(count($r->get_file_list())===8&&count(array_unique($r->get_file_list()))===8,'eight payloads');foreach($r->get_file_list()as$p){ck(is_file($GLOBALS['root'].'/'.$p),'payload exists');}ck($r->get_dependencies()['requires']===array('Cron','cns_forum','points','pointstore'),'current dependencies');ck($r->get_version()===10.0&&$r->get_chmod_array()===array()&&$r->get_chmod_array(true)===array()&&$r->get_copyright_attribution()===array()&&$r->get_applicable_tutorials()===array(),'metadata arrays');foreach(array('get_author','get_category','get_description','get_licence','get_default_icon')as$m){ck(is_string($r->$m())&&$r->$m()!=='','metadata text');}$defaults=array('group'=>'Member','number'=>'1','points'=>'10','type'=>types()[0],'destination'=>'Random eligible member');foreach($defaults as$n=>$v){$class=__NAMESPACE__.'\\Hook_config_stealr_'.$n;$ob=new $class();$d=$ob->get_details();ck($ob->get_default()===$v&&$d['addon']==='stealr'&&$d['category']==='POINTSTORE','config contract');if($n==='type'){ck(explode('|',$d['list_options'])===types(),'four strategies');}}$ini=\parse_ini_file($GLOBALS['root'].'/lang_custom/EN/stealr.ini',true,INI_SCANNER_RAW);foreach(array('STEALR_GET','STEALR_GAVE_YOU','STEALR_PT_TOPIC','STEALR_PT_TOPIC_POST')as$k){ck(isset($ini['strings'][$k]),'native language key');}});
+tc('registry/config/language',function(){reset_fixture();$r=new Hook_addon_registry_stealr();ck(count($r->get_file_list())===10&&count(array_unique($r->get_file_list()))===10,'ten payloads');foreach($r->get_file_list()as$p){ck(is_file($GLOBALS['root'].'/'.$p),'payload exists');}ck($r->get_dependencies()['requires']===array('Cron','cns_forum','points','pointstore'),'current dependencies');ck($r->get_version()===10.0&&$r->get_chmod_array()===array()&&$r->get_chmod_array(true)===array()&&$r->get_copyright_attribution()===array()&&$r->get_applicable_tutorials()===array(),'metadata arrays');foreach(array('get_author','get_category','get_description','get_licence','get_default_icon')as$m){ck(is_string($r->$m())&&$r->$m()!=='','metadata text');}$defaults=array('group'=>'Member','number'=>'1','points'=>'10','type'=>types()[0],'destination'=>'Random eligible member');foreach($defaults as$n=>$v){$class=__NAMESPACE__.'\\Hook_config_stealr_'.$n;$ob=new $class();$d=$ob->get_details();ck($ob->get_default()===$v&&$d['addon']==='stealr'&&$d['category']==='POINTSTORE','config contract');if($n==='type'){ck(explode('|',$d['list_options'])===types(),'four strategies');}}$ini=\parse_ini_file($GLOBALS['root'].'/lang_custom/EN/stealr.ini',true,INI_SCANNER_RAW);foreach(array('STEALR_GET','STEALR_GAVE_YOU','STEALR_PT_TOPIC','STEALR_PT_TOPIC_POST')as$k){ck(isset($ini['strings'][$k]),'native language key');}});
 function play(){
  (new Hook_cron_stealr())->run();
  return $GLOBALS['effects'];
@@ -174,5 +200,49 @@ tc('interrupted credit',function(){
  ck(count($e['charges'])===1&&!$e['values']&&!$e['gifts'],'no duplicate after interruption');
  ck(str_starts_with($GLOBALS['SITE_DB']->state,'credit:'),'hold for reconciliation');
 });
+function held_game(){
+ reset_fixture();
+ $GLOBALS['interrupt']=true;
+ try{play();}catch(\RuntimeException $e){ck($e->getMessage()==='interrupt','expected failure');}
+ $GLOBALS['interrupt']=false;$GLOBALS['now']+=301;$GLOBALS['used']=10;
+ return new Hook_cron_stealr();
+}
+foreach(['complete','reconciled','stale','changed','gift','busy','unauthorized','recent','deleted','repair_failure'] as $case){
+ tc('recover '.$case,function()use($case){
+  $game=held_game();$db=$GLOBALS['SITE_DB'];$r=$game->review();ck($r['credit'],'initial evidence');
+  $v=$r['version'];$act='complete';
+  switch($case){
+   case 'reconciled':$act='reconciled';break;
+   case 'stale':$v='old';break;
+   case 'changed':$GLOBALS['given']=3;break;
+   case 'gift':$GLOBALS['effects']['gifts'][]=['prior'];break;
+   case 'busy':$db->busy=true;break;
+   case 'unauthorized':$GLOBALS['actor']=99;ck($game->review()===null,'no review');break;
+   case 'recent':$GLOBALS['now']-=300;break;
+   case 'deleted':$GLOBALS['FORUM_DB']->excluded=[99];break;
+   case 'repair_failure':$GLOBALS['interrupt']=true;break;
+  }
+  try{$ok=$game->recover($act,$v);ck($ok===in_array($case,['complete','reconciled'],true),'decision');}
+  catch(\RuntimeException $e){ck($case==='repair_failure'&&$e->getMessage()==='interrupt','expected repair failure');}
+  $GLOBALS['interrupt']=false;
+  ck(!$game->recover($act,$v),'no replay');
+  ck(count($GLOBALS['effects']['charges'])===1,'no new charge');
+  ck(count($GLOBALS['effects']['gifts'])===(in_array($case,['complete','gift'],true)?1:0),'credit count');
+  if($case==='repair_failure')ck(!$game->review()['credit'],'ambiguous repair held');
+  if($case==='complete')ck($db->history[3]['s_actor']===88 && $db->history[3]['s_event']==='credit_completed','audit actor');
+ });
+}
+foreach(['enabled','disabled','denied','failure','removal'] as $case){
+ tc('notice '.$case,function()use($case){
+  reset_fixture();$db=$GLOBALS['SITE_DB'];$db->setting=1;
+  $GLOBALS['deny_page']=$case==='denied';$GLOBALS['disabled']=$case==='disabled';$GLOBALS['fail_notice']=$case==='failure';
+  if($case==='removal')$GLOBALS['options']['stealr_destination']='Remove from circulation';
+  play();$e=play();$n=$e['notifications'];
+  ck(count($n)===(in_array($case,['enabled','failure'],true)?1:0),'delivery attempts');
+  if($n)ck($n[0][4]===[99] && $n[0][8]===true && $n[0][7]===false && !str_contains($n[0][3],'User'),'private recipient');
+  ck(count($e['charges'])===1&&!$e['topics'],'final before notification');
+  if($case==='failure')ck(end($db->history)['s_event']==='notice_failed','failure recorded');
+ });
+}
 echo json_encode(['php'=>PHP_VERSION,'assertions'=>$GLOBALS['checks'],'cases'=>$GLOBALS['cases'],'failures'=>$GLOBALS['failures'],'limits'=>'Synthetic members and captured points effects. No live account or delivery.'],JSON_PRETTY_PRINT)."\n";
 exit(count($GLOBALS['failures'])?1:0);
