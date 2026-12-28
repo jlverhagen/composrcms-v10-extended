@@ -205,6 +205,10 @@ class Module_cms_galleries extends Standard_crud_module
      */
     public function run_start($type)
     {
+        if ($type === 'video_jobs') {
+            require_code('local_video_manager');
+            return local_video_manager();
+        }
         require_code('galleries');
         require_code('galleries2');
         require_code('uploads');
@@ -292,6 +296,7 @@ class Module_cms_galleries extends Standard_crud_module
         require_code('fields');
         return do_next_manager(get_screen_title('MANAGE_GALLERIES'), comcode_lang_string('DOC_GALLERIES'),
             array_merge(array(
+                (($GLOBALS['SITE_INFO']['local_video_jobs'] ?? null) === '1' && $GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) ? array('menu/cms/galleries/edit_one_video', array('_SELF', array('type' => 'video_jobs'), '_SELF'), do_lang('LOCAL_VIDEO_JOBS')) : null,
                 has_privilege(get_member(), 'submit_cat_midrange_content', 'cms_galleries') ? array('menu/_generic_admin/add_one_category', array('_SELF', array('type' => 'add_category'), '_SELF'), do_lang('ADD_GALLERY')) : null,
                 has_privilege(get_member(), 'edit_own_cat_midrange_content', 'cms_galleries') ? array('menu/_generic_admin/edit_one_category', array('_SELF', array('type' => 'edit_category'), '_SELF'), do_lang('EDIT_GALLERY')) : null,
                 has_privilege(get_member(), 'mass_import', 'cms_galleries') ? array('menu/_generic_admin/import', array('_SELF', array('type' => 'import'), '_SELF'), do_lang('GALLERY_IMPORT'), 'DOC_GALLERY_IMPORT') : null,

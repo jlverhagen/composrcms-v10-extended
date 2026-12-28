@@ -260,6 +260,12 @@ function local_video_deliver($key, $digest, $receive)
             local_video_check($count === 1, 'Conditional update refused');
         }
         local_video_check(local_video_media($kind, $id) === $after, 'Media commit conflict');
+        // Invalidate before the receipt. A resume after a switch can safely repeat this work.
+        require_code('caches');
+        if ($kind === 'videos') {
+            decache(array('main_gallery_embed', 'side_galleries', 'main_personal_galleries_list'));
+        }
+        erase_static_cache();
         $state['phase'] = 'delivered';
         local_video_record($key, $prior, $state);
     }
