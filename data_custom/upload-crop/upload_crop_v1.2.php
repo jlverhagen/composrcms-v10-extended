@@ -202,6 +202,22 @@ function thumbnail_editor_publish($key, $prior, $state)
     return $value;
 }
 
+function thumbnail_editor_valid_record($state)
+{
+    if (!is_array($state) || !is_string($state['version'] ?? null)) {
+        return false;
+    }
+    $digest = '/^[a-f0-9]{64}$/D';
+    if (count($state) === 1) {
+        return preg_match($digest, $state['version']) === 1;
+    }
+    return ($state['version'] === '' || preg_match($digest, $state['version'])) &&
+        is_string($state['before'] ?? null) && preg_match($digest, $state['before']) &&
+        is_string($state['pending'] ?? null) && preg_match($digest, $state['pending']) &&
+        is_string($state['stage'] ?? null) && preg_match('/^[a-f0-9]{32}$/D', $state['stage']) &&
+        (array_key_exists('inode', $state) ? count($state) === 5 && is_int($state['inode']) : count($state) === 4);
+}
+
 function thumbnail_editor_recover($dir, $state, $hash)
 {
     if ($state === null || !isset($state['pending'])) {
@@ -251,7 +267,7 @@ function thumbnail_editor_save($source, $target, $record, $revision, $crop)
         $key = 'thumb217_' . hash('sha256', $target);
         $prior = thumbnail_editor_state($key);
         $state = ($prior === null) ? null : json_decode($prior, true);
-        if ($prior !== null && !is_array($state)) {
+        if ($prior !== null && !thumbnail_editor_valid_record($state)) {
             warn_exit('The thumbnail record needs administrator review.');
         }
         $before = hash_file('sha256', $destination);

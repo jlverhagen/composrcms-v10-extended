@@ -56,6 +56,6 @@ class Hook_symbol_THUMBNAIL_EDITOR
                 $version = $state['pending'];
             }
         }
-        return preg_match('/^[a-f0-9]{64}$/D', $version) ? $thumb . (str_contains($thumb, '?') ? '&' : '?') . 'te_rev=' . $version : '';
+        return is_string($version) && preg_match('/^[a-f0-9]{64}$/D', $version) ? $thumb . (str_contains($thumb, '?') ? '&' : '?') . 'te_rev=' . $version : '';
     }
 }

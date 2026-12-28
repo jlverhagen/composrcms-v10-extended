@@ -157,6 +157,16 @@ if ($mode==='helpers') {
             }
         });
     }
+    foreach (['{','[]','{"version":[]}','{"version":"","pending":"bad"}'] as $broken) {
+        tc('preserve invalid record '.$broken,function()use($broken){
+            global $SITE_DB,$query;
+            setup217();
+            $save=save217();
+            $SITE_DB->state=$broken;
+            reject217($query,$save);
+            ck($SITE_DB->state===$broken,'preserve recovery evidence');
+        });
+    }
     tc('alpha',function(){
         global $src,$dst,$query,$post;
         setup217();

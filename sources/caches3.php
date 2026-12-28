@@ -198,18 +198,44 @@ function erase_comcode_cache()
  */
 function erase_thumb_cache()
 {
+    // The Admin Zone cleanup and width change both reach this function. Keep
+    // manual outputs and interrupted operations even after addon removal.
+    $db = $GLOBALS['SITE_DB'];
+    $manual = array();
+    $records = $db->query('SELECT the_name FROM ' . $db->get_table_prefix() . 'values_elective WHERE the_name LIKE \'' . db_encode_like('thumb217\_%') . '\'');
+    foreach ($records as $record) {
+        $manual[$record['the_name']] = true;
+    }
     $thumb_fields = $GLOBALS['SITE_DB']->query('SELECT m_name,m_table FROM ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'db_meta WHERE m_name LIKE \'' . db_encode_like('%thumb\_url') . '\'');
     foreach ($thumb_fields as $field) {
         if ($field['m_table'] == 'videos') {
             continue;
         }
 
+        if ($manual && $field['m_table'] === 'attachments' && $field['m_name'] === 'a_thumb_url') {
+            $cursor = -1;
+            do {
+                $rows = $db->query_select('attachments', array('id', 'a_thumb_url'), null, 'WHERE id>' . strval($cursor) . ' ORDER BY id', 250);
+                foreach ($rows as $row) {
+                    $cursor = $row['id'];
+                    $url = $row['a_thumb_url'];
+                    if ($url === '' || isset($manual['thumb217_' . hash('sha256', rawurldecode($url))])) {
+                        continue;
+                    }
+                    $db->query_update('attachments', array('a_thumb_url' => ''), array('id' => $cursor, 'a_thumb_url' => $url), '', 1);
+                }
+            } while (count($rows) === 250);
+            continue;
+        }
         $GLOBALS['SITE_DB']->query_update($field['m_table'], array($field['m_name'] => ''));
     }
     $full = get_custom_file_base() . '/uploads/auto_thumbs';
     $dh = @opendir($full);
     if ($dh !== false) {
         while (($file = readdir($dh)) !== false) {
+            if (preg_match('/^\.thumb-[0-9a-f]{32}$/D', $file) || isset($manual['thumb217_' . hash('sha256', 'uploads/auto_thumbs/' . $file)])) {
+                continue;
+            }
             if (!in_array($file, array('index.html', '.htaccess'))) {
                 @unlink($full . '/' . $file);
             }
