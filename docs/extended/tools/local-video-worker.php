@@ -174,7 +174,9 @@ function process_job(array $cfg, string $home, array $args): array
     check(count($args) === match ($action) {
         'prepare' => 6, 'run', 'status' => 3, 'ack' => 4, default => -1,
     }, 'invalid command');
-    $lock = fopen($home . '/worker.lock', 'c');
+    $lockPath = $home . '/worker.lock';
+    check(!is_link($lockPath) && (!file_exists($lockPath) || is_file($lockPath)), 'invalid worker lock');
+    $lock = fopen($lockPath, 'c');
     check(flock($lock, LOCK_EX | LOCK_NB), 'worker busy');
     $dir = $home . '/' . $key;
     $state = $dir . '/state.json';
@@ -207,6 +209,11 @@ function process_job(array $cfg, string $home, array $args): array
     check(is_array($job) && ($job['key'] ?? null) === $key && is_int($job['attempts'] ?? null) &&
         $job['attempts'] >= 0 && $job['attempts'] <= RETRIES && is_string($job['url'] ?? null) &&
         in_array($job['phase'] ?? null, ['queued', 'encoding', 'failed', 'verified', 'ready', 'acknowledged'], true), 'invalid journal');
+    $complete = in_array($job['phase'], ['verified', 'ready', 'acknowledged'], true);
+    check(($job['phase'] === 'queued') === ($job['attempts'] === 0) &&
+        is_string($job['source'] ?? null) && preg_match('/^[a-f0-9]{64}$/D', $job['source']) === 1 &&
+        (!$complete || (is_string($job['output'] ?? null) && preg_match('/^[a-f0-9]{64}$/D', $job['output']) === 1)),
+        'invalid journal');
     if ($action === 'status') {
         return $job;
     }
@@ -216,6 +223,9 @@ function process_job(array $cfg, string $home, array $args): array
     binding($cfg, $job);
     check(digest($dir . '/input', INPUT_LIMIT) === $job['source'], 'snapshot changed');
     if ($action === 'prepare') {
+        if (in_array($job['phase'], ['ready', 'acknowledged'], true)) {
+            check(digest($output, OUTPUT_LIMIT) === $job['output'], 'result changed');
+        }
         return $job;
     }
     if ($action === 'ack') {
@@ -256,6 +266,7 @@ function process_job(array $cfg, string $home, array $args): array
     if ($job['phase'] === 'verified') {
         $stage = $dir . '/attempt-' . $job['attempts'] . '/encoded.mp4';
         check(digest($stage, OUTPUT_LIMIT) === $job['output'], 'stage changed');
+        binding($cfg, $job);
         if (!file_exists($output) && !is_link($output)) {
             // Same filesystem, atomic create without replacement. Retain the stage for reconciliation.
             link($stage, $output);

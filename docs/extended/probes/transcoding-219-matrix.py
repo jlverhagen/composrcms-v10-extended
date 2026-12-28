@@ -91,7 +91,8 @@ def decode(path):
         for frame in media.decode():
             if isinstance(frame, av.VideoFrame):
                 y = frame.planes[0]
-                frames.append(b''.join(bytes(y)[r*y.line_size:r*y.line_size+frame.width] for r in range(frame.height)))
+                plane = bytes(y)
+                frames.append(b''.join(plane[r*y.line_size:r*y.line_size+frame.width] for r in range(frame.height)))
             else:
                 samples += frame.samples
     return codecs, size, frames, samples
@@ -139,6 +140,7 @@ acceptance(root/'silent.webm', False)
 acceptance(root/'sample.mp4', True)
 
 for phase, marker in [('encoding', 'mkdir($attempt, 0700);'),
+                      ('verified', "$job['phase'] = 'verified';\n        record($dir, $job);"),
                       ('verified', "link($stage, $output);")]:
     plan = seed(root/'sample.mov')
     key = plan[0]
@@ -171,6 +173,49 @@ with foreign.open('xb') as f:
 execute('run', plan[0], error='review required')
 assert foreign.read_bytes() == b'unrelated'
 
+# A changed live file and a changed private snapshot must both stop the operation.
+src = root / (secrets.token_hex(8)+'.mov')
+with src.open('xb') as f:
+    f.write((root/'sample.mov').read_bytes())
+plan = seed(src)
+execute('prepare', *plan)
+live = root/'site/uploads/galleries'/src.name
+with live.open('ab') as f:
+    f.write(b'new revision')
+changed = sha(live)
+execute('run', plan[0], error='source changed')
+assert sha(live) == changed and sha(home/plan[0]/'input') == plan[3]
+
+plan = seed(root/'sample.mov')
+execute('prepare', *plan)
+with (home/plan[0]/'input').open('ab') as f:
+    f.write(b'changed snapshot')
+execute('run', plan[0], error='snapshot changed')
+assert not (home/plan[0]/'result.mp4').exists()
+
+plan = seed(root/'sample.mov')
+execute('prepare', *plan)
+ready = execute('run', plan[0])
+with (home/plan[0]/'result.mp4').open('ab') as f:
+    f.write(b'changed result')
+execute('ack', plan[0], ready['output'], error='result changed')
+execute('prepare', *plan, error='result changed')
+assert execute('status', plan[0])['phase'] == 'ready'
+
+# An inaccessible sandbox binary must not cause an unsandboxed retry.
+plan = seed(root/'sample.mov')
+execute('prepare', *plan)
+temporary = root / ('optin-' + secrets.token_hex(12))
+temporary.mkdir(mode=0o700)
+cfg_file = temporary/'worker.json'
+cfg_file.touch(mode=0o600)
+settings = dict(env, COMPOSR_219_HOME=str(temporary))
+cfg_file.write_text(json.dumps({'enabled': False}))
+execute('run', plan[0], error='disabled', settings=settings)
+cfg_file.write_text(json.dumps(dict(cfg, password='', encoder=str(root/'missing-encoder'))))
+execute('run', plan[0], error='invalid runtime', settings=settings)
+assert execute('status', plan[0])['attempts'] == 0
+
 bad = root / (secrets.token_hex(8)+'.mp4')
 with bad.open('xb') as f:
     f.write(b'not video')
@@ -183,4 +228,4 @@ status = execute('status', plan[0])
 assert status['phase'] == 'failed' and status['attempts'] == 3
 assert sha(home/plan[0]/'input') == sha(bad) == sha(root/'site/uploads/galleries'/bad.name)
 assert not (home/plan[0]/'result.mp4').exists()
-print('PASS', sys.argv[1], calls, 'CLI calls, 3 media profiles, 2 interruptions, preservation and conflicts')
+print('PASS', sys.argv[1], calls, 'CLI calls, 3 media profiles, 3 interruptions, preservation and conflicts')
