@@ -186,4 +186,19 @@ for i, identifier in enumerate(ids):
         query(f"UPDATE cms_attachments SET a_original_filename='Synthetic sample.mov' WHERE id={identifier}")
     assert call(cms,'resume',key,digest)['phase']=='delivered'
     assert call(worker,'ack',key,digest)['phase']=='acknowledged'
-print('PASS',sys.argv[1],'native submission, transfer retry, 3 interruptions, replay, stale edit and file collision, 2 commit races, cache invalidation and receipt replay')
+# Remove the only saved reference after the last read. The SQL guard must still refuse publication.
+attachment, _ = seed()
+key,digest,body,source,initial = prepare('attachments',attachment)
+late = "$db->query_update('attachment_refs',array('r_referer_id'=>''),array('a_id'=>$id),'',1);"
+try:
+    library.write_text(original.replace(point,late+"\n            "+point))
+    assert call(cms,'deliver',key,digest,body=body,code=1)=='Conditional update refused'
+finally:
+    library.write_text(original)
+assert not (source.parent/(key+'.bin')).exists() and sha(source.read_bytes())==initial
+assert site/query(f"SELECT a_url FROM cms_attachments WHERE id={attachment}")==source
+assert 'No saved attachment reference' in call(cms,'resume',key,digest,code=1)
+query(f"UPDATE cms_attachment_refs SET r_referer_id='1' WHERE a_id={attachment}")
+assert call(cms,'resume',key,digest)['phase']=='delivered'
+assert call(worker,'ack',key,digest)['phase']=='acknowledged'
+print('PASS',sys.argv[1],'native submission, transfer retry, 3 interruptions, replay, stale edit and file collision, 3 commit races, cache invalidation and receipt replay')
