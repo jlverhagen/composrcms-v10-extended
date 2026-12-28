@@ -7,10 +7,19 @@ function ck($v,$s){++$GLOBALS['checks'];if(!$v){throw new RuntimeException($s);}
 function tc($s,$f){++$GLOBALS['cases'];try{$f();}catch(Throwable $e){$GLOBALS['failures'][]=array('case'=>$s,'error'=>get_class($e).': '.$e->getMessage());}}
 class FixtureStop extends Exception{}
 class Tempcode{public $name;public $params;public $text;public function __construct($text='',$name='',$params=array()){$this->text=$text;$this->name=$name;$this->params=$params;}public function attach($v){$this->text.=$v instanceof self?$v->evaluate():$v;}public function evaluate(){return $this->text;}public function is_empty(){return $this->text==='';}}
+function get_db_type(){return 'mysqli';}
+function get_db_site(){return 'fixture';}
+function is_guest($member){return $member===1;}
 class DBFixture{
+ public $busy=false, $allowed=[10,11], $owner=2;
  public $calls=array();public $missing=false;public $empty=false;public $inherit=false;
  public function get_table_prefix(){return 'fixture_';}
- public function query_select($table,$fields,$where=null,...$rest){$this->calls[]=array('select',$table,$fields,$where);if($this->missing||$this->empty){return array();}if ($fields === ['s_notes']) {
+ public function query_select($table,$fields,$where=null,...$rest){$this->calls[]=array('select',$table,$fields,$where);if($this->missing||$this->empty){return array();}if ($fields === ['id','t_assigned_to']) {
+  ck($where === ['t_section'=>7], 'scoped lookup');
+  return [['id'=>10,'t_assigned_to'=>null],['id'=>11,'t_assigned_to'=>2]];
+ }
+ if ($fields === ['id'] && isset($where['s_inheritable'])) {return $where['id']===8 ? [['id'=>8]] : [];}
+ if ($fields === ['s_notes']) {
   ck($table === 'test_sections' && $where === ['id'=>8,'s_inheritable'=>1], 'inheritable source only');
   return [['s_notes'=>'Inherited notes']];
  }
@@ -18,10 +27,16 @@ class DBFixture{
   ck($where === ['t_section'=>8,'t_enabled'=>1], 'enabled children only');
   return [['t_test'=>'First <tag>'], ['t_test'=>'Second']];
  }
- if(strpos($table,'tests t')===0){return array(test_row());}if($table==='group_privileges'){return array(array('group_id'=>4));}if($fields===array('DISTINCT s_assigned_to')){return array(array('s_assigned_to'=>2),array('s_assigned_to'=>null),array('s_assigned_to'=>99));}if($fields===array('DISTINCT t_assigned_to')){return array(array('t_assigned_to'=>2));}return $table==='test_sections'?array(section_row()):array(test_row());}
+ if(strpos($table,'tests t')===0){return array(test_row());}if($table==='group_privileges'){return array(array('group_id'=>4));}if($fields===array('DISTINCT s_assigned_to')){return array(array('s_assigned_to'=>2),array('s_assigned_to'=>null),array('s_assigned_to'=>99));}if($fields===array('DISTINCT t_assigned_to')){return array(array('t_assigned_to'=>2));}return $table==='test_sections'?array(['s_assigned_to'=>$this->owner]+section_row()):array(test_row());}
  public function query_select_value($table,$field,...$rest){return $field==='COUNT(*)'?7:'Inherited notes';}
- public function query_value_if_there($q){$this->calls[]=array('sql',$q);return 1;}
+ public function query_value_if_there($q){$this->calls[]=array('sql',$q);return $this->busy?0:1;}
  public function query($q){$this->calls[]=array('sql',$q);if($this->empty){return array();}
+ if (str_starts_with($q,'SELECT t.t_test,s.s_section')) {return $this->missing || !$this->allowed ? [] : [test_row()];}
+ if (str_starts_with($q,'SELECT t.id,t.t_status')) {
+  preg_match('/ IN \(([0-9,]+)\)/',$q,$m);
+  return array_map(fn($id)=>['id'=>$id,'t_status'=>$id-10],array_intersect($this->allowed,explode(',',$m[1])));
+ }
+ if (str_starts_with($q,'UPDATE ')) {$this->calls[]=['status',$q];return null;}
  if (strpos($q, ' AS tester_id') !== false) {
   ck(strpos($q, 'COALESCE(t.t_assigned_to,s.s_assigned_to)') !== false && strpos($q, 't.t_enabled=1 AND s.s_inheritable=0') !== false, 'effective owner and runnable scope');
   return [
@@ -41,7 +56,7 @@ class DBFixture{
  public function create_table(...$a){$this->calls[]=array_merge(array('create'),$a);}
  public function drop_table_if_exists(...$a){$this->calls[]=array_merge(array('drop'),$a);}
 }
-class ForumFixture{public $staff=true;public function get_username($id){return $id===99?null:($id===null?'Guest':'Member '.strval($id));}public function is_staff($id){return $this->staff;}public function is_super_admin($id){return $this->staff;}public function get_super_admin_groups(){return array(1);}public function get_moderator_groups(){return array(4);}public function member_group_query($groups,$max){return array(2=>array('username'=>'Tester'));}public function mrow_username($r){return $r['username'];}}
+class ForumFixture{public $admin=null;public $staff=true;public function get_username($id){return $id===99?null:($id===null?'Guest':'Member '.strval($id));}public function is_staff($id){return $this->staff;}public function is_super_admin($id){return $this->admin??$this->staff;}public function get_super_admin_groups(){return array(1);}public function get_moderator_groups(){return array(4);}public function member_group_query($groups,$max){return array(2=>array('username'=>'Tester'));}public function mrow_username($r){return $r['username'];}}
 function section_row(){return array('id'=>7,'s_section'=>'Section','s_notes'=>'Notes','s_inheritable'=>0,'s_assigned_to'=>2);}
 function test_row(){return array_merge(section_row(),array('id'=>10,'t_id'=>10,'t_section'=>7,'t_test'=>'Description <tag>','t_assigned_to'=>null,'t_enabled'=>1,'t_status'=>0,'t_inherit_section'=>null));}
 function reset_fixture(){$_GET=array();$_POST=array();$GLOBALS['SITE_DB']=new DBFixture();$GLOBALS['FORUM_DRIVER']=new ForumFixture();$GLOBALS['templates']=array();$GLOBALS['effects']=array();$GLOBALS['denied']=array();$GLOBALS['collaboration']=false;}
@@ -93,21 +108,132 @@ tc('registry/config/content/menu',function(){
  $ini=parse_ini_file($GLOBALS['root'].'/lang_custom/EN/tester.ini',true,INI_SCANNER_RAW);ck(isset($ini['strings']['TESTER_TESTS']),'native INI');
 });
 tc('install uninstall captured only',function(){reset_fixture();$m=module_fixture();ck($m->info()['version']===2&&count($m->get_entry_points())===5&&$m->get_wrapper_icon()!=='','module metadata');$m->install();ck(count($GLOBALS['SITE_DB']->calls)===2&&count($GLOBALS['effects'])===3,'captured schema/privileges');$m->uninstall();ck(count($GLOBALS['SITE_DB']->calls)===4&&count($GLOBALS['effects'])===6,'captured drops only');});
-foreach(array('go','_go','stats','add_test','_add_test','add','_add','edit','_edit','__edit','unknown')as$type){foreach(array(false,true)as$empty){tc('route '.$type.' '.(int)$empty,function()use($type,$empty){reset_fixture();$GLOBALS['SITE_DB']->empty=$empty;$_GET=array('type'=>$type,'id'=>7);$_POST=array('id'=>7,'assigned_to'=>-1,'section'=>'New','notes'=>'Note');$m=module_fixture();$m->pre_run();if($empty&&in_array($type,array('add_test','edit','_edit','__edit'),true)){assert_stop(function()use($m){$m->run();},in_array($type,array('_edit','__edit'),true)?'missing':'empty');}else{ck($m->run() instanceof Tempcode,'route returns');}});}}
-foreach(array(false,true)as$missing){tc('report guard '.(int)$missing,function()use($missing){reset_fixture();$GLOBALS['SITE_DB']->missing=$missing;$_GET=array('type'=>'report','id'=>10);$m=module_fixture();if($missing){assert_stop(function()use($m){$m->pre_run();},'missing');ck($GLOBALS['effects']===array(),'missing before feedback');}else{$m->pre_run();ck($m->id===10&&$m->test==='Description <tag>','actual row retained');ck($m->run()->name==='TESTER_REPORT','existing report succeeds');$effects=array_values(array_filter($GLOBALS['effects'],function($x){return $x[0]==='comments';}));ck($effects[0][1][5]==='Bug: Description <tag>','native replacement');}});}
+// The Hub also runs this probe against its exact pre-W15 source snapshot.
+$historical = hash('sha256', trim(file_get_contents($root.'/site/pages/modules_custom/tester.php'))) === '88af8890c0502b9ca57f364f2f1bab044a608439b7f56da9984e3ef353e9f3fd';
+foreach(array('go','_go','stats','add_test','_add_test','add','_add','edit','_edit','__edit','unknown')as$type){foreach(array(false,true)as$empty){tc('route '.$type.' '.(int)$empty,function()use($type,$empty,$historical){reset_fixture();$GLOBALS['SITE_DB']->empty=$empty;$_GET=array('type'=>$type,'id'=>7);$_POST=array('id'=>7,'assigned_to'=>-1,'section'=>'New','notes'=>'Note');$m=module_fixture();$m->pre_run();if(!$historical && $empty && $type==="_add_test"){assert_stop(function()use($m){$m->run();},"missing");}elseif($empty&&in_array($type,array('add_test','edit','_edit','__edit'),true)){assert_stop(function()use($m){$m->run();},in_array($type,array('_edit','__edit'),true)?'missing':'empty');}else{ck($m->run() instanceof Tempcode,'route returns');}});}}
+foreach(array(false,true)as$missing){tc('report guard '.(int)$missing,function()use($missing){reset_fixture();$GLOBALS['SITE_DB']->missing=$missing;$_GET=array('type'=>'report','id'=>10);$m=module_fixture();if($missing){assert_stop(function()use($m){$m->pre_run();},'missing');ck(!array_intersect(['comment','comments'],array_column($GLOBALS['effects'],0)),'missing before feedback');}else{$m->pre_run();ck($m->id===10&&$m->test==='Description <tag>','actual row retained');ck($m->run()->name==='TESTER_REPORT','existing report succeeds');$effects=array_values(array_filter($GLOBALS['effects'],function($x){return $x[0]==='comments';}));ck($effects[0][1][5]==='Bug: Description <tag>','native replacement');}});}
 foreach(array('go','stats','_go','report','add','_add','edit','_edit','__edit')as$type){tc('perform privilege '.$type,function()use($type){reset_fixture();$_GET=array('type'=>$type);$GLOBALS['denied']=array('perform_tests');$m=module_fixture();assert_stop(function()use($m){$m->run();},'denied');ck($GLOBALS['SITE_DB']->calls===array(),'run guard before route calls (pre_run separate)');});}
 foreach(array('add','add_test','_add','_add_test')as$method){tc('add privilege '.$method,function()use($method){reset_fixture();$GLOBALS['denied']=array('add_tests');$m=module_fixture();assert_stop(function()use($m,$method){$m->$method();},'denied');ck($GLOBALS['SITE_DB']->calls===array(),'no write/read on add denial');});}
 foreach(array('_edit','__edit')as$method){foreach(array(false,true)as$staff){tc('edit ownership '.$method.' '.(int)$staff,function()use($method,$staff){reset_fixture();$_GET=array('id'=>7);$_POST=array('delete'=>1);$GLOBALS['FORUM_DRIVER']->staff=$staff;$GLOBALS['denied']=array('edit_own_tests');$m=module_fixture();assert_stop(function()use($m,$method){$m->$method();},'denied');ck($GLOBALS['SITE_DB']->calls===array(),'privilege guard');});}}
+if ($historical) {
 tc('status captures existing permissive contract',function(){reset_fixture();$_POST=array('test_10'=>'2','test_11'=>'99','test_12'=>array('bad'),'test_bad'=>'1',17=>'0');module_fixture()->_go();$writes=array_values(array_filter($GLOBALS['SITE_DB']->calls,function($c){return $c[0]==='update';}));ck(count($writes)===2&&$writes[1][2]['t_status']===99,'known unconstrained status preserved; #215');});
 foreach(array(-1,2)as$assignee){tc('new tests '.$assignee,function()use($assignee){reset_fixture();$_POST=array('add_1_test'=>'New <tag>','add_1_assigned_to'=>$assignee,'add_1_inherit_section'=>-1,'add_1_enabled'=>1,'junk'=>'ignored');module_fixture()->_add_new_tests(7);$c=$GLOBALS['SITE_DB']->calls;ck(count($c)===1&&$c[0][2]['t_section']===7&&$c[0][2]['t_inherit_section']===null,'new row contract');ck($c[0][2]['t_assigned_to']===($assignee===-1?null:2),'null assignee conversion');});}
 tc('edit captures child update and delete',function(){reset_fixture();$_GET=array('id'=>7);$_POST=array('assigned_to'=>2,'section'=>'Edited','notes'=>'Notes','edit_10_test'=>'Changed','edit_10_assigned_to'=>-1,'edit_10_inherit_section'=>-1,'edit_11_test'=>'Delete','edit_11_delete'=>1);ck(module_fixture()->__edit() instanceof Tempcode,'edit result');$writes=array_values(array_filter($GLOBALS['SITE_DB']->calls,function($c){return in_array($c[0],array('update','delete'),true);}));ck(count($writes)===3&&$writes[1][2]['t_inherit_section']===null,'captured mutations only');});
 tc('section delete captured only',function(){reset_fixture();$_GET=array('id'=>7);$_POST=array('delete'=>1);module_fixture()->__edit();$c=$GLOBALS['SITE_DB']->calls;ck($c[1][0]==='delete'&&$c[2][0]==='delete','two captured deletes');});
-// The Hub also runs this probe against its exact pre-W15 source snapshot.
-$historical = hash('sha256', trim(file_get_contents($root.'/site/pages/modules_custom/tester.php'))) === '88af8890c0502b9ca57f364f2f1bab044a608439b7f56da9984e3ef353e9f3fd';
-if ($historical) {
 tc('inheritance limitation reproduced',function(){reset_fixture();$GLOBALS['SITE_DB']->inherit=true;module_fixture()->go();$t=array_values(array_filter($GLOBALS['templates'],function($t){return $t->name==='TESTER_TEST_SET';}));ck(count($t)===2&&isset($t[0]->params['TESTS'][0]['t_test'])&&!isset($t[0]->params['TESTS'][0]['T_TEST']),'known lowercase inherited row, not correctness acceptance; #215');});
 tc('statistics limitation reproduced',function(){reset_fixture();$s=module_fixture()->stats();ck($s->params['NUM_TESTS']==='3','known last-tester totals replace global21; #215');});
 } else {
+    function writes() {
+        return array_values(array_filter($GLOBALS['SITE_DB']->calls, fn($c)=>in_array($c[0], ['insert','update','delete','status'], true)));
+    }
+    function submit_fixture($type, $post, $stop=null) {
+        $_GET=['type'=>$type,'id'=>7];
+        $_POST=$post;
+        if ($stop===null) {
+            ck(module_fixture()->run() instanceof Tempcode, 'completed');
+        } else {
+            assert_stop(fn()=>module_fixture()->run(), $stop);
+            ck(writes()===[], 'rejected before all writes');
+        }
+    }
+    foreach (['99','-1','01','1.0','2 ',['1'],true,1.0] as $value) {
+        tc('invalid status '.json_encode($value), function () use ($value) {
+            reset_fixture();
+            submit_fixture('_go',['test_10'=>'1','test_11'=>$value],'missing');
+        });
+    }
+    foreach (['bad','1e2','010','0','2147483648','11_more'] as $id) {
+        tc('invalid test id '.$id, function () use ($id) {
+            reset_fixture();
+            submit_fixture('_go',['test_10'=>2,'test_'.$id=>1],'missing');
+        });
+    }
+    foreach ([false,true] as $admin) {
+        tc('staff override '.(int)$admin, function () use ($admin) {
+            reset_fixture();
+            $GLOBALS['FORUM_DRIVER']->admin=$admin;
+            $_GET=['show_for_all'=>1,'tester'=>3];
+            module_fixture()->go();
+            submit_fixture('_go',['test_10'=>'2','test_11'=>'0']);
+            ck(count(writes())===1 && str_contains(writes()[0][1],'WHEN 10 THEN 2 WHEN 11 THEN 0'),'single status statement');
+            $_GET=['type'=>'report','id'=>10];
+            $m=module_fixture();
+            $m->pre_run();
+            $GLOBALS['SITE_DB']->allowed=[];
+            assert_stop(fn()=>$m->run(),'missing');
+            ck(!array_intersect(['comment','comments'],array_column($GLOBALS['effects'],0)),'recheck before feedback');
+            $queries=0;
+            foreach ($GLOBALS['SITE_DB']->calls as $call) {
+                if ($call[0]!=='sql' || !str_contains($call[1],'fixture_tests t')) {continue;}
+                $queries++;
+                ck(str_contains($call[1],'COALESCE(t.t_assigned_to,s.s_assigned_to)=2')===!$admin,'effective assignment');
+                ck(str_contains($call[1],'t.t_enabled=1 AND s.s_inheritable=0'),'runnable only');
+            }
+            ck($queries===5,'list, read, write and both report checks');
+        });
+    }
+    tc('busy lock',function () {
+        reset_fixture();
+        $GLOBALS['SITE_DB']->busy=true;
+        submit_fixture('_go',['test_10'=>1],'denied');
+    });
+    tc('mixed status scope',function () {
+        reset_fixture();
+        submit_fixture('_go',['test_10'=>1,'test_12'=>0],'denied');
+        ck(str_contains(end($GLOBALS['SITE_DB']->calls)[1],'RELEASE_LOCK'),'released on exception');
+    });
+    tc('unchanged results',function () {
+        reset_fixture();
+        submit_fixture('_go',['test_10'=>'0','test_11'=>'1']);
+        ck(writes()===[],'no redundant update');
+    });
+    $section=['assigned_to'=>2,'section'=>'Edited','notes'=>'Notes'];
+    $child=['edit_10_test'=>'Changed','edit_10_assigned_to'=>-1,'edit_10_inherit_section'=>8,'edit_10_enabled'=>1];
+    $new=['add_1_test'=>'New','add_1_assigned_to'=>2,'add_1_inherit_section'=>-1,'add_1_enabled'=>1];
+    foreach ([
+        [['edit_12_test'=>'Other'],'denied'],
+        [['edit_12_delete'=>1],'denied'],
+        [['edit_010_test'=>'Duplicate'],'missing'],
+        [['edit_10_inherit_section'=>7],'missing'],
+        [['edit_10_inherit_section'=>9],'missing'],
+        [['edit_10_enabled'=>2],'missing'],
+        [['assigned_to'=>1],'denied'],
+        [['edit_10_assigned_to'=>99],'denied'],
+        [['add_1_assigned_to'=>99]+$new,'denied'],
+    ] as [$bad,$reason]) {
+        tc('reject edit '.json_encode($bad),function () use ($bad,$reason,$section,$child) {
+            reset_fixture();
+            submit_fixture('__edit',$bad+$section+$child,$reason);
+        });
+    }
+    foreach (['_add_test','__edit','_edit'] as $type) {
+        tc('foreign section '.$type,function () use ($type,$new) {
+            reset_fixture();
+            $GLOBALS['FORUM_DRIVER']->staff=false;
+            $GLOBALS['SITE_DB']->owner=3;
+            submit_fixture($type,['id'=>7,'delete'=>1]+$new,'denied');
+        });
+    }
+    tc('add during edit requires add privilege',function () use ($new,$section) {
+        reset_fixture();
+        $GLOBALS['denied']=['add_tests'];
+        submit_fixture('__edit',$section+$new,'denied');
+    });
+    tc('owned section writes',function () use ($section,$child,$new) {
+        reset_fixture();
+        $GLOBALS['FORUM_DRIVER']->staff=false;
+        submit_fixture('__edit',$section+$child+$new+['edit_11_test'=>'Delete','edit_11_delete'=>1]);
+        $w=writes();
+        ck(count($w)===4 && $w[0][3]===['id'=>7,'s_assigned_to'=>2],'owner guard');
+        ck($w[1][3]===['id'=>10,'t_section'=>7] && $w[1][2]['t_inherit_section']===8,'update scope');
+        ck($w[2][2]===['id'=>11,'t_section'=>7],'delete scope');
+        ck($w[3][2]['t_section']===7 && $w[3][2]['t_status']===0,'insert scope');
+    });
+    tc('section delete scope',function () {
+        reset_fixture();
+        submit_fixture('__edit',['delete'=>1]);
+        ck(count(writes())===2 && writes()[1][2]===['t_section'=>7],'section children only');
+    });
     function rendered($name) {
         return array_values(array_filter($GLOBALS['templates'], function ($t) use ($name) {
             return $t->name === $name;
@@ -149,5 +275,5 @@ tc('statistics limitation reproduced',function(){reset_fixture();$s=module_fixtu
     });
 }
 foreach(array(null,2,99)as$member){tc('form helpers '.json_encode($member),function()use($member){reset_fixture();$m=module_fixture();ck($m->get_tester_list($member) instanceof Tempcode,'tester list');ck($m->get_test_form_fields('edit_10','Test',$member,1,null) instanceof Tempcode,'test fields');ck($m->get_test_section_form_fields('Section','Notes',$member,0) instanceof Tempcode,'section fields');ck($m->get_section_list(7,true) instanceof Tempcode,'inheritable list');});}
-echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual18-payload addon sources, native regex/array/string/INI; DB/schema/permissions/forum/form/Tempcode/feedback/UI effects captured. Install/uninstall are inert call records only. No real SQL/CMS/install/upgrade/uninstall/FPM/browser/feedback/access/security or full functional acceptance. Status and edit-child write contracts remain pending #215.'),JSON_PRETTY_PRINT)."\n";
+echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual18-payload addon sources, native regex/array/string/INI; DB/schema/permissions/forum/form/Tempcode/feedback/UI effects captured. Install/uninstall are inert call records only. No real SQL/CMS/install/upgrade/uninstall/FPM/browser/feedback/access/security or full functional acceptance.'),JSON_PRETTY_PRINT)."\n";
 exit(count($failures)?1:0);
