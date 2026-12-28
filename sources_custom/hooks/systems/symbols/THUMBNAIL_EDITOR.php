@@ -8,6 +8,9 @@ class Hook_symbol_THUMBNAIL_EDITOR
 {
     public function run($param)
     {
+        if (count($param) < 3) {
+            return '';
+        }
         list($mode, $url, $thumb) = $param;
         $base = get_custom_base_url() . '/';
         $script = find_script('attachment') . '?id=';
@@ -29,6 +32,9 @@ class Hook_symbol_THUMBNAIL_EDITOR
             $thumb = $url . '&thumb=1&no_count=1';
         } else {
             $source = str_starts_with($url, $base) ? substr($url, strlen($base)) : $url;
+            if (preg_match('/%(?!20)/', $source) || preg_match('/%(?:2f|5c|25)/i', $thumb)) {
+                return '';
+            }
             $target = rawurldecode(str_starts_with($thumb, $base) ? substr($thumb, strlen($base)) : $thumb);
             if (!(str_starts_with($source, 'uploads/filedump/') && str_starts_with($target, 'uploads/auto_thumbs/')) &&
                 !(str_starts_with($source, 'uploads/attachments/') && str_starts_with($target, 'uploads/attachments_thumbs/'))) {

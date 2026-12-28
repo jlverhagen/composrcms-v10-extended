@@ -322,8 +322,8 @@ $height = thumbnail_editor_number($_GET['thumb_height'] ?? get_option('thumb_wid
 $source = $_GET['file'] ?? null;
 $target = $_GET['thumb'] ?? null;
 if (array_key_exists('attachment_id', $_GET)) {
-    $id = thumbnail_editor_number($_GET['attachment_id'], 1, 999999999);
-    $records = $GLOBALS['SITE_DB']->query_select('attachments', array('a_url', 'a_thumb_url'), array('id' => $id), '', 1);
+    $requested_id = thumbnail_editor_number($_GET['attachment_id'], 1, 999999999);
+    $records = $GLOBALS['SITE_DB']->query_select('attachments', array('a_url', 'a_thumb_url'), array('id' => $requested_id), '', 1);
     if ($source !== null || $target !== null || !$records) {
         warn_exit('Reopen the attachment from its page.');
     }
@@ -344,7 +344,7 @@ if (is_string($source) && str_starts_with($source, 'uploads/filedump/')) {
     $target = thumbnail_editor_path($target, 'attachments_thumbs');
 }
 $attachment = thumbnail_editor_pair($source, $target);
-if (isset($id) && array_key_exists('attachment_id', $_GET) && $attachment['id'] !== $id) {
+if (array_key_exists('attachment_id', $_GET) && $attachment['id'] !== $requested_id) {
     warn_exit('The attachment changed. Reopen the editor.');
 }
 $original = thumbnail_editor_local($source);
