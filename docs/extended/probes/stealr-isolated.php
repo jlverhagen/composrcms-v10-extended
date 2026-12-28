@@ -194,6 +194,30 @@ foreach(['negative','zero','overflow','gift overflow','unknown','count','recent'
  }
  $e=play();ck(!$e['charges']&&!$e['gifts']&&!$e['values'],'no effects');
 });
+foreach ([0,1] as $mode) tc('ranking and eligibility '.$mode,function()use($mode){
+ reset_fixture();
+ $GLOBALS['options']['stealr_type']=types()[$mode];
+ $GLOBALS['options']['stealr_number']='10';
+ $GLOBALS['options']['stealr_destination']='Remove from circulation';
+ $GLOBALS['FORUM_DB']->excluded=[98];
+ $GLOBALS['FORUM_DRIVER']->members=[];
+ foreach([0,77,88,98,14,15,13,12,11,11] as $id){
+  $GLOBALS['FORUM_DRIVER']->members[]=['id'=>$id,'m_last_visit_time'=>$id===13?1:2];
+ }
+ $GLOBALS['balances']=[11=>40,12=>40,13=>5,14=>0,15=>-1,77=>100,88=>110,98=>120];
+ play();
+ ck(victim_ids()===($mode?[11,12,13]:[13,11,12]),'eligible positive balances, visit order and stable ID ties');
+});
+tc('ambiguous name and missing group',function(){
+ foreach(['Duplicate','Missing'] as $group){
+  reset_fixture();
+  $GLOBALS['options']['stealr_type']=types()[3];
+  $GLOBALS['options']['stealr_group']=$group;
+  $GLOBALS['FORUM_DRIVER']->groups=[4=>'Duplicate',7=>'Duplicate'];
+  $e=play();
+  ck(!$e['charges']&&!$e['gifts']&&!$e['values'],'unresolved group must skip');
+ }
+});
 tc('interrupted credit',function(){
  reset_fixture();$GLOBALS['interrupt']=true;
  try{play();ck(false,'expected interruption');}catch(\RuntimeException $e){ck($e->getMessage()==='interrupt','credit failed');}
