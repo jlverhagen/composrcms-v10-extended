@@ -10,11 +10,26 @@ The count must be a positive decimal integer at most 100 and the amount at most 
 
 The scheduler reads the legacy weekly timestamp and a separate values row named `stealr_weekly_state` directly from the database. A unique insert or conditional update assigns a single owner. Successful rounds wait seven days from completion. No eligible transfer leaves the week available. A held round prevents new charges even after seven days. This works without transactions on MyISAM.
 
-A `run`, `debit` or `credit` state can indicate work in progress or an interruption. The latter two store the owner, completed count, source ID, destination ID (zero for removal), and amount. A phase records intent and does not prove completion. Never clear the state on a timer. If a worker stopped, preserve the state and compare the points fields, charge log and gifts before any manual repair. An interruption can leave a debit without a matching gift. There is no automatic reconciliation or administrator recovery interface yet. This guard serializes Stealr jobs only. Unrelated writers to the points fields are outside the claim.
+A `run`, `debit` or `credit` state can indicate work in progress or an interruption. The latter two store the owner, completed count, source ID, destination ID (zero for removal), and amount. A phase records intent and does not prove completion. Never clear the state on a timer. If a worker stopped, preserve the state and compare the points fields, charge log and gifts before any manual repair. An interruption can leave a debit without a matching gift.
 
-The candidate records native charges and gifts. It omits the legacy private topics and notifications pending a permissions and delivery review. It neither removes historical messages nor edits pre-existing ledger records.
+### Administrator recovery and history in 10.01
 
-### Private verification
+The addon registry upgrade creates `stealr_history`. Its rows are retained on reinstall. The weekly job stays inactive if the table is missing or it cannot acquire a MySQL/MariaDB named lock. The scheduler and recovery action share this lock. Neither lock nor journal serializes unrelated writers to member points fields.
+
+A super-administrator can use **Admin Zone > Tools > Stealr history and recovery**. This page lists 50 events at a time, including the UTC timestamp, abbreviated round ID, source and destination IDs, amount, action and administrator ID. History starts with the upgrade. Records include the original points counters for reconciliation and are not automatically purged. Restrict database and backup access accordingly.
+
+1. Allow the active worker to finish. A five-minute minimum age and an exclusive lock protect the recovery action. Inspect the charge and gift logs and both members' points counters. A phase alone is insufficient evidence.
+2. For a confirmed missing gift, select **Credit member** only after checking the displayed recipient and amount. This option requires matching debit and credit intents, a single corresponding charge, unchanged recipient gift counter, expected source spending and no gift to that recipient since the debit began. Unrelated same-second entries can suppress the option. The server rechecks eligibility and evidence on submit.
+3. In ambiguous cases, including legacy holds without a journal or an interrupted repair, reconcile separately. After verification, choose **Close without moving any points**. This is an administrator attestation, not an automatic balance correction.
+4. Confirm the action. The form requires CSRF protection and a current review for the same administrator. A repair writes its intent before invoking the gift service. Neither action repeats the debit. Successful recovery ends the round and starts a fresh seven-day interval. Review history after a lost response.
+
+The only game notice is a best-effort **received points** notification after finalisation. It requires a saved nonzero setting, effective permission and access to the points zone and page. The recipient receives the amount without the other member's identity. Removal, ambiguous work and manual closure do not dispatch. No private topics, staff copies or automatic retries are generated. An attempt is not delivery confirmation. Historical messages are retained.
+
+### Private recovery verification
+
+PHP 8.2 through 8.5 passed 65 cases and 1,062 assertions per version against source and extracted payloads. Ten-file addon archives matched across versions. The historical Hub pin passed separately. On a synthetic stock MyISAM installation, the native CLI renderer and form handler accepted a confirmed credit after an injected gift failure on all four PHP versions. Early, non-admin, stale and replayed attempts were refused. Four simultaneous PHP 8.5 recovery workers produced one credit. A same-second ledger conflict required separate reconciliation. Closing it did not move additional points. Native soft upgrade and repeat upgrade preserved all 53 existing events. Web-only opt-in, opt-out, notice content and pagination were checked without external delivery. The tests use a synthetic administrator context, not an authenticated browser session.
+
+### Earlier private gameplay verification
 
 Core 966570d7 and Hub 178e8d0f, PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14. Each version passed 50 cases and 695 assertions on source and extracted package. All eight-file packages were byte-identical across PHP versions. The historical Hub pin passed separately.
 

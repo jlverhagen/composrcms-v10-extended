@@ -177,10 +177,12 @@ class Hook_cron_stealr
     {
         try {
             require_code('notifications');
+            require_code('zones');
+            $zone = get_page_zone('points', false);
             $setting = $GLOBALS['SITE_DB']->query_select_value_if_there('notifications_enabled', 'l_setting',
                 array('l_member_id' => $to, 'l_notification_code' => 'received_points', 'l_code_category' => ''));
             if (!$this->eligible($to) || empty($setting) || !notifications_enabled('received_points', null, $to)
-                || !has_page_access($to, 'points')) {
+                || $zone === null || !has_zone_access($to, $zone) || !has_page_access($to, 'points', $zone, true)) {
                 $this->record($state, 'notice_skipped');
                 return;
             }

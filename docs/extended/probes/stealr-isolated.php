@@ -12,7 +12,9 @@ function core_function($path,$name){$ts=token_get_all(file_get_contents($path));
 function get_db_type(){return 'mysqli';}
 function get_db_site(){return 'fixture';}
 function get_member(){return $GLOBALS['actor']??88;}
-function has_page_access($id,$page){return empty($GLOBALS['deny_page']);}
+function get_page_zone($page,$error){return 'site';}
+function has_zone_access($id,$zone){return $zone==='site';}
+function has_page_access($id,$page,$zone,$now){ck($zone==='site' && $now,'zone check');return empty($GLOBALS['deny_page']);}
 function notifications_enabled($code,$cat,$id){return empty($GLOBALS['disabled']);}
 function do_notification_lang($code,...$args){return do_lang($code,...$args);}
 function dispatch_notification(...$args){
@@ -121,7 +123,7 @@ function reset_fixture(){
 }
 function victim_ids(){return array_map(function($a){return $a[0];},$GLOBALS['effects']['charges']);}
 function types(){return array('Members that are inactive, but has lots points','Members that are rich','Members that are random','Members that are in a certain usergroup');}
-tc('registry/config/language',function(){reset_fixture();$r=new Hook_addon_registry_stealr();ck(count($r->get_file_list())===10&&count(array_unique($r->get_file_list()))===10,'ten payloads');foreach($r->get_file_list()as$p){ck(is_file($GLOBALS['root'].'/'.$p),'payload exists');}ck($r->get_dependencies()['requires']===array('Cron','cns_forum','points','pointstore'),'current dependencies');ck($r->get_version()===10.0&&$r->get_chmod_array()===array()&&$r->get_chmod_array(true)===array()&&$r->get_copyright_attribution()===array()&&$r->get_applicable_tutorials()===array(),'metadata arrays');foreach(array('get_author','get_category','get_description','get_licence','get_default_icon')as$m){ck(is_string($r->$m())&&$r->$m()!=='','metadata text');}$defaults=array('group'=>'Member','number'=>'1','points'=>'10','type'=>types()[0],'destination'=>'Random eligible member');foreach($defaults as$n=>$v){$class=__NAMESPACE__.'\\Hook_config_stealr_'.$n;$ob=new $class();$d=$ob->get_details();ck($ob->get_default()===$v&&$d['addon']==='stealr'&&$d['category']==='POINTSTORE','config contract');if($n==='type'){ck(explode('|',$d['list_options'])===types(),'four strategies');}}$ini=\parse_ini_file($GLOBALS['root'].'/lang_custom/EN/stealr.ini',true,INI_SCANNER_RAW);foreach(array('STEALR_GET','STEALR_GAVE_YOU','STEALR_PT_TOPIC','STEALR_PT_TOPIC_POST')as$k){ck(isset($ini['strings'][$k]),'native language key');}});
+tc('registry/config/language',function(){reset_fixture();$r=new Hook_addon_registry_stealr();ck(count($r->get_file_list())===10&&count(array_unique($r->get_file_list()))===10,'ten payloads');foreach($r->get_file_list()as$p){ck(is_file($GLOBALS['root'].'/'.$p),'payload exists');}ck($r->get_dependencies()['requires']===array('Cron','cns_forum','points','pointstore'),'current dependencies');ck($r->get_version()===10.01&&$r->get_chmod_array()===array()&&$r->get_chmod_array(true)===array()&&$r->get_copyright_attribution()===array()&&$r->get_applicable_tutorials()===array(),'metadata arrays');foreach(array('get_author','get_category','get_description','get_licence','get_default_icon')as$m){ck(is_string($r->$m())&&$r->$m()!=='','metadata text');}$defaults=array('group'=>'Member','number'=>'1','points'=>'10','type'=>types()[0],'destination'=>'Random eligible member');foreach($defaults as$n=>$v){$class=__NAMESPACE__.'\\Hook_config_stealr_'.$n;$ob=new $class();$d=$ob->get_details();ck($ob->get_default()===$v&&$d['addon']==='stealr'&&$d['category']==='POINTSTORE','config contract');if($n==='type'){ck(explode('|',$d['list_options'])===types(),'four strategies');}}$ini=\parse_ini_file($GLOBALS['root'].'/lang_custom/EN/stealr.ini',true,INI_SCANNER_RAW);foreach(array('STEALR_GET','STEALR_GAVE_YOU','STEALR_PT_TOPIC','STEALR_PT_TOPIC_POST')as$k){ck(isset($ini['strings'][$k]),'native language key');}});
 function play(){
  (new Hook_cron_stealr())->run();
  return $GLOBALS['effects'];

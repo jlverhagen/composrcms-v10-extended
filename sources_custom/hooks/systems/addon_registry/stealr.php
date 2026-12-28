@@ -36,7 +36,7 @@ class Hook_addon_registry_stealr
      */
     public function get_version()
     {
-        return cms_version_number();
+        return 10.01;
     }
 
     /**
@@ -128,6 +128,18 @@ class Hook_addon_registry_stealr
         return 'themes/default/images/icons/48x48/menu/_generic_admin/component.png';
     }
 
+    // Retain the audit and any interrupted round across upgrades and reinstalls.
+    public function install($upgrade_from = null)
+    {
+        $db = $GLOBALS['SITE_DB'];
+        if (!$db->table_exists('stealr_history', true)) {
+            $db->create_table('stealr_history', array(
+                'id' => '*AUTO', 's_time' => 'TIME', 's_state' => 'SHORT_TEXT', 's_event' => 'ID_TEXT',
+                's_actor' => 'INTEGER', 's_used' => 'INTEGER', 's_given' => 'INTEGER',
+            ));
+        }
+    }
+
     /**
      * Get a list of files that belong to this addon
      *
@@ -147,17 +159,5 @@ class Hook_addon_registry_stealr
             'sources_custom/hooks/systems/config/stealr_points.php',
             'sources_custom/hooks/systems/config/stealr_type.php',
         );
-    }
-
-    // Retain the audit and any interrupted round across upgrades and reinstalls.
-    public function install($upgrade_from = null)
-    {
-        $db = $GLOBALS['SITE_DB'];
-        if (!$db->table_exists('stealr_history', true)) {
-            $db->create_table('stealr_history', array(
-                'id' => '*AUTO', 's_time' => 'TIME', 's_state' => 'SHORT_TEXT', 's_event' => 'ID_TEXT',
-                's_actor' => 'INTEGER', 's_used' => 'INTEGER', 's_given' => 'INTEGER',
-            ));
-        }
     }
 }
