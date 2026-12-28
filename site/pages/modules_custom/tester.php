@@ -111,13 +111,26 @@ class Module_tester
      */
     public function get_entry_points($check_perms = true, $member_id = null, $support_crosslinks = true, $be_deferential = false)
     {
-        return array(
+        $entries = array(
             'add_test' => array('ADD_TEST', 'menu/_generic_admin/add_one'),
             'add' => array('ADD_TEST_SECTION', 'menu/_generic_admin/add_one_category'),
             'edit' => array('EDIT_TEST_SECTION', 'menu/_generic_admin/edit_one_category'),
             'go' => array('RUN_THROUGH_TESTS', 'buttons/proceed'),
             'stats' => array('TEST_STATISTICS', 'menu/_generic_admin/view_this'),
         );
+        if ($check_perms) {
+            $member_id = $member_id ?? get_member();
+            if (!has_privilege($member_id, 'perform_tests')) {
+                return array();
+            }
+            if (!has_privilege($member_id, 'add_tests')) {
+                unset($entries['add_test'], $entries['add']);
+            }
+            if (!has_privilege($member_id, 'edit_own_tests')) {
+                unset($entries['edit']);
+            }
+        }
+        return $entries;
     }
 
     public $title;
@@ -153,10 +166,7 @@ class Module_tester
 
         if ($type == 'report') {
             $id = get_param_integer('id');
-            $test_row = $GLOBALS['SITE_DB']->query_select('tests t LEFT JOIN ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'test_sections s ON t.t_section=s.id', array('*'), array('t.id' => $id), '', 1);
-            if (!array_key_exists(0, $test_row)) {
-                warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
-            }
+            $test_row = $this->report_row($id);
 
             $section = $test_row[0]['s_section'];
             $test = $test_row[0]['t_test'];
@@ -219,6 +229,21 @@ class Module_tester
         // Decide what we're doing
         $type = get_param_string('type', 'go');
 
+        // Serialize Tester mutations on MyISAM, including the section lookup
+        // and all child writes. This lock does not cover external writers.
+        if (in_array($type, array('_go', '_add', '_add_test', '__edit'), true) && (strpos(get_db_type(), 'mysql') === 0)) {
+            $db = $GLOBALS['SITE_DB'];
+            $name = 'tester_' . sha1(get_db_site() . '/' . $db->get_table_prefix());
+            if (intval($db->query_value_if_there("SELECT GET_LOCK('" . $name . "', 0)", true, true)) !== 1) {
+                access_denied('ACCESS_DENIED');
+            }
+            try {
+                return $this->$type();
+            } finally {
+                $db->query_value_if_there("SELECT RELEASE_LOCK('" . $name . "')", true, true);
+            }
+        }
+
         if ($type == 'stats') {
             return $this->stats();
         }
@@ -263,50 +288,48 @@ class Module_tester
      */
     public function stats()
     {
-        $num_tests_successful = $GLOBALS['SITE_DB']->query_select_value('tests', 'COUNT(*)', array('t_status' => 1, 't_enabled' => 1));
-        $num_tests_failed = $GLOBALS['SITE_DB']->query_select_value('tests', 'COUNT(*)', array('t_status' => 2, 't_enabled' => 1));
-        $num_tests_incomplete = $GLOBALS['SITE_DB']->query_select_value('tests', 'COUNT(*)', array('t_status' => 0, 't_enabled' => 1));
-        $num_tests = $num_tests_successful + $num_tests_failed + $num_tests_incomplete;
+        // Count runnable rows once. A test-level assignment overrides its section.
+        $prefix = $GLOBALS['SITE_DB']->get_table_prefix();
+        $assignee = 'COALESCE(t.t_assigned_to,s.s_assigned_to)';
+        $rows = $GLOBALS['SITE_DB']->query('SELECT ' . $assignee . ' AS tester_id,t.t_status,COUNT(*) AS test_count'
+            . ' FROM ' . $prefix . 'tests t INNER JOIN ' . $prefix . 'test_sections s ON t.t_section=s.id'
+            . ' WHERE t.t_enabled=1 AND s.s_inheritable=0 AND t.t_status IN (0,1,2)'
+            . ' GROUP BY ' . $assignee . ',t.t_status ORDER BY tester_id,t.t_status');
+
+        $totals = array(0, 0, 0);
+        $groups = array();
+        foreach ($rows as $row) {
+            $key = is_null($row['tester_id']) ? 'unassigned' : intval($row['tester_id']);
+            if (!isset($groups[$key])) {
+                $groups[$key] = array(0, 0, 0);
+            }
+            $status = intval($row['t_status']);
+            $count = intval($row['test_count']);
+            $groups[$key][$status] += $count;
+            $totals[$status] += $count;
+        }
 
         $testers = new Tempcode();
-        $_testers1 = collapse_1d_complexity('s_assigned_to', $GLOBALS['SITE_DB']->query_select('test_sections', array('DISTINCT s_assigned_to')));
-        $_testers2 = collapse_1d_complexity('t_assigned_to', $GLOBALS['SITE_DB']->query_select('tests', array('DISTINCT t_assigned_to')));
-        $_testers = array_unique(array_merge($_testers1, $_testers2));
-        foreach ($_testers as $tester) {
-            if (is_null($tester)) {
-                // Unassigned tests are counted under their section's tester.
-                continue;
-            }
-
-            $t_username = $GLOBALS['FORUM_DRIVER']->get_username($tester);
-            if (is_null($t_username)) {
-                continue;
-            }
-
-            $num_tests_successful = $GLOBALS['SITE_DB']->query_value_if_there('SELECT COUNT(*) FROM ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'tests t LEFT JOIN ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'test_sections s ON t.t_section=s.id WHERE t.t_enabled=1 AND t.t_status=1 AND (t.t_assigned_to=' . strval($tester) . ' OR (t.t_assigned_to IS NULL AND s.s_assigned_to=' . strval($tester) . '))');
-            $num_tests_failed = $GLOBALS['SITE_DB']->query_value_if_there('SELECT COUNT(*) FROM ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'tests t LEFT JOIN ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'test_sections s ON t.t_section=s.id WHERE t.t_enabled=1 AND t.t_status=2 AND (t.t_assigned_to=' . strval($tester) . ' OR (t.t_assigned_to IS NULL AND s.s_assigned_to=' . strval($tester) . '))');
-            $num_tests_incomplete = $GLOBALS['SITE_DB']->query_value_if_there('SELECT COUNT(*) FROM ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'tests t LEFT JOIN ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'test_sections s ON t.t_section=s.id WHERE t.t_enabled=1 AND t.t_status=0 AND (t.t_assigned_to=' . strval($tester) . ' OR (t.t_assigned_to IS NULL AND s.s_assigned_to=' . strval($tester) . '))');
-            $num_tests = $num_tests_successful + $num_tests_failed + $num_tests_incomplete;
-
-            $t = do_template('TESTER_STATISTICS_MEMBER', array(
+        foreach ($groups as $key => $counts) {
+            $username = ($key === 'unassigned') ? strip_tags(do_lang('TEST_UNASSIGNED')) : $GLOBALS['FORUM_DRIVER']->get_username($key);
+            $testers->attach(do_template('TESTER_STATISTICS_MEMBER', array(
                 '_GUID' => '80778fd574859f966686212566ba67bc',
-                'TESTER' => $t_username,
-                'NUM_TESTS' => integer_format($num_tests),
-                'NUM_TESTS_SUCCESSFUL' => integer_format($num_tests_successful),
-                'NUM_TESTS_FAILED' => integer_format($num_tests_failed),
-                'NUM_TESTS_INCOMPLETE' => integer_format($num_tests_incomplete),
-            ));
-            $testers->attach($t);
+                'TESTER' => $username ?? do_lang('UNKNOWN'),
+                'NUM_TESTS' => integer_format(array_sum($counts)),
+                'NUM_TESTS_SUCCESSFUL' => integer_format($counts[1]),
+                'NUM_TESTS_FAILED' => integer_format($counts[2]),
+                'NUM_TESTS_INCOMPLETE' => integer_format($counts[0]),
+            )));
         }
 
         return do_template('TESTER_STATISTICS_SCREEN', array(
             '_GUID' => '3f4bcbccbdc2e60ad7324cb28ed942b5',
             'TITLE' => $this->title,
             'TESTERS' => $testers,
-            'NUM_TESTS' => integer_format($num_tests),
-            'NUM_TESTS_SUCCESSFUL' => integer_format($num_tests_successful),
-            'NUM_TESTS_FAILED' => integer_format($num_tests_failed),
-            'NUM_TESTS_INCOMPLETE' => integer_format($num_tests_incomplete),
+            'NUM_TESTS' => integer_format(array_sum($totals)),
+            'NUM_TESTS_SUCCESSFUL' => integer_format($totals[1]),
+            'NUM_TESTS_FAILED' => integer_format($totals[2]),
+            'NUM_TESTS_INCOMPLETE' => integer_format($totals[0]),
         ));
     }
 
@@ -326,27 +349,24 @@ class Module_tester
         if ($GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
             $tester = get_param_integer('tester', get_member());
         }
-        if ($show_for_all == 0) {
-            $where = '(t.t_assigned_to=' . strval($tester) . ' OR (t.t_assigned_to IS NULL AND s.s_assigned_to=' . strval($tester) . '))';
-        } else {
-            $where = 's.id IS NOT NULL';
-        }
+        $show_for_all = ($this->can_run_all() && ($show_for_all == 1)) ? 1 : 0;
+        $where = $this->run_condition($show_for_all === 1, $tester);
         if ($show_successful == 0) {
             $where .= ' AND t.t_status<>1';
         }
-        $where .= ' AND s.s_inheritable=0';
 
         $sections = new Tempcode();
-        $query = 'SELECT *,t.id AS t_id FROM ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'tests t LEFT JOIN ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'test_sections s ON t.t_section=s.id WHERE ' . $where . ' ORDER BY s.s_section,t.id';
+        $query = 'SELECT *,t.id AS t_id FROM ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'tests t LEFT JOIN ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'test_sections s ON t.t_section=s.id WHERE ' . $where . ' ORDER BY s.s_section,s.id,t.id';
         $_tests = $GLOBALS['SITE_DB']->query($query);
         $current = null;
         $current_2 = null;
         $current_3 = null;
+        $section_owner = null;
         $tests = new Tempcode();
         foreach ($_tests as $test) {
             if ((!is_null($current)) && ($current != $test['t_section'])) {
                 $edit_test_section_url = new Tempcode();
-                if ((has_privilege(get_member(), 'edit_own_tests')) && (($test['s_assigned_to'] == get_member()) || ($GLOBALS['FORUM_DRIVER']->is_staff(get_member())))) {
+                if ((has_privilege(get_member(), 'edit_own_tests')) && (($section_owner == get_member()) || ($GLOBALS['FORUM_DRIVER']->is_staff(get_member())))) {
                     $edit_test_section_url = build_url(array('page' => '_SELF', 'type' => '_edit', 'id' => $current), '_SELF');
                 }
 
@@ -356,17 +376,24 @@ class Module_tester
             $current = $test['t_section'];
             $current_2 = $test['s_section'];
             $current_3 = $test['s_notes'];
+            $section_owner = $test['s_assigned_to'];
 
             $a_test = make_string_tempcode(escape_html($test['t_test']));
             if (!is_null($test['t_inherit_section'])) {
-                $_tests_2 = $GLOBALS['SITE_DB']->query_select('tests', array('*'), array('t_section' => $test['t_inherit_section']), 'ORDER BY id');
-                if (count($_tests_2) != 0) {
-                    $section_notes = $GLOBALS['SITE_DB']->query_select_value('test_sections', 's_notes', array('id' => $test['t_inherit_section']));
-                    if ($section_notes != '') {
-                        $a_test->attach(paragraph(escape_html($section_notes)));
+                $source_id = $test['t_inherit_section'];
+                $source = $GLOBALS['SITE_DB']->query_select('test_sections', array('s_notes'), array('id' => $source_id, 's_inheritable' => 1), '', 1);
+                if (isset($source[0])) {
+                    $children = $GLOBALS['SITE_DB']->query_select('tests', array('t_test'), array('t_section' => $source_id, 't_enabled' => 1), 'ORDER BY id');
+                    if (!empty($children)) {
+                        if ($source[0]['s_notes'] != '') {
+                            $a_test->attach(paragraph(escape_html($source[0]['s_notes'])));
+                        }
+                        $items = array();
+                        foreach ($children as $child) {
+                            $items[] = $this->map_keys_to_upper($child);
+                        }
+                        $a_test->attach(do_template('TESTER_TEST_SET', array('_GUID' => '9f1b9f814c1e5c8dfbc051feffced72a', 'TESTS' => $items)));
                     }
-
-                    $a_test->attach(do_template('TESTER_TEST_SET', array('_GUID' => '9f1b9f814c1e5c8dfbc051feffced72a', 'TESTS' => $this->map_keys_to_upper($_tests_2))));
                 }
             }
 
@@ -395,6 +422,7 @@ class Module_tester
             '_GUID' => '22b3b626cb510e64a795d95acc0ad8a2',
             'ADD_TEST_SECTION_URL' => $add_test_section_url,
             'SHOW_SUCCESSFUL' => strval($show_successful),
+            'CAN_RUN_ALL' => $this->can_run_all(),
             'SHOW_FOR_ALL' => strval($show_for_all),
             'TITLE' => $this->title,
             'SECTIONS' => $sections,
@@ -410,13 +438,30 @@ class Module_tester
     public function report()
     {
         $id = $this->id;
+        $row = $this->report_row($id);
+        if ($row !== $this->test_row) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
         $test = $this->test;
-        $test_row = $this->test_row;
 
         require_code('feedback');
 
         $self_url = get_self_url();
         $forum = get_option('tester_forum_name');
+        // A missing destination must never fall back to general comments.
+        $driver = $GLOBALS['FORUM_DRIVER'];
+        $forum_id = (trim($forum) === '') ? null : $driver->forum_id_from_name($forum);
+        if (is_null($forum_id) || ($forum_id === false)) {
+            warn_exit(do_lang_tempcode('TESTER_NO_FORUM'));
+        }
+        if (get_forum_type() === 'cns') {
+            if (!$GLOBALS['FORUM_DB']->query_select('f_forums', array('id'), array('id' => $forum_id), '', 1)) {
+                warn_exit(do_lang_tempcode('TESTER_NO_FORUM'));
+            }
+            if (!has_category_access(get_member(), 'forums', strval($forum_id))) {
+                access_denied('ACCESS_DENIED');
+            }
+        }
         actualise_post_comment(true, 'bug_report', strval($id), $self_url, $this->self_title, $forum);
 
         $comment_text = str_replace('{1}', $this->test, get_option('bug_report_text'));
@@ -425,17 +470,71 @@ class Module_tester
         return do_template('TESTER_REPORT', array('_GUID' => '0c223a0a29a2c5289d71fbb69b0fe40d', 'TITLE' => $this->title, 'TEST' => $test, 'COMMENTS' => $comments));
     }
 
-    /**
-     * Save test run through results.
-     *
-     * @return Tempcode The result of execution.
-     */
+    private function can_run_all()
+    {
+        return $GLOBALS['FORUM_DRIVER']->is_super_admin(get_member());
+    }
+
+    private function run_condition($all, $member)
+    {
+        $where = 't.t_enabled=1 AND s.s_inheritable=0';
+        if (!$all) {
+            $where .= ' AND COALESCE(t.t_assigned_to,s.s_assigned_to)=' . strval(intval($member));
+        }
+        return $where;
+    }
+
+    private function report_row($id)
+    {
+        check_privilege('perform_tests');
+        $db = $GLOBALS['SITE_DB'];
+        $prefix = $db->get_table_prefix();
+        $rows = $db->query('SELECT t.t_test,s.s_section FROM ' . $prefix . 'tests t INNER JOIN '
+            . $prefix . 'test_sections s ON t.t_section=s.id WHERE t.id=' . strval(intval($id))
+            . ' AND ' . $this->run_condition($this->can_run_all(), get_member()), 1);
+        if (!isset($rows[0])) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
+        return $rows;
+    }
+
     public function _go()
     {
+        check_privilege('perform_tests');
+        $statuses = array();
         foreach ($_POST as $key => $val) {
-            if ((substr($key, 0, 5) == 'test_') && (is_numeric(substr($key, 5))) && (is_numeric($val))) {
-                $id = intval(substr($key, 5));
-                $GLOBALS['SITE_DB']->query_update('tests', array('t_status' => intval($val)), array('id' => $id), '', 1);
+            if (!is_string($key) || (strpos($key, 'test_') !== 0)) {
+                continue;
+            }
+            $id = $this->positive_id(substr($key, 5));
+            if (!in_array($val, array('0', '1', '2', 0, 1, 2), true)) {
+                warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+            }
+            $statuses[$id] = intval($val);
+        }
+
+        if (!empty($statuses)) {
+            $db = $GLOBALS['SITE_DB'];
+            $prefix = $db->get_table_prefix();
+            $tables = $prefix . 'tests t INNER JOIN ' . $prefix . 'test_sections s ON t.t_section=s.id';
+            $where = $this->run_condition($this->can_run_all(), get_member())
+                . ' AND t.id IN (' . implode(',', array_keys($statuses)) . ')';
+            $rows = $db->query('SELECT t.id,t.t_status FROM ' . $tables . ' WHERE ' . $where);
+            if (count($rows) !== count($statuses)) {
+                access_denied('ACCESS_DENIED');
+            }
+
+            // Apply the same live assignment predicate to the write. Only changed
+            // results need a write, regardless of how many radios were submitted.
+            $cases = '';
+            foreach ($rows as $row) {
+                $id = intval($row['id']);
+                if (intval($row['t_status']) !== $statuses[$id]) {
+                    $cases .= ' WHEN ' . strval($id) . ' THEN ' . strval($statuses[$id]);
+                }
+            }
+            if ($cases !== '') {
+                $db->query('UPDATE ' . $tables . ' SET t.t_status=CASE t.id' . $cases . ' ELSE t.t_status END WHERE ' . $where);
             }
         }
 
@@ -460,6 +559,9 @@ class Module_tester
         $where = null;
         if ($unassigned) {
             $where = array('s_inheritable' => 1);
+        }
+        if (!$unassigned && !$GLOBALS['FORUM_DRIVER']->is_staff(get_member())) {
+            $where = array('s_assigned_to' => get_member());
         }
         $sections = $GLOBALS['SITE_DB']->query_select('test_sections', array('*'), $where, 'ORDER BY s_assigned_to,s_section');
         foreach ($sections as $_section) {
@@ -516,7 +618,7 @@ class Module_tester
      * @param  string $inherit_from The section this test inherits from (blank: none)
      * @return Tempcode The Tempcode for the visible fields
      */
-    public function get_test_form_fields($stub, $test = '', $assigned_to = null, $enabled = 1, $inherit_from = '')
+    public function get_test_form_fields($stub, $test = '', $assigned_to = null, $enabled = 1, $inherit_from = null)
     {
         require_code('form_templates');
 
@@ -525,7 +627,7 @@ class Module_tester
         $list = $this->get_tester_list($assigned_to);
         $fields->attach(form_input_list(do_lang_tempcode('TESTER'), do_lang_tempcode('DESCRIPTION_TESTER_2'), $stub . '_assigned_to', $list));
         $fields->attach(form_input_tick(do_lang_tempcode('ENABLED'), do_lang_tempcode('DESCRIPTION_ENABLED'), $stub . '_enabled', $enabled == 1));
-        $list2 = form_input_list_entry('-1', is_null($inherit_from), do_lang_tempcode('NA_EM'));
+        $list2 = form_input_list_entry('-1', is_null($inherit_from) || ($inherit_from === ''), do_lang_tempcode('NA_EM'));
         $list2->attach($this->get_section_list($inherit_from, true));
         $fields->attach(form_input_list(do_lang_tempcode('INHERIT_FROM'), do_lang_tempcode('DESCRIPTION_INHERIT_FROM'), $stub . '_inherit_section', $list2));
 
@@ -588,7 +690,7 @@ class Module_tester
     {
         check_privilege('add_tests');
 
-        $section_id = post_param_integer('id');
+        $section_id = $this->positive_id($_POST['id'] ?? null);
         $this->_add_new_tests($section_id);
 
         require_code('autosave');
@@ -621,67 +723,115 @@ class Module_tester
 
         $tests = '';
 
-        return do_template('TESTER_ADD_SECTION_SCREEN', array('_GUID' => '49172fc2c5ace05a632f9a5fdd91abd0', 'TITLE' => $this->title, 'SUBMIT_ICON' => 'menu___generic_admin__add_one_category', 'SUBMIT_NAME' => do_lang_tempcode('ADD_TEST_SECTION'), 'TESTS' => $tests, 'URL' => $post_url, 'FIELDS' => $fields, 'ADD_TEMPLATE' => $add_template));
+        return do_template('TESTER_ADD_SECTION_SCREEN', array('_GUID' => '49172fc2c5ace05a632f9a5fdd91abd0', 'TITLE' => $this->title, 'SUBMIT_ICON' => 'menu___generic_admin__add_one_category', 'SUBMIT_NAME' => do_lang_tempcode('ADD_TEST_SECTION'), 'TESTS' => $tests, 'URL' => $post_url, 'FIELDS' => $fields, 'CAN_ADD' => has_privilege(get_member(), 'add_tests'), 'ADD_TEMPLATE' => $add_template));
     }
 
-    /**
-     * Add in any new tests added in the form.
-     *
-     * @param  AUTO_LINK $section_id The section to put the tests in.
-     */
-    public function _add_new_tests($section_id)
+    private function section_for_change($id)
     {
-        foreach (array_keys($_POST) as $key) {
-            $matches = array();
-            if (preg_match('#add_(\d+)_test#A', $key, $matches) != 0) {
-                $id = intval($matches[1]);
+        $rows = $GLOBALS['SITE_DB']->query_select('test_sections', array('*'), array('id' => $id), '', 1);
+        if (!isset($rows[0])) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
+        if (!$GLOBALS['FORUM_DRIVER']->is_staff(get_member()) && ($rows[0]['s_assigned_to'] !== get_member())) {
+            access_denied('ACCESS_DENIED');
+        }
+        return $rows[0];
+    }
 
-                $assigned_to = post_param_integer('add_' . strval($id) . '_assigned_to');
-                if ($assigned_to == -1) {
-                    $assigned_to = null;
-                }
+    private function positive_id($value)
+    {
+        if ((!is_string($value) && !is_int($value)) || !preg_match('/^[1-9][0-9]{0,9}$/D', strval($value)) || intval($value) > 2147483647) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
+        return intval($value);
+    }
 
-                $inherit_section = post_param_integer('add_' . strval($id) . '_inherit_section');
-                if ($inherit_section == -1) {
-                    $inherit_section = null;
-                }
+    private function flag($field)
+    {
+        $value = $_POST[$field] ?? '0';
+        if (!in_array($value, array('0', '1', 0, 1), true)) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
+        return intval($value);
+    }
 
-                $GLOBALS['SITE_DB']->query_insert('tests', array(
-                    't_section' => $section_id,
-                    't_test' => post_param_string('add_' . strval($id) . '_test'),
-                    't_assigned_to' => $assigned_to,
-                    't_enabled' => post_param_integer('add_' . strval($id) . '_enabled', 0),
-                    't_status' => 0,
-                    't_inherit_section' => $inherit_section
-                ));
+    private function assignee($field, $existing = null)
+    {
+        $value = $_POST[$field] ?? null;
+        if (($value === '-1') || ($value === -1)) {
+            return null;
+        }
+        $member = $this->positive_id($value);
+        if (($member !== $existing) && (is_guest($member) || is_null($GLOBALS['FORUM_DRIVER']->get_username($member)) || !has_privilege($member, 'perform_tests'))) {
+            access_denied('ACCESS_DENIED');
+        }
+        return $member;
+    }
+
+    private function test_fields($stub, $section_id, $existing = null)
+    {
+        $value = $_POST[$stub . '_inherit_section'] ?? null;
+        $inherit = null;
+        if (($value !== '-1') && ($value !== -1)) {
+            $inherit = $this->positive_id($value);
+            if (($inherit === $section_id) || !$GLOBALS['SITE_DB']->query_select('test_sections', array('id'), array('id' => $inherit, 's_inheritable' => 1), '', 1)) {
+                warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
             }
+        }
+        return array(
+            't_test' => post_param_string($stub . '_test'),
+            't_assigned_to' => $this->assignee($stub . '_assigned_to', $existing),
+            't_enabled' => $this->flag($stub . '_enabled'),
+            't_inherit_section' => $inherit,
+        );
+    }
+
+    // Parse every row before issuing the first write, including on MyISAM.
+    private function new_tests($section_id)
+    {
+        $rows = array();
+        foreach (array_keys($_POST) as $key) {
+            if (preg_match('/^add_([0-9]+)_test$/D', strval($key), $matches)) {
+                check_privilege('add_tests');
+                $index = $this->positive_id($matches[1]);
+                $rows[] = $this->test_fields('add_' . strval($index), $section_id);
+            }
+        }
+        return $rows;
+    }
+
+    private function insert_tests($section_id, $rows)
+    {
+        foreach ($rows as $row) {
+            $GLOBALS['SITE_DB']->query_insert('tests', $row + array('t_section' => $section_id, 't_status' => 0));
         }
     }
 
-    /**
-     * Actualiser to add a test section.
-     *
-     * @return Tempcode The result of execution.
-     */
+    public function _add_new_tests($section_id)
+    {
+        check_privilege('add_tests');
+        $this->section_for_change($section_id);
+        $this->insert_tests($section_id, $this->new_tests($section_id));
+    }
+
+    private function section_fields($existing = null)
+    {
+        return array(
+            's_section' => post_param_string('section'),
+            's_notes' => post_param_string('notes'),
+            's_inheritable' => $this->flag('inheritable'),
+            's_assigned_to' => $this->assignee('assigned_to', $existing),
+        );
+    }
+
     public function _add()
     {
         check_privilege('add_tests');
+        $fields = $this->section_fields();
+        $new = $this->new_tests(null);
+        $section_id = $GLOBALS['SITE_DB']->query_insert('test_sections', $fields, true);
+        $this->insert_tests($section_id, $new);
 
-        $assigned_to = post_param_integer('assigned_to');
-        if ($assigned_to == -1) {
-            $assigned_to = null;
-        }
-
-        $section_id = $GLOBALS['SITE_DB']->query_insert('test_sections', array(
-            's_section' => post_param_string('section'),
-            's_notes' => post_param_string('notes'),
-            's_inheritable' => post_param_integer('inheritable', 0),
-            's_assigned_to' => $assigned_to
-        ), true);
-
-        $this->_add_new_tests($section_id);
-
-        // Show it worked / Refresh
         $url = build_url(array('page' => '_SELF', 'type' => 'add'), '_SELF');
         return redirect_screen($this->title, $url, do_lang_tempcode('SUCCESS'));
     }
@@ -694,9 +844,6 @@ class Module_tester
     public function edit()
     {
         check_privilege('edit_own_tests');
-        if (!$GLOBALS['FORUM_DRIVER']->is_staff(get_member())) {
-            access_denied('STAFF_ONLY');
-        }
 
         $list = $this->get_section_list();
         if ($list->is_empty()) {
@@ -722,15 +869,7 @@ class Module_tester
         check_privilege('edit_own_tests');
 
         $id = get_param_integer('id');
-        $rows = $GLOBALS['SITE_DB']->query_select('test_sections', array('*'), array('id' => $id), '', 1);
-        if (!array_key_exists(0, $rows)) {
-            warn_exit('MISSING_RESOURCE');
-        }
-        $section = $rows[0];
-
-        if (!((has_privilege(get_member(), 'edit_own_tests')) && (($section['s_assigned_to'] == get_member()) || ($GLOBALS['FORUM_DRIVER']->is_staff(get_member()))))) {
-            access_denied('ACCESS_DENIED');
-        }
+        $section = $this->section_for_change($id);
 
         $fields = $this->get_test_section_form_fields($section['s_section'], $section['s_notes'], $section['s_assigned_to'], $section['s_inheritable']);
         $fields->attach(do_template('FORM_SCREEN_FIELD_SPACER', array('_GUID' => '2ded201b1b60b2bfc21f159ce4e4f3c1', 'TITLE' => do_lang_tempcode('ACTIONS'))));
@@ -753,7 +892,7 @@ class Module_tester
         require_code('autosave');
         clear_cms_autosave();
 
-        return do_template('TESTER_ADD_SECTION_SCREEN', array('_GUID' => 'ee10a568b6dacd8baf1efeac3e7bcb40', 'TITLE' => $this->title, 'SUBMIT_ICON' => 'menu___generic_admin__edit_one_category', 'SUBMIT_NAME' => do_lang_tempcode('SAVE'), 'TESTS' => $tests, 'URL' => $post_url, 'FIELDS' => $fields, 'ADD_TEMPLATE' => $add_template));
+        return do_template('TESTER_ADD_SECTION_SCREEN', array('_GUID' => 'ee10a568b6dacd8baf1efeac3e7bcb40', 'TITLE' => $this->title, 'SUBMIT_ICON' => 'menu___generic_admin__edit_one_category', 'SUBMIT_NAME' => do_lang_tempcode('SAVE'), 'TESTS' => $tests, 'URL' => $post_url, 'FIELDS' => $fields, 'CAN_ADD' => has_privilege(get_member(), 'add_tests'), 'ADD_TEMPLATE' => $add_template));
     }
 
     /**
@@ -781,69 +920,57 @@ class Module_tester
         check_privilege('edit_own_tests');
 
         $id = get_param_integer('id');
-        $rows = $GLOBALS['SITE_DB']->query_select('test_sections', array('*'), array('id' => $id), '', 1);
-        if (!array_key_exists(0, $rows)) {
-            warn_exit('MISSING_RESOURCE');
-        }
-        $section = $rows[0];
-
-        if (!((has_privilege(get_member(), 'edit_own_tests')) && (($section['s_assigned_to'] == get_member()) || ($GLOBALS['FORUM_DRIVER']->is_staff(get_member()))))) {
-            access_denied('ACCESS_DENIED');
+        $section = $this->section_for_change($id);
+        $db = $GLOBALS['SITE_DB'];
+        $section_where = array('id' => $id);
+        if (!$GLOBALS['FORUM_DRIVER']->is_staff(get_member())) {
+            $section_where['s_assigned_to'] = get_member();
         }
 
-        if (post_param_integer('delete', 0) == 1) {
-            $GLOBALS['SITE_DB']->query_delete('test_sections', array('id' => $id), '', 1);
-            $GLOBALS['SITE_DB']->query_delete('tests', array('t_section' => $id));
-
+        if ($this->flag('delete') === 1) {
+            $db->query_delete('test_sections', $section_where, '', 1);
+            $db->query_delete('tests', array('t_section' => $id));
             return inform_screen($this->title, do_lang_tempcode('SUCCESS'));
-        } else {
-            // New tests
-            $this->_add_new_tests($id);
-
-            $assigned_to = post_param_integer('assigned_to');
-            if ($assigned_to == -1) {
-                $assigned_to = null;
-            }
-
-            $GLOBALS['SITE_DB']->query_update('test_sections', array(
-                's_section' => post_param_string('section'),
-                's_notes' => post_param_string('notes'),
-                's_inheritable' => post_param_integer('inheritable', 0),
-                's_assigned_to' => $assigned_to
-            ), array('id' => get_param_integer('id')), '', 1);
-
-            // Tests that are edited/deleted (or possibly unchanged, but we count that as edited)
-            foreach (array_keys($_POST) as $key) {
-                $matches = array();
-                if (preg_match('#edit_(\d+)_test#', $key, $matches) != 0) {
-                    $tid = $matches[1];
-                    $delete = post_param_integer('edit_' . $tid . '_delete', 0);
-                    if ($delete == 1) {
-                        $GLOBALS['SITE_DB']->query_delete('tests', array('id' => $tid), '', 1);
-                    } else {
-                        $assigned_to = post_param_integer('edit_' . $tid . '_assigned_to');
-                        if ($assigned_to == -1) {
-                            $assigned_to = null;
-                        }
-
-                        $inherit_section = post_param_integer('edit_' . $tid . '_inherit_section');
-                        if ($inherit_section == -1) {
-                            $inherit_section = null;
-                        }
-
-                        $GLOBALS['SITE_DB']->query_update('tests', array(
-                            't_test' => post_param_string('edit_' . $tid . '_test'),
-                            't_assigned_to' => $assigned_to,
-                            't_enabled' => post_param_integer('edit_' . $tid . '_enabled', 0),
-                            't_inherit_section' => $inherit_section
-                        ), array('id' => $tid), '', 1);
-                    }
-                }
-            }
-
-            // Show it worked / Refresh
-            $url = build_url(array('page' => '_SELF', 'type' => 'go'), '_SELF');
-            return redirect_screen($this->title, $url, do_lang_tempcode('SUCCESS'));
         }
+
+        $children = array();
+        foreach ($db->query_select('tests', array('id', 't_assigned_to'), array('t_section' => $id)) as $child) {
+            $children[$child['id']] = $child;
+        }
+        $changes = array();
+        foreach (array_keys($_POST) as $key) {
+            if (!is_string($key) || (strpos($key, 'edit_') !== 0)) {
+                continue;
+            }
+            if (!preg_match('/^edit_([0-9]+)_(test|assigned_to|enabled|inherit_section|delete)$/D', $key, $matches)) {
+                warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+            }
+            $tid = $this->positive_id($matches[1]);
+            if (!isset($children[$tid])) {
+                access_denied('ACCESS_DENIED');
+            }
+            $stub = 'edit_' . strval($tid);
+            if (!isset($_POST[$stub . '_test'])) {
+                warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+            }
+            if ($matches[2] === 'test') {
+                $changes[$tid] = $this->flag($stub . '_delete') ? null : $this->test_fields($stub, $id, $children[$tid]['t_assigned_to']);
+            }
+        }
+        $fields = $this->section_fields($section['s_assigned_to']);
+        $new = $this->new_tests($id);
+
+        $db->query_update('test_sections', $fields, $section_where, '', 1);
+        foreach ($changes as $tid => $change) {
+            $where = array('id' => $tid, 't_section' => $id);
+            if (is_null($change)) {
+                $db->query_delete('tests', $where, '', 1);
+            } else {
+                $db->query_update('tests', $change, $where, '', 1);
+            }
+        }
+        $this->insert_tests($id, $new);
+        $url = build_url(array('page' => '_SELF', 'type' => 'go'), '_SELF');
+        return redirect_screen($this->title, $url, do_lang_tempcode('SUCCESS'));
     }
 }

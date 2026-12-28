@@ -3,9 +3,7 @@
 		{FIELDS}
 	</tbody></table></div>
 
-	<ul class="actions_list">
-		<li><a href="#" onclick="var n=document.getElementById('h_{ID*}'); n.parentNode.removeChild(n); return false;">{!DELETE}</a></li>
-	</ul>
+	<p><button type="button" class="button_screen buttons__delete" onclick="var n=document.getElementById('h_{ID*}'); n.parentNode.removeChild(n); document.getElementById('tester_add').focus();">{!DELETE}</button></p>
 </div>
 <div id="tests_container">
 </div>
