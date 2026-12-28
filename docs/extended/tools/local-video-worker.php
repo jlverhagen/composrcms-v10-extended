@@ -17,6 +17,17 @@ function check(bool $ok, string $message): void
     }
 }
 
+function effective_uid(): int
+{
+    if (function_exists('posix_geteuid')) {
+        return posix_geteuid();
+    }
+    // Linux reports real, effective, saved and filesystem UIDs in that order.
+    $status = file_get_contents('/proc/self/status');
+    check(preg_match('/^Uid:[ \t]+[0-9]+[ \t]+([0-9]+)[ \t]/m', $status, $uid) === 1, 'cannot establish service user');
+    return (int)$uid[1];
+}
+
 function digest(string $path, int $limit): string
 {
     clearstatcache(true);
@@ -48,6 +59,7 @@ function binding(array $cfg, array $job): array
     $table = $job['kind'];
     $gallery = $table === 'videos';
     check($gallery || $table === 'attachments', 'unsupported media');
+    check(is_int($job['id']) && $job['id'] > 0, 'invalid media id');
     $field = $gallery ? 'url' : 'a_url';
     $prefix = $cfg['prefix'];
     check(is_string($prefix) && preg_match('/^[a-zA-Z0-9_]{0,40}$/D', $prefix) === 1, 'invalid prefix');
@@ -177,7 +189,8 @@ function process_job(array $cfg, string $home, array $args): array
             mkdir($new, 0700);
             $in = fopen($path, 'rb');
             $snapshot = fopen($new . '/input', 'xb');
-            check(stream_copy_to_stream($in, $snapshot, INPUT_LIMIT + 1) <= INPUT_LIMIT && fsync($snapshot), 'snapshot failed');
+            $copied = stream_copy_to_stream($in, $snapshot, INPUT_LIMIT + 1);
+            check($copied !== false && $copied > 0 && $copied <= INPUT_LIMIT && fsync($snapshot), 'snapshot failed');
             fclose($snapshot);
             fclose($in);
             check(digest($new . '/input', INPUT_LIMIT) === $plan['source'], 'snapshot mismatch');
@@ -266,12 +279,13 @@ set_error_handler(static function () {
     throw new RuntimeException('local operation failed');
 });
 try {
+    $uid = effective_uid();
     $home = getenv('COMPOSR_219_HOME');
     check(is_string($home) && $home !== '' && $home !== '/' && realpath($home) === $home &&
-        is_dir($home) && posix_geteuid() !== 0 && fileowner($home) === posix_geteuid() &&
+        is_dir($home) && $uid > 0 && fileowner($home) === $uid &&
         (fileperms($home) & 0777) === 0700, 'disabled or invalid private home');
     $file = $home . '/worker.json';
-    check(realpath($file) === $file && is_file($file) && fileowner($file) === posix_geteuid() &&
+    check(realpath($file) === $file && is_file($file) && fileowner($file) === $uid &&
         (fileperms($file) & 0777) === 0600 && filesize($file) <= 8192, 'invalid configuration');
     $cfg = json_decode(file_get_contents($file), true, 16, JSON_THROW_ON_ERROR);
     check(($cfg['enabled'] ?? null) === true, 'disabled');
