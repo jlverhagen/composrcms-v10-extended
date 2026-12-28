@@ -122,11 +122,13 @@ function fixture_matches($db, $entry, $id, $snapshot)
     }
 }
 
-fixture_check(in_array($argc, [5, 6], true) && $argv[1] === '--ack-disposable'
+require_once __DIR__ . '/lifecycle.php';
+$manage = in_array($argc, [7, 8], true);
+fixture_check(($manage || in_array($argc, [5, 6], true)) && $argv[1] === '--ack-disposable'
     && preg_match('/^[1-9][0-9]{0,9}$/D', $argv[2]) && (int)$argv[2] <= 2147483647
     && preg_match('/^[A-Za-z0-9_-]{1,40}$/D', $argv[3])
     && preg_match('/^(0|[1-9][0-9]{0,2}|1000)$/D', $argv[4]),
-    'usage: installed.php --ack-disposable CATEGORY SEED TARGET [CONFIRMED_RUN]');
+    'usage: installed.php --ack-disposable CATEGORY SEED TARGET [CONFIRMED_RUN | (--cleanup|--recover) ORDINAL [TOKEN]]');
 $category = (int)$argv[2];
 $seed = $argv[3];
 $target = (int)$argv[4];
@@ -142,33 +144,41 @@ if ($argc === 5) {
     echo json_encode(['snapshot' => $snapshot, 'page' => $page], JSON_THROW_ON_ERROR), "\n";
     exit;
 }
-fixture_check($argv[5] === $run, 'stale confirmation');
+if (!$manage) {
+    fixture_check($argv[5] === $run, 'stale confirmation');
+}
 if (!$target) {
+    fixture_check(!$manage, 'empty plan has no selectable entries');
     echo "Zero target\n";
     exit;
 }
 
 $journalPath = dirname($base) . '/entries.jsonl';
 fixture_check(!is_link($journalPath) && (!file_exists($journalPath) || is_file($journalPath)), 'invalid journal');
+if ($manage) {
+    fixture_check(in_array($argv[5], ['--cleanup', '--recover'], true)
+        && preg_match('/^(0|[1-9][0-9]{0,2})$/D', $argv[6]) && (int)$argv[6] < $target
+        && is_file($journalPath), 'invalid management request');
+    $ordinal = (int)$argv[6];
+    if ($ordinal >= 50) {
+        $page = fixture_page($snapshot, $seed, $target, $ordinal, $run);
+    }
+    $entry = $page['entries'][$ordinal - $page['offset']];
+    $journal = fopen($journalPath, $argc === 8 ? 'a+' : 'r');
+    [$records, $pending] = fixture_read_journal($journal);
+    fixture_manage($private, $journal, $snapshot, $entry, $records, $pending, $argv[5], $argv[7] ?? null);
+    exit;
+}
 $journal = fopen($journalPath, 'a+');
-rewind($journal);
+[$records, $pending] = fixture_read_journal($journal);
+fixture_check($pending === null, 'unresolved entry, inspect before continuing');
 $done = [];
-$pending = null;
-while (($line = fgets($journal)) !== false) {
-    fixture_check(str_ends_with($line, "\n"), 'partial journal line');
-    $event = json_decode($line, true, 8, JSON_THROW_ON_ERROR);
-    if ($pending === null) {
-        fixture_check(is_array($event) && count($event) === 1 && isset($event['intent'])
-            && is_string($event['intent']) && !isset($done[$event['intent']]), 'invalid intent');
-        $pending = $event['intent'];
-    } else {
-        fixture_check(($event['complete'] ?? null) === $pending && is_int($event['id']) && $event['id'] > 0,
-            'invalid completion');
-        $done[$pending] = $event['id'];
-        $pending = null;
+foreach ($records as $key => $record) {
+    if (str_starts_with($key, 'fixture-' . $run . '-')) {
+        fixture_check($record['phase'] === 'complete', 'retired run, choose a fresh seed');
+        $done[$key] = $record['id'];
     }
 }
-fixture_check(feof($journal) && $pending === null, 'unresolved entry, inspect before continuing');
 
 // Some CMS fatal paths exit with status zero. Require explicit success.
 $finished214 = false;
@@ -201,6 +211,10 @@ do {
         $key = $entry['key'];
         if (isset($done[$key])) {
             fixture_matches($private, $entry, $done[$key], $snapshot);
+            if (isset($records[$key]['parts'])) {
+                [$parts] = fixture_state($private, $entry, $done[$key], $snapshot);
+                fixture_check($parts === $records[$key]['parts'], 'changed receipt');
+            }
         } else {
             fixture_check($private->query("SELECT id FROM cms_catalogue_entries WHERE notes='$key' LIMIT 1")->num_rows === 0,
                 'unowned marker');
@@ -217,10 +231,20 @@ do {
             fixture_check(fixture_snapshot($private, $instance, $category) === $snapshot, 'changed profile');
             fixture_check($private->query("SELECT id FROM cms_catalogue_entries WHERE notes='$key' LIMIT 1")->num_rows === 0,
                 'unowned marker');
+            // Do not absorb orphaned metadata into a new ownership receipt.
+            // This isolated instance must have no other database writers.
+            $next = (int)$private->query("SELECT AUTO_INCREMENT FROM information_schema.tables
+                WHERE table_schema=DATABASE() AND table_name='cms_catalogue_entries'")->fetch_row()[0];
+            fixture_check($next > 0, 'unknown allocation');
+            [$before] = fixture_state($private, $entry, $next, $snapshot);
+            fixture_check(!array_filter($before), 'pre-existing data for next entry');
             fixture_append($journal, ['intent' => $key]);
             $id = actual_add_catalogue_entry($category, 0, $key, 0, 0, 0, $entry['map']);
-            fixture_check(is_int($id) && $id > 0, 'missing entry ID');
-            fixture_matches($private, $entry, $id, $snapshot);
+            fixture_check(is_int($id) && $id === $next, 'unexpected entry ID');
+            [$parts, $full] = fixture_state($private, $entry, $id, $snapshot);
+            fixture_check(isset($parts['catalogue_entries']), 'missing parent');
+            fixture_append($journal, ['receipt' => $key, 'id' => $id, 'parts' => $parts, 'full' => $full]);
+            fixture_check($full, 'incomplete field write');
             fixture_append($journal, ['complete' => $key, 'id' => $id]);
             $created++;
         }

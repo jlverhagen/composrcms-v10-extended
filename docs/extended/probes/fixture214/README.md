@@ -49,10 +49,42 @@ Inspect the snapshot and page. Preview does not bootstrap Composr or open the jo
 
 Each confirmed invocation creates at most four entries, stopping earlier if the CMS query count reaches 140 before another insert. This leaves room beneath the stock 250-query guard. The planner still reads pages of 50. Repeat the same confirmed command until verified equals target. The worker holds an exclusive nonblocking lock on the marker file. It checks previously completed entries against the recorded ID, marker, category, validation and expected text values. It refuses unowned markers. Entries use the native CMS API with validation, comments, rating and trackbacks off. Process-local mass import mode suppresses mention handling. The network and PHP mail restrictions remain necessary.
 
-The append-only entries.jsonl outside core records a flushed intent before each API call and completion after readback. Retain the file with its database. Any unmatched intent blocks further writes across runs. Do not clear or edit the journal to retry. Preserve the private batch for reconciliation or provision a fresh instance. Automatic partial-write recovery and selective deletion remain outside this checkpoint. These checks do not serialize independent CMS writers.
+## Ownership and recovery
+
+Keep the append-only entries.jsonl with its private database. Each create records a durable intent, then a receipt containing the returned ID and fingerprints of the observed rows, then completion. The planner supplies the instance-bound marker and expected text. Before creation the runner checks the predicted next auto-increment ID for existing data and refuses an unexpected returned ID. This assumes the documented dedicated instance with no other writers.
+
+Use the same category, seed and target as the original run. Select one zero-based ordinal. For example, with the fixture_php wrapper above, preview removal of the second entry with
+
+```bash
+fixture_php --cleanup 1
+```
+
+Review the action, key and database ID. To apply that specific preview, pass its confirm value as the last argument, for example `fixture_php --cleanup 1 "$TOKEN"`. A generation digest cannot confirm cleanup. The confirmation binds the action, instance profile, journal length, selected record and observed database state. Another journal append requires a new preview. The runner rechecks under database table locks. Deleted entries stay retired. Use a fresh seed for new generation. Other completed siblings can still be selected for cleanup.
+
+If an invocation stops, preview `fixture_php --recover 1` for the interrupted ordinal. Confirm with `fixture_php --recover 1 "$TOKEN"` only after inspecting the proposed action.
+
+| Action | Effect |
+| --- | --- |
+| preserve | An intent has no returned-ID receipt. Retire the key in the journal, leave all database rows untouched and unblock independent runs. |
+| complete | A complete receipt matches the current rows. Record completion without another insert. |
+| discard-partial | A receipt recorded a partial write. Remove only those matching rows. |
+| resume-removal | Verify progress and continue an interrupted removal. |
+| remove | Remove one completed fixture with its matching receipt. |
+
+The tool requires exact receipt matches for the entry, short and long field rows, SEO keywords and description, and the stock site catalogue-entry sitemap key. It checks for duplicate markers, other field storage, ratings, trackbacks and URL monikers. It issues scoped deletes in that order with children first and the entry last. It keeps global action logs and unrelated records. It does not run general CMS deletion hooks or rewrite references. This scope assumes the stock offline plain-text profile. Do not add external references or dependent addons.
+
+A flushed removal intent precedes deletion. Each table has a durable progress record. On replay, completed groups must be absent, the current group may be unchanged or absent, and later groups must still match. A partial group, changed data, malformed journal or unrecognized state stops the worker. Preserve that batch for review. Never truncate the journal to retry. Older completions without fingerprints are readable for verification but cannot authorize deletion. A preserved intent may leave a partial entry for manual review.
 
 ### Private acceptance
 
 Run `bash "$probe/test_installed.sh" "$CATEGORY" freshseed` only on a prepared disposable instance. The script explicitly confirms writes. The two-field MyISAM matrix passed zero, one, two, replay, stale confirmation and invalid targets on PHP 8.2–8.5. PHP 8.5 also resumed 51 entries across planner pages. The combined result was 63 unique unvalidated entries, 63 short values, 63 long values and zero logged messages. Five offline tests passed separately.
 
 The initial 50-write implementation hit the native query guard during insert 12. The final four-write cap passed without disabling that guard. Separate checks rejected a mismatched marker, network-enabled process, incorrect socket, unsupported or missing category, changed field profile and held lock. A deliberate long-value insert failure left one extra incomplete entry with a short value. The PHP 8.5 process returned status 3. PHP 8.2 refused replay with status 2 and all counts remained unchanged. This is interruption containment only. No performance, InnoDB, live-site or general addon compatibility claim is made.
+
+### Recovery acceptance
+
+Run `bash "$probe/test_lifecycle.sh" "$CATEGORY" newseed` with another fresh seed on the same kind of disposable installation. The script creates synthetic entries, tries invalid approvals, removes individual siblings and simulates exits using temporary copies of the CLI. The expected incomplete-invocation diagnostic is followed by recovery. No fault switches are present in the installed runner.
+
+Private MyISAM testing passed generation and selective cleanup on PHP 8.2 through 8.5. The 51-entry test crossed a planner page and cleanup selected ordinal 50 independently. The original 64 rows including the older incomplete entry were retained on a clone. The original journal prefix matched. Text edits, SEO edits, parent changes, swapped tokens, stale confirmations and replay were refused. Logged mail remained empty.
+
+Additional isolated database triggers stopped a long-value insert and a long-value deletion. Recovery discarded the recorded partial insert and resumed the interrupted deletion. Process exits after the receipt and between DELETE and progress append were also exercised. A complete receipt was finalized without reinsertion, and a missing current group was recognized on resume. These tests cover local process interruptions, not host power loss or arbitrary MyISAM corruption.
