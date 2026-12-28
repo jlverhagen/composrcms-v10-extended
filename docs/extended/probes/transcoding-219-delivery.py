@@ -99,9 +99,18 @@ for pair in range(2):
         key,digest,body,source,initial = prepare(kind,identifier)
         field = 'url' if index else 'a_url'
         target = site / ('uploads/galleries' if index else 'uploads/attachments') / (key+'.mp4')
+        # Decache after a switch, including recovery from the post-SQL interruption.
+        cache_names = ['side_galleries','main_gallery_embed','main_personal_galleries_list']
+        for block in cache_names + ['control219']:
+            query(f"SET sql_mode=''; INSERT INTO cms_cache (cached_for,identifier) VALUES ('{block}','{key[:32]}')")
+        def cached():
+            return query(f"SELECT cached_for FROM cms_cache WHERE identifier='{key[:32]}' ORDER BY cached_for").splitlines()
+        guest = site / 'caches/guest_pages' / (key+'.htm')
+        with guest.open('x') as f:
+            f.write('old synthetic page')
         if marker is None:
             assert 'mismatch' in call(cms,'deliver',key,digest,body=body[:-20],code=1)
-            assert not target.exists()
+            assert not target.exists() and guest.exists() and len(cached()) == 4
             body = call(worker,'export',key,digest)
             call(cms,'deliver',key,digest,body=body)
         else:
@@ -110,6 +119,11 @@ for pair in range(2):
             return query(f"SELECT {field} FROM cms_{kind} WHERE id={identifier}")
         previous_inode = target.stat().st_ino if target.exists() else None
         assert call(cms,'resume',key,digest)['phase']=='delivered'
+        assert not guest.exists()
+        assert cached() == (['control219'] if index else sorted(cache_names + ['control219']))
+        # Receipt replay must not purge subsequently regenerated content.
+        with guest.open('x') as f:
+            f.write('fresh synthetic page')
         assert site/current()==target and sha(target.read_bytes())==digest
         if previous_inode:
             assert target.stat().st_ino==previous_inode
@@ -122,6 +136,7 @@ for pair in range(2):
         assert call(worker,'ack',key,digest)['phase']=='acknowledged'
         assert call(cms,'resume',key,digest)['phase']=='delivered'
         assert call(worker,'ack',key,digest)['attempts']==1
+        assert guest.read_text() == 'fresh synthetic page'
         assert call(cms,'submit',kind,identifier,code=1)=='Unsupported local source'
 
 attachment,video = seed()
@@ -166,4 +181,4 @@ for i, identifier in enumerate(ids):
         query(f"UPDATE cms_attachments SET a_original_filename='Synthetic sample.mov' WHERE id={identifier}")
     assert call(cms,'resume',key,digest)['phase']=='delivered'
     assert call(worker,'ack',key,digest)['phase']=='acknowledged'
-print('PASS',sys.argv[1],'native submission, transfer retry, 3 interruptions, replay, stale edit and file collision, 2 commit races')
+print('PASS',sys.argv[1],'native submission, transfer retry, 3 interruptions, replay, stale edit and file collision, 2 commit races, cache invalidation and receipt replay')
