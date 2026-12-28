@@ -154,7 +154,7 @@ function local_video_deliver($key, $digest, $receive)
     $source = $root . '/' . $before[$field];
     local_video_check(realpath(dirname($destination)) === dirname($destination), 'Invalid destination');
     $current = local_video_media($kind, $id);
-    if ($state['phase'] === 'queued') {
+    if (in_array($state['phase'], array('queued', 'receiving'), true)) {
         local_video_check($receive && $current === $before && local_video_hash($source, 134217728) === $state['source'], 'Source conflict');
         local_video_check(!is_link($destination) && !file_exists($destination), 'Destination occupied');
         $line = fgets(STDIN, 4096);
@@ -164,9 +164,25 @@ function local_video_deliver($key, $digest, $receive)
         $size = $message['size'];
         local_video_check(is_array($size) && array_is_list($size) && count($size) === 2 && is_int($size[0]) && is_int($size[1]) &&
             min($size) >= 2 && max($size) <= 1920 && $size[0] * $size[1] <= 2073600 && !($size[0] % 2 || $size[1] % 2), 'Invalid dimensions');
+        if ($state['phase'] === 'receiving') {
+            local_video_check($state['output'] === $digest && $state['size'] === $size &&
+                preg_match('/^[a-f0-9]{32}$/D', $state['stage']), 'Transfer changed');
+            $partial = $dir . '/' . $state['stage'];
+            if (is_link($partial) || file_exists($partial)) {
+                local_video_check(realpath($partial) === $partial && is_file($partial) &&
+                    fileinode($partial) === $state['inode'] && stat($partial)['nlink'] === 1, 'Partial file needs review');
+                unlink($partial);
+            }
+        }
         $nonce = bin2hex(random_bytes(16));
         $stage = $dir . '/' . $nonce;
         $handle = fopen($stage, 'xb');
+        $state['phase'] = 'receiving';
+        $state['output'] = $digest;
+        $state['size'] = $size;
+        $state['stage'] = $nonce;
+        $state['inode'] = fstat($handle)['ino'];
+        $prior = local_video_record($key, $prior, $state);
         $bytes = stream_copy_to_stream(STDIN, $handle, 268435457);
         local_video_check($bytes > 0 && $bytes <= 268435456 && fsync($handle), 'Invalid transfer');
         fclose($handle);
@@ -174,11 +190,7 @@ function local_video_deliver($key, $digest, $receive)
         local_video_check(chmod($stage, fileperms($source) & 0644), 'Cannot set output mode');
         local_video_sync_dir($dir);
         $state['phase'] = 'prepared';
-        $state['output'] = $digest;
-        $state['size'] = $size;
         $state['bytes'] = $bytes;
-        $state['stage'] = $nonce;
-        $state['inode'] = fileinode($stage);
         $prior = local_video_record($key, $prior, $state);
     }
     local_video_check(in_array($state['phase'], array('prepared', 'delivered'), true) && $state['output'] === $digest &&
@@ -215,6 +227,14 @@ function local_video_deliver($key, $digest, $receive)
             }
             $guard = 'AND EXISTS (SELECT 1 FROM ' . $db->get_table_prefix() . 'video_transcoding WHERE ' . implode(' AND ', $conditions) . ')';
             local_video_check(local_video_hash($source, 134217728) === $state['source'] && local_video_read($key) === $prior, 'Changed before commit');
+            // MySQL may compare filenames case-insensitively. Match the saved bytes as well.
+            if (strpos(get_db_type(), 'mysql') === 0) {
+                foreach ($before as $column => $value) {
+                    if (is_string($value)) {
+                        $guard .= ' AND CAST(' . $column . " AS BINARY)='" . db_escape_string($value) . "'";
+                    }
+                }
+            }
             $count = $db->query_update($kind, $changes, $before, $guard, 1, null, true);
             local_video_check($count === 1, 'Conditional update refused');
         }

@@ -234,6 +234,9 @@ function zencoder_receive_script()
  */
 function store_transcoding_failure($transcoder_id)
 {
+    if (is_string($transcoder_id) && stripos($transcoder_id, 'extended219_') === 0) {
+        return; // Local jobs are finalized only through local_video_deliver.
+    }
     require_lang('galleries');
     $GLOBALS['SITE_DB']->query_update('video_transcoding', array('t_error' => do_lang('TRANSCODING_ERROR_2')), array('t_id' => $transcoder_id), '', 1);
 }
@@ -246,6 +249,9 @@ function store_transcoding_failure($transcoder_id)
  */
 function store_transcoding_success($transcoder_id, $new_url = null)
 {
+    if (is_string($transcoder_id) && stripos($transcoder_id, 'extended219_') === 0) {
+        return; // Local jobs are finalized only through local_video_deliver.
+    }
     if (php_function_allowed('set_time_limit')) {
         @set_time_limit(0);
     }

@@ -83,6 +83,9 @@ function binding(array $cfg, array $job, bool $receipt = false): array
     $media = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     $db->close();
     check(count($media) === 1 && $media[0]['id'] === $job['id'], 'media conflict');
+    if ($receipt && !empty($job['exported'])) {
+        check($media[0][$field] !== $row['t_url'], 'delivery not confirmed');
+    }
     if ($media[0][$field] !== $row['t_url']) {
         $target = ($gallery ? 'uploads/galleries/' : 'uploads/attachments/') . $job['key'] . '.mp4';
         check($receipt && $media[0][$field] === $target &&
@@ -285,6 +288,10 @@ function process_job(array $cfg, string $home, array $args): array
     check(digest($output, OUTPUT_LIMIT) === $job['output'], 'result changed');
     if ($action === 'export') {
         check($job['phase'] === 'ready', 'already acknowledged');
+        if (empty($job['exported'])) {
+            $job['exported'] = true;
+            record($dir, $job);
+        }
         echo json_encode(['key' => $key, 'output' => $job['output'], 'source' => $job['source'],
             'size' => $job['media']['size']], JSON_THROW_ON_ERROR) . "\n";
         check(readfile($output) === filesize($output), 'incomplete transfer');
