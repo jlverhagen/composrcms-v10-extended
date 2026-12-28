@@ -1,6 +1,6 @@
 # Disposable catalogue fixture planner (Core #214)
 
-This developer probe accepts an offline metadata snapshot on standard input and prints one JSON page on standard output. It has no apply or cleanup command. It never loads Composr, contacts a server, alters settings or calls the retired stress_test loader. The legacy publication exclusion continues to apply.
+The offline plan.py probe accepts an offline metadata snapshot on standard input and prints one JSON page on standard output. It has no apply or cleanup command. It never loads Composr, contacts a server, alters settings or calls the retired stress_test loader. The legacy publication exclusion continues to apply.
 
 Run from this directory with Python 3.11 or newer and the supplied synthetic example.
 
@@ -18,10 +18,41 @@ Use only synthetic metadata. The instance and seed are opaque labels. The catego
 
 Core's actual_add_catalogue_entry in sources/catalogues2.php resolves a category to its catalogue and uses field IDs as map keys. The plan reflects that convention. Keys and generated values are stable across reordered input and page boundaries. Changes to the snapshot identity, target, seed or supported field schema invalidate the resume identity.
 
-## Gates before any future write path
+## Installed catalogue generator
 
-The two boolean flags and operator acknowledgement describe a fixture. They cannot prove that an installation is disposable or that a snapshot is complete. The run digest detects input changes only. It grants no permission and proves no ownership.
+The separate installed.php CLI uses the offline planner internally. It accepts only a trusted fresh stock checkout on a private Linux test host. It is a developer probe outside the addon payload. Neither a JSON snapshot nor a plan digest establishes that a site is disposable.
 
-A future runner must independently provision and identify a private instance, isolate outbound effects, discover installed addons and complete schema, and recheck the selected profile before any mutation. Require explicit confirmation bound to the current plan. Preserve administrator access and avoid changing site settings. Record intent before each CMS call and journal returned IDs and expected content independently of transactional rollback. After an interruption, reconcile any uncertain write before proceeding. Cleanup must require proven ownership and unchanged content, preserving unrelated and edited rows. Test this separately against an installed CMS and default MyISAM before claiming execution or cleanup support.
+### Provisioning contract
 
-The current tests exercise synthetic planning and CLI behavior only. They provide no PHP, database, performance or installed CMS acceptance evidence.
+Use an empty private directory created with `mktemp -d /var/tmp/fixture214.XXXXXX`, mode 0700, owned by an unprivileged disposable account (tested with nobody). Put a clean trusted checkout in its core subdirectory. Keep the whole workspace outside all served directories. Never copy an existing site's configuration or data. Use a fresh network namespace with only loopback for the database, PHP and test process. Do not run a web server, scheduler or mail worker. The checks protect against accidental targeting. They assume a trusted checkout, provisioning operator and filesystem.
+
+1. Initialize a separate MariaDB data directory at db, with networking disabled, absolute socket path db.sock under the private directory and MyISAM as default. Use local socket authentication for nobody. Create an empty fixture214 database and load stock core/install.sql into it exactly once. This SQL replaces tables and must never run on an existing installation.
+2. Create a private instance file in the workspace containing 32 random lowercase hexadecimal characters. Create a separate unprefixed MyISAM table `fixture_guard (instance char(32) primary key)` and insert only this marker. Set the disposable cms_config row for site_closed to c_value 1 and c_set 1 before first bootstrap. On the empty stock profile the other values are an empty c_value_trans and c_needs_dereference 0.
+3. Render core/_config.php.template literally to core/_config.php with DOMAIN set to fixture214.invalid, BASE_URL to http://fixture214.invalid, ADMIN_PASSWORD to 64 fresh random lowercase hex characters, DB_SITE to fixture214, DB_SITE_USER to nobody and DB_SITE_PASSWORD empty. Preserve all other bytes. The runner validates this template before bootstrapping. No live configuration is accepted.
+4. In the isolated CMS CLI create a dedicated non-commerce catalogue and category through actual_add_catalogue, actual_add_catalogue_field and actual_add_catalogue_category. Use a short_text title and long_text body with empty options for the matrix. Record the returned category ID. The stock products and contacts profiles are unsupported. The runner checks the installed catalogues and unvalidated addons, category, field definitions and required storage columns. It derives field IDs from the live private schema. It never creates accounts, changes settings or imports a supplied map.
+
+### Preview and confirm
+
+From the workspace, in the isolated unprivileged shell with /usr/bin/python3.11 and PHP mysqli available, set CATEGORY to the synthetic category ID. Use a new seed per test. Example for a two-entry plan
+
+```bash
+probe=core/docs/extended/probes/fixture214
+fixture_php() {
+    php85 -d mysqli.default_socket="$PWD/db.sock" -d sendmail_path=/bin/false \
+        -d disable_functions=mail -d allow_url_fopen=0 "$probe/installed.php" \
+        --ack-disposable "$CATEGORY" trial 2 "$@"
+}
+fixture_php
+```
+
+Inspect the snapshot and page. Preview does not bootstrap Composr or open the journal. To confirm that exact profile and target, pass the page.run digest as the final argument with `fixture_php "$RUN"`. Zero validates and exits without writes. The digest covers the instance, catalogue, category, supported field IDs and types, seed, target and planner version. It is an identity check, not authentication.
+
+Each confirmed invocation creates at most four entries, stopping earlier if the CMS query count reaches 140 before another insert. This leaves room beneath the stock 250-query guard. The planner still reads pages of 50. Repeat the same confirmed command until verified equals target. The worker holds an exclusive nonblocking lock on the marker file. It checks previously completed entries against the recorded ID, marker, category, validation and expected text values. It refuses unowned markers. Entries use the native CMS API with validation, comments, rating and trackbacks off. Process-local mass import mode suppresses mention handling. The network and PHP mail restrictions remain necessary.
+
+The append-only entries.jsonl outside core records a flushed intent before each API call and completion after readback. Retain the file with its database. Any unmatched intent blocks further writes across runs. Do not clear or edit the journal to retry. Preserve the private batch for reconciliation or provision a fresh instance. Automatic partial-write recovery and selective deletion remain outside this checkpoint. These checks do not serialize independent CMS writers.
+
+### Private acceptance
+
+Run `bash "$probe/test_installed.sh" "$CATEGORY" freshseed` only on a prepared disposable instance. The script explicitly confirms writes. The two-field MyISAM matrix passed zero, one, two, replay, stale confirmation and invalid targets on PHP 8.2–8.5. PHP 8.5 also resumed 51 entries across planner pages. The combined result was 63 unique unvalidated entries, 63 short values, 63 long values and zero logged messages. Five offline tests passed separately.
+
+The initial 50-write implementation hit the native query guard during insert 12. The final four-write cap passed without disabling that guard. Separate checks rejected a mismatched marker, network-enabled process, incorrect socket, unsupported or missing category, changed field profile and held lock. A deliberate long-value insert failure left one extra incomplete entry with a short value. The PHP 8.5 process returned status 3. PHP 8.2 refused replay with status 2 and all counts remained unchanged. This is interruption containment only. No performance, InnoDB, live-site or general addon compatibility claim is made.
