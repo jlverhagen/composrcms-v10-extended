@@ -84,7 +84,7 @@ function local_video_manager()
         return redirect_screen(get_screen_title('LOCAL_VIDEO_JOBS'), $url, do_lang_tempcode('SUCCESS'));
     }
 
-    $rows = $GLOBALS['SITE_DB']->query_select('video_transcoding', array('*'), array(), "WHERE t_id LIKE 'extended219%' ORDER BY t_id", 21, $page * 20);
+    $rows = $GLOBALS['SITE_DB']->query_select('video_transcoding', array('*'), null, "WHERE t_id LIKE 'extended219%' ORDER BY t_id", 21, $page * 20);
     $text = paragraph(do_lang_tempcode('LOCAL_VIDEO_HELP'));
     $choices = new Tempcode();
     foreach (array_slice($rows, 0, 20) as $row) {
@@ -107,7 +107,7 @@ function local_video_manager()
     foreach (array(-1 => 'PREVIOUS', 1 => 'NEXT') as $delta => $caption) {
         if (($delta < 0) ? ($page > 0) : (count($rows) > 20)) {
             $link = build_url(array('page' => '_SELF', 'type' => 'video_jobs', 'video_page' => $page + $delta), '_SELF');
-            $text->attach(hyperlink($link, do_lang_tempcode($caption)));
+            $text->attach(hyperlink($link, do_lang_tempcode($caption), false, false));
         }
     }
     $title = get_screen_title('LOCAL_VIDEO_JOBS');
