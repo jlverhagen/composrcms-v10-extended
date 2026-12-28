@@ -61,6 +61,51 @@ class Planner(unittest.TestCase):
             with self.assertRaises(ValueError):
                 plan(changed, "trial", 60, 50, run)
 
+    def test_plain_text_profile_boundaries(self):
+        for width in (1, 32):
+            for kind in ("short_text", "long_text", "mixed"):
+                with self.subTest(width=width, kind=kind):
+                    fields = []
+                    for i in range(width):
+                        field_type = ("short_text" if i % 2 else "long_text") if kind == "mixed" else kind
+                        fields.append({"id": 2147483647 - i * 71, "c_name": "sample",
+                                       "cf_type": field_type, "cf_options": ""})
+                    snapshot = self.snapshot | {"fields": fields}
+                    result = plan(snapshot, "wide", 51)
+                    self.assertEqual(result["next"], 50)
+                    fields.reverse()
+                    self.assertEqual(result, plan(snapshot, "wide", 51))
+                    last = plan(snapshot, "wide", 51, 50, result["run"])
+                    self.assertIsNone(last["next"])
+                    self.assertEqual(len(last["entries"]), 1)
+                    row = last["entries"][0]
+                    self.assertEqual(row["map"], {
+                        str(f["id"]): f'{row["key"]}-field-{f["id"]}' for f in fields
+                    })
+        fields.append(dict(fields[0], id=1))
+        with self.assertRaises(ValueError):
+            plan(snapshot, "wide", 1)
+
+    def test_unsupported_catalogue_fields(self):
+        # Representative field types from stock catalogues. These are synthetic
+        # metadata tests. Commerce eligibility is checked in the installed CLI.
+        for profile, kinds in {
+            "contacts": ["picture"],
+            "links": ["short_trans", "url", "long_trans"],
+            "projects": ["integer", "member"],
+            "faqs": ["integer", "long_trans"],
+            "products": ["list", "float", "codename", "picture"],
+        }.items():
+            for kind in kinds:
+                with self.subTest(profile=profile, kind=kind):
+                    snapshot = copy.deepcopy(self.snapshot)
+                    snapshot["category"]["c_name"] = profile
+                    for field in snapshot["fields"]:
+                        field["c_name"] = profile
+                    snapshot["fields"][-1]["cf_type"] = kind
+                    with self.assertRaisesRegex(ValueError, "unsupported field"):
+                        plan(snapshot, "trial", 2)
+
     def test_preflight(self):
         for target in (-1, 1001, True, 1.1, "2"):
             with self.assertRaises(ValueError):

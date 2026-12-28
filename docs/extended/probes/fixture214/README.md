@@ -1,6 +1,38 @@
-# Disposable catalogue fixture planner (Core #214)
+# Disposable catalogue fixture generator (Core #214)
 
-The offline plan.py probe accepts an offline metadata snapshot on standard input and prints one JSON page on standard output. It has no apply or cleanup command. It never loads Composr, contacts a server, alters settings or calls the retired stress_test loader. The legacy publication exclusion continues to apply.
+## Closure review
+
+The proposed scope for [Core #214](https://github.com/jlverhagen/composrcms-v10-extended/issues/214) is a developer CLI for one dedicated, non-commerce catalogue on an isolated stock installation. The operator provisions the installation, catalogue and category. The tool generates unvalidated entries. It makes no claim about throughput or performance.
+
+| Issue requirement | Evidence and boundary |
+| --- | --- |
+| Disposable instance and acknowledgement | Before CMS bootstrap the CLI checks the private checkout, non-root owner, socket, database location, marker and isolation settings. Preview and apply are separate. The operator must still supply a trusted checkout and exclusive instance. |
+| Discovery | The installed CLI resolves category, addon records, available columns and field IDs. It checks every field against the supported text profile. |
+| Bounded and repeatable generation | The seed and profile identify the plan. Zero validates only. The 1,000-entry maximum was exercised offline. Installed testing reached 51 entries across two pages and multiple processes. |
+| Side effects and settings | The CLI requires isolated networking and disabled PHP mail. The entries are unvalidated and mass import mode is process-local. No persistent configuration override needs restoring. Provisioning sets the private site closed separately. |
+| Ownership and cleanup | One ordinal per confirmation. The journal, expected values and stored rows must agree. Changed, unowned and ambiguous entries remain in place. |
+| Release boundary | The historical loader and registry remain excluded under the [existing publication decision](../../php-w15-stress-test-exclusion-2026-12-03.json). This directory adds no addon, web interface, scheduler, installation step or Hub selection. |
+
+### Profile decisions
+
+| Profile | Coverage |
+| --- | --- |
+| Plain short and long text with empty options | Installed acceptance used a short title and long body on MyISAM, PHP 8.2–8.5. Offline tests also cover single-type and mixed profiles at 1 and 32 fields, nonsequential IDs, and refusal at 33 fields. |
+| Stock contacts, links, projects and FAQs | Unsupported field types include pictures, URLs, translated text, integers and member references. The installer snapshot had no stock catalogue matching the supported profile. Synthetic tests exercise rejection by field type. |
+| Products, shopping carts and orders | Commerce categories are rejected on the installed path. Product-specific field mapping, order state and payment effects require a separate design. |
+| Other historical workloads | Accounts, authors, points, groups, relationships, subscriptions, forums, chat, tickets, content trees, media, polls, quizzes, calendar, banners, pages, logs and statistics are outside this generator. No legacy path is called as a fallback. |
+
+Expanding a profile would require its own discovery, ownership, notification and cleanup tests. The merge decision can be made independently of any future profile work.
+
+### Recovery limits for reviewers
+
+A pending operation blocks new writes until reconciled. An intent alone can only be preserved. This retires the key without adopting or deleting a row. An old completion without a receipt cannot be selectively removed. A partial table deletion, torn journal, changed schema or conflicting content may require retaining the entire disposable batch for manual inspection. The supported recovery case is a local process interruption with the database and durable journal available together. Independent writers, additional addon references, machine power loss, storage corruption and InnoDB recovery have not been qualified.
+
+The installed evidence below applies to the runtime at `dd290ed0`. The closure review changes only this document and offline tests. It does not repeat the installed matrix.
+
+## Offline planning
+
+The plan.py probe accepts an offline metadata snapshot on standard input and prints one JSON page on standard output. It has no apply or cleanup command. It never loads Composr, contacts a server, alters settings or calls the retired stress_test loader. The legacy publication exclusion continues to apply.
 
 Run from this directory with Python 3.11 or newer and the supplied synthetic example.
 
@@ -75,9 +107,9 @@ The tool requires exact receipt matches for the entry, short and long field rows
 
 A flushed removal intent precedes deletion. Each table has a durable progress record. On replay, completed groups must be absent, the current group may be unchanged or absent, and later groups must still match. A partial group, changed data, malformed journal or unrecognized state stops the worker. Preserve that batch for review. Never truncate the journal to retry. Older completions without fingerprints are readable for verification but cannot authorize deletion. A preserved intent may leave a partial entry for manual review.
 
-### Private acceptance
+### Initial private acceptance before receipt-based recovery
 
-Run `bash "$probe/test_installed.sh" "$CATEGORY" freshseed` only on a prepared disposable instance. The script explicitly confirms writes. The two-field MyISAM matrix passed zero, one, two, replay, stale confirmation and invalid targets on PHP 8.2–8.5. PHP 8.5 also resumed 51 entries across planner pages. The combined result was 63 unique unvalidated entries, 63 short values, 63 long values and zero logged messages. Five offline tests passed separately.
+Run `bash "$probe/test_installed.sh" "$CATEGORY" freshseed` only on a prepared disposable instance. The script explicitly confirms writes. The two-field MyISAM matrix passed zero, one, two, replay, stale confirmation and invalid targets on PHP 8.2–8.5. PHP 8.5 also resumed 51 entries across planner pages. The combined result was 63 unique unvalidated entries, 63 short values, 63 long values and zero logged messages. Five offline tests passed in that batch. The closure review expanded the offline suite to seven passing tests.
 
 The initial 50-write implementation hit the native query guard during insert 12. The final four-write cap passed without disabling that guard. Separate checks rejected a mismatched marker, network-enabled process, incorrect socket, unsupported or missing category, changed field profile and held lock. A deliberate long-value insert failure left one extra incomplete entry with a short value. The PHP 8.5 process returned status 3. PHP 8.2 refused replay with status 2 and all counts remained unchanged. This is interruption containment only. No performance, InnoDB, live-site or general addon compatibility claim is made.
 
