@@ -22,6 +22,11 @@ foreach(array('cms_getimagesize','cms_imagecreatefrom','cms_imagesave')as$n){ext
 function fixture_image($path,$width=32,$height=24,$format='png',$palette=false){$im=$palette?imagecreate($width,$height):imagecreatetruecolor($width,$height);$red=imagecolorallocate($im,255,0,0);$blue=imagecolorallocate($im,0,0,255);imagefilledrectangle($im,0,0,$width-1,$height-1,$red);imagefilledrectangle($im,(int)($width/2),0,$width-1,$height-1,$blue);if($palette){imagecolortransparent($im,$red);}if($format==='png'){imagepng($im,$path,0);}else{imagejpeg($im,$path,95);}return $path;}
 if(!is_dir($scratch)){mkdir($scratch,0700,true);}chdir($scratch);$allowed=true;
 $source=$root.'/data_custom/upload-crop/upload_crop_v1.2.php';
+if (str_contains(file_get_contents($source), 'function thumbnail_editor_number(')) {
+    require __DIR__.'/thumbnail-editor-217.php';
+    exit(2);
+}
+// Keep the original checks for the historical W15 checkout.
 if($mode==='helpers'){
  foreach(array('resizeImage','resizeThumbnailImage','getHeight','getWidth')as$n){extract_function($source,$n);}
  require $root.'/sources_custom/hooks/systems/addon_registry/thumbnail_editor.php';require $root.'/sources_custom/hooks/systems/cleanup/image_thumbs.php';

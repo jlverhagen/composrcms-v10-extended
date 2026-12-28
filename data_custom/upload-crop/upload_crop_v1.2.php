@@ -24,348 +24,317 @@
 * THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 *
 */
-
-// Fixup SCRIPT_FILENAME potentially being missing
-$_SERVER['SCRIPT_FILENAME'] = __FILE__;
-
-// Find Composr base directory, and chdir into it
-global $FILE_BASE, $RELATIVE_PATH;
-$FILE_BASE = (strpos(__FILE__, './') === false) ? __FILE__ : realpath(__FILE__);
-$deep = 'data_custom/upload-crop/';
-$FILE_BASE = str_replace($deep, '', $FILE_BASE);
-$FILE_BASE = str_replace(str_replace('/', '\\', $deep), '', $FILE_BASE);
-if (substr($FILE_BASE, -4) == '.php') {
-    $a = strrpos($FILE_BASE, '/');
-    $b = strrpos($FILE_BASE, '\\');
-    $FILE_BASE = dirname($FILE_BASE);
-}
+$FILE_BASE = dirname(__DIR__, 2);
 $RELATIVE_PATH = '';
-@chdir($FILE_BASE);
-
-global $FORCE_INVISIBLE_GUEST;
-$FORCE_INVISIBLE_GUEST = false;
-global $EXTERNAL_CALL;
 $EXTERNAL_CALL = false;
-if (!is_file($FILE_BASE . '/sources/global.php')) {
-    exit('<html><head><title>Critical startup error</title></head><body><h1>Composr startup error</h1><p>The second most basic Composr startup file, sources/global.php, could not be located. This is almost always due to an incomplete upload of the Composr system, so please check all files are uploaded correctly.</p><p>Once all Composr files are in place, Composr must actually be installed by running the installer. You must be seeing this message either because your system has become corrupt since installation, or because you have uploaded some but not all files from our manual installer package: the quick installer is easier, so you might consider using that instead.</p><p>ocProducts maintains full documentation for all procedures and tools, especially those for installation. These may be found on the <a href="http://compo.sr">Composr website</a>. If you are unable to easily solve this problem, we may be contacted from our website and can help resolve it for you.</p><hr /><p style="font-size: 0.8em">Composr is a website engine created by ocProducts.</p></body></html>');
-}
-require($FILE_BASE . '/sources/global.php');
+chdir($FILE_BASE);
+require $FILE_BASE . '/sources/global.php';
 
-require_code('developer_tools');
-destrictify();
-
-css_enforce('global');
-
-if (!has_zone_access(get_member(), 'adminzone')) {
-    exit('Security error (did you get logged out?)');
-}
-
-require_code('images');
-
-$max_width = 800;
-$large_image_location = get_param_string('file', '');
-if ((function_exists('get_magic_quotes_gpc')) && (@get_magic_quotes_gpc())) {
-    $large_image_location = stripslashes($large_image_location);
-}
-$thumb_image_location = get_param_string('thumb', '');
-if ((function_exists('get_magic_quotes_gpc')) && (@get_magic_quotes_gpc())) {
-    $thumb_image_location = stripslashes($thumb_image_location);
-}
-if (preg_match('#^uploads/(attachments|attachments_thumbs|filedump)/#', $large_image_location) == 0) {
-    exit('Security error on' . $large_image_location);
-}
-if (strpos($large_image_location, '..') !== false) {
-    exit('Security error on ' . $large_image_location);
-}
-if (preg_match('#^uploads/(attachments|attachments_thumbs|filedump)/#', $thumb_image_location) == 0) {
-    exit('Security error on ' . $thumb_image_location);
-}
-if (strpos($thumb_image_location, '..') !== false) {
-    exit('Security error on ' . $thumb_image_location);
-}
-$thumb_width = isset($_POST['thumb_width']) ? post_param_integer('thumb_width') : get_param_integer('thumb_width', intval(get_option('thumb_width')));                        // Width of thumbnail image
-$thumb_height = isset($_POST['thumb_height']) ? post_param_integer('thumb_height') : get_param_integer('thumb_height', intval(get_option('thumb_width')));                        // Height of thumbnail image
-if ($thumb_width <= 0 || $thumb_height <= 0) {
-    warn_exit('Invalid thumbnail dimensions');
-}
-// Only one of these image types should be allowed for upload
-$allowed_image_types = array('image/pjpeg' => "jpg", 'image/jpeg' => "jpg", 'image/jpg' => "jpg", 'image/png' => "png", 'image/x-png' => "png", 'image/gif' => "gif");
-$allowed_image_ext = array_unique($allowed_image_types); // do not change this
-$image_ext = "";    // initialise variable, do not change this.
-foreach ($allowed_image_ext as $mime_type => $ext) {
-    $image_ext .= strtoupper($ext) . " ";
-}
-
-
-##########################################################################################################
-# IMAGE FUNCTIONS																						 #
-# You do not need to alter these functions																 #
-##########################################################################################################
-function resizeImage($image, $width, $height, $scale)
+// Thumbnail Editor 217. Resolve an exact local pair before reading image bytes.
+function thumbnail_editor_number($value, $min, $max)
 {
-    if ($width <= 0 || $height <= 0 || !is_numeric($scale) || !is_finite((float)$scale) || $scale <= 0) {
-        warn_exit('Invalid image dimensions');
+    if ((!is_int($value) && !is_string($value)) || !preg_match('/^(0|[1-9][0-9]{0,8})$/D', (string)$value) || intval($value) < $min || intval($value) > $max) {
+        warn_exit('Invalid crop or thumbnail dimensions.');
     }
-    $newImageWidth = (int)ceil($width * $scale);
-    $newImageHeight = (int)ceil($height * $scale);
-    $newImage = imagecreatetruecolor($newImageWidth, $newImageHeight);
+    return intval($value);
+}
 
-    $source = cms_imagecreatefrom($image);
-
-    if ($source === false) {
-        warn_exit('Invalid source image');
+function thumbnail_editor_path($value, $folder)
+{
+    // Only direct, unambiguous local filenames in the matching upload directory.
+    $prefix = 'uploads/' . $folder . '/';
+    if (!is_string($value) || !preg_match('~^' . $prefix . '[A-Za-z0-9_][A-Za-z0-9_.-]{0,239}\\.(?:png|jpe?g)$~iD', $value) || !str_starts_with($value, $prefix)) {
+        warn_exit('This image is not available for manual cropping.');
     }
+    return $value;
+}
 
-    $transparent = imagecolortransparent($source);
-    if ($transparent >= imagecolorstotal($source)) { // Workaround for corrupt images
-        $transparent = -1;
+function thumbnail_editor_pair($source, $target)
+{
+    $db = $GLOBALS['SITE_DB'];
+    if (str_starts_with($source, 'uploads/filedump/')) {
+        $relative = substr($source, strlen('uploads/filedump'));
+        $path = substr($relative, 0, strrpos($relative, '/') + 1);
+        $name = basename($source);
+        if (strlen($path) > 80 || strlen($name) > 80 || !has_actual_page_access(get_member(), 'filedump', 'cms') || !has_privilege(get_member(), 'upload_filedump')) {
+            access_denied('ACCESS_DENIED');
+        }
+        $owners = $db->query_select('filedump', array('id', 'path', 'name', 'the_member'), array('path' => $path, 'name' => $name), '', 2);
+        if (count($owners) !== 1 || $owners[0]['path'] !== $path || $owners[0]['name'] !== $name || $owners[0]['the_member'] !== get_member()) {
+            access_denied('ACCESS_DENIED');
+        }
+        if ($db->query_select('attachments', array('id'), array('a_thumb_url' => $target), '', 1)) {
+            warn_exit('This thumbnail is shared with an attachment.');
+        }
+        return $owners[0];
     }
-    if ($transparent != -1) {
-        imagealphablending($newImage, false);
-        $_transparent = imagecolorsforindex($source, $transparent);
-        imagecolortransparent($newImage, imagecolorallocate($newImage, $_transparent['red'], $_transparent['green'], $_transparent['blue']));
+    if ($db->query_select('attachments', array('id'), array('a_url' => $target), '', 1)) {
+        warn_exit('An original cannot be used as the output.');
     }
+    $rows = $db->query_select('attachments', array('id', 'a_member_id', 'a_url', 'a_thumb_url'), array('a_thumb_url' => $target), '', 2);
+    if (count($rows) !== 1 || $rows[0]['a_url'] !== $source || $rows[0]['a_thumb_url'] !== $target) {
+        warn_exit('A unique attachment and separate thumbnail are required.');
+    }
+    $row = $rows[0];
+    $member = get_member();
+    if (!$GLOBALS['FORUM_DRIVER']->is_super_admin($member) && (($row['a_member_id'] !== $member) || !has_attachment_access($member, $row['id'], $db))) {
+        access_denied('ACCESS_DENIED');
+    }
+    return $row;
+}
 
-    imagecopyresampled($newImage, $source, 0, 0, 0, 0, $newImageWidth, $newImageHeight, $width, $height);
+function thumbnail_editor_local($relative)
+{
+    $root = realpath(get_custom_file_base());
+    $path = $root . '/' . $relative;
+    clearstatcache(true);
+    if ($root === false || realpath($path) !== $path || !is_file($path) || !is_readable($path) || (@stat($path)['nlink'] ?? 0) !== 1) {
+        warn_exit('A regular local image is required.');
+    }
+    return $path;
+}
 
-    cms_imagesave($newImage, $image) or intelligent_write_error($image);
-
+// Work from one bounded snapshot. No CMS repair, conversion or save helper runs on the original.
+function thumbnail_editor_decode($path)
+{
+    $limit = 12 * 1024 * 1024;
+    $size = filesize($path);
+    if ($size === false || $size < 1 || $size > $limit) {
+        warn_exit('Invalid source image size.');
+    }
+    $meta = @getimagesize($path);
+    $type = strtolower(pathinfo($path, PATHINFO_EXTENSION)) === 'png' ? IMAGETYPE_PNG : IMAGETYPE_JPEG;
+    if (!$meta || $meta[2] !== $type || min($meta[0], $meta[1]) < 1 || max($meta[0], $meta[1]) > 8192 || $meta[0] * $meta[1] > 12000000) {
+        warn_exit('Use a static PNG or JPEG up to 12 megapixels.');
+    }
+    $memory = trim(ini_get('memory_limit'));
+    $factor = array('k' => 1024, 'm' => 1048576, 'g' => 1073741824);
+    $budget = intval($memory) * ($factor[strtolower(substr($memory, -1))] ?? 1);
+    if ($budget > 0 && memory_get_usage(true) + 2 * $size + 8 * $meta[0] * $meta[1] + 24000000 > $budget) {
+        warn_exit('Insufficient memory for this image.');
+    }
+    $bytes = @file_get_contents($path, false, null, 0, $limit + 1);
+    if ($bytes === false || strlen($bytes) !== $size || @getimagesizefromstring($bytes) !== $meta) {
+        warn_exit('The image changed or is unreadable.');
+    }
+    if ($type === IMAGETYPE_PNG) {
+        for ($pos = 8; $pos + 12 <= $size; $pos += 12 + $length) {
+            $length = unpack('N', substr($bytes, $pos, 4))[1];
+            if ($length > $size - $pos - 12 || substr($bytes, $pos + 4, 4) === 'acTL') {
+                warn_exit('Animated or malformed PNG files cannot be cropped.');
+            }
+        }
+    }
+    $image = @imagecreatefromstring($bytes);
+    if (!$image || imagesx($image) !== $meta[0] || imagesy($image) !== $meta[1]) {
+        warn_exit('Invalid source image.');
+    }
     return $image;
 }
 
-//You do not need to alter these functions
-function resizeThumbnailImage($thumb_image_name, $image, $width, $height, $start_width, $start_height, $scale)
+function thumbnail_editor_render($image, $x, $y, $w, $h, $out_width, $out_height)
 {
-    if ($width <= 0 || $height <= 0 || !is_numeric($scale) || !is_finite((float)$scale) || $scale <= 0) {
-        warn_exit('Invalid image dimensions');
+    if ($x < 0 || $y < 0 || min($w, $h, $out_width, $out_height) < 1 || max($out_width, $out_height) > 1024 ||
+        $x + $w > imagesx($image) || $y + $h > imagesy($image)) {
+        warn_exit('The crop must fit inside the original image.');
     }
-    $newImageWidth = (int)ceil($width * $scale);
-    $newImageHeight = (int)ceil($height * $scale);
-
-    $newImage = imagecreatetruecolor($newImageWidth, $newImageHeight);
-
-    $source = cms_imagecreatefrom($image);
-
-    if ($source === false) {
-        warn_exit('Invalid source image');
+    $canvas = imagecreatetruecolor($out_width, $out_height);
+    imagealphablending($canvas, false);
+    imagesavealpha($canvas, true);
+    if (!imagecopyresampled($canvas, $image, 0, 0, $x, $y, $out_width, $out_height, $w, $h)) {
+        warn_exit('Could not render the crop.');
     }
-
-    $transparent = imagecolortransparent($source);
-    if ($transparent >= imagecolorstotal($source)) { // Workaround for corrupt images
-        $transparent = -1;
-    }
-    if ($transparent != -1) {
-        imagealphablending($newImage, false);
-        $_transparent = imagecolorsforindex($source, $transparent);
-        imagecolortransparent($newImage, imagecolorallocate($newImage, $_transparent['red'], $_transparent['green'], $_transparent['blue']));
-    }
-
-    imagecopyresampled($newImage, $source, 0, 0, $start_width, $start_height, $newImageWidth, $newImageHeight, $width, $height);
-
-    cms_imagesave($newImage, $thumb_image_name) or intelligent_write_error($thumb_image_name);
-
-    return $thumb_image_name;
+    return $canvas;
 }
 
-//You do not need to alter these functions
-function getHeight($image)
+function thumbnail_editor_preview($image)
 {
-    $size = cms_getimagesize($image);
-    if ($size === false || $size[1] <= 0) {
-        warn_exit('Invalid source image');
+    ob_start();
+    $ok = imagepng($image);
+    $data = ob_get_clean();
+    if (!$ok || $data === '') {
+        warn_exit('Could not render the preview.');
     }
-    $height = $size[1];
-    return $height;
+    return 'data:image/png;base64,' . base64_encode($data);
 }
 
-//You do not need to alter these functions
-function getWidth($image)
+function thumbnail_editor_revision($record, $original, $destination)
 {
-    $size = cms_getimagesize($image);
-    if ($size === false || $size[0] <= 0) {
-        warn_exit('Invalid source image');
+    $old = hash_file('sha256', $destination);
+    $source_hash = hash_file('sha256', $original);
+    if (!$old || !$source_hash) {
+        warn_exit('Could not verify the image files.');
     }
-    $width = $size[0];
-    return $width;
+    return hash('sha256', serialize(array($record, $original, $destination, $source_hash, $old)));
 }
 
-//Check to see if any images with the same name already exist
-if (file_exists($large_image_location)) {
-    if (file_exists($thumb_image_location)) {
-        $thumb_photo_exists = "<img src=\"../../" . $thumb_image_location . "\" alt=\"Thumbnail Image\"/>";
-    } else {
-        $thumb_photo_exists = "";
+function thumbnail_editor_save($source, $target, $record, $revision, $crop)
+{
+    $destination = thumbnail_editor_local($target);
+    $handle = @fopen($destination, 'rb');
+    if (!$handle || !flock($handle, LOCK_EX | LOCK_NB)) {
+        warn_exit('This thumbnail is busy. Reopen it and try again.');
     }
-    $large_photo_exists = "<img src=\"../../" . $large_image_location . "\" alt=\"Large Image\"/>";
-} else {
-    $large_photo_exists = "";
-    $thumb_photo_exists = "";
-}
-
-// Check our large file is not too large
-$width = getWidth($large_image_location);
-$height = getHeight($large_image_location);
-//Scale the image if it is greater than the width set above
-if ($width > $max_width) {
-    $scale = $max_width / $width;
-    $uploaded = resizeImage($large_image_location, $width, $height, $scale);
-} else {
-    $scale = 1;
-    $uploaded = resizeImage($large_image_location, $width, $height, $scale);
-}
-
-$message = '';
-
-if (isset($_POST["upload_thumbnail"]) && strlen($large_photo_exists) > 0) {
-    //Get the new coordinates to crop the image.
-    $x1 = post_param_integer('x1', 0);
-    $y1 = post_param_integer('y1', 0);
-    $x2 = post_param_integer('x2', 0);
-    $y2 = post_param_integer('y2', 0);
-    $w = post_param_integer('w', 0);
-    $h = post_param_integer('h', 0);
-    if ($w <= 0 || $h <= 0) {
-        warn_exit('Invalid crop dimensions');
-    }
-    //Scale the image to the thumb_width set above
-    $scale = $thumb_width / $w;
-    $cropped = resizeThumbnailImage($thumb_image_location, $large_image_location, $w, $h, $x1, $y1, $scale);
-
-    $message = 'Saved!';
-}
-
-?>
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
-    <meta name="generator" content="WebMotionUK"/>
-    <title>Thumbnail generator</title>
-    <link href="../../themes/default/templates_cached/EN/global.css" rel="stylesheet"/>
-    <script type="text/javascript" src="js/jquery-pack.js"></script>
-    <script type="text/javascript" src="js/jquery.imgareaselect.min.js"></script>
-</head>
-<body>
-<!--
-* Copyright (c) 2008 http://www.webmotionuk.com / http://www.webmotionuk.co.uk
-* Date: 2008-11-21
-* "PHP & Jquery image upload & crop"
-* Ver 1.2
-* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
-* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
-*
-* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
-* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-* WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
-* IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
-* INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
-* PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-* INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
-* STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
-* THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-*
--->
-<?php
-//Only display the javacript if an image has been uploaded
-if (strlen($large_photo_exists) > 0) {
-    $current_large_image_width = getWidth($large_image_location);
-    $current_large_image_height = getHeight($large_image_location); ?>
-    <script type="text/javascript">
-        function preview(img, selection) {
-            var scaleX =
-            <?php echo $thumb_width;?> /
-            selection.width;
-            var scaleY =
-            <?php echo $thumb_height;?> /
-            selection.height;
-
-            $('#thumbnail + div > img').css({
-                width: Math.round(scaleX * <?php echo $current_large_image_width;?>) + 'px',
-                height: Math.round(scaleY * <?php echo $current_large_image_height;?>) + 'px',
-                marginLeft: '-' + Math.round(scaleX * selection.x1) + 'px',
-                marginTop: '-' + Math.round(scaleY * selection.y1) + 'px'
-            });
-            $('#x1').val(selection.x1);
-            $('#y1').val(selection.y1);
-            $('#x2').val(selection.x2);
-            $('#y2').val(selection.y2);
-            $('#w').val(selection.width);
-            $('#h').val(selection.height);
+    $temporary = null;
+    $saved = false;
+    try {
+        $original = thumbnail_editor_local($source);
+        $current = thumbnail_editor_pair($source, $target);
+        if ($current !== $record || thumbnail_editor_revision($current, $original, $destination) !== $revision) {
+            warn_exit('The images or ownership changed. Reopen the editor.');
         }
+        $png = strtolower(pathinfo($destination, PATHINFO_EXTENSION)) === 'png';
+        ob_start();
+        $ok = $png ? imagepng($crop) : imagejpeg($crop, 90);
+        $encoded = ob_get_clean();
+        $info = @getimagesizefromstring($encoded);
+        if (!$ok || !$info || $info[0] !== imagesx($crop) || $info[1] !== imagesy($crop) || $info[2] !== ($png ? IMAGETYPE_PNG : IMAGETYPE_JPEG)) {
+            warn_exit('Could not encode the requested thumbnail.');
+        }
+        $temporary = @tempnam(dirname($destination), '.thumb-');
+        clearstatcache(true);
+        if ($temporary && dirname($temporary) === dirname($destination) &&
+            @file_put_contents($temporary, $encoded) === strlen($encoded) &&
+            @chmod($temporary, fileperms($destination) & 0777) &&
+            realpath($destination) === $destination &&
+            fstat($handle)['ino'] === fileinode($destination) &&
+            thumbnail_editor_revision($record, $original, $destination) === $revision) {
+            $saved = @rename($temporary, $destination);
+        }
+    } finally {
+        if (!$saved && $temporary && is_file($temporary)) {
+            @unlink($temporary);
+        }
+        flock($handle, LOCK_UN);
+        fclose($handle);
+    }
+    if (!$saved) {
+        warn_exit('Could not safely replace the thumbnail.');
+    }
+    clearstatcache(true, $destination);
+    sync_file($destination);
+}
 
-        $(document).ready(function () {
-            $('#save_thumb').click(function () {
-                var x1 = $('#x1').val();
-                var y1 = $('#y1').val();
-                var x2 = $('#x2').val();
-                var y2 = $('#y2').val();
-                var w = $('#w').val();
-                var h = $('#h').val();
-                if (x1 == "" || y1 == "" || x2 == "" || y2 == "" || w == "" || h == "") {
-                    alert("You must make a selection first");
-                    return false;
-                } else {
-                    return true;
-                }
-            });
-        });
+require_code('attachments');
+if (is_guest() || !has_zone_access(get_member(), 'adminzone')) {
+    access_denied('ADMIN_ONLY');
+}
 
-        $(window).load(function () {
-            $('#thumbnail').imgAreaSelect({
-                aspectRatio: '1:<?php echo $thumb_height/$thumb_width;?>',
-                onSelectChange: preview
-            });
-            <?php
-                if (isset($_POST['w']))
-                    {echo 'preview($(\'#thumbnail\'), ' . json_encode(array('width' => post_param_integer('w', 0), 'height' => post_param_integer('h', 0), 'x1' => post_param_integer('x1', 0), 'x2' => post_param_integer('x2', 0), 'y1' => post_param_integer('y1', 0), 'y2' => post_param_integer('y2', 0))) . ');';}
-            ?>
-        });
+require_code('csrf_filter');
+$method = $_SERVER['REQUEST_METHOD'] ?? '';
+$action = ($method === 'GET') ? 'view' : ($_POST['action'] ?? null);
+if (!in_array($method, array('GET', 'POST'), true) || !in_array($action, array('view', 'preview', 'save'), true) || isset($_POST['upload_thumbnail']) || !csrf_filter_active() || ($method === 'POST' && $action === 'view')) {
+    warn_exit('Open a new thumbnail editor form.');
+}
+if ($method === 'POST') {
+    $token = $_POST['csrf_token'] ?? null;
+    if (!is_string($token) || $token === '' || !$GLOBALS['SITE_DB']->query_select('post_tokens', array('token'), array('token' => $token, 'member_id' => get_member(), 'session_id' => get_session_id()), '', 1)) {
+        access_denied('ACCESS_DENIED');
+    }
+    check_csrf_token($token);
+}
+$width = thumbnail_editor_number($_GET['thumb_width'] ?? get_option('thumb_width'), 1, 1024);
+$height = thumbnail_editor_number($_GET['thumb_height'] ?? get_option('thumb_width'), 1, 1024);
+$source = $_GET['file'] ?? null;
+$target = $_GET['thumb'] ?? null;
+if (is_string($source) && str_starts_with($source, 'uploads/filedump/')) {
+    if (!preg_match('~^uploads/filedump/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(?:png|jpe?g)$~iD', $source) || !is_string($target)) {
+        warn_exit('Invalid File Dump image.');
+    }
+    $prefix = 'uploads/auto_thumbs/' . strval($width) . '__';
+    $expected = $prefix . url_to_filename(get_custom_base_url() . '/' . $source);
+    if ($target !== $expected && $target !== $prefix . url_to_filename($source)) {
+        warn_exit('A matching File Dump thumbnail is required.');
+    }
+} else {
+    $source = thumbnail_editor_path($source, 'attachments');
+    $target = thumbnail_editor_path($target, 'attachments_thumbs');
+}
+$attachment = thumbnail_editor_pair($source, $target);
+$original = thumbnail_editor_local($source);
+$destination = thumbnail_editor_local($target);
+if (filesize($destination) > 12582912 || filesize($original) > 12582912) {
+    warn_exit('Invalid image size.');
+}
+$revision = thumbnail_editor_revision($attachment, $original, $destination);
+$existing = thumbnail_editor_decode($destination);
+unset($existing);
+$image = thumbnail_editor_decode($original);
+$iw = imagesx($image);
+$ih = imagesy($image);
 
-    </script>
+// All crop coordinates are original pixels, independent of display scaling.
+$default_w = min($iw, max(1, (int)round($ih * $width / $height)));
+$default_h = min($ih, max(1, (int)round($iw * $height / $width)));
+$defaults = array('x1' => intdiv($iw - $default_w, 2), 'y1' => intdiv($ih - $default_h, 2), 'w' => $default_w, 'h' => $default_h);
+$values = array();
+foreach ($defaults as $key => $default) {
+    $values[$key] = thumbnail_editor_number($method === 'POST' ? ($_POST[$key] ?? null) : $default, in_array($key, array('w', 'h')) ? 1 : 0, 8192);
+}
+$x = $values['x1'];
+$y = $values['y1'];
+$w = $values['w'];
+$h = $values['h'];
+if (abs($w * $height - $h * $width) * 2 > max($width, $height)) {
+    warn_exit('Use a crop matching the requested thumbnail aspect ratio.');
+}
+$crop = thumbnail_editor_render($image, $x, $y, $w, $h, $width, $height);
+if (thumbnail_editor_revision($attachment, $original, $destination) !== $revision) {
+    warn_exit('The images changed while rendering. Reopen the editor.');
+}
+$selection = hash('sha256', serialize(array($revision, $values, $width, $height)));
+if ($action === 'save') {
+    if (($_POST['revision'] ?? null) !== $selection || ($_POST['confirm'] ?? null) !== '1') {
+        warn_exit('Preview the current image before saving.');
+    }
+    thumbnail_editor_save($source, $target, $attachment, $revision, $crop);
+}
+$form_token = htmlspecialchars(generate_csrf_token(), ENT_QUOTES, 'UTF-8');
+$scale = min(1, 800 / $iw, 600 / $ih);
+$overview = thumbnail_editor_render($image, 0, 0, $iw, $ih, max(1, (int)round($iw * $scale)), max(1, (int)round($ih * $scale)));
+header('Cache-Control: private, no-store');
+header('Content-Type: text/html; charset=UTF-8');
+?>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thumbnail preview</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;margin:auto;padding:1rem;max-width:58rem;color:#192b3a;background:#fff}
+img{max-width:100%;height:auto;background:#eee}fieldset{display:flex;flex-wrap:wrap;gap:1rem;border:1px solid #8294a1}
+label,input{display:block}input,button{font:inherit;padding:.5rem}input{width:7rem}button{margin-top:1rem}
+</style>
+</head>
+<body><main>
+<h1>Thumbnail preview</h1>
+<p>Original image, <?php echo $iw; ?> × <?php echo $ih; ?> pixels. Coordinates start at the top left of the original.</p>
+<img src="<?php echo thumbnail_editor_preview($overview); ?>" alt="Full image, scaled for preview">
+<form method="post">
+<input type="hidden" name="csrf_token" value="<?php echo $form_token; ?>">
+<fieldset><legend>Crop in original pixels</legend>
+<?php foreach (array('x1' => 'Left', 'y1' => 'Top', 'w' => 'Width', 'h' => 'Height') as $key => $label) { ?>
+<label><?php echo $label; ?><input type="number" required name="<?php echo $key; ?>" min="<?php echo in_array($key, array('w', 'h')) ? 1 : 0; ?>" max="<?php echo in_array($key, array('x1', 'w')) ? $iw : $ih; ?>" value="<?php echo $values[$key]; ?>"></label>
 <?php } ?>
-<h1>Thumbnail generator</h1>
-<?php
-/*if(strlen($large_photo_exists)>0 && strlen($thumb_photo_exists)>0){
-	echo $large_photo_exists."&nbsp;".$thumb_photo_exists;
-}else*/
-{
-    if (strlen($large_photo_exists) > 0) {
-        ?>
-        <?php
-        echo '<span id="message" style="float: right">' . $message . '</span>';
-        ?>
-        <h2>Create Thumbnail</h2>
-        <div align="center">
-            <img src="../../<?php echo $large_image_location; ?>" style="float: left; margin-right: 10px;" id="thumbnail" alt="Create Thumbnail"/>
-
-            <div style="border:1px #e5e5e5 solid; float:left; position:relative; overflow:hidden; width:<?php echo $thumb_width; ?>px; height:<?php echo $thumb_height; ?>px;">
-                <img src="../../<?php echo $large_image_location; ?>" style="position: relative;" alt="Thumbnail Preview"/>
-            </div>
-            <br style="clear:both;"/>
-
-            <form style="float: left; width: 400px" onsubmit="document.getElementById('message').innerHTML='Changing size';" action="<?php echo htmlentities($_SERVER["SCRIPT_NAME"] . '?' . $_SERVER['QUERY_STRING']); ?>" method="post">
-                <p>
-                    <input size="5" type="text" name="thumb_width" value="<?php echo $thumb_width; ?>" id="thumb_width"/>
-                    &times;
-                    <input size="5" type="text" name="thumb_height" value="<?php echo $thumb_height; ?>" id="thumb_height"/>
-                    <input type="submit" name="change_size" value="Change thumbnail size" id="change_size"/>
-                </p>
-            </form>
-            <form style="margin-right: 400px" onsubmit="document.getElementById('message').innerHTML='...';" action="<?php echo htmlentities($_SERVER["SCRIPT_NAME"] . '?' . $_SERVER['QUERY_STRING']); ?>" method="post">
-                <input type="hidden" name="thumb_width" value="<?php echo $thumb_width; ?>" id="thumb_width"/>
-                <input type="hidden" name="thumb_height" value="<?php echo $thumb_height; ?>" id="thumb_height"/>
-                <input type="hidden" name="x1" value="" id="x1"/>
-                <input type="hidden" name="y1" value="" id="y1"/>
-                <input type="hidden" name="x2" value="" id="x2"/>
-                <input type="hidden" name="y2" value="" id="y2"/>
-                <input type="hidden" name="w" value="" id="w"/>
-                <input type="hidden" name="h" value="" id="h"/>
-
-                <p><input type="submit" name="upload_thumbnail" value="Save Thumbnail" id="save_thumb"/></p>
-            </form>
-        </div>
-    <?php } ?>
+</fieldset>
+<button type="submit" name="action" value="preview">Preview crop</button>
+</form>
+<h2>Thumbnail, <?php echo $width; ?> × <?php echo $height; ?> pixels</h2>
+<img src="<?php echo thumbnail_editor_preview($crop); ?>" alt="Cropped thumbnail preview">
+<?php if ($action === 'preview') { ?>
+<form method="post">
+<input type="hidden" name="csrf_token" value="<?php echo $form_token; ?>">
+<input type="hidden" name="revision" value="<?php echo $selection; ?>">
+<input type="hidden" name="confirm" value="1">
+<?php foreach ($values as $key => $value) { ?>
+<input type="hidden" name="<?php echo $key; ?>" value="<?php echo $value; ?>">
 <?php } ?>
-<!-- Copyright (c) 2008 http://www.webmotionuk.com -->
-</body>
-</html>
+<button type="submit" name="action" value="save">Save this thumbnail</button>
+</form>
+<?php } elseif ($action === 'save') { ?>
+<p role="status">Thumbnail saved. The original image was preserved.</p>
+<?php } else { ?>
+<p>Preview your crop before saving. The original image is never replaced.</p>
+<?php } ?>
+</main></body></html>
