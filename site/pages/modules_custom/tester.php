@@ -263,50 +263,48 @@ class Module_tester
      */
     public function stats()
     {
-        $num_tests_successful = $GLOBALS['SITE_DB']->query_select_value('tests', 'COUNT(*)', array('t_status' => 1, 't_enabled' => 1));
-        $num_tests_failed = $GLOBALS['SITE_DB']->query_select_value('tests', 'COUNT(*)', array('t_status' => 2, 't_enabled' => 1));
-        $num_tests_incomplete = $GLOBALS['SITE_DB']->query_select_value('tests', 'COUNT(*)', array('t_status' => 0, 't_enabled' => 1));
-        $num_tests = $num_tests_successful + $num_tests_failed + $num_tests_incomplete;
+        // Count runnable rows once. A test-level assignment overrides its section.
+        $prefix = $GLOBALS['SITE_DB']->get_table_prefix();
+        $assignee = 'COALESCE(t.t_assigned_to,s.s_assigned_to)';
+        $rows = $GLOBALS['SITE_DB']->query('SELECT ' . $assignee . ' AS tester_id,t.t_status,COUNT(*) AS test_count'
+            . ' FROM ' . $prefix . 'tests t INNER JOIN ' . $prefix . 'test_sections s ON t.t_section=s.id'
+            . ' WHERE t.t_enabled=1 AND s.s_inheritable=0 AND t.t_status IN (0,1,2)'
+            . ' GROUP BY ' . $assignee . ',t.t_status ORDER BY tester_id,t.t_status');
+
+        $totals = array(0, 0, 0);
+        $groups = array();
+        foreach ($rows as $row) {
+            $key = is_null($row['tester_id']) ? 'unassigned' : intval($row['tester_id']);
+            if (!isset($groups[$key])) {
+                $groups[$key] = array(0, 0, 0);
+            }
+            $status = intval($row['t_status']);
+            $count = intval($row['test_count']);
+            $groups[$key][$status] += $count;
+            $totals[$status] += $count;
+        }
 
         $testers = new Tempcode();
-        $_testers1 = collapse_1d_complexity('s_assigned_to', $GLOBALS['SITE_DB']->query_select('test_sections', array('DISTINCT s_assigned_to')));
-        $_testers2 = collapse_1d_complexity('t_assigned_to', $GLOBALS['SITE_DB']->query_select('tests', array('DISTINCT t_assigned_to')));
-        $_testers = array_unique(array_merge($_testers1, $_testers2));
-        foreach ($_testers as $tester) {
-            if (is_null($tester)) {
-                // Unassigned tests are counted under their section's tester.
-                continue;
-            }
-
-            $t_username = $GLOBALS['FORUM_DRIVER']->get_username($tester);
-            if (is_null($t_username)) {
-                continue;
-            }
-
-            $num_tests_successful = $GLOBALS['SITE_DB']->query_value_if_there('SELECT COUNT(*) FROM ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'tests t LEFT JOIN ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'test_sections s ON t.t_section=s.id WHERE t.t_enabled=1 AND t.t_status=1 AND (t.t_assigned_to=' . strval($tester) . ' OR (t.t_assigned_to IS NULL AND s.s_assigned_to=' . strval($tester) . '))');
-            $num_tests_failed = $GLOBALS['SITE_DB']->query_value_if_there('SELECT COUNT(*) FROM ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'tests t LEFT JOIN ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'test_sections s ON t.t_section=s.id WHERE t.t_enabled=1 AND t.t_status=2 AND (t.t_assigned_to=' . strval($tester) . ' OR (t.t_assigned_to IS NULL AND s.s_assigned_to=' . strval($tester) . '))');
-            $num_tests_incomplete = $GLOBALS['SITE_DB']->query_value_if_there('SELECT COUNT(*) FROM ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'tests t LEFT JOIN ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'test_sections s ON t.t_section=s.id WHERE t.t_enabled=1 AND t.t_status=0 AND (t.t_assigned_to=' . strval($tester) . ' OR (t.t_assigned_to IS NULL AND s.s_assigned_to=' . strval($tester) . '))');
-            $num_tests = $num_tests_successful + $num_tests_failed + $num_tests_incomplete;
-
-            $t = do_template('TESTER_STATISTICS_MEMBER', array(
+        foreach ($groups as $key => $counts) {
+            $username = ($key === 'unassigned') ? strip_tags(do_lang('TEST_UNASSIGNED')) : $GLOBALS['FORUM_DRIVER']->get_username($key);
+            $testers->attach(do_template('TESTER_STATISTICS_MEMBER', array(
                 '_GUID' => '80778fd574859f966686212566ba67bc',
-                'TESTER' => $t_username,
-                'NUM_TESTS' => integer_format($num_tests),
-                'NUM_TESTS_SUCCESSFUL' => integer_format($num_tests_successful),
-                'NUM_TESTS_FAILED' => integer_format($num_tests_failed),
-                'NUM_TESTS_INCOMPLETE' => integer_format($num_tests_incomplete),
-            ));
-            $testers->attach($t);
+                'TESTER' => $username ?? do_lang('UNKNOWN'),
+                'NUM_TESTS' => integer_format(array_sum($counts)),
+                'NUM_TESTS_SUCCESSFUL' => integer_format($counts[1]),
+                'NUM_TESTS_FAILED' => integer_format($counts[2]),
+                'NUM_TESTS_INCOMPLETE' => integer_format($counts[0]),
+            )));
         }
 
         return do_template('TESTER_STATISTICS_SCREEN', array(
             '_GUID' => '3f4bcbccbdc2e60ad7324cb28ed942b5',
             'TITLE' => $this->title,
             'TESTERS' => $testers,
-            'NUM_TESTS' => integer_format($num_tests),
-            'NUM_TESTS_SUCCESSFUL' => integer_format($num_tests_successful),
-            'NUM_TESTS_FAILED' => integer_format($num_tests_failed),
-            'NUM_TESTS_INCOMPLETE' => integer_format($num_tests_incomplete),
+            'NUM_TESTS' => integer_format(array_sum($totals)),
+            'NUM_TESTS_SUCCESSFUL' => integer_format($totals[1]),
+            'NUM_TESTS_FAILED' => integer_format($totals[2]),
+            'NUM_TESTS_INCOMPLETE' => integer_format($totals[0]),
         ));
     }
 
@@ -334,19 +332,20 @@ class Module_tester
         if ($show_successful == 0) {
             $where .= ' AND t.t_status<>1';
         }
-        $where .= ' AND s.s_inheritable=0';
+        $where .= ' AND s.s_inheritable=0 AND t.t_enabled=1';
 
         $sections = new Tempcode();
-        $query = 'SELECT *,t.id AS t_id FROM ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'tests t LEFT JOIN ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'test_sections s ON t.t_section=s.id WHERE ' . $where . ' ORDER BY s.s_section,t.id';
+        $query = 'SELECT *,t.id AS t_id FROM ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'tests t LEFT JOIN ' . $GLOBALS['SITE_DB']->get_table_prefix() . 'test_sections s ON t.t_section=s.id WHERE ' . $where . ' ORDER BY s.s_section,s.id,t.id';
         $_tests = $GLOBALS['SITE_DB']->query($query);
         $current = null;
         $current_2 = null;
         $current_3 = null;
+        $section_owner = null;
         $tests = new Tempcode();
         foreach ($_tests as $test) {
             if ((!is_null($current)) && ($current != $test['t_section'])) {
                 $edit_test_section_url = new Tempcode();
-                if ((has_privilege(get_member(), 'edit_own_tests')) && (($test['s_assigned_to'] == get_member()) || ($GLOBALS['FORUM_DRIVER']->is_staff(get_member())))) {
+                if ((has_privilege(get_member(), 'edit_own_tests')) && (($section_owner == get_member()) || ($GLOBALS['FORUM_DRIVER']->is_staff(get_member())))) {
                     $edit_test_section_url = build_url(array('page' => '_SELF', 'type' => '_edit', 'id' => $current), '_SELF');
                 }
 
@@ -356,17 +355,24 @@ class Module_tester
             $current = $test['t_section'];
             $current_2 = $test['s_section'];
             $current_3 = $test['s_notes'];
+            $section_owner = $test['s_assigned_to'];
 
             $a_test = make_string_tempcode(escape_html($test['t_test']));
             if (!is_null($test['t_inherit_section'])) {
-                $_tests_2 = $GLOBALS['SITE_DB']->query_select('tests', array('*'), array('t_section' => $test['t_inherit_section']), 'ORDER BY id');
-                if (count($_tests_2) != 0) {
-                    $section_notes = $GLOBALS['SITE_DB']->query_select_value('test_sections', 's_notes', array('id' => $test['t_inherit_section']));
-                    if ($section_notes != '') {
-                        $a_test->attach(paragraph(escape_html($section_notes)));
+                $source_id = $test['t_inherit_section'];
+                $source = $GLOBALS['SITE_DB']->query_select('test_sections', array('s_notes'), array('id' => $source_id, 's_inheritable' => 1), '', 1);
+                if (isset($source[0])) {
+                    $children = $GLOBALS['SITE_DB']->query_select('tests', array('t_test'), array('t_section' => $source_id, 't_enabled' => 1), 'ORDER BY id');
+                    if (!empty($children)) {
+                        if ($source[0]['s_notes'] != '') {
+                            $a_test->attach(paragraph(escape_html($source[0]['s_notes'])));
+                        }
+                        $items = array();
+                        foreach ($children as $child) {
+                            $items[] = $this->map_keys_to_upper($child);
+                        }
+                        $a_test->attach(do_template('TESTER_TEST_SET', array('_GUID' => '9f1b9f814c1e5c8dfbc051feffced72a', 'TESTS' => $items)));
                     }
-
-                    $a_test->attach(do_template('TESTER_TEST_SET', array('_GUID' => '9f1b9f814c1e5c8dfbc051feffced72a', 'TESTS' => $this->map_keys_to_upper($_tests_2))));
                 }
             }
 

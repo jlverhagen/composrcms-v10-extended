@@ -10,10 +10,31 @@ class Tempcode{public $name;public $params;public $text;public function __constr
 class DBFixture{
  public $calls=array();public $missing=false;public $empty=false;public $inherit=false;
  public function get_table_prefix(){return 'fixture_';}
- public function query_select($table,$fields,$where=null,...$rest){$this->calls[]=array('select',$table,$fields,$where);if($this->missing||$this->empty){return array();}if(strpos($table,'tests t')===0){return array(test_row());}if($table==='group_privileges'){return array(array('group_id'=>4));}if($fields===array('DISTINCT s_assigned_to')){return array(array('s_assigned_to'=>2),array('s_assigned_to'=>null),array('s_assigned_to'=>99));}if($fields===array('DISTINCT t_assigned_to')){return array(array('t_assigned_to'=>2));}return $table==='test_sections'?array(section_row()):array(test_row());}
+ public function query_select($table,$fields,$where=null,...$rest){$this->calls[]=array('select',$table,$fields,$where);if($this->missing||$this->empty){return array();}if ($fields === ['s_notes']) {
+  ck($table === 'test_sections' && $where === ['id'=>8,'s_inheritable'=>1], 'inheritable source only');
+  return [['s_notes'=>'Inherited notes']];
+ }
+ if ($fields === ['t_test']) {
+  ck($where === ['t_section'=>8,'t_enabled'=>1], 'enabled children only');
+  return [['t_test'=>'First <tag>'], ['t_test'=>'Second']];
+ }
+ if(strpos($table,'tests t')===0){return array(test_row());}if($table==='group_privileges'){return array(array('group_id'=>4));}if($fields===array('DISTINCT s_assigned_to')){return array(array('s_assigned_to'=>2),array('s_assigned_to'=>null),array('s_assigned_to'=>99));}if($fields===array('DISTINCT t_assigned_to')){return array(array('t_assigned_to'=>2));}return $table==='test_sections'?array(section_row()):array(test_row());}
  public function query_select_value($table,$field,...$rest){return $field==='COUNT(*)'?7:'Inherited notes';}
  public function query_value_if_there($q){$this->calls[]=array('sql',$q);return 1;}
- public function query($q){$this->calls[]=array('sql',$q);if($this->empty){return array();}$a=test_row();$a['t_inherit_section']=$this->inherit?8:null;$b=$a;$b['t_section']=3;$b['t_id']=11;$b['s_section']='Second';return array($a,$b);}
+ public function query($q){$this->calls[]=array('sql',$q);if($this->empty){return array();}
+ if (strpos($q, ' AS tester_id') !== false) {
+  ck(strpos($q, 'COALESCE(t.t_assigned_to,s.s_assigned_to)') !== false && strpos($q, 't.t_enabled=1 AND s.s_inheritable=0') !== false, 'effective owner and runnable scope');
+  return [
+   ['tester_id'=>null,'t_status'=>0,'test_count'=>'2'],
+   ['tester_id'=>'2','t_status'=>1,'test_count'=>3],
+   ['tester_id'=>2,'t_status'=>2,'test_count'=>4],
+   ['tester_id'=>99,'t_status'=>2,'test_count'=>1],
+  ];
+ }
+ if ($this->inherit && !$GLOBALS['FORUM_DRIVER']->staff) {
+  ck(strpos($q,'t.t_enabled=1') !== false && strpos($q,'ORDER BY s.s_section,s.id,t.id') !== false, 'enabled rows and stable section ordering');
+ }
+ $a=test_row();$a['t_inherit_section']=$this->inherit?8:null;$b=$a;$b['t_section']=3;$b['t_id']=11;$b['s_assigned_to']=3;$b['s_section']='Second';return array($a,$b);}
  public function query_insert($table,$map,...$rest){$this->calls[]=array('insert',$table,$map);return 7;}
  public function query_update(...$a){$this->calls[]=array_merge(array('update'),$a);}
  public function query_delete(...$a){$this->calls[]=array_merge(array('delete'),$a);}
@@ -81,8 +102,52 @@ tc('status captures existing permissive contract',function(){reset_fixture();$_P
 foreach(array(-1,2)as$assignee){tc('new tests '.$assignee,function()use($assignee){reset_fixture();$_POST=array('add_1_test'=>'New <tag>','add_1_assigned_to'=>$assignee,'add_1_inherit_section'=>-1,'add_1_enabled'=>1,'junk'=>'ignored');module_fixture()->_add_new_tests(7);$c=$GLOBALS['SITE_DB']->calls;ck(count($c)===1&&$c[0][2]['t_section']===7&&$c[0][2]['t_inherit_section']===null,'new row contract');ck($c[0][2]['t_assigned_to']===($assignee===-1?null:2),'null assignee conversion');});}
 tc('edit captures child update and delete',function(){reset_fixture();$_GET=array('id'=>7);$_POST=array('assigned_to'=>2,'section'=>'Edited','notes'=>'Notes','edit_10_test'=>'Changed','edit_10_assigned_to'=>-1,'edit_10_inherit_section'=>-1,'edit_11_test'=>'Delete','edit_11_delete'=>1);ck(module_fixture()->__edit() instanceof Tempcode,'edit result');$writes=array_values(array_filter($GLOBALS['SITE_DB']->calls,function($c){return in_array($c[0],array('update','delete'),true);}));ck(count($writes)===3&&$writes[1][2]['t_inherit_section']===null,'captured mutations only');});
 tc('section delete captured only',function(){reset_fixture();$_GET=array('id'=>7);$_POST=array('delete'=>1);module_fixture()->__edit();$c=$GLOBALS['SITE_DB']->calls;ck($c[1][0]==='delete'&&$c[2][0]==='delete','two captured deletes');});
+// The Hub also runs this probe against its exact pre-W15 source snapshot.
+$historical = hash('sha256', trim(file_get_contents($root.'/site/pages/modules_custom/tester.php'))) === '88af8890c0502b9ca57f364f2f1bab044a608439b7f56da9984e3ef353e9f3fd';
+if ($historical) {
 tc('inheritance limitation reproduced',function(){reset_fixture();$GLOBALS['SITE_DB']->inherit=true;module_fixture()->go();$t=array_values(array_filter($GLOBALS['templates'],function($t){return $t->name==='TESTER_TEST_SET';}));ck(count($t)===2&&isset($t[0]->params['TESTS'][0]['t_test'])&&!isset($t[0]->params['TESTS'][0]['T_TEST']),'known lowercase inherited row, not correctness acceptance; #215');});
 tc('statistics limitation reproduced',function(){reset_fixture();$s=module_fixture()->stats();ck($s->params['NUM_TESTS']==='3','known last-tester totals replace global21; #215');});
+} else {
+    function rendered($name) {
+        return array_values(array_filter($GLOBALS['templates'], function ($t) use ($name) {
+            return $t->name === $name;
+        }));
+    }
+    tc('inherited rows and section ownership', function () {
+        reset_fixture();
+        $GLOBALS['SITE_DB']->inherit = true;
+        $GLOBALS['FORUM_DRIVER']->staff = false;
+        module_fixture()->go();
+        $sets = rendered('TESTER_TEST_SET');
+        ck(count($sets) === 2, 'two inherited sets');
+        ck($sets[0]->params['TESTS'] === [['T_TEST'=>'First <tag>'], ['T_TEST'=>'Second']], 'row-level template keys');
+        $sections = rendered('TESTER_GO_SECTION');
+        ck($sections[0]->params['EDIT_TEST_SECTION_URL']->params['id'] === 7, 'previous owner');
+        ck($sections[1]->params['EDIT_TEST_SECTION_URL']->is_empty(), 'other section');
+    });
+    tc('unavailable inherited section', function () {
+        reset_fixture();
+        $GLOBALS['SITE_DB']->inherit = true;
+        $GLOBALS['SITE_DB']->missing = true;
+        module_fixture()->go();
+        ck(!rendered('TESTER_TEST_SET') && count(rendered('TESTER_GO_TEST')) === 2, 'parent tests preserved');
+    });
+    tc('global and effective tester totals', function () {
+        reset_fixture();
+        $screen = module_fixture()->stats()->params;
+        ck([$screen['NUM_TESTS'], $screen['NUM_TESTS_SUCCESSFUL'], $screen['NUM_TESTS_FAILED'], $screen['NUM_TESTS_INCOMPLETE']] === ['10','3','5','2'], 'independent totals');
+        $members = rendered('TESTER_STATISTICS_MEMBER');
+        ck(count($members) === 3, 'three groups');
+        ck($members[0]->params['TESTER'] === 'TEST_UNASSIGNED' && $members[0]->params['NUM_TESTS'] === '2', 'unassigned');
+        ck($members[1]->params['TESTER'] === 'Member 2' && $members[1]->params['NUM_TESTS'] === '7', 'combined statuses');
+        ck($members[2]->params['TESTER'] === 'UNKNOWN' && $members[2]->params['NUM_TESTS'] === '1', 'deleted member');
+    });
+    tc('empty statistics', function () {
+        reset_fixture();
+        $GLOBALS['SITE_DB']->empty = true;
+        ck(module_fixture()->stats()->params['NUM_TESTS'] === '0' && !rendered('TESTER_STATISTICS_MEMBER'), 'zero totals');
+    });
+}
 foreach(array(null,2,99)as$member){tc('form helpers '.json_encode($member),function()use($member){reset_fixture();$m=module_fixture();ck($m->get_tester_list($member) instanceof Tempcode,'tester list');ck($m->get_test_form_fields('edit_10','Test',$member,1,null) instanceof Tempcode,'test fields');ck($m->get_test_section_form_fields('Section','Notes',$member,0) instanceof Tempcode,'section fields');ck($m->get_section_list(7,true) instanceof Tempcode,'inheritable list');});}
-echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual18-payload addon sources, native regex/array/string/INI; DB/schema/permissions/forum/form/Tempcode/feedback/UI effects captured. Install/uninstall are inert call records only. No real SQL/CMS/install/upgrade/uninstall/FPM/browser/feedback/access/security or full functional acceptance. Existing stats/inheritance/unscoped statuses and edit-child contracts preserved and logged #215.'),JSON_PRETTY_PRINT)."\n";
+echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual18-payload addon sources, native regex/array/string/INI; DB/schema/permissions/forum/form/Tempcode/feedback/UI effects captured. Install/uninstall are inert call records only. No real SQL/CMS/install/upgrade/uninstall/FPM/browser/feedback/access/security or full functional acceptance. Status and edit-child write contracts remain pending #215.'),JSON_PRETTY_PRINT)."\n";
 exit(count($failures)?1:0);
