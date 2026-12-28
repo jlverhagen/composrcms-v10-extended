@@ -12,18 +12,17 @@
 	</div>
 
 	<div>
+		{+START,IF,{CAN_RUN_ALL}}
 		<p>
-			<label for="show_for_all">{!SHOW_FOR_ALL}: <input type="checkbox" id="show_for_all" name="show_for_all" value="1" /></label>
+			<label for="show_for_all">{!SHOW_FOR_ALL}: <input type="checkbox" id="show_for_all" name="show_for_all" value="1"{+START,IF,{SHOW_FOR_ALL}} checked="checked"{+END} /></label>
 		</p>
+		{+END}
 		<p>
-			<label for="show_successful">{!SHOW_SUCCESSFUL}: <input type="checkbox" id="show_successful" name="show_successful" value="1" /></label>
+			<label for="show_successful">{!SHOW_SUCCESSFUL}: <input type="checkbox" id="show_successful" name="show_successful" value="1"{+START,IF,{SHOW_SUCCESSFUL}} checked="checked"{+END} /></label>
 		</p>
 	</div>
 
 	<script>// <![CDATA[
-		document.getElementById('test_form').elements['show_for_all'].checked={SHOW_FOR_ALL%};
-		document.getElementById('test_form').elements['show_successful'].checked={SHOW_SUCCESSFUL%};
-
 		function mark_all_undone()
 		{
 			var form=document.getElementById('test_form');

@@ -1,6 +1,6 @@
 {TITLE}
 
-<form title="{!PRIMARY_PAGE_FORM}" onkeypress="if (enter_pressed(event)) { add_test(); return false; }" method="post" onsubmit="return check_form(this);" action="{URL*}" autocomplete="off">
+<form title="{!PRIMARY_PAGE_FORM}" method="post" onsubmit="return check_form(this);" action="{URL*}" autocomplete="off">
 	{$INSERT_SPAMMER_BLACKHOLE}
 
 	<div>
@@ -18,9 +18,11 @@
 			function add_test()
 			{
 				var t=document.getElementById('tests_container');
-				t.id='';
+				t.removeAttribute('id');
 				set_inner_html(t,add_template.replace(/\-REPLACEME\-/g,next_id));
 				next_id++;
+				var field=t.querySelector('input[type="text"]');
+				if (field) field.focus();
 			}
 		//]]></script>
 
@@ -34,9 +36,9 @@
 			 <span style="display: none"></span>
 		</div>
 
-		<ul class="actions_list force_margin">
-			<li><a rel="add" href="#" onclick="add_test(); return false;">{!ADD}</a></li>
-		</ul>
+		{+START,IF,{CAN_ADD}}
+		<p><button class="button_screen buttons__add" id="tester_add" type="button" onclick="add_test();">{!ADD}</button></p>
+		{+END}
 
 		<h2>{!PROCEED}</h2>
 

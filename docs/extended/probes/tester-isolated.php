@@ -56,10 +56,12 @@ class DBFixture{
  public function create_table(...$a){$this->calls[]=array_merge(array('create'),$a);}
  public function drop_table_if_exists(...$a){$this->calls[]=array_merge(array('drop'),$a);}
 }
-class ForumFixture{public $admin=null;public $staff=true;public function get_username($id){return $id===99?null:($id===null?'Guest':'Member '.strval($id));}public function is_staff($id){return $this->staff;}public function is_super_admin($id){return $this->admin??$this->staff;}public function get_super_admin_groups(){return array(1);}public function get_moderator_groups(){return array(4);}public function member_group_query($groups,$max){return array(2=>array('username'=>'Tester'));}public function mrow_username($r){return $r['username'];}}
+function get_forum_type(){return 'cns';}
+function has_category_access($member,$type,$id){return $GLOBALS['FORUM_DRIVER']->visible;}
+class ForumFixture{public $forum=6,$visible=true;public function forum_id_from_name($name){return $this->forum;}public $admin=null;public $staff=true;public function get_username($id){return $id===99?null:($id===null?'Guest':'Member '.strval($id));}public function is_staff($id){return $this->staff;}public function is_super_admin($id){return $this->admin??$this->staff;}public function get_super_admin_groups(){return array(1);}public function get_moderator_groups(){return array(4);}public function member_group_query($groups,$max){return array(2=>array('username'=>'Tester'));}public function mrow_username($r){return $r['username'];}}
 function section_row(){return array('id'=>7,'s_section'=>'Section','s_notes'=>'Notes','s_inheritable'=>0,'s_assigned_to'=>2);}
 function test_row(){return array_merge(section_row(),array('id'=>10,'t_id'=>10,'t_section'=>7,'t_test'=>'Description <tag>','t_assigned_to'=>null,'t_enabled'=>1,'t_status'=>0,'t_inherit_section'=>null));}
-function reset_fixture(){$_GET=array();$_POST=array();$GLOBALS['SITE_DB']=new DBFixture();$GLOBALS['FORUM_DRIVER']=new ForumFixture();$GLOBALS['templates']=array();$GLOBALS['effects']=array();$GLOBALS['denied']=array();$GLOBALS['collaboration']=false;}
+function reset_fixture(){$_GET=array();$_POST=array();$GLOBALS['FORUM_DB']=$GLOBALS['SITE_DB']=new DBFixture();$GLOBALS['FORUM_DRIVER']=new ForumFixture();$GLOBALS['templates']=array();$GLOBALS['effects']=array();$GLOBALS['denied']=array();$GLOBALS['collaboration']=false;}
 function cms_version_number(){return 10.0;}
 function do_lang($s,...$a){return $s;}
 function do_lang_tempcode($s,...$a){return new Tempcode($s);}
@@ -101,6 +103,7 @@ function module_fixture(){$m=new Module_tester();$m->title=new Tempcode('Title')
 function assert_stop($f,$reason){try{$f();throw new RuntimeException('expected '.$reason);}catch(FixtureStop$e){ck($e->getMessage()===$reason,'controlled '.$reason);}}
 reset_fixture();
 tc('registry/config/content/menu',function(){
+ reset_fixture();
  $r=new Hook_addon_registry_tester();$files=$r->get_file_list();ck(count($files)===18&&count(array_unique($files))===18,'eighteen payloads');foreach($files as$p){ck(is_file($GLOBALS['root'].'/'.$p),'payload exists');}ck($r->get_version()===10.0&&$r->get_dependencies()['requires']===array(),'metadata');
  foreach(array(new Hook_config_bug_report_text(),new Hook_config_tester_forum_name())as$c){ck($c->get_details()['addon']==='tester'&&is_string($c->get_default()),'config');}
  foreach(array(false,true)as$extended){foreach(array(null,'forum')as$zone){$d=(new Hook_content_meta_aware_tester())->info($zone,$extended);ck($d['table']==='tests'&&$d['module']==='tester','content metadata');ck(($d['archive_url']!==null)===$extended,'extended URL');}}
@@ -123,6 +126,29 @@ tc('section delete captured only',function(){reset_fixture();$_GET=array('id'=>7
 tc('inheritance limitation reproduced',function(){reset_fixture();$GLOBALS['SITE_DB']->inherit=true;module_fixture()->go();$t=array_values(array_filter($GLOBALS['templates'],function($t){return $t->name==='TESTER_TEST_SET';}));ck(count($t)===2&&isset($t[0]->params['TESTS'][0]['t_test'])&&!isset($t[0]->params['TESTS'][0]['T_TEST']),'known lowercase inherited row, not correctness acceptance; #215');});
 tc('statistics limitation reproduced',function(){reset_fixture();$s=module_fixture()->stats();ck($s->params['NUM_TESTS']==='3','known last-tester totals replace global21; #215');});
 } else {
+    tc('metadata links use test IDs only',function () {
+        reset_fixture();
+        $hook=new Hook_content_meta_aware_tester();
+        $info=$hook->info('forum',true);
+        ck($info['archive_url']==='site:tester' && $info['add_url']==='site:tester:add_test','module zone');
+        ck($info['edit_page_link_pattern']===null && $info['cms_page']===null && $info['submitter_field']===null,'no section or author alias');
+        $GLOBALS['denied']=['add_tests'];
+        ck($hook->info(null,true)['add_url']===null,'no add link');
+        $GLOBALS['denied']=['perform_tests'];
+        ck($hook->info(null,true)['archive_url']===null,'no archive link');
+    });
+    foreach ([null,6] as $forum) {
+        tc('unavailable forum '.strval($forum),function () use ($forum) {
+            reset_fixture();
+            $GLOBALS['FORUM_DRIVER']->forum=$forum;
+            $GLOBALS['FORUM_DRIVER']->visible=false;
+            $_GET=['type'=>'report','id'=>10];
+            $m=module_fixture();
+            $m->pre_run();
+            assert_stop(fn()=>$m->run(),$forum===null?'missing':'denied');
+            ck(!array_intersect(['comment','comments'],array_column($GLOBALS['effects'],0)),'no feedback on forum rejection');
+        });
+    }
     function writes() {
         return array_values(array_filter($GLOBALS['SITE_DB']->calls, fn($c)=>in_array($c[0], ['insert','update','delete','status'], true)));
     }

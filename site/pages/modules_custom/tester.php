@@ -422,6 +422,7 @@ class Module_tester
             '_GUID' => '22b3b626cb510e64a795d95acc0ad8a2',
             'ADD_TEST_SECTION_URL' => $add_test_section_url,
             'SHOW_SUCCESSFUL' => strval($show_successful),
+            'CAN_RUN_ALL' => $this->can_run_all(),
             'SHOW_FOR_ALL' => strval($show_for_all),
             'TITLE' => $this->title,
             'SECTIONS' => $sections,
@@ -447,6 +448,20 @@ class Module_tester
 
         $self_url = get_self_url();
         $forum = get_option('tester_forum_name');
+        // A missing destination must never fall back to general comments.
+        $driver = $GLOBALS['FORUM_DRIVER'];
+        $forum_id = (trim($forum) === '') ? null : $driver->forum_id_from_name($forum);
+        if (is_null($forum_id) || ($forum_id === false)) {
+            warn_exit(do_lang_tempcode('TESTER_NO_FORUM'));
+        }
+        if (get_forum_type() === 'cns') {
+            if (!$GLOBALS['FORUM_DB']->query_select('f_forums', array('id'), array('id' => $forum_id), '', 1)) {
+                warn_exit(do_lang_tempcode('TESTER_NO_FORUM'));
+            }
+            if (!has_category_access(get_member(), 'forums', strval($forum_id))) {
+                access_denied('ACCESS_DENIED');
+            }
+        }
         actualise_post_comment(true, 'bug_report', strval($id), $self_url, $this->self_title, $forum);
 
         $comment_text = str_replace('{1}', $this->test, get_option('bug_report_text'));
@@ -708,7 +723,7 @@ class Module_tester
 
         $tests = '';
 
-        return do_template('TESTER_ADD_SECTION_SCREEN', array('_GUID' => '49172fc2c5ace05a632f9a5fdd91abd0', 'TITLE' => $this->title, 'SUBMIT_ICON' => 'menu___generic_admin__add_one_category', 'SUBMIT_NAME' => do_lang_tempcode('ADD_TEST_SECTION'), 'TESTS' => $tests, 'URL' => $post_url, 'FIELDS' => $fields, 'ADD_TEMPLATE' => $add_template));
+        return do_template('TESTER_ADD_SECTION_SCREEN', array('_GUID' => '49172fc2c5ace05a632f9a5fdd91abd0', 'TITLE' => $this->title, 'SUBMIT_ICON' => 'menu___generic_admin__add_one_category', 'SUBMIT_NAME' => do_lang_tempcode('ADD_TEST_SECTION'), 'TESTS' => $tests, 'URL' => $post_url, 'FIELDS' => $fields, 'CAN_ADD' => has_privilege(get_member(), 'add_tests'), 'ADD_TEMPLATE' => $add_template));
     }
 
     private function section_for_change($id)
@@ -877,7 +892,7 @@ class Module_tester
         require_code('autosave');
         clear_cms_autosave();
 
-        return do_template('TESTER_ADD_SECTION_SCREEN', array('_GUID' => 'ee10a568b6dacd8baf1efeac3e7bcb40', 'TITLE' => $this->title, 'SUBMIT_ICON' => 'menu___generic_admin__edit_one_category', 'SUBMIT_NAME' => do_lang_tempcode('SAVE'), 'TESTS' => $tests, 'URL' => $post_url, 'FIELDS' => $fields, 'ADD_TEMPLATE' => $add_template));
+        return do_template('TESTER_ADD_SECTION_SCREEN', array('_GUID' => 'ee10a568b6dacd8baf1efeac3e7bcb40', 'TITLE' => $this->title, 'SUBMIT_ICON' => 'menu___generic_admin__edit_one_category', 'SUBMIT_NAME' => do_lang_tempcode('SAVE'), 'TESTS' => $tests, 'URL' => $post_url, 'FIELDS' => $fields, 'CAN_ADD' => has_privilege(get_member(), 'add_tests'), 'ADD_TEMPLATE' => $add_template));
     }
 
     /**

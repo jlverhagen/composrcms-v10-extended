@@ -30,8 +30,8 @@ class Hook_content_meta_aware_tester
         return array(
             'support_custom_fields' => false,
 
-            'content_type_label' => 'tester:TEST_SECTION',
-            'content_type_universal_label' => 'Test section',
+            'content_type_label' => 'tester:TESTER_CASE',
+            'content_type_universal_label' => 'Test case',
 
             'connection' => $GLOBALS['SITE_DB'],
             'table' => 'tests',
@@ -56,16 +56,16 @@ class Hook_content_meta_aware_tester
             'alternate_icon_theme_image' => null,
 
             'view_page_link_pattern' => '_SEARCH:tester:report:_WILD',
-            'edit_page_link_pattern' => '_SEARCH:tester:_edit:_WILD',
+            'edit_page_link_pattern' => null, // The edit screen takes a section ID, not a test ID.
             'view_category_page_link_pattern' => null,
-            'add_url' => ($get_extended_data && function_exists('has_submit_permission') && has_submit_permission('mid', get_member(), get_ip_address(), 'tester')) ? (get_module_zone('tester') . ':tester:add') : null,
-            'archive_url' => $get_extended_data ? (((!is_null($zone)) ? $zone : get_module_zone('tester')) . ':tester') : null,
+            'add_url' => ($get_extended_data && has_privilege(get_member(), 'perform_tests') && has_privilege(get_member(), 'add_tests')) ? (get_module_zone('tester') . ':tester:add_test') : null,
+            'archive_url' => ($get_extended_data && has_privilege(get_member(), 'perform_tests')) ? (get_module_zone('tester') . ':tester') : null,
 
             'support_url_monikers' => false,
 
             'views_field' => null,
             'order_field' => null,
-            'submitter_field' => 't_assigned_to',
+            'submitter_field' => null,
             'author_field' => null,
             'add_time_field' => null,
             'edit_time_field' => null,
@@ -87,7 +87,7 @@ class Hook_content_meta_aware_tester
 
             'addon_name' => 'tester',
 
-            'cms_page' => 'cms_chat',
+            'cms_page' => null,
             'module' => 'tester',
 
             'commandr_filesystem_hook' => null,
