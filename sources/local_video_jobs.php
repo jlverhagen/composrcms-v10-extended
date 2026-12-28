@@ -137,6 +137,7 @@ function local_video_deliver($key, $digest, $receive)
     $dir = $GLOBALS['SITE_INFO']['local_video_stage'] ?? '';
     local_video_check($dir !== '' && realpath($dir) === $dir && is_dir($dir) && (fileperms($dir) & 0777) === 0700 &&
         !str_starts_with($dir . '/', $root . '/') && !str_starts_with($root . '/', $dir . '/'), 'Private staging directory required');
+    local_video_check(!is_link($dir . '/delivery.lock'), 'Invalid lock');
     $lock = fopen($dir . '/delivery.lock', 'c');
     local_video_check(flock($lock, LOCK_EX | LOCK_NB), 'Delivery busy');
     $prior = local_video_read($key);
@@ -221,14 +222,23 @@ function local_video_deliver($key, $digest, $receive)
         local_video_sync_dir(dirname($destination));
         if ($current === $before) {
             $db = $GLOBALS['SITE_DB'];
+            $mysql = strpos(get_db_type(), 'mysql') === 0;
             $conditions = array();
             foreach ($queue as $column => $value) {
-                $conditions[] = is_int($value) ? ($column . '=' . strval($value)) : db_string_equal_to($column, $value);
+                if (is_int($value)) {
+                    $conditions[] = $column . '=' . strval($value);
+                } elseif ($mysql) {
+                    $conditions[] = 'CAST(' . $column . " AS BINARY)='" . db_escape_string($value) . "'";
+                } else {
+                    $conditions[] = db_string_equal_to($column, $value);
+                }
             }
             $guard = 'AND EXISTS (SELECT 1 FROM ' . $db->get_table_prefix() . 'video_transcoding WHERE ' . implode(' AND ', $conditions) . ')';
             local_video_check(local_video_hash($source, 134217728) === $state['source'] && local_video_read($key) === $prior, 'Changed before commit');
             // MySQL may compare filenames case-insensitively. Match the saved bytes as well.
-            if (strpos(get_db_type(), 'mysql') === 0) {
+            if ($mysql) {
+                $guard .= ' AND EXISTS (SELECT 1 FROM ' . $db->get_table_prefix() . 'values_elective WHERE ' .
+                    db_string_equal_to('the_name', 'local_video_' . $key) . " AND CAST(the_value AS BINARY)='" . db_escape_string($prior) . "')";
                 foreach ($before as $column => $value) {
                     if (is_string($value)) {
                         $guard .= ' AND CAST(' . $column . " AS BINARY)='" . db_escape_string($value) . "'";
@@ -236,6 +246,17 @@ function local_video_deliver($key, $digest, $receive)
                 }
             }
             $count = $db->query_update($kind, $changes, $before, $guard, 1, null, true);
+            if ($count === 0) {
+                // The record was not switched. Withdraw only our extra hard link. Keep the verified stage.
+                clearstatcache(true);
+                if (local_video_media($kind, $id)[$field] !== $url && realpath($destination) === $destination &&
+                    realpath($stage) === $stage && fileinode($stage) === $state['inode'] &&
+                    fileinode($destination) === $state['inode'] && stat($stage)['dev'] === stat($destination)['dev'] &&
+                    stat($stage)['nlink'] === 2 && local_video_hash($stage, 268435456) === $digest) {
+                    unlink($destination);
+                    local_video_sync_dir(dirname($destination));
+                }
+            }
             local_video_check($count === 1, 'Conditional update refused');
         }
         local_video_check(local_video_media($kind, $id) === $after, 'Media commit conflict');

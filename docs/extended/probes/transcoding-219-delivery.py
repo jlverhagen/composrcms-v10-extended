@@ -138,4 +138,32 @@ with foreign.open('xb') as f:
 assert 'occupied' in call(cms,'deliver',key,digest,body=body,code=1)
 assert foreign.read_bytes()==b'unrelated fixture' and sha(source.read_bytes())==initial
 assert site/query(f"SELECT url FROM cms_videos WHERE id={video}")==source
-print('PASS',sys.argv[1],'native submission, transfer retry, 3 interruptions, replay, stale edit and file collision')
+# Change the saved filename (case only) or put the job on hold between the final read and SQL update.
+# Instrument only the private CMS copy. Keep the new editor value and original in place.
+ids = seed()
+for i, identifier in enumerate(ids):
+    kind = ['attachments','videos'][i]
+    key,digest,body,source,initial = prepare(kind,identifier)
+    point = "$count = $db->query_update($kind, $changes, $before, $guard, 1, null, true);"
+    assert original.count(point)==1
+    change = ("$db->query_update('video_transcoding',array('t_error'=>'hold'),array('t_id'=>$key),'',1);"
+              if i else "$db->query_update('attachments',array('a_original_filename'=>'synthetic sample.mov'),array('id'=>$id),'',1);")
+    try:
+        library.write_text(original.replace(point,change+"\n            "+point))
+        assert call(cms,'deliver',key,digest,body=body,code=1)=='Conditional update refused'
+    finally:
+        library.write_text(original)
+    assert sha(source.read_bytes())==initial and not (source.parent/(key+'.mp4')).exists()
+    if i:
+        assert query(f"SELECT t_error FROM cms_video_transcoding WHERE t_id='{key}'")=='hold'
+        assert site/query(f"SELECT url FROM cms_videos WHERE id={identifier}")==source
+        assert 'Job changed' in call(cms,'resume',key,digest,code=1)
+        query(f"UPDATE cms_video_transcoding SET t_error='' WHERE t_id='{key}'")
+    else:
+        assert query(f"SELECT a_original_filename FROM cms_attachments WHERE id={identifier}")=='synthetic sample.mov'
+        assert site/query(f"SELECT a_url FROM cms_attachments WHERE id={identifier}")==source
+        assert 'Media changed' in call(cms,'resume',key,digest,code=1)
+        query(f"UPDATE cms_attachments SET a_original_filename='Synthetic sample.mov' WHERE id={identifier}")
+    assert call(cms,'resume',key,digest)['phase']=='delivered'
+    assert call(worker,'ack',key,digest)['phase']=='acknowledged'
+print('PASS',sys.argv[1],'native submission, transfer retry, 3 interruptions, replay, stale edit and file collision, 2 commit races')
