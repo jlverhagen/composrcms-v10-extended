@@ -42,8 +42,11 @@ function thumbnail_editor_number($value, $min, $max)
 function thumbnail_editor_path($value, $folder)
 {
     // Only direct, unambiguous local filenames in the matching upload directory.
+    if (is_string($value)) {
+        $value = str_replace('%20', ' ', $value);
+    }
     $prefix = 'uploads/' . $folder . '/';
-    if (!is_string($value) || !preg_match('~^' . $prefix . '[A-Za-z0-9_][A-Za-z0-9_.-]{0,239}\\.(?:png|jpe?g)$~iD', $value) || !str_starts_with($value, $prefix)) {
+    if (!is_string($value) || !preg_match('~^' . $prefix . '[A-Za-z0-9_][A-Za-z0-9_ .-]{0,239}\\.(?:png|jpe?g)$~iD', $value) || !str_starts_with($value, $prefix)) {
         warn_exit('This image is not available for manual cropping.');
     }
     return $value;
@@ -52,7 +55,19 @@ function thumbnail_editor_path($value, $folder)
 function thumbnail_editor_pair($source, $target)
 {
     $db = $GLOBALS['SITE_DB'];
-    if (str_starts_with($source, 'uploads/filedump/')) {
+    $dump = str_starts_with($source, 'uploads/filedump/');
+    $rows = array();
+    $urls = array_unique(array($target, dirname($target) . '/' . rawurlencode(basename($target))));
+    foreach ($urls as $url) {
+        foreach (array($url, get_custom_base_url() . '/' . $url) as $alias) {
+            if ($db->query_select('attachments', array('id'), array('a_url' => $alias), '', 1)) {
+                warn_exit('An original cannot be used as the output.');
+            }
+            $matches = $db->query_select('attachments', $dump ? array('id') : array('id', 'a_member_id', 'a_url', 'a_thumb_url'), array('a_thumb_url' => $alias), '', 2);
+            $rows = array_merge($rows, $matches);
+        }
+    }
+    if ($dump) {
         $relative = substr($source, strlen('uploads/filedump'));
         $path = substr($relative, 0, strrpos($relative, '/') + 1);
         $name = basename($source);
@@ -63,16 +78,13 @@ function thumbnail_editor_pair($source, $target)
         if (count($owners) !== 1 || $owners[0]['path'] !== $path || $owners[0]['name'] !== $name || $owners[0]['the_member'] !== get_member()) {
             access_denied('ACCESS_DENIED');
         }
-        if ($db->query_select('attachments', array('id'), array('a_thumb_url' => $target), '', 1)) {
+        if ($rows) {
             warn_exit('This thumbnail is shared with an attachment.');
         }
         return $owners[0];
     }
-    if ($db->query_select('attachments', array('id'), array('a_url' => $target), '', 1)) {
-        warn_exit('An original cannot be used as the output.');
-    }
-    $rows = $db->query_select('attachments', array('id', 'a_member_id', 'a_url', 'a_thumb_url'), array('a_thumb_url' => $target), '', 2);
-    if (count($rows) !== 1 || $rows[0]['a_url'] !== $source || $rows[0]['a_thumb_url'] !== $target) {
+    if (count($rows) !== 1 || thumbnail_editor_path($rows[0]['a_url'], 'attachments') !== $source ||
+        thumbnail_editor_path($rows[0]['a_thumb_url'], 'attachments_thumbs') !== $target) {
         warn_exit('A unique attachment and separate thumbnail are required.');
     }
     $row = $rows[0];
@@ -168,6 +180,47 @@ function thumbnail_editor_revision($record, $original, $destination)
     return hash('sha256', serialize(array($record, $original, $destination, $source_hash, $old)));
 }
 
+function thumbnail_editor_state($key)
+{
+    return $GLOBALS['SITE_DB']->query_select_value_if_there('values_elective', 'the_value', array('the_name' => $key));
+}
+
+// Single-row updates also work with MyISAM. Never delete and reinsert a live intent.
+function thumbnail_editor_publish($key, $prior, $state)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $value = json_encode($state);
+    $data = array('the_value' => $value, 'date_and_time' => time());
+    if ($prior === null) {
+        $db->query_insert('values_elective', $data + array('the_name' => $key), false, true);
+    } else {
+        $db->query_update('values_elective', $data, array('the_name' => $key, 'the_value' => $prior), '', 1);
+    }
+    if (thumbnail_editor_state($key) !== $value) {
+        warn_exit('Could not verify thumbnail state. Reopen the editor before retrying.');
+    }
+    return $value;
+}
+
+function thumbnail_editor_recover($dir, $state, $hash)
+{
+    if ($state === null || !isset($state['pending'])) {
+        return $state['version'] ?? '';
+    }
+    if (!preg_match('/^[a-f0-9]{32}$/D', $state['stage'] ?? '') || !in_array($hash, array($state['before'], $state['pending']), true)) {
+        warn_exit('The thumbnail changed during recovery. Ask an administrator to review it.');
+    }
+    $path = $dir . '/.thumb-' . $state['stage'];
+    if (is_link($path) || file_exists($path)) {
+        if ($hash !== $state['before'] || realpath($path) !== $path || !is_file($path) || fileinode($path) !== ($state['inode'] ?? null) ||
+            stat($path)['nlink'] !== 1 || !@unlink($path)) {
+            warn_exit('The staging file needs administrator review.');
+        }
+    }
+    // Never replay a write. A completed rename already has the correct bytes.
+    return ($hash === $state['pending']) ? $hash : $state['version'];
+}
+
 function thumbnail_editor_save($source, $target, $record, $revision, $crop)
 {
     $destination = thumbnail_editor_local($target);
@@ -191,19 +244,50 @@ function thumbnail_editor_save($source, $target, $record, $revision, $crop)
         if (!$ok || !$info || $info[0] !== imagesx($crop) || $info[1] !== imagesy($crop) || $info[2] !== ($png ? IMAGETYPE_PNG : IMAGETYPE_JPEG)) {
             warn_exit('Could not encode the requested thumbnail.');
         }
-        $temporary = @tempnam(dirname($destination), '.thumb-');
+        $dir = dirname($destination);
+        if (fstat($handle)['ino'] !== fileinode($destination)) {
+            warn_exit('The thumbnail has changed. Reopen the editor.');
+        }
+        $key = 'thumb217_' . hash('sha256', $target);
+        $prior = thumbnail_editor_state($key);
+        $state = ($prior === null) ? null : json_decode($prior, true);
+        if ($prior !== null && !is_array($state)) {
+            warn_exit('The thumbnail record needs administrator review.');
+        }
+        $before = hash_file('sha256', $destination);
+        $version = thumbnail_editor_recover($dir, $state, $before);
+        $next = hash('sha256', $encoded);
+        $nonce = bin2hex(random_bytes(16));
+        $path = $dir . '/.thumb-' . $nonce;
+        $intent = array('version' => $version, 'before' => $before, 'pending' => $next, 'stage' => $nonce);
+        $journal = thumbnail_editor_publish($key, $prior, $intent);
+        $stage = @fopen($path, 'x+b');
+        if (!$stage || !flock($stage, LOCK_EX | LOCK_NB)) {
+            warn_exit('Could not create a private staging file.');
+        }
+        $temporary = $path;
+        $intent['inode'] = fstat($stage)['ino'];
+        $journal = thumbnail_editor_publish($key, $journal, $intent);
+        $ready = @fwrite($stage, $encoded) === strlen($encoded) && @fflush($stage) &&
+            @chmod($path, fileperms($destination) & 0777) && @fsync($stage);
         clearstatcache(true);
-        if ($temporary && dirname($temporary) === dirname($destination) &&
-            @file_put_contents($temporary, $encoded) === strlen($encoded) &&
-            @chmod($temporary, fileperms($destination) & 0777) &&
-            realpath($destination) === $destination &&
-            fstat($handle)['ino'] === fileinode($destination) &&
+        if ($ready && realpath($path) === $path && fileinode($path) === $intent['inode'] && stat($path)['nlink'] === 1 &&
+            hash_file('sha256', $path) === $next && thumbnail_editor_local($target) === $destination &&
+            thumbnail_editor_local($source) === $original && fstat($handle)['ino'] === fileinode($destination) &&
+            thumbnail_editor_pair($source, $target) === $record && thumbnail_editor_state($key) === $journal &&
             thumbnail_editor_revision($record, $original, $destination) === $revision) {
-            $saved = @rename($temporary, $destination);
+            $saved = @rename($path, $destination);
+            if ($saved) {
+                thumbnail_editor_publish($key, $journal, array('version' => $next));
+            }
         }
     } finally {
-        if (!$saved && $temporary && is_file($temporary)) {
+        clearstatcache(true);
+        if (!$saved && $temporary && realpath($temporary) === $temporary && fileinode($temporary) === fstat($stage)['ino']) {
             @unlink($temporary);
+        }
+        if (isset($stage) && is_resource($stage)) {
+            fclose($stage);
         }
         flock($handle, LOCK_UN);
         fclose($handle);
@@ -237,6 +321,15 @@ $width = thumbnail_editor_number($_GET['thumb_width'] ?? get_option('thumb_width
 $height = thumbnail_editor_number($_GET['thumb_height'] ?? get_option('thumb_width'), 1, 1024);
 $source = $_GET['file'] ?? null;
 $target = $_GET['thumb'] ?? null;
+if (array_key_exists('attachment_id', $_GET)) {
+    $id = thumbnail_editor_number($_GET['attachment_id'], 1, 999999999);
+    $records = $GLOBALS['SITE_DB']->query_select('attachments', array('a_url', 'a_thumb_url'), array('id' => $id), '', 1);
+    if ($source !== null || $target !== null || !$records) {
+        warn_exit('Reopen the attachment from its page.');
+    }
+    $source = thumbnail_editor_path($records[0]['a_url'], 'attachments');
+    $target = thumbnail_editor_path($records[0]['a_thumb_url'], 'attachments_thumbs');
+}
 if (is_string($source) && str_starts_with($source, 'uploads/filedump/')) {
     if (!preg_match('~^uploads/filedump/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(?:png|jpe?g)$~iD', $source) || !is_string($target)) {
         warn_exit('Invalid File Dump image.');
@@ -251,6 +344,9 @@ if (is_string($source) && str_starts_with($source, 'uploads/filedump/')) {
     $target = thumbnail_editor_path($target, 'attachments_thumbs');
 }
 $attachment = thumbnail_editor_pair($source, $target);
+if (isset($id) && array_key_exists('attachment_id', $_GET) && $attachment['id'] !== $id) {
+    warn_exit('The attachment changed. Reopen the editor.');
+}
 $original = thumbnail_editor_local($source);
 $destination = thumbnail_editor_local($target);
 if (filesize($destination) > 12582912 || filesize($original) > 12582912) {
@@ -300,11 +396,12 @@ header('Content-Type: text/html; charset=UTF-8');
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thumbnail preview</title>
+<title><?php echo ($action === 'save') ? 'Thumbnail saved' : (($action === 'preview') ? 'Review crop' : 'Thumbnail preview'); ?></title>
 <style>
 body{font:1rem/1.5 system-ui,sans-serif;margin:auto;padding:1rem;max-width:58rem;color:#192b3a;background:#fff}
-img{max-width:100%;height:auto;background:#eee}fieldset{display:flex;flex-wrap:wrap;gap:1rem;border:1px solid #8294a1}
+img{max-width:100%;height:auto;background:#eee}fieldset{min-inline-size:0;display:flex;flex-wrap:wrap;gap:1rem;border:1px solid #8294a1}
 label,input{display:block}input,button{font:inherit;padding:.5rem}input{width:7rem}button{margin-top:1rem}
+:focus-visible{outline:3px solid #145ab0;outline-offset:3px}button{cursor:pointer}input{max-width:100%;box-sizing:border-box}
 </style>
 </head>
 <body><main>
@@ -313,28 +410,23 @@ label,input{display:block}input,button{font:inherit;padding:.5rem}input{width:7r
 <img src="<?php echo thumbnail_editor_preview($overview); ?>" alt="Full image, scaled for preview">
 <form method="post">
 <input type="hidden" name="csrf_token" value="<?php echo $form_token; ?>">
-<fieldset><legend>Crop in original pixels</legend>
+<p id="ratio">Use a width to height ratio of <?php echo $width; ?> to <?php echo $height; ?>. Preview again after changing any number.</p>
+<fieldset aria-describedby="ratio"><legend>Crop in original pixels</legend>
 <?php foreach (array('x1' => 'Left', 'y1' => 'Top', 'w' => 'Width', 'h' => 'Height') as $key => $label) { ?>
 <label><?php echo $label; ?><input type="number" required name="<?php echo $key; ?>" min="<?php echo in_array($key, array('w', 'h')) ? 1 : 0; ?>" max="<?php echo in_array($key, array('x1', 'w')) ? $iw : $ih; ?>" value="<?php echo $values[$key]; ?>"></label>
 <?php } ?>
 </fieldset>
 <button type="submit" name="action" value="preview">Preview crop</button>
-</form>
-<h2>Thumbnail, <?php echo $width; ?> × <?php echo $height; ?> pixels</h2>
+<h2 tabindex="-1"<?php if ($action === 'preview') { echo ' autofocus'; } ?>>Thumbnail, <?php echo $width; ?> × <?php echo $height; ?> pixels</h2>
 <img src="<?php echo thumbnail_editor_preview($crop); ?>" alt="Cropped thumbnail preview">
 <?php if ($action === 'preview') { ?>
-<form method="post">
-<input type="hidden" name="csrf_token" value="<?php echo $form_token; ?>">
 <input type="hidden" name="revision" value="<?php echo $selection; ?>">
 <input type="hidden" name="confirm" value="1">
-<?php foreach ($values as $key => $value) { ?>
-<input type="hidden" name="<?php echo $key; ?>" value="<?php echo $value; ?>">
-<?php } ?>
 <button type="submit" name="action" value="save">Save this thumbnail</button>
-</form>
 <?php } elseif ($action === 'save') { ?>
-<p role="status">Thumbnail saved. The original image was preserved.</p>
+<p role="status" tabindex="-1" autofocus>Thumbnail saved. The original image was preserved.</p>
 <?php } else { ?>
 <p>Preview your crop before saving. The original image is never replaced.</p>
 <?php } ?>
+</form>
 </main></body></html>

@@ -136,6 +136,7 @@ class Hook_addon_registry_thumbnail_editor
     {
         return array(
             'sources_custom/hooks/systems/addon_registry/thumbnail_editor.php',
+            'sources_custom/hooks/systems/symbols/THUMBNAIL_EDITOR.php',
             'themes/default/templates_custom/MEDIA_IMAGE_WEBSAFE.tpl',
             'sources_custom/hooks/systems/cleanup/image_thumbs.php',
             'data_custom/upload-crop/upload_crop_v1.2.php',

@@ -17,6 +17,13 @@ function generate_csrf_token() {return 'fixture';}
 function check_csrf_token($token) {ck($token==='fixture','checked token');}
 class ThumbnailFixture217 {
     public $user=2, $admin=false, $duplicate=false, $referenced=false;
+    public $state=null;
+    public function query_select_value_if_there($table,$field,$where) {return $this->state;}
+    public function query_insert($table,$data,...$rest) {$this->state=$data['the_value'];}
+    public function query_update($table,$data,$where,...$rest) {
+        ck($where['the_value']===$this->state,'conditional journal update');
+        $this->state=$data['the_value'];
+    }
     public function is_super_admin($id) {return $this->admin;}
     public function query_select($table,$fields,$where,...$args) {
         if ($table==='post_tokens') {
@@ -27,7 +34,9 @@ class ThumbnailFixture217 {
             $row=['id'=>9,'name'=>'source.png','path'=>'/examples/','the_member'=>$this->user];
         } elseif ($table==='attachments') {
             if ($fields===['id']) {return $this->referenced ? [['id'=>8]] : [];}
-            $row=['id'=>4,'a_member_id'=>$this->user,'a_url'=>$GLOBALS['src'],'a_thumb_url'=>$GLOBALS['dst']];
+            if (isset($where['a_thumb_url']) && $where['a_thumb_url']!==str_replace(' ','%20',$GLOBALS['dst'])) {return [];}
+            if (isset($where['id']) && $where['id']!==4) {return [];}
+            $row=['id'=>4,'a_member_id'=>$this->user,'a_url'=>str_replace(' ','%20',$GLOBALS['src']),'a_thumb_url'=>str_replace(' ','%20',$GLOBALS['dst'])];
         } else {
             throw new RuntimeException('unexpected table');
         }
@@ -89,7 +98,7 @@ if ($mode==='helpers') {
     require $root.'/sources_custom/hooks/systems/cleanup/image_thumbs.php';
     tc('manifest',function(){
         $registry=new Hook_addon_registry_thumbnail_editor();
-        ck(count($registry->get_file_list())===9 && $registry->get_dependencies()['requires']===['GD'],'manifest contract');
+        ck(count($registry->get_file_list())===10 && $registry->get_dependencies()['requires']===['GD'],'manifest contract');
         ck((new Hook_image_thumbs())->info()===null,'legacy cleanup policy');
     });
     foreach (['png','jpg','filedump'] as $format) {
@@ -105,6 +114,47 @@ if ($mode==='helpers') {
             $im=imagecreatefromstring(file_get_contents($dst));
             ck((imagecolorat($im,8,4)&255)>200,'crop from original coordinates');
             reject217($query,$save);
+        });
+    }
+    tc('native attachment and encoded spaces',function(){
+        global $src,$dst,$query;
+        setup217();
+        rename($src,$s='uploads/attachments/New Photo.png');$src=$s;
+        rename($dst,$d='uploads/attachments_thumbs/New Photo.png');$dst=$d;
+        reject217(['attachment_id'=>'4']+$query);
+        unset($query['file'],$query['thumb']);
+        reject217(['attachment_id'=>'5']+$query);
+        $query['attachment_id']='4';
+        $before=images217();
+        render217($query,save217());
+        ck(images217()[0]===$before[0] && images217()[1]!==$before[1],'native pair only');
+    });
+    foreach (['partial','renamed','foreign'] as $phase) {
+        tc('interruption '.$phase,function()use($phase){
+            global $SITE_DB,$dst,$query;
+            setup217();
+            $save=save217();
+            $stage=bin2hex(random_bytes(16));
+            $path=dirname($dst).'/.thumb-'.$stage;
+            $hash=images217()[1];
+            $state=['before'=>$hash,'pending'=>hash('sha256','other'),'version'=>'','stage'=>$stage];
+            if ($phase==='renamed') {
+                $state['pending']=$hash;
+                $state['before']=hash('sha256','old');
+            } else {
+                file_put_contents($path,'partial');
+                $state['inode']=fileinode($path)+($phase==='foreign'?1:0);
+            }
+            $SITE_DB->state=json_encode($state);
+            render217($query);
+            if ($phase==='foreign') {
+                reject217($query,$save);
+                ck(file_get_contents($path)==='partial','foreign stage preserved');
+                unlink($path);
+            } else {
+                render217($query,$save);
+                ck(!file_exists($path) && json_decode($SITE_DB->state,true)===['version'=>images217()[1]],'one published version');
+            }
         });
     }
     tc('alpha',function(){
