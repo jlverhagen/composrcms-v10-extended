@@ -87,13 +87,15 @@ function binding(array $cfg, array $job, bool $receipt = false): array
         check($media[0][$field] !== $row['t_url'], 'delivery not confirmed');
     }
     if ($media[0][$field] !== $row['t_url']) {
-        $target = ($gallery ? 'uploads/galleries/' : 'uploads/attachments/') . $job['key'] . '.mp4';
+        $target = ($gallery ? 'uploads/galleries/' : 'uploads/attachments/') . $job['key'] .
+            ((!$gallery && str_ends_with($row['t_url'], '.bin')) ? '.bin' : '.mp4');
         check($receipt && $media[0][$field] === $target &&
             digest($cfg['site'] . '/' . $target, OUTPUT_LIMIT) === $job['output'], 'media conflict');
     }
     $url = $row['t_url'];
     $base = $gallery ? 'uploads/galleries/' : 'uploads/attachments/';
-    check(str_starts_with($url, $base) && preg_match('/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,159}\.(mov|mp4|webm)$/iD', substr($url, strlen($base))) === 1, 'unsupported source');
+    check(str_starts_with($url, $base) && preg_match('/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,159}\.(mov|mp4|webm|bin)$/iD', substr($url, strlen($base))) === 1 &&
+        (!$gallery || strtolower(pathinfo($url, PATHINFO_EXTENSION)) !== 'bin'), 'unsupported source');
     $path = $cfg['site'] . '/' . $url;
     check(($job['url'] ?? $url) === $url && digest($path, INPUT_LIMIT) === $job['source'] && stat($path)['nlink'] === 1, 'source changed');
     return [$path, $url];
@@ -249,6 +251,9 @@ function process_job(array $cfg, string $home, array $args): array
             mkdir($attempt, 0700);
             $format = strtolower(pathinfo($job['url'], PATHINFO_EXTENSION)) === 'webm' ? 'matroska' : 'mov';
             $binary = $cfg['encoder'];
+            if (str_ends_with($job['url'], '.bin')) {
+                $format = file_get_contents($dir . '/input', false, null, 0, 4) === "\x1a\x45\xdf\xa3" ? 'matroska' : 'mov';
+            }
             $original = inspect_media($binary, $dir . '/input', $format, $attempt . '/input.frames');
             $stage = $attempt . '/encoded.mp4';
             codec($binary, $dir . '/input', $format, $stage, false);

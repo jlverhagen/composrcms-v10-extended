@@ -98,7 +98,7 @@ for pair in range(2):
         marker = markers[2*pair+index]
         key,digest,body,source,initial = prepare(kind,identifier)
         field = 'url' if index else 'a_url'
-        target = site / ('uploads/galleries' if index else 'uploads/attachments') / (key+'.mp4')
+        target = site / ('uploads/galleries' if index else 'uploads/attachments') / (key+('.mp4' if index else '.bin'))
         # Decache after a switch, including recovery from the post-SQL interruption.
         cache_names = ['side_galleries','main_gallery_embed','main_personal_galleries_list']
         for block in cache_names + ['control219']:
@@ -109,6 +109,10 @@ for pair in range(2):
         with guest.open('x') as f:
             f.write('old synthetic page')
         if marker is None:
+            query(f"UPDATE cms_attachment_refs SET r_referer_type='null' WHERE a_id={identifier}")
+            assert 'No saved attachment reference' in call(cms,'deliver',key,digest,body=body,code=1)
+            assert not target.exists()
+            query(f"UPDATE cms_attachment_refs SET r_referer_type='comcode_page' WHERE a_id={identifier}")
             assert 'mismatch' in call(cms,'deliver',key,digest,body=body[:-20],code=1)
             assert not target.exists() and guest.exists() and len(cached()) == 4
             body = call(worker,'export',key,digest)
@@ -130,6 +134,7 @@ for pair in range(2):
         if index:
             assert query(f"SELECT video_width,video_height,notes FROM cms_videos WHERE id={identifier}")=='320\t240\tprivate'
         else:
+            assert not (source.parent/(key+'.mp4')).exists()
             assert query(f"SELECT a_file_size,a_original_filename,a_description FROM cms_attachments WHERE id={identifier}")==str(target.stat().st_size)+'\tSynthetic sample.mp4\tkeep'
             assert query(f"SELECT COUNT(*) FROM cms_attachment_refs WHERE a_id={identifier}")=='1'
         assert sha(source.read_bytes())==initial
@@ -144,7 +149,7 @@ key,digest,body,source,initial = prepare('attachments',attachment)
 query(f"UPDATE cms_attachments SET a_original_filename='Editor change.mov' WHERE id={attachment}")
 assert 'conflict' in call(cms,'deliver',key,digest,body=body,code=1)
 assert query(f"SELECT a_original_filename FROM cms_attachments WHERE id={attachment}")=='Editor change.mov'
-assert not (source.parent/(key+'.mp4')).exists() and sha(source.read_bytes())==initial
+assert not (source.parent/(key+'.bin')).exists() and sha(source.read_bytes())==initial
 
 key,digest,body,source,initial = prepare('videos',video)
 foreign = source.parent/(key+'.mp4')
@@ -168,7 +173,7 @@ for i, identifier in enumerate(ids):
         assert call(cms,'deliver',key,digest,body=body,code=1)=='Conditional update refused'
     finally:
         library.write_text(original)
-    assert sha(source.read_bytes())==initial and not (source.parent/(key+'.mp4')).exists()
+    assert sha(source.read_bytes())==initial and not (source.parent/(key+('.mp4' if i else '.bin'))).exists()
     if i:
         assert query(f"SELECT t_error FROM cms_video_transcoding WHERE t_id='{key}'")=='hold'
         assert site/query(f"SELECT url FROM cms_videos WHERE id={identifier}")==source

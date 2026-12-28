@@ -90,8 +90,11 @@ function local_video_submit($kind, $id)
     $before = local_video_media($kind, $id);
     $url = $before[$field];
     $name = substr($url, strlen($prefix));
+    $protected = $kind === 'attachments' && str_ends_with($name, '.bin') &&
+        preg_match('/\.(mov|mp4|webm)$/iD', $before['a_original_filename']);
     local_video_check(str_starts_with($url, $prefix) && !str_starts_with($name, 'extended219_') &&
-        preg_match('/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,159}\.(mov|mp4|webm)$/iD', $name), 'Unsupported local source');
+        preg_match('/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,159}\.(mov|mp4|webm|bin)$/iD', $name) &&
+        ($protected || strtolower(pathinfo($name, PATHINFO_EXTENSION)) !== 'bin'), 'Unsupported local source');
     $file = get_custom_file_base() . '/' . $url;
     $hash = local_video_hash($file, 134217728);
     local_video_check(stat($file)['nlink'] === 1, 'Shared file');
@@ -150,7 +153,16 @@ function local_video_deliver($key, $digest, $receive)
     local_video_check(local_video_key($kind, $before, $state['source']) === $key, 'Invalid identity');
     $queue = local_video_row($key, $kind, $before);
     local_video_require_row($queue);
-    $url = $prefix . $key . '.mp4';
+    $protected = $kind === 'attachments' && str_ends_with($before[$field], '.bin');
+    $url = $prefix . $key . ($protected ? '.bin' : '.mp4');
+    // A file may be queued while the editor is still composing a post.
+    $reference = '';
+    if ($kind === 'attachments') {
+        $db = $GLOBALS['SITE_DB'];
+        $saved = " AND r_referer_type NOT IN ('', 'null') AND r_referer_id NOT IN ('', '0') AND r_referer_id NOT LIKE '-%'";
+        local_video_check(count($db->query_select('attachment_refs', array('id'), array('a_id' => $id), $saved, 1)) === 1, 'No saved attachment reference');
+        $reference = ' AND EXISTS (SELECT 1 FROM ' . $db->get_table_prefix() . 'attachment_refs WHERE a_id=' . strval($id) . $saved . ')';
+    }
     $destination = $root . '/' . $url;
     $source = $root . '/' . $before[$field];
     local_video_check(realpath(dirname($destination)) === dirname($destination), 'Invalid destination');
@@ -233,7 +245,7 @@ function local_video_deliver($key, $digest, $receive)
                     $conditions[] = db_string_equal_to($column, $value);
                 }
             }
-            $guard = 'AND EXISTS (SELECT 1 FROM ' . $db->get_table_prefix() . 'video_transcoding WHERE ' . implode(' AND ', $conditions) . ')';
+            $guard = 'AND EXISTS (SELECT 1 FROM ' . $db->get_table_prefix() . 'video_transcoding WHERE ' . implode(' AND ', $conditions) . ')' . $reference;
             local_video_check(local_video_hash($source, 134217728) === $state['source'] && local_video_read($key) === $prior, 'Changed before commit');
             // MySQL may compare filenames case-insensitively. Match the saved bytes as well.
             if ($mysql) {
