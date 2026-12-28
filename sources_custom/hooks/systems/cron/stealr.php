@@ -18,207 +18,382 @@
  */
 class Hook_cron_stealr
 {
-    /**
-     * Run function for CRON hooks. Searches for tasks to perform.
-     */
+    const STATE_KEY = 'stealr_weekly_state';
+    const WEEK = 604800;
+    const GIVE = 'Random eligible member';
+    const REMOVE = 'Remove from circulation';
+
     public function run()
     {
-        if (!addon_installed('stealr')) {
+        if (!addon_installed('stealr') || !addon_installed('points') || get_forum_type() !== 'cns' || !isset($GLOBALS['FORUM_DB'], $GLOBALS['SITE_DB'])) {
             return;
         }
-        if ((get_forum_type() != 'cns') || (!isset($GLOBALS['FORUM_DB'])) || (!addon_installed('points'))) {
+
+        if (!$GLOBALS['SITE_DB']->table_exists('stealr_history') || !$this->lock(true)) {
+            return;
+        }
+        try {
+            $this->weekly();
+        } finally {
+            $this->lock(false);
+        }
+    }
+
+    // Serialize live workers with recovery even when the ledger uses MyISAM.
+    // The persistent state still guards against a process dying mid-update.
+    private function lock($acquire)
+    {
+        if (strpos(get_db_type(), 'mysql') !== 0) {
+            return false;
+        }
+        $db = $GLOBALS['SITE_DB'];
+        $name = 'stealr_' . sha1(get_db_site() . '/' . $db->get_table_prefix());
+        $sql = $acquire ? "SELECT GET_LOCK('" . $name . "',0)" : "SELECT RELEASE_LOCK('" . $name . "')";
+        return (int)$db->query_value_if_there($sql, true, true) === 1;
+    }
+
+    private function record($state, $event, $actor = 0, $used = 0, $given = 0)
+    {
+        $GLOBALS['SITE_DB']->query_insert('stealr_history', array(
+            's_state' => $state, 's_event' => $event, 's_time' => time(),
+            's_actor' => $actor, 's_used' => $used, 's_given' => $given,
+        ));
+    }
+
+    private function weekly()
+    {
+        $now = time();
+        $db = $GLOBALS['SITE_DB'];
+        // Read the authoritative rows, never the cached get_value() result.
+        $key = array('the_name' => self::STATE_KEY);
+        $state = $db->query_select_value_if_there('values', 'the_value', $key);
+        if ($state !== null && (!preg_match('/^done:([0-9]{1,12})$/D', $state, $matches) || (int)$matches[1] > $now - self::WEEK)) {
+            return; // Includes interrupted or unrecognised states. Never guess whether a debit succeeded.
+        }
+        $last = $db->query_select_value_if_there('values', 'the_value', array('the_name' => 'last_thieving_time'));
+        if ($last !== null && (!preg_match('/^[0-9]{1,12}$/D', $last) || (int)$last > $now - self::WEEK)) {
+            return;
+        }
+
+        $limit = $this->positive(get_option('stealr_number', true), 100);
+        $amount = $this->positive(get_option('stealr_points', true), 2147483647);
+        $destination = get_option('stealr_destination', true);
+        if (!$limit || !$amount || !in_array($destination, array(self::GIVE, self::REMOVE), true)) {
             return;
         }
 
         require_code('points');
+        require_code('points2');
         require_lang('stealr');
-
-        // Ensure it is done once per week
-        $time = time();
-        $last_time = intval(get_value('last_thieving_time'));
-        if ($last_time > time() - 24 * 60 * 60 * 7) {
-            return;
-        }
-        set_value('last_thieving_time', strval($time));
-
-        $type = get_option('stealr_type', true);
-        $type = (empty($type)) ? 'Members that are inactive, but has lots points' : $type;
-
-        $_victim_count = get_option('stealr_number', true);
-        $victim_count = empty($_victim_count) ? 1 : intval($_victim_count);
-        if ($victim_count <= 0) {
+        $ids = $this->candidates(get_option('stealr_type', true), $limit);
+        if (empty($ids)) {
             return;
         }
 
-        $_points_to_steal = get_option('stealr_points', true);
-        $points_to_steal = empty($_points_to_steal) ? 10 : intval($_points_to_steal);
+        // Unique primary key on first use, conditional update thereafter. A stale
+        // reader cannot claim a new week using the preceding week's observation.
+        $owner = bin2hex(random_bytes(12));
+        $claim = 'run:' . $owner;
+        if ($state === null) {
+            $db->query_insert('values', $key + array('date_and_time' => $now, 'the_value' => $claim), false, true);
+            if ($db->query_select_value_if_there('values', 'the_value', $key) !== $claim) {
+                return;
+            }
+        } elseif (!$this->transition($state, $claim)) {
+            return;
+        }
 
-        // Start determining the various cases
+        $completed = 0;
+        $notices = array();
+        foreach ($ids as $id) {
+            $to = ($destination === self::GIVE) ? $this->recipient($id) : null;
+            if ($destination === self::GIVE && ($to === null || $to === $id || !$this->eligible($to))) {
+                continue;
+            }
+            if (!$this->eligible($id)) {
+                continue;
+            }
+            $this->refresh($id);
+            $balance = available_points($id);
+            if (!is_int($balance) || $balance <= 0) {
+                continue;
+            }
+            $take = min($amount, $balance);
+            $used = points_used($id);
+            if ($used > 2147483647 - $take) {
+                continue;
+            }
+            if ($to !== null) {
+                $this->refresh($to);
+                $given = point_info($to)['points_gained_given'] ?? 0;
+                if ($given > 2147483647 - $take) {
+                    continue;
+                }
+            }
+
+            $detail = $owner . ':' . $completed . ':' . $id . ':' . ($to ?? 0) . ':' . $take;
+            $pending = 'debit:' . $detail;
+            if (!$this->transition($claim, $pending)) {
+                return;
+            }
+            $this->record($pending, 'debit_started', 0, $used, $to === null ? 0 : $given);
+            charge_member($id, $take, do_lang(($to === null) ? 'STEALR_REMOVED' : 'STEALR_GET', integer_format($take)));
+            if ($to !== null) {
+                if (!$this->transition($pending, 'credit:' . $detail)) {
+                    return;
+                }
+                $pending = 'credit:' . $detail;
+                $this->record($pending, 'credit_started', 0, $used, $given);
+                system_gift_transfer(do_lang('STEALR_GAVE_YOU', integer_format($take)), $take, $to);
+            }
+            $this->record($pending, ($to === null) ? 'removed' : 'transferred');
+            if ($to !== null) {
+                $notices[] = array($pending, $to, $take);
+            }
+            $completed++;
+            $claim = 'run:' . $owner . ':' . $completed;
+            if (!$this->transition($pending, $claim)) {
+                return;
+            }
+        }
+        // Keep the legacy timestamp for older readers. The independent state
+        // remains authoritative even if the legacy configuration cache is stale.
+        if ($completed > 0) {
+            $now = time();
+            set_value('last_thieving_time', strval($now));
+            if ($this->transition($claim, 'done:' . $now)) {
+                foreach ($notices as $notice) {
+                    $this->notify(...$notice);
+                }
+            }
+        } else {
+            $this->transition($claim, 'done:0');
+        }
+    }
+
+    // Delivery is best-effort after finalisation. A delivery failure must
+    // never cause another debit, another gift, or a retry of an uncertain send.
+    private function notify($state, $to, $amount)
+    {
+        try {
+            require_code('notifications');
+            require_code('zones');
+            $zone = get_page_zone('points', false);
+            $setting = $GLOBALS['SITE_DB']->query_select_value_if_there('notifications_enabled', 'l_setting',
+                array('l_member_id' => $to, 'l_notification_code' => 'received_points', 'l_code_category' => ''));
+            if (!$this->eligible($to) || empty($setting) || !notifications_enabled('received_points', null, $to)
+                || $zone === null || !has_zone_access($to, $zone) || !has_page_access($to, 'points', $zone, true)) {
+                $this->record($state, 'notice_skipped');
+                return;
+            }
+            $this->record($state, 'notice_attempt');
+            dispatch_notification('received_points', null, do_notification_lang('STEALR_NOTICE_TITLE'),
+                do_notification_lang('STEALR_NOTICE_BODY', integer_format($amount)), array($to),
+                $GLOBALS['FORUM_DRIVER']->get_guest_id(), 3, false, true);
+        } catch (\Throwable $e) {
+            $this->record($state, 'notice_failed');
+        }
+    }
+
+    public function review()
+    {
+        if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+            return null;
+        }
+        $db = $GLOBALS['SITE_DB'];
+        $rows = $db->query_select('values', array('the_value', 'date_and_time'), array('the_name' => self::STATE_KEY), '', 1);
+        if (empty($rows)) {
+            return null;
+        }
+        $state = $rows[0]['the_value'];
+        if (!preg_match('/^(?:run:[a-f0-9]{24}(?::[0-9]{1,3})?|(?:debit|credit|repair|resolve):[a-f0-9]{24}:[0-9]{1,3}:[0-9]{1,10}:[0-9]{1,10}:[0-9]{1,10})$/D', $state)) {
+            return null;
+        }
+        $latest = $db->query_select('stealr_history', array('*'), null, 'ORDER BY id DESC', 1);
+        $event = $latest[0] ?? null;
+        $since = $rows[0]['date_and_time'];
+        $can_credit = ($event !== null && $event['s_event'] === 'credit_started' && $event['s_state'] === $state
+            && strpos($state, 'credit:') === 0 && $this->missing_credit($state, $event));
+        return array('state' => $state, 'since' => $since, 'credit' => $can_credit,
+            'version' => hash('sha256', serialize(array(get_member(), $state, $since, $event, $can_credit))));
+    }
+
+    private function missing_credit($state, $event)
+    {
+        if (get_forum_type() !== 'cns' || !addon_installed('points')) {
+            return false;
+        }
+        require_code('points');
+        list(, , , $source, $target, $amount) = explode(':', $state);
+        $id = $this->positive($source, 2147483647);
+        $to = $this->positive($target, 2147483647);
+        $take = $this->positive($amount, 2147483647);
+        if (!$take || $id === $to || !$this->eligible($id) || !$this->eligible($to)) {
+            return false;
+        }
+        $this->refresh($id);
+        $this->refresh($to);
+        $given = point_info($to)['points_gained_given'] ?? 0;
+        if (points_used($id) !== $event['s_used'] + $take || $given !== $event['s_given'] || $given > 2147483647 - $take) {
+            return false;
+        }
+        $db = $GLOBALS['SITE_DB'];
+        $start = $db->query_select('stealr_history', array('*'), array('s_state' => 'debit:' . substr($state, 7),
+            's_event' => 'debit_started'), 'ORDER BY id DESC', 2);
+        if (count($start) !== 1 || $start[0]['id'] >= $event['id'] || $start[0]['s_used'] !== $event['s_used']
+            || $start[0]['s_given'] !== $event['s_given']) {
+            return false;
+        }
+        // Core writes the gift log before changing the field. Even a log with
+        // no matching field change makes automatic completion ambiguous.
+        $window = 'AND date_and_time>=' . strval((int)$start[0]['s_time']);
+        $charges = $db->query_select('chargelog', array('amount'), array('member_id' => $id), $window, 2);
+        $gifts = $db->query_select('gifts', array('amount'), array('gift_to' => $to), $window, 1);
+        return count($charges) === 1 && $charges[0]['amount'] === $take && empty($gifts);
+    }
+
+    public function recover($action, $version)
+    {
+        if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member()) || !in_array($action, array('complete', 'reconciled'), true)
+            || !$this->lock(true)) {
+            return false;
+        }
+        try {
+            $review = $this->review();
+            if ($review === null || !hash_equals($review['version'], $version) || $review['since'] > time() - 300
+                || ($action === 'complete' && !$review['credit'])) {
+                return false;
+            }
+            $state = $review['state'];
+            $actor = get_member();
+            $complete = ($action === 'complete');
+            $next = $complete ? 'repair:' . substr($state, 7) : 'resolve:' . bin2hex(random_bytes(12)) . ':0:0:0:0';
+            $this->record($state, $complete ? 'repair_requested' : 'reconciliation_confirmed', $actor);
+            if (!$this->transition($state, $next)) {
+                return false;
+            }
+            if ($complete) {
+                list(, , , , $target, $amount) = explode(':', $state);
+                require_code('points2');
+                require_lang('stealr');
+                system_gift_transfer(do_lang('STEALR_GAVE_YOU', integer_format((int)$amount)), (int)$amount, (int)$target);
+            }
+            $this->record($state, $complete ? 'credit_completed' : 'closed_after_review', $actor);
+            $now = strval(time());
+            set_value('last_thieving_time', $now);
+            if (!$this->transition($next, 'done:' . $now)) {
+                return false;
+            }
+            if ($complete) {
+                $this->notify($state, (int)$target, (int)$amount);
+            }
+            return true;
+        } finally {
+            $this->lock(false);
+        }
+    }
+
+    private function transition($from, $to)
+    {
+        return $GLOBALS['SITE_DB']->query_update('values', array('the_value' => $to, 'date_and_time' => time()),
+            array('the_name' => self::STATE_KEY, 'the_value' => $from), '', 1, null, true) === 1;
+    }
+
+    private function positive($value, $max)
+    {
+        if ((!is_string($value) && !is_int($value)) || !preg_match('/^[1-9][0-9]{0,9}$/D', strval($value)) || (int)$value > $max) {
+            return 0;
+        }
+        return (int)$value;
+    }
+
+    private function refresh($id)
+    {
+        unset($GLOBALS['POINT_INFO_CACHE'][$id], $GLOBALS['POINTS_USED_CACHE'][$id], $GLOBALS['TOTAL_POINTS_CACHE'][$id]);
+    }
+
+    private function eligible($id)
+    {
+        if (!is_int($id) || $id <= 0 || $id === $GLOBALS['FORUM_DRIVER']->get_guest_id()) {
+            return false;
+        }
+        $where = array('id' => $id, 'm_is_perm_banned' => 0, 'm_validated_email_confirm_code' => '', 'm_validated' => 1);
+        return $GLOBALS['FORUM_DB']->query_select_value_if_there('f_members', 'id', $where) === $id
+            && !$GLOBALS['FORUM_DRIVER']->is_super_admin($id) && has_privilege($id, 'use_points');
+    }
+
+    private function random_ids($exclude, $limit)
+    {
+        $db = $GLOBALS['FORUM_DB'];
+        $sql = 'SELECT id FROM ' . $db->get_table_prefix() . 'f_members WHERE id<>' . strval($GLOBALS['FORUM_DRIVER']->get_guest_id())
+            . ' AND id<>' . strval($exclude) . ' AND m_is_perm_banned=0 AND m_validated=1 AND ' . db_string_equal_to('m_validated_email_confirm_code', '')
+            . ' ORDER BY ' . db_function('RAND');
+        $rows = $db->query($sql, $limit);
+        return array_column($rows, 'id');
+    }
+
+    private function recipient($id)
+    {
+        foreach ($this->random_ids($id, 32) as $candidate) {
+            if ($candidate !== $id && $this->eligible($candidate)) {
+                return $candidate;
+            }
+        }
+        return null;
+    }
+
+    private function candidates($type, $limit)
+    {
+        $driver = $GLOBALS['FORUM_DRIVER'];
         switch ($type) {
             case 'Members that are inactive, but has lots points':
-                $all_members = $GLOBALS['FORUM_DRIVER']->get_top_posters(1000); // Top 1000 is how we define "lots points"
-                $members_points = array();
-                foreach ($all_members as $member) {
-                    $id = $GLOBALS['FORUM_DRIVER']->mrow_id($member);
-                    $signin_time = $member['m_last_visit_time'];
-                    $members_points[$signin_time] = array('points' => available_points($id), 'id' => $id);
-                }
-                ksort($members_points);
-
-                $victim_count = (count($members_points) > $victim_count) ? $victim_count : count($members_points);
-
-                $theft_count = 0;
-                foreach ($members_points as $member) {
-                    $theft_count++;
-                    if ($theft_count > $victim_count) {
-                        break;
-                    }
-
-                    $victim_member_id = $member['id'];
-                    $victor_member_id = $this->pick_victor($victim_member_id);
-
-                    $total_points = $member['points'];
-
-                    $this->do_point_transfer(min($total_points, $points_to_steal), $victim_member_id, $victor_member_id);
-                }
-
-                break;
-
             case 'Members that are rich':
-                $all_members = $GLOBALS['FORUM_DRIVER']->get_top_posters(100);
-                $members_points = array();
-                foreach ($all_members as $member) {
-                    $id = $GLOBALS['FORUM_DRIVER']->mrow_id($member);
-                    $members_points[$id] = available_points($id);
-                }
-                arsort($members_points);
-
-                $victim_count = (count($members_points) > $victim_count) ? $victim_count : count($members_points);
-
-                $theft_count = 0;
-                foreach ($members_points as $victim_member_id => $av_points) {
-                    $theft_count++;
-                    if ($theft_count > $victim_count) {
-                        break;
+                $inactive = ($type === 'Members that are inactive, but has lots points');
+                $ranked = array();
+                foreach ($driver->get_top_posters($inactive ? 1000 : 100) as $row) {
+                    $id = $driver->mrow_id($row);
+                    if ($this->eligible($id)) {
+                        $points = available_points($id);
+                        if ($points > 0) {
+                            $ranked[$id] = array($inactive ? $row['m_last_visit_time'] : 0, -$points, $id);
+                        }
                     }
-
-                    $victor_member_id = $this->pick_victor($victim_member_id);
-
-                    $total_points = $av_points;
-
-                    $this->do_point_transfer(min($total_points, $points_to_steal), $victim_member_id, $victor_member_id);
                 }
-
-                break;
+                asort($ranked);
+                return array_slice(array_keys($ranked), 0, $limit);
 
             case 'Members that are random':
-                $sql = 'SELECT id FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members WHERE id<>' . strval($GLOBALS['FORUM_DRIVER']->get_guest_id()) . ' AND ' . db_string_equal_to('m_validated_email_confirm_code', '');
-                if (addon_installed('unvalidated')) {
-                    $sql .= ' AND m_validated=1';
-                }
-                $sql .= ' ORDER BY ' . db_function('RAND');
-                $random_members = $GLOBALS['FORUM_DB']->query($sql, $victim_count, null, true);
-                if (!is_array($random_members)) {
-                    break;
-                }
-
-                $victim_count = (count($random_members) > $victim_count) ? $victim_count : count($random_members);
-
-                foreach ($random_members as $member) {
-                    $victim_member_id = $member['id'];
-                    $victor_member_id = $this->pick_victor($victim_member_id);
-
-                    $total_points = available_points($victim_member_id);
-
-                    $this->do_point_transfer(min($total_points, $points_to_steal), $victim_member_id, $victor_member_id);
-                }
-
+                $ids = $this->random_ids(0, $limit + 32);
                 break;
 
             case 'Members that are in a certain usergroup':
                 $group = get_option('stealr_group', true);
-                $group = empty($group) ? 'Member' : $group;
-                $groups = $GLOBALS['FORUM_DRIVER']->get_usergroup_list();
-                $group_id = null;
-                if ((is_numeric($group)) && (isset($groups[intval($group)]))) {
-                    $group_id = intval($group);
-                }
-                if ($group_id === null) {
-                    foreach ($groups as $id => $_group) {
-                        if ($group == $_group) {
-                            $group_id = $id;
-                        }
+                $groups = $driver->get_usergroup_list();
+                $group_id = $this->positive($group, 2147483647);
+                if (!$group_id || !isset($groups[$group_id])) {
+                    $matches = array_keys($groups, $group, true);
+                    if (count($matches) !== 1) {
+                        return array();
                     }
+                    $group_id = $matches[0];
                 }
-                if ($group_id === null) {
-                    break;
-                }
-
                 require_code('cns_groups2');
-                $members = cns_get_group_members_raw($group_id);
+                $ids = array_values(cns_get_group_members_raw($group_id));
+                shuffle($ids);
+                break;
 
-                $victim_count = (count($members) > $victim_count) ? $victim_count : count($members);
-                if ($victim_count <= 0) {
+            default:
+                return array();
+        }
+        $selected = array();
+        foreach ($ids as $id) {
+            if ($this->eligible($id) && available_points($id) > 0) {
+                $selected[$id] = $id;
+                if (count($selected) >= $limit) {
                     break;
                 }
-
-                $members_to_steal_ids = array_rand($members, $victim_count);
-                if ($victim_count == 1) {
-                    $members_to_steal_ids = array($members_to_steal_ids);
-                }
-
-                foreach ($members_to_steal_ids as $member_rand_key) {
-                    $victim_member_id = $members[$member_rand_key];
-                    $victor_member_id = $this->pick_victor($victim_member_id);
-
-                    $total_points = available_points($victim_member_id);
-
-                    $this->do_point_transfer(min($total_points, $points_to_steal), $victim_member_id, $victor_member_id);
-                }
-
-                break;
+            }
         }
-    }
-
-    protected function pick_victor($victim_member_id)
-    {
-        $sql = 'SELECT id FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members WHERE id<>' . strval($GLOBALS['FORUM_DRIVER']->get_guest_id()) . ' AND id<>' . strval($victim_member_id) . ' AND ' . db_string_equal_to('m_validated_email_confirm_code', '');
-        if (addon_installed('unvalidated')) {
-            $sql .= ' AND m_validated=1';
-        }
-        $sql .= ' ORDER BY ' . db_function('RAND');
-        $victor_rows = $GLOBALS['FORUM_DB']->query($sql, 1, null, true);
-        $victor_member_id = isset($victor_rows[0]['id']) ? $victor_rows[0]['id'] : null;
-        return $victor_member_id;
-    }
-
-    protected function do_point_transfer($points_to_steal, $victim_member_id, $victor_member_id)
-    {
-        require_code('points2');
-
-        // Get STOLEN points
-        charge_member($victim_member_id, $points_to_steal, do_lang('STEALR_GET', integer_format($points_to_steal)));
-
-        if ($victor_member_id !== null) {
-            // Give STOLEN points
-            system_gift_transfer(do_lang('STEALR_GAVE_YOU', integer_format($points_to_steal)), $points_to_steal, $victor_member_id);
-
-            // Create private topic to message about it...
-
-            require_code('cns_topics_action');
-            $victim_displayname = $GLOBALS['FORUM_DRIVER']->get_username($victim_member_id, true);
-            $victor_displayname = $GLOBALS['FORUM_DRIVER']->get_username($victor_member_id, true);
-            $victim_username = $GLOBALS['FORUM_DRIVER']->get_username($victim_member_id);
-            $victor_username = $GLOBALS['FORUM_DRIVER']->get_username($victor_member_id);
-            $subject = do_lang('STEALR_PT_TOPIC', integer_format($points_to_steal), $victim_displayname, array($victor_displayname, $victim_username, $victor_username));
-            $topic_id = cns_make_topic(null, '', '', 1, 1, 0, 0, 0, $victim_member_id, $victor_member_id, false, 0, null, '');
-
-            require_code('cns_posts_action');
-            $post_id = cns_make_post($topic_id, $subject, do_lang('STEALR_PT_TOPIC_POST'), 0, true, 1, 0, null, null, null, $victor_member_id, null, null, null, false, true, null, true, $subject, 0, null, true, true, true);
-
-            require_code('cns_topics_action2');
-            send_pt_notification($post_id, $subject, $topic_id, $victor_member_id, $victim_member_id);
-            send_pt_notification($post_id, $subject, $topic_id, $victim_member_id, $victor_member_id);
-        }
+        return array_values($selected);
     }
 }

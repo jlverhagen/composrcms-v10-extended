@@ -36,7 +36,7 @@ class Hook_addon_registry_stealr
      */
     public function get_version()
     {
-        return cms_version_number();
+        return 10.01;
     }
 
     /**
@@ -86,19 +86,7 @@ class Hook_addon_registry_stealr
      */
     public function get_description()
     {
-        return 'Add some random dynamic chaos to your website and has a number of options you can configure such as who you want points to be automatically stolen from.
-
-There are four options:
- - "Members that are inactive, but have a lot of points"
- - "Members that are rich"
- - "Members that are random" (random member(-s) selection
- - "Members that are in a certain usergroup"
-
-You can also decide how many users/victims Stealr will steal from and how much to steal.
-
-After stealing the points from the "unlucky" members and giving them to "lucky" members it creates a Private Topics between them to explain what happened.
-
-To configure Stealr go to Admin Zone > Setup > Configuration > Point store options, and scroll down to the Stealr options.';
+        return 'Run a weekly points game. Choose a selection method and either redistribute points to another eligible member or remove them from circulation. Configure Stealr under Admin Zone > Setup > Configuration > Point store options. Set the count or amount to zero to pause.';
     }
 
     /**
@@ -140,6 +128,18 @@ To configure Stealr go to Admin Zone > Setup > Configuration > Point store optio
         return 'themes/default/images/icons/48x48/menu/_generic_admin/component.png';
     }
 
+    // Retain the audit and any interrupted round across upgrades and reinstalls.
+    public function install($upgrade_from = null)
+    {
+        $db = $GLOBALS['SITE_DB'];
+        if (!$db->table_exists('stealr_history', true)) {
+            $db->create_table('stealr_history', array(
+                'id' => '*AUTO', 's_time' => 'TIME', 's_state' => 'SHORT_TEXT', 's_event' => 'ID_TEXT',
+                's_actor' => 'INTEGER', 's_used' => 'INTEGER', 's_given' => 'INTEGER',
+            ));
+        }
+    }
+
     /**
      * Get a list of files that belong to this addon
      *
@@ -150,7 +150,10 @@ To configure Stealr go to Admin Zone > Setup > Configuration > Point store optio
         return array(
             'sources_custom/hooks/systems/addon_registry/stealr.php',
             'lang_custom/EN/stealr.ini',
+            'sources_custom/hooks/systems/page_groupings/stealr.php',
+            'adminzone/pages/minimodules_custom/stealr_history.php',
             'sources_custom/hooks/systems/cron/stealr.php',
+            'sources_custom/hooks/systems/config/stealr_destination.php',
             'sources_custom/hooks/systems/config/stealr_group.php',
             'sources_custom/hooks/systems/config/stealr_number.php',
             'sources_custom/hooks/systems/config/stealr_points.php',
