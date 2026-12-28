@@ -6580,7 +6580,9 @@ INSERT INTO cms_addons_files (id, addon_name, filename) VALUES (6342, 'wiki', 's
 (6381, 'xml_fields', 'sources/hooks/systems/addon_registry/xml_fields.php');
 INSERT INTO cms_addons_files (id, addon_name, filename) VALUES (6382, 'xml_fields', 'themes/default/images/icons/24x24/menu/adminzone/setup/xml_fields.png'),
 (6383, 'xml_fields', 'themes/default/images/icons/48x48/menu/adminzone/setup/xml_fields.png'),
-(6384, 'zone_logos', 'sources/hooks/systems/addon_registry/zone_logos.php');
+(6384, 'zone_logos', 'sources/hooks/systems/addon_registry/zone_logos.php'),
+(6385, 'galleries', 'sources/local_video_jobs.php'),
+(6386, 'galleries', 'sources/local_video_manager.php');
 
 DROP TABLE IF EXISTS cms_aggregate_type_instances;
 
