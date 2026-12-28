@@ -1,5 +1,27 @@
 # Stealr weekly job - Core #212
 
+## Automated gameplay candidate
+
+Admin Zone > Setup > Configuration > Point store options > Stealr exposes **Points destination**. Existing selection settings are retained. The default is **Random eligible member**. The other choice is **Remove from circulation**. Only the latter deliberately deducts without a gift. If redistribution cannot find another eligible member in the sample, the deduction is skipped. Set either the amount or the member count to zero to pause.
+
+The count must be a positive decimal integer at most 100 and the amount at most 2,147,483,647. Out-of-range, malformed and negative settings stop the run. The amount is capped by available points and checked against integer field limits. The hook excludes guests, unvalidated, permanently banned and super-administrator accounts and requires points privileges. Sources are deduplicated by member ID. The two ranking modes still sample top posters (1,000 for inactive, 100 for rich). Equal last-visit times no longer discard members. Random recipient searches examine up to 32 candidates per source.
+
+### Execution and interruption
+
+The scheduler reads the legacy weekly timestamp and a separate values row named `stealr_weekly_state` directly from the database. A unique insert or conditional update assigns a single owner. Successful rounds wait seven days from completion. No eligible transfer leaves the week available. A held round prevents new charges even after seven days. This works without transactions on MyISAM.
+
+A `run`, `debit` or `credit` state can indicate work in progress or an interruption. The latter two store the owner, completed count, source ID, destination ID (zero for removal), and amount. A phase records intent and does not prove completion. Never clear the state on a timer. If a worker stopped, preserve the state and compare the points fields, charge log and gifts before any manual repair. An interruption can leave a debit without a matching gift. There is no automatic reconciliation or administrator recovery interface yet. This guard serializes Stealr jobs only. Unrelated writers to the points fields are outside the claim.
+
+The candidate records native charges and gifts. It omits the legacy private topics and notifications pending a permissions and delivery review. It neither removes historical messages nor edits pre-existing ledger records.
+
+### Private verification
+
+Core 966570d7 and Hub 178e8d0f, PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14. Each version passed 50 cases and 695 assertions on source and extracted package. All eight-file packages were byte-identical across PHP versions. The historical Hub pin passed separately.
+
+- Six workers raced on first and subsequent claims for both MyISAM and experimental InnoDB across four PHP versions. Each of 16 races yielded one winner. These used a separate state table and captured effects.
+- A disposable stock MyISAM schema and native CMS CLI bootstrap exercised four simultaneous hooks and a replay per destination per PHP version. Eight races yielded one charge each and only the four redistribution rounds issued gifts. The Point store category renderer showed both choices with the saved selection. Sixteen zero and negative amount checks made no ledger changes.
+- PHP 8.5 also skipped a missing recipient. An injected gift insert failure after a three-point charge held the credit. Replays on all four PHP versions left the ledger unchanged. No live accounts, browser session, mail delivery, shared scheduler or shared installation participated.
+
 ## Baseline on 2026-12-27
 
 Core b87ea5de2a37b4e4cf00d9481c8827321b1a4cd0 and Hub b7f679b983756e24ee1405d914e15c8a91f6b48a passed the historical Stealr package audit on PHP 8.2 through 8.5 (133 cases and 885 assertions per version). The historical assertions include unsafe behavior. Passing those assertions establishes compatibility only.
