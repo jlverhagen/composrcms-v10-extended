@@ -878,6 +878,30 @@ function simplified_emails_file_conflict()
     return null;
 }
 
+// Check both install and removal. Never replace an unrelated or locally edited override.
+function thumbnail_editor_template_conflict()
+{
+    $path = 'themes/default/templates_custom/MEDIA_IMAGE_WEBSAFE.tpl';
+    $local = get_custom_file_base() . '/' . $path;
+    clearstatcache(true, $local);
+    if (is_link($local)) {
+        return $path;
+    }
+    if (!file_exists($local)) {
+        return null;
+    }
+    $owners = $GLOBALS['SITE_DB']->query_select('addons_files', array('addon_name'), array('filename' => $path), '', 2);
+    $known = array(
+        '509358b4b1be7fd0a893da175bc1ab10b96e74ce95c87c01bbc1396a8685bf0f',
+        'c3c961778cdf4d3d590515a3b7c195451ec4e7a2a6cbd8ecaba069613f5b6735',
+    );
+    if (count($owners) !== 1 || $owners[0]['addon_name'] !== 'thumbnail_editor' ||
+        !is_file($local) || !is_readable($local) || !in_array(@hash_file('sha256', $local), $known, true)) {
+        return $path;
+    }
+    return null;
+}
+
 /**
  * Install an addon.
  *
@@ -965,6 +989,14 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
             tar_close($tar);
             require_lang('addons');
             warn_exit(do_lang_tempcode('SIMPLIFIED_EMAILS_FILE_CONFLICT', escape_html($conflict)));
+        }
+    }
+    if (($addon === 'thumbnail_editor') && $do_files) {
+        $conflict = thumbnail_editor_template_conflict();
+        if ($conflict !== null) {
+            tar_close($tar);
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('THUMBNAIL_EDITOR_FILE_CONFLICT', escape_html($conflict)));
         }
     }
 
@@ -1238,6 +1270,13 @@ function uninstall_addon($addon, $clear_caches = true)
         if ($conflict !== null) {
             require_lang('addons');
             warn_exit(do_lang_tempcode('SIMPLIFIED_EMAILS_FILE_CONFLICT', escape_html($conflict)));
+        }
+    }
+    if ($addon === 'thumbnail_editor') {
+        $conflict = thumbnail_editor_template_conflict();
+        if ($conflict !== null) {
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('THUMBNAIL_EDITOR_FILE_CONFLICT', escape_html($conflict)));
         }
     }
     $addon_info = addon_info_for_removal($addon);

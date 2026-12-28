@@ -32,8 +32,9 @@
 					{+END}
 					{+START,IF_NON_EMPTY,{DESCRIPTION}}alt="{DESCRIPTION*}"{+END}
 					{+START,IF_EMPTY,{DESCRIPTION}}alt=""{+END}
-					src="{$ENSURE_PROTOCOL_SUITABILITY*,{THUMB_URL}}"
-					{+START,IF,{$NEQ,{THUMB_URL},{URL}}}{+START,IF_PASSED,URL_SAFE}{+START,IF_NON_EMPTY,{WIDTH}}srcset="{$THUMBNAIL*,{URL_SAFE},{$MULT,{WIDTH},2}} 2x"{+END}{+END}{+END}
+					{+START,IF_EMPTY,{$GET,thumbnail_editor_manual}}src="{$ENSURE_PROTOCOL_SUITABILITY*,{THUMB_URL}}"{+END}
+					{+START,IF_NON_EMPTY,{$GET,thumbnail_editor_manual}}src="{$ENSURE_PROTOCOL_SUITABILITY*,{$GET,thumbnail_editor_manual}}"{+END}
+					{+START,IF_EMPTY,{$GET,thumbnail_editor_manual}}{+START,IF,{$NEQ,{THUMB_URL},{URL}}}{+START,IF_PASSED,URL_SAFE}{+START,IF_NON_EMPTY,{WIDTH}}srcset="{$THUMBNAIL*,{URL_SAFE},{$MULT,{WIDTH},2}} 2x"{+END}{+END}{+END}{+END}
 				/>{+START,IF,{THUMB}}</a>{+END}
 
 				{$,Uncomment for a download link \{+START,INCLUDE,MEDIA__DOWNLOAD_LINK\}\{+END\}}
@@ -78,7 +79,8 @@
 		{+END}
 
 		class="attachment_img"
-		src="{$ENSURE_PROTOCOL_SUITABILITY*,{THUMB_URL}}"
-		{+START,IF,{$NEQ,{THUMB_URL},{URL}}}{+START,IF_PASSED,URL_SAFE}{+START,IF_NON_EMPTY,{WIDTH}}srcset="{$THUMBNAIL*,{URL_SAFE},{$MULT,{WIDTH},2}} 2x"{+END}{+END}{+END}
+		{+START,IF_EMPTY,{$GET,thumbnail_editor_manual}}src="{$ENSURE_PROTOCOL_SUITABILITY*,{THUMB_URL}}"{+END}
+		{+START,IF_NON_EMPTY,{$GET,thumbnail_editor_manual}}src="{$ENSURE_PROTOCOL_SUITABILITY*,{$GET,thumbnail_editor_manual}}"{+END}
+		{+START,IF_EMPTY,{$GET,thumbnail_editor_manual}}{+START,IF,{$NEQ,{THUMB_URL},{URL}}}{+START,IF_PASSED,URL_SAFE}{+START,IF_NON_EMPTY,{WIDTH}}srcset="{$THUMBNAIL*,{URL_SAFE},{$MULT,{WIDTH},2}} 2x"{+END}{+END}{+END}{+END}
 	/>{+START,IF,{THUMB}}</a>{+END}{+START,IF_PASSED,CLICK_URL}{+START,IF,{$NOT,{THUMB}}}</a>{+END}{+END}
 {+END}
