@@ -44,14 +44,33 @@ $GLOBALS['MEMBER_CACHED'] = 2;
 $GLOBALS['SITE_INFO']['local_video_jobs'] = '0';
 refused219($hold);
 $GLOBALS['SITE_INFO']['local_video_jobs'] = '1';
-local_video_control($hold);
+require_code('csrf_filter');
+function post219($selection) {
+    $_SERVER['REQUEST_METHOD'] = 'POST';
+    $_POST['csrf_token'] = generate_csrf_token();
+    $_POST['video_control'] = $selection;
+    local_video_manager();
+    unset($_POST['video_control'], $_POST['csrf_token']);
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+}
+post219($hold);
 refused219($hold);
+$worker = $root . '/core/docs/extended/tools/local-video-worker.php';
+$proc = proc_open(array(PHP_BINARY, $worker, 'prepare', $key, 'videos', $argv[1], $plan['source']),
+    array(0 => array('file', '/dev/null', 'r'), 1 => array('pipe', 'w'), 2 => array('pipe', 'w')),
+    $pipes, $root, array('COMPOSR_219_HOME' => $root . '/spool', 'PATH' => '/usr/bin:/bin'));
+ensure219(is_resource($proc));
+$stdout = stream_get_contents($pipes[1]);
+$stderr = stream_get_contents($pipes[2]);
+fclose($pipes[1]);
+fclose($pipes[2]);
+ensure219(proc_close($proc) === 1 && $stdout === '' && str_contains($stderr, 'job conflict'));
 $release = control219($key, 'release');
-local_video_control($release);
+post219($release);
 local_video_control(control219($key, 'hold'));
 refused219($release);
 local_video_control(control219($key, 'release'));
 ensure219(local_video_submit('videos', intval($argv[1])) === $plan);
 $html = local_video_manager()->evaluate();
 ensure219(strpos($html, 'Local video jobs') !== false && strpos($html, 'video_control') !== false);
-echo "PASS controls, disabled, non-admin, replay, old release, list\n";
+echo "PASS CMS POST, worker refused held job, controls, disabled, non-admin, replay, old release, list\n";
