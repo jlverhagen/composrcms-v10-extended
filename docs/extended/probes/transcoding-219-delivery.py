@@ -88,7 +88,7 @@ def interrupt(marker, key, digest, body):
 
 markers = [
     None,
-    "local_video_sync_dir(dirname($destination));",
+    "local_video_sync_dir(dirname($destination));\n        if ($current === $before) {",
     "local_video_check($count === 1, 'Conditional update refused');",
     "$state['bytes'] = $bytes;\n        $prior = local_video_record($key, $prior, $state);",
 ]

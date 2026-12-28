@@ -28,7 +28,7 @@ def sql(statement):
 
 assert sql('SELECT @@datadir,@@skip_networking') == str(root / 'db') + '/\t1'
 db.insert(-1, 'private219')
-assert sql("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=database() AND engine='MyISAM'") == '3'
+assert sql("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=database() AND table_name IN ('cms_videos','cms_attachments','cms_video_transcoding') AND engine='MyISAM'") == '3'
 assert 'GRANT SELECT ON `private219`.*' in sql('SHOW GRANTS FOR worker219@localhost')
 env = {'COMPOSR_219_HOME': str(home), 'PATH': '/usr/bin:/bin'}
 php = root / ('php' + sys.argv[1])
