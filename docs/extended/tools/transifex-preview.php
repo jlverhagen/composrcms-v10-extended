@@ -53,7 +53,7 @@ function read_ini(string $root, string $relative, bool $required, bool $incoming
             $strings[$m[1]] = $m[2];
         }
     }
-    check($strings !== [], 'Missing strings');
+    check($strings !== [] || (!$required && isset($seen['[strings]'])), 'Missing strings');
     return $strings;
 }
 

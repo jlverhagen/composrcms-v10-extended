@@ -43,7 +43,7 @@ with tempfile.TemporaryDirectory() as temp:
             raise RuntimeError('Input changed')
         if ok:
             if result.returncode or result.stderr or b'Hola' in result.stdout:
-                raise RuntimeError(result.stderr)
+                raise RuntimeError((params[-1], result.stderr))
             return json.loads(result.stdout)
         if result.returncode != 1 or result.stdout or not result.stderr:
             raise RuntimeError('Expected clean rejection')
@@ -64,6 +64,12 @@ with tempfile.TemporaryDirectory() as temp:
         put(staged, valid + bad if bad else bad)
         run(args)
     put(staged, valid)
+    put(staged, b'[strings]\n')
+    run(args)
+    put(staged, valid)
+    put(local, b'[strings]\n')
+    if run(args, True)['groups']['unchanged'] != ['B', 'D']:
+        raise RuntimeError('Empty override masked stock')
     staged.chmod(0o644)
     run(args)
     staged.unlink()
