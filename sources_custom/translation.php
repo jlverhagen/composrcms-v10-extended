@@ -154,6 +154,10 @@ function _get_google_lang_code($in)
         if (is_link($path)) {
             return null;
         }
+        clearstatcache(true, $path);
+        if (is_file($path) && filesize($path) > 524288) {
+            return null;
+        }
         $ttl = (is_file($path) && filesize($path) <= 8) ? 1 : 1440;
         $cached = cache_and_carry('_google_translate_api_request', $args, $ttl);
     }
@@ -274,7 +278,12 @@ function _google_translate_api_request($url, $request = null)
     if ($request !== null || $url !== 'https://translation.googleapis.com/language/translate/v2/languages') {
         return null;
     }
-    return Translation_reader::languages();
+    $result = Translation_reader::languages();
+    // Cache transient failures only for the short negative interval.
+    if (!isset($result['data']['languages']) || !is_array($result['data']['languages']) || empty($result['data']['languages'])) {
+        return null;
+    }
+    return $result;
 }
 
 final class Translation_reader

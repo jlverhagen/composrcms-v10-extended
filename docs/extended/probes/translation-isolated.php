@@ -296,6 +296,27 @@ tc('resource and language validation', function () {
     ck(translate_text('Hello', 1, 'bad id', 'FR') === null && !$GLOBALS['http'] && !$GLOBALS['SITE_DB']->calls, 'before lookup');
 
 });
+tc('metadata failure recovers after one minute', function () {
+    reset_fixture();
+    $GLOBALS['scratch'] .= '/negative';
+    try {
+        mkdir($GLOBALS['scratch'].'/safe_mode_temp',0700,true);
+        $GLOBALS['override_enabled'] = false;
+        $GLOBALS['langs_reply'] = '{}';
+        choose();
+        ck(str_contains(render(),'TRANSLATION_UNAVAILABLE') && count($GLOBALS['http']) === 1,'invalid metadata');
+        $GLOBALS['http'] = [];
+        choose();
+        render();
+        ck(!$GLOBALS['http'],'short negative cache');
+        $GLOBALS['clock'] += 61;
+        $GLOBALS['langs_reply'] = '{"data":{"languages":[{"language":"fr"},{"language":"en"}]}}';
+        choose();
+        ck(str_contains(render(),'Bonjour') && count($GLOBALS['http']) === 2,'retry only after new consent');
+    } finally {
+        $GLOBALS['scratch'] = dirname($GLOBALS['scratch']);
+    }
+});
 tc('request limits and rollover',function () {
     reset_fixture();
     $GLOBALS['clock'] = 1800000000;

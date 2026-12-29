@@ -79,6 +79,7 @@ if ($action221 === 'install') {
 }
 verify221(addon_installed('translation') && defined('TRANS_TEXT_CONTEXT_html_inline'), 'startup');
 verify221(user_lang() === 'EN', 'locale');
+verify221(get_option('google_translate_api_key') === '', 'blank key required');
 $GLOBALS['CONFIG_OPTIONS_CACHE']['google_translate_api_key']['_cached_string_value'] = 'synthetic-key';
 $map = ['t_lang_from'=>'FR','t_lang_to'=>'EN','t_text'=>'Bonjour','t_context'=>2];
 if ($action221 === 'legacy') {
@@ -132,6 +133,22 @@ if ($action221 === 'cleanup') {
     $db->query_delete('translation_recent',['r_key'=>hash('sha256','3600')]);
     verify221($db->query_select_value('translation_cache','COUNT(*)') === 1,'legacy intact');
     echo "PASS expiry maintenance\n";
+    exit;
+}
+if ($action221 === 'reinstall') {
+    $before = $db->query_select('translation_budget',['*']);
+    reinstall_addon_soft('translation');
+    verify221($db->query_select('translation_budget',['*']) === $before
+        && $db->query_select_value('translation_cache','COUNT(*)') === 1,'reinstall preserves existing data');
+    echo "PASS soft reinstall preserves budget and historical translations\n";
+    exit;
+}
+if ($action221 === 'prime') {
+    // A single remaining daily request, independent of minute boundaries.
+    $minute = intdiv(time(),60);
+    $data = ['minute'=>$minute,'day'=>intdiv($minute,1440),'calls'=>499,'bytes'=>0,'actors'=>[]];
+    $db->query_update('translation_budget',['b_revision'=>500,'b_data'=>json_encode($data)],['b_id'=>1]);
+    echo "PASS primed daily limit\n";
     exit;
 }
 if ($action221 === 'reset-budget') {
