@@ -678,6 +678,31 @@ function autogenerate_new_url_moniker($ob_info, $url_parts, $zone)
  */
 function suggest_new_idmoniker_for($page, $type, $id, $zone, $moniker_src, $is_new = false, $moniker = null)
 {
+    // Choosing a name and inserting it are separate queries. Use the same
+    // writer for all cooperating typed allocations, including recursive
+    // parent generation. A named lock does not commit a caller's transaction.
+    static $allocating = false;
+    if ($allocating || $type == '' || strpos(get_db_type(), 'mysql') === false || get_option('url_monikers_enabled') == '0') {
+        return _assign_url_moniker($page, $type, $id, $zone, $moniker_src, $is_new, $moniker);
+    }
+    $db = $GLOBALS['SITE_DB'];
+    $name = "SHA2(CONCAT(DATABASE(), ':', '" . db_escape_string($db->get_table_prefix() . 'url_id_monikers') . "'), 256)";
+    $rows = $db->_query('SELECT GET_LOCK(' . $name . ', 5) AS acquired', null, null, false, false, array(), '', false, true);
+    if (strval($rows[0]['acquired'] ?? '') !== '1') {
+        return ''; // Do not deprecate or replace an existing URL on timeout.
+    }
+    $allocating = true;
+    try {
+        return _assign_url_moniker($page, $type, $id, $zone, $moniker_src, $is_new, $moniker);
+    } finally {
+        $allocating = false;
+        $db->_query('SELECT RELEASE_LOCK(' . $name . ') AS released', null, null, false, false, array(), '', false, true);
+    }
+}
+
+/** @ignore */
+function _assign_url_moniker($page, $type, $id, $zone, $moniker_src, $is_new, $moniker)
+{
     if (get_option('url_monikers_enabled') == '0') {
         return '';
     }
@@ -800,7 +825,7 @@ function _choose_moniker($page, $type, $id, $moniker_src, $no_exists_check_for =
     $test = mixed();
     do {
         if (!is_null($no_exists_check_for)) {
-            if ($moniker == preg_replace('#^.*/#', '', $no_exists_check_for)) {
+            if ($scope_context !== null && $scope_context . $moniker === $no_exists_check_for) {
                 return $moniker; // This one is okay, we know it is safe
             }
         }
@@ -820,7 +845,9 @@ function _choose_moniker($page, $type, $id, $moniker_src, $no_exists_check_for =
         if ($type == '') {
             $dupe_sql .= ' AND m_deprecated=0';
         }
-        $test = $GLOBALS['SITE_DB']->query_value_if_there($dupe_sql, false, true);
+        // Do not rely on a delayed read replica to see the previous writer.
+        $matches = $GLOBALS['SITE_DB']->_query($dupe_sql, 1, null, false, false, array(), '', false, true);
+        $test = $matches[0]['m_resource_id'] ?? null;
         if (!is_null($test)) { // Oh dear, will pass to next iteration, but trying a new moniker
             if ($next_num == 1) {
                 // Individual checks get very slow with time, so do a jump ahead based on how much is already under a suffixed version of the $moniker (as we can assume sequentiality)
