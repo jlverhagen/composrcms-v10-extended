@@ -172,13 +172,14 @@ if ($action221 === 'test') {
         set_option('translation_reader_requests', '0');
         set_option('google_translate_api_key', '');
     });
-    verify221(symbol221('Bonjour') === 'Bonjour (<span lang="en-x-mtfrom-fr">Welcome</span>)', 'exact legacy match');
+    $legacy = symbol221('Bonjour');
+    verify221(str_starts_with($legacy, 'Bonjour (<span lang="en-x-mtfrom-fr">Welcome</span> <a ') && str_contains($legacy, 'alt="Powered by Google Translate"'), 'exact legacy match');
     verify221(symbol221('bonjour') === 'bonjour', 'case sensitive');
     verify221(translate_text('Bonjour ',2,'FR','EN') === null, 'space sensitive');
     verify221(symbol221('Salut') === 'Salut', 'default disabled');
     set_option('translation_reader_requests','1');
     $html = symbol221('Salut');
-    verify221(str_contains($html, 'Send this text to Google') && str_contains($html, '24 hours'), 'review');
+    verify221(str_contains($html, 'Translate with Google') && str_contains($html, '24 hours'), 'review');
     verify221(preg_match('/name="csrf_token" value="([^"]+)"/', $html, $a)
         && preg_match('/name="translation_request" value="([^"]+)"/', $html, $b), 'native form');
     $_POST = ['csrf_token'=>$a[1],'translation_request'=>$b[1]];

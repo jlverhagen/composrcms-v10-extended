@@ -198,7 +198,8 @@ foreach ([0,1,2] as $mode) {
             choose('Hello',$mode,$from);
             $html = render('Hello',$mode,$from);
             ck(str_contains($html,'Bonjour') && !str_contains($html,'UNAVAILABLE'),'translated');
-            if ($mode !== 0) ck(str_contains($html, 'lang="fr'.($from === null ? '' : '-x-mtfrom-en').'"'), 'language');
+            ck(str_contains($html, 'lang="fr-x-mtfrom-'.($from === null ? 'und' : 'en').'"'), 'language');
+            ck(substr_count($html, 'alt="Powered by Google Translate"') === 1, 'one adjacent badge');
             $request = json_decode($GLOBALS['http'][0][1],true);
             ck($request['format'] === 'text' && $request['target'] === 'fr' && $request['q'] === 'Hello','request');
             ck(isset($request['source']) === ($from !== null),'source');
@@ -269,9 +270,7 @@ foreach ([0, 1, 2] as $mode) {
             $render = (new Hook_symbol_PROVIDE_WITH_TRANSLATION())->run(['Original', (string)$mode, 'EN']);
             ck(str_starts_with($render, 'Original') && str_contains($render, 'Café &lt;b&gt;Bonjour&lt;/b&gt;'), 'literal translation');
             ck(str_contains($render, $mode === 0 ? '&amp;amp; thé' : '&amp; thé'), 'context entities');
-            if ($mode === 1) {
-                ck(str_contains($render, 'href="https://translate.google.com/"') && str_contains($render, 'alt="Powered by Google Translate"'), 'named attribution');
-            }
+            ck(str_contains($render, 'href="https://translate.google.com/"') && str_contains($render, 'alt="Powered by Google Translate"'), 'named attribution');
             ck(count($GLOBALS['http']) === (int)!$hit, 'request count');
         });
     }
@@ -282,7 +281,8 @@ tc('cached result without provider metadata', function () {
     $GLOBALS['SITE_DB']->cached = 'Bonjour';
     $GLOBALS['scratch'] .= '/empty';
     try {
-        ck(translate_text('Hello', 2, 'EN', 'FR') === '<span lang="fr-x-mtfrom-en">Bonjour</span>', 'independent hit');
+        $inline = translate_text('Hello', 2, 'EN', 'FR');
+        ck(str_starts_with($inline, '<span lang="fr-x-mtfrom-en">Bonjour</span> <a ') && str_contains($inline, 'alt="Powered by Google Translate"'), 'independent hit');
         ck(!$GLOBALS['http'] && count($GLOBALS['SITE_DB']->calls) === 1, 'no metadata or insert');
     } finally {
         $GLOBALS['scratch'] = dirname($GLOBALS['scratch']);

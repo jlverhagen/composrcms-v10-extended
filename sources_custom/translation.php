@@ -100,30 +100,18 @@ function translation_lookup($text, $context, $from, $to, $interactive, &$prompt)
         ), false, true);
     }
 
-    $ret = '';
-    switch ($context) {
-        case TRANS_TEXT_CONTEXT_plain:
-            $ret = $text_result;
-            break;
-
-        case TRANS_TEXT_CONTEXT_html_block:
-        case TRANS_TEXT_CONTEXT_html_inline:
-            $tag = ($context == TRANS_TEXT_CONTEXT_html_block) ? 'div' : 'span';
-            // Only the CMS supplies markup. Treat legacy cache rows like fresh data.
-            $language = $_to . (($_from === null) ? '' : '-x-mtfrom-' . $_from);
-            $label = html_entity_decode($text_result, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-            $ret = '<' . $tag . ' lang="' . escape_html($language) . '">' . escape_html($label) . '</' . $tag . '>';
-            if ($context == TRANS_TEXT_CONTEXT_html_block) {
-                $ret .= '
-                <div>
-                    <a href="https://translate.google.com/" target="_blank" rel="noopener noreferrer" title="Powered by Google Translate ' . escape_html(do_lang('LINK_NEW_WINDOW')) . '"><img src="' . escape_html(find_theme_image('google_translate')) . '" alt="Powered by Google Translate" /></a>
-                </div>
-                ';
-            }
-            break;
+    // Direct plain-text consumers own their display and attribution.
+    if ($context === TRANS_TEXT_CONTEXT_plain && !$interactive) {
+        return $text_result;
     }
 
-    return $ret;
+    $block = ($context === TRANS_TEXT_CONTEXT_html_block);
+    $tag = $block ? 'div' : 'span';
+    $language = $_to . '-x-mtfrom-' . ($_from ?? 'und');
+    $label = ($context === TRANS_TEXT_CONTEXT_plain) ? $text_result : html_entity_decode($text_result, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $result = '<' . $tag . ' lang="' . escape_html($language) . '">' . escape_html($label) . '</' . $tag . '>';
+    $badge = '<a href="https://translate.google.com/" target="_blank" rel="noopener noreferrer" title="Powered by Google Translate ' . escape_html(do_lang('LINK_NEW_WINDOW')) . '"><img src="' . escape_html(find_theme_image('google_translate')) . '" alt="Powered by Google Translate" /></a>';
+    return $result . ($block ? '<div>' . $badge . '</div>' : ' ' . $badge);
 }
 
 /**

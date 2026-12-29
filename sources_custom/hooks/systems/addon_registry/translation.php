@@ -86,21 +86,21 @@ class Hook_addon_registry_translation
      */
     public function get_description()
     {
-        return 'Provides a simple API and Tempcode symbol for translating text, via Google Translate. The symbol is designed for assistive translations of user-supplied content, not for wholesale/transparent content translation.
+        return 'Provides a simple API and Tempcode symbol for translating text, powered by Google Translate ([url="Cloud Translation"]https://cloud.google.com/translate[/url]). The symbol is designed for assistive translations of user-supplied content, not for wholesale/transparent content translation.
 
-New requests require both a configured key and the separate Allow readers to request Google translations setting. This defaults to off. The reader must review and submit the individual text. Use only for approved content in uncached display pages outside other forms.
+New requests require both a configured key and the separate Allow readers to request translations with Google Translate setting. This defaults to off. The reader must review and submit the individual text. Use only for approved content in uncached display pages outside other forms.
 Admin Zone > Setup > Configuration > Site options > Internationalisation > Google translate API key
 
 To use the symbol just wrap it around text that needs translating in templates, e.g.:
 [code="Tempcode"]
 {$PROVIDE_WITH_TRANSLATION,{TEXT},{$TRANS_TEXT_CONTEXT_html_block},FR}
 [/code]
-This example translates French in [tt]{TEXT}[/tt] to the site\'s current language, within the context of a block of HTML. The original text is followed by the translated text, and as it is a block of HTML it also includes the "Powered by Google Translate" message.
+This example translates French in [tt]{TEXT}[/tt] to the site\'s current language, within the context of a block of HTML. The original text is followed by the translated text, and every symbol mode includes the "Powered by Google Translate" message.
 
 Here are the available translation modes:
 1) [tt]{$TRANS_TEXT_CONTEXT_plain}[/tt] -- translate plain text
 2) [tt]{$TRANS_TEXT_CONTEXT_html_block}[/tt] -- translate a block of HTML (with a credit message to Google)
-3) [tt]{$TRANS_TEXT_CONTEXT_html_inline}[/tt] -- translate inline HTML (without a credit message to Google)
+3) [tt]{$TRANS_TEXT_CONTEXT_html_inline}[/tt] -- translate inline HTML with attribution
 
 If you omit the source language then it will be autodetected.
 ';
