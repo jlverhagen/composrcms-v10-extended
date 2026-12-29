@@ -1,6 +1,6 @@
 # Core #220 — Transifex provider plan
 
-The synthetic CLI is implemented. Live integration remains a proposal. No live calls, tokens, account access, uploads, project
+The synthetic CLI is implemented. [Live integration is tracked separately in Core #365](https://github.com/jlverhagen/composrcms-v10-extended/issues/365). No live calls, tokens, account access, uploads, project
 changes, scheduled work or publication are authorized by this plan. The six
 legacy payloads stay excluded. Continue to use the offline tools independently.
 

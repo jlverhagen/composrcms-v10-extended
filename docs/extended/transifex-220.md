@@ -98,7 +98,7 @@ python3 docs/extended/probes/transifex-220-import.py /usr/bin/php /private/core
 The import probe uses a disposable fixture, the stock CMS language reader
 with filtering disabled and the stock 404 source. It interrupts a test copy
 before and after publication. Provider acceptance, external caches and richer markup remain open.
-See [provider planning](transifex-220-provider.md) for the opt-in transport design.
+See the [synthetic v3 workflow](transifex-220-provider.md) and [live integration follow-up #365](https://github.com/jlverhagen/composrcms-v10-extended/issues/365).
 
 ## Closed installation and cache maintenance
 
@@ -224,3 +224,29 @@ embedded labels. No dangling page body references were observed afterward.
 The browser checks cover rendered CMS pages and dashboard access. Imports,
 refreshes and rollback ran in the private operator CLI. No live provider,
 external cache, mobile browser or customized theme acceptance is implied.
+
+## Closure review for #220
+
+Recommend closure only for the offline developer workflow and simulated v3
+contract after merge and integrated verification. [Core #365](https://github.com/jlverhagen/composrcms-v10-extended/issues/365) carries
+the live transport, secret handling, approved provider checks and attribution
+review. No provider-backed compatibility or release readiness is claimed.
+
+| Original requirement | Reviewed outcome |
+| --- | --- |
+| Replace retired API and hardcoded ownership | Explicit project, resource, locale and CMS mappings. No legacy defaults, cached PHP objects or provider credentials in the new CLI. The archived integration stays excluded. |
+| Pagination and async exports | Synthetic requests exercise scoped lists, bounded retries, interruption and staging. An ambiguous submission stops. Recovery and duplicate prevention are local to one private batch. |
+| Preserve translations | Explicit per-file confirmation, new keys and missing pages only, private journals and conditional rollback. Rich markup and conflicts require human review. |
+| Generated artifacts | A separate confirmed operation builds a deterministic unsigned TAR from eligible new files. The registry is fixed code with validated paths. Distribution, upgrades and attribution approval remain separate. |
+| CMS behavior | The only change outside docs/extended is in sources/site.php. Nonfallback locales bypass the single-language compiled page cache. Multilingual page eviction includes titles across themes. No schema or storage-engine changes. |
+
+The final code at 2a19bf54 passed all 12 private suite runs (preview, import
+and synthetic v3 on PHP 8.2 through 8.5) with networking isolated. Installed
+and browser evidence above covers the earlier CMS changes. The synthetic
+adapter was exercised against fixture trees. No live transport was used.
+
+After merge compare the integrated tree to the reviewed candidate, run all
+three isolated probes on each supported PHP version and verify that the six
+legacy payloads remain excluded. Reassess installed evidence if executable
+files differ. Record the resulting revision and scope before closing #220.
+Keep the shared installation and release process separate from that decision.
