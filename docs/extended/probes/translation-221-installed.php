@@ -60,6 +60,74 @@ require_code('addons');
 require_code('addons2');
 require_code('database_action');
 require_code('config2');
+// The fixture has two reviewed source directories outside the web root.
+// Each operation runs in a new process to avoid reusing old registry code.
+if (in_array($action221, ['build-old','build-new','load-old','load-new','remove','seed-old','verify-new'], true)) {
+    require_code('abstract_file_manager');
+    require_code('tar');
+    require_code('files');
+    $which = str_ends_with($action221, '-old') ? 'old' : 'new';
+    $source = $home . '/' . $which;
+    $archive = $home . '/' . $which . '.tar';
+    $where = ['addon_name'=>'translation'];
+    $installed = static function () use ($db,$where) {
+        return $db->query_select_value_if_there('addons', 'addon_version', $where);
+    };
+    if (str_starts_with($action221,'build-')) {
+        verify221(!file_exists($archive) && !file_exists('exports/addons/translation.tar'), 'fresh output');
+        require $source . '/sources_custom/hooks/systems/addon_registry/translation.php';
+        $hook = new Hook_addon_registry_translation();
+        $files = $hook->get_file_list();
+        verify221(count($files) === ($which === 'old' ? 5 : 9), 'registry count');
+        $version = number_format($hook->get_version(), 2, '.', '');
+        create_addon('translation.tar',$files,'translation','','',$hook->get_author(),'',$version,
+            $hook->get_category(),'', $hook->get_licence(),$hook->get_description(),'exports/addons',null,$source);
+        verify221(rename('exports/addons/translation.tar',$archive), 'private archive');
+        $tar = tar_open($archive,'rb');
+        $members = array_column(tar_get_directory($tar),'path');
+        tar_close($tar);
+        $expected = array_merge($files,['addon.inf']);
+        sort($members);
+        sort($expected);
+        verify221($members === $expected, 'exact members');
+        file_put_contents($archive.'.sha256',hash_file('sha256',$archive));
+        echo "PASS $version archive ".count($members)." members\n";
+    } elseif (str_starts_with($action221,'load-')) {
+        verify221(realpath($archive) === $archive && hash_file('sha256',$archive) === file_get_contents($archive.'.sha256'), 'archive digest');
+        install_addon('translation.tar', null, true, true, $archive);
+        verify221(floatval($installed()) === ($which === 'old' ? 10.0 : 10.01), 'registered version');
+        $rows = $db->query_select('addons_files',['filename'],$where);
+        verify221(count($rows) === ($which === 'old' ? 5 : 9), 'registered inventory');
+        foreach ($rows as $row) {
+            $path = $row['filename'];
+            verify221(is_file($path) && hash_file('sha256',$path) === hash_file('sha256',$source.'/'.$path), 'payload '.$path);
+        }
+        echo "PASS installed $which with exact bytes\n";
+    } elseif ($action221 === 'seed-old') {
+        verify221(floatval($installed()) === 10.0 && !$db->table_exists('translation_recent',true), 'legacy install');
+        $db->query_insert('translation_cache', ['t_lang_from'=>'FR','t_lang_to'=>'EN','t_text'=>'Bonjour','t_context'=>2,'t_text_result'=>'Welcome']);
+        echo "PASS historical row\n";
+    } elseif ($action221 === 'remove') {
+        verify221(floatval($installed()) === 10.01, 'remove candidate only');
+        $paths = array_column($db->query_select('addons_files',['filename'],$where),'filename');
+        verify221(count($paths) === 9,'complete installation');
+        foreach ($paths as $path) {
+            verify221(hash_file('sha256',$path) === hash_file('sha256',$source.'/'.$path),'preserve edited files');
+        }
+        uninstall_addon('translation');
+        verify221($installed() === null && $db->query_select_value('translation_cache','COUNT(*)') === 1,'removal and history');
+        foreach ($paths as $path) {
+            verify221(!file_exists($path),'removed '.$path);
+        }
+        echo "PASS removed files with history intact\n";
+    } else {
+        verify221(floatval($installed()) === 10.01 && $db->table_exists('translation_recent',true)
+            && $db->table_exists('translation_budget',true) && $db->query_select_value('translation_cache','COUNT(*)') === 1
+            && get_option('translation_reader_requests') === '0', 'candidate state');
+        echo "PASS upgraded schema, history and opt-in default\n";
+    }
+    exit;
+}
 require_code('translation');
 require_code('tempcode_compiler');
 require_code('hooks/systems/addon_registry/translation');
