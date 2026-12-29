@@ -110,10 +110,15 @@ confirmed ID. It checks the private journal, installation roots, output or
 restored digest, and closed status. It expires the affected language .lcd
 and smart cache, or the corresponding root page entries, then uses the native
 block cache reset (including local persistent and guest page caches). This
-last step is site-wide. The helper refuses separate trees, active persistent
-cache providers. With multilingual storage, it expires only the selected
-locale for each theme’s cached title and body. The shared translation IDs
-stay mapped. The ordinary CMS timestamp and browser reload paths can rebuild
+last step is site-wide. The helper refuses separate trees and active
+persistent cache providers. With multilingual storage a page import affects
+the named root page. An INI change can affect any compiled page through an
+embedded language reference. The helper examines the page cache in batches
+of 100, including other zones and themes. For each affected entry it expires
+the selected locale while retaining shared title and body IDs when both
+remain backed by another locale. If either would become unowned, the entire
+derived cache entry is discarded for regeneration to prevent ID reuse.
+The ordinary CMS timestamp and browser reload paths can rebuild
 all theme rows for the page. They now expire the old title along with the
 body. Existing orphan records are never swept. Keep the copy closed
 after an interrupted refresh and repeat it before rendering in a new process.
@@ -181,3 +186,41 @@ row count after the fix. Pre-fix stale titles were left alone. A second
 unconverted copy passed import and rollback with alternating languages.
 These are installed CLI checks. Remote cache backends and concurrent web
 writers remain outside this maintenance workflow.
+
+## Authenticated browser acceptance, 2026-12-28
+
+Chrome through a loopback SSH forward, PHP 8.5, closed disposable CMS,
+multilingual MyISAM, default theme, synthetic privileged reviewer. The private
+router must serve Core's data/sheet.php and data/script.php alongside the
+normal page entry points and static assets. Omitting them caused a missing
+menu script and broken styling. The same tunnel rendered the menu correctly
+once the two endpoints were served.
+
+1. Use separate EN and ZZ tabs for trial220. Alternate keep_lang in one
+   tab and reload the other. Check the document title, heading, body,
+   bold, keyboard text, superscript, strike, subscript and highlight.
+2. Before warming caches create a second English fixture page at
+   pages/comcode/EN/label220.txt containing the following Comcode.
+
+   ```
+   [title]Fixture label[/title]
+   {!trial220:TRIAL220}
+   ```
+
+3. Visit label220 in both languages. Roll back both confirmed resources,
+   refresh both receipts and reload without clearing browser caches.
+   Expect Original220 in both locales. Reapply from a new private stage,
+   refresh, then expect Nuevo220 only in ZZ. Check that the authenticated
+   Admin Dashboard still loads. Repeat rollback with warm caches.
+4. For the installed CLI probe append label220 after the locale, for example
+   translated ZZ label220 or baseline EN label220. Require the separate
+   embedded label PASS line alongside the existing page assertion.
+
+The initial rollback left Nuevo220 in the second compiled page even though
+the standalone lookup returned Original220. After the refresh fix both pages
+passed rollback and reapplication. All four PHP runtimes passed 80 assertions
+in total across the translated, restored and reapplied runs, including 36
+embedded labels. No dangling page body references were observed afterward.
+The browser checks cover rendered CMS pages and dashboard access. Imports,
+refreshes and rollback ran in the private operator CLI. No live provider,
+external cache, mobile browser or customized theme acceptance is implied.
