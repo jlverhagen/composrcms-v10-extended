@@ -77,9 +77,8 @@ function parameters(string $value): array
     return $matches[1];
 }
 
-function preview(array $args, ?array &$record = null): array
+function validate_mapping(array $args): void
 {
-    check(count($args) === 10 && in_array($args[1], ['preview', 'preview-page'], true), 'Expected preview CORE STAGE ORG PROJECT RESOURCE LOCALE LANG FILE');
     [, , $core, $stage, $org, $project, $resource, $locale, $lang, $file] = $args;
     validate_roots($core, $stage);
     foreach ([$org, $project, $resource, $locale] as $slug) {
@@ -87,6 +86,13 @@ function preview(array $args, ?array &$record = null): array
     }
     check(preg_match('/^[A-Z]{2,3}(?:_[A-Z]{2})?$/D', $lang) === 1 && $lang !== 'EN', 'Invalid target');
     check(preg_match('/^[a-z][a-z0-9_]{0,79}$/D', $file) === 1 || ($args[1] === 'preview-page' && $file === '404'), 'Invalid file stem');
+}
+
+function preview(array $args, ?array &$record = null): array
+{
+    check(count($args) === 10 && in_array($args[1], ['preview', 'preview-page'], true), 'Expected preview CORE STAGE ORG PROJECT RESOURCE LOCALE LANG FILE');
+    [, , $core, $stage, $org, $project, $resource, $locale, $lang, $file] = $args;
+    validate_mapping($args);
     $hashes = [];
     if ($args[1] === 'preview-page') {
         return page_plan($args, $record);
@@ -129,6 +135,10 @@ function preview(array $args, ?array &$record = null): array
 }
 
 require_once __DIR__ . '/transifex-import.php';
+
+if (realpath($_SERVER['SCRIPT_FILENAME']) !== __FILE__) {
+    return;
+}
 
 set_error_handler(static function () {
     throw new \RuntimeException('Input unavailable');
