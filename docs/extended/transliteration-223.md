@@ -54,24 +54,74 @@ Run once per engine with the same arguments as above. It invokes the startup
 hook explicitly, overrides only request-local options and writes temporary
 moniker records. Never run it against an existing user site.
 
-## Provenance and remaining review
+## Historical notices
 
-The registry points to the Artistic licence of
-[Behat Transliterator](https://github.com/Behat/Transliterator).
-The vendored class instead identifies Doctrine 1.2.3 material and an
-LGPL notice, credits Konsta Vesterinen, Jonathan H. Wage and Henri Sivonen's
-UTF-8 work, and describes a port of Sean M. Burke's Text::Unidecode
-with a 0.04 reference. The CMS integration files carry CPAL headers.
-These are source notices, not a finding that one licence covers all files.
-The archived upstream project does not identify the exact imported snapshot.
-Retain all notices pending a file-level comparison of the class, validator
-and banks against historical sources. Do not infer redistribution terms
-from a modern upstream branch alone.
+See [component notices and source comparison](transliteration-223-notices.md).
+The registry now distinguishes the CPAL integration, Artistic package,
+LGPL class notice and Perl data terms. PHP 8.2–8.5 loaded all 179 listed
+paths. No changes to the class, tables of characters or startup behavior.
 
-The earlier [W15 evidence](php-w15-transliteration-2026-12-03.json)
-covers 44,636 stored non-ASCII entries and truncated UTF-8. This batch
-does not replace that exhaustive comparison. Before any mapping change,
-check cross-request resolution of active and deprecated paths, reuse of
-deprecated names by another resource, nested scopes, concurrent creation,
-manual choices and cross-engine edits with a reversible migration plan.
-Packaged install/removal and FPM/browser routing are also outstanding.
+## Cross-request migration review
+
+The private baseline at ee9ce616 exposed a problem in automatic typed
+moniker selection. An edit after an engine change can legitimately choose
+a different name. The deprecated name still routes to the original item.
+A second resource requesting that name found no active conflict, then
+deleted the old redirect during insertion. All eight baseline sequences
+resolved the old URL to the second resource.
+
+At 17743e38 automatic selection counts other owners' historical names as
+occupied in the same page, type and path scope. The original item may
+reactivate its own name. Automatic reactivation only deletes a matching
+row for that item. Explicitly supplied names and untyped Comcode page
+selection retain their existing policies. This Core change applies even
+when the addon is absent. It does not migrate records or repair old losses.
+
+| Private MyISAM sequence | Result across PHP 8.2–8.5 |
+| --- | --- |
+| Fallback to ICU and ICU to fallback | 8 sequences passed |
+| Fresh lookup before editing | Existing canonical name retained without writes |
+| Same title edited under other engine | New canonical saved and previous alias retained |
+| Old GET before and after competing title | 16 PHP CGI 301 responses to the expected new path |
+| POST to deprecated alias | Original ID resolved without a redirect |
+| Other item requests old stem | shchuka-2 or suka-2, original owner unchanged |
+| Return to first engine | Stored canonical retained until edit, original name reactivated and suffixed item preserved |
+
+### Reproduce on the private fixture only
+
+Use the installed probe setup above. Require the poll content hook,
+no existing poll monikers and unused IDs 9223001 and 9223002. The test
+uses synthetic URL rows without creating poll content. Run each step in
+a **fresh** process and keep the fixture private and offline. Set
+`MONIKER223_SOURCE` to the starting engine (fallback or intl) and
+`MONIKER223_STEP` to each action below. Pass the executing engine as the
+CLI argument. Keep the same database for the entire sequence.
+
+1. Run `seed` under the starting engine.
+2. Under the other engine run `read`, `edit`, `active`, `old`, `post`, `redirect`,
+   `reclaim`, `after`, then `redirect` again.
+3. Under the starting engine run `canonical` then `return`. Run `read`
+   and `clear` under the other engine. Check that the original row count
+   is restored. Repeat with the engines reversed.
+
+Only the two redirect steps use the local php-cgi executable with no
+network listener or REMOTE_ADDR. Set MONIKER223_ENGINE to the executing
+engine, REDIRECT_STATUS=1, SCRIPT_FILENAME to the absolute probe path,
+SCRIPT_NAME=/index.php, SERVER_PROTOCOL=HTTP/1.1 and REQUEST_METHOD=GET.
+Require Status 301 and a Location query of page=polls&type=view&id=suka
+for a switch to ICU 78.3, or id=shchuka for a switch to the fallback.
+The other steps must each report PASS. Stop on unexpected state and
+inspect the synthetic rows before reusing the fixture.
+
+### Deployment limits
+
+Keep the same engine across workers. Before an intentional change, save
+a consistent database and configuration backup, compare generated paths
+for representative titles and verify old links, manual paths and duplicate
+suffixes on a private restore. Reverting an engine alone does not undo
+saved edits. No automatic conversion, bulk regeneration or automatic
+rollback is supplied. The tests cover sequential requests in one flat
+route. They do not establish concurrent uniqueness, nested scope behavior,
+custom rewrite rules, manual conflicts, end-to-end HTTP rendering or
+InnoDB acceptance. The earlier [W15 report](php-w15-transliteration-2026-12-03.json)
+covers 44,636 non-ASCII entries. No exhaustive remapping was needed here.
