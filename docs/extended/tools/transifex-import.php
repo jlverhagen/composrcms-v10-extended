@@ -76,6 +76,47 @@ function merge_strings(?string $before, array $existing, array $add): string
     return $result;
 }
 
+// A narrow exception for the stock 404 page. No block is evaluated or
+// accepted from the translation independently of the checked English source.
+function compatible_page(string $file, string $source, string $value): bool
+{
+    if ($file !== '404') {
+        return compatible_text($source, $value, true);
+    }
+    $original = explode("\n", $source);
+    $translated = explode("\n", $value);
+    if (count($original) !== count($translated) || count($original) > 256) {
+        return false;
+    }
+    $fixed = [
+        '[block=",use_page_groupings=1" type="sitemap" quick_cache="1"]menu[/block]',
+        '[block]main_search[/block]',
+    ];
+    foreach ($original as $i => $line) {
+        if (in_array(rtrim($line, "\r"), $fixed, true)) {
+            if ($translated[$i] !== $line) {
+                return false;
+            }
+        } elseif (trim($line) === '') {
+            if ($translated[$i] !== $line) {
+                return false;
+            }
+        } else {
+            if (str_starts_with($line, '[title="2"]')) {
+                if (!str_starts_with($translated[$i], '[title="2"]')) {
+                    return false;
+                }
+                $line = '[title]' . substr($line, 11);
+                $translated[$i] = '[title]' . substr($translated[$i], 11);
+            }
+            if (!compatible_text($line, $translated[$i], true)) {
+                return false;
+            }
+        }
+    }
+    return trim($source) !== '';
+}
+
 function page_plan(array $args, ?array &$record): array
 {
     [, , $core, $stage, $org, $project, $resource, $locale, $lang, $file] = $args;
@@ -88,7 +129,7 @@ function page_plan(array $args, ?array &$record): array
     $target = "pages/comcode_custom/$lang/$file.txt";
     $before = read_input($core, $target, false, false, $hashes);
     $status = match (true) {
-        !compatible_text($source, $value, true) => 'markup_review',
+        !compatible_page($file, $source, $value) => 'markup_review',
         $value === ($before ?? $stock) => 'unchanged',
         $before !== null => 'custom_conflict',
         $stock !== null => 'stock_conflict',
@@ -192,7 +233,7 @@ function dispatch(array $args): array
     }
     $report = $record['report'];
     $target = $report['target'];
-    check(preg_match('~^(?:lang_custom/[A-Z]{2,3}(?:_[A-Z]{2})?/[a-z][a-z0-9_]{0,79}\.ini|pages/comcode_custom/[A-Z]{2,3}(?:_[A-Z]{2})?/[a-z][a-z0-9_]{0,79}\.txt)$~D', $target) === 1 &&
+    check(preg_match('~^(?:lang_custom/[A-Z]{2,3}(?:_[A-Z]{2})?/[a-z][a-z0-9_]{0,79}\.ini|pages/comcode_custom/[A-Z]{2,3}(?:_[A-Z]{2})?/(?:404|[a-z][a-z0-9_]{0,79})\.txt)$~D', $target) === 1 &&
         !str_contains($target, '/EN/') && $report['format'] === 2, 'Invalid destination');
     $path = "$core/$target";
     $mode = $record['mode'];

@@ -86,7 +86,7 @@ function preview(array $args, ?array &$record = null): array
         check(preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/D', $slug) === 1, 'Invalid provider identifier');
     }
     check(preg_match('/^[A-Z]{2,3}(?:_[A-Z]{2})?$/D', $lang) === 1 && $lang !== 'EN', 'Invalid target');
-    check(preg_match('/^[a-z][a-z0-9_]{0,79}$/D', $file) === 1, 'Invalid file stem');
+    check(preg_match('/^[a-z][a-z0-9_]{0,79}$/D', $file) === 1 || ($args[1] === 'preview-page' && $file === '404'), 'Invalid file stem');
     $hashes = [];
     if ($args[1] === 'preview-page') {
         return page_plan($args, $record);

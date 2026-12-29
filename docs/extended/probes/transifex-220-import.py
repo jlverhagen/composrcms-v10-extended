@@ -135,4 +135,19 @@ with tempfile.TemporaryDirectory() as tmp:
     page.write_bytes(good)
     run('rollback', core, stage, '--confirm', page_id)
     expect(not page.exists())
-    print('PASS', php, 'native INI, Comcode, confirmations, interruption, rollback')
+    stock = (Path(checkout) / 'pages/comcode/EN/404.txt').read_bytes()
+    put(core / 'pages/comcode/EN/404.txt', stock)
+    translated404 = stock.replace(b'404 Not Found', b'404 No encontrado').replace(b']Search[', b']Buscar[')
+    args[-1] = '404'
+    for bad in [translated404.replace(b'main_search', b'menu'),
+                translated404.replace(b'quick_cache="1"', b'quick_cache="0"'),
+                translated404.replace(b'[title="2"]', b'[title]')]:
+        put(text, bad)
+        expect('markup_review' in run('preview-page', *args)['groups'])
+    put(text, translated404)
+    token = run('preview-page', *args)['preview_id']
+    run('apply-page', *args, '--confirm', token)
+    expect(page.with_name('404.txt').read_bytes() == translated404)
+    run('rollback', core, stage, '--confirm', token)
+    expect(not page.with_name('404.txt').exists())
+    print('PASS', php, 'native INI, Comcode and stock 404, confirmations, interruption, rollback')
