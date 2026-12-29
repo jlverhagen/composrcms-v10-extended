@@ -25,8 +25,13 @@
  */
 function translate_text($text, $context = 0, $from = null, $to = null)
 {
-    if ($text == '') {
+    if ($text === '') {
         return '';
+    }
+
+    if (!is_string($text) || !in_array($context, array(TRANS_TEXT_CONTEXT_plain, TRANS_TEXT_CONTEXT_html_block, TRANS_TEXT_CONTEXT_html_inline), true)
+        || strlen($text) > 16384 || preg_match('//u', $text) !== 1 || trim($text) === '') {
+        return null;
     }
 
     if (get_option('google_translate_api_key') == '') {
@@ -37,7 +42,12 @@ function translate_text($text, $context = 0, $from = null, $to = null)
         $to = user_lang();
     }
 
-    if ($to === $from) {
+    foreach (array($to, $from) as $code) {
+        if ($code !== null && (!is_string($code) || !preg_match('/^[a-zA-Z]{2,3}(?:[-_][a-zA-Z]{2,4})?$/D', $code))) {
+            return null;
+        }
+    }
+    if ($to === null || $to === $from) {
         return null;
     }
 
@@ -65,7 +75,8 @@ function translate_text($text, $context = 0, $from = null, $to = null)
     );
     $text_result = $GLOBALS['SITE_DB']->query_select_value_if_there('translation_cache', 't_text_result', $cache_map);
 
-    if ($text_result === null) {
+    $fresh = ($text_result === null);
+    if ($fresh) {
         $url = 'https://translation.googleapis.com/language/translate/v2';
         $request = array(
             'q' => $text,
@@ -84,16 +95,19 @@ function translate_text($text, $context = 0, $from = null, $to = null)
         }
 
         $text_result = $result['data']['translations'][0]['translatedText'];
+    }
 
+    if (!is_string($text_result) || strlen($text_result) > 65536 || trim($text_result) === ''
+        || preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/u', $text_result) !== 0) {
+        return null;
+    }
+
+    if (trim($text) === trim($text_result)) {
+        return null;
+    }
+
+    if ($fresh) {
         $GLOBALS['SITE_DB']->query_insert('translation_cache', $cache_map + array('t_text_result' => $text_result));
-    }
-
-    if (!is_string($text_result)) {
-        return null;
-    }
-
-    if (trim($text) == trim($text_result)) {
-        return null;
     }
 
     $ret = '';
@@ -105,11 +119,14 @@ function translate_text($text, $context = 0, $from = null, $to = null)
         case TRANS_TEXT_CONTEXT_html_block:
         case TRANS_TEXT_CONTEXT_html_inline:
             $tag = ($context == TRANS_TEXT_CONTEXT_html_block) ? 'div' : 'span';
-            $ret = '<' . $tag . ' lang="' . $_to . '-x-mtfrom-' . $_from . '">' . $text_result . '</' . $tag . '>';
+            // Only the CMS supplies markup. Treat legacy cache rows like fresh data.
+            $language = $_to . (($_from === null) ? '' : '-x-mtfrom-' . $_from);
+            $label = html_entity_decode($text_result, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $ret = '<' . $tag . ' lang="' . escape_html($language) . '">' . escape_html($label) . '</' . $tag . '>';
             if ($context == TRANS_TEXT_CONTEXT_html_block) {
                 $ret .= '
                 <div>
-                    <a href="http://translate.google.com/" target="_blank" title="Powered by Google Translate ' . do_lang('LINK_NEW_WINDOW') . '"><img src="' . escape_html(find_theme_image('google_translate')) . '" alt="" /></a>
+                    <a href="https://translate.google.com/" target="_blank" rel="noopener noreferrer" title="Powered by Google Translate ' . escape_html(do_lang('LINK_NEW_WINDOW')) . '"><img src="' . escape_html(find_theme_image('google_translate')) . '" alt="Powered by Google Translate" /></a>
                 </div>
                 ';
             }

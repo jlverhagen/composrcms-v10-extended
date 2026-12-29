@@ -30,9 +30,50 @@ foreach(array(null,false,array('bad'),42,'null','false','[]','bad-json')as$i=>$b
 tc('invalid JSON request stops transport',function(){reset_fixture();ck(_google_translate_api_request('https://fixture.invalid/translate',array('q'=>"\xFF"))===null&&$GLOBALS['http']===array(),'encoding failure before HTTP');});
 foreach(array(array(''),array('Hello',0,'EN','EN'),array('ASCII English',0,null,'EN'),array('Hello',0,'XX','FR'),array('Hello',0,'EN','XX'))as$i=>$args){tc('early fallback '.$i,function()use($args){reset_fixture();$v=translate_text(...$args);ck($v===''||$v===null,'early return');ck($GLOBALS['http']===array(),'no translation request');});}
 tc('missing API key',function(){reset_fixture();$GLOBALS['key']='';ck(translate_text('Hello',0,'EN','FR')===null&&$GLOBALS['http']===array(),'unconfigured no request');});
-foreach(array(0,1,2,99)as$context){foreach(array('EN',null)as$from){tc('successful context '.$context.' '.json_encode($from),function()use($context,$from){reset_fixture();$v=translate_text('Hello',$context,$from,'FR');ck(is_string($v),'translated string');if($context===0){ck($v==='Bonjour','plain result');}elseif($context===1){ck(strpos($v,'<div lang="fr-x-mtfrom-')===0&&strpos($v,'google_translate.svg')!==false,'block/attribution');}elseif($context===2){ck(strpos($v,'<span lang="fr-x-mtfrom-')===0,'inline result');}else{ck($v==='','existing unknown context contract preserved');}$h=$GLOBALS['http'][0];$request=json_decode($h[5][0],true);ck($h[17]==='POST'&&$h[18]==='application/json'&&$request['format']===($context===0?'text':'html'),'captured request contract');ck(count($GLOBALS['SITE_DB']->calls)===2,'lookup/insert captured');});}}
+foreach(array(0,1,2)as$context){foreach(array('EN',null)as$from){tc('successful context '.$context.' '.json_encode($from),function()use($context,$from){reset_fixture();$v=translate_text('Hello',$context,$from,'FR');ck(is_string($v),'translated string');if($context===0){ck($v==='Bonjour','plain result');}elseif($context===1){ck(strpos($v,'<div lang="fr'.($from===null?'':'-x-mtfrom-en').'">')===0&&strpos($v,'google_translate.svg')!==false,'block/attribution');}elseif($context===2){ck(strpos($v,'<span lang="fr'.($from===null?'':'-x-mtfrom-en').'">')===0,'inline result');}$h=$GLOBALS['http'][0];$request=json_decode($h[5][0],true);ck($h[17]==='POST'&&$h[18]==='application/json'&&$request['format']===($context===0?'text':'html'),'captured request contract');ck(count($GLOBALS['SITE_DB']->calls)===2,'lookup/insert captured');});}}
 foreach(array(null,array('bad'),42,false,(object)array('bad'=>true),' Hello ','Bonjour')as$i=>$cached){tc('cached translated value '.$i,function()use($cached){reset_fixture();$GLOBALS['SITE_DB']->cached=$cached;$v=translate_text('Hello',0,'EN','FR');if($cached===null||$cached==='Bonjour'){ck($v==='Bonjour','cache miss/string hit');}else{ck($v===null,'invalid/equal cached value fallback');}if($cached!==null){ck($GLOBALS['http']===array(),'cached values avoid provider');}});}
 foreach(array(array('bad'),42,false)as$i=>$value){tc('invalid translatedText '.$i,function()use($value){reset_fixture();$GLOBALS['reply']=json_encode(array('data'=>array('translations'=>array(array('translatedText'=>$value)))));ck(translate_text('Hello',0,'EN','FR')===null,'typed translation fallback');ck(count($GLOBALS['SITE_DB']->calls)===1,'invalid provider text not inserted');});}
 foreach(array(0,1,2)as$context){tc('symbol context '.$context,function()use($context){reset_fixture();$v=(new Hook_symbol_PROVIDE_WITH_TRANSLATION())->run(array('Hello',(string)$context,'EN'));ck(strpos($v,'Hello')===0&&strpos($v,'Bonjour')!==false,'original and translation');if($context===1){ck(strpos($v,'box__translation')!==false,'block wrapper');}});}
 tc('symbol missing configuration',function(){reset_fixture();$GLOBALS['key']='';ck((new Hook_symbol_PROVIDE_WITH_TRANSLATION())->run(array('Original'))==='Original','keep original on provider fallback');});
-echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual addon source/startup/symbol/registry plus token-extracted Core cache body with named callback dispatch. Native PHP JSON/serialize/strings and owned disposable cache files only. HTTP/API key/DB/schema/UI/language services captured. No paid/provider/real credentials/user content/SQL/install/uninstall/bootstrap/actual Tempcode/FPM/browser/privacy/HTML/security acceptance; existing ASCII skip, unknown context and HTML/cache policies preserved #221.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
+
+foreach ([99, -1, 'bad', '1.5', '1e0'] as $mode) {
+    tc('refuse invalid context '.$mode, function () use ($mode) {
+        reset_fixture();
+        ck(translate_text('Hello', $mode, 'EN', 'FR') === null, 'invalid direct context');
+        ck((new Hook_symbol_PROVIDE_WITH_TRANSLATION())->run(['Hello', $mode, 'EN']) === 'Hello', 'original only');
+        ck(!$GLOBALS['http'] && !$GLOBALS['SITE_DB']->calls, 'no side effects');
+    });
+}
+foreach ([0, 1, 2] as $mode) {
+    foreach ([false, true] as $hit) {
+        tc('text output '.$mode.' '.(int)$hit, function () use ($mode, $hit) {
+            reset_fixture();
+            $value = 'Café <b>Bonjour</b> &amp; thé';
+            if ($hit) {
+                $GLOBALS['SITE_DB']->cached = $value;
+            } else {
+                $GLOBALS['reply'] = json_encode(['data'=>['translations'=>[['translatedText'=>$value]]]]);
+            }
+            $render = (new Hook_symbol_PROVIDE_WITH_TRANSLATION())->run(['Original', (string)$mode, 'EN']);
+            ck(str_starts_with($render, 'Original') && str_contains($render, 'Café &lt;b&gt;Bonjour&lt;/b&gt;'), 'literal translation');
+            ck(str_contains($render, $mode === 0 ? '&amp;amp; thé' : '&amp; thé'), 'context entities');
+            if ($mode === 1) {
+                ck(str_contains($render, 'href="https://translate.google.com/"') && str_contains($render, 'alt="Powered by Google Translate"'), 'named attribution');
+            }
+            ck(count($GLOBALS['http']) === (int)!$hit, 'request count');
+        });
+    }
+}
+tc('resource and language validation', function () {
+    reset_fixture();
+    foreach ([str_repeat('x', 16385), "\xff", "  "] as $value) {
+        ck(translate_text($value, 0, 'EN', 'FR') === null, 'invalid text');
+    }
+    ck(translate_text('Hello', 1, 'bad id', 'FR') === null && !$GLOBALS['http'] && !$GLOBALS['SITE_DB']->calls, 'before lookup');
+    foreach ([' ', "a\0b", str_repeat('x', 65537)] as $value) {
+        $GLOBALS['reply'] = json_encode(['data'=>['translations'=>[['translatedText'=>$value]]]]);
+        ck(translate_text('Hello', 2, 'EN', 'FR') === null, 'refuse invalid output');
+    }
+    ck(count($GLOBALS['SITE_DB']->calls) === 3, 'no invalid insert');
+});
+echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual addon source/startup/symbol/registry plus token-extracted Core cache body with named callback dispatch. Native PHP JSON/serialize/strings and owned disposable cache files only. HTTP/API key/DB/schema/UI/language services captured. No paid/provider/real credentials/user content/SQL/install/uninstall/bootstrap/actual Tempcode/FPM/browser/privacy/HTML/security acceptance; synthetic translation output and limits #221.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);

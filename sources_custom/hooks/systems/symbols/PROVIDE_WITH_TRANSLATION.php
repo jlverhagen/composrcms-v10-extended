@@ -34,11 +34,11 @@ class Hook_symbol_PROVIDE_WITH_TRANSLATION
             return $text; // Somehow startup hook didn't run
         }
 
-        if ((isset($param[1])) && (is_numeric($param[1]))) {
-            $context = intval($param[1]);
-        } else {
-            $context = TRANS_TEXT_CONTEXT_html_block;
+        $context = $param[1] ?? TRANS_TEXT_CONTEXT_html_block;
+        if (!in_array($context, array(0, 1, 2, '0', '1', '2'), true)) {
+            return $text;
         }
+        $context = (int)$context;
 
         $from = empty($param[2]) ? null : $param[2];
 
@@ -50,7 +50,7 @@ class Hook_symbol_PROVIDE_WITH_TRANSLATION
 
         switch ($context) {
             case TRANS_TEXT_CONTEXT_plain:
-                $text .= ' (' . $text_translated . ')';
+                $text .= ' (' . escape_html($text_translated) . ')';
                 break;
 
             case TRANS_TEXT_CONTEXT_html_block:
