@@ -16,7 +16,7 @@ and #365 have separate lifecycles.
   back to the original. Local limits are 16 KiB input and 64 KiB translation
   in bytes. These are application checks, not transport or billing limits.
 - With the existing configured key, a cache hit uses the local result without
-  consulting provider metadata. The existing schema and rows are unchanged.
+  consulting provider metadata. The original table and its rows are preserved.
 
 ## Administrator and reader consent
 
@@ -55,14 +55,78 @@ Metadata and translation each use a fixed HTTPS destination, a header for
 the key, no redirects or automatic retries, a three-second connect timeout,
 an eight-second overall timeout and a 256 KiB response cap.
 
-## Remaining work before approval
+## Cache and provider limits in 10.01
 
-Review quotas, metadata failure caching, exact cache matching, access,
-retention, uninstall behavior and attribution. The existing translation
-table stores the original input and response and has no automatic expiry.
-The separate Core language editor keeps its own behavior. Repeat packaged
-installation, Tempcode, administrator settings, browser and cache checks on
-closed disposable sites. No live service or billing acceptance is implied.
+Apply the addon database upgrade before enabling requests. The native
+installer adds translation_recent and translation_budget without changing
+storage engines. It can resume after table creation. A missing new table
+disables new requests. A missing budget row, malformed counters or repeated
+write contention stops provider calls. Never reset the budget to retry a
+failed request.
+
+- Historical translation_cache rows retain their originals and translations.
+  They have no trustworthy creation dates. Only a unique, byte-exact match
+  for source, language pair and context can be displayed. No automated
+  deletion or backfill of these records occurs.
+- New results have a unique keyed digest of the exact input, languages,
+  format and cache version. The translation itself is stored in clear text
+  and can contain parts of the original. Use this only for approved content.
+  Entries stop serving after 24 hours. Lookup removes expired matches and
+  the expiry hook removes up to 250 expired entries per cron invocation.
+  Physical deletion can lag when scheduling is paused or the addon is removed.
+- **Recent reader translations** clears the new result cache only. It
+  preserves historical rows, replay claims and request counters. Existing
+  site or page caches need their normal separate maintenance. Clear recent
+  results before removal if required. Core calls uninstall during soft
+  reinstall, so this hook leaves all three tables intact. A full removal
+  and reinstall through a distributed archive still needs verification.
+- The provider language list uses the Core file cache for 24 hours. A
+  failed request cached as null has a one-minute lifetime. A new reader
+  action is still required. No automatic retry runs in the background.
+
+The following conservative local defaults apply to this addon only. Every
+outbound attempt reserves one call, including a metadata lookup or a failure.
+A translation also reserves the UTF-8 byte length of the approved text.
+A conditional update on one revisioned row serializes successful reservations.
+The next minute with traffic replaces the previous minute's keyed reader
+identifiers. Guest sessions are separate. Site-wide counters cover everyone.
+
+| Fixed UTC window | Limit |
+| --- | ---: |
+| Reader or guest session per minute | 5 calls |
+| Site per minute | 30 calls |
+| Site per day | 500 calls |
+| Site per day | 262,144 source bytes |
+
+Windows reset at clock boundaries. These limits cannot guarantee a bill
+amount, govern other clients or manage the separate Core language editor.
+Keep external provider quotas in place. Cache hits use no allowance.
+
+## Installed acceptance
+
+Private checkout 73ff9039 used a fresh copy of a stopped, synthetic MyISAM
+fixture. Native soft installation, simulated 10.00 schema upgrade and
+repeat installation succeeded on PHP 8.2. The CMS registered nine files.
+PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14 each passed 69 isolated cases
+(474 assertions), plus actual CMS startup, Tempcode form and approval,
+cache reuse, expiry, cleanup and soft reinstall checks. Eight concurrent
+PHP 8.5 processes competed for one remaining daily reservation. One
+succeeded and seven stopped. No endpoint was contacted.
+
+The installed CLI probe requires a dedicated closed translation221 database
+under /var/tmp/lifecycle221.XXXXXX/db with a private db.sock and a matching
+core subdirectory. Use a network namespace with only loopback and run as
+the disposable owner. Disable mail, curl_init, curl_exec, curl_getinfo and
+curl_setopt_array, set sendmail_path to /bin/false, disable allow_url_fopen
+and point mysqli.default_socket at the fixture. The probe replaces only
+these disabled cURL functions with local synthetic responses. It modifies
+the fixture schema, settings and counters. Never run on a real installation.
+
+Run install, legacy and upgrade once on a fresh fixture. For each runtime
+run reset-budget, test, cleanup and reinstall in separate processes, checking
+for PASS output. For concurrency run prime once and start eight reserve
+processes together away from UTC midnight. No CMS scheduler is needed.
+Browser, packaged upgrade, attribution and live service checks remain open.
 
 Run the isolated probe with the PHP tokenizer enabled, an absolute checkout
 and a fresh private scratch directory. Use synthetic data without networking.
