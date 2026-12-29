@@ -11,8 +11,8 @@ function translation_refresh(string $stage, string $id): void
     if (get_option('site_closed') !== '1' || $core !== get_custom_file_base() ||
         realpath($core) !== $core || realpath($stage) !== $stage || !is_dir($stage) ||
         (fileperms($stage) & 0777) !== 0700 || !preg_match('/^[0-9a-f]{64}$/D', $id) ||
-        multi_lang_content() || $GLOBALS['PERSISTENT_CACHE'] !== null) {
-        throw new RuntimeException('Requires a closed, single-tree site with local caches and single-language storage');
+        $GLOBALS['PERSISTENT_CACHE'] !== null) {
+        throw new RuntimeException('Requires a closed, single-tree site with local caches');
     }
     $lock = fopen($core, 'r');
     $stageLock = fopen($stage, 'r');
@@ -52,7 +52,25 @@ function translation_refresh(string $stage, string $id): void
             Self_learning_cache::erase_smart_cache();
         }
     } else {
-        $GLOBALS['SITE_DB']->query_delete('cached_comcode_pages', ['the_zone' => '', 'the_page' => $m[3]]);
+        $db = $GLOBALS['SITE_DB'];
+        $where = ['the_zone' => '', 'the_page' => $m[3]];
+        if (multi_lang_content()) {
+            // One pair of translation IDs per theme is shared by all locales.
+            // Retain the page mapping and every other locale. A missing body
+            // makes load_comcode_page recompile both fields from the file.
+            $rows = $db->query_select('cached_comcode_pages', ['string_index', 'cc_page_title'], $where, '', null, null, false, []);
+            foreach ($rows as $row) {
+                foreach (['string_index', 'cc_page_title'] as $column) {
+                    $key = $row[$column];
+                    if ($key !== null && $key > 0) {
+                        $db->query_delete('translate', ['id' => $key, 'language' => $m[2]]);
+                        unset($db->text_lookup_cache[$key], $db->text_lookup_original_cache[$key]);
+                    }
+                }
+            }
+        } else {
+            $db->query_delete('cached_comcode_pages', $where);
+        }
         $GLOBALS['COMCODE_PAGE_RUNTIME_CACHE'] = [];
     }
     require_code('caches3');
