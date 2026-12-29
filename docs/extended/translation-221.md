@@ -140,8 +140,37 @@ The four PHP 8.2 through 8.5 cycles passed, including exact installed file
 comparisons, synthetic translation, expiry, cleanup and reinstallation.
 A separate PHP 8.5 removal after enabling requests restored the off default
 on reinstall and preserved budget revision 1. These checks used local TARs
-and CMS installation functions. Browser, distribution packaging, attribution
-and live service checks remain open.
+and CMS installation functions. Distribution packaging, provider attribution
+requirements and live service checks remain open.
+
+## Private browser acceptance (2026-12-28)
+
+Chrome through a loopback forward, PHP 8.5 and the closed MyISAM fixture
+above, with a synthetic administrator acting as the reader. An uncached
+minimodule loaded tempcode_compiler and rendered Salut from FR into en in
+inline and block modes. No live provider, ordinary member or guest translation
+was tested. The guest saw the closed-site notice.
+
+- The disabled option showed only the original. Saving the Admin Zone
+  option exposed the review, including text, target and 24-hour reuse.
+  Opening it left the budget revision at 1 with no recent rows.
+- Native confirmation displayed Salut (Hi221) with en-x-mtfrom-fr.
+  Revision advanced to 2 with one row. A fresh GET reused that result.
+- Turning requests off before submitting a pending block review left
+  revision 2 and one row. Re-enabling and confirming a fresh review produced
+  revision 3 and two rows. The block rendered the language marker and a
+  locally loaded 176 by 16 image labelled Powered by Google Translate.
+- Switching off retained cached display. Two calls to the native cleanup
+  hook via CLI cleared both recent rows, leaving revision 3 and the one
+  historical row. A fresh GET showed only Salut. Requests ended off.
+
+The translation-only cURL double initially conflicted with unrelated
+sidebar and dashboard downloads during rendering after sign-in. For this
+fixture only, make http_download_file load files2 and files then return
+null to model offline downloads. Keep the translation transport synthetic.
+The dashboard rendered with an expected self-connectivity warning. The
+temporary helper change was restored after shutdown. No addon changes
+were needed for the test harness.
 
 Run the isolated probe with the PHP tokenizer enabled, an absolute checkout
 and a fresh private scratch directory. Use synthetic data without networking.
