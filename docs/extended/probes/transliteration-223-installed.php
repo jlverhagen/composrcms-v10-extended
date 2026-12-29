@@ -109,6 +109,93 @@ if ($step223 !== '') {
     echo 'PASS ' . $step223 . PHP_EOL;
     exit;
 }
+$case = getenv('MONIKER223_CASE') ?: '';
+if ($case === 'race' || $case === 'check' || $case === 'cleanup') {
+    $scope = ['m_resource_page'=>'race223','m_resource_type'=>'view'];
+    $all = static function () use ($db,$scope) {
+        return $db->query_select('url_id_monikers', ['*'], $scope);
+    };
+    if ($case === 'race') {
+        $worker = getenv('MONIKER223_WORKER');
+        $gate = $home . '/race223-' . getenv('MONIKER223_BATCH');
+        verify223(preg_match('/^[1-8]$/D', $worker) && preg_match('/^[a-f0-9]{12}$/D', getenv('MONIKER223_BATCH'))
+            && is_dir($gate) && !$all(), 'fresh gate and namespace required');
+        $title = 'Café';
+        _generate_moniker($title);
+        file_put_contents($gate . '/' . $worker, 'ready');
+        $until = microtime(true) + 20;
+        while (!file_exists($gate . '/go')) {
+            verify223(microtime(true) < $until, 'gate timeout');
+            usleep(1000);
+        }
+        $result = suggest_new_idmoniker_for('race223','view',$worker,'site',$title,true);
+        echo 'PASS worker ' . $worker . ' ' . $result . PHP_EOL;
+        exit;
+    }
+    $records = $all();
+    foreach ($records as $r) {
+        verify223(preg_match('/^[1-8]$/D', $r['m_resource_id']) && preg_match('/^cafe(-[0-9]+)?$/D', $r['m_moniker']), 'unexpected owner');
+    }
+    if ($case === 'cleanup') {
+        foreach ($records as $r) {
+            $db->query_delete('url_id_monikers', $scope + ['id'=>$r['id']]);
+        }
+        verify223(!$all(), 'cleanup');
+    } else {
+        $names = array_column($records, 'm_moniker');
+        echo count($names) . ' rows, ' . count(array_unique($names)) . ' unique' . PHP_EOL;
+        verify223(count($records) === 8 && count(array_unique($names)) === 8
+            && count(array_unique(array_column($records,'m_resource_id'))) === 8, 'lost or duplicate registration');
+    }
+    echo 'PASS ' . $case . PHP_EOL;
+    exit;
+}
+if ($case === 'nested') {
+    $scope = ['m_resource_page'=>'galleries','m_resource_type'=>'browse'];
+    $all = static function () use ($db,$scope) {
+        return $db->query_select('url_id_monikers', ['*'], $scope);
+    };
+    verify223(!$all(), 'empty gallery namespace required');
+    load_moniker_hooks();
+    $pattern = '_SEARCH:galleries:browse:_WILD';
+    verify223($GLOBALS['CONTENT_OBS'][$pattern]['parent_category_field'] === 'parent_id', 'gallery hook');
+    $GLOBALS['CONTENT_OBS'][$pattern]['table'] = 'gallery_fixture223';
+    $table = get_table_prefix() . 'gallery_fixture223';
+    $db->query("CREATE TEMPORARY TABLE " . $table . " (name VARCHAR(30), parent_id VARCHAR(30), fullname VARCHAR(30))");
+    $parents = ['a'=>'root','b'=>'root','aa'=>'a','bb'=>'b','x'=>'aa','y'=>'bb','z'=>'aa','w'=>'aa'];
+    foreach ($parents as $name=>$parent) {
+        $db->query("INSERT INTO " . $table . " VALUES ('" . $name . "','" . $parent . "','Fixture')");
+    }
+    $make = static function ($id,$title,$expected,$new=true) {
+        $got = suggest_new_idmoniker_for('galleries','browse',$id,'site',$title,$new);
+        echo $id . ' ' . $got . PHP_EOL;
+        verify223($got === $expected, 'expected ' . $expected);
+    };
+    try {
+        $make('a','North','north');
+        $make('b','South','south');
+        $make('aa','Park','north/park');
+        $make('bb','Park','south/park');
+        $make('x','Café','north/park/cafe');
+        $make('y','Cafe','south/park/cafe');
+        $make('z','Cafe','north/park/cafe-2');
+        $make('x','Tea','north/park/tea',false);
+        $make('w','Cafe','north/park/cafe-3');
+        $db->query("UPDATE " . $table . " SET parent_id='aa' WHERE name='y'");
+        $make('y','Cafe','north/park/cafe-4',false);
+        verify223(find_id_via_url_moniker('gallery','north/park/cafe') === 'x'
+            && find_id_via_url_moniker('gallery','south/park/cafe') === 'y', 'nested alias ownership');
+    } finally {
+        foreach ($all() as $row) {
+            if (isset($parents[$row['m_resource_id']])) {
+                $db->query_delete('url_id_monikers', $scope + ['id'=>$row['id']]);
+            }
+        }
+    }
+    verify223(!$all(), 'nested cleanup');
+    echo "PASS nested\n";
+    exit;
+}
 $page = 'probe223_' . bin2hex(random_bytes(6));
 $where = ['m_resource_page'=>$page];
 $count = static function ($extra = []) use ($db, $where) {
