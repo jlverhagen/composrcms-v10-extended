@@ -17,7 +17,7 @@ function structure(string $text, bool $page): ?array
         preg_match('~[<>\\\\]|\p{Cf}|&(?:#|[a-zA-Z0-9]+;)|://|www\.|^(?:\s*[-*#] |\s*={2,})~imu', $text) !== 0) {
         return null;
     }
-    $pieces = preg_split('~(\[/?(?:b|i|u|title)\])~', $text, -1, PREG_SPLIT_DELIM_CAPTURE);
+    $pieces = preg_split('~(\[/?(?:b|i|u|s|tt|sub|sup|highlight|title)\])~', $text, -1, PREG_SPLIT_DELIM_CAPTURE);
     if ($pieces === false || count($pieces) > 1025) {
         return null;
     }
