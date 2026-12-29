@@ -1,0 +1,33 @@
+Transliteration 10.01 - source and distribution notices
+=======================================================
+
+Composr integration
+The registry and startup wrapper retain their CPAL 1.0 headers. See
+CPAL-1.0.txt including its attribution exhibits. Extended changed the
+registry notices and package manifest on 2026-12-28. Source and changes:
+https://github.com/jlverhagen/composrcms-v10-extended/issues/223
+
+Adapted PHP source
+This is a modified distribution. The PHP class keeps its LGPL notice
+and credits to Konsta Vesterinen, Jonathan H. Wage and Henri Sivonen.
+It references Doctrine 1.2.3. That release includes LGPL 2.1, supplied
+here as LGPL-2.1.txt. The class header does not specify a version.
+https://github.com/doctrine/doctrine1/tree/1.2.3
+The class differs from Behat in name, entry points and byte handling.
+Extended corrected incomplete UTF-8 validation on 2026-12-03.
+Full modified PHP source and mapping banks accompany these notices.
+
+Mapping data
+Behat Transliterator v1.2.0 and v1.3.0 contain the same 175 banks
+as this package. Behat supplies the Artistic License (ARTISTIC.txt).
+https://github.com/Behat/Transliterator/tree/v1.2.0
+Its bank update 8732e22 identifies Text::Unidecode 1.27.
+Copyright (c) 2001, 2014, 2015 Sean M. Burke.
+The upstream distribution covers the module, documentation and data
+under the same terms as Perl itself. The module identifies the Perl
+Artistic License. The data includes contributions and material based
+on Unicode Consortium data. No endorsement is implied.
+https://cpan.metacpan.org/authors/id/S/SB/SBURKE/Text-Unidecode-1.27.tar.gz
+The code and data are supplied without warranty, including implied
+warranties of merchantability or fitness for a particular purpose.
+These component notices do not replace the original licence terms.

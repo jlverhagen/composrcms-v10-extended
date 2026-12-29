@@ -1,6 +1,9 @@
 <?php
 
 /**
+ * Composr adaptation of Behat's class. Extended changed the incomplete
+ * UTF-8 check on 2026-12-03. See NOTICE.txt for component credits.
+ *
  * This is the part taken from Doctrine 1.2.3
  * Doctrine inflector has static methods for inflecting text.
  *

@@ -36,7 +36,7 @@ class Hook_addon_registry_transliteration
      */
     public function get_version()
     {
-        return cms_version_number();
+        return 10.01;
     }
 
     /**
@@ -66,7 +66,7 @@ class Hook_addon_registry_transliteration
      */
     public function get_copyright_attribution()
     {
-        return array('Konsta Vesterinen', 'Jonathan H. Wage', 'Other unknown developers');
+        return array('Konsta Vesterinen', 'Jonathan H. Wage', 'Henri Sivonen', 'Sean M. Burke', 'Behat contributors', 'Other unknown developers');
     }
 
     /**
@@ -76,7 +76,7 @@ class Hook_addon_registry_transliteration
      */
     public function get_licence()
     {
-        return 'Artistic License (https://github.com/Behat/Transliterator/blob/master/LICENSE)';
+        return 'CMS integration: CPAL 1.0. Behat package: Artistic 1.0. Class header: LGPL. Text::Unidecode data: same terms as Perl.';
     }
 
     /**
@@ -86,7 +86,9 @@ class Hook_addon_registry_transliteration
      */
     public function get_description()
     {
-        return 'This provides transliteration support to those without the PHP [tt]intl[/tt] extension. This is used for URL moniker generation.';
+        return 'Provides a legacy UTF-8 transliteration fallback for URL monikers when PHP [tt]intl[/tt] is unavailable. The fallback ignores ICU rules. Changing engines can change URLs on the next content edit. Back up monikers and check existing links and collisions before switching.
+
+The adapted class retains the LGPL notice and Doctrine and UTF-8 credits. The [url="Behat package"]https://github.com/Behat/Transliterator/tree/826ce7e9c2a6664c0d1f381cbb38b1fb80a7ee2c[/url] has an Artistic licence. Its matching banks derive from Text::Unidecode 1.27, copyright 2001, 2014, 2015 Sean M. Burke, distributed under the same terms as Perl itself.';
     }
 
     /**
@@ -134,6 +136,10 @@ class Hook_addon_registry_transliteration
             'sources_custom/hooks/systems/addon_registry/transliteration.php',
             'sources_custom/transliteration.php',
             'sources_custom/hooks/systems/startup/transliteration.php',
+            'sources_custom/Transliterator/NOTICE.txt',
+            'sources_custom/Transliterator/ARTISTIC.txt',
+            'sources_custom/Transliterator/LGPL-2.1.txt',
+            'sources_custom/Transliterator/CPAL-1.0.txt',
             'sources_custom/Transliterator/Transliterator.php',
             'sources_custom/Transliterator/data/x00.php',
             'sources_custom/Transliterator/data/x01.php',
