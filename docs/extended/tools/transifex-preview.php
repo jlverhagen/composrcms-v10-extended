@@ -92,7 +92,7 @@ function preview(array $args): array
     foreach ($keys as $key => $_) {
         $value = $incoming[$key] ?? null;
         $status = match (true) {
-            $file === 'global' && in_array($key, ['charset', 'dir', 'en_left', 'en_right'], true) => 'reserved',
+            $file === 'global' && preg_match('/^[a-z]/', (string)$key) === 1 => 'reserved',
             $value === null => isset($local[$key]) ? 'preserve' : 'missing',
             trim($value) === '' => 'blank',
             parameters($value) !== parameters($source[$key]) => 'parameter_review',

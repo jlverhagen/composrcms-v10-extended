@@ -76,11 +76,17 @@ with tempfile.TemporaryDirectory() as temp:
     local.parent.symlink_to(core / 'lang/ES')
     run(args)
     if len(sys.argv) == 3:
-        for stem in ['points', 'galleries', 'global']:
-            checkout = Path(sys.argv[2]).resolve()
+        checkout = Path(sys.argv[2]).resolve()
+        files = sorted((checkout / 'lang/EN').glob('*.ini'))
+        if not files:
+            raise RuntimeError('No stock files')
+        for path in files:
+            stem = path.stem
             lines = (checkout / 'lang/EN' / (stem + '.ini')).read_bytes().splitlines()
             key = next(row.split(b'=', 1)[0] for row in lines[lines.index(b'[strings]')+1:]
                        if b'=' in row and not row.startswith(b'#'))
             put(staged, b'[strings]\n' + key + b'=synthetic\n')
-            run(['preview', checkout, *args[2:-1], stem], True)
-    print('PASS', sys.argv[1], 'offline preview', 'stock' if len(sys.argv) == 3 else 'synthetic only')
+            result = run(['preview', checkout, *args[2:-1], stem], True)
+            if stem == 'global' and 'locale' not in result['groups']['reserved']:
+                raise RuntimeError('Locale setting missed')
+    print('PASS', sys.argv[1], 'offline preview', f'{len(files)} stock files' if len(sys.argv) == 3 else 'synthetic only')
