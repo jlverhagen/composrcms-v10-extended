@@ -25,6 +25,14 @@
  */
 function translate_text($text, $context = 0, $from = null, $to = null)
 {
+    return translation_lookup($text, $context, $from, $to, false, $prompt);
+}
+
+// Ordinary PHP callers only read the cache. The symbol can additionally
+// offer a review and process a submission for this exact rendered item.
+function translation_lookup($text, $context, $from, $to, $interactive, &$prompt)
+{
+    $prompt = '';
     if ($text === '') {
         return '';
     }
@@ -57,11 +65,6 @@ function translate_text($text, $context = 0, $from = null, $to = null)
     if ($_from === $_to) {
         return null;
     }
-    if ($from === null) {
-        if (($to === 'EN') && (preg_match('#^[\x00-\x7F]*$#', ($context == TRANS_TEXT_CONTEXT_plain) ? $text : html_entity_decode($text, ENT_QUOTES, 'utf-8')) != 0)) {
-            return null; // Looks like it's already in English (no other languages work well in ASCII): don't waste money on translation
-        }
-    }
 
     $cache_map = array(
         't_lang_from' => ($from === null) ? '' : $from,
@@ -73,27 +76,10 @@ function translate_text($text, $context = 0, $from = null, $to = null)
 
     $fresh = ($text_result === null);
     if ($fresh) {
-        if (_get_google_lang_code($to) === null || ($from !== null && _get_google_lang_code($from) === null)) {
+        if (!$interactive) {
             return null;
         }
-        $url = 'https://translation.googleapis.com/language/translate/v2';
-        $request = array(
-            'q' => $text,
-            'source' => $_from,
-            'target' => $_to,
-            'format' => ($context == TRANS_TEXT_CONTEXT_plain) ? 'text' : 'html',
-        );
-
-        $result = _google_translate_api_request($url, $request);
-
-        if ($result === null) {
-            return null;
-        }
-        if (!isset($result['data']['translations'][0]['translatedText']) || !is_string($result['data']['translations'][0]['translatedText'])) {
-            return null;
-        }
-
-        $text_result = $result['data']['translations'][0]['translatedText'];
+        $text_result = Translation_reader::request($cache_map, $prompt);
     }
 
     if (!is_string($text_result) || strlen($text_result) > 65536 || trim($text_result) === ''
@@ -106,6 +92,7 @@ function translate_text($text, $context = 0, $from = null, $to = null)
     }
 
     if ($fresh) {
+        $prompt = '';
         $GLOBALS['SITE_DB']->query_insert('translation_cache', $cache_map + array('t_text_result' => $text_result));
     }
 
@@ -149,7 +136,17 @@ function _get_google_lang_code($in)
     // Now check the language actually exists...
 
     require_code('files2');
-    $cached = cache_and_carry('_google_translate_api_request', array($url, null));
+    $args = array($url, null);
+    if (!Translation_reader::reading_languages()) {
+        // Standalone lookups are local only. Avoid caching a denied request.
+        $path = get_custom_file_base() . '/safe_mode_temp/' . md5(serialize($args)) . '.bin';
+        if (!is_file($path) || is_link($path) || filesize($path) > 524288) {
+            return null;
+        }
+        $cached = cms_file_get_contents_safe($path);
+    } else {
+        $cached = cache_and_carry('_google_translate_api_request', $args, 1440);
+    }
     if (!is_string($cached)) {
         return null;
     }
@@ -163,7 +160,7 @@ function _get_google_lang_code($in)
     }
 
     foreach ($result['data']['languages'] as $lang) {
-        if (is_array($lang) && isset($lang['language']) && is_string($lang['language']) && $lang['language'] == $ret) {
+        if (is_array($lang) && isset($lang['language']) && is_string($lang['language']) && strtolower($lang['language']) === $ret) {
             return $ret;
         }
     }
@@ -171,35 +168,137 @@ function _get_google_lang_code($in)
     return null;
 }
 
-/**
- * Call a Google translate API.
- *
- * @param  URLPATH $url API URL to call
- * @param  ?array $request Request data (null: GET request)
- * @return ?array Result (null: some kind of error)
- */
+// Legacy metadata callback. Never accept an arbitrary destination or body.
 function _google_translate_api_request($url, $request = null)
 {
-    $key = get_option('google_translate_api_key');
-    $url .= '?key=' . urlencode($key);
+    if ($request !== null || $url !== 'https://translation.googleapis.com/language/translate/v2/languages') {
+        return null;
+    }
+    return Translation_reader::languages();
+}
 
-    if ($request === null) {
-        $_request = null;
-    } else {
-        $_request = json_encode($request);
-        if ($_request === false) {
+final class Translation_reader
+{
+    private static $reading_languages = false;
+
+    private static function enabled()
+    {
+        return get_option('translation_reader_requests', true) === '1'
+            && trim(get_option('google_translate_api_key')) !== '' && function_exists('curl_init');
+    }
+
+    private static function signature($map, $plain, $token, $expires)
+    {
+        require_code('crypt');
+        $selection = array('translation-221', get_member(), get_session_id(), get_zone_name(), get_page_name(),
+            $map, $plain, $token, $expires);
+        return hash_hmac('sha256', serialize($selection), get_site_salt());
+    }
+
+    public static function request($map, &$prompt)
+    {
+        $from = $map['t_lang_from'] === '' ? null : str_replace('_', '-', strtolower($map['t_lang_from']));
+        $to = str_replace('_', '-', strtolower($map['t_lang_to']));
+        if (!self::enabled()) {
             return null;
         }
+        require_code('csrf_filter');
+        if (!csrf_filter_active()) {
+            return null;
+        }
+        // No posted source, destination, HTML attributes or provider URL.
+        $plain = $map['t_text'];
+        if ($map['t_context'] !== TRANS_TEXT_CONTEXT_plain) {
+            $plain = html_entity_decode(strip_tags($plain), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        }
+        if (trim($plain) === '' || preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/u', $plain) !== 0) {
+            return null;
+        }
+        $method = $_SERVER['REQUEST_METHOD'] ?? '';
+        if ($method === 'GET') {
+            $token = generate_csrf_token();
+            $expires = strval(time() + 600);
+            $choice = $expires . '.' . self::signature($map, $plain, $token, $expires);
+            $prompt = '<details class="translation_review"><summary>' . escape_html(do_lang('translation_reader:TRANSLATION_REVIEW')) . '</summary>'
+                . '<p>' . escape_html(do_lang('translation_reader:TRANSLATION_DISCLOSURE', $to)) . '</p>'
+                . '<pre dir="auto" style="white-space:pre-wrap;overflow-wrap:anywhere">' . escape_html($plain) . '</pre>'
+                . '<form method="post"><input type="hidden" name="csrf_token" value="' . escape_html($token) . '" />'
+                . '<button type="submit" name="translation_request" value="' . escape_html($choice) . '">'
+                . escape_html(do_lang('translation_reader:TRANSLATION_SEND')) . '</button></form></details>';
+            return null;
+        }
+        $token = $_POST['csrf_token'] ?? null;
+        $choice = $_POST['translation_request'] ?? null;
+        if ($method !== 'POST' || !is_string($token) || $token === '' || !is_string($choice)
+            || !preg_match('/^([0-9]{10})\.([0-9a-f]{64})$/D', $choice, $matches)
+            || $matches[1] < time() || $matches[1] > time() + 600
+            || !hash_equals(self::signature($map, $plain, $token, $matches[1]), $matches[2])) {
+            return null;
+        }
+        check_csrf_token($token);
+        // Only one matching symbol may initiate work per submission.
+        unset($_POST['translation_request']);
+        $prompt = '<span role="status">' . escape_html(do_lang('translation_reader:TRANSLATION_UNAVAILABLE')) . '</span>';
+        self::$reading_languages = true;
+        try {
+            if (_get_google_lang_code($to) === null || ($from !== null && _get_google_lang_code($from) === null)) {
+                return null;
+            }
+        } finally {
+            self::$reading_languages = false;
+        }
+        $request = array('q' => $plain, 'target' => $to, 'format' => 'text');
+        if ($from !== null) {
+            $request['source'] = $from;
+        }
+        $result = self::send($request);
+        return $result['data']['translations'][0]['translatedText'] ?? null;
     }
 
-    $_result = http_download_file($url, null, false, false, 'Composr', ($_request === null) ? null : array($_request), null, null, null, null, null, null, null, 0.5, ($request !== null), null, null, ($request === null) ? 'GET' : 'POST', 'application/json');
+    public static function reading_languages()
+    {
+        return self::$reading_languages;
+    }
 
-    if (!is_string($_result)) {
-        return null;
+    public static function languages()
+    {
+        return self::$reading_languages ? self::send(null) : null;
     }
-    $result = json_decode($_result, true);
-    if (!is_array($result)) {
-        return null;
+
+    private static function send($request)
+    {
+        if (!self::enabled()) {
+            return null;
+        }
+        $key = get_option('google_translate_api_key');
+        if (!preg_match('/^[a-zA-Z0-9_-]{1,256}$/D', $key)) {
+            return null;
+        }
+        $url = 'https://translation.googleapis.com/language/translate/v2';
+        $handle = curl_init($url . (($request === null) ? '/languages' : ''));
+        if ($handle === false) {
+            return null;
+        }
+        $bytes = '';
+        $options = array(
+            CURLOPT_HTTPHEADER => array('X-Goog-Api-Key: ' . $key, 'Content-Type: application/json'),
+            CURLOPT_SSL_VERIFYHOST => 2, CURLOPT_SSL_VERIFYPEER => true, CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => 8,
+            CURLOPT_WRITEFUNCTION => static function ($handle, $chunk) use (&$bytes) {
+                if (strlen($bytes) + strlen($chunk) > 262144) {
+                    return 0;
+                }
+                $bytes .= $chunk;
+                return strlen($chunk);
+            },
+        );
+        if ($request !== null) {
+            $options[CURLOPT_POSTFIELDS] = json_encode($request, JSON_THROW_ON_ERROR);
+        }
+        if (!curl_setopt_array($handle, $options) || !curl_exec($handle) || curl_getinfo($handle, CURLINFO_HTTP_CODE) !== 200) {
+            return null;
+        }
+        $result = json_decode($bytes, true, 16);
+        return is_array($result) && !isset($result['error']) ? $result : null;
     }
-    return $result;
 }

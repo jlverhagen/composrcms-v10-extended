@@ -88,7 +88,7 @@ class Hook_addon_registry_translation
     {
         return 'Provides a simple API and Tempcode symbol for translating text, via Google Translate. The symbol is designed for assistive translations of user-supplied content, not for wholesale/transparent content translation.
 
-Google Translate will need configuring in the standard Composr config option for this to work:
+New requests require both a configured key and the separate Allow readers to request Google translations setting. This defaults to off. The reader must review and submit the individual text. Use only for approved content in uncached display pages outside other forms.
 Admin Zone > Setup > Configuration > Site options > Internationalisation > Google translate API key
 
 To use the symbol just wrap it around text that needs translating in templates, e.g.:
@@ -150,6 +150,8 @@ If you omit the source language then it will be autodetected.
         return array(
             'sources_custom/hooks/systems/addon_registry/translation.php',
             'sources_custom/translation.php',
+            'sources_custom/hooks/systems/config/translation_reader_requests.php',
+            'lang_custom/EN/translation_reader.ini',
             'sources_custom/hooks/systems/symbols/PROVIDE_WITH_TRANSLATION.php',
             'themes/default/images_custom/google_translate.svg',
             'sources_custom/hooks/systems/startup/translation.php',

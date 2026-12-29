@@ -42,10 +42,10 @@ class Hook_symbol_PROVIDE_WITH_TRANSLATION
 
         $from = empty($param[2]) ? null : $param[2];
 
-        $text_translated = translate_text($text, $context, $from, user_lang());
+        $text_translated = translation_lookup($text, $context, $from, user_lang(), true, $prompt);
 
-        if ($text_translated === null) {
-            return $text;
+        if ($text_translated === null || $text_translated === '') {
+            return $text . $prompt;
         }
 
         switch ($context) {
