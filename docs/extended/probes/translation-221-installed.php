@@ -1,0 +1,146 @@
+<?php
+// Disposable MyISAM installation only, one request per invocation.
+if (PHP_SAPI !== 'cli') {
+    exit;
+}
+function verify221($ok, $label)
+{
+    if (!$ok) {
+        throw new RuntimeException($label);
+    }
+}
+$FILE_BASE = dirname(__DIR__, 3);
+$home = dirname($FILE_BASE);
+verify221(preg_match('~^/var/tmp/lifecycle221\.[a-zA-Z0-9]{6}/core$~D', $FILE_BASE)
+    && ini_get('mysqli.default_socket') === $home . '/db.sock'
+    && count(file('/proc/net/dev')) === 3 && !function_exists('mail')
+    && !ini_get('allow_url_fopen') && ini_get('sendmail_path') === '/bin/false'
+    && fileowner($home) !== 0 && (fileperms($home) & 077) === 0, 'Isolation required');
+chdir($FILE_BASE);
+require $FILE_BASE . '/_config.php';
+verify221($SITE_INFO['db_site'] === 'translation221' && $SITE_INFO['db_site_host'] === 'localhost'
+    && $SITE_INFO['db_forums'] === 'translation221' && $SITE_INFO['db_forums_host'] === 'localhost', 'Private database required');
+$private221 = new mysqli('localhost', $SITE_INFO['db_site_user'], $SITE_INFO['db_site_password'], 'translation221', 0, $home . '/db.sock');
+verify221(realpath($private221->query('SELECT @@datadir')->fetch_row()[0]) === $home . '/db'
+    && $private221->query("SELECT c_value FROM cms_config WHERE c_name='site_closed'")->fetch_row()[0] === '1', 'Unexpected database');
+$private221->close();
+unset($SITE_INFO);
+$RELATIVE_PATH = '';
+$EXTERNAL_CALL = true;
+$_SERVER['HTTP_HOST'] = 'translation221.invalid';
+$action221 = $argv[1];
+$_SERVER['REQUEST_METHOD'] = 'GET';
+// Run with the named cURL functions disabled in php.ini. These local
+// replacements never open a socket and accept only the synthetic fixture.
+verify221(!function_exists('curl_init') && !function_exists('curl_exec'), 'Synthetic transport required');
+$GLOBALS['sent221'] = 0;
+if (!function_exists('curl_init')) {
+    function curl_init($url) { return (object)['url'=>$url]; }
+    function curl_setopt_array($h, $options) { $h->options = $options; return true; }
+    function curl_getinfo($h, $field) { return 200; }
+    function curl_exec($h) {
+        $base = 'https://translation.googleapis.com/language/translate/v2';
+        verify221(in_array('X-Goog-Api-Key: synthetic-key', $h->options[CURLOPT_HTTPHEADER], true),'synthetic only');
+        if ($h->url === $base.'/languages') {
+            $body = '{"data":{"languages":[{"language":"fr"},{"language":"en"}]}}';
+        } else {
+            verify221($h->url === $base && json_decode($h->options[CURLOPT_POSTFIELDS],true)['q'] === 'Salut','payload');
+            ++$GLOBALS['sent221'];
+            $body = '{"data":{"translations":[{"translatedText":"Hi221"}]}}';
+        }
+        return $h->options[CURLOPT_WRITEFUNCTION]($h,$body) === strlen($body);
+    }
+}
+require $FILE_BASE . '/sources/global.php';
+verify221(get_db_site() === 'translation221' && get_option('site_closed') === '1', 'Closed site required');
+require_code('site');
+
+$db = $GLOBALS['SITE_DB'];
+require_code('addons');
+require_code('addons2');
+require_code('database_action');
+require_code('config2');
+require_code('translation');
+require_code('tempcode_compiler');
+require_code('hooks/systems/addon_registry/translation');
+$registry = new Hook_addon_registry_translation();
+function symbol221($string)
+{
+    return template_to_tempcode('{$PROVIDE_WITH_TRANSLATION,'.$string.',2,FR}')->evaluate();
+}
+if ($action221 === 'install') {
+    verify221(!$db->table_exists('translation_cache', true), 'clean fixture required');
+    reinstall_addon_soft('translation');
+    verify221($db->query_select_value_if_there('addons','addon_name',['addon_name'=>'translation']) === 'translation', 'registered');
+    verify221(get_option('translation_reader_requests') === '0', 'off by default');
+    verify221(str_contains(do_lang('translation_reader:TRANSLATION_REVIEW'), 'Google'), 'language file');
+    echo "PASS native install and configuration\n";
+    exit;
+}
+verify221(addon_installed('translation') && defined('TRANS_TEXT_CONTEXT_html_inline'), 'startup');
+verify221(user_lang() === 'EN', 'locale');
+$GLOBALS['CONFIG_OPTIONS_CACHE']['google_translate_api_key']['_cached_string_value'] = 'synthetic-key';
+$map = ['t_lang_from'=>'FR','t_lang_to'=>'EN','t_text'=>'Bonjour','t_context'=>2];
+if ($action221 === 'legacy') {
+    verify221($db->query_select_value('translation_cache','COUNT(*)') === 0, 'empty cache');
+    $db->query_insert('translation_cache', $map + ['t_text_result'=>'Welcome']);
+    $db->drop_table_if_exists('translation_recent');
+    $db->drop_table_if_exists('translation_budget');
+    $db->query_update('addons', ['addon_version'=>'10.00'], ['addon_name'=>'translation']);
+    echo "PASS legacy schema fixture\n";
+    exit;
+}
+if ($action221 === 'upgrade') {
+    verify221(upgrade_addon_soft('translation') === 1, 'native upgrade');
+    $registry->install(10.0);
+    verify221($db->query_select_value('translation_cache','COUNT(*)') === 1, 'preserved legacy');
+    echo "PASS upgrade and repeated install\n";
+    exit;
+}
+if ($action221 === 'test') {
+    verify221(symbol221('Bonjour') === 'Bonjour (<span lang="en-x-mtfrom-fr">Welcome</span>)', 'exact legacy match');
+    verify221(symbol221('bonjour') === 'bonjour', 'case sensitive');
+    verify221(translate_text('Bonjour ',2,'FR','EN') === null, 'space sensitive');
+    verify221(symbol221('Salut') === 'Salut', 'default disabled');
+    set_option('translation_reader_requests','1');
+    $html = symbol221('Salut');
+    verify221(str_contains($html, 'Send this text to Google') && str_contains($html, '24 hours'), 'review');
+    verify221(preg_match('/name="csrf_token" value="([^"]+)"/', $html, $a)
+        && preg_match('/name="translation_request" value="([^"]+)"/', $html, $b), 'native form');
+    $_POST = ['csrf_token'=>$a[1],'translation_request'=>$b[1]];
+    $_SERVER['REQUEST_METHOD'] = 'POST';
+    verify221(str_contains(symbol221('Salut'), 'Hi221'), 'confirmed translation');
+    $result = $db->query_select('translation_recent',['*']);
+    verify221(count($result) === 1 && strlen($result[0]['r_key']) === 64 && $result[0]['r_result'] === 'Hi221'
+        && $result[0]['r_expires'] > time()+86000, 'new cache');
+    set_option('translation_reader_requests','0');
+    verify221(str_contains(symbol221('Salut'), 'Hi221') && $GLOBALS['sent221'] === 1,'warm hit');
+    $db->query_update('translation_recent',['r_expires'=>time()-1],['r_key'=>$result[0]['r_key']]);
+    verify221(symbol221('Salut') === 'Salut' && $db->query_select_value('translation_recent','COUNT(*)') === 0,'expiry');
+    echo "PASS native Tempcode review, POST, cache hit, exact matching and expiry\n";
+    exit;
+}
+if ($action221 === 'cleanup') {
+    require_code('hooks/systems/cron/translation_expiry');
+    foreach ([-60,3600] as $delta) {
+        $db->query_insert('translation_recent',['r_key'=>hash('sha256',strval($delta)), 'r_expires'=>time()+$delta,'r_result'=>'test']);
+    }
+    $hook = new Hook_cron_translation_expiry();
+    $hook->run();
+    $hook->run();
+    verify221($db->query_select_value('translation_recent','COUNT(*)') === 1, 'purge only expired');
+    $db->query_delete('translation_recent',['r_key'=>hash('sha256','3600')]);
+    verify221($db->query_select_value('translation_cache','COUNT(*)') === 1,'legacy intact');
+    echo "PASS expiry maintenance\n";
+    exit;
+}
+if ($action221 === 'reset-budget') {
+    $db->query_update('translation_budget',['b_revision'=>0,'b_data'=>'{}'],['b_id'=>1]);
+    echo "PASS fixture reset\n";
+    exit;
+}
+if ($action221 === 'reserve') {
+    echo translation_reserve(100) ? "RESERVED\n" : "LIMITED\n";
+    exit;
+}
+throw new RuntimeException('Unexpected action');

@@ -36,7 +36,7 @@ class Hook_addon_registry_translation
      */
     public function get_version()
     {
-        return cms_version_number();
+        return 10.01;
     }
 
     /**
@@ -150,6 +150,7 @@ If you omit the source language then it will be autodetected.
         return array(
             'sources_custom/hooks/systems/addon_registry/translation.php',
             'sources_custom/translation.php',
+            'sources_custom/hooks/systems/cron/translation_expiry.php',
             'sources_custom/hooks/systems/config/translation_reader_requests.php',
             'lang_custom/EN/translation_reader.ini',
             'sources_custom/hooks/systems/symbols/PROVIDE_WITH_TRANSLATION.php',
@@ -163,7 +164,8 @@ If you omit the source language then it will be autodetected.
      */
     public function uninstall()
     {
-        $GLOBALS['SITE_DB']->drop_table_if_exists('translation_cache');
+        // Core also calls uninstall during soft reinstall. Never drop
+        // existing translations or reset a running provider budget here.
     }
 
     /**
@@ -173,7 +175,8 @@ If you omit the source language then it will be autodetected.
      */
     public function install($upgrade_from = null)
     {
-        if ($upgrade_from === null) {
+        $db = $GLOBALS['SITE_DB'];
+        if (!$db->table_exists('translation_cache', true)) {
             $GLOBALS['SITE_DB']->create_table('translation_cache', array(
                 'id' => '*AUTO',
                 't_lang_from' => 'LANGUAGE_NAME',
@@ -183,6 +186,24 @@ If you omit the source language then it will be autodetected.
                 't_text_result' => 'LONG_TEXT',
             ));
             $GLOBALS['SITE_DB']->create_index('translation_cache', 'lookup', array('t_lang_from', 't_lang_to', 't_text(100)', 't_context'));
+        }
+        if (!$db->table_exists('translation_recent', true)) {
+            $db->create_table('translation_recent', array(
+                'r_key' => '*ID_TEXT',
+                'r_expires' => 'TIME',
+                'r_result' => 'LONG_TEXT',
+            ));
+            $db->create_index('translation_recent', 'expires', array('r_expires'));
+        }
+        if (!$db->table_exists('translation_budget', true)) {
+            $db->create_table('translation_budget', array(
+                'b_id' => '*INTEGER',
+                'b_revision' => 'INTEGER',
+                'b_data' => 'LONG_TEXT',
+            ));
+        }
+        if ($db->query_select_value_if_there('translation_budget', 'b_revision', array('b_id' => 1)) === null) {
+            $db->query_insert('translation_budget', array('b_id' => 1, 'b_revision' => 0, 'b_data' => '{}'));
         }
     }
 }

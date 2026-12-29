@@ -72,11 +72,11 @@ function translation_lookup($text, $context, $from, $to, $interactive, &$prompt)
         't_text' => $text,
         't_context' => $context,
     );
-    $text_result = $GLOBALS['SITE_DB']->query_select_value_if_there('translation_cache', 't_text_result', $cache_map);
+    $text_result = translation_cached($cache_map, $key);
 
     $fresh = ($text_result === null);
     if ($fresh) {
-        if (!$interactive) {
+        if (!$interactive || $key === null || !$GLOBALS['SITE_DB']->table_exists('translation_budget')) {
             return null;
         }
         $text_result = Translation_reader::request($cache_map, $prompt);
@@ -94,7 +94,10 @@ function translation_lookup($text, $context, $from, $to, $interactive, &$prompt)
 
     if ($fresh) {
         $prompt = '';
-        $GLOBALS['SITE_DB']->query_insert('translation_cache', $cache_map + array('t_text_result' => $text_result));
+        // A concurrent request may have already populated the unique key.
+        $GLOBALS['SITE_DB']->query_insert('translation_recent', array(
+            'r_key' => $key, 'r_expires' => time() + 86400, 'r_result' => $text_result,
+        ), false, true);
     }
 
     $ret = '';
@@ -146,7 +149,13 @@ function _get_google_lang_code($in)
         }
         $cached = cms_file_get_contents_safe($path);
     } else {
-        $cached = cache_and_carry('_google_translate_api_request', $args, 1440);
+        // A failed metadata request must not disable translations for a day.
+        $path = get_custom_file_base() . '/safe_mode_temp/' . md5(serialize($args)) . '.bin';
+        if (is_link($path)) {
+            return null;
+        }
+        $ttl = (is_file($path) && filesize($path) <= 8) ? 1 : 1440;
+        $cached = cache_and_carry('_google_translate_api_request', $args, $ttl);
     }
     if (!is_string($cached)) {
         return null;
@@ -167,6 +176,96 @@ function _get_google_lang_code($in)
     }
 
     return null;
+}
+
+
+// Fixed UTC windows. The revision predicate makes each reservation a
+// single conditional write on both MyISAM and InnoDB. Never refund errors.
+function translation_reserve($bytes)
+{
+    $db = $GLOBALS['SITE_DB'];
+    if (!$db->table_exists('translation_budget') || !is_int($bytes) || $bytes < 0 || $bytes > 16384) {
+        return false;
+    }
+    require_code('crypt');
+    $who = is_guest() ? 'session:' . get_session_id() : 'member:' . get_member();
+    $actor = hash_hmac('sha256', 'translation-budget:' . $who, get_site_salt());
+    for ($attempt = 0; $attempt < 3; ++$attempt) {
+        $rows = $db->query_select('translation_budget', array('b_revision', 'b_data'), array('b_id' => 1), '', 1);
+        if (!isset($rows[0])) {
+            return false;
+        }
+        $revision = $rows[0]['b_revision'];
+        $state = json_decode($rows[0]['b_data'], true, 5);
+        $minute = intdiv(time(), 60);
+        $day = intdiv($minute, 1440);
+        if ($revision === 0 && $rows[0]['b_data'] === '{}') {
+            $state = array('minute' => $minute, 'day' => $day, 'calls' => 0, 'bytes' => 0, 'actors' => array());
+        }
+        foreach (array('minute', 'day', 'calls', 'bytes') as $field) {
+            if (!isset($state[$field]) || !is_int($state[$field]) || $state[$field] < 0) {
+                return false;
+            }
+        }
+        if (!isset($state['actors']) || !is_array($state['actors']) || $minute < $state['minute']
+            || intdiv($state['minute'], 1440) !== $state['day']) {
+            return false;
+        }
+        if ($state['minute'] !== $minute) {
+            $state['minute'] = $minute;
+            $state['actors'] = array();
+        }
+        if ($state['day'] !== $day) {
+            $state['day'] = $day;
+            $state['calls'] = $state['bytes'] = 0;
+        }
+        foreach ($state['actors'] as $count) {
+            if (!is_int($count) || $count < 1 || $count > 5) {
+                return false;
+            }
+        }
+        $used = $state['actors'][$actor] ?? 0;
+        if ($used >= 5 || array_sum($state['actors']) >= 30 || $state['calls'] >= 500 || $state['bytes'] + $bytes > 262144) {
+            return false;
+        }
+        $state['actors'][$actor] = $used + 1;
+        ++$state['calls'];
+        $state['bytes'] += $bytes;
+        if ($db->query_update('translation_budget', array('b_revision' => $revision + 1,
+            'b_data' => json_encode($state, JSON_THROW_ON_ERROR)), array('b_id' => 1, 'b_revision' => $revision), '', 1, null, true) === 1) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function translation_cached($map, &$key)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $key = null;
+    if ($db->table_exists('translation_recent')) {
+        require_code('crypt');
+        $key = hash_hmac('sha256', serialize(array('translation-v1', $map)), get_site_salt());
+        $rows = $db->query_select('translation_recent', array('r_result', 'r_expires'), array('r_key' => $key), '', 1);
+        if (isset($rows[0])) {
+            if ($rows[0]['r_expires'] > time()) {
+                return $rows[0]['r_result'];
+            }
+            $db->query_delete('translation_recent', array('r_key' => $key, 'r_expires' => $rows[0]['r_expires']), '', 1);
+        }
+    }
+    // SQL collations may ignore case, accents and trailing spaces. Refuse
+    // ambiguous legacy rows and compare all selected bytes before display.
+    $rows = $db->query_select('translation_cache', array('*'), $map, '', 2);
+    if (count($rows) !== 1) {
+        return null;
+    }
+    foreach ($map as $field => $value) {
+        if ($rows[0][$field] !== $value) {
+            return null;
+        }
+    }
+    return $rows[0]['t_text_result'];
 }
 
 // Legacy metadata callback. Never accept an arbitrary destination or body.
@@ -322,6 +421,9 @@ final class Translation_reader
             return null;
         }
         $url = 'https://translation.googleapis.com/language/translate/v2';
+        if (!translation_reserve($request === null ? 0 : strlen($request['q']))) {
+            return null;
+        }
         $handle = curl_init($url . (($request === null) ? '/languages' : ''));
         if ($handle === false) {
             return null;

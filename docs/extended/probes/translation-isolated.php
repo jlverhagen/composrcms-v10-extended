@@ -8,7 +8,27 @@ function ck($v,$s){++$GLOBALS['checks'];if(!$v){throw new \RuntimeException($s);
 function tc($s,$f){++$GLOBALS['cases'];try{$f();}catch(\Throwable$e){$GLOBALS['failures'][]=array('case'=>$s,'error'=>get_class($e).': '.$e->getMessage());}}
 function source($path){$s=file_get_contents($path);eval('namespace '.__NAMESPACE__.';'.substr($s,strpos($s,'<?php')+5));}
 function extract_cache($path){$ts=token_get_all(file_get_contents($path));for($i=0;$i<count($ts);$i++){if(!is_array($ts[$i])||$ts[$i][0]!==T_FUNCTION){continue;}$j=$i+1;while(is_array($ts[$j])&&$ts[$j][0]===T_WHITESPACE){$j++;}if(!is_array($ts[$j])||$ts[$j][1]!=='cache_and_carry'){continue;}$code='';$d=0;$open=false;for($j=$i;$j<count($ts);$j++){$t=$ts[$j];$code.=is_array($t)?($t[0]===T_STRING&&$t[1]==='cache_and_carry'?'core_cache_and_carry':$t[1]):$t;if($t==='{'){$d++;$open=true;}if($t==='}'&&--$d===0&&$open){eval('namespace '.__NAMESPACE__.';'.$code);return;}}}throw new \RuntimeException('missing cache body');}
-class DBFixture{public $cached=null;public $calls=array();public function query_select_value_if_there(...$a){$this->calls[]=array('select',$a);return $this->cached;}public function query_insert(...$a){$this->calls[]=array('insert',$a);}public function create_table(...$a){$this->calls[]=array('create',$a);}public function create_index(...$a){$this->calls[]=array('index',$a);}public function drop_table_if_exists(...$a){$this->calls[]=array('drop',$a);}}
+class DBFixture
+{
+    public $cached = null, $calls = [], $tables = [], $budget = ['b_revision'=>0, 'b_data'=>'{}'], $conflicts = 0;
+    public function table_exists($name, $real = false) { return !$real || isset($this->tables[$name]); }
+    public function query_select_value_if_there(...$a) { return $this->budget['b_revision']; }
+    public function query_select($name,$fields,$map,...$rest) {
+        if ($name === 'translation_budget') return [$this->budget];
+        if ($name === 'translation_recent') return [];
+        $this->calls[] = ['select',$map];
+        return $this->cached === null ? [] : [$map + ['t_text_result'=>$this->cached]];
+    }
+    public function query_update($name,$data,$where,...$rest) {
+        if ($this->conflicts-- > 0 || $where['b_revision'] !== $this->budget['b_revision']) return 0;
+        $this->budget = $data;
+        return 1;
+    }
+    public function query_insert(...$a) { $this->calls[] = ['insert',$a]; }
+    public function create_table(...$a) { $this->tables[$a[0]] = true; $this->calls[] = ['create',$a]; }
+    public function create_index(...$a) { $this->calls[] = ['index',$a]; }
+}
+function is_guest() { return get_member() === 0; }
 function cms_version_number(){return 10.0;}function require_code($s){}function get_custom_file_base(){return $GLOBALS['scratch'];}function mixed(){return null;}
 function call_user_func_array($f,$a){return \call_user_func_array(__NAMESPACE__.'\\'.$f,$a);}
 function cms_file_get_contents_safe($p){ck(strpos($p,$GLOBALS['scratch'].'/')===0,'owned cache read');return file_get_contents($p);}
@@ -98,7 +118,7 @@ foreach(array('FILE_WRITE_FAILURE_SOFT'=>1,'FILE_WRITE_FIX_PERMISSIONS'=>2)as$k=
 source($root.'/sources_custom/translation.php');source($root.'/sources_custom/hooks/systems/addon_registry/translation.php');source($root.'/sources_custom/hooks/systems/symbols/PROVIDE_WITH_TRANSLATION.php');source($root.'/sources_custom/hooks/systems/startup/translation.php');extract_cache($root.'/sources/files2.php');
 if(!is_dir($scratch.'/safe_mode_temp')){mkdir($scratch.'/safe_mode_temp',0700,true);}reset_fixture();
 tc('startup fallback symbol',function(){ck((new Hook_symbol_PROVIDE_WITH_TRANSLATION())->run(array('Original'))==='Original','symbol survives missing startup constant');});(new Hook_startup_translation())->run();
-tc('registry schema SVG',function()use($root){$r=new Hook_addon_registry_translation();ck(count($r->get_file_list())===7,'seven payloads');foreach($r->get_file_list()as$p){ck(is_file($root.'/'.$p),'payload exists');}$r->install();ck(count($GLOBALS['SITE_DB']->calls)===2,'captured schema/index');$r->install(1);ck(count($GLOBALS['SITE_DB']->calls)===2,'upgrade preserves table');$r->uninstall();ck(count($GLOBALS['SITE_DB']->calls)===3,'captured drop only');ck(strpos(file_get_contents($root.'/themes/default/images_custom/google_translate.svg'),'<svg')!==false,'SVG static contract');});
+tc('registry schema SVG',function()use($root){$r=new Hook_addon_registry_translation();ck(count($r->get_file_list())===8,'eight payloads');foreach($r->get_file_list()as$p){ck(is_file($root.'/'.$p),'payload exists');}$r->install();ck(count($GLOBALS['SITE_DB']->calls)===5,'captured schema/index');$r->install(1);ck(count($GLOBALS['SITE_DB']->calls)===5,'upgrade preserves table');$r->uninstall();ck(count($GLOBALS['SITE_DB']->calls)===5,'no destructive soft uninstall');ck(strpos(file_get_contents($root.'/themes/default/images_custom/google_translate.svg'),'<svg')!==false,'SVG static contract');});
 
 source($root.'/sources_custom/hooks/systems/config/translation_reader_requests.php');
 tc('admin option', function () use ($root) {
@@ -275,6 +295,40 @@ tc('resource and language validation', function () {
     }
     ck(translate_text('Hello', 1, 'bad id', 'FR') === null && !$GLOBALS['http'] && !$GLOBALS['SITE_DB']->calls, 'before lookup');
 
+});
+tc('request limits and rollover',function () {
+    reset_fixture();
+    $GLOBALS['clock'] = 1800000000;
+    for ($actor=1; $actor<=6; ++$actor) {
+        $GLOBALS['reader'] = $actor;
+        for ($i=0; $i<5; ++$i) ck(translation_reserve(1),'reader allowance');
+        ck(!translation_reserve(1),'reader cap');
+    }
+    $GLOBALS['reader'] = 7;
+    ck(!translation_reserve(0),'site minute cap');
+    $GLOBALS['clock'] += 60;
+    ck(translation_reserve(0),'metadata counts');
+    $db = $GLOBALS['SITE_DB'];
+    $data = json_decode($db->budget['b_data'],true);
+    ck($data['calls'] === 31 && $data['bytes'] === 30,'usage');
+    $data['bytes'] = 262144;
+    $db->budget['b_data'] = json_encode($data);
+    ck(!translation_reserve(1),'day text cap');
+    $data['calls'] = 500;
+    $db->budget['b_data'] = json_encode($data);
+    ck(!translation_reserve(0),'day call cap');
+    $GLOBALS['clock'] += 86400;
+    ck(translation_reserve(1),'day rollover');
+    $db->conflicts = 3;
+    ck(!translation_reserve(1),'contention');
+    $db->budget['b_data'] = 'invalid';
+    ck(!translation_reserve(1),'invalid state');
+});
+tc('limited approval sends nothing',function () {
+    reset_fixture();
+    choose();
+    for ($i=0; $i<5; ++$i) translation_reserve(0);
+    ck(str_contains(render(),'TRANSLATION_UNAVAILABLE') && !$GLOBALS['http'],'before call');
 });
 tc('concurrent claim and expiry rotation',function () {
     reset_fixture();
