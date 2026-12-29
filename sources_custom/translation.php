@@ -111,6 +111,7 @@ function translation_lookup($text, $context, $from, $to, $interactive, &$prompt)
     $label = ($context === TRANS_TEXT_CONTEXT_plain) ? $text_result : html_entity_decode($text_result, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $result = '<' . $tag . ' lang="' . escape_html($language) . '">' . escape_html($label) . '</' . $tag . '>';
     $badge = '<a href="https://translate.google.com/" target="_blank" rel="noopener noreferrer" title="Powered by Google Translate ' . escape_html(do_lang('LINK_NEW_WINDOW')) . '"><img src="' . escape_html(find_theme_image('google_translate')) . '" alt="Powered by Google Translate" /></a>';
+    $badge .= ' <a href="https://docs.cloud.google.com/translate/attribution#disclaimer" rel="noreferrer">' . escape_html(do_lang('translation_reader:TRANSLATION_DISCLAIMER')) . '</a>';
     return $result . ($block ? '<div>' . $badge . '</div>' : ' ' . $badge);
 }
 

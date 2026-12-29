@@ -88,6 +88,8 @@ class Hook_addon_registry_translation
     {
         return 'Provides a simple API and Tempcode symbol for translating text, powered by Google Translate ([url="Cloud Translation"]https://cloud.google.com/translate[/url]). The symbol is designed for assistive translations of user-supplied content, not for wholesale/transparent content translation.
 
+Before displaying results, including cached translations, publish the [url="required Google Translate disclaimer"]https://docs.cloud.google.com/translate/attribution#disclaimer[/url] on your site. Check badge placement and content eligibility against the attribution requirements.
+
 New requests require both a configured key and the separate Allow readers to request translations with Google Translate setting. This defaults to off. The reader must review and submit the individual text. Use only for approved content in uncached display pages outside other forms.
 Admin Zone > Setup > Configuration > Site options > Internationalisation > Google translate API key
 

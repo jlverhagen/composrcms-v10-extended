@@ -200,6 +200,7 @@ foreach ([0,1,2] as $mode) {
             ck(str_contains($html,'Bonjour') && !str_contains($html,'UNAVAILABLE'),'translated');
             ck(str_contains($html, 'lang="fr-x-mtfrom-'.($from === null ? 'und' : 'en').'"'), 'language');
             ck(substr_count($html, 'alt="Powered by Google Translate"') === 1, 'one adjacent badge');
+            ck(str_contains($html, 'https://docs.cloud.google.com/translate/attribution#disclaimer'), 'disclaimer link');
             $request = json_decode($GLOBALS['http'][0][1],true);
             ck($request['format'] === 'text' && $request['target'] === 'fr' && $request['q'] === 'Hello','request');
             ck(isset($request['source']) === ($from !== null),'source');
