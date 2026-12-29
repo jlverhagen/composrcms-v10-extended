@@ -1823,7 +1823,11 @@ function load_comcode_page($string, $zone, $codename, $file_base = null, $being_
         'p_order' => 0,
     );
 
-    if ((has_caching_for('comcode_page')) && (get_param_integer('keep_print', 0) == 0)) {
+    // Single-language storage has only one compiled body per zone/page/theme.
+    // Reserve that row for the fallback locale. Other locales must neither
+    // read it nor replace it with a translated page (including panel requests).
+    if (has_caching_for('comcode_page') && (get_param_integer('keep_print', 0) == 0)
+        && (multi_lang_content() || user_lang() === fallback_lang())) {
         $support_smart_decaching = support_smart_decaching();
 
         if (is_browser_decaching()) {

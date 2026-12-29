@@ -57,5 +57,5 @@ function translation_refresh(string $stage, string $id): void
     }
     require_code('caches3');
     erase_block_cache();
-    erase_static_cache();
+    // erase_block_cache also expires local persistent and static caches.
 }
