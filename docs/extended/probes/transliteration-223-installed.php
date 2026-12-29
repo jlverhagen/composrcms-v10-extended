@@ -110,6 +110,15 @@ if ($step223 !== '') {
     exit;
 }
 $case = getenv('MONIKER223_CASE') ?: '';
+if ($case === 'timeout') {
+    $scope = ['m_resource_page'=>'race223','m_resource_type'=>'view'];
+    $before = $db->query_select('url_id_monikers', ['*'], $scope);
+    verify223(!$before, 'empty namespace');
+    $got = suggest_new_idmoniker_for('race223','view','1','site','Café',true);
+    verify223($got === '' && !$db->query_select('url_id_monikers', ['*'], $scope), 'unexpected write on contention');
+    echo "PASS timeout\n";
+    exit;
+}
 if ($case === 'race' || $case === 'check' || $case === 'cleanup') {
     $scope = ['m_resource_page'=>'race223','m_resource_type'=>'view'];
     $all = static function () use ($db,$scope) {

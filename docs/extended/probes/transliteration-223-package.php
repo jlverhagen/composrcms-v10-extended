@@ -62,7 +62,7 @@ if ($action === 'absent') {
     verify223(function_exists('transliterator_transliterate') === extension_loaded('intl'), 'native state');
 } else {
     if ($old || $action === 'install' || $action === 'upgrade') {
-        $archive = $home . ($old ? '/oldpkg223/transliteration-10.x.tar' : '/suite223/82/package/transliteration-10.01.x.tar');
+        $archive = $home . ($old ? '/oldpkg223/transliteration-10.x.tar' : '/verified223/82/package/transliteration-10.x.tar');
         $tar = tar_open($archive,'rb');
         $members = array_column(tar_get_directory($tar),'path');
         tar_close($tar);
