@@ -36,7 +36,7 @@ class Hook_addon_registry_transliteration
      */
     public function get_version()
     {
-        return cms_version_number();
+        return 10.01;
     }
 
     /**
@@ -136,6 +136,10 @@ The adapted class retains the LGPL notice and Doctrine and UTF-8 credits. The [u
             'sources_custom/hooks/systems/addon_registry/transliteration.php',
             'sources_custom/transliteration.php',
             'sources_custom/hooks/systems/startup/transliteration.php',
+            'sources_custom/Transliterator/NOTICE.txt',
+            'sources_custom/Transliterator/ARTISTIC.txt',
+            'sources_custom/Transliterator/LGPL-2.1.txt',
+            'sources_custom/Transliterator/CPAL-1.0.txt',
             'sources_custom/Transliterator/Transliterator.php',
             'sources_custom/Transliterator/data/x00.php',
             'sources_custom/Transliterator/data/x01.php',

@@ -18,7 +18,7 @@ $cs=file_get_contents($root.'/sources/character_sets.php');$start=strpos($cs,'fu
 if($mode==='existing'){
  tc('pre-existing function preserved',function(){ck(transliterate_string('AbC')==='existing:Any-Latin; Latin-ASCII; Lower():AbC','actual Core rule call, synthetic pre-existing function');ck(!class_exists('BehatTransliterator',false),'vendor not loaded');});
 }else{
- tc('registry',function()use($root){$p=(new Hook_addon_registry_transliteration())->get_file_list();ck(count($p)===179&&count(array_unique($p))===179,'unique payload count');foreach($p as$f){ck(is_file($root.'/'.$f),'payload exists');}});
+ tc('registry',function()use($root){$p=(new Hook_addon_registry_transliteration())->get_file_list();$expected=in_array('sources_custom/Transliterator/NOTICE.txt',$p,true) ? 183 : 179;ck(count($p)===$expected&&count(array_unique($p))===$expected,'unique payload count');foreach($p as$f){ck(is_file($root.'/'.$f),'payload exists');}});
  foreach(array('','ASCII','a'.chr(0).'b',"line\nend")as$i=>$s){tc('ASCII '.$i,function()use($s){ck(BehatTransliterator::validUtf8($s),'ASCII valid');ck(transliterator_transliterate('ignored',$s)===$s,'ASCII preserved');});}
  foreach(array("\xc2","\xe2","\xe2\x82","\xf0","\xf0\x9f","\xf0\x9f\x98","\xf8","\xfc","ok\xe2\x82","\xff","\x80","\xc0\x80","\xed\xa0\x80","\xf4\x90\x80\x80","\xe2A")as$i=>$s){
   tc('invalid validation '.$i,function()use($s){ck(preg_match('//u',$s)===false,'native PCRE rejects fixture');ck(BehatTransliterator::validUtf8($s)===false,'invalid/truncated UTF-8 rejected');});
