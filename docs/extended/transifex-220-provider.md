@@ -1,12 +1,66 @@
 # Core #220 — Transifex provider plan
 
-Status is design only. No live calls, tokens, account access, uploads, project
+The synthetic CLI is implemented. Live integration remains a proposal. No live calls, tokens, account access, uploads, project
 changes, scheduled work or publication are authorized by this plan. The six
 legacy payloads stay excluded. Continue to use the offline tools independently.
 
-## First delivery
+## Synthetic CLI acceptance
 
-Build a PHP 8.2–8.5 operator CLI for Transifex API v3 with an injectable
+Use Linux PHP CLI with /proc mounted. Keep the operator-owned map and
+transcript private (0600), outside the checkout and web root. Create a new
+empty 0700 WORK directory per batch. Use canonical absolute paths.
+A map selects one project and language explicitly, for example
+
+```json
+["demo","site","es","ES",[["one","ini","sample"],["two","txt","welcome"]]]
+```
+
+The fields are organization, project, provider locale, CMS language and an
+ordered list of resource slug, format and CMS stem. The CLI constructs
+qualified IDs and checks English inputs. The operator must review ownership.
+The tool has no way to establish actual ownership from synthetic data.
+
+```sh
+php -n docs/extended/tools/transifex-v3.php plan CORE WORK MAP
+php -n docs/extended/tools/transifex-v3.php simulate CORE WORK MAP TRANSCRIPT SELECTION_SHA256
+python3 docs/extended/probes/transifex-220-v3.py /absolute/path/to/php /absolute/path/to/core
+```
+
+The plan is read-only. Review its selection digest before simulation. See
+the probe for the exact JSON request and response pairs. Requests compare
+method, URL, presence of authorization and JSON body. Status zero simulates
+a transport failure. The response string `interrupt` exits 75. Retries use
+virtual time and numeric Retry-After seconds. Only delivery.invalid is
+accepted. No network implementation, credential input or actual TLS testing
+is included. The fixture limit is 32 MiB. Cursor spelling, API media types,
+202 job responses, 303 completion, language availability and exported file
+semantics still need verification before live use.
+
+Keep WORK private. Resume a known job with the same map, digest and remaining
+transcript. Preserve jobs.json and pending on error. A submission left at
+intent requires independent reconciliation. Never reset an uncertain job by
+deleting its journal. The lock and duplicate prevention cover one WORK
+directory. A new directory starts an independent simulation. File publication
+uses a synced temporary file and a final directory rename. Repeating a finished
+batch checks recorded file hashes and reruns preview without requests.
+
+Use only WORK/ready with the offline CLI. Ready means available for review.
+Bytes are unchanged, so raw and staged hashes match. Review conflicts,
+parameters, plurals and protected markup separately. A fresh preview ID is
+required per import. The selection digest cannot authorize it. No CMS
+bootstrap, cache operation, database write or package creation occurs during
+simulation.
+
+Private network-isolated testing at 94d4cdcb passed the synthetic v3,
+import/rollback and 98-file preview probes on PHP 8.2.37, 8.3.38, 8.4.29
+and 8.5.14. This includes interrupted submission, polling, delivery and
+publication, changed bytes, pagination and batch ceilings, private locking,
+and separate confirmed INI and Comcode round trips on a synthetic tree.
+Installed storage-mode checks belong to the offline import workflow.
+
+## Provider design and remaining live requirements
+
+The design calls for a PHP 8.2–8.5 operator CLI for Transifex API v3 with an injectable
 HTTP client, clock and local job store. Start with recorded or synthetic
 JSON:API responses. A local plan validates configuration and lists intended
 operations without a token, network traffic or writes. A separately invoked
