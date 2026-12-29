@@ -35,6 +35,13 @@
  */
 function transcode_video($url, $table, $local_id, $local_id_field, $url_field, $orig_filename_field, $width_field, $height_field)
 {
+    if (($GLOBALS['SITE_INFO']['local_video_jobs'] ?? null) === '1') {
+        if (in_array($table, array('videos', 'attachments'), true) && is_int($local_id)) {
+            require_code('local_video_jobs');
+            local_video_after_save($table, $local_id);
+        }
+        return $url;
+    }
     $orig_url = $url;
 
     // If there is a locally uploaded file, that is not in a web-safe format, go convert it to such
@@ -227,6 +234,9 @@ function zencoder_receive_script()
  */
 function store_transcoding_failure($transcoder_id)
 {
+    if (is_string($transcoder_id) && stripos($transcoder_id, 'extended219_') === 0) {
+        return; // Local jobs are finalized only through local_video_deliver.
+    }
     require_lang('galleries');
     $GLOBALS['SITE_DB']->query_update('video_transcoding', array('t_error' => do_lang('TRANSCODING_ERROR_2')), array('t_id' => $transcoder_id), '', 1);
 }
@@ -239,6 +249,9 @@ function store_transcoding_failure($transcoder_id)
  */
 function store_transcoding_success($transcoder_id, $new_url = null)
 {
+    if (is_string($transcoder_id) && stripos($transcoder_id, 'extended219_') === 0) {
+        return; // Local jobs are finalized only through local_video_deliver.
+    }
     if (php_function_allowed('set_time_limit')) {
         @set_time_limit(0);
     }

@@ -193,6 +193,8 @@ class Hook_addon_registry_galleries
             'sources/blocks/side_galleries.php',
             'uploads/galleries/pre_transcoding/index.html',
             'sources/transcoding.php',
+            'sources/local_video_jobs.php',
+            'sources/local_video_manager.php',
             'sources/galleries.php',
             'sources/galleries2.php',
             'sources/galleries3.php',
