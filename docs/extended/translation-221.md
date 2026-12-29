@@ -1,6 +1,6 @@
 # Translation addon review (#221)
 
-This is the assistive Google Translation addon. The offline Transifex tools
+This is the assistive translation addon. The offline Transifex tools
 and #365 have separate lifecycles.
 
 ## First pass
@@ -11,7 +11,7 @@ and #365 have separate lifecycles.
 - HTML modes decode one layer of entities and render the translation as text.
   Tags returned by the provider or found in a historical row appear literally.
   Only CMS wrappers and attribution supply markup. Auto-detected source
-  uses the target language alone. Explicit source retains the mtfrom label.
+  uses the und source marker. Explicit source retains the mtfrom label.
 - Invalid contexts, malformed language identifiers and invalid UTF-8 fall
   back to the original. Local limits are 16 KiB input and 64 KiB translation
   in bytes. These are application checks, not transport or billing limits.
@@ -21,7 +21,7 @@ and #365 have separate lifecycles.
 ## Administrator and reader consent
 
 In Admin Zone, open Setup > Configuration > Site options >
-Internationalisation. **Allow readers to request Google translations**
+Internationalisation. **Allow readers to request translations with Google Translate**
 defaults to off. The existing Google key serves other Core features and
 does not enable the addon. An absent option, unavailable cURL, missing
 key or inactive CMS form protection prevents new requests. Disabling the
@@ -140,8 +140,55 @@ The four PHP 8.2 through 8.5 cycles passed, including exact installed file
 comparisons, synthetic translation, expiry, cleanup and reinstallation.
 A separate PHP 8.5 removal after enabling requests restored the off default
 on reinstall and preserved budget revision 1. These checks used local TARs
-and CMS installation functions. Distribution packaging, provider attribution
-requirements and live service checks remain open.
+and CMS installation functions. Signed distribution and live service checks remain open.
+
+## Closure review, 28 December 2026
+
+Google Translate powers the assistive translations through the
+[Cloud Translation API](https://cloud.google.com/translate). Read Google's
+[attribution requirements](https://docs.cloud.google.com/translate/attribution)
+and [machine translation markup](https://docs.cloud.google.com/translate/markup)
+before displaying any result, including an existing cache hit.
+
+- Publish the current required [disclaimer](https://docs.cloud.google.com/translate/attribution#disclaimer)
+  within the site. Results link to the source notice. The addon does not
+  edit site terms, privacy pages or administrator content. Make the provider
+  and Cloud Translation link clear in site help and feature descriptions.
+- The existing SVG matched svg/greyscale-regular.svg byte for byte in the
+  official attribution ZIP. Keep the unmodified linked badge visible beside
+  each result. Check custom theme overrides, narrow layouts, competing
+  search branding and site content restrictions before use. Verify local
+  translations of the review, action and disclaimer labels after upgrade.
+- Tempcode plain input still preserves literal entities. Its output now
+  includes HTML attribution, as do inline and block results, fresh or cached.
+  A caller of the plain PHP API still gets text only and must supply the
+  appropriate markup, badge, notices and escaping when displaying it.
+  Never put symbol output inside a link, attribute or another form.
+  These are fragment helpers. Whole-page translation, language negotiation
+  and alternate source-page links are outside this scope.
+- Upgrade 10.00 to 10.01 using the normal addon upgrade after backing up
+  files, configuration, registration and tables together. Review custom
+  templates and language overrides before deployment. Disable requests
+  and remove the symbol from display to suspend both requests and cached
+  output. **Do not roll back by installing 10.00.** Its fresh install
+  recreated translation_cache after removal and lost the synthetic row.
+  Direct package downgrade also left nine registrations for five old files.
+  Restore a consistent backup offline and reconcile current usage limits
+  before permitting requests again. Neither downgrade is supported.
+
+The forward TAR upgrade at 8f975aed preserved a row seeded on 10.00. Final
+payload 7b4e801d passed 69 isolated cases (492 assertions) on each PHP
+8.2 through 8.5 runtime. A rebuilt native TAR passed exact installation,
+review and synthetic POST, cache hit, expiry, cleanup, removal and reinstall
+on private MyISAM. All three installed symbol modes rendered one badge,
+the disclaimer and en-x-mtfrom-und for a synthetic unknown-source hit on
+each runtime. The authenticated browser run below preceded these final
+markup changes. Final markup checks used the installed Tempcode compiler.
+
+Scope excludes paid requests, live API key and language support, translation
+quality, theme-specific compliance, guest and ordinary-member browser
+journeys, signed distribution and non-MyISAM installed testing. No shared
+configuration, scheduler or storage-engine changes are required for review.
 
 ## Private browser acceptance (2026-12-28)
 
