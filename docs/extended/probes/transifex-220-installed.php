@@ -95,6 +95,12 @@ verify220(in_array($language220, ['EN', 'ZZ'], true), 'Fixture language required
 $GLOBALS['USER_LANG_CACHED'] = $language220;
 require_lang('trial220', $language220);
 $label220 = do_lang('TRIAL220', null, null, null, $language220);
+if (in_array('label220', $ids220, true)) {
+    $embedded220 = request_page('label220', true, '', null, true)->evaluate();
+    $wanted220 = $action220 === 'translated' ? 'Nuevo220' : 'Original220';
+    verify220(str_contains($embedded220, $wanted220), 'Stale compiled INI label');
+    echo "PASS embedded label\n";
+}
 $route220 = _request_page('trial220', '', null, $language220);
 $html220 = request_page('trial220', true, '', null, true)->evaluate();
 $expected220 = $action220 === 'translated' ? 'Nuevo220' : 'Original220';

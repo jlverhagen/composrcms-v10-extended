@@ -51,29 +51,73 @@ function translation_refresh(string $stage, string $id): void
         if (class_exists('Self_learning_cache')) {
             Self_learning_cache::erase_smart_cache();
         }
-    } else {
-        $db = $GLOBALS['SITE_DB'];
-        $where = ['the_zone' => '', 'the_page' => $m[3]];
-        if (multi_lang_content()) {
-            // One pair of translation IDs per theme is shared by all locales.
-            // Retain the page mapping and every other locale. A missing body
-            // makes load_comcode_page recompile both fields from the file.
-            $rows = $db->query_select('cached_comcode_pages', ['string_index', 'cc_page_title'], $where, '', null, null, false, []);
-            foreach ($rows as $row) {
-                foreach (['string_index', 'cc_page_title'] as $column) {
-                    $key = $row[$column];
-                    if ($key !== null && $key > 0) {
-                        $db->query_delete('translate', ['id' => $key, 'language' => $m[2]]);
-                        unset($db->text_lookup_cache[$key], $db->text_lookup_original_cache[$key]);
-                    }
-                }
-            }
-        } else {
-            $db->query_delete('cached_comcode_pages', $where);
-        }
-        $GLOBALS['COMCODE_PAGE_RUNTIME_CACHE'] = [];
     }
+    // Comcode can inline language strings when compiled. There is no complete
+    // dependency list, so an INI change invalidates every page in this locale.
+    $where = $m[1] === 'lang_custom' ? null : ['the_zone' => '', 'the_page' => $m[3]];
+    if (multi_lang_content()) {
+        translation_expire_pages($where, $m[2]);
+    } elseif ($where !== null) {
+        // Single-language storage caches only fallback pages. Translated
+        // requests already bypass those rows.
+        $GLOBALS['SITE_DB']->query_delete('cached_comcode_pages', $where);
+    }
+    $GLOBALS['COMCODE_PAGE_RUNTIME_CACHE'] = [];
     require_code('caches3');
     erase_block_cache();
-    // erase_block_cache also expires local persistent and static caches.
+}
+
+// Only for the locked, quiescent maintenance process above.
+function translation_expire_pages(?array $where, string $lang): void
+{
+    $db = $GLOBALS['SITE_DB'];
+    $offset = 0;
+    do {
+        $rows = $db->query_select('cached_comcode_pages',
+            ['the_zone', 'the_page', 'the_theme', 'string_index', 'cc_page_title'],
+            $where, ' ORDER BY the_zone,the_page,the_theme', 100, $offset, false, []);
+        $ids = [];
+        foreach ($rows as $row) {
+            foreach (['string_index', 'cc_page_title'] as $field) {
+                if ($row[$field] > 0) {
+                    $ids[(int)$row[$field]] = true;
+                }
+            }
+        }
+        $local = $other = [];
+        if ($ids) {
+            $translations = $db->query('SELECT id,language FROM ' . $db->get_table_prefix()
+                . 'translate WHERE id IN (' . implode(',', array_keys($ids)) . ')');
+            foreach ($translations as $translation) {
+                if ($translation['language'] === $lang) {
+                    $local[$translation['id']] = true;
+                } else {
+                    $other[$translation['id']] = true;
+                }
+            }
+        }
+        foreach ($rows as $row) {
+            $keys = array_filter([$row['string_index'], $row['cc_page_title']]);
+            if (!array_intersect($keys, array_keys($local))) {
+                ++$offset;
+                continue;
+            }
+            // MAX(id)+1 allocation can reuse an ID after its last translation
+            // disappears. Never retain a page mapping with an unowned ID.
+            $shared = !array_diff($keys, array_keys($other));
+            if ($shared) {
+                ++$offset;
+            } else {
+                $db->query_delete('cached_comcode_pages', $row);
+            }
+            foreach ($keys as $key) {
+                $filter = ['id' => $key];
+                if ($shared) {
+                    $filter['language'] = $lang;
+                }
+                $db->query_delete('translate', $filter);
+                unset($db->text_lookup_cache[$key], $db->text_lookup_original_cache[$key]);
+            }
+        }
+    } while (count($rows) === 100);
 }
