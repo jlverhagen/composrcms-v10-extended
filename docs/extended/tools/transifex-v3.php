@@ -12,7 +12,8 @@ function private_json(string $path, int $limit = 1048576): array
 {
     $hashes = [];
     check(realpath($path) === $path && fileowner($path) === fileowner('/proc/self'), 'Private file required');
-    return json_decode(read_input(dirname($path), basename($path), true, true, $hashes, $limit), true, 32, JSON_THROW_ON_ERROR);
+    $raw = read_input(dirname($path), basename($path), true, true, $hashes, $limit);
+    return json_decode($raw, true, 32, JSON_THROW_ON_ERROR);
 }
 
 interface Transport
@@ -61,6 +62,15 @@ function selection(string $core, string $work, array $config): array
         validate_mapping($args);
         check(!isset($ids[strtolower($resource)]) && !isset($targets["$stem.$format"]), 'Duplicate mapping');
         $ids[strtolower($resource)] = $targets["$stem.$format"] = true;
+        $hashes = [];
+        if ($format === 'ini') {
+            read_ini($core, "lang/EN/$stem.ini", true, false, $hashes);
+        } else {
+            $source = read_input($core, "pages/comcode_custom/EN/$stem.txt", false, false, $hashes);
+            if ($source === null) {
+                read_input($core, "pages/comcode/EN/$stem.txt", true, false, $hashes);
+            }
+        }
         $items["o:$org:p:$project:r:$resource"] = ["$org/$project/$resource/$locale.$format", $args];
     }
     return $items;
@@ -192,13 +202,14 @@ final class ExportBatch
     {
         $hashes = [];
         read_input($stage, $relative, true, true, $hashes);
-        check($hashes[$relative] === $this->state['files'][$relative]['sha256'], 'Stage changed');
+        check(filesize("$stage/$relative") === $this->state['files'][$relative]['size'] &&
+            $hashes[$relative] === $this->state['files'][$relative]['sha256'], 'Stage changed');
         $args[3] = $stage;
         $report = preview($args);
         return $report['groups'];
     }
 
-    private function stage(string $stage, string $relative, string $bytes): void
+    private function directories(string $stage, string $relative): void
     {
         $dir = $stage;
         foreach (explode('/', dirname($relative)) as $part) {
@@ -209,12 +220,46 @@ final class ExportBatch
             }
             validate_roots($this->core, $dir);
         }
+    }
+
+    private function stage(string $stage, string $relative, string $bytes): void
+    {
+        $this->directories($stage, $relative);
         $hash = hash('sha256', $bytes);
         check(array_sum(array_column($this->state['files'], 'size')) + strlen($bytes) <= 8388608, 'Batch limit');
         $this->state['files'][$relative] = ['raw' => $hash, 'sha256' => $hash, 'size' => strlen($bytes)];
         $this->state['phase'] = 'writing';
         $this->save();
         publish("$stage/$relative", $bytes, 0600, null);
+    }
+
+    // Only a prefix of the ordered selection can have been staged. A single
+    // outstanding job is possible, and only in the polling phase.
+    private function resume(array $items): void
+    {
+        $s = $this->state;
+        $count = count($s['files']);
+        $jobs = count($s['jobs']);
+        check($s['version'] === 1 && $s['selection'] === $this->digest &&
+            in_array($s['phase'], ['next', 'poll', 'writing', 'complete'], true) &&
+            ($s['phase'] !== 'complete' || $count === count($items)) &&
+            ($s['phase'] !== 'writing' || $count > 0) &&
+            $jobs === $count + (int)($s['phase'] === 'poll') &&
+            array_keys($s['jobs']) === array_slice(array_keys($items), 0, $jobs) &&
+            array_keys($s['files']) === array_slice(array_column($items, 0), 0, $count) &&
+            count(array_unique($s['jobs'])) === $jobs, 'Reconciliation required');
+        foreach ($s['jobs'] as $job) {
+            check(is_string($job) && preg_match('/^[a-zA-Z0-9_-]{1,128}$/D', $job), 'Invalid stored job');
+        }
+        foreach ($s['files'] as $file) {
+            check(is_int($file['size']) && $file['size'] > 0 && $file['size'] <= 1048576 &&
+                $file['raw'] === $file['sha256'], 'Invalid file record');
+        }
+        if ($jobs) {
+            check(is_int($s['polls']) && $s['polls'] >= 0 && $s['polls'] <= 20, 'Invalid poll count');
+        }
+        check(is_int($s['updated']) && is_int($s['deadline']) && $s['deadline'] <= $s['updated'] + 300, 'Invalid time');
+        $this->client->delay(max(0, $s['updated'] - $this->client->now()));
     }
 
     private string $core;
@@ -228,9 +273,7 @@ final class ExportBatch
         if (file_exists($journal)) {
             $this->state = private_json($journal);
             $this->previous = hash_file('sha256', $journal);
-            check($this->state['version'] === 1 && $this->state['selection'] === $this->digest &&
-                !in_array($this->state['phase'], ['intent', 'stopped'], true), 'Reconciliation required');
-            $this->client->delay(max(0, $this->state['updated'] - $this->client->now()));
+            $this->resume($items);
         } else {
             check(count(scandir($this->work)) === 2, 'Expected empty batch');
             $this->state = ['version' => 1, 'selection' => $this->digest, 'created' => $this->client->now(),
@@ -264,6 +307,7 @@ final class ExportBatch
                 !file_exists("$stage/$relative")) {
                 $bytes = $this->download($this->state['jobs'][$id]);
                 check(hash('sha256', $bytes) === $this->state['files'][$relative]['raw'], 'Delivery changed');
+                $this->directories($stage, $relative);
                 publish("$stage/$relative", $bytes, 0600, null);
             }
             $reports[$relative] = $this->verify($stage, $relative, $args);

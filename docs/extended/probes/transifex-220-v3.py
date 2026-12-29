@@ -116,6 +116,19 @@ with tempfile.TemporaryDirectory() as tmp:
         reject(start+[redirect(),bad]+finish)
     reject(start+[poll('pending')]*20+[redirect(),deliver(ini)]+finish)
     reject(start+[redirect(),deliver(ini)]+finish[:2]+[deliver('<html>')])
+    # Exercise the actual page and batch ceilings with otherwise valid tails.
+    links = [listing] + [listing+'&page[cursor]='+str(i) for i in range(20)]
+    reject([resources([], links[i+1], links[i]) for i in range(20)] +
+           [resources(['one','two'], None, links[-1])] + start[1:] + [redirect(), deliver(ini)] + finish)
+    names = ['r'+str(i) for i in range(9)]
+    rows = [resources(names)]
+    large = ini+'#'+'x'*940000
+    for name in names:
+        write(core/('lang/EN/'+name+'.ini'), (core/'lang/EN/sample.ini').read_text())
+        rows.extend([submit(name),redirect(name),deliver(large)])
+    batch(mapping[:4]+[[[name,'ini',name] for name in names]])
+    run(rows,1)
+    assert len(json.loads((work/'jobs.json').read_text())['files']) == 8 and not (work/'ready').exists()
     batch()
     run([both, interrupt(submit('one'))], 75)
     assert json.loads((work/'jobs.json').read_text())['phase'] == 'intent'
@@ -134,6 +147,31 @@ with tempfile.TemporaryDirectory() as tmp:
     assert groups['candidate'] == ['HELLO'] and groups['markup_review'] == ['COUNT'], groups
     assert report['review']['demo/site/two/es.txt']['candidate'] == ['welcome']
     assert not (core/'lang_custom').exists() and not (core/'pages/comcode_custom').exists()
+    # The adapter never supplies import approval. Obtain fresh IDs after publication.
+    for name, ext, stem in mapping[4]:
+        suffix = '-page' if ext == 'txt' else ''
+        dest = core/('pages/comcode_custom' if suffix else 'lang_custom')/'ES'/(stem+'.'+ext)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        args = [core, stage, 'demo', 'site', name, 'es', 'ES', stem]
+        tool = 'transifex-preview.php'
+        approval = invoke('preview'+suffix, *args, tool=tool)['preview_id']
+        invoke('apply'+suffix, *args, '--confirm', digest, result=1, tool=tool)
+        assert not dest.exists()
+        invoke('apply'+suffix, *args, '--confirm', approval, tool=tool)
+        assert ('Página' if suffix else '¡Hola') in dest.read_text() and 'COUNT=' not in dest.read_text()
+        invoke('rollback', core, stage, '--confirm', approval, tool=tool)
+        assert not dest.exists()
+    # Recreate interruption between journal sync and file publication.
+    stage.rename(work/'pending')
+    journal = work/'jobs.json'
+    state = json.loads(journal.read_text())
+    write(journal, dict(state, phase='writing'))
+    (work/'pending/demo/site/two/es.txt').unlink()
+    run([redirect('two'), deliver('changed')], 1)
+    assert run([redirect('two'), deliver(page)]) == report
+    write(journal, dict(state, jobs={}))
+    run([],1)
+    write(journal, state)
     write(stage/'demo/site/one/es.ini', 'user change')
     run([],1)
     assert (stage/'demo/site/one/es.ini').read_text() == 'user change'
