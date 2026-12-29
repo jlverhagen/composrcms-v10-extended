@@ -24,10 +24,10 @@ function get_zone_name() { return 'site'; }
 function get_page_name() { return $GLOBALS['page']; }
 function get_site_salt() { return 'synthetic-site'; }
 function csrf_filter_active() { return $GLOBALS['filter']; }
-function generate_csrf_token() { return 'fixture-token'; }
+function generate_csrf_token() { return $GLOBALS['token']; }
 function check_csrf_token($token) {
     ++$GLOBALS['verified'];
-    if ($token !== 'fixture-token' || !$GLOBALS['valid']) throw new \RuntimeException('invalid form');
+    if ($token !== $GLOBALS['token'] || !$GLOBALS['valid']) throw new \RuntimeException('invalid form');
 }
 function do_lang($s, $arg = '') { return $s . $arg; }
 function escape_html($s) { return htmlspecialchars($s, ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8'); }
@@ -66,6 +66,7 @@ function reset_fixture() {
     $GLOBALS['SITE_DB'] = new DBFixture();
     $GLOBALS['enabled'] = '1';
     $GLOBALS['key'] = 'synthetic-key';
+    $GLOBALS['token'] = bin2hex(random_bytes(12));
     $GLOBALS['reader'] = 12;
     $GLOBALS['session'] = 'fixture-session';
     $GLOBALS['page'] = 'example';
@@ -89,7 +90,7 @@ function choose($text='Hello', $mode=1, $from='EN') {
     ck(str_contains($html, '<details') && str_contains($html, 'method="post"') && !str_contains($html, 'synthetic-key'), 'private review');
     ck(preg_match('/name="translation_request" value="([^"]+)"/', $html, $m) === 1, 'explicit submit');
     ck(!$GLOBALS['http'], 'review stays offline');
-    $_POST = ['csrf_token'=>'fixture-token','translation_request'=>$m[1]];
+    $_POST = ['csrf_token'=>$GLOBALS['token'],'translation_request'=>$m[1]];
     $_SERVER['REQUEST_METHOD'] = 'POST';
     return $html;
 }
@@ -142,6 +143,17 @@ tc('reader action required',function () {
     $GLOBALS['valid'] = false;
     try { render(); ck(false,'invalid token accepted'); } catch (\RuntimeException $e) { ck($e->getMessage() === 'invalid form','invalid token'); }
     ck(!$GLOBALS['http'], 'failed before transmission');
+});
+tc('resubmission after a failed provider request',function () {
+    reset_fixture();
+    choose();
+    $form = $_POST;
+    $GLOBALS['status'] = 503;
+    render();
+    $_POST = $form;
+    $GLOBALS['status'] = 200;
+    ck(str_contains(render(),'TRANSLATION_UNAVAILABLE') && count($GLOBALS['http']) === 1, 'no repeated delivery');
+    ck(count($GLOBALS['SITE_DB']->calls) === 3, 'no insert on replay');
 });
 tc('cold and warm native cache',function () {
     reset_fixture();
@@ -263,5 +275,21 @@ tc('resource and language validation', function () {
     }
     ck(translate_text('Hello', 1, 'bad id', 'FR') === null && !$GLOBALS['http'] && !$GLOBALS['SITE_DB']->calls, 'before lookup');
 
+});
+tc('concurrent claim and expiry rotation',function () {
+    reset_fixture();
+    choose();
+    $file = $GLOBALS['scratch'].'/safe_mode_temp/translation-221-'.(intdiv(time()+600,60)%12).'.bin';
+    $handle = fopen($file,'c+b');
+    flock($handle,LOCK_EX);
+    try {
+        ck(str_contains(render(),'TRANSLATION_UNAVAILABLE') && !$GLOBALS['http'], 'busy claim');
+    } finally {
+        fclose($handle);
+    }
+    $GLOBALS['clock'] += 720;
+    choose();
+    ck(str_contains(render(),'Bonjour') && count($GLOBALS['http']) === 1, 'new approval after rotation');
+    ck(!str_contains(file_get_contents($file),'Hello'),'no original retained in replay file');
 });
 echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual addon source/startup/symbol/registry plus token-extracted Core cache body with named callback dispatch. Native PHP JSON/serialize/strings and owned disposable cache files only. HTTP/API key/DB/schema/UI/language services captured. Synthetic consent and output #221. No live provider, credentials, user content, SQL, CMS bootstrap, actual Tempcode or browser.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);

@@ -88,6 +88,7 @@ function translation_lookup($text, $context, $from, $to, $interactive, &$prompt)
     }
 
     if (trim($text) === trim($text_result)) {
+        $prompt = '';
         return null;
     }
 
@@ -195,6 +196,49 @@ final class Translation_reader
         return hash_hmac('sha256', serialize($selection), get_site_salt());
     }
 
+    // Reserve before any outbound request. Twelve rotating expiry-minute
+    // buckets cover the ten-minute lifetime without retaining source text.
+    private static function claim($expires, $signature)
+    {
+        $minute = intdiv((int)$expires, 60);
+        $path = get_custom_file_base() . '/safe_mode_temp/translation-221-' . ($minute % 12) . '.bin';
+        if (is_link($path) || (file_exists($path) && !is_file($path))) {
+            return false;
+        }
+        $stream = @fopen($path, 'c+b');
+        if (!$stream) {
+            return false;
+        }
+        try {
+            if (!flock($stream, LOCK_EX | LOCK_NB) || $expires < time() || fstat($stream)['nlink'] !== 1) {
+                return false;
+            }
+            $header = fgets($stream, 32);
+            if ($header !== false && !preg_match('/^[0-9]+\n$/D', $header)) {
+                return false;
+            }
+            if ($header === false || (int)$header !== $minute) {
+                if ($header !== false && ((int)$header + 1) * 60 > time()) {
+                    return false;
+                }
+                $line = $minute . "\n";
+                if (!rewind($stream) || !ftruncate($stream, 0) || fwrite($stream, $line) !== strlen($line)) {
+                    return false;
+                }
+            } else {
+                $used = stream_get_contents($stream, 65 * 1024);
+                if ($used === false || strlen($used) >= 65 * 1024 || strlen($used) % 65 !== 0
+                    || strpos($used, $signature . "\n") !== false) {
+                    return false;
+                }
+            }
+            return fseek($stream, 0, SEEK_END) === 0 && fwrite($stream, $signature . "\n") === 65
+                && fflush($stream) && fsync($stream);
+        } finally {
+            fclose($stream);
+        }
+    }
+
     public static function request($map, &$prompt)
     {
         $from = $map['t_lang_from'] === '' ? null : str_replace('_', '-', strtolower($map['t_lang_from']));
@@ -231,7 +275,7 @@ final class Translation_reader
         $choice = $_POST['translation_request'] ?? null;
         if ($method !== 'POST' || !is_string($token) || $token === '' || !is_string($choice)
             || !preg_match('/^([0-9]{10})\.([0-9a-f]{64})$/D', $choice, $matches)
-            || $matches[1] < time() || $matches[1] > time() + 600
+            || $matches[1] <= time() || $matches[1] > time() + 600
             || !hash_equals(self::signature($map, $plain, $token, $matches[1]), $matches[2])) {
             return null;
         }
@@ -239,6 +283,9 @@ final class Translation_reader
         // Only one matching symbol may initiate work per submission.
         unset($_POST['translation_request']);
         $prompt = '<span role="status">' . escape_html(do_lang('translation_reader:TRANSLATION_UNAVAILABLE')) . '</span>';
+        if (!self::claim($matches[1], $matches[2])) {
+            return null;
+        }
         self::$reading_languages = true;
         try {
             if (_get_google_lang_code($to) === null || ($from !== null && _get_google_lang_code($from) === null)) {

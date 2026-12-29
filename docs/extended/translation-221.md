@@ -18,16 +18,51 @@ and #365 have separate lifecycles.
 - With the existing configured key, a cache hit uses the local result without
   consulting provider metadata. The existing schema and rows are unchanged.
 
+## Administrator and reader consent
+
+In Admin Zone, open Setup > Configuration > Site options >
+Internationalisation. **Allow readers to request Google translations**
+defaults to off. The existing Google key serves other Core features and
+does not enable the addon. An absent option, unavailable cURL, missing
+key or inactive CMS form protection prevents new requests. Disabling the
+option leaves cached translations intact. Clear affected page and block
+caches after updating templates or configuration.
+
+Use PROVIDE_WITH_TRANSLATION only in uncached, display-only areas that
+permit a details element and a form, outside other forms. For inline
+translations the review itself still needs room for a block. The route
+must accept a same-page POST without performing unrelated actions. Do not
+embed this control in private messages, restricted content or shared
+cached output. The offer is bound to the current reader and session.
+
+A cache miss offers a ten-minute review. The form displays the outgoing
+text and target and explains the shared site cache. HTML modes strip tags
+and decode entities once. This is not a reliable visible-text extractor.
+Review the exact preview for hidden text or sensitive data. The addon
+reconstructs the content from the current symbol on POST. It checks the
+reader, page, source, target, context, text and native form token before
+any metadata fetch or translation. Explicit requests can translate ASCII
+text into English. Direct PHP translate_text calls are now cache-only.
+
+A consumed approval cannot be used again after a failed call. Reload and
+review again to retry. The claim uses twelve rotating, locked local files
+under safe_mode_temp containing expiry minutes and signatures only.
+Each bucket holds at most 1,024 claims. A busy or unavailable bucket stops
+the request. This assumes a stable shared filesystem with flock and fsync.
+Do not clear it while approvals are outstanding. This is a duplicate guard,
+not a billing quota. Separate approved requests can still incur charges.
+Metadata and translation each use a fixed HTTPS destination, a header for
+the key, no redirects or automatic retries, a three-second connect timeout,
+an eight-second overall timeout and a 256 KiB response cap.
+
 ## Remaining work before approval
 
-A configured key can still trigger automatic requests on cache misses. Do
-not use this development snapshot with real content or credentials. Establish
-consent and permitted content scope before changing the ASCII heuristic.
-Review request authentication, timeouts, quota and response limits, error
-handling, language metadata expiry, cache access, exact matching, retention,
-uninstall behavior and attribution. The separate Core language editor also
-uses the key setting. Preserve its configuration. Repeat native installation,
-Tempcode, browser and cache acceptance on closed disposable installations.
+Review quotas, metadata failure caching, exact cache matching, access,
+retention, uninstall behavior and attribution. The existing translation
+table stores the original input and response and has no automatic expiry.
+The separate Core language editor keeps its own behavior. Repeat packaged
+installation, Tempcode, administrator settings, browser and cache checks on
+closed disposable sites. No live service or billing acceptance is implied.
 
 Run the isolated probe with the PHP tokenizer enabled, an absolute checkout
 and a fresh private scratch directory. Use synthetic data without networking.
