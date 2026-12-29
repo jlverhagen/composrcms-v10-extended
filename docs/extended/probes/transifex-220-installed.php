@@ -30,6 +30,29 @@ $ids220 = array_slice($argv, 3);
 require $FILE_BASE . '/sources/global.php';
 verify220(get_db_site() === 'render220' && get_option('site_closed') === '1', 'Closed site required');
 require_code('site');
+if ($action220 === 'install-package') {
+    verify220(preg_match('/^[0-9a-f]{64}$/D', $language220), 'Expected reviewed package hash');
+    $tar220 = $home . '/stage/language_ZZ-' . $language220 . '.tar';
+    verify220(realpath($tar220) === $tar220 && hash_file('sha256', $tar220) === $language220, 'Package changed');
+    foreach (['lang_custom/ZZ/trial220.ini', 'pages/comcode_custom/ZZ/trial220.txt',
+        'sources_custom/hooks/systems/addon_registry/language_ZZ.php'] as $target220) {
+        verify220(!file_exists($target220) && !is_link($target220), 'Existing file');
+    }
+    require_code('addons2');
+    require_code('tar');
+    require_code('files');
+    $archive220 = tar_open($tar220, 'rb');
+    $names220 = array_column(tar_get_directory($archive220), 'path');
+    tar_close($archive220);
+    sort($names220);
+    verify220($names220 === ['addon.inf', 'lang_custom/ZZ/trial220.ini', 'pages/comcode_custom/ZZ/trial220.txt',
+        'sources_custom/hooks/systems/addon_registry/language_ZZ.php'], 'Unexpected package members');
+    install_addon('language_ZZ.tar', null, true, true, $tar220);
+    verify220($GLOBALS['SITE_DB']->query_select_value_if_there('addons', 'addon_name',
+        ['addon_name' => 'language_ZZ']) === 'language_ZZ', 'Registration failed');
+    echo "PASS installed package\n";
+    exit;
+}
 if ($action220 === 'refresh') {
     require __DIR__ . '/../tools/transifex-cache.php';
     foreach ($ids220 as $id220) {

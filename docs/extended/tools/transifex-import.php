@@ -202,6 +202,10 @@ function dispatch(array $args): array
     if (in_array($op, ['preview', 'preview-page'], true)) {
         return preview($args);
     }
+    if (in_array($op, ['package-plan', 'package'], true)) {
+        require_once __DIR__ . '/transifex-package.php';
+        return package_translations($args);
+    }
     $rollback = $op === 'rollback';
     check(($rollback && count($args) === 6) ||
         (in_array($op, ['apply', 'apply-page'], true) && count($args) === 12), 'Invalid import command');
