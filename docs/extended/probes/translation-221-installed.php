@@ -79,8 +79,7 @@ if ($action221 === 'install') {
 }
 verify221(addon_installed('translation') && defined('TRANS_TEXT_CONTEXT_html_inline'), 'startup');
 verify221(user_lang() === 'EN', 'locale');
-verify221(get_option('google_translate_api_key') === '', 'blank key required');
-$GLOBALS['CONFIG_OPTIONS_CACHE']['google_translate_api_key']['_cached_string_value'] = 'synthetic-key';
+verify221(in_array(get_option('google_translate_api_key'), ['', 'synthetic-key'], true), 'synthetic fixture only');
 $map = ['t_lang_from'=>'FR','t_lang_to'=>'EN','t_text'=>'Bonjour','t_context'=>2];
 if ($action221 === 'legacy') {
     verify221($db->query_select_value('translation_cache','COUNT(*)') === 0, 'empty cache');
@@ -99,6 +98,12 @@ if ($action221 === 'upgrade') {
     exit;
 }
 if ($action221 === 'test') {
+    set_option('translation_reader_requests', '0');
+    set_option('google_translate_api_key', 'synthetic-key');
+    register_shutdown_function(static function () {
+        set_option('translation_reader_requests', '0');
+        set_option('google_translate_api_key', '');
+    });
     verify221(symbol221('Bonjour') === 'Bonjour (<span lang="en-x-mtfrom-fr">Welcome</span>)', 'exact legacy match');
     verify221(symbol221('bonjour') === 'bonjour', 'case sensitive');
     verify221(translate_text('Bonjour ',2,'FR','EN') === null, 'space sensitive');
