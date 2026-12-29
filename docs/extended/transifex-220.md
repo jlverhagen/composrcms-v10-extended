@@ -41,7 +41,7 @@ instead of .ini. Supply the page stem, for example 404. The source is the
 custom English page if present, otherwise the stock English page. Existing
 target pages are never replaced. Only root pages are supported.
 
-The checker accepts simple balanced b, i and u formatting and page titles,
+The checker accepts simple balanced b, i, u, s, tt, sub, sup and highlight formatting and page titles,
 with matching tag structure and line break counts per segment. Simple numbered
 INI placeholders may move within a segment. Plurals, dynamic expressions,
 HTML, attributes and richer markup need review. The stock 404 page has a
@@ -97,5 +97,56 @@ python3 docs/extended/probes/transifex-220-import.py /usr/bin/php /private/core
 
 The import probe uses a disposable fixture, the stock CMS language reader
 with filtering disabled and the stock 404 source. It interrupts a test copy
-before and after publication. Provider acceptance, installed CMS rendering,
-cache handling, richer markup, transport and archive generation remain open.
+before and after publication. Provider acceptance, authenticated browser work,
+external caches and richer markup remain open.
+
+## Closed installation and cache maintenance
+
+Keep the generic importer offline. For direct imports on a trusted, quiescent
+private copy, run a fresh, operator-controlled CMS maintenance CLI after apply
+and again after rollback. Load docs/extended/tools/transifex-cache.php after
+the normal CMS bootstrap and call translation_refresh($stage, $id) for each
+confirmed ID. It checks the private journal, installation roots, output or
+restored digest, and closed status. It expires the affected language .lcd
+and smart cache, or the corresponding root page rows, then uses the native
+block cache reset (including local persistent and guest page caches). This
+last step is site-wide. The helper refuses separate trees, active persistent
+cache providers and multilingual database storage. Keep the copy closed
+after an interrupted refresh and repeat it before rendering in a new process.
+Use normal CMS cache maintenance when deploying an updated Core because old
+page rows may already contain the wrong language.
+
+The single-language page cache stores one body per zone, page and theme.
+Only the fallback locale now uses that cache in this storage mode. Other
+locales use the normal uncached page renderer. This trades performance for
+language isolation. Multilingual database storage keeps its existing behavior.
+
+## Private translation addon
+
+Use one to 128 completed new-file imports in a single language, up to 8 MiB
+total and 100 bytes per archive path. Use a clean language with no registry
+hook. Previously existing overrides, changed files, repeated paths, mixed
+languages and rolled-back records are refused. The tool never scans uploads
+or includes local journals. Review the complete member list and digest.
+
+```
+php -n docs/extended/tools/transifex-preview.php package-plan "$CORE" "$STAGE" "$INI_ID" "$PAGE_ID"
+php -n docs/extended/tools/transifex-preview.php package "$CORE" "$STAGE" "$INI_ID" "$PAGE_ID" --confirm "$SHA256"
+```
+
+The stage receives an unsigned, deterministic language_LANG-SHA256.tar with
+the selected files, a fixed registry hook and addon.inf. No translator names
+or provider values become PHP code. Keep attribution and licensing under
+review before distribution. No upgrade or ownership transfer is implied.
+Install only into a separate disposable destination after verifying all listed
+paths and the addon ID are unused. Native addon installation has its own cache
+maintenance and is separate from the direct import rollback journal.
+
+The installed probe transifex-220-installed.php requires an isolated
+/var/tmp/render220.XXXXXX/core copy with its own render220 database, db.sock
+and closed site. It uses synthetic trial220 resources in EN and ZZ. Warm
+fallback first, apply the translations, refresh both receipts, alternate ZZ
+and EN requests, roll back, refresh and verify fallback. The install-package
+case takes the reviewed digest after rollback and verifies the expected four
+members before using the native installer. Require explicit PASS lines.
+The probe renders through request_page from CLI without a web listener.

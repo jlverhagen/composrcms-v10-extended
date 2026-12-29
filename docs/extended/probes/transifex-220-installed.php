@@ -20,6 +20,10 @@ chdir($FILE_BASE);
 require $FILE_BASE . '/_config.php';
 verify220($SITE_INFO['db_site'] === 'render220' && $SITE_INFO['db_site_host'] === 'localhost'
     && $SITE_INFO['db_forums'] === 'render220' && $SITE_INFO['db_forums_host'] === 'localhost', 'Private database required');
+$private220 = new mysqli('localhost', $SITE_INFO['db_site_user'], $SITE_INFO['db_site_password'], 'render220', 0, $home . '/db.sock');
+verify220(realpath($private220->query('SELECT @@datadir')->fetch_row()[0]) === $home . '/db'
+    && $private220->query("SELECT c_value FROM cms_config WHERE c_name='site_closed'")->fetch_row()[0] === '1', 'Unexpected database');
+$private220->close();
 unset($SITE_INFO);
 $RELATIVE_PATH = '';
 $EXTERNAL_CALL = true;
@@ -39,6 +43,7 @@ if ($action220 === 'install-package') {
         verify220(!file_exists($target220) && !is_link($target220), 'Existing file');
     }
     require_code('addons2');
+    require_code('abstract_file_manager');
     require_code('tar');
     require_code('files');
     $archive220 = tar_open($tar220, 'rb');
@@ -70,5 +75,5 @@ $html220 = request_page('trial220', true, '', null, true)->evaluate();
 $expected220 = $action220 === 'translated' ? 'Nuevo220' : 'Original220';
 echo 'ROUTE ', $route220[4], ' LABEL ', $label220, ' BODY ', substr(trim(strip_tags($html220)), 0, 120), "\n";
 verify220($label220 === $expected220 && str_contains($html220, $expected220 . 'Body'), 'Unexpected rendered locale');
-verify220(!str_contains($html220, '[tt]') && !str_contains($html220, '[sup]') && !str_contains($html220, '[s]'), 'Unrendered tag');
+verify220(!preg_match('~\[/?(?:tt|sup|sub|s|highlight|b)\]~', $html220), 'Unrendered tag');
 echo "PASS $action220 $language220\n";

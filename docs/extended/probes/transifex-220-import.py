@@ -1,6 +1,8 @@
 """Exercise the offline importer in a disposable directory. Pass PHP and checkout."""
 import fcntl
 import json
+import hashlib
+import tarfile
 import os
 from pathlib import Path
 import subprocess
@@ -105,7 +107,39 @@ with tempfile.TemporaryDirectory() as tmp:
     fresh = run('preview', *args)['preview_id']
     run('apply', *args, '--confirm', fresh)
     expect(dest.read_bytes().startswith(b'[strings]\nA='))
+    package = ['package-plan', core, stage, fresh]
+    plan = run(*package)
+    artifact = stage / plan['filename']
+    expect(not artifact.exists())
+    def build(*tokens):
+        return ['package', core, stage, *tokens, '--confirm', plan['sha256']]
+    run(*build(fresh, fresh), code=1)
+    run(*build(ident), code=1)
+    run('package', core, stage, fresh, '--confirm', '0' * 64, code=1)
+    expect(not artifact.exists())
+    data = dest.read_bytes()
+    dest.write_bytes(data + b'# changed')
+    run(*build(fresh), code=1)
+    dest.write_bytes(data)
+    put(artifact, b'preserve')
+    run(*build(fresh), code=1)
+    expect(artifact.read_bytes() == b'preserve')
+    artifact.unlink()
+    run(*build(fresh))
+    expect(hashlib.sha256(artifact.read_bytes()).hexdigest() == plan['sha256'])
+    with tarfile.open(artifact, 'r:') as archive:
+        expect(archive.getnames() == list(plan['members']))
+        for member in archive:
+            expect(member.isreg() and member.mtime == 0 and member.mode == 0o644)
+            body = archive.extractfile(member).read()
+            expect(hashlib.sha256(body).hexdigest() == plan['members'][member.name])
+            if member.name.endswith('.php'):
+                subprocess.run([php, '-n', '-l'], input=body, check=True, capture_output=True)
+    run(*build(fresh))
+    put(core / 'sources_custom/hooks/systems/addon_registry/language_ES.php', b'existing')
+    run(*package, code=1)
     run('rollback', core, stage, '--confirm', fresh)
+    run(*package, code=1)
     expect(not dest.exists())
     page = core / 'pages/comcode_custom/ES/example.txt'
     page.parent.mkdir(parents=True)
