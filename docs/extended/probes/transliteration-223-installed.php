@@ -82,7 +82,12 @@ if ($step223 !== '') {
     } elseif ($step223 === 'reclaim') {
         verify223(count($before) === 2 && $current() === $next223, 'Require history');
         $other = $make('9223002',$previous223,true);
+        verify223($other === $previous223 . '-2' && count($rows()) === 3, 'Historical alias reassigned');
         echo 'SECOND ' . $other . PHP_EOL;
+    } elseif ($step223 === 'return') {
+        verify223(count($before) === 3 && $current() === $next223, 'Missing migration history');
+        verify223($make('9223001','Щука',false) === $previous223 && count($rows()) === 3, 'Original owner could not reactivate');
+        verify223(find_id_via_url_moniker('poll', $previous223 . '-2') === '9223002', 'Suffix changed during reactivation');
     } elseif ($step223 === 'clear') {
         foreach ($before as $row) {
             $db->query_delete('url_id_monikers', $where + ['id'=>$row['id'],'m_resource_id'=>$row['m_resource_id'],'m_moniker'=>$row['m_moniker']]);
@@ -92,14 +97,13 @@ if ($step223 !== '') {
         verify223(in_array($step223, ['read','canonical','active','old','post','redirect','after'], true) && $before, 'Unknown or empty fixture');
         $expected = $step223 === 'read' ? $previous223 : $next223;
         verify223($current() === $expected, 'Stored canonical changed on lookup');
-        process_url_monikers('polls', $step223 !== 'old');
+        process_url_monikers('polls', !in_array($step223, ['old','after'], true));
         verify223($step223 !== 'redirect', 'Expected a redirect');
         $owner = find_id_via_url_moniker('poll', $step223 === 'active' || $step223 === 'canonical' ? $next223 : $previous223);
         verify223($owner === $_GET['id'] && $before === $rows(), 'Resolution changed rows or disagreed');
+        verify223($owner === '9223001', 'Unexpected owner');
         if ($step223 === 'after') {
             echo 'OWNER ' . $owner . PHP_EOL;
-        } else {
-            verify223($owner === '9223001', 'Unexpected owner');
         }
     }
     echo 'PASS ' . $step223 . PHP_EOL;

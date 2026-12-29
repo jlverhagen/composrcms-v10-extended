@@ -748,11 +748,12 @@ function suggest_new_idmoniker_for($page, $type, $id, $zone, $moniker_src, $is_n
     }
 
     // Insert
-    $GLOBALS['SITE_DB']->query_delete('url_id_monikers', array(    // It's possible we're re-activating a deprecated one
-                                                                   'm_resource_page' => $page,
-                                                                   'm_resource_type' => $type,
-                                                                   'm_moniker' => $moniker,
-    ));
+    $replace = array('m_resource_page' => $page, 'm_resource_type' => $type, 'm_moniker' => $moniker);
+    if (!$manually_chosen_now && $type != '') {
+        // Reactivation must never remove a different resource's history.
+        $replace['m_resource_id'] = $id;
+    }
+    $GLOBALS['SITE_DB']->query_delete('url_id_monikers', $replace);
     $GLOBALS['SITE_DB']->query_insert('url_id_monikers', array(
         'm_resource_page' => $page,
         'm_resource_type' => $type,
@@ -813,7 +814,12 @@ function _choose_moniker($page, $type, $id, $moniker_src, $no_exists_check_for =
             $dupe_sql .= ' OR m_moniker_reversed LIKE \'' . db_encode_like(strrev('%/' . $moniker)) . '\'';
         }
         $dupe_sql .= ')';
-        $dupe_sql .= ' AND m_deprecated=0';
+        // Typed aliases still resolve and redirect. The owner is excluded
+        // above so it can reactivate its own previous name. Keep the
+        // separate zone-based Comcode page lookup unchanged.
+        if ($type == '') {
+            $dupe_sql .= ' AND m_deprecated=0';
+        }
         $test = $GLOBALS['SITE_DB']->query_value_if_there($dupe_sql, false, true);
         if (!is_null($test)) { // Oh dear, will pass to next iteration, but trying a new moniker
             if ($next_num == 1) {
