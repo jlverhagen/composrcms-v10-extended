@@ -62,5 +62,9 @@ if ($native) {
 foreach (['CAFÉ'=>'cafe', 'Cafe'=>'cafe', 'HELLO WORLD'=>'hello-world', '123'=>'-123', ''=>'untitled'] as $input=>$expected) {
     check223(_generate_moniker((string)$input) === $expected, 'Unexpected stem for ' . $input);
 }
+$sample = _generate_moniker('Щука');
+if (!$native) {
+    check223($sample === 'shchuka', 'Legacy Cyrillic mapping changed');
+}
 echo json_encode(['php'=>PHP_VERSION, 'mode'=>$mode, 'icu'=>$native ? INTL_ICU_VERSION : null,
-    'raw'=>$raw, 'stem'=>_generate_moniker('CAFÉ'), 'status'=>'PASS'], JSON_THROW_ON_ERROR) . PHP_EOL;
+    'cyrillic'=>$sample, 'raw'=>$raw, 'stem'=>_generate_moniker('CAFÉ'), 'status'=>'PASS'], JSON_THROW_ON_ERROR) . PHP_EOL;
