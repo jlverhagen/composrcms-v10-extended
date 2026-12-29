@@ -58,8 +58,9 @@ moniker records. Never run it against an existing user site.
 
 See [component notices and source comparison](transliteration-223-notices.md).
 The registry now distinguishes the CPAL integration, Artistic package,
-LGPL class notice and Perl data terms. PHP 8.2–8.5 loaded all 179 listed
-paths. No changes to the class, tables of characters or startup behavior.
+LGPL class notice and Perl data terms. The original 179 PHP files remain. Version 10.01 also ships four notice
+files. Only a modification notice changed in the PHP class. The mapping
+banks and startup logic are unchanged.
 
 ## Cross-request migration review
 
@@ -120,8 +121,71 @@ a consistent database and configuration backup, compare generated paths
 for representative titles and verify old links, manual paths and duplicate
 suffixes on a private restore. Reverting an engine alone does not undo
 saved edits. No automatic conversion, bulk regeneration or automatic
-rollback is supplied. The tests cover sequential requests in one flat
-route. They do not establish concurrent uniqueness, nested scope behavior,
-custom rewrite rules, manual conflicts, end-to-end HTTP rendering or
-InnoDB acceptance. The earlier [W15 report](php-w15-transliteration-2026-12-03.json)
-covers 44,636 non-ASCII entries. No exhaustive remapping was needed here.
+rollback is supplied. The redirect checks use a flat poll route. Custom rewrite
+rules, explicit manual conflicts, FPM/browser operation and InnoDB remain
+outside these results.
+
+## Concurrent creation and nested paths
+
+On 2026-12-28, eight simultaneous writers on the private MyISAM database
+created eight rows but only four unique names in the baseline. A separate
+three-level gallery move incorrectly reused the final component of the old
+path even when another owner had reserved it in the new parent.
+
+Typed allocations through suggest_new_idmoniker_for on MySQL/MariaDB
+now use a connection-level named lock per database and table prefix.
+The lock spans selection and writing. Recursive parent generation shares
+the allocation, duplicate lookup uses the writer, and the old path shortcut
+requires the complete destination path. No table conversion, new index or
+bulk rewrite is involved. A five-second lock timeout returns an empty
+suggestion before changing rows. A PHP 8.5 test with another connection
+holding the lock verified no new record. Allocation resumed after release.
+
+Use the same CLI isolation and installed probe as above, with
+MONIKER223_STEP unset. Run each case via MONIKER223_CASE.
+
+- For race, use a fresh 12-digit lower-case hexadecimal MONIKER223_BATCH.
+  Make an empty race223-<batch> directory in the private fixture root.
+  Start eight processes with MONIKER223_WORKER set to 1 through 8, wait
+  for all eight ready files and create go inside that directory. Join all
+  processes before running check and cleanup. Require eight successes,
+  eight owners and eight distinct names. Never share the race223 scope.
+- For nested, leave gallery monikers empty in the private CMS. The real
+  gallery metadata points at a connection-local temporary hierarchy. Two
+  parks under different parents can both contain cafe. A sibling takes
+  cafe-2. Renaming the original retains its alias. A third item takes
+  cafe-3 and the item moving from the other park takes cafe-4. Both old
+  paths still resolve to the original owners.
+
+All eight combinations of the two engines and PHP 8.2–8.5 passed both
+tests, for 64 concurrent allocations. This covers cooperating calls in
+autocommit on one writer. It is not a uniqueness constraint for direct
+SQL, manual overrides or independent servers. Existing duplicate data
+is not repaired. The lock serializes typed allocations across the site,
+so high-volume changes should be monitored for contention. The test
+does not simulate process death between deprecation and insertion.
+
+## Private package acceptance
+
+Core payload 2f682e81, final installed probes a4848c7c and Hub 523462ab.
+The Hub built an unsigned selection of 102 addons with 4,720 payloads.
+Transliteration 10.01 used transliteration-10.x.tar with the revision
+inside addon.inf. The same naming convention now covers Stealr and
+Translation 10.01. The Stealr audit passed on all four PHP versions.
+The per-runtime Transliteration package matched the full catalogue digest
+and the audit rechecked all 44,636 stored non-ASCII mappings.
+
+Use the isolated CLI prerequisites above for transliteration-223-package.php.
+Place clean pre-change and candidate trees in oldcore223 and auditcore223
+under the fixture root. Stage the matching 10.00 and 10.01 archives under
+oldpkg223 and verified223/82/package respectively. Start with no registration
+or files for this addon. The probe checks installed bytes against these
+trees before upgrade and removal. Do not run it on customized installations.
+
+On PHP 8.2 with intl omitted, old followed by upgrade registered the
+candidate over the prior package. Each engine and PHP version then ran
+check, remove, absent, install and check in independent processes. Native
+intl remained available during removal. Without intl the fallback returned
+only after installation. The final eight cross-engine sequences and 16 CGI
+redirects passed on the reinstalled package. The disposable table ended at
+24 original rows with no test rows. No signed package or deployment was made.
