@@ -1,5 +1,5 @@
 <?php
-// Disposable closed FPM copy only. Only the current connection sees these fixtures.
+// Disposable closed CMS copy only. Only the current connection sees these fixtures.
 if (!isset($dir) || __DIR__ !== $dir || !addon_installed('under18s') || get_option('site_closed') !== '1') exit('fixture');
 error_reporting(E_ALL);
 set_error_handler(static function ($n, $s, $f, $l) {
@@ -20,9 +20,10 @@ try {
     age_check($hook->get_bound_group_ids() === [$group], 'binding');
     $db = $GLOBALS['FORUM_DB'];
     $p = $db->get_table_prefix();
-    $db->query("CREATE TEMPORARY TABLE {$p}f_group_members (gm_group_id INT, gm_member_id INT, gm_validated INT)");
-    $db->query("CREATE TEMPORARY TABLE {$p}f_member_custom_fields (mf_member_id INT)");
-    $db->query("CREATE TEMPORARY TABLE {$p}f_members (id INT PRIMARY KEY, m_username VARCHAR(40), m_primary_group INT DEFAULT 3, m_on_probation_until INT, m_dob_year INT, m_dob_month TINYINT, m_dob_day TINYINT, w15 INT)");
+    $engine = getenv("UNDER18S_TEST_ENGINE") === "InnoDB" ? "InnoDB" : "MyISAM";
+    $db->query("CREATE TEMPORARY TABLE {$p}f_group_members (gm_group_id INT, gm_member_id INT, gm_validated INT) ENGINE=$engine");
+    $db->query("CREATE TEMPORARY TABLE {$p}f_member_custom_fields (mf_member_id INT) ENGINE=$engine");
+    $db->query("CREATE TEMPORARY TABLE {$p}f_members (id INT PRIMARY KEY, m_username VARCHAR(40), m_primary_group INT DEFAULT 3, m_on_probation_until INT, m_dob_year INT, m_dob_month TINYINT, m_dob_day TINYINT, w15 INT) ENGINE=$engine");
     age_check($hook->get_member_list_count($group) == 0 && !$hook->get_member_list($group), 'empty');
     $year = (int)date('Y') - 18;
     $month = (int)date('m');
@@ -58,6 +59,43 @@ try {
     $details = cns_get_group_members_raw($group, false, true, true);
     age_check(count($details) === 3 && array_column($details, 'implicit') === [true,true,true], 'implicit flags');
     age_check(!isset(cns_get_members_groups(910002, false, false, false)[$group]), 'opt out');
+    // Characterize historical behavior only. All mutations target connection-local fixtures.
+    age_check(!isset($GLOBALS['LDAP_CONNECTION']), 'local membership only');
+    $db->query("INSERT INTO {$p}f_group_members (gm_group_id,gm_member_id,gm_validated) VALUES ($group,910003,1),($group,910001,1)");
+    $db->query("UPDATE {$p}f_members SET m_primary_group=$group WHERE id=910005 AND w15=1");
+    unset($GLOBALS['CNS_DRIVER']->MEMBER_ROWS_CACHED[910005]);
+    unset($GLOBALS['GROUP_MEMBERS_CACHE'][910003], $GLOBALS['GROUP_MEMBERS_CACHE'][910005]);
+    foreach ([910003, 910005] as $id) {
+        age_check(isset(cns_get_members_groups($id, false, false, false)[$group]), 'conventional '.$id);
+    }
+    $raw = cns_get_group_members_raw($group);
+    age_check(count($raw) === 4 && cns_get_group_members_raw_count($group) == 6, 'legacy overlap count');
+    age_check(count(cns_get_group_members_raw($group, true, false, true, true, 1, 0)) > 1, 'per-source page limit');
+    $saved = $GLOBALS['PROBATION_GROUP_CACHE'];
+    try {
+        $GLOBALS['PROBATION_GROUP_CACHE'] = $group;
+        $db->query("UPDATE {$p}f_members SET m_on_probation_until=".(time()+3600)." WHERE id=910003 AND w15=1");
+        unset($GLOBALS['CNS_DRIVER']->MEMBER_ROWS_CACHED[910003]);
+        $raw = cns_get_group_members_raw($group);
+        age_check(count($raw) === 5 && count(array_unique($raw)) === 4 && cns_get_group_members_raw_count($group) == 7, 'legacy probation duplicate');
+        age_check(cns_get_members_groups(910003) === [$group => true], 'probation precedence');
+    } finally {
+        $GLOBALS['PROBATION_GROUP_CACHE'] = $saved;
+    }
+    $db->query("UPDATE {$p}f_members SET m_on_probation_until=NULL,m_dob_year=NULL,m_dob_month=NULL,m_dob_day=NULL WHERE id IN (910002,910003,910005) AND w15=1");
+    age_check(!$hook->is_member_within(910002, $group) && !$hook->get_member_list($group), 'removed dates');
+    age_check(isset(cns_get_members_groups(910002, false, false, true)[$group]), 'legacy cached result');
+    foreach ([910002,910003,910005] as $id) {
+        unset($GLOBALS['GROUP_MEMBERS_CACHE'][$id]);
+        age_check(isset(cns_get_members_groups($id, false, false, true)[$group]) === ($id !== 910002), 'after cache reset '.$id);
+    }
+    $db->query("UPDATE {$p}f_members SET m_dob_year=".($year+1)." WHERE id=910002 AND w15=1");
+    age_check($hook->is_member_within(910002, $group), 'legacy partial date');
+    $db->query("UPDATE {$p}f_members SET m_dob_year=".($year+19).",m_dob_month=2,m_dob_day=31 WHERE id=910002 AND w15=1");
+    age_check($hook->is_member_within(910002, $group), 'legacy invalid future date');
+    $db->query("DELETE FROM {$p}f_members WHERE id=910002 AND w15=1");
+    age_check(!$hook->is_member_within(910002, $group), 'deleted fixture via SQL');
+    age_check($db->query_select_value('f_group_members', 'COUNT(*)') == 2, 'manual rows intact');
 } catch (Throwable $e) {
     echo 'FAIL '.basename($e->getFile()).':'.$e->getLine().' '.$e->getMessage()."\n";
 } finally {
