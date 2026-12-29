@@ -1747,6 +1747,40 @@ function _load_comcodes_page_from_cache($pages)
 }
 
 /**
+ * Expire the cached page for all themes, including the title translations.
+ * Only use IDs owned by the cache rows being discarded.
+ */
+function expire_comcode_page_rows($zone, $codename)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $where = array('the_zone' => $zone, 'the_page' => $codename);
+    if (multi_lang_content()) {
+        $rows = $db->query_select('cached_comcode_pages', array('the_theme', 'string_index', 'cc_page_title'), $where, '', null, null, false, array());
+        foreach ($rows as $row) {
+            // Detach the title only if this exact generation still owns it.
+            // The driver reports affected rows for UPDATE but not DELETE.
+            $title = $row['cc_page_title'];
+            if ($title !== null) {
+                if ($db->query_update('cached_comcode_pages', array('cc_page_title' => null), $where + $row, '', 1, null, true) !== 1) {
+                    continue;
+                }
+                $row['cc_page_title'] = null;
+                if ($title > 0) {
+                    delete_lang($title);
+                }
+            }
+            $db->query_delete('cached_comcode_pages', $where + $row);
+            if ($row['string_index'] > 0) {
+                delete_lang($row['string_index']);
+            }
+        }
+    } else {
+        $db->query_delete('cached_comcode_pages', $where);
+    }
+    $GLOBALS['COMCODE_PAGE_RUNTIME_CACHE'] = array();
+}
+
+/**
  * Get the parsed contents of a Comcode page.
  *
  * @param  PATH $string The relative (to Composr's base directory) path to the page (e.g. pages/comcode/EN/start.txt)
@@ -1823,18 +1857,15 @@ function load_comcode_page($string, $zone, $codename, $file_base = null, $being_
         'p_order' => 0,
     );
 
-    if ((has_caching_for('comcode_page')) && (get_param_integer('keep_print', 0) == 0)) {
+    // Single-language storage has only one compiled body per zone/page/theme.
+    // Reserve that row for the fallback locale. Other locales must neither
+    // read it nor replace it with a translated page (including panel requests).
+    if (has_caching_for('comcode_page') && (get_param_integer('keep_print', 0) == 0)
+        && (multi_lang_content() || user_lang() === fallback_lang())) {
         $support_smart_decaching = support_smart_decaching();
 
         if (is_browser_decaching()) {
-            $comcode_page = $GLOBALS['SITE_DB']->query_select('cached_comcode_pages', array('string_index', 'cc_page_title'), array('the_page' => $codename, 'the_zone' => $zone, 'the_theme' => $GLOBALS['FORUM_DRIVER']->get_theme()), '', 1, 0, false, array());
-            if (isset($comcode_page[0])) {
-                if ($comcode_page[0]['string_index'] !== null) {
-                    delete_lang($comcode_page[0]['string_index']);
-                }
-                $GLOBALS['SITE_DB']->query_delete('cached_comcode_pages', array('the_page' => $codename, 'the_zone' => $zone));
-                $GLOBALS['COMCODE_PAGE_RUNTIME_CACHE'] = array();
-            }
+            expire_comcode_page_rows($zone, $codename);
         }
         $theme = $GLOBALS['FORUM_DRIVER']->get_theme();
         if ($GLOBALS['PERSISTENT_CACHE'] !== null) {
@@ -1873,9 +1904,7 @@ function load_comcode_page($string, $zone, $codename, $file_base = null, $being_
                         $mtime = time(); // Timezone error, we have to assume that cache is ok rather than letting us get in a loop decaching the file. It'll get fixed automatically in a few hours when the hours of the timezone difference passes.
                     }
                     $GLOBALS['SITE_DB']->query_update('comcode_pages', array('p_edit_date' => $mtime), array('the_page' => $codename, 'the_zone' => $zone), '', 1);
-                    $GLOBALS['SITE_DB']->query_delete('cached_comcode_pages', array('the_zone' => $zone, 'the_page' => $codename));
-                    delete_lang($comcode_page_row['string_index']);
-                    $GLOBALS['COMCODE_PAGE_RUNTIME_CACHE'] = array();
+                    expire_comcode_page_rows($zone, $codename);
 
                     $db_set = null;
                     $comcode_page_row = null;
