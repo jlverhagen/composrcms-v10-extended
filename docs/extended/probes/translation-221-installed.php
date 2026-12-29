@@ -135,9 +135,16 @@ if ($action221 === 'cleanup') {
     $hook->run();
     $hook->run();
     verify221($db->query_select_value('translation_recent','COUNT(*)') === 1, 'purge only expired');
-    $db->query_delete('translation_recent',['r_key'=>hash('sha256','3600')]);
+    require_code('hooks/systems/cleanup/translation_recent');
+    $clear = new Hook_cleanup_translation_recent();
+    verify221($clear->info()['type'] === 'cache' && str_contains($clear->info()['title']->evaluate(), 'translations'), 'native cache action');
+    $before = $db->query_select('translation_budget',['*']);
+    $clear->run();
+    $clear->run();
+    verify221($db->query_select_value('translation_recent','COUNT(*)') === 0
+        && $before === $db->query_select('translation_budget',['*']), 'bounded clear preserves usage');
     verify221($db->query_select_value('translation_cache','COUNT(*)') === 1,'legacy intact');
-    echo "PASS expiry maintenance\n";
+    echo "PASS expiry and native cache clear\n";
     exit;
 }
 if ($action221 === 'reinstall') {

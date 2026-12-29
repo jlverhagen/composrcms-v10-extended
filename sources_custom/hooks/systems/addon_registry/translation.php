@@ -151,6 +151,7 @@ If you omit the source language then it will be autodetected.
             'sources_custom/hooks/systems/addon_registry/translation.php',
             'sources_custom/translation.php',
             'sources_custom/hooks/systems/cron/translation_expiry.php',
+            'sources_custom/hooks/systems/cleanup/translation_recent.php',
             'sources_custom/hooks/systems/config/translation_reader_requests.php',
             'lang_custom/EN/translation_reader.ini',
             'sources_custom/hooks/systems/symbols/PROVIDE_WITH_TRANSLATION.php',
