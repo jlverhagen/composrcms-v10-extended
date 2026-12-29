@@ -1,5 +1,5 @@
 <?php
-// Offline comparison only. Never bootstrap the CMS or load provider configuration.
+// Offline translation utility. Never bootstrap the CMS or load provider configuration.
 namespace Extended\TranslationPreview;
 
 if (PHP_SAPI !== 'cli') {
@@ -13,7 +13,7 @@ function check(bool $ok, string $reason): void
     }
 }
 
-function read_ini(string $root, string $relative, bool $required, bool $incoming, array &$digests): array
+function read_input(string $root, string $relative, bool $required, bool $incoming, array &$digests, int $limit = 1048576): ?string
 {
     $path = $root;
     foreach (explode('/', $relative) as $part) {
@@ -23,20 +23,33 @@ function read_ini(string $root, string $relative, bool $required, bool $incoming
         if (!file_exists($path)) {
             check(!$required, 'Missing input');
             $digests[$relative] = null;
-            return [];
+            return null;
         }
     }
     check(is_file($path) && realpath($path) === $path && stat($path)['nlink'] === 1, 'Expected regular file');
     check(!$incoming || (fileperms($path) & 0077) === 0, 'Private input required');
-    $raw = file_get_contents($path, false, null, 0, 1048577);
-    check($raw !== false && strlen($raw) <= 1048576 && strlen($raw) === filesize($path), 'Invalid input size');
+    $raw = file_get_contents($path, false, null, 0, $limit + 1);
+    check($raw !== false && strlen($raw) <= $limit && strlen($raw) === filesize($path), 'Invalid input size');
     $digests[$relative] = hash('sha256', $raw);
     $text = str_replace("\r\n", "\n", $raw);
     check(preg_match('//u', $text) === 1 && !preg_match('/[\x00-\x08\x0b-\x1f\x7f]/', $text), 'Invalid text');
+    return $raw;
+}
+
+function read_ini(string $root, string $relative, bool $required, bool $incoming, array &$digests): array
+{
+    $raw = read_input($root, $relative, $required, $incoming, $digests);
+    return $raw === null ? [] : parse_strings($raw, $required, $incoming);
+}
+
+function parse_strings(string $raw, bool $required, bool $incoming): array
+{
+    $text = str_replace("\r\n", "\n", $raw);
     $section = '';
     $seen = $strings = [];
     foreach (explode("\n", $text) as $line) {
-        if ($line === '' || $line[0] === '#') {
+        // Core treats even a line starting with # as a key if it contains '='.
+        if ($line === '' || ($line[0] === '#' && !str_contains($line, '='))) {
             continue;
         }
         if (in_array($line, ['[descriptions]', '[runtime_processing]', '[strings]'], true)) {
@@ -64,26 +77,28 @@ function parameters(string $value): array
     return $matches[1];
 }
 
-function preview(array $args): array
+function preview(array $args, ?array &$record = null): array
 {
-    check(count($args) === 10 && $args[1] === 'preview', 'Expected preview CORE STAGE ORG PROJECT RESOURCE LOCALE LANG FILE');
+    check(count($args) === 10 && in_array($args[1], ['preview', 'preview-page'], true), 'Expected preview CORE STAGE ORG PROJECT RESOURCE LOCALE LANG FILE');
     [, , $core, $stage, $org, $project, $resource, $locale, $lang, $file] = $args;
-    foreach ([$core, $stage] as $root) {
-        check(str_starts_with($root, '/') && $root !== '/' && realpath($root) === $root && is_dir($root), 'Expected canonical directory');
-    }
-    check(!str_starts_with($stage . '/', $core . '/') && !str_starts_with($core . '/', $stage . '/') && (fileperms($stage) & 0777) === 0700, 'Separate private stage required');
+    validate_roots($core, $stage);
     foreach ([$org, $project, $resource, $locale] as $slug) {
         check(preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/D', $slug) === 1, 'Invalid provider identifier');
     }
     check(preg_match('/^[A-Z]{2,3}(?:_[A-Z]{2})?$/D', $lang) === 1 && $lang !== 'EN', 'Invalid target');
     check(preg_match('/^[a-z][a-z0-9_]{0,79}$/D', $file) === 1, 'Invalid file stem');
     $hashes = [];
+    if ($args[1] === 'preview-page') {
+        return page_plan($args, $record);
+    }
     $incoming = read_ini($stage, "$org/$project/$resource/$locale.ini", true, true, $hashes);
     $source = read_ini($core, "lang/EN/$file.ini", true, false, $hashes);
     $custom = read_ini($core, "lang_custom/EN/$file.ini", false, false, $hashes);
     $source = $custom + $source;
     $stock = read_ini($core, "lang/$lang/$file.ini", false, false, $hashes);
-    $overrides = read_ini($core, "lang_custom/$lang/$file.ini", false, false, $hashes);
+    $target = "lang_custom/$lang/$file.ini";
+    $before = read_input($core, $target, false, false, $hashes);
+    $overrides = $before === null ? [] : parse_strings($before, false, false);
     $local = $overrides + $stock;
     check(!array_diff_key($incoming, $source), 'Unknown source key');
     $keys = $source + $local;
@@ -100,20 +115,35 @@ function preview(array $args): array
             isset($overrides[$key]) => 'custom_conflict',
             isset($stock[$key]) => 'stock_conflict',
             $source[$key] === $value => 'source_copy',
+            !compatible_text($source[$key], $value, false) => 'markup_review',
             default => 'candidate',
         };
         $groups[$status][] = (string)$key;
     }
-    $report = ['format' => 1, 'mode' => 'preview', 'mapping' => array_slice($args, 3), 'sha256' => $hashes, 'groups' => $groups];
-    return $report + ['preview_id' => hash('sha256', json_encode($report, JSON_THROW_ON_ERROR))];
+    $add = [];
+    foreach ($groups['candidate'] ?? [] as $key) {
+        $add[$key] = $incoming[$key];
+    }
+    $after = $add ? merge_strings($before, $overrides, $add) : null;
+    return plan($args, $target, $before, $after, $hashes, $groups, $record);
 }
+
+require_once __DIR__ . '/transifex-import.php';
 
 set_error_handler(static function () {
     throw new \RuntimeException('Input unavailable');
 });
 try {
-    echo json_encode(preview($argv), JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT), "\n";
+    echo json_encode(dispatch($argv), JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT), "\n";
 } catch (\Throwable $error) {
     fwrite(STDERR, ($error instanceof \RuntimeException ? $error->getMessage() : 'Preview failed') . "\n");
     exit(1);
+}
+
+function validate_roots(string $core, string $stage): void
+{
+    foreach ([$core, $stage] as $root) {
+        check(str_starts_with($root, '/') && $root !== '/' && realpath($root) === $root && is_dir($root), 'Expected canonical directory');
+    }
+    check(!str_starts_with($stage . '/', $core . '/') && !str_starts_with($core . '/', $stage . '/') && (fileperms($stage) & 0777) === 0700, 'Separate private stage required');
 }

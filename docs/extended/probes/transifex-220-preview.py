@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as temp:
     src = core / 'lang/EN/example.ini'
     local = core / 'lang_custom/ES/example.ini'
     staged = stage / 'org/demo/messages/es_ES.ini'
-    put(src, b'[descriptions]\nA=Note\n[strings]\nA=Hello {1}\nB=b\nC=c\nD=d\nE=e\nF={1|x|y}\nG=g\nH=h\n')
+    put(src, b'[descriptions]\nA=Note\n[strings]\nA=Hello {1}\\n\nB=b\nC=c\nD=d\nE=e\nF={1|x|y}\nG=g\nH=h\n')
     put(core / 'lang_custom/EN/example.ini', b'[strings]\nI=i\n')
     put(core / 'lang/ES/example.ini', b'[strings]\nB=old\nC=stock\nD=same\n')
     put(local, b'[strings]\nB=custom\nLOCAL=local\n')
