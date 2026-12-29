@@ -58,6 +58,31 @@ if ($action220 === 'install-package') {
     echo "PASS installed package\n";
     exit;
 }
+if ($action220 === 'expire-test') {
+    verify220(multi_lang_content(), 'Multilingual fixture required');
+    $db220 = $GLOBALS['SITE_DB'];
+    $where220 = ['the_zone' => '', 'the_page' => 'trial220'];
+    $rows220 = $db220->query_select('cached_comcode_pages', ['cc_page_title', 'string_index'], $where220, '', null, null, false, []);
+    verify220(count($rows220) > 0, 'Warm page required');
+    $before220 = $db220->query_select_value('translate', 'COUNT(*)');
+    $count220 = 0;
+    foreach ($rows220 as $row220) {
+        foreach ($row220 as $key220) {
+            $count220 += $db220->query_select_value('translate', 'COUNT(*)', ['id' => $key220]);
+        }
+    }
+    expire_comcode_page_rows('', 'trial220');
+    expire_comcode_page_rows('', 'trial220');
+    verify220($count220 >= 2 && $db220->query_select_value('translate', 'COUNT(*)') === $before220 - $count220
+        && $db220->query_select_value('cached_comcode_pages', 'COUNT(*)', $where220) === 0, 'Unexpected eviction count');
+    foreach ($rows220 as $row220) {
+        foreach ($row220 as $key220) {
+            verify220($db220->query_select_value('translate', 'COUNT(*)', ['id' => $key220]) === 0, 'Orphan cache row');
+        }
+    }
+    echo "PASS title and body eviction\n";
+    exit;
+}
 if ($action220 === 'refresh') {
     require __DIR__ . '/../tools/transifex-cache.php';
     foreach ($ids220 as $id220) {
