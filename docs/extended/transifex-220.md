@@ -97,8 +97,8 @@ python3 docs/extended/probes/transifex-220-import.py /usr/bin/php /private/core
 
 The import probe uses a disposable fixture, the stock CMS language reader
 with filtering disabled and the stock 404 source. It interrupts a test copy
-before and after publication. Provider acceptance, authenticated browser work,
-external caches and richer markup remain open.
+before and after publication. Provider acceptance, external caches and richer markup remain open.
+See [provider planning](transifex-220-provider.md) for the opt-in transport design.
 
 ## Closed installation and cache maintenance
 
@@ -108,10 +108,14 @@ and again after rollback. Load docs/extended/tools/transifex-cache.php after
 the normal CMS bootstrap and call translation_refresh($stage, $id) for each
 confirmed ID. It checks the private journal, installation roots, output or
 restored digest, and closed status. It expires the affected language .lcd
-and smart cache, or the corresponding root page rows, then uses the native
+and smart cache, or the corresponding root page entries, then uses the native
 block cache reset (including local persistent and guest page caches). This
 last step is site-wide. The helper refuses separate trees, active persistent
-cache providers and multilingual database storage. Keep the copy closed
+cache providers. With multilingual storage, it expires only the selected
+locale for each theme’s cached title and body. The shared translation IDs
+stay mapped. The ordinary CMS timestamp and browser reload paths can rebuild
+all theme rows for the page. They now expire the old title along with the
+body. Existing orphan records are never swept. Keep the copy closed
 after an interrupted refresh and repeat it before rendering in a new process.
 Use normal CMS cache maintenance when deploying an updated Core because old
 page rows may already contain the wrong language.
@@ -119,7 +123,7 @@ page rows may already contain the wrong language.
 The single-language page cache stores one body per zone, page and theme.
 Only the fallback locale now uses that cache in this storage mode. Other
 locales use the normal uncached page renderer. This trades performance for
-language isolation. Multilingual database storage keeps its existing behavior.
+language isolation. Multilingual storage can cache each locale under shared page IDs.
 
 ## Private translation addon
 
@@ -150,3 +154,30 @@ and EN requests, roll back, refresh and verify fallback. The install-package
 case takes the reviewed digest after rollback and verifies the expected four
 members before using the native installer. Require explicit PASS lines.
 The probe renders through request_page from CLI without a web listener.
+
+## Private multilingual regression (#220)
+
+From a stopped, synthetic, single-language MyISAM fixture, make a separate
+copy, verify its database directory and closure, and run Core's existing
+enable_content_translation() there. Never toggle the configuration flag
+alone. No automatic conversion is part of the translation utility.
+
+Use an English trial220 page with distinct English220 and Español220 titles
+and Original220Body and Nuevo220Body text. Warm EN and ZZ in separate
+processes. Check the language override as well as the page. After each
+confirmed refresh compare the EN rows before rendering ZZ. The body and
+title rows must be rebuilt for ZZ only, unless Core detects a newer source
+mtime and rebuilds the whole page. After both languages render, invoke the
+installed probe with expire-test ZZ. It runs two evictions and checks the
+exact translation row delta and absence of dangling title or body IDs.
+Render in the opposite order. Roll back both inputs, refresh again and check
+the English route, label and body. Reapply from a new stage. Repeat on
+PHP 8.2 through 8.5. Keep the database closed throughout.
+
+On the converted 207-table MyISAM copy, direct refresh, fallback after
+rollback and reapplication passed on all four runtimes. Four consecutive
+mtime changes produced no growth in the fixture's translated title and body
+row count after the fix. Pre-fix stale titles were left alone. A second
+unconverted copy passed import and rollback with alternating languages.
+These are installed CLI checks. Remote cache backends and concurrent web
+writers remain outside this maintenance workflow.
