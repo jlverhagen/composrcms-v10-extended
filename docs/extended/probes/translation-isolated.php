@@ -64,9 +64,21 @@ foreach ([0, 1, 2] as $mode) {
         });
     }
 }
+tc('cached result without provider metadata', function () {
+    reset_fixture();
+    $GLOBALS['override_enabled'] = false;
+    $GLOBALS['SITE_DB']->cached = 'Bonjour';
+    $GLOBALS['scratch'] .= '/empty';
+    try {
+        ck(translate_text('Hello', 2, 'EN', 'FR') === '<span lang="fr-x-mtfrom-en">Bonjour</span>', 'independent hit');
+        ck(!$GLOBALS['http'] && count($GLOBALS['SITE_DB']->calls) === 1, 'no metadata or insert');
+    } finally {
+        $GLOBALS['scratch'] = dirname($GLOBALS['scratch']);
+    }
+});
 tc('resource and language validation', function () {
     reset_fixture();
-    foreach ([str_repeat('x', 16385), "\xff", "  "] as $value) {
+    foreach ([str_repeat('x', 16385), "a\0b", "\xff", "  "] as $value) {
         ck(translate_text($value, 0, 'EN', 'FR') === null, 'invalid text');
     }
     ck(translate_text('Hello', 1, 'bad id', 'FR') === null && !$GLOBALS['http'] && !$GLOBALS['SITE_DB']->calls, 'before lookup');

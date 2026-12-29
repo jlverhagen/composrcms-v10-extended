@@ -30,7 +30,7 @@ function translate_text($text, $context = 0, $from = null, $to = null)
     }
 
     if (!is_string($text) || !in_array($context, array(TRANS_TEXT_CONTEXT_plain, TRANS_TEXT_CONTEXT_html_block, TRANS_TEXT_CONTEXT_html_inline), true)
-        || strlen($text) > 16384 || preg_match('//u', $text) !== 1 || trim($text) === '') {
+        || strlen($text) > 16384 || preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/u', $text) !== 0 || trim($text) === '') {
         return null;
     }
 
@@ -51,17 +51,13 @@ function translate_text($text, $context = 0, $from = null, $to = null)
         return null;
     }
 
-    $_to = _get_google_lang_code($to);
-    if ($_to === null) {
+    // A cached translation needs no provider language-list lookup.
+    $_to = str_replace('_', '-', strtolower($to));
+    $_from = ($from === null) ? null : str_replace('_', '-', strtolower($from));
+    if ($_from === $_to) {
         return null;
     }
-    if ($from !== null) {
-        $_from = _get_google_lang_code($from);
-        if ($_from === null) {
-            return null;
-        }
-    } else {
-        $_from = null;
+    if ($from === null) {
         if (($to === 'EN') && (preg_match('#^[\x00-\x7F]*$#', ($context == TRANS_TEXT_CONTEXT_plain) ? $text : html_entity_decode($text, ENT_QUOTES, 'utf-8')) != 0)) {
             return null; // Looks like it's already in English (no other languages work well in ASCII): don't waste money on translation
         }
@@ -77,6 +73,9 @@ function translate_text($text, $context = 0, $from = null, $to = null)
 
     $fresh = ($text_result === null);
     if ($fresh) {
+        if (_get_google_lang_code($to) === null || ($from !== null && _get_google_lang_code($from) === null)) {
+            return null;
+        }
         $url = 'https://translation.googleapis.com/language/translate/v2';
         $request = array(
             'q' => $text,
