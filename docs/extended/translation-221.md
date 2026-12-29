@@ -126,7 +126,22 @@ Run install, legacy and upgrade once on a fresh fixture. For each runtime
 run reset-budget, test, cleanup and reinstall in separate processes, checking
 for PASS output. For concurrency run prime once and start eight reserve
 processes together away from UTC midnight. No CMS scheduler is needed.
-Browser, packaged upgrade, attribution and live service checks remain open.
+For a separate package run, stage just the registry-listed payloads in old
+(release 528158f7, five files) and new (candidate 6a1e8fa1, nine files)
+beside core. Run build-old and build-new, then start with those payloads
+absent from the disposable web root and no translation registration or
+tables. Run load-old, seed-old, load-new and verify-new on PHP 8.2. For each
+runtime run reset-budget, test, cleanup, remove, load-new and verify-new.
+Use a fresh process for every action. Removal refuses changed payloads.
+
+Private MyISAM results on 2026-12-28: native TAR installation and 10.00 to
+10.01 upgrade passed with the historical row retained and opt-in off.
+The four PHP 8.2 through 8.5 cycles passed, including exact installed file
+comparisons, synthetic translation, expiry, cleanup and reinstallation.
+A separate PHP 8.5 removal after enabling requests restored the off default
+on reinstall and preserved budget revision 1. These checks used local TARs
+and CMS installation functions. Browser, distribution packaging, attribution
+and live service checks remain open.
 
 Run the isolated probe with the PHP tokenizer enabled, an absolute checkout
 and a fresh private scratch directory. Use synthetic data without networking.
