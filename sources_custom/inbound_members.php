@@ -168,29 +168,51 @@ final class Review
         self::check($n === 1, 'Review state changed. Reload before continuing.');
     }
 
-    public static function decide(string $ticket, string $action, bool $confirmed): string
+    private static function invalidate(int $id): void
+    {
+        unset($GLOBALS['FORUM_DRIVER']->MEMBER_ROWS_CACHED[$id], $GLOBALS['MEMBER_CACHE_FIELD_MAPPINGS'][$id],
+            $GLOBALS['TIMEZONE_MEMBER_CACHE'][$id]);
+        require_code('caches');
+        decache('main_members');
+    }
+
+    public static function decide(string $ticket, string $action, bool $confirmed, string $observed = ''): string
     {
         self::check($confirmed && preg_match('/\A[0-9a-f]{32}\z/', $ticket)
-            && in_array($action, ['apply','reject','undo'], true), 'Explicit review confirmation required.');
-        return self::serial(function ($config, $zones) use ($ticket, $action) {
+            && in_array($action, ['apply','reject','undo','resolve'], true), 'Explicit review confirmation required.');
+        return self::serial(function ($config, $zones) use ($ticket, $action, $observed) {
             $db = $GLOBALS['SITE_DB'];
             $rows = $db->query_select(self::TABLE, ['*'], ['ir_id'=>$ticket], '', 1);
             $row = $rows[0] ?? null;
             $undo = $action === 'undo';
-            self::check($row && $row['ir_state'] === ($undo ? 'applied' : 'pending'), 'Decision no longer available.');
+            $resolve = $action === 'resolve';
+            self::check($row && ($resolve ? in_array($row['ir_state'], ['applying','undoing','uncertain'], true)
+                : $row['ir_state'] === ($undo ? 'applied' : 'pending')), 'Decision no longer available.');
             $id = $row['ir_member'];
             $actor = $undo ? ['ir_undo_by'=>get_member(),'ir_undo_at'=>time()] : ['ir_actor'=>get_member(),'ir_decided'=>time()];
             if ($action === 'reject') {
                 self::move($row, 'rejected', $actor);
                 return 'rejected';
             }
-            self::check(self::latest($id)['ir_id'] === $ticket && ($undo || $row['ir_created'] + 1800 > time()),
+            self::check(self::latest($id)['ir_id'] === $ticket && ($resolve || $undo || $row['ir_created'] + 1800 > time()),
                 'Superseded or expired. Preview a newer revision.');
             self::check($config[0] === $row['ir_source']
                 && !self::moved($config[0], $row['ir_external'], $id)
                 && ($config[1]['#'.$row['ir_external']] ?? []) === [$id,$row['ir_joined']], 'Identity link changed.');
             [$from,$to] = $undo ? [$row['ir_new'],$row['ir_before']] : [$row['ir_before'],$row['ir_new']];
             $member = self::target($id, $row['ir_joined']);
+            if ($resolve) {
+                self::check(array_key_exists('ir_observed', $row) && $member && isset($zones[$observed])
+                    && $member['m_timezone_offset'] === $observed && $member['m_primary_group'] === $row['ir_group'],
+                    'Verify the current time zone, eligibility and module upgrade before resolving.');
+                // A stopped worker may have missed cache invalidation. Never repeat the account write.
+                self::invalidate($id);
+                self::move($row, 'resolved', [
+                    'ir_observed'=>$observed, 'ir_interrupted'=>$row['ir_state'],
+                    'ir_resolver'=>get_member(), 'ir_resolved'=>time(),
+                ]);
+                return 'resolved';
+            }
             self::check($member && $member['m_timezone_offset'] === $from && $member['m_primary_group'] === $row['ir_group']
                 && isset($zones[$from], $zones[$to]), 'Account changed or protected. No change applied.');
             $claim = $undo ? 'undoing' : 'applying';
@@ -202,10 +224,7 @@ final class Review
                 'm_primary_group'=>$row['ir_group'],'m_validated'=>1,'m_is_perm_banned'=>0,
                 'm_validated_email_confirm_code'=>'','m_on_probation_until'=>$member['m_on_probation_until'],
             ], '', null, null, true);
-            unset($GLOBALS['FORUM_DRIVER']->MEMBER_ROWS_CACHED[$id], $GLOBALS['MEMBER_CACHE_FIELD_MAPPINGS'][$id],
-                $GLOBALS['TIMEZONE_MEMBER_CACHE'][$id]);
-            require_code('caches');
-            decache('main_members');
+            self::invalidate($id);
             $after = self::target($id, $row['ir_joined']);
             $state = $n === 1 && $after && $after['m_timezone_offset'] === $to ? ($undo ? 'reverted' : 'applied') : 'uncertain';
             self::move($row, $state);

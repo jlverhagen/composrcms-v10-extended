@@ -10,7 +10,7 @@ if (os.geteuid() == 0 or not root.name.startswith('inbound233.') or not (root/'w
         or (root/'router.php').exists() or not (root/'db.sock').is_socket()):
     raise RuntimeError('Dedicated non-web worker fixture required')
 src = (root/'core/sources_custom/inbound_members.php').read_text()
-for marker, phase in [("            // On interruption", "before"), ("            unset($GLOBALS['FORUM_DRIVER']", "after")]:
+for marker, phase in [("            // On interruption", "before"), ("            self::invalidate($id);\n            $after =", "after")]:
     if src.count(marker) != 1:
         raise RuntimeError('Review code changed. Inspect test boundaries.')
     src = src.replace(marker, "            \\boundary233('"+phase+"');\n"+marker)
@@ -74,5 +74,16 @@ for action in ['apply','undo']:
         expect(run('preview',rev+1), 'held')
         expect(run('status'), expected)
         print('PASS interrupted', action, phase, expected, flush=True)
-        expect(run('fixture-reset',rev,zone), 'reset')
-        expect(run('status'), f'fixture_reset UTC {rev}')
+        expect(run('resolve',zone,'no'), 'Explicit review confirmation required.')
+        wrong = 'UTC' if zone != 'UTC' else 'Europe/London'
+        expect(run('resolve',wrong,'yes'), 'Verify the current time zone, eligibility and module upgrade before resolving.')
+        expect(run('status'), expected)
+        expect(run('resolve',zone,'yes'), 'resolved')
+        expect(run('resolve',zone,'yes'), 'Decision no longer available.')
+        expect(run('status'), f'resolved {zone} {rev}')
+        expect(run('preview',rev), 'previous')
+        if zone != 'UTC':
+            expect(run('restore-preview',rev+2), 'pending')
+            expect(run('apply'), 'applied')
+            expect(run('status'), f'applied UTC {rev+2}')
+        print('PASS reviewed resolution', action, phase, flush=True)

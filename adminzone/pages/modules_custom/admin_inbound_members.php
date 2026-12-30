@@ -8,7 +8,7 @@ class Module_admin_inbound_members
     public function info()
     {
         return ['author'=>'Extended','organisation'=>'Extended','hacked_by'=>null,'hack_version'=>null,
-            'version'=>1,'update_require_upgrade'=>true,'locked'=>false];
+            'version'=>2,'update_require_upgrade'=>true,'locked'=>false];
     }
 
     public function install($upgrade_from = null, $upgrade_from_hack = null, $upgrade_from_version = null)
@@ -23,6 +23,14 @@ class Module_admin_inbound_members
                 'ir_undo_by'=>'?MEMBER','ir_undo_at'=>'?TIME',
             ]);
             $db->create_index('inbound_reviews', 'member_revision', ['ir_member','ir_revision']);
+        }
+        foreach (['ir_observed'=>'?SHORT_TEXT','ir_interrupted'=>'?ID_TEXT','ir_resolver'=>'?MEMBER','ir_resolved'=>'?TIME'] as $field=>$type) {
+            $actual = $db->query_select_value_if_there('db_meta','m_type',['m_table'=>'inbound_reviews','m_name'=>$field]);
+            if ($actual === null) {
+                $db->add_table_field('inbound_reviews', $field, $type);
+            } elseif ($actual !== $type) {
+                throw new RuntimeException('Unexpected inbound review schema. Preserve existing fields and inspect before upgrading.');
+            }
         }
     }
 
@@ -68,7 +76,7 @@ class Module_admin_inbound_members
                     }
                 } else {
                     $state = Review::decide(post_param_string('ir_ticket',''), $action,
-                        post_param_string('ir_confirm','') === 'yes');
+                        post_param_string('ir_confirm','') === 'yes', post_param_string('ir_observed',''));
                     $notice = 'Review result: '.$state.'.';
                 }
             } catch (DomainException $e) {
@@ -93,6 +101,17 @@ class Module_admin_inbound_members
                 if ($r[$person] !== null) {
                     $html .= '<p>'.$label.' by #'.intval($r[$person]).' at '.gmdate('Y-m-d H:i:s',$r[$stamp]).' UTC</p>';
                 }
+            }
+            if (isset($r['ir_resolver'])) {
+                $html .= '<p>Resolved by #'.intval($r['ir_resolver']).' at '.gmdate('Y-m-d H:i:s',$r['ir_resolved'])
+                    .' UTC. Previous state '.escape_html($r['ir_interrupted']).'. Observed '.escape_html($r['ir_observed']).'.</p>';
+            }
+            if (array_key_exists('ir_observed', $r) && in_array($r['ir_state'], ['applying','undoing','uncertain'], true)) {
+                $html .= '<form method="post">'.$hidden.'<input type="hidden" name="ir_ticket" value="'.escape_html($r['ir_id']).'" />'
+                    .'<p>Check that the worker stopped. Verify the source, account and any intervening edits. Resolving only closes this hold. A change requires a new revision.</p>'
+                    .'<label>Current time zone from the member record <input name="ir_observed" required="required" maxlength="80" /></label> '
+                    .'<label><input type="checkbox" name="ir_confirm" value="yes" required="required" /> I verified the account and accept its current value.</label> '
+                    .'<button name="ir_action" value="resolve">Resolve without changing member</button></form>';
             }
             $buttons = match ($r['ir_state']) {
                 'pending'=>['reject'=>'Reject', 'apply'=>'Apply time zone'],

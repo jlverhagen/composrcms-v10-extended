@@ -24,16 +24,17 @@ try {
     } elseif ($op === 'status') {
         $row = $last();
         echo $row['ir_state'].' '.$m()['m_timezone_offset'].' '.$row['ir_revision']."\n";
-    } elseif ($op === 'fixture-reset') {
-        // Test setup only, never a production recovery procedure.
+    } elseif ($op === 'resolve') {
+        $before = $m();
+        $held = $last();
+        $state = Review::decide($held['ir_id'], 'resolve', $argv[3] === 'yes', $argv[2]);
         $row = $last();
-        if (!in_array($row['ir_state'], ['applying','undoing'], true) || $row['ir_revision'] !== (int)$argv[2]
-            || $m()['m_timezone_offset'] !== $argv[3]) exit(4);
-        if ($argv[3] === 'Europe/London') {
-            $db->query_update('f_members',['m_timezone_offset'=>'UTC'],['id'=>5,'m_timezone_offset'=>'Europe/London']);
-        }
-        $db->query_update(Review::TABLE, ['ir_state'=>'fixture_reset'], ['ir_id'=>$row['ir_id'],'ir_state'=>$row['ir_state']]);
-        echo "reset\n";
+        if ($before !== $m() || $row['ir_observed'] !== $argv[2] || $row['ir_resolver'] !== 2
+            || !$row['ir_resolved'] || $row['ir_interrupted'] !== $held['ir_state']) exit(5);
+        echo $state."\n";
+    } elseif ($op === 'restore-preview') {
+        $count = Review::preview("lab|".$argv[2]."|1\n001|UTC");
+        echo array_search(1,$count,true)."\n";
     } else {
         echo Review::decide($last()['ir_id'],$op,true)."\n";
     }
