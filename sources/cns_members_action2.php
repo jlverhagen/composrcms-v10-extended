@@ -981,6 +981,9 @@ function cns_edit_member($member_id, $email_address, $preview_posts, $dob_day, $
     }
     if (count($changes) != 0) {
         $GLOBALS['FORUM_DB']->query_update('f_member_custom_fields', $changes, array('mf_member_id' => $member_id), '', 1);
+        if (function_exists('cns_invalidate_implicit_membership')) {
+            cns_invalidate_implicit_membership($member_id);
+        }
     }
 
     $old_primary_group = $GLOBALS['CNS_DRIVER']->get_member_row_field($member_id, 'm_primary_group');
@@ -1422,6 +1425,9 @@ function cns_edit_custom_field($id, $name, $description, $default, $public_view,
         persistent_cache_delete('CUSTOM_FIELD_CACHE');
         persistent_cache_delete('LIST_CPFS');
     }
+    if (function_exists('cns_invalidate_implicit_membership')) {
+        cns_invalidate_implicit_membership();
+    }
 
     decache('main_members');
 }
@@ -1466,6 +1472,9 @@ function cns_delete_custom_field($id)
     if (function_exists('persistent_cache_delete')) {
         persistent_cache_delete('CUSTOM_FIELD_CACHE');
         persistent_cache_delete('LIST_CPFS');
+    }
+    if (function_exists('cns_invalidate_implicit_membership')) {
+        cns_invalidate_implicit_membership();
     }
 
     if (function_exists('decache')) {
@@ -1589,6 +1598,9 @@ function cns_set_custom_field($member_id, $field_id, $value, $type = null, $defe
 
         if (!$defer) {
             $GLOBALS['FORUM_DB']->query_update('f_member_custom_fields', $change, array('mf_member_id' => $member_id), '', 1);
+            if (function_exists('cns_invalidate_implicit_membership')) {
+                cns_invalidate_implicit_membership($member_id);
+            }
         }
 
         $ret = $change;

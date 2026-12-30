@@ -362,6 +362,9 @@ function cns_make_member($username, $password, $email_address, $secondary_groups
         }
     }
     $GLOBALS['FORUM_DB']->query_insert('f_member_custom_fields', array('mf_member_id' => $member_id) + $row);
+    if (function_exists('cns_invalidate_implicit_membership')) {
+        cns_invalidate_implicit_membership($member_id);
+    }
 
     require_code('locations_cpfs');
     autofill_geo_cpfs($member_id);
@@ -656,6 +659,9 @@ function cns_make_custom_field($name, $locked = 0, $description = '', $default =
     if (function_exists('persistent_cache_delete')) {
         persistent_cache_delete('CUSTOM_FIELD_CACHE');
         persistent_cache_delete('LIST_CPFS');
+    }
+    if (function_exists('cns_invalidate_implicit_membership')) {
+        cns_invalidate_implicit_membership();
     }
 
     build_cpf_indices($id, $index, $type, $_type); // Should be done last, in case of timeout

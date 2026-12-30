@@ -24,7 +24,7 @@ class Hook_implicit_usergroups_usergroup_field_match
             return array();
         }
 
-        static $out = null;
+        $out = &$GLOBALS['CNS_FIELD_MATCH_STRUCTURE'];
         if ($out !== null) {
             return $out;
         }
@@ -122,7 +122,7 @@ class Hook_implicit_usergroups_usergroup_field_match
      */
     public function is_member_within($member_id, $group_id)
     {
-        static $cache = array(); // So finding if member in each, is quick
+        $cache = &$GLOBALS['CNS_FIELD_MATCH_VALUES'];
 
         $structure = $this->_get_structure();
         $for_group = $structure[$group_id] ?? array();

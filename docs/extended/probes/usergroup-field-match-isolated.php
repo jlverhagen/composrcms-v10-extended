@@ -49,7 +49,7 @@ if($mode==='empty'){$GLOBALS['FORUM_DB']->db->exec('DELETE FROM f_groups');}
 if($mode==='duplicate'){$GLOBALS['FORUM_DB']->db->exec("INSERT INTO f_groups VALUES(15,'Alpha',1)");}
 if($mode==='cached'){$GLOBALS['pc']['OPEN_GROUPS']=$GLOBALS['FORUM_DB']->query_select('f_groups',array('id','g_name'),array('g_open_membership'=>1));$GLOBALS['pc']['LIST_CPFS']=$GLOBALS['FORUM_DB']->query_select('f_custom_fields',array('id','cf_default'),array('cf_type'=>'list'));$GLOBALS['FORUM_DB']->db->exec('DELETE FROM f_groups');}
 source($root.'/sources_custom/hooks/systems/cns_implicit_usergroups/usergroup_field_match.php');source($root.'/sources_custom/hooks/systems/addon_registry/usergroup_field_match.php');
-core_function($root.'/sources/cns_groups.php','cns_get_members_groups');core_function($root.'/sources/cns_groups2.php','cns_get_group_members_raw');core_function($root.'/sources/cns_groups2.php','cns_get_group_members_raw_count');
+core_function($root.'/sources/cns_groups.php','cns_invalidate_implicit_membership');core_function($root.'/sources/cns_groups.php','cns_get_members_groups');core_function($root.'/sources/cns_groups2.php','cns_get_group_members_raw');core_function($root.'/sources/cns_groups2.php','cns_get_group_members_raw_count');
 $h=new Hook_implicit_usergroups_usergroup_field_match();$alpha=$mode==='duplicate'?15:10;
 tc('registry',function()use($root){$r=new Hook_addon_registry_usergroup_field_match();ck(count($r->get_file_list())===2,'two payloads');foreach($r->get_file_list()as$p){ck(is_file($root.'/'.$p),'payload present');}ck($r->get_dependencies()['requires']===array(),'dependency unchanged');});
 tc('bound groups',function()use($h,$mode,$alpha){ck($h->get_bound_group_ids()=== (($mode==='empty'||$mode==='early')?array():array($alpha,11,13)),'name/list/type/open-group binding including numeric zero');});
@@ -74,6 +74,22 @@ if($mode!=='early'&&$mode!=='empty'){
     }
     ck(array_keys($h->get_member_list($alpha,null,2))===array(5,7,8),'offset without maximum');
  });
- tc('request-static structure',function()use($h,$alpha){$GLOBALS['FORUM_DB']->db->exec('DELETE FROM f_custom_fields');ck($h->get_bound_group_ids()===array($alpha,11,13),'static cache behavior preserved #235');});
+ tc('same-request member edits',function()use($h,$alpha){
+    $db=$GLOBALS['FORUM_DB']->db;
+    $db->exec("UPDATE f_member_custom_fields SET field_1='Other',field_2='Other' WHERE mf_member_id=2");
+    cns_invalidate_implicit_membership(2);
+    ck(!$h->is_member_within(2,$alpha),'removed from hook');
+    ck(!isset(cns_get_members_groups(2,false,false,true)[$alpha]),'removed from Core');
+    $db->exec("UPDATE f_member_custom_fields SET field_1='Alpha' WHERE mf_member_id=2");
+    cns_invalidate_implicit_membership(2);
+    ck(isset(cns_get_members_groups(2,false,false,true)[$alpha]),'restored in Core');
+ });
+ tc('same-request structure',function()use($h,$alpha){
+    $GLOBALS['FORUM_DB']->db->exec('DELETE FROM f_custom_fields');
+    unset($GLOBALS['pc']['LIST_CPFS']);
+    cns_invalidate_implicit_membership();
+    ck($h->get_bound_group_ids()===array(),'definition removed');
+    ck(!isset(cns_get_members_groups(2,false,false,true)[$alpha]),'no stale Core membership');
+ });
 }
-echo json_encode(array('php'=>PHP_VERSION,'scenario'=>$mode,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'sqlite_select_calls'=>count($GLOBALS['FORUM_DB']->calls),'limits'=>'Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Global paging and existing-member counts tested. Name collisions and static cache policies preserved #235.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
+echo json_encode(array('php'=>PHP_VERSION,'scenario'=>$mode,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'sqlite_select_calls'=>count($GLOBALS['FORUM_DB']->calls),'limits'=>'Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Global paging and existing-member counts tested. Legacy duplicate name selection preserved #235.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
