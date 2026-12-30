@@ -19,6 +19,7 @@ function require_code(...$a){}function get_member(){return 2;}function is_guest(
 function db_get_first_id(){return 1;}function cns_is_ldap_member($id){return false;}
 function find_all_hooks(...$a){return array('usergroup_field_match'=>'sources_custom');}
 function object_factory($s){return new Hook_implicit_usergroups_usergroup_field_match();}
+function db_string_equal_to($field,$value){return $field.'='.$GLOBALS['FORUM_DB']->db->quote($value);}
 class DatabaseFixture {
  public $db;public $calls=array();
  function __construct(){ $this->db=new \PDO('sqlite::memory:');$this->db->setAttribute(\PDO::ATTR_ERRMODE,\PDO::ERRMODE_EXCEPTION);
@@ -35,7 +36,7 @@ class DatabaseFixture {
  if($parts){$sql.=' WHERE '.implode(' AND ',$parts);}$sql.=' '.$extra;
  if($max!==null || $start){$sql.=' LIMIT '.($max===null?'-1':strval($max)).' OFFSET '.strval($start);}
  $q=$this->db->prepare($sql);$q->execute($params);return $q->fetchAll(\PDO::FETCH_ASSOC); }
- function query_select_value($t,$col,$where){$r=$this->query_select($t,array($col),$where);return array_values($r[0])[0];}
+ function query_select_value($t,$col,$where,$extra=''){$r=$this->query_select($t,array($col),$where,$extra);return array_values($r[0])[0];}
  function query_select_value_if_there($t,$col,$where){$r=$this->query_select($t,array($col),$where);return $r?array_values($r[0])[0]:null;}
 }
 class ForumFixture {
@@ -55,13 +56,24 @@ tc('bound groups',function()use($h,$mode,$alpha){ck($h->get_bound_group_ids()===
 foreach(array('list','count','within')as$method){tc('unbound '.$method,function()use($h,$method){$v=$method==='list'?$h->get_member_list(999):($method==='count'?$h->get_member_list_count(999):$h->is_member_within(2,999));ck($v===($method==='list'?array():($method==='count'?0:false)),'unbound empty result');});}
 if($mode!=='early'&&$mode!=='empty'){
  tc('deduplicated list and orphan guard',function()use($h,$alpha){$v=$h->get_member_list($alpha);ck(array_keys($v)===array(2,3),'union de-dupes and ignores orphan');ck($v[2]['m_username']==='Two','real fixture member');});
- tc('single and union count',function()use($h,$alpha){ck($h->get_member_list_count(11)===1,'single CPF native count');ck($h->get_member_list_count($alpha)===3,'union count retains orphan semantics #235');});
- foreach(array(2=>true,3=>true,4=>false,98=>false)as$id=>$yes){tc('member '.$id,function()use($h,$id,$yes,$alpha){$exclusive=false;ck($h->is_member_within($id,$alpha,$exclusive)===$yes,'OR match');ck($exclusive===false,'not exclusive');});}
+ tc('single and union count',function()use($h,$alpha){ck($h->get_member_list_count(11)===1,'single CPF native count');ck($h->get_member_list_count($alpha)===2,'union excludes orphan');});
+ foreach(array(2=>true,3=>true,4=>false,98=>false,99=>false)as$id=>$yes){tc('member '.$id,function()use($h,$id,$yes,$alpha){$exclusive=false;ck($h->is_member_within($id,$alpha,$exclusive)===$yes,'OR match');ck($exclusive===false,'not exclusive');});}
  tc('zero and closed',function()use($h){ck($h->is_member_within(2,13)===true,'zero option valid');ck($h->is_member_within(2,12)===false,'closed group not bound');});
- foreach(array(array(null,0,array(2,3)),array(1,0,array(2)),array(1,1,array(3)),array(0,0,array()))as$pg){tc('paging '.json_encode($pg),function()use($h,$alpha,$pg){ck(array_keys($h->get_member_list($alpha,$pg[0],$pg[1]))===$pg[2],'existing per-CPF offset union');});}
+ foreach(array(array(null,0,array(2,3)),array(1,0,array(2)),array(1,1,array(3)),array(0,0,array()))as$pg){tc('paging '.json_encode($pg),function()use($h,$alpha,$pg){ck(array_keys($h->get_member_list($alpha,$pg[0],$pg[1]))===$pg[2],'global offset after union');});}
  tc('Core member groups',function()use($alpha){$v=cns_get_members_groups(2,false,false,true);ck(isset($v[$alpha])&&isset($v[13])&&isset($v[3]),'implicit plus primary');ck(cns_get_members_groups(2,false,false,false)===array(3=>true),'implicit opt-out');ck(cns_get_members_groups(0,false,false,true)===array(1=>true),'guest');});
  foreach(array(false,true)as$detailed){tc('Core list '.json_encode($detailed),function()use($alpha,$detailed){$v=cns_get_group_members_raw($alpha,false,$detailed,true);ck(count($v)===2,'no orphan passed to Core');ck($detailed?($v[0]['gm_member_id']===2&&$v[0]['implicit']===true):$v===array(2,3),'native Core list result');});}
- tc('Core count',function()use($alpha){ck(cns_get_group_members_raw_count($alpha,false,false,true)===3,'existing count discrepancy recorded');});
+ tc('Core count',function()use($alpha){ck(cns_get_group_members_raw_count($alpha,false,false,true)===2,'Core count agrees with list');});
+ tc('interleaved union pages',function()use($h,$alpha){
+    $db=$GLOBALS['FORUM_DB']->db;
+    $db->exec("INSERT INTO f_members VALUES(8,'Eight',3),(5,'Five',3),(7,'Seven',3)");
+    $db->exec("INSERT INTO f_member_custom_fields VALUES(8,'Alpha','Other','1'),(5,'Other','Alpha','1'),(7,'Alpha','Alpha','1'),(1,'Beta','Alpha','1')");
+    ck($h->get_member_list_count(11)===1,'single orphan excluded');
+    ck($h->get_member_list_count($alpha)===5,'distinct count');
+    foreach(array(0=>array(2,3),2=>array(5,7),4=>array(8),6=>array()) as $offset=>$ids){
+        ck(array_keys($h->get_member_list($alpha,2,$offset))===$ids,'bounded ordered page '.$offset);
+    }
+    ck(array_keys($h->get_member_list($alpha,null,2))===array(5,7,8),'offset without maximum');
+ });
  tc('request-static structure',function()use($h,$alpha){$GLOBALS['FORUM_DB']->db->exec('DELETE FROM f_custom_fields');ck($h->get_bound_group_ids()===array($alpha,11,13),'static cache behavior preserved #235');});
 }
-echo json_encode(array('php'=>PHP_VERSION,'scenario'=>$mode,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'sqlite_select_calls'=>count($GLOBALS['FORUM_DB']->calls),'limits'=>'Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Per-CPF paging, orphan-inclusive count, name collisions and static cache policies preserved #235.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
+echo json_encode(array('php'=>PHP_VERSION,'scenario'=>$mode,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'sqlite_select_calls'=>count($GLOBALS['FORUM_DB']->calls),'limits'=>'Actual hook/registry and exact extracted Core group helper bodies. Named translation/cache/forum/loader services; native PDO SQLite on owned synthetic schema. No real CMS/bootstrap/install/FPM/browser/MySQL/users/groups/profile/authorization/security or lifecycle acceptance. Global paging and existing-member counts tested. Name collisions and static cache policies preserved #235.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
