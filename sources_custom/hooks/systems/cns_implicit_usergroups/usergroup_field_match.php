@@ -18,6 +18,48 @@
  */
 class Hook_implicit_usergroups_usergroup_field_match
 {
+    // The absence of this key is the only way to select historical name matching.
+    private function explicit_mode()
+    {
+        return array_key_exists('usergroup_field_match', $GLOBALS['SITE_INFO'] ?? array());
+    }
+
+    private function explicit_structure($rules)
+    {
+        if (!is_array($rules) || !array_is_list($rules) || empty($rules)) {
+            return array();
+        }
+
+        // Do not use the legacy name caches for eligibility or option validation.
+        $db = $GLOBALS['FORUM_DB'];
+        $open = array();
+        foreach ($db->query_select('f_groups', array('id'), array(
+            'g_open_membership' => 1, 'g_is_super_admin' => 0, 'g_is_super_moderator' => 0,
+        )) as $group) {
+            if ($group['id'] != db_get_first_id()) {
+                $open[$group['id']] = true;
+            }
+        }
+        $options = array();
+        foreach ($db->query_select('f_custom_fields', array('id', 'cf_default'), array('cf_type' => 'list', 'cf_encrypted' => 0)) as $field) {
+            $options[$field['id']] = explode('|', $field['cf_default'] ?? '');
+        }
+
+        $out = array();
+        foreach ($rules as $rule) {
+            if (!is_array($rule) || !array_is_list($rule) || count($rule) !== 3) {
+                continue;
+            }
+            list($field, $value, $group) = $rule;
+            if (!is_int($field) || $field <= 0 || !is_int($group) || $group <= 0 || !is_string($value) || $value === ''
+                || !isset($open[$group], $options[$field]) || !in_array($value, $options[$field], true)) {
+                continue;
+            }
+            $out[$group][$field . ':' . $value] = array($field, $value);
+        }
+        return $out;
+    }
+
     protected function _get_structure()
     {
         if (!function_exists('get_translated_text')) {
@@ -26,6 +68,11 @@ class Hook_implicit_usergroups_usergroup_field_match
 
         $out = &$GLOBALS['CNS_FIELD_MATCH_STRUCTURE'];
         if ($out !== null) {
+            return $out;
+        }
+
+        if ($this->explicit_mode()) {
+            $out = $this->explicit_structure($GLOBALS['SITE_INFO']['usergroup_field_match']);
             return $out;
         }
 
@@ -81,12 +128,19 @@ class Hook_implicit_usergroups_usergroup_field_match
         $structure = $this->_get_structure();
         $conditions = array();
         foreach ($structure[$group_id] ?? array() as $pair) {
-            $conditions[] = db_string_equal_to('f.field_' . strval(intval($pair[0])), $pair[1]);
+            $column = 'f.field_' . strval(intval($pair[0]));
+            // HEX preserves case, accents and trailing spaces even on insensitive collations.
+            $conditions[] = $this->explicit_mode()
+                ? db_string_equal_to('HEX(' . $column . ')', strtoupper(bin2hex($pair[1])))
+                : db_string_equal_to($column, $pair[1]);
         }
         if (empty($conditions) || ($max === 0)) {
             return $count ? 0 : array();
         }
         $where = 'WHERE (' . implode(' OR ', array_unique($conditions)) . ')';
+        if ($this->explicit_mode()) {
+            $where .= ' AND f.mf_member_id<>' . strval(db_get_first_id());
+        }
         $db = $GLOBALS['FORUM_DB'];
         if ($count) {
             return intval($db->query_select_value($this->member_tables(), 'COUNT(DISTINCT f.mf_member_id)', array(), $where));
@@ -122,6 +176,10 @@ class Hook_implicit_usergroups_usergroup_field_match
      */
     public function is_member_within($member_id, $group_id)
     {
+        $explicit = $this->explicit_mode();
+        if ($explicit && ($member_id == db_get_first_id())) {
+            return false;
+        }
         $cache = &$GLOBALS['CNS_FIELD_MATCH_VALUES'];
 
         $structure = $this->_get_structure();
@@ -137,7 +195,7 @@ class Hook_implicit_usergroups_usergroup_field_match
                 $cache[$member_id][$cpf_key] = $cpf_value_actual;
             }
 
-            if ($cpf_value_actual == $pairs[1]) {
+            if ($explicit ? ($cpf_value_actual === $pairs[1]) : ($cpf_value_actual == $pairs[1])) {
                 return true;
             }
         }

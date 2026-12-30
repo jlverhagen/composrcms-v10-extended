@@ -84,6 +84,37 @@ if($mode!=='early'&&$mode!=='empty'){
     cns_invalidate_implicit_membership(2);
     ck(isset(cns_get_members_groups(2,false,false,true)[$alpha]),'restored in Core');
  });
+ tc('explicit rules and return to legacy',function()use($h,$alpha){
+    $db=$GLOBALS['FORUM_DB']->db;
+    $db->exec('ALTER TABLE f_groups ADD g_is_super_admin INTEGER DEFAULT 0');
+    $db->exec('ALTER TABLE f_groups ADD g_is_super_moderator INTEGER DEFAULT 0');
+    $db->exec('ALTER TABLE f_custom_fields ADD cf_encrypted INTEGER DEFAULT 0');
+    // Cached scenario deliberately emptied the source tables earlier.
+    $db->exec("INSERT OR IGNORE INTO f_groups(id,g_name,g_open_membership) SELECT 40,'Alpha',1");
+    $db->exec("INSERT INTO f_groups(id,g_name,g_open_membership,g_is_super_admin,g_is_super_moderator) VALUES (41,'Staff',1,1,0),(42,'Mods',1,0,1),(43,'Closed',0,0,0),(1,'Guests',1,0,0)");
+    $use=static function($rules){
+        $GLOBALS['SITE_INFO']['usergroup_field_match']=$rules;
+        cns_invalidate_implicit_membership();
+    };
+    foreach([null,false,[],['bad'],[[1,'Alpha',41],[1,'Alpha',42],[1,'Alpha',43],[1,'Alpha',1],[1,'Alpha',999],[5,'Closed',40],['1','Alpha',40],[1,'Alpha','40'],[1,'alpha',40],[4,0,40],[4,'',40],[1,'Alpha',40,0]]] as $bad){
+        $use($bad);
+        ck($h->get_bound_group_ids()===[],'invalid rules cannot enable name matching');
+    }
+    $use([[4,'0',40],[4,'0',40],null]);
+    ck($h->get_bound_group_ids()===[40],'only configured group');
+    ck($h->is_member_within(2,40) && !$h->is_member_within(3,40),'literal zero');
+    ck(isset(cns_get_members_groups(2,false,false,true)[40]),'Core sees explicit group');
+    ck(!isset(cns_get_members_groups(2,false,false,true)[$alpha]),'no legacy grant');
+    $db->exec("UPDATE f_groups SET g_name='Renamed' WHERE id=40");
+    cns_invalidate_implicit_membership();
+    ck($h->is_member_within(2,40),'stable group ID after rename');
+    $db->exec('UPDATE f_custom_fields SET cf_encrypted=1 WHERE id=4');
+    cns_invalidate_implicit_membership();
+    ck(!$h->is_member_within(2,40),'encrypted field not eligible');
+    unset($GLOBALS['SITE_INFO']['usergroup_field_match']);
+    cns_invalidate_implicit_membership();
+    ck($h->get_bound_group_ids()===[$alpha,11,13],'legacy restored');
+ });
  tc('same-request structure',function()use($h,$alpha){
     $GLOBALS['FORUM_DB']->db->exec('DELETE FROM f_custom_fields');
     unset($GLOBALS['pc']['LIST_CPFS']);

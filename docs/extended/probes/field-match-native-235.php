@@ -43,4 +43,31 @@ $check($hook->is_member_within(5,77) && $hook->get_member_list_count(77)===3,'re
 $db->query("UPDATE {$prefix}f_groups SET g_open_membership=0 WHERE id=77");
 cns_invalidate_implicit_membership();
 $check(!$hook->is_member_within(5,77) && $hook->get_member_list_count(77)===0,'closed');
+$db->query("ALTER TABLE {$prefix}f_groups ADD g_is_super_admin INT DEFAULT 0, ADD g_is_super_moderator INT DEFAULT 0");
+$db->query("UPDATE {$prefix}f_custom_fields SET cf_default='Alpha|alpha|01|1|0|Été|Été ' WHERE id=81");
+$db->query("INSERT INTO {$prefix}f_members VALUES (1,'Guest'),(7,'Seven'),(8,'Eight'),(9,'Nine'),(10,'Ten')");
+$db->query("INSERT INTO {$prefix}f_member_custom_fields VALUES (1,'Alpha','Alpha'),(7,'alpha','Beta'),(8,'01','Beta'),(9,'1','Beta'),(10,'Alpha ','Beta')");
+$GLOBALS['SITE_INFO']['usergroup_field_match'] = [[81,'Alpha',78],[81,'01',78],[81,'Alpha',78],[81,'Beta',77]];
+cns_invalidate_implicit_membership();
+$check($hook->get_bound_group_ids()===[78],'no title fallback');
+$expect = static function ($ids) use ($hook,$check) {
+    $check(array_keys($hook->get_member_list(78))===$ids,'explicit list');
+    $check($hook->get_member_list_count(78)===count($ids),'explicit count');
+    foreach ([1,3,5,6,7,8,9,10,90] as $id) {
+        $check($hook->is_member_within($id,78)===in_array($id,$ids,true),'direct match '.$id);
+    }
+};
+$expect([3,5,8]);
+$check(array_keys($hook->get_member_list(78,1,2))===[8],'explicit offset');
+cns_set_custom_field(5,81,'alpha','list');
+$expect([3,8]);
+$db->query("UPDATE {$prefix}f_groups SET g_name='Something else' WHERE id=78");
+cns_invalidate_implicit_membership();
+$expect([3,8]);
+$db->query("UPDATE {$prefix}f_custom_fields SET cf_default='alpha|01|1' WHERE id=81");
+cns_invalidate_implicit_membership();
+$expect([8]);
+$db->query("UPDATE {$prefix}f_groups SET g_open_membership=0 WHERE id=78");
+cns_invalidate_implicit_membership();
+$expect([]);
 echo PHP_VERSION." PASS $engine\n";
