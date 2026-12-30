@@ -71,10 +71,10 @@ final class Review
     {
         $forum = $GLOBALS['FORUM_DRIVER'];
         $rows = $GLOBALS['FORUM_DB']->query_select('f_members',
-            ['id','m_join_time','m_username','m_timezone_offset','m_primary_group','m_on_probation_until'],
+            ['id','m_join_time','m_timezone_offset','m_primary_group','m_on_probation_until'],
             ['id'=>$id,'m_join_time'=>$joined,'m_validated'=>1,'m_is_perm_banned'=>0,'m_validated_email_confirm_code'=>''], '', 1);
         if (empty($rows) || is_guest($id) || get_member() === $id || $rows[0]['m_on_probation_until'] > time()
-            || $forum->is_super_admin($id) || $forum->is_staff($id)) {
+            || $forum->is_super_admin($id) || $forum->is_staff($id, true)) {
             return null;
         }
         return $rows[0];
@@ -84,6 +84,19 @@ final class Review
     {
         $rows = $GLOBALS['SITE_DB']->query_select(self::TABLE, ['*'], ['ir_member'=>$member], 'ORDER BY ir_revision DESC', 1);
         return $rows[0] ?? null;
+    }
+
+    private static function moved(string $source, string $external, int $id): bool
+    {
+        // SQL collations may ignore case. Compare opaque identifiers exactly in PHP.
+        $rows = $GLOBALS['SITE_DB']->query_select(self::TABLE, ['DISTINCT ir_member','ir_source','ir_external'],
+            ['ir_source'=>$source,'ir_external'=>$external]);
+        foreach ($rows as $row) {
+            if ($row['ir_source'] === $source && $row['ir_external'] === $external && (int)$row['ir_member'] !== $id) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static function serial(callable $work)
@@ -115,17 +128,24 @@ final class Review
                 $row = self::target($id, $joined);
                 $prior = self::latest($id);
                 $external = substr($key, 1);
-                if ($row === null || !isset($zones[$row['m_timezone_offset']])
+                if ($row === null || self::moved($source, $external, $id) || !isset($zones[$row['m_timezone_offset']])
                     || ($prior && ($prior['ir_source'] !== $source || $prior['ir_external'] !== $external
                         || $prior['ir_joined'] !== $joined || in_array($prior['ir_state'], ['applying','undoing','uncertain'], true)))) {
                     $counts['held']++;
                     continue;
                 }
                 if ($prior && $revision <= $prior['ir_revision']) {
-                    $counts[$revision === $prior['ir_revision'] && $zone !== $prior['ir_new'] ? 'held' : 'previous']++;
+                    $conflict = $revision === $prior['ir_revision'] && $zone !== $prior['ir_new'];
+                    if ($conflict && $prior['ir_state'] === 'pending') {
+                        self::move($prior, 'conflict');
+                    }
+                    $counts[$conflict ? 'held' : 'previous']++;
                     continue;
                 }
                 $state = $zone === $row['m_timezone_offset'] ? 'unchanged' : 'pending';
+                if ($prior && $prior['ir_state'] === 'pending') {
+                    self::move($prior, 'superseded');
+                }
                 $GLOBALS['SITE_DB']->query_insert(self::TABLE, [
                     'ir_id'=>bin2hex(random_bytes(16)), 'ir_member'=>$id, 'ir_joined'=>$joined,
                     'ir_source'=>$source, 'ir_external'=>$external, 'ir_revision'=>$revision,
@@ -165,6 +185,7 @@ final class Review
             self::check(self::latest($id)['ir_id'] === $ticket && ($undo || $row['ir_created'] + 1800 > time()),
                 'Superseded or expired. Preview a newer revision.');
             self::check($config[0] === $row['ir_source']
+                && !self::moved($config[0], $row['ir_external'], $id)
                 && ($config[1]['#'.$row['ir_external']] ?? []) === [$id,$row['ir_joined']], 'Identity link changed.');
             [$from,$to] = $undo ? [$row['ir_new'],$row['ir_before']] : [$row['ir_before'],$row['ir_new']];
             $member = self::target($id, $row['ir_joined']);
@@ -181,6 +202,7 @@ final class Review
             ], '', null, null, true);
             unset($GLOBALS['FORUM_DRIVER']->MEMBER_ROWS_CACHED[$id], $GLOBALS['MEMBER_CACHE_FIELD_MAPPINGS'][$id],
                 $GLOBALS['TIMEZONE_MEMBER_CACHE'][$id]);
+            require_code('caches');
             decache('main_members');
             $after = self::target($id, $row['ir_joined']);
             $state = $n === 1 && $after && $after['m_timezone_offset'] === $to ? ($undo ? 'reverted' : 'applied') : 'uncertain';
