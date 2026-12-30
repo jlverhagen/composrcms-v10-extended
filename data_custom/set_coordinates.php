@@ -47,38 +47,104 @@ if (!is_file($FILE_BASE . '/sources/global.php')) {
 }
 require($FILE_BASE . '/sources/global.php');
 
-set_coordinates();
-
-function set_coordinates()
-{
-    header('Content-type: text/plain; charset=' . get_charset());
-
-    $_coords = get_param_string('coord', '');
-    $member_id = get_param_integer('mid', get_member());
-
-    // Prevent hack attempts
-    if ($member_id != get_member()) {
-        return;
-    }
-
-    $coords = explode('_', $_coords);
-
-    $latitude_cpf_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_custom_fields', 'id', array($GLOBALS['FORUM_DB']->translate_field_ref('cf_name') => 'cms_latitude'));
-
-    $longitude_cpf_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_custom_fields', 'id', array($GLOBALS['FORUM_DB']->translate_field_ref('cf_name') => 'cms_longitude'));
-
-    // Are there latitude and longtitude custom profile fields ?
-    if (is_null($longitude_cpf_id) || is_null($latitude_cpf_id)) {
-        return;
-    }
-
-    // Check for inputed coordinates
-    if (!is_array($coords) || !isset($coords[0]) || !isset($coords[1])) {
-        return;
-    }
-
-    $GLOBALS['FORUM_DB']->query_update('f_member_custom_fields', array(
-        'field_' . strval($latitude_cpf_id) => $coords[0],
-        'field_' . strval($longitude_cpf_id) => $coords[1],
-    ), array('mf_member_id' => $member_id));
+header('Cache-Control: private, no-store, max-age=0');
+header('Referrer-Policy: no-referrer');
+header('X-Frame-Options: SAMEORIGIN');
+header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'; form-action 'self'; base-uri 'none'");
+header('Content-Type: text/html; charset=' . get_charset());
+if (is_guest()) {
+    require_lang('google_map_users');
+    http_response_code(403);
+    exit(escape_html(do_lang('UM_LOGIN')));
 }
+if (!addon_installed('user_mappr') || get_forum_type() !== 'cns' || is_guest() || get_param_string('keep_su', '') !== '' || isset($_GET['coord']) || isset($_GET['mid'])) {
+    http_response_code(403);
+    exit;
+}
+require_code('blocks/main_google_map_users');
+require_code('csrf_filter');
+require_lang('google_map_users');
+$viewer = $GLOBALS['FORUM_DRIVER']->get_member_row(get_member());
+if (!User_mappr_sharing::eligible($viewer) || $viewer['id'] !== get_member()) {
+    http_response_code(403);
+    exit;
+}
+if (!$GLOBALS['SITE_DB']->table_exists('user_mappr_shares')) {
+    http_response_code(503);
+    exit(escape_html(do_lang('UM_UPGRADE')));
+}
+$can_view = has_actual_page_access(get_member(), 'members');
+$notice = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $token = post_param_string('csrf_token', '');
+    $match = $GLOBALS['SITE_DB']->query_select('post_tokens', array('generation_time'), array('token' => $token, 'member_id' => get_member(), 'session_id' => get_session_id()), '', 1);
+    if ($token === '' || !isset($match[0]) || $match[0]['generation_time'] < time() - 1800 || (!$can_view && ($_POST['action'] ?? '') !== 'withdraw')) {
+        http_response_code(403);
+        exit(escape_html(do_lang('UM_RELOAD')));
+    }
+    check_csrf_token($token);
+    $ok = User_mappr_sharing::change($viewer, $_POST);
+    $notice = !$ok ? 'UM_RELOAD' : ($_POST['action'] === 'withdraw' ? 'UM_REMOVED' : 'UM_SAVED');
+} elseif ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+    http_response_code(405);
+    exit;
+}
+$state = User_mappr_sharing::current($viewer);
+$point = User_mappr_sharing::point($state);
+$groups = null;
+$filter = get_param_string('filter_usergroup', '');
+if ($filter !== '') {
+    require_code('selectcode');
+    $groups = selectcode_to_idlist_using_memory($filter, $GLOBALS['FORUM_DRIVER']->get_usergroup_list());
+    if (!is_array($groups)) {
+        $groups = array();
+    }
+}
+$markers = User_mappr_sharing::markers($viewer, $groups, get_param_string('filter_term', ''));
+$fields = '<input type="hidden" name="csrf_token" value="' . escape_html(generate_csrf_token()) . '" /><input type="hidden" name="revision" value="' . strval($state['um_revision']) . '" />';
+function um_label($key)
+{
+    return escape_html(do_lang('UM_' . $key));
+}
+?>
+<!doctype html>
+<html lang="<?php echo escape_html(user_lang()); ?>">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><?php echo um_label('TITLE'); ?></title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;margin:.75rem;color:#18394a;background:white}
+fieldset{border:1px solid #acc6ca;border-radius:.6rem;padding:1rem;min-width:0}
+legend,button{font-weight:bold}button,input{font:inherit;padding:.4rem}
+input[type=number]{width:6em}button{background:#135565;color:white;border:0;border-radius:.35rem;cursor:pointer}
+label,button{display:inline-block;margin:.3rem .5rem .3rem 0}p{margin:.4rem 0}
+svg{display:block;width:100%;background:#e2f2f5;border-radius:.65rem;margin:1rem 0}
+ol{padding-left:2rem;overflow-wrap:anywhere}li{padding:.25rem}li:target{background:#ffedbd}
+</style></head><body>
+<?php if ($notice !== '') { ?><p role="status"><?php echo escape_html(do_lang($notice)); ?></p><?php } ?>
+<?php if ($point !== null) { ?>
+<form method="post"><?php echo $fields; ?>
+<strong><?php echo um_label('CURRENT') . ' ' . implode(', ', $point); ?>°</strong>
+<button name="action" value="withdraw"><?php echo um_label('WITHDRAW'); ?></button>
+</form>
+<?php } ?>
+<?php if ($can_view) { ?>
+<form method="post" autocomplete="off">
+<fieldset><legend><?php echo um_label('SHARING'); ?></legend>
+<p><?php echo um_label('HINT'); ?></p>
+<?php echo $fields; ?>
+<label><?php echo um_label('LAT'); ?> <input type="number" name="latitude" min="-90" max="90" step="0.5" required></label>
+<label><?php echo um_label('LON'); ?> <input type="number" name="longitude" min="-180" max="180" step="0.5" required></label><br>
+<label><input type="checkbox" name="consent" value="yes" required> <?php echo um_label('AGREE'); ?></label>
+<button name="action" value="share"><?php echo um_label('SHARE'); ?></button>
+</fieldset></form>
+<?php if (empty($markers)) { ?><p><?php echo um_label('EMPTY'); ?></p><?php } else { ?>
+<svg viewBox="0 0 360 180" role="img" aria-label="<?php echo um_label('TITLE'); ?>">
+<path fill="#afccc1" d="M11 24L44 17 77 19 91 31 109 32 100 45 84 53 78 66 92 72 83 81 71 70 55 53 47 34 23 31Z M99 12L145 8 130 30 117 30Z M99 78L115 81 130 94 142 98 119 135 113 146 106 120 100 103 98 91Z M163 56L182 52 211 59 225 78 232 80 220 94 213 114 199 125 190 108 189 94 172 92 162 79Z M169 54L178 41 190 36 186 25 205 19 222 25 240 17 280 14 323 20 350 25 320 42 305 53 290 68 284 82 273 68 259 82 248 64 238 66 225 77 215 60 198 51 188 45 181 54Z M293 112L307 106 317 102 323 106 326 100 334 118 328 129 315 122 295 125Z M346 126L355 130 348 138Z"/>
+<path stroke="#638996" stroke-width=".4" fill="none" d="M0 90H360M180 0V180M0 45H360M0 135H360M90 0V180M270 0V180"/>
+<?php foreach ($markers as $marker) { ?>
+<circle cx="<?php echo 180 + $marker['point'][1]; ?>" cy="<?php echo 90 - $marker['point'][0]; ?>" r="2.5" fill="#a62d11" stroke="white" stroke-width=".65"><title><?php echo escape_html($marker['name']); ?></title></circle>
+<?php } ?></svg>
+<ol><?php foreach ($markers as $marker) { ?><li><?php echo escape_html($marker['name']) . ' · ' . implode(', ', $marker['point']); ?>°</li><?php } ?></ol>
+<?php } } else { ?><p><?php echo um_label('RESTRICTED'); ?></p><?php } ?>
+</body></html>

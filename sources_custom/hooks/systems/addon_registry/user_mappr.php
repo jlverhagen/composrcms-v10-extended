@@ -86,18 +86,7 @@ class Hook_addon_registry_user_mappr
      */
     public function get_description()
     {
-        return 'A google map with markers of users locations.
-
-The addon adds extra custom profile fields to store members coordinates to store their latitude and logitude. The addon can automatically populate the members when members visit the block page (only supported by browsers that support the HTML 5 Location API, e.g. Firefox). Members can edit their locations in their profile.
-
-You should configure the "Google Map key" option in the configuration (Admin Zone > Setup > Configuration > Feature options > Google map). If you do not you may get a "Oops! Something went wrong." error and a corresponding "MissingKeyMapError" error in the browser console.
-
-Parameters:
- - Title -- The Name of the block which will appear on screen for example Store Locator.
- - Description -- a Description of the block.
- - Width -- Defaults to 100% of the column.
- - Height -- Defaults to 300px but can be set to how ever many pixels (px) you need it to be.
- - Zoom -- A number between 1 and 17, the higher the number the more zoomed in the map will start at.';
+        return 'Members can share and withdraw a half-degree map point with other signed-in members. The local map leaves profile coordinates unchanged and does not require a provider key.';
     }
 
     /**

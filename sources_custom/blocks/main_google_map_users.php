@@ -30,7 +30,8 @@ class Block_main_google_map_users
         $info['organisation'] = 'Miscellaneous';
         $info['hacked_by'] = null;
         $info['hack_version'] = null;
-        $info['version'] = 2;
+        $info['version'] = 3;
+        $info['update_require_upgrade'] = true;
         $info['locked'] = false;
         $info['parameters'] = array('title', 'region', 'cluster', 'filter_usergroup', 'filter_term', 'geolocate_user', 'username_prefix', 'latitude', 'longitude', 'width', 'height', 'zoom', 'center');
         return $info;
@@ -44,147 +45,178 @@ class Block_main_google_map_users
      */
     public function install($upgrade_from = null, $upgrade_from_hack = null)
     {
-        require_code('cpf_install');
-        install_gps_fields();
+        // Never import, repair or remove existing GPS profile fields.
+        $db = $GLOBALS['SITE_DB'];
+        if (!$db->table_exists('user_mappr_shares', true)) {
+            $db->create_table('user_mappr_shares', array(
+                'um_member' => '*MEMBER',
+                'um_joined' => '*TIME',
+                'um_revision' => 'INTEGER',
+                'um_shared' => 'BINARY',
+                'um_lat' => '?INTEGER',
+                'um_lon' => '?INTEGER',
+            ));
+        }
     }
 
-    /**
-     * Execute the block.
-     *
-     * @param  array $map A map of parameters.
-     * @return Tempcode The result of execution.
-     */
+    public function uninstall()
+    {
+        // Do not restore previous sharing decisions on reinstall.
+        $db = $GLOBALS['SITE_DB'];
+        if ($db->table_exists('user_mappr_shares')) {
+            $db->query('UPDATE ' . $db->get_table_prefix() . 'user_mappr_shares SET um_shared=0,um_lat=NULL,um_lon=NULL,um_revision=um_revision+1 WHERE um_shared=1');
+        }
+    }
+
+    // Only the empty frame can be cached by a parent page.
     public function run($map)
     {
-        i_solemnly_declare(I_UNDERSTAND_SQL_INJECTION | I_UNDERSTAND_XSS | I_UNDERSTAND_PATH_INJECTION);
-
-        require_javascript('ajax');
         require_lang('google_map_users');
-        require_lang('locations');
-
-        // Set up config/defaults
-        $geolocate_user = array_key_exists('geolocate_user', $map) ? $map['geolocate_user'] : '1';
-        if (!array_key_exists('title', $map)) {
-            $map['title'] = '';
-        }
-        if (!array_key_exists('region', $map)) {
-            $map['region'] = '';
-        }
-        if (!array_key_exists('username_prefix', $map)) {
-            $map['username_prefix'] = 'Member: ';
-        }
-        if (!array_key_exists('latitude', $map)) {
-            $map['latitude'] = '';
-        }
-        if (!array_key_exists('longitude', $map)) {
-            $map['longitude'] = '';
-        }
-        $map_width = array_key_exists('width', $map) ? $map['width'] : '100%';
-        if (is_numeric($map_width)) {
-            $map_width .= 'px';
-        }
-        $map_height = array_key_exists('height', $map) ? $map['height'] : '300px';
-        if (is_numeric($map_height)) {
-            $map_height .= 'px';
-        }
-        $set_zoom = array_key_exists('zoom', $map) ? $map['zoom'] : '3';
-        $set_center = array_key_exists('center', $map) ? $map['center'] : '0';
-        $cluster = array_key_exists('cluster', $map) ? $map['cluster'] : '0';
-
-        // Ensure installed
-        $latitude_cpf_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_custom_fields', 'id', array($GLOBALS['FORUM_DB']->translate_field_ref('cf_name') => 'cms_latitude'));
-        $longitude_cpf_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_custom_fields', 'id', array($GLOBALS['FORUM_DB']->translate_field_ref('cf_name') => 'cms_longitude'));
-        if (is_null($longitude_cpf_id) || is_null($latitude_cpf_id)) {
-            require_code('zones2');
-            reinstall_block('main_google_map_users');
-
-            $latitude_cpf_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_custom_fields', 'id', array($GLOBALS['FORUM_DB']->translate_field_ref('cf_name') => 'cms_latitude'));
-            $longitude_cpf_id = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_custom_fields', 'id', array($GLOBALS['FORUM_DB']->translate_field_ref('cf_name') => 'cms_longitude'));
-            if (is_null($longitude_cpf_id) || is_null($latitude_cpf_id)) {
-                return paragraph('The maps block has not been installed correctly, the CPFs are missing.', '', 'nothing_here');
+        $params = array();
+        foreach (array('filter_usergroup', 'filter_term') as $key) {
+            if (isset($map[$key]) && $map[$key] !== '') {
+                $params[$key] = $map[$key];
             }
         }
-
-        // Data query
-        $query = 'SELECT m_username,mf_member_id,m_primary_group,field_' . strval($latitude_cpf_id) . ',field_' . strval($longitude_cpf_id) . ' FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_member_custom_fields f LEFT JOIN ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m ON m.id=f.mf_member_id WHERE field_' . strval($longitude_cpf_id) . ' IS NOT NULL AND field_' . strval($latitude_cpf_id) . ' IS NOT NULL';
-
-        // Filtering
-        if (!array_key_exists('filter_usergroup', $map)) {
-            $map['filter_usergroup'] = '';
+        $url = get_base_url() . '/data_custom/set_coordinates.php';
+        if ($params !== array()) {
+            $url .= '?' . http_build_query($params, '', '&', PHP_QUERY_RFC3986);
         }
-        if ($map['filter_usergroup'] != '') {
-            require_code('selectcode');
-            $allowed_groups = selectcode_to_idlist_using_memory($map['filter_usergroup'], $GLOBALS['FORUM_DRIVER']->get_usergroup_list());
-            if (empty($allowed_groups)) {
-                $query .= ' AND 1=0';
-            } else {
-                $query .= ' AND (';
-                foreach ($allowed_groups as $i => $bit) {
-                    if ($i != 0) {
-                        $query .= ' OR ';
-                    }
-                    $query .= 'm_primary_group=' . $bit;
-                }
-                $query .= ')';
-            }
-        }
-        if (!array_key_exists('filter_term', $map)) {
-            $map['filter_term'] = '';
-        }
-        if ($map['filter_term'] != '') {
-            $query .= ' AND m_username LIKE \'' . db_encode_like('%' . $map['filter_term'] . '%') . '\'';
-        }
-
-        // Get results
-        $members_to_show = $GLOBALS['FORUM_DB']->query($query);
-        $members_to_show = is_array($members_to_show) ? array_values(array_filter($members_to_show, function ($row) use ($latitude_cpf_id, $longitude_cpf_id) {
-            return is_array($row) && isset($row['m_username'], $row['m_primary_group'], $row['field_' . strval($latitude_cpf_id)], $row['field_' . strval($longitude_cpf_id)]);
-        })) : array();
-
-        if (count($members_to_show) == 0) { // If there's nothing to show
-            if ($geolocate_user == '0') {// Exit, but only if we can't geolocate users via the block (i.e. self-healing)
-                return paragraph(do_lang_tempcode('NO_ENTRIES', 'member'), '', 'nothing_here');
-            }
-        }
-
-        // Make marker data JavaScript-friendly
-        $member_data_js = "var data=[";
-        foreach ($members_to_show as $i => $member_data) {
-            if ($i != 0) {
-                $member_data_js .= ',';
-            }
-            $member_data_js .= '[
-                \'' . addslashes($GLOBALS['FORUM_DRIVER']->get_displayname($member_data['m_username'])) . '\',' .
-                float_to_raw_string(@floatval($member_data['field_' . strval($latitude_cpf_id)]), 30) . ',' .
-                float_to_raw_string(@floatval($member_data['field_' . strval($longitude_cpf_id)]), 30) . ',' .
-                strval($member_data['m_primary_group']) . '
-            ]';
-        }
-        $member_data_js .= "];";
-
-        // See if we need to detect the current user's long/lat
-        $member_longitude = @floatval(get_cms_cpf('longitude', get_member()));
-        $member_latitude = @floatval(get_cms_cpf('latitude', get_member()));
-        $set_coord_url = get_base_url() . '/data_custom/set_coordinates.php?mid=' . strval(get_member()) . '&coord=';
-        if ((!empty($member_longitude) && !empty($member_latitude)) || (is_guest())) {
-            $set_coord_url = '';
-        }
-
         return do_template('BLOCK_MAIN_GOOGLE_MAP_USERS', array(
             '_GUID' => '4c80efbd5d31183196ea0f6265f07921',
-            'TITLE' => $map['title'],
-            'GEOLOCATE_USER' => $geolocate_user,
-            'CLUSTER' => $cluster,
-            'SET_COORD_URL' => $set_coord_url,
-            'REGION' => $map['region'],
-            'DATA' => $member_data_js,
-            'USERNAME_PREFIX' => $map['username_prefix'],
-            'WIDTH' => $map_width,
-            'HEIGHT' => $map_height,
-            'LATITUDE' => $map['latitude'],
-            'LONGITUDE' => $map['longitude'],
-            'ZOOM' => $set_zoom,
-            'CENTER' => $set_center,
+            'TITLE' => empty($map['title']) ? do_lang('UM_TITLE') : $map['title'],
+            'MAP_URL' => $url,
+            'WIDTH' => self::dimension($map['width'] ?? '', '100%'),
+            'HEIGHT' => self::dimension($map['height'] ?? '', '520px'),
         ));
+    }
+
+    private static function dimension($value, $default)
+    {
+        if (is_numeric($value)) {
+            $value .= 'px';
+        }
+        return preg_match('/^[1-9][0-9]{0,3}(px|%|em|rem|vh|vw)$/D', $value) ? $value : $default;
+    }
+}
+
+/** The map has its own consent records. Profile coordinates are never queried. */
+class User_mappr_sharing
+{
+    public static function eligible($row)
+    {
+        return is_array($row) && isset($row['id'], $row['m_join_time'], $row['m_validated'], $row['m_is_perm_banned'], $row['m_validated_email_confirm_code'])
+            && !is_guest($row['id']) && $row['m_validated'] == 1 && $row['m_is_perm_banned'] == 0
+            && $row['m_validated_email_confirm_code'] === '';
+    }
+
+    // Half-degree ticks, offset so even unsigned integer columns are portable.
+    public static function tick($value, $limit)
+    {
+        if (!is_string($value) || !preg_match('/^-?[0-9]{1,3}(?:\.[0-9]{1,12})?$/D', $value) || abs(floatval($value)) > $limit) {
+            return null;
+        }
+        return intval(round(floatval($value) * 2)) + 2 * $limit;
+    }
+
+    public static function point($share)
+    {
+        if (!isset($share['um_shared'], $share['um_lat'], $share['um_lon']) || $share['um_shared'] != 1
+            || !is_int($share['um_lat']) || !is_int($share['um_lon'])
+            || $share['um_lat'] < 0 || $share['um_lat'] > 360 || $share['um_lon'] < 0 || $share['um_lon'] > 720) {
+            return null;
+        }
+        return array(($share['um_lat'] - 180) / 2, ($share['um_lon'] - 360) / 2);
+    }
+
+    public static function owner($member)
+    {
+        return array('um_member' => $member['id'], 'um_joined' => $member['m_join_time']);
+    }
+
+    public static function current($member)
+    {
+        $rows = $GLOBALS['SITE_DB']->query_select('user_mappr_shares', array('*'), self::owner($member), '', 1);
+        return $rows[0] ?? array('um_revision' => 0);
+    }
+
+    // The caller checks the current session and CSRF token before any mutation.
+    public static function change($member, $post)
+    {
+        if (!self::eligible($member) || $member['id'] !== get_member() || isset($post['mid'])) {
+            return false;
+        }
+        $current = self::current($member);
+        $revision = $current['um_revision'];
+        if (($post['revision'] ?? '') !== strval($revision)) {
+            return false;
+        }
+        $action = $post['action'] ?? '';
+        if ($action === 'share' && ($post['consent'] ?? '') === 'yes') {
+            $lat = self::tick($post['latitude'] ?? null, 90);
+            $lon = self::tick($post['longitude'] ?? null, 180);
+            if ($lat === null || $lon === null) {
+                return false;
+            }
+        } elseif ($action === 'withdraw') {
+            $lat = $lon = null;
+        } else {
+            return false;
+        }
+        $db = $GLOBALS['SITE_DB'];
+        $key = self::owner($member);
+        $values = array('um_revision' => $revision + 1, 'um_shared' => intval($action === 'share'), 'um_lat' => $lat, 'um_lon' => $lon);
+        if ($revision === 0) {
+            $db->query_insert('user_mappr_shares', $key + $values, false, true);
+        } else {
+            $db->query_update('user_mappr_shares', $values, $key + array('um_revision' => $revision));
+        }
+        $fresh = self::current($member);
+        foreach ($values as $field => $value) {
+            if (!array_key_exists($field, $fresh) || $fresh[$field] !== $value) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static function markers($viewer, $groups, $term)
+    {
+        if (!self::eligible($viewer) || $viewer['id'] !== get_member() || !has_actual_page_access(get_member(), 'members')) {
+            return array();
+        }
+        require_code('users2');
+        $out = array();
+        $after = -1;
+        $db = $GLOBALS['SITE_DB'];
+        $forum = $GLOBALS['FORUM_DB'];
+        do {
+            $shares = $db->query_select('user_mappr_shares', array('*'), array('um_shared' => 1), ' AND um_member>' . strval($after) . ' ORDER BY um_member,um_joined DESC', 200);
+            if (empty($shares)) {
+                break;
+            }
+            $ids = array();
+            foreach ($shares as $share) {
+                $after = intval($share['um_member']);
+                $ids[$after] = $after;
+            }
+            $rows = $forum->query('SELECT id,m_username,m_primary_group,m_join_time,m_validated,m_is_perm_banned,m_validated_email_confirm_code FROM ' . $forum->get_table_prefix() . 'f_members WHERE id IN (' . implode(',', $ids) . ')');
+            $accounts = list_to_map('id', $rows);
+            foreach ($shares as $share) {
+                $id = $share['um_member'];
+                $row = $accounts[$id] ?? null;
+                $point = self::point($share);
+                if ($point === null || !self::eligible($row) || $row['m_join_time'] !== $share['um_joined']
+                    || ($groups !== null && !in_array($row['m_primary_group'], $groups))
+                    || member_blocked($id, get_member()) || member_blocked(get_member(), $id)) {
+                    continue;
+                }
+                $name = $GLOBALS['FORUM_DRIVER']->get_displayname($row['m_username']);
+                if ($term === '' || stripos($name, $term) !== false) {
+                    $out[$id] = array('name' => $name, 'point' => $point);
+                }
+            }
+        } while (count($shares) === 200);
+        return $out;
     }
 }
