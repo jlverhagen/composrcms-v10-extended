@@ -13,11 +13,15 @@ $db->query("CREATE TEMPORARY TABLE {$prefix}f_member_custom_fields (mf_member_id
 $db->query("CREATE TEMPORARY TABLE {$prefix}f_members (id INT PRIMARY KEY,m_username VARCHAR(50)) ENGINE=$engine");
 $db->query("INSERT INTO {$prefix}f_member_custom_fields VALUES (90,'Alpha','Beta'),(5,'Alpha','Alpha'),(6,'Beta','Alpha'),(3,'Alpha','Beta'),(91,'Beta','Alpha')");
 $db->query("INSERT INTO {$prefix}f_members (id,m_username) VALUES (3,'Three'),(5,'Five'),(6,'Six')");
-$hook = new class extends Hook_implicit_usergroups_usergroup_field_match {
-    protected function _get_structure() {
-        return [77=>[[81,'Alpha'],[82,'Alpha']],78=>[[81,'Beta']]];
-    }
-};
+$db->query("CREATE TEMPORARY TABLE {$prefix}f_custom_fields (id INT PRIMARY KEY, cf_default VARCHAR(60), cf_type VARCHAR(12), cf_encrypted INT) ENGINE=$engine");
+$db->query("CREATE TEMPORARY TABLE {$prefix}f_groups (id INT PRIMARY KEY, g_name VARCHAR(40), g_open_membership INT) ENGINE=$engine");
+$db->query("INSERT INTO {$prefix}f_custom_fields VALUES (81,'Alpha|Beta','list',0),(82,'Alpha','list',0)");
+$db->query("INSERT INTO {$prefix}f_groups VALUES (77,'Alpha',1),(78,'Beta',1)");
+require_code('caches');
+$GLOBALS['PERSISTENT_CACHE'] = null;
+require_code('cns_groups');
+cns_invalidate_implicit_membership();
+$hook = new Hook_implicit_usergroups_usergroup_field_match();
 $check($hook->get_member_list_count(77)===3,'union count');
 $check($hook->get_member_list_count(78)===1,'single count');
 $check(!$hook->is_member_within(90,77) && $hook->is_member_within(5,77),'direct membership');
@@ -36,4 +40,7 @@ $check(!isset($GLOBALS['GROUP_MEMBERS_CACHE'][5]) && isset($GLOBALS['GROUP_MEMBE
 $check(!$hook->is_member_within(5,77) && $hook->get_member_list_count(77)===2,'removed');
 cns_set_custom_field(5,81,'Alpha','list');
 $check($hook->is_member_within(5,77) && $hook->get_member_list_count(77)===3,'restored');
+$db->query("UPDATE {$prefix}f_groups SET g_open_membership=0 WHERE id=77");
+cns_invalidate_implicit_membership();
+$check(!$hook->is_member_within(5,77) && $hook->get_member_list_count(77)===0,'closed');
 echo PHP_VERSION." PASS $engine\n";
