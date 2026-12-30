@@ -96,6 +96,9 @@ $filter = get_param_string('filter_usergroup', '');
 if ($filter !== '') {
     require_code('selectcode');
     $groups = selectcode_to_idlist_using_memory($filter, $GLOBALS['FORUM_DRIVER']->get_usergroup_list());
+    if (!is_array($groups)) {
+        $groups = array();
+    }
 }
 $markers = User_mappr_sharing::markers($viewer, $groups, get_param_string('filter_term', ''));
 $fields = '<input type="hidden" name="csrf_token" value="' . escape_html(generate_csrf_token()) . '" /><input type="hidden" name="revision" value="' . strval($state['um_revision']) . '" />';

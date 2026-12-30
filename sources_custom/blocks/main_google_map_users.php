@@ -59,6 +59,15 @@ class Block_main_google_map_users
         }
     }
 
+    public function uninstall()
+    {
+        // Do not restore previous sharing decisions on reinstall.
+        $db = $GLOBALS['SITE_DB'];
+        if ($db->table_exists('user_mappr_shares')) {
+            $db->query('UPDATE ' . $db->get_table_prefix() . 'user_mappr_shares SET um_shared=0,um_lat=NULL,um_lon=NULL,um_revision=um_revision+1 WHERE um_shared=1');
+        }
+    }
+
     // Only the empty frame can be cached by a parent page.
     public function run($map)
     {
@@ -182,7 +191,7 @@ class User_mappr_sharing
         $db = $GLOBALS['SITE_DB'];
         $forum = $GLOBALS['FORUM_DB'];
         do {
-            $shares = $db->query_select('user_mappr_shares', array('*'), array('um_shared' => 1), ' AND um_member>' . strval($after) . ' ORDER BY um_member,um_joined', 200);
+            $shares = $db->query_select('user_mappr_shares', array('*'), array('um_shared' => 1), ' AND um_member>' . strval($after) . ' ORDER BY um_member,um_joined DESC', 200);
             if (empty($shares)) {
                 break;
             }

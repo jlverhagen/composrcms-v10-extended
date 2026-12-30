@@ -100,4 +100,8 @@ check231($SITE_DB->rows[0]['um_lat'] === null && $SITE_DB->rows[0]['um_lon'] ===
 check231(!User_mappr_sharing::change($a, array('revision'=>'1') + $post), 'withdrawal wins');
 check231(User_mappr_sharing::change($a, array('revision'=>'2','latitude'=>'0','longitude'=>'0') + $post), 'zero pair');
 check231(User_mappr_sharing::point($SITE_DB->rows[0]) == array(0,0), 'zero retained');
-echo json_encode(array('assertions'=>$checks, 'failures'=>array(), 'php'=>PHP_VERSION)) . PHP_EOL;
+$cases = array();
+foreach (array('100%', '360px') as $width) {
+    $cases[] = array('TITLE'=>'Fixture <&>', 'WIDTH'=>$width, 'HEIGHT'=>'520px', 'MAP_URL'=>'https://fixture.invalid/data_custom/set_coordinates.php?filter_term=a&filter_usergroup=3');
+}
+echo json_encode(array('render_cases'=>$cases, 'assertions'=>$checks, 'failures'=>array(), 'php'=>PHP_VERSION)) . PHP_EOL;
