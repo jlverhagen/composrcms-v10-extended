@@ -15,6 +15,8 @@ final class Review
         return get_forum_type() === 'cns' && !is_guest($id)
             && get_param_string('keep_su', '') === '' && get_value('user_sync_enabled') !== '1'
             && $GLOBALS['FORUM_DRIVER']->is_super_admin($id)
+            && $GLOBALS['SITE_DB']->query_select_value_if_there('addons', 'addon_name',
+                ['addon_name'=>'inbound_members']) === 'inbound_members'
             && has_zone_access($id, 'adminzone')
             && has_actual_page_access($id, 'admin_cns_members', 'adminzone')
             && has_actual_page_access($id, 'admin_inbound_members', 'adminzone')
