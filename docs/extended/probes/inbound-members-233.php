@@ -99,9 +99,11 @@ foreach (['applying', 'undoing', 'uncertain'] as $state) {
     $blocked(fn() => Review::decide($c, 'apply', true));
     $check($single(++$r, 'Asia/Tokyo')['held'] === 1, 'Claim on hold');
 }
-// Restore the known synthetic interruption fixture between runs.
-$db->query_update(Review::TABLE, ['ir_state'=>'pending'], ['ir_id'=>$c]);
-Review::decide($c, 'reject', true);
+$fields = ['ir_ticket'=>$c,'ir_confirm'=>'yes'];
+$check(str_contains($post('resolve', $fields + ['ir_observed'=>'Europe/London']), 'Verify the current time zone'), 'Incorrect observation');
+$check(str_contains($post('resolve', $fields + ['ir_observed'=>'UTC']), 'Review result: resolved.'), 'Resolve through module');
+$check($member(5) === $before, 'Resolution did not update member');
+$blocked(fn() => Review::decide($c, 'resolve', true, 'UTC'));
 $history = $db->query_select(Review::TABLE, ['*'], null, 'ORDER BY ir_id');
 $module->uninstall();
 $module->install();
