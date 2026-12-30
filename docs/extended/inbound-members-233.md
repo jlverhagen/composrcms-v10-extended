@@ -148,3 +148,41 @@ synthetic super-administrator. All three installed addon files matched Git at
   Zero pending, applying, undoing or uncertain rows remained. The private PHP
   server logged no warnings, fatal errors or deprecations. Browser coverage is
   limited to this engine, PHP version and administrator role.
+
+## Closure review, December 30, 2026
+
+Recommend accepting this branch as a private, opt-in prototype. Keep #233
+open for the supported replacement decision. The earlier account-sync-233.md
+is the design baseline. This review records what was actually implemented.
+
+| Area | Verified boundary |
+| --- | --- |
+| Direction and authority | An operator supplies a manual snapshot. A super-administrator reviews each proposed time zone change. The submitter may also approve. No unattended application. |
+| Identity and migration | Explicit links to existing Conversr members only. No migration of legacy configuration, accounts or secrets. No creation, deletion, group, password, validation, custom field or outbound operations. |
+| Source freshness | The operator checks provenance, completeness and current values. The service compares revisions per linked member. No provider, remote database, scheduler or global checkpoint. |
+| Recovery | One local application directory. Approval, conditional restore and reviewed resolution tested. A newer recorded revision ends direct restore eligibility. A later correction needs another reviewed snapshot. |
+| Installation | Three registry files. Explicit module installation, registration and local configuration required. Native TAR lifecycle covered the original module. The recovery upgrade to v2 preserved journals on both engines. Repeat the complete package lifecycle with the final distribution candidate before publication. |
+| Privacy | Use synthetic data only. The journal survives removal. Restrict access to the database and backups. No automatic purge or export. Never remove individual rows as routine cleanup because history guards identity ownership and replay. |
+
+### Distribution decision
+
+Compared the tested Core tree at e1ac9a37 to release 05ccdca4 and checked
+Hub main 02d00268. All nine changed paths are additions. None appears in the
+stock installer inventory or matches the Hub installer additions. The reviewed
+Hub selection omits inbound_members, explicitly excludes user_sync and includes
+user_simple_csv_sync. Four Hub exclusion tests and eight offline identity tests
+passed again. No Hub change, catalogue addition or package publication is
+requested. A source checkout still contains the registry and historical code.
+
+### Before any real deployment
+
+1. Approve the upstream identity guarantee, field authority and method of
+   verifying current source data. If a provider is needed, test read-only
+   access, partial reads, stale records, failure handling and restart behavior.
+2. Agree on retention, member erasure and backup handling. Preserve enough
+   identity and revision history to prevent replay. Define how to reconcile
+   restores, recycled identifiers and administrator edits before migrating.
+3. Review deployment topology, installer ownership and version selection.
+   Verify the final clean package and upgrade path, including customized sites,
+   before requesting separate distribution approval. Keep legacy exclusion
+   in place. Do not run overlapping jobs or convert existing storage engines.
