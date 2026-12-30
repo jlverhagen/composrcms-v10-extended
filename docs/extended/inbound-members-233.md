@@ -120,5 +120,31 @@ inbound-worker-233.py from there as the fixture user with the absolute PHP CLI
 path as its sole argument. Never install the probe or flags in a web root.
 These checks cover process loss on one host. Database crashes, multi-host locks,
 unrelated concurrent profile edits and live providers remain outside this test.
-Guest access was denied at the Admin Zone. Authenticated browser acceptance is
-pending. No publication or shared installation changes.
+Guest access was denied at the Admin Zone.
+
+## Authenticated browser acceptance, December 30
+
+Passed in Chrome on the closed, loopback-only PHP 8.4.29 MyISAM fixture.
+The private router needed the CMS stylesheet endpoint enabled. The rendered
+login page then had no missing images. The owner signed in with a dedicated
+synthetic super-administrator. All three installed addon files matched Git at
+0798c632. No shared installation or distribution changes.
+
+- Revision 300 produced two pending changes and one unlinked count. Repeating
+  the snapshot produced two previous results and no new proposals. An unchecked
+  apply focused the required checkbox. Rejecting the second change preserved
+  both full member rows. Approving the first set only that account to Europe/London.
+  An older tab submitting the same approval received "Decision no longer available."
+  Confirmed reversal restored UTC. The journal attributed each decision correctly.
+- Duplicate identifiers failed validation with no journal entry. Older and Newer
+  returned the expected history pages.
+- For the browser recovery form only, staged a single uncertain journal state
+  for revision 302 after preview. The separate worker matrix above exercised
+  actual interruption. Revision 303 was held. The wrong observation Asia/Tokyo
+  failed. Confirming UTC recorded the resolver, previous state and observation.
+  Revision 303 then required fresh approval. A conflicting value for the same
+  revision held the proposal. Revision 304 matched UTC and required no write.
+- Final comparison of both complete synthetic member rows matched the baseline.
+  Zero pending, applying, undoing or uncertain rows remained. The private PHP
+  server logged no warnings, fatal errors or deprecations. Browser coverage is
+  limited to this engine, PHP version and administrator role.
