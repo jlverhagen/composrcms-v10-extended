@@ -222,4 +222,37 @@ ck($SITE_DB->rows['alerts']['n_fail'] === 0 && $SITE_DB->rows['forecast']['n_fai
 $block->uninstall();
 $cron->run();
 ck($SITE_DB->rows === null);
+// Exercise the actual scheduler owner comparison, with no cron bridge side effects.
+require $root . '/sources/misc_scripts.php';
+$SITE_DB = new class {
+    public $row;
+    public function query_select($table, $fields, $where)
+    {
+        return [$this->row];
+    }
+    public function query_update($table, $changes, $where)
+    {
+        ck(!array_diff_assoc($where, $this->row));
+        $this->row = $changes + $this->row;
+    }
+    public function query_select_value_if_there($table, $field, $where)
+    {
+        return $this->row[$field];
+    }
+};
+foreach ([
+    ['nws_weather', 'owner', 150, false],
+    ['nws_weather', 'owner', 181, true],
+    ['nws_weather', 'failed:owner', 200, false],
+    ['nws_weather', 'failed:owner', 301, true],
+    ['unrelated', 'owner', 181, false],
+    ['unrelated', '1', 17900, false],
+    ['unrelated', '1', 18001, true],
+] as [$hook, $prior, $age, $eligible]) {
+    $key = 'cron_currently_running__' . $hook;
+    $SITE_DB->row = ['the_name' => $key, 'the_value' => $prior, 'date_and_time' => time() - $age];
+    $owner = cron_claim_hook($key, false);
+    ck($eligible ? ($owner !== null && $owner !== $prior && $owner === $SITE_DB->row['the_value'])
+                 : ($owner === null && $prior === $SITE_DB->row['the_value']));
+}
 echo PHP_VERSION . ' passed ' . $checks . " NWS fixture checks\n";
