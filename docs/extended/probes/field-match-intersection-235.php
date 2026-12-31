@@ -20,6 +20,7 @@ $check($db->query_select_value('f_custom_fields','cf_name',['id'=>39]) === 'Choi
 $check($db->query_select_value('f_member_custom_fields','field_39',['mf_member_id'=>5]) === 'Field235', 'initial choice');
 $check(($GLOBALS['SITE_INFO']['usergroup_field_match'] ?? null) === (str_starts_with($argv[1],'legacy') ? null : [[39,'Field235',11]]), 'mode');
 $GLOBALS['MEMBER_CACHED'] = str_ends_with($argv[1],'self') ? 5 : 2;
+$check(get_member() === $GLOBALS['MEMBER_CACHED'], 'actor');
 $hooks = find_all_hooks('systems','cns_implicit_usergroups');
 foreach (['usergroup_field_match','usergroup_intersection'] as $hook) {
     $check(isset($hooks[$hook]), 'discovery '.$hook);
@@ -43,7 +44,7 @@ $verify = static function ($match) use ($check,$field,$intersection) {
         $check(array_keys($hook->get_member_list(11)) === ($expected?[5]:[]), 'source list');
         $check(intval($hook->get_member_list_count(11)) === intval($expected), 'source count');
     }
-    $check(array_keys(cns_get_group_members_raw(11)) === [5], 'combined list');
+    $check(cns_get_group_members_raw(11) === [5], 'combined list');
     $check(isset(cns_get_members_groups(5)[11]) && !isset(cns_get_members_groups(6)[11]), 'combined membership');
     $check(has_privilege(5,'fixture_field_match_235','') && !has_privilege(6,'fixture_field_match_235',''), 'combined privilege');
     $check(!isset(cns_get_members_groups(5,false,false,false)[11]), 'no manual target');
