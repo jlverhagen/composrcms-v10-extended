@@ -101,6 +101,9 @@ if($mode!=='early'&&$mode!=='empty'){
         $use($bad);
         ck($h->get_bound_group_ids()===[],'invalid rules cannot enable name matching');
     }
+    $use([[1,'Alpha',40],[2,'Alpha',40]]);
+    ck(array_keys($h->get_member_list(40,2,2))===[5,7],'explicit union page');
+    ck($h->get_member_list_count(40)===5,'explicit union count');
     $use([[4,'0',40],[4,'0',40],null]);
     ck($h->get_bound_group_ids()===[40],'only configured group');
     ck($h->is_member_within(2,40) && !$h->is_member_within(3,40),'literal zero');
