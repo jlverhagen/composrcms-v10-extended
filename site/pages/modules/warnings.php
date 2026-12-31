@@ -281,6 +281,10 @@ class Module_warnings extends Standard_crud_module
         $on_probation_until = $GLOBALS['FORUM_DRIVER']->get_member_row_field($member_id, 'm_on_probation_until');
         if (!is_null($on_probation_until)) {
             $GLOBALS['FORUM_DB']->query_update('f_members', array('m_on_probation_until' => $on_probation_until - $probation * 60 * 60 * 24), array('id' => $member_id), '', 1);
+            unset($GLOBALS['FORUM_DRIVER']->MEMBER_ROWS_CACHED[$member_id]);
+            if (function_exists('cns_invalidate_implicit_membership')) {
+                cns_invalidate_implicit_membership($member_id, true);
+            }
         }
         $GLOBALS['FORUM_DB']->query_update('f_warnings', array('p_probation' => 0), array('id' => $id), '', 1);
 
@@ -915,6 +919,10 @@ class Module_warnings extends Standard_crud_module
                 }
                 $on_probation_until += $probation * 60 * 60 * 24;
                 $GLOBALS['FORUM_DB']->query_update('f_members', array('m_on_probation_until' => $on_probation_until), array('id' => $member_id), '', 1);
+                unset($GLOBALS['FORUM_DRIVER']->MEMBER_ROWS_CACHED[$member_id]);
+                if (function_exists('cns_invalidate_implicit_membership')) {
+                    cns_invalidate_implicit_membership($member_id, true);
+                }
 
                 require_code('cns_general_action2');
                 cns_mod_log_it('PUT_ON_PROBATION', strval($member_id), $username);

@@ -77,6 +77,10 @@ function handle_usergroup_subscription($purchase_id, $details, $type_code, $paym
                     } else {
                         $GLOBALS[(get_forum_type() == 'cns') ? 'FORUM_DB' : 'SITE_DB']->query_delete('f_group_members', array('gm_group_id' => $new_group, 'gm_member_id' => $member_id));// ,'',1
                     }
+                    unset($GLOBALS['FORUM_DRIVER']->MEMBER_ROWS_CACHED[$member_id]);
+                    if (function_exists('cns_invalidate_implicit_membership')) {
+                        cns_invalidate_implicit_membership($member_id, true);
+                    }
                 }
 
                 dispatch_notification('paid_subscription_messages', null/*Not currently per-sub settable strval($usergroup_subscription_id)*/, do_lang('PAID_SUBSCRIPTION_ENDED', null, null, null, get_lang($member_id)), get_translated_text($myrow['s_mail_end'], $GLOBALS[(get_forum_type() == 'cns') ? 'FORUM_DB' : 'SITE_DB'], get_lang($member_id)), array($member_id), A_FROM_SYSTEM_PRIVILEGED);
@@ -92,6 +96,10 @@ function handle_usergroup_subscription($purchase_id, $details, $type_code, $paym
             } else {
                 if ($myrow['s_uses_primary'] == 1) {
                     $GLOBALS[(get_forum_type() == 'cns') ? 'FORUM_DB' : 'SITE_DB']->query_update('f_members', array('m_primary_group' => $new_group), array('id' => $member_id), '', 1);
+                    unset($GLOBALS['FORUM_DRIVER']->MEMBER_ROWS_CACHED[$member_id]);
+                    if (function_exists('cns_invalidate_implicit_membership')) {
+                        cns_invalidate_implicit_membership($member_id, true);
+                    }
 
                     $GLOBALS['FORUM_DB']->query_insert('f_group_join_log', array(
                         'member_id' => $member_id,

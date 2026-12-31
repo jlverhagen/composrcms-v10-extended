@@ -40,17 +40,18 @@ function init__cns_groups()
 
 /**
  * Clear request-local implicit membership after a field or group write.
- * Existing sites without a loaded Field Match hook retain their cache behavior.
+ * Conventional membership writes affect permissions even without Field Match.
  *
- * @param  ?MEMBER $member_id Member whose fields changed (null: group or field definitions changed)
+ * @param  ?MEMBER $member_id Member whose fields or groups changed (null: definitions changed)
+ * @param  boolean $conventional Whether a conventional membership or probation assignment changed
  */
-function cns_invalidate_implicit_membership($member_id = null)
+function cns_invalidate_implicit_membership($member_id = null, $conventional = false)
 {
-    if (!isset($GLOBALS['CNS_FIELD_MATCH_STRUCTURE']) && !isset($GLOBALS['CNS_FIELD_MATCH_VALUES'])) {
+    if (!$conventional && !isset($GLOBALS['CNS_INTERSECTION_GROUPS']) && !isset($GLOBALS['CNS_FIELD_MATCH_STRUCTURE']) && !isset($GLOBALS['CNS_FIELD_MATCH_VALUES'])) {
         return;
     }
     if ($member_id === null) {
-        unset($GLOBALS['CNS_FIELD_MATCH_STRUCTURE'], $GLOBALS['CNS_FIELD_MATCH_VALUES']);
+        unset($GLOBALS['CNS_INTERSECTION_GROUPS'], $GLOBALS['CNS_FIELD_MATCH_STRUCTURE'], $GLOBALS['CNS_FIELD_MATCH_VALUES']);
     } else {
         unset($GLOBALS['CNS_FIELD_MATCH_VALUES'][$member_id]);
     }

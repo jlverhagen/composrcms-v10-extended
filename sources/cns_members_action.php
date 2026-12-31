@@ -382,6 +382,10 @@ function cns_make_member($username, $password, $email_address, $secondary_groups
         }
     }
 
+    if (!empty($secondary_groups) && function_exists('cns_invalidate_implicit_membership')) {
+        cns_invalidate_implicit_membership($member_id, true);
+    }
+
     if (!get_mass_import_mode()) {
         $GLOBALS['FORUM_DB']->query_insert('f_group_join_log', array(
             'member_id' => $member_id,

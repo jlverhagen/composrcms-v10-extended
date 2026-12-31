@@ -128,6 +128,9 @@ function cleanup_member_timeouts()
                         $GLOBALS['FORUM_DRIVER']->MEMBER_ROWS_CACHED = array();
                     }
                     $db->query_delete('f_group_members', array('gm_group_id' => $group_id, 'gm_member_id' => $member_id), '', 1);
+                    if (function_exists('cns_invalidate_implicit_membership')) {
+                        cns_invalidate_implicit_membership($member_id, true);
+                    }
                 }
 
                 global $USERS_GROUPS_CACHE, $GROUP_MEMBERS_CACHE;

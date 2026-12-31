@@ -324,6 +324,9 @@ function cns_member_ask_join_group($group_id, $member_id = null)
         'gm_member_id' => $member_id,
         'gm_validated' => $validated
     ));
+    if (function_exists('cns_invalidate_implicit_membership')) {
+        cns_invalidate_implicit_membership($member_id, true);
+    }
     if ($validated == 1) {
         $GLOBALS['FORUM_DB']->query_insert('f_group_join_log', array(
             'member_id' => $member_id,
@@ -375,6 +378,9 @@ function cns_member_leave_group($group_id, $member_id = null)
     $test = $GLOBALS['FORUM_DB']->query_select_value_if_there('f_group_members', 'gm_group_id', array('gm_group_id' => $group_id, 'gm_member_id' => $member_id));
     if (!is_null($test)) {
         $GLOBALS['FORUM_DB']->query_delete('f_group_members', array('gm_group_id' => $group_id, 'gm_member_id' => $member_id), '', 1);
+        if (function_exists('cns_invalidate_implicit_membership')) {
+            cns_invalidate_implicit_membership($member_id, true);
+        }
 
         $GLOBALS['FORUM_DB']->query_delete('f_group_join_log', array(
             'member_id' => $member_id,
@@ -415,6 +421,9 @@ function cns_add_member_to_group($member_id, $id, $validated = 1)
         'gm_member_id' => $member_id,
         'gm_validated' => $validated
     ), false, true);
+    if (function_exists('cns_invalidate_implicit_membership')) {
+        cns_invalidate_implicit_membership($member_id, true);
+    }
 
     log_it('MEMBER_ADDED_TO_GROUP', strval($member_id), strval($id));
 
@@ -456,6 +465,9 @@ function cns_member_validate_into_group($group_id, $prospective_member_id, $decl
     require_code('notifications');
 
     $GLOBALS['FORUM_DB']->query_delete('f_group_members', array('gm_member_id' => $prospective_member_id, 'gm_group_id' => $group_id), '', 1);
+    if (function_exists('cns_invalidate_implicit_membership')) {
+        cns_invalidate_implicit_membership($prospective_member_id, true);
+    }
 
     $name = cns_get_group_name($group_id);
 
@@ -465,6 +477,9 @@ function cns_member_validate_into_group($group_id, $prospective_member_id, $decl
             'gm_member_id' => $prospective_member_id,
             'gm_validated' => 1
         ));
+        if (function_exists('cns_invalidate_implicit_membership')) {
+            cns_invalidate_implicit_membership($prospective_member_id, true);
+        }
 
         $GLOBALS['FORUM_DB']->query_insert('f_group_join_log', array(
             'member_id' => $prospective_member_id,
