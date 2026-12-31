@@ -121,6 +121,7 @@ if (in_array($op,['old','new'],true)) {
             $verify(true);
             uninstall_addon($name);
             $check(!$registered() && !is_file($registry) && !is_file($hook),'addon removal');
+            $verify(false);
             break;
         case 'removed':
             $check(!$registered() && !isset(find_all_hooks('systems','cns_implicit_usergroups')[$name]),'removed discovery');
