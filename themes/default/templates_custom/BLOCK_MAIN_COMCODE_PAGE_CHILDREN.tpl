@@ -1,9 +1,7 @@
-{$INIT,done_includes,0}
-
-{$,Needed to stop potential looping problems due to get_page_name() breaking context sensitivity. For example, if including one page that has a main_comcode_page_children block from the main_comcode_page_children block of another}
-
-{+START,IF,{$NOT,{$GET,has_comcode_page_children_block,1}}}
-	{$SET-,has_comcode_page_children_block,1}
+{$,The page editor uses this marker. Only an active nested preview should suppress another list.}
+{$SET-,has_comcode_page_children_block,1}
+{+START,IF,{$NOT,{$GET,child_preview_active,1}}}
+	{$SET-,child_preview_active,1}
 
 	{+START,IF_ARRAY_NON_EMPTY,CHILDREN}
 		<h2>{!PAGES}</h2>
@@ -29,5 +27,5 @@
 		{+END}
 	{+END}
 
-	{$SET,done_includes,1}
+	{$SET-,child_preview_active,0}
 {+END}
