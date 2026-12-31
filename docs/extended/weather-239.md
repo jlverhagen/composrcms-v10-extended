@@ -30,4 +30,17 @@ Private tests used the NWS documentation example 39.7456,-97.0892. Live requests
 - Invoked the installed cron hook with real NWS transport on both engines under PHP 8.4. Both snapshots refreshed with zero recorded failures. No scheduler was enabled. Browser-side PHP had outbound transport disabled.
 - On the authenticated closed-site frontend, the disabled block was empty. With settings supplied through the private CMS option API, the Comcode block displayed the cached forecast, empty alert state and check time. Switching Central to Eastern time, Fahrenheit to Celsius, mph to m/s and inches to mm changed the display. A labelled synthetic warning rendered without interpreting its headline as HTML. A 610-second-old alert snapshot showed unavailable, suppressed the empty-feed message and kept forecast rows. A fresh live refresh restored the original preview.
 
-Pending: Admin Zone confirmation and configuration form save, live nonempty alert coverage, response-header and Retry-After handling, full scheduler and interruption recovery, FPM, accessibility and wider presentation review. No distribution approval.
+## Authenticated Site options acceptance at 375f0ce8
+
+The first pass showed that an invalid timezone was accepted by the Site options form even though it suppressed the runtime block. Core now checks for an optional validate_config_submission method when discovering applicable options before saving. The NWS enable hook uses the same parser as the cron hook and block. Install the matching Core change for form validation. The addon alone still checks settings at runtime. Opt-out is allowed with incomplete values, and a previously invalid, unchanged NWS configuration does not block unrelated saves.
+
+On a disposable closed site, an authenticated administrator saved and reloaded the label, coordinates, timezone and independent unit settings. A new point without cached data showed unavailable rather than the previous forecast or an all-clear. Turning the addon off hid the block. Eastern and Pacific time, Celsius, km/h, knots and centimetres were exercised before the fix.
+
+After rebuilding and reinstalling the addon with the matching private Core module:
+
+- The form rejected an invalid time zone, latitude 91 and a five-decimal longitude. The error named each field. Reopening the form confirmed that a simultaneously edited label and the previous coordinates were preserved.
+- Disabling with a blank timezone succeeded and suppressed the block. Re-enabling with valid inputs displayed Eastern time, Celsius, m/s and mm on the signed-in Comcode page.
+- Restored all eight baseline values through the form and verified Central time, Fahrenheit, mph and inches. Both feed timestamps and unrelated configuration value hashes matched the baseline. The browser fixture used PHP's loopback development server with outbound transport disabled and no running scheduler. Its snapshots will age out normally.
+- Reinstalling the revised archive in the separate InnoDB fixture preserved all eight settings and both snapshot hashes and timestamps. The expanded CLI probe passed 59 checks each on PHP 8.2 through 8.5. The logged simulated alert refresh failure is expected.
+
+Remaining review includes live nonempty alert coverage, response-header and Retry-After handling, full scheduler and interruption recovery, FPM, accessibility and wider presentation review. No distribution approval.
