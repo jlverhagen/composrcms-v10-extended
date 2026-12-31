@@ -101,7 +101,61 @@ The first byte comparison disagreed with PHP for an accented value on a
 Latin-1 column with a UTF-8 connection. The corrected query passed that
 case. The earlier setup errors and comparison failure are retained privately.
 
-Still pending are persistent-cache and permission checks across requests,
+At that checkpoint, pending work included persistent-cache and permission checks across requests,
 administrator edit/delete and package lifecycle testing, non-MySQL production
 drivers and broader interaction with other implicit hooks. The tests do not
 resolve Core-wide counts across conventional and implicit membership sources.
+
+## Package and permission acceptance at 15afb822
+
+Four closed synthetic copies ran 38 phases each with a separate PHP CLI
+bootstrap per phase and filesystem persistent caching. The MyISAM copies
+used PHP 8.2 and 8.3. PHP 8.4 and 8.5 used freshly populated InnoDB schemas
+in isolated socket-only MariaDB instances. No existing tables were converted.
+Mail and external requests were disabled for the test processes.
+
+The first run exposed stale hook discovery after installation and a stale
+forum driver and privilege decision after a profile edit. Removal also left
+a cached reference to the deleted hook. Core now resets hook discovery before
+cleanup can repopulate the persistent inventory. Field Match invalidation
+also clears derived membership and permission decisions. Uninstall clears
+loaded Field Match decisions when clearing caches. Both Core and addon
+changes are needed for this result.
+
+Use probes/field-match-package-235.php only as a fixture include outside
+the site root, with the native probe's isolation checks and a private
+package-fixture.flag. The driver must bootstrap the closed core subdirectory,
+provide old and new registry and hook source trees, and start without the
+addon installed. Leave the mapping absent before setup and for legacy phases.
+Otherwise configure the exact Field235 choice using the generated field
+and group IDs from field235.json before CMS initialization. Never copy the
+fixture configuration to a real site.
+
+The successful sequence was:
+
+```text
+old new install setup legacy-first upgrade warm on revoke off grant
+legacy-warm legacy-rename legacy-off legacy-restore legacy-on
+legacy-drop legacy-off legacy-add legacy-on rename on close off open on
+restore drop off add on remove removed reinstall again warm
+delete-field off
+```
+
+Use delete-group instead of delete-field on 8.3 and 8.5. All 152 phases
+passed. Native TAR creation used the release 3eddc116 and candidate trees.
+Installation, same-version refresh, uninstall and reinstall verified
+registration, file changes and discovery across requests. The probe checks
+a synthetic privilege against direct implicit membership and the forum
+driver, a nonmatching member, retained primary membership and administrator
+zone access. Native administrator actions exercised rename, close, reopen,
+list option removal and restoration, and deletion. Legacy matching tracked
+the renamed title while explicit binding followed the ID. Removing the
+addon withdrew access immediately and on the next bootstrap without
+erasing the stored choice. No manual cache flush was needed in passing runs.
+
+The ten changed PHP files passed lint on all four PHP versions. The isolated
+matrix passed 640 cases and 1,552 assertions across 32 runs. All eight native
+temporary-table checks passed again. These results cover native action APIs
+and a local TAR refresh. Browser forms, signed catalogue delivery, other
+cache backends, other implicit hooks and non-MySQL drivers were outside
+this run. Cross-source counting and pagination remain separate.
