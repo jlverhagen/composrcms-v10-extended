@@ -159,3 +159,31 @@ temporary-table checks passed again. These results cover native action APIs
 and a local TAR refresh. Browser forms, signed catalogue delivery, other
 cache backends, other implicit hooks and non-MySQL drivers were outside
 this run. Cross-source counting and pagination remain separate.
+
+## Intersection and pre-merge review at 61feb704
+
+The stock Usergroup Intersection example and Field Match both targeted
+synthetic open group 11. The closed MyISAM fixture used field 39 and the
+same exact choice as the package test. Run field-match-intersection-235.php
+in place of the package probe after setup, using a fresh isolated bootstrap
+for each of explicit-admin, explicit-self, legacy-admin and legacy-self.
+The probe shadows the secondary membership table on that connection only.
+It temporarily changes the synthetic choice and restores it in a finally
+block. Retain the disposable backup for interrupted runs.
+
+All 16 PHP 8.2 through 8.5 runs passed. Validated memberships in 5, 7 and 8
+kept the target privilege when the field stopped matching. An unvalidated
+third prerequisite with a nonmatching field did not grant access. Each hook
+agreed with its own list and count. Restoring the field restored both sources
+without adding a conventional target membership. The stored choice and
+administrator access were preserved. The initial fixture used an unsupported
+same-name CREATE LIKE and then compared keys of a reindexed Core list.
+Both test assumptions were corrected before recording results.
+
+Core returned one distinct member but a raw count of two with both hooks
+active, and one with Intersection alone. This is the cross-source aggregation
+problem in #370. Field Match's own pagination cannot correct it. Intersection
+uses conventional prerequisites, so no chaining of implicit grants is implied.
+Keep legacy translated-name and collation behavior for existing installations.
+Use explicit rules for exact comparisons. No production non-MySQL acceptance
+or migration is claimed. Authenticated browser edits remain a closure gate.
