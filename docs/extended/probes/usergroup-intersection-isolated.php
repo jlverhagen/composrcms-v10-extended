@@ -32,7 +32,7 @@ class ForumFixture{
  function get_member_row_field($id,$f){return $GLOBALS['FORUM_DB']->query_select_value_if_there('f_members',$f,array('id'=>$id));}
 }
 source($root.'/sources_custom/hooks/systems/cns_implicit_usergroups/usergroup_intersection.php');source($root.'/sources_custom/hooks/systems/addon_registry/usergroup_intersection.php');
-core_function($root.'/sources/global3.php','list_to_map');core_function($root.'/sources/cns_groups.php','cns_get_members_groups');core_function($root.'/sources/cns_groups2.php','cns_get_group_members_raw');core_function($root.'/sources/cns_groups2.php','cns_get_group_members_raw_count');
+core_function($root.'/sources/global3.php','list_to_map');core_function($root.'/sources/cns_groups.php','cns_get_members_groups');core_function($root.'/sources/cns_groups.php','cns_invalidate_implicit_membership');core_function($root.'/sources/cns_groups2.php','cns_get_group_members_raw');core_function($root.'/sources/cns_groups2.php','cns_get_group_members_raw_count');
 class ConfiguredHook extends Hook_implicit_usergroups_usergroup_intersection{
  public function get_intersected_group_ids(){switch($GLOBALS['mode']){case 'empty':return array();case 'single':return array(5);case 'duplicate':return array(5,5);default:return parent::get_intersected_group_ids();}}
 
@@ -64,6 +64,18 @@ if($mode==='empty'){
  tc('absent other member',function()use($h){$GLOBALS['current']=-1;ck($h->is_member_within(999,11)===false,'missing member');});
  tc('guest Core groups',function(){ck(cns_get_members_groups(0,false,false,true)===array(1=>true),'guest bypass');});
 }
+tc('definition changes after warm membership', function()use($db){
+    $hook = new Hook_implicit_usergroups_usergroup_intersection();
+    ck($hook->is_member_within(9,11),'warm');
+    foreach ([8,11] as $id) {
+        $db->db->exec('DELETE FROM '.$db->prefix.'f_groups WHERE id='.$id);
+        cns_invalidate_implicit_membership();
+        ck($hook->get_bound_group_ids()===[] && !$hook->is_member_within(9,11),'deleted group');
+        $db->db->exec('INSERT INTO '.$db->prefix.'f_groups VALUES('.$id.',0,'.$id.')');
+        cns_invalidate_implicit_membership();
+        ck($hook->is_member_within(9,11),'restored group');
+    }
+});
 class CustomIntersection extends Hook_implicit_usergroups_usergroup_intersection
 {
     public function __construct(private $target, private $inputs) {}

@@ -45,6 +45,8 @@ if ($case === 'missing' || $case === 'target') {
     $db->query('CREATE TEMPORARY TABLE snapshot237 AS SELECT * FROM cms_f_groups WHERE id<>'.($case === 'target' ? '11' : '8'));
     $db->query('CREATE TEMPORARY TABLE cms_f_groups AS SELECT * FROM snapshot237');
 }
+// The fixture shadows tables without running native definition-change hooks.
+cns_invalidate_implicit_membership();
 $observe = static function ($stage) use ($hook, $check) {
     $GLOBALS['MEMBER_CACHED'] = 7;
     $other = $hook->is_member_within(6, 11);

@@ -59,8 +59,17 @@ class Hook_implicit_usergroups_usergroup_intersection
 
         $db = $GLOBALS['FORUM_DB'];
         $all = array_merge(array($target), array_values($ids));
-        $count = $db->query_value_if_there('SELECT COUNT(*) FROM ' . $db->get_table_prefix() . 'f_groups WHERE id IN (' . implode(',', $all) . ')');
-        if (intval($count) !== count($all)) {
+        // Cache only definition existence, never members or probation timestamps.
+        $key = implode(',', $all);
+        $valid = $GLOBALS['CNS_INTERSECTION_GROUPS'][$key] ?? null;
+        if ($valid === null) {
+            $count = $db->query_value_if_there('SELECT COUNT(*) FROM ' . $db->get_table_prefix() . 'f_groups WHERE id IN (' . $key . ')');
+            $valid = (intval($count) === count($all));
+            if (function_exists('cns_invalidate_implicit_membership')) {
+                $GLOBALS['CNS_INTERSECTION_GROUPS'][$key] = $valid;
+            }
+        }
+        if (!$valid) {
             return null;
         }
         return array($target, $ids);
@@ -77,7 +86,7 @@ class Hook_implicit_usergroups_usergroup_intersection
         // Also validate sites overriding the original public binding method.
         $rule = $this->rule($this->get_bound_group_ids());
         if ($rule === null || $this->group_id($group_id) !== $rule[0]) {
-            return '1=0';
+            return null;
         }
 
         $prefix = $GLOBALS['FORUM_DB']->get_table_prefix();
@@ -101,7 +110,11 @@ class Hook_implicit_usergroups_usergroup_intersection
      */
     public function get_member_list($group_id, $max = null, $start = 0)
     {
-        return list_to_map('id', $GLOBALS['FORUM_DB']->query('SELECT * FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m WHERE ' . $this->membership_condition($group_id) . ' ORDER BY m.id', $max, $start));
+        $where = $this->membership_condition($group_id);
+        if ($where === null) {
+            return array();
+        }
+        return list_to_map('id', $GLOBALS['FORUM_DB']->query('SELECT * FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m WHERE ' . $where . ' ORDER BY m.id', $max, $start));
     }
 
     /**
@@ -112,7 +125,11 @@ class Hook_implicit_usergroups_usergroup_intersection
      */
     public function get_member_list_count($group_id)
     {
-        return $GLOBALS['FORUM_DB']->query_value_if_there('SELECT COUNT(*) FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m WHERE ' . $this->membership_condition($group_id));
+        $where = $this->membership_condition($group_id);
+        if ($where === null) {
+            return 0;
+        }
+        return $GLOBALS['FORUM_DB']->query_value_if_there('SELECT COUNT(*) FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m WHERE ' . $where);
     }
 
     /**
@@ -125,7 +142,11 @@ class Hook_implicit_usergroups_usergroup_intersection
      */
     public function is_member_within($member_id, $group_id, &$is_exclusive = null)
     {
-        $sql = 'SELECT m.id FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m WHERE ' . $this->membership_condition($group_id) . ' AND m.id=' . strval(intval($member_id));
+        $where = $this->membership_condition($group_id);
+        if ($where === null) {
+            return false;
+        }
+        $sql = 'SELECT m.id FROM ' . $GLOBALS['FORUM_DB']->get_table_prefix() . 'f_members m WHERE ' . $where . ' AND m.id=' . strval(intval($member_id));
         return ($GLOBALS['FORUM_DB']->query_value_if_there($sql) !== null);
     }
 }
