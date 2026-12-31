@@ -23,18 +23,18 @@ $check($db->query_select_value('f_groups', 'g_name', ['id'=>11]) === 'Field235',
 $check($db->query_select_value('f_member_custom_fields', 'field_39', ['mf_member_id'=>6]) === 'Other', 'no Field Match');
 $check($hook->get_bound_group_ids() === [11] && $hook->get_intersected_group_ids() === [5,7,8], 'stock Intersection');
 $case = $argv[1];
-$check(in_array($case, ['leave','approve','probation','expired','missing','validate','decline','target','primary'], true), 'case');
+$check(in_array($case, ['leave','approve','probation','expired','missing','validate','decline','target','primary','probation-edit','primary-edit','timeout'], true), 'case');
 $GLOBALS['MEMBER_CACHED'] = 7;
 $check(has_zone_access(7, 'adminzone'), 'reviewer');
 $db->query('CREATE TEMPORARY TABLE cms_f_group_members (gm_member_id INT, gm_group_id INT, gm_validated TINYINT, PRIMARY KEY (gm_member_id,gm_group_id))');
 $db->query('CREATE TEMPORARY TABLE cms_f_group_join_log (member_id INT, usergroup_id INT, join_time BIGINT)');
 foreach ([5,7,8] as $group) {
-    $db->query_insert('f_group_members', ['gm_member_id'=>6, 'gm_group_id'=>$group, 'gm_validated'=>($group === 8 && in_array($case, ['approve','validate','decline','primary'], true)) ? 0 : 1]);
+    $db->query_insert('f_group_members', ['gm_member_id'=>6, 'gm_group_id'=>$group, 'gm_validated'=>($group === 8 && in_array($case, ['approve','validate','decline','primary','primary-edit'], true)) ? 0 : 1]);
 }
-if (in_array($case, ['probation','expired','primary'], true)) {
+if (in_array($case, ['probation','expired','primary','probation-edit','primary-edit'], true)) {
     $db->query('CREATE TEMPORARY TABLE snapshot237 AS SELECT * FROM cms_f_members');
     $db->query('CREATE TEMPORARY TABLE cms_f_members AS SELECT * FROM snapshot237');
-    if ($case === 'primary') {
+    if ($case === 'primary' || $case === 'primary-edit') {
         $db->query('UPDATE cms_f_members SET m_primary_group=8 WHERE id=6');
     } else {
         $db->query('UPDATE cms_f_members SET m_on_probation_until='.strval(time() + ($case === 'expired' ? -3600 : 3600)).' WHERE id=6');
@@ -60,13 +60,36 @@ $observe = static function ($stage) use ($hook, $check) {
     $self = $hook->is_member_within(6, 11);
     $GLOBALS['MEMBER_CACHED'] = 7;
     $check(has_zone_access(7, 'adminzone'), 'admin retained');
-    $expected = in_array($stage, ['leave','expired','primary','after-approval','after-validation'], true);
+    $expected = in_array($stage, ['leave','expired','primary','after-approval','after-validation','probation-edit','primary-edit','timeout','restored'], true);
     $check([$other,$self,isset($groups[11]),$driver,$privilege] === array_fill(0, 5, $expected), 'decision mismatch '.$stage);
-    $check(isset($groups[10]) === ($stage === 'probation'), 'probation '.$stage);
+    $check(isset($groups[10]) === in_array($stage, ['probation','after-probation'], true), 'probation '.$stage);
     echo $stage.' '.json_encode([$other,$self,isset($groups[11]),$driver,$privilege,isset($groups[10])])."\n";
 };
 $observe($case);
-if ($case === 'leave') {
+if ($case === 'probation-edit' || $case === 'primary-edit') {
+    require_code('cns_members_action');
+    require_code('cns_members_action2');
+    $edit = static function ($primary, $until) {
+        cns_edit_member(6, null, null, null, null, null, null, $primary, [], null, null, null, null, null, null, null,
+            pt_allow: null, pt_rules_text: null, on_probation_until: $until);
+    };
+    if ($case === 'probation-edit') {
+        $edit(null, time() + 3600);
+        $observe('after-probation');
+        $edit(null, null);
+    } else {
+        $edit(4, null);
+        $observe('after-primary');
+        $edit(8, null);
+    }
+    $observe('restored');
+} elseif ($case === 'timeout') {
+    require_code('group_member_timeouts');
+    $db->query('CREATE TEMPORARY TABLE cms_f_group_member_timeouts (member_id INT, group_id INT, timeout BIGINT)');
+    $db->query_insert('f_group_member_timeouts', ['member_id'=>6, 'group_id'=>8, 'timeout'=>time()-60]);
+    cleanup_member_timeouts();
+    $observe('after-timeout');
+} elseif ($case === 'leave') {
     unset($GLOBALS['CNS_FIELD_MATCH_STRUCTURE'], $GLOBALS['CNS_FIELD_MATCH_VALUES']);
     cns_member_leave_group(8, 6);
     $observe('after-leave');

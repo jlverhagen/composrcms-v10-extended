@@ -96,6 +96,10 @@ function handle_usergroup_subscription($purchase_id, $details, $type_code, $paym
             } else {
                 if ($myrow['s_uses_primary'] == 1) {
                     $GLOBALS[(get_forum_type() == 'cns') ? 'FORUM_DB' : 'SITE_DB']->query_update('f_members', array('m_primary_group' => $new_group), array('id' => $member_id), '', 1);
+                    unset($GLOBALS['FORUM_DRIVER']->MEMBER_ROWS_CACHED[$member_id]);
+                    if (function_exists('cns_invalidate_implicit_membership')) {
+                        cns_invalidate_implicit_membership($member_id, true);
+                    }
 
                     $GLOBALS['FORUM_DB']->query_insert('f_group_join_log', array(
                         'member_id' => $member_id,
