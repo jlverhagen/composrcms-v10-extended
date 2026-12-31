@@ -1037,7 +1037,11 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     // A hook written by the files pass is not evidence of a prior installation.
     static $pending_extractions = array();
     $paired = false;
-    $was_already_installed = addon_installed($addon, true);
+    // A cached registry hit can outlive removal of the child preview files.
+    // Use actual registration so a fresh install records template ownership.
+    $was_already_installed = ($addon === 'wordpress_style_page_children')
+        ? ($GLOBALS['SITE_DB']->query_select_value_if_there('addons', 'addon_name', array('addon_name' => $addon)) !== null)
+        : addon_installed($addon, true);
     if (!$managed) {
         $pending = $pending_extractions[$addon] ?? null;
         unset($pending_extractions[$addon]);
