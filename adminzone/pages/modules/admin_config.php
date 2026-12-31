@@ -728,6 +728,27 @@ class Module_admin_config
             warn_exit(do_lang_tempcode('BEFORE_MOD_REWRITE'));
         }
 
+        // Find all options in category
+        $hooks = find_all_hooks('systems', 'config');
+        $options = array();
+        foreach (array_keys($hooks) as $hook) {
+            require_code('hooks/systems/config/' . filter_naughty_harsh($hook));
+            $ob = object_factory('Hook_config_' . filter_naughty_harsh($hook));
+            $option = $ob->get_details();
+            if ($category == $option['category']) {
+                if ((is_null($GLOBALS['CURRENT_SHARE_USER'])) || ($option['shared_hosting_restricted'] == 0)) {
+                    if (!is_null($ob->get_default())) {
+                        // Optional cross-field validation before any configuration writes or staff changes.
+                        if (method_exists($ob, 'validate_config_submission')) {
+                            $ob->validate_config_submission();
+                        }
+                        $option['ob'] = $ob;
+                        $options[$hook] = $option;
+                    }
+                }
+            }
+        }
+
         // Make sure we haven't just locked staff out
         if (addon_installed('staff')) {
             $new_site_name = substr(post_param_string('site_name', ''), 0, 200);
@@ -765,23 +786,6 @@ class Module_admin_config
         // Empty language cache if needed
         if ((!is_null(post_param_string('yeehaw', null))) && (post_param_string('yeehaw') != get_option('yeehaw'))) {
             erase_cached_language();
-        }
-
-        // Find all options in category
-        $hooks = find_all_hooks('systems', 'config');
-        $options = array();
-        foreach (array_keys($hooks) as $hook) {
-            require_code('hooks/systems/config/' . filter_naughty_harsh($hook));
-            $ob = object_factory('Hook_config_' . filter_naughty_harsh($hook));
-            $option = $ob->get_details();
-            if ($category == $option['category']) {
-                if ((is_null($GLOBALS['CURRENT_SHARE_USER'])) || ($option['shared_hosting_restricted'] == 0)) {
-                    if (!is_null($ob->get_default())) {
-                        $option['ob'] = $ob;
-                        $options[$hook] = $option;
-                    }
-                }
-            }
         }
 
         // Add in special ones
