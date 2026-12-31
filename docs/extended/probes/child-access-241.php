@@ -71,12 +71,16 @@ class ChildRows241
     }
     public function query_select_value_if_there($table, $field, $where)
     {
+        check241($where['the_theme'] === 'example');
         $key = $where['the_zone'] . ':' . $where['the_page'];
         $GLOBALS['titles'][] = $key;
         return $where['the_page'] === 'cold' ? null : $key;
     }
 }
 
+$FORUM_DRIVER = new class {
+    public function get_theme() { return 'example'; }
+};
 $SITE_DB = new ChildRows241();
 $checks = $depth = 0;
 $review = $interrupt = false;

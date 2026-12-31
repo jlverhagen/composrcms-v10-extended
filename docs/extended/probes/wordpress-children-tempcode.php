@@ -123,6 +123,10 @@ foreach (['//example.invalid/a.png','data:image/png,abc','uploads/attachments/ex
         ck(row('child', "<img src='$src'>")['THUMBNAIL'] === '', 'no thumbnail');
     });
 }
+tc('older Core supplies title and link only', function () {
+    $out = render_children([['PAGE'=>'old','ZONE'=>'site','TITLE'=>'Older','ORDER'=>0]]);
+    ck(str_contains($out, '/site/old') && str_contains($out, 'Older') && !str_contains($out, '<img '), 'link fallback');
+});
 tc('repeated and multiple blocks', function () use ($local) {
     $one = render_children([row('a',"<img src='$local'>Body one"), row('b','Body two')]);
     $two = render_children([row('c','Body three','Title','welcome')]);

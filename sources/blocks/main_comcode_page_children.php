@@ -112,7 +112,7 @@ class Block_main_comcode_page_children
                 continue;
             }
 
-            $key = array('the_page' => $child['the_page'], 'the_zone' => $child['the_zone']);
+            $key = array('the_page' => $child['the_page'], 'the_zone' => $child['the_zone'], 'the_theme' => $GLOBALS['FORUM_DRIVER']->get_theme());
             $_title = $GLOBALS['SITE_DB']->query_select_value_if_there('cached_comcode_pages', 'cc_page_title', $key);
             $child['EXCERPT'] = '';
             $child['THUMBNAIL'] = '';
