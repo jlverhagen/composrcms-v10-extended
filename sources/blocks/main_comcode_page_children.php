@@ -60,6 +60,25 @@ class Block_main_comcode_page_children
      */
     public function run($map)
     {
+        static $active = false;
+        if ($active) {
+            return new Tempcode();
+        }
+        $active = true;
+        try {
+            return $this->listing($map);
+        } finally {
+            $active = false;
+        }
+    }
+
+    private function listing($map)
+    {
+        $previews = addon_installed('wordpress_style_page_children') && !in_safe_mode()
+            && is_file(get_file_base() . '/sources_custom/wordpress_style_page_children.php');
+        if ($previews) {
+            require_code('wordpress_style_page_children');
+        }
         $page = ((array_key_exists('param', $map)) && ($map['param'] != '')) ? $map['param'] : get_page_name();
 
         $zone = array_key_exists('zone', $map) ? $map['zone'] : post_param_string('zone', get_comcode_zone($page, false));
@@ -93,40 +112,37 @@ class Block_main_comcode_page_children
                 continue;
             }
 
-            $_title = $GLOBALS['SITE_DB']->query_select_value_if_there('cached_comcode_pages', 'cc_page_title', array('the_page' => $child['the_page'], 'the_zone' => $child['the_zone']));
-            if (!is_null($_title)) {
-                $title = get_translated_text($_title, null, null, true);
-                if (is_null($title)) {
-                    $title = '';
-                }
-            } else {
-                $title = '';
-
-                if (get_option('is_on_comcode_page_cache') == '1') { // Try and force a parse of the page
-                    // Virtualised state, so that any nested main_comcode_page_children blocks execute correctly
-                    require_code('urls2');
-                    list($old_get, $old_zone, $old_current_script, $old_routing) = set_execution_context(
-                        array('page' => $child['the_page']),
-                        $child['the_zone']
-                    );
-
+            $key = array('the_page' => $child['the_page'], 'the_zone' => $child['the_zone']);
+            $_title = $GLOBALS['SITE_DB']->query_select_value_if_there('cached_comcode_pages', 'cc_page_title', $key);
+            $child['EXCERPT'] = '';
+            $child['THUMBNAIL'] = '';
+            if ($previews || (is_null($_title) && get_option('is_on_comcode_page_cache') == '1')) {
+                require_code('urls2');
+                $old_title = $GLOBALS['LAST_COMCODE_PARSED_TITLE'] ?? null;
+                $old_depth = $GLOBALS['REQUEST_PAGE_NEST_LEVEL'] ?? 0;
+                list($old_get, $old_zone, $old_script, $old_routing) = set_execution_context(
+                    array('page' => $child['the_page']), $child['the_zone']
+                );
+                try {
+                    push_output_state();
                     try {
-                        push_output_state();
-                        try {
-                            request_page($child['the_page'], false, $child['the_zone'], null, true);
-                        } finally {
-                            restore_output_state();
+                        $body = request_page($child['the_page'], false, $child['the_zone'], null, true);
+                        if ($previews) {
+                            $child = WordPress_child_preview::extract($body->evaluate()) + $child;
                         }
                     } finally {
-                        set_execution_context($old_get, $old_zone, $old_current_script, true, $old_routing);
+                        restore_output_state();
                     }
-                    $_title = $GLOBALS['SITE_DB']->query_select_value_if_there('cached_comcode_pages', 'cc_page_title', array('the_page' => $child['the_page'], 'the_zone' => $child['the_zone']));
-                    if (!is_null($_title)) {
-                        $title = get_translated_text($_title);
-                    }
+                } finally {
+                    $GLOBALS['LAST_COMCODE_PARSED_TITLE'] = $old_title;
+                    $GLOBALS['REQUEST_PAGE_NEST_LEVEL'] = $old_depth;
+                    set_execution_context($old_get, $old_zone, $old_script, true, $old_routing);
+                }
+                if (is_null($_title)) {
+                    $_title = $GLOBALS['SITE_DB']->query_select_value_if_there('cached_comcode_pages', 'cc_page_title', $key);
                 }
             }
-
+            $title = is_null($_title) ? '' : get_translated_text($_title, null, null, true);
             if ($title == '') {
                 $title = titleify($child['the_page']);
             }
