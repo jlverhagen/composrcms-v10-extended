@@ -138,7 +138,7 @@ class Nws_weather
                     'probabilityOfPrecipitation' => round($v) . '%',
                     'quantitativePrecipitation' => ($v > 0 && $v / $depth < 0.01 ? '<0.01' : round($v / $depth, 2)) . ' ' . $cfg['amount'],
                 };
-                $out[] = ['LABEL' => do_lang('NWS_' . strtoupper($name)), 'VALUE' => $value,
+                $out[] = ['LABEL' => do_lang($name === 'temperature' ? 'NWS_AIR_TEMPERATURE' : 'NWS_' . strtoupper($name)), 'VALUE' => $value,
                           'START' => self::local($start, $cfg), 'FINISH' => self::local($end, $cfg)];
                 if (++$count === 4) {
                     break;
