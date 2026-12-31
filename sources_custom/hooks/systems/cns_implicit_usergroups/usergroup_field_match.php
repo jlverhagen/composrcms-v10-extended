@@ -129,10 +129,17 @@ class Hook_implicit_usergroups_usergroup_field_match
         $conditions = array();
         foreach ($structure[$group_id] ?? array() as $pair) {
             $column = 'f.field_' . strval(intval($pair[0]));
-            // HEX preserves case, accents and trailing spaces even on insensitive collations.
-            $conditions[] = $this->explicit_mode()
-                ? db_string_equal_to('HEX(' . $column . ')', strtoupper(bin2hex($pair[1])))
-                : db_string_equal_to($column, $pair[1]);
+            if (!$this->explicit_mode()) {
+                $conditions[] = db_string_equal_to($column, $pair[1]);
+            } elseif (strpos(get_db_type(), 'mysql') !== false) {
+                // The column and connection can use different encodings. Compare exact bytes
+                // after converting both to the same character set, including trailing spaces.
+                $literal = "'" . db_escape_string($pair[1]) . "'";
+                $conditions[] = 'CAST(CONVERT(' . $column . ' USING utf8mb4) AS BINARY)='
+                    . 'CAST(CONVERT(' . $literal . ' USING utf8mb4) AS BINARY)';
+            } else {
+                $conditions[] = db_string_equal_to('HEX(' . $column . ')', strtoupper(bin2hex($pair[1])));
+            }
         }
         if (empty($conditions) || ($max === 0)) {
             return $count ? 0 : array();

@@ -19,6 +19,7 @@ function require_code(...$a){}function get_member(){return 2;}function is_guest(
 function db_get_first_id(){return 1;}function cns_is_ldap_member($id){return false;}
 function find_all_hooks(...$a){return array('usergroup_field_match'=>'sources_custom');}
 function object_factory($s){return new Hook_implicit_usergroups_usergroup_field_match();}
+function get_db_type(){return 'sqlite';}
 function db_string_equal_to($field,$value){return $field.'='.$GLOBALS['FORUM_DB']->db->quote($value);}
 class DatabaseFixture {
  public $db;public $calls=array();
@@ -90,7 +91,7 @@ if($mode!=='early'&&$mode!=='empty'){
     $db->exec('ALTER TABLE f_groups ADD g_is_super_moderator INTEGER DEFAULT 0');
     $db->exec('ALTER TABLE f_custom_fields ADD cf_encrypted INTEGER DEFAULT 0');
     // Cached scenario deliberately emptied the source tables earlier.
-    $db->exec("INSERT OR IGNORE INTO f_groups(id,g_name,g_open_membership) SELECT 40,'Alpha',1");
+    $db->exec("INSERT INTO f_groups(id,g_name,g_open_membership) VALUES (40,'Alpha',1)");
     $db->exec("INSERT INTO f_groups(id,g_name,g_open_membership,g_is_super_admin,g_is_super_moderator) VALUES (41,'Staff',1,1,0),(42,'Mods',1,0,1),(43,'Closed',0,0,0),(1,'Guests',1,0,0)");
     $use=static function($rules){
         $GLOBALS['SITE_INFO']['usergroup_field_match']=$rules;
