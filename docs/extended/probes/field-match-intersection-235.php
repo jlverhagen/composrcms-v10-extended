@@ -29,7 +29,7 @@ $field = new Hook_implicit_usergroups_usergroup_field_match();
 $intersection = new Hook_implicit_usergroups_usergroup_intersection();
 $check($intersection->get_bound_group_ids() === [11] && $intersection->get_intersected_group_ids() === [5,7,8], 'stock Intersection');
 $table = $db->get_table_prefix().'f_group_members';
-$db->query('CREATE TEMPORARY TABLE '.$table.' LIKE '.$table);
+$db->query('CREATE TEMPORARY TABLE '.$table.' (gm_member_id INT, gm_group_id INT, gm_validated TINYINT, PRIMARY KEY (gm_member_id,gm_group_id))');
 foreach ([5,6] as $id) {
     foreach ([5,7,8] as $group) {
         $db->query_insert('f_group_members',['gm_member_id'=>$id,'gm_group_id'=>$group,'gm_validated'=>($id===6 && $group===8)?0:1]);
