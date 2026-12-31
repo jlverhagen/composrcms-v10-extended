@@ -186,4 +186,43 @@ problem in #370. Field Match's own pagination cannot correct it. Intersection
 uses conventional prerequisites, so no chaining of implicit grants is implied.
 Keep legacy translated-name and collation behavior for existing installations.
 Use explicit rules for exact comparisons. No production non-MySQL acceptance
-or migration is claimed. Authenticated browser edits remain a closure gate.
+or migration is claimed. Browser acceptance follows below.
+
+## Authenticated acceptance and closure review
+
+On December 30, 2026, the closed loopback fixture ran PHP 8.4.29 and
+MariaDB with MyISAM. All seven runtime files matched cd491ce0. Both
+implicit hooks were present. The disposable router initially blocked
+the asynchronous Edit tab. Allowing the native profile_tab edit request
+only for the synthetic subject resolved it. No product routing changes
+were required.
+
+An authenticated administrator used Edit > Profile on member 5, whose
+Choice235 list field was bound explicitly to open group 11. The browser
+reported a successful save in both directions.
+
+| Stored choice | Profile and newly loaded group roster | Independent CMS checks |
+| --- | --- | --- |
+| Other | Field235 disappeared, empty roster, editor reopened with Other | Conversr, forum driver and synthetic privilege all denied |
+| Field235 restored | Field235 returned, one matching secondary member | All three granted, control member still denied |
+
+Primary group 4 and zero stored secondary assignments were unchanged.
+The administrator returned to the Admin Zone member manager and the
+closed-site notice remained present. No PHP warnings, notices, deprecations
+or fatal errors appeared in the test server log.
+
+The separate package run's cache marker was absent when reusing its probe.
+For this browser check a private copy used the reviewing administrator ID
+and skipped that marker assertion for on/off. It checked actual decisions
+on fresh bootstraps without clearing caches. The earlier package matrix
+remains the evidence for cache persistence. The private PHP and database
+services were stopped. Backups and diagnostic evidence were retained.
+
+All eleven changed PHP files passed lint under PHP 8.2 through 8.5.
+The verified scope covers the opt-in binding, preserved legacy default,
+per-hook list/count and paging, mutation invalidation and native package
+lifecycle. The browser exercised explicit profile edits on MyISAM.
+Other PHP versions, InnoDB, group definition changes and package operations
+were exercised through CLI probes. Keep #370 separate for aggregation
+across sources. No change to Intersection, administrator configuration,
+distribution or database engine policy is required for this review.
