@@ -241,6 +241,9 @@ function delete_usergroup_subscription($id, $uhoh_mail = '')
                     $GLOBALS['FORUM_DRIVER']->remove_member_from_group($member_id, $new_group);
                 } else {
                     $GLOBALS[(get_forum_type() == 'cns') ? 'FORUM_DB' : 'SITE_DB']->query_delete('f_group_members', array('gm_group_id' => $new_group, 'gm_member_id' => $member_id), '', 1);
+                    if (function_exists('cns_invalidate_implicit_membership')) {
+                        cns_invalidate_implicit_membership($member_id, true);
+                    }
                 }
                 $to_members[] = $member_id;
             }

@@ -35,7 +35,7 @@ source($root.'/sources_custom/hooks/systems/cns_implicit_usergroups/usergroup_in
 core_function($root.'/sources/global3.php','list_to_map');core_function($root.'/sources/cns_groups.php','cns_get_members_groups');core_function($root.'/sources/cns_groups2.php','cns_get_group_members_raw');core_function($root.'/sources/cns_groups2.php','cns_get_group_members_raw_count');
 class ConfiguredHook extends Hook_implicit_usergroups_usergroup_intersection{
  public function get_intersected_group_ids(){switch($GLOBALS['mode']){case 'empty':return array();case 'single':return array(5);case 'duplicate':return array(5,5);default:return parent::get_intersected_group_ids();}}
- public function predicate(){return $this->_where();}
+
 }
 $db=new DatabaseFixture($mode==='prefix'?'fixture_':'');$GLOBALS['FORUM_DB']=$db;$GLOBALS['FORUM_DRIVER']=new ForumFixture();$GLOBALS['CNS_DRIVER']=$GLOBALS['FORUM_DRIVER'];$GLOBALS['LDAP_CONNECTION']=null;$GLOBALS['PROBATION_GROUP_CACHE']=false;$GLOBALS['IS_VIA_BACKDOOR']=false;$GLOBALS['GROUP_MEMBERS_CACHE']=array();
 $h=new ConfiguredHook();$specs=array();$expected=array();$id=2;
@@ -43,10 +43,14 @@ foreach(array(3,5,7,8)as$primary){for($mask=0;$mask<8;$mask++){$groups=array($pr
  // Duplicate secondary rows should not alter an EXISTS intersection or Core membership map.
  if($mask===7){$db->db->exec('INSERT INTO '.$db->prefix.'f_group_members VALUES(5,'.$id.',1)');}
  $yes=true;foreach($h->get_intersected_group_ids()as$g){$yes=$yes&&in_array($g,$groups,true);}if($yes){$expected[]=$id;}$specs[]=array($id,$yes);$id++;}}
-tc('registry and default mapping',function()use($root,$h){$r=new Hook_addon_registry_usergroup_intersection();ck($h->get_bound_group_ids()===array(11),'existing target');ck((new Hook_implicit_usergroups_usergroup_intersection())->get_intersected_group_ids()===array(5,7,8),'existing source groups');ck($r->get_dependencies()['requires']===array('Conversr'),'dependency');ck(strpos($r->get_description(),'Example')!==false,'developer example');foreach($r->get_file_list()as$p){ck(is_file($root.'/'.$p),'payload exists');}});
+tc('registry and default mapping',function()use($root,$h){$r=new Hook_addon_registry_usergroup_intersection();ck((new Hook_implicit_usergroups_usergroup_intersection())->get_bound_group_ids()===array(11),'existing target');ck((new Hook_implicit_usergroups_usergroup_intersection())->get_intersected_group_ids()===array(5,7,8),'existing source groups');ck($r->get_dependencies()['requires']===array('Conversr'),'dependency');ck(strpos($r->get_description(),'Example')!==false,'developer example');foreach($r->get_file_list()as$p){ck(is_file($root.'/'.$p),'payload exists');}});
 if($mode==='empty'){
- tc('empty current-member diagnostic',function()use($h){$GLOBALS['current']=2;ck($h->is_member_within(2,11)===true,'empty current input vacuously true, policy #237');});
- foreach(array('list','count','other')as$method){tc('empty SQL diagnostic '.$method,function()use($h,$method){$GLOBALS['current']=-1;$caught=false;try{if($method==='list'){$h->get_member_list(11);}elseif($method==='count'){$h->get_member_list_count(11);}else{$h->is_member_within(2,11);}}catch(\PDOException$e){$caught=true;$GLOBALS['observations'][]=array('case'=>'empty '.$method,'native_error'=>$e->getMessage());}ck($caught,'empty configured input yields invalid SQL, not compatibility acceptance #237');});}
+ tc('empty rule',function()use($h){
+    ck($h->get_bound_group_ids()===[],'no binding');
+    foreach([2,-1] as $actor){$GLOBALS['current']=$actor;ck(!$h->is_member_within(2,11),'no membership');}
+    ck($h->get_member_list(11)===[],'no roster');
+    ck($h->get_member_list_count(11)===0,'zero count');
+ });
 }else{
  foreach($specs as$s){list($member,$yes)=$s;
  tc('current '.$member,function()use($h,$member,$yes){$GLOBALS['current']=$member;$GLOBALS['GROUP_MEMBERS_CACHE']=array();$exclusive=false;ck($h->is_member_within($member,11,$exclusive)===$yes,'actual Core conventional groups');ck($exclusive===false,'exclusive unchanged');});
@@ -60,4 +64,37 @@ if($mode==='empty'){
  tc('absent other member',function()use($h){$GLOBALS['current']=-1;ck($h->is_member_within(999,11)===false,'missing member');});
  tc('guest Core groups',function(){ck(cns_get_members_groups(0,false,false,true)===array(1=>true),'guest bypass');});
 }
-echo json_encode(array('php'=>PHP_VERSION,'scenario'=>$mode,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'diagnostic_observations'=>$observations,'matching_fixture_members'=>count($expected),'database_select_calls'=>count($db->calls),'limits'=>'Actual unmodified developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP and probation disabled, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Hardcoded IDs, empty-input and probation path policies remain #237.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
+class CustomIntersection extends Hook_implicit_usergroups_usergroup_intersection
+{
+    public function __construct(private $target, private $inputs) {}
+    protected function get_target_group_ids() { return $this->target; }
+    public function get_intersected_group_ids() { return $this->inputs; }
+}
+foreach ([[[],[5]],[[11,3],[5]],[[11],[11]],[[11],[5,11]],[[11],[5,999]],[[999],[5]],[[11],[1]],[[1],[5]],[[11],[5,0]],[[11],[5,-1]],[[11],[5,false]],[[11],[5,7.5]],[[11],['5x']],[[11],null],[null,[5]]] as $n=>$bad) {
+    tc('reject rule '.$n,function()use($bad){
+        $invalid = new CustomIntersection(...$bad);
+        ck($invalid->get_bound_group_ids()===[],'no binding');
+        foreach ([9,-1] as $actor) {
+            $GLOBALS['current']=$actor;
+            ck(!$invalid->is_member_within(9,11),'invalid rule must not match');
+        }
+        ck($invalid->get_member_list(11)===[] && $invalid->get_member_list_count(11)===0,'empty result');
+    });
+}
+tc('custom rule, exact target and probation',function()use($db){
+    $custom = new CustomIntersection(['3'],['5',5,7]);
+    ck($custom->get_bound_group_ids()===[3],'custom binding');
+    ck($custom->is_member_within(9,3),'approved prerequisites');
+    ck(!$custom->is_member_within(9,11) && $custom->get_member_list(11)===[] && $custom->get_member_list_count(11)===0,'wrong target');
+    $count = $custom->get_member_list_count(3);
+    foreach ([3600,0,-3600] as $offset) {
+        $db->db->exec('UPDATE '.$db->prefix.'f_members SET m_on_probation_until='.(time()+$offset).' WHERE id=9');
+        foreach ([9,-1] as $actor) {
+            $GLOBALS['current']=$actor;
+            ck($custom->is_member_within(9,3)===($offset<=0),'probation decision');
+        }
+        ck(isset($custom->get_member_list(3)[9])===($offset<=0),'probation list');
+        ck($custom->get_member_list_count(3)===$count-intval($offset>0),'probation count');
+    }
+});
+echo json_encode(array('php'=>PHP_VERSION,'scenario'=>$mode,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'diagnostic_observations'=>$observations,'matching_fixture_members'=>count($expected),'database_select_calls'=>count($db->calls),'limits'=>'Actual developer hook/registry and extracted Core list_to_map/group helper bodies; native PDO SQLite with owned synthetic primary/validated and unvalidated/duplicate secondary rows. Named DB adapter/forum/current-member/loader services; LDAP disabled, synthetic probation timestamps, group caches reset. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/accounts/groups/profile writes/authorization/security or lifecycle acceptance. Developer example #237.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);

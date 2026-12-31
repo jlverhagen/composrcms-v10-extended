@@ -1188,6 +1188,11 @@ function cns_edit_member($member_id, $email_address, $preview_posts, $dob_day, $
 
     // Decache from run-time cache
     unset($GLOBALS['FORUM_DRIVER']->MEMBER_ROWS_CACHED[$member_id]);
+    if (isset($update['m_primary_group']) || array_key_exists('m_on_probation_until', $update)) {
+        if (function_exists('cns_invalidate_implicit_membership')) {
+            cns_invalidate_implicit_membership($member_id, true);
+        }
+    }
     unset($GLOBALS['MEMBER_CACHE_FIELD_MAPPINGS'][$member_id]);
     unset($GLOBALS['TIMEZONE_MEMBER_CACHE'][$member_id]);
     unset($GLOBALS['USER_NAME_CACHE'][$member_id]);

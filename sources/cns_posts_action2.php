@@ -115,6 +115,10 @@ function cns_member_handle_promotion($member_id = null)
                 $GLOBALS['FORUM_DB']->query_insert('f_group_members', array('gm_validated' => 1, 'gm_member_id' => $member_id, 'gm_group_id' => $_p), false, true);
                 $GLOBALS['FORUM_DB']->query_delete('f_group_members', array('gm_member_id' => $member_id, 'gm_group_id' => $promotion['id']), '', 1); // It's a transition, so remove old membership
             }
+            unset($GLOBALS['FORUM_DRIVER']->MEMBER_ROWS_CACHED[$member_id]);
+            if (function_exists('cns_invalidate_implicit_membership')) {
+                cns_invalidate_implicit_membership($member_id, true);
+            }
             $GLOBALS['FORUM_DB']->query_insert('f_group_join_log', array(
                 'member_id' => $member_id,
                 'usergroup_id' => $_p,
@@ -127,22 +131,6 @@ function cns_member_handle_promotion($member_id = null)
             $subject = do_lang('RANK_PROMOTED_MAIL_SUBJECT', cns_get_group_name($_p), null, null, get_lang($member_id));
             $mail = do_notification_lang('RANK_PROMOTED_MAIL', comcode_escape(cns_get_group_name($_p)), null, null, get_lang($member_id));
             dispatch_notification('cns_rank_promoted', null, $subject, $mail, array($member_id));
-
-            // Carefully update run-time caching
-            global $USERS_GROUPS_CACHE;
-            foreach (array(true, false) as $a) {
-                foreach (array(true, false) as $b) {
-                    if (isset($USERS_GROUPS_CACHE[$member_id][$a][$b])) {
-                        $groups = $USERS_GROUPS_CACHE[$member_id][$a][$b];
-                        $pos = array_search($_p, $groups);
-                        if ($pos !== false) {
-                            unset($groups[$pos]);
-                        }
-                        $groups[] = $promotion['id'];
-                        $USERS_GROUPS_CACHE[$member_id][$a][$b] = $groups;
-                    }
-                }
-            }
 
             $promotes_today[$_p] = 1;
         }
