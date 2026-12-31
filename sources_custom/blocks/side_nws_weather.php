@@ -54,8 +54,8 @@ class Block_side_nws_weather
                 if (!is_array($data) || $age < 0) {
                     continue;
                 }
-                if ($row['n_kind'] === 'alerts' && $age < 600 && !$row['n_fail'] && array_is_list($data)) {
-                    $checked = Nws_weather::local($row['n_time'], $cfg);
+                if ($row['n_kind'] === 'alerts' && $age < 600 && array_is_list($data)) {
+                    $checked = $row['n_fail'] ? '' : Nws_weather::local($row['n_time'], $cfg);
                     foreach ($data as [$from, $until, $event, $headline]) {
                         if ($from <= $now && $now < $until) {
                             $alerts[] = ['EVENT' => $event, 'HEADLINE' => $headline, 'UNTIL' => Nws_weather::local($until, $cfg)];

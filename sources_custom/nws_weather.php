@@ -10,7 +10,7 @@ class Nws_weather
         }
         $coords = [];
         foreach (['latitude' => 90, 'longitude' => 180] as $name => $limit) {
-            $value = trim(get_option('nws_' . $name));
+            $value = trim((string)get_option('nws_' . $name));
             if (!preg_match('/^-?\d{1,3}(?:\.\d{1,4})?$/D', $value) || abs((float)$value) > $limit) {
                 return null;
             }
@@ -105,6 +105,7 @@ class Nws_weather
             if (isset($p->ends)) {
                 $until = min($until, self::stamp($p->ends));
             }
+            self::expect($until > $from);
             self::expect(is_string($p->event ?? null) && trim($p->event) !== '' && strlen($p->event) <= 256);
             self::expect(!isset($p->headline) || (is_string($p->headline) && strlen($p->headline) <= 2048));
             if ($until > $now) {
