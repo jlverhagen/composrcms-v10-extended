@@ -193,6 +193,9 @@ function cns_make_group($name, $is_default = 0, $is_super_admin = 0, $is_super_m
     persistent_cache_delete('SUPER_ADMIN_GROUPS');
     persistent_cache_delete('SUPER_MODERATOR_GROUPS');
     persistent_cache_delete('OPEN_GROUPS');
+    if (function_exists('cns_invalidate_implicit_membership')) {
+        cns_invalidate_implicit_membership();
+    }
 
     global $USERGROUP_LIST_CACHE, $MODERATOR_GROUP_CACHE;
     $USERGROUP_LIST_CACHE = null;

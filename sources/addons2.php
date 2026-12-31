@@ -1186,6 +1186,9 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     erase_comcode_page_cache();
     erase_block_cache(true);
     erase_persistent_cache();
+    // Rebuild the request's hook inventory before any later lookup can write
+    // the pre-install list back into the persistent cache.
+    $GLOBALS['HOOKS_CACHE'] = array();
     // The pre-install lookup cached absence. Later lookups can republish this
     // request's map even after the persistent cache has been emptied.
     unset($GLOBALS['ADDON_INSTALLED_CACHE'][$addon]);
@@ -1377,6 +1380,11 @@ function uninstall_addon($addon, $clear_caches = true)
         erase_comcode_page_cache();
         erase_block_cache(true);
         erase_persistent_cache();
+        // Template and language cleanup may persist the hook inventory again.
+        $GLOBALS['HOOKS_CACHE'] = array();
+        if (function_exists('cns_invalidate_implicit_membership')) {
+            cns_invalidate_implicit_membership();
+        }
         erase_cached_templates(false, null, TEMPLATE_DECACHE_WITH_ADDON);
         $template_files_to_erase = array();
         foreach ($addon_info['files'] as $addon_file) {
@@ -1387,8 +1395,6 @@ function uninstall_addon($addon, $clear_caches = true)
         erase_cached_templates(false, $template_files_to_erase);
         erase_cached_language();
         erase_theme_images_cache();
-        global $HOOKS_CACHE;
-        $HOOKS_CACHE = array();
 
         if (function_exists('persistent_cache_set')) {
             persistent_cache_set('ADDONS_INSTALLED', $ADDON_INSTALLED_CACHE);

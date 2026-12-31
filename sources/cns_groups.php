@@ -39,6 +39,45 @@ function init__cns_groups()
 }
 
 /**
+ * Clear request-local implicit membership after a field or group write.
+ * Existing sites without a loaded Field Match hook retain their cache behavior.
+ *
+ * @param  ?MEMBER $member_id Member whose fields changed (null: group or field definitions changed)
+ */
+function cns_invalidate_implicit_membership($member_id = null)
+{
+    if (!isset($GLOBALS['CNS_FIELD_MATCH_STRUCTURE']) && !isset($GLOBALS['CNS_FIELD_MATCH_VALUES'])) {
+        return;
+    }
+    if ($member_id === null) {
+        unset($GLOBALS['CNS_FIELD_MATCH_STRUCTURE'], $GLOBALS['CNS_FIELD_MATCH_VALUES']);
+    } else {
+        unset($GLOBALS['CNS_FIELD_MATCH_VALUES'][$member_id]);
+    }
+
+    // Forum driver and permission checks also memoize decisions. Keep permission
+    // logging intact and leave unrelated members alone on a single profile edit.
+    foreach (array('GROUP_MEMBERS_CACHE', 'USERS_GROUPS_CACHE', 'IS_STAFF_CACHE', 'IS_SUPER_ADMIN_CACHE',
+        'PRIVILEGE_CACHE', 'ZONE_ACCESS_CACHE', 'PAGE_ACCESS_CACHE', 'PAGE_ACCESS_CACHE_MATCH_KEYS',
+        'CATEGORY_ACCESS_CACHE') as $key) {
+        if ($member_id === null) {
+            $GLOBALS[$key] = array();
+        } else {
+            unset($GLOBALS[$key][$member_id]);
+        }
+    }
+    foreach (array('LOADED_ALL_CATEGORY_PERMISSIONS_FOR_CACHE', 'SUBMIT_PERMISSION_CACHE') as $key) {
+        if ($member_id === null) {
+            $GLOBALS[$key] = array();
+        } else {
+            foreach (array_keys($GLOBALS[$key] ?? array()) as $scope) {
+                unset($GLOBALS[$key][$scope][$member_id]);
+            }
+        }
+    }
+}
+
+/**
  * Render a usergroup box.
  *
  * @param  array $row Usergroup row
