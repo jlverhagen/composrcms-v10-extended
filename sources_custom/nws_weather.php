@@ -8,10 +8,17 @@ class Nws_weather
         if (get_option('nws_enabled') !== '1') {
             return null;
         }
+        return self::parse_settings(static fn($key) => get_option($key));
+    }
+
+    public static function parse_settings(callable $read, &$invalid = null)
+    {
+        $invalid = null;
         $coords = [];
         foreach (['latitude' => 90, 'longitude' => 180] as $name => $limit) {
-            $value = trim((string)get_option('nws_' . $name));
+            $value = trim((string)$read('nws_' . $name));
             if (!preg_match('/^-?\d{1,3}(?:\.\d{1,4})?$/D', $value) || abs((float)$value) > $limit) {
+                $invalid = $name;
                 return null;
             }
             $coords[] = rtrim(rtrim(number_format((float)$value, 4, '.', ''), '0'), '.');
@@ -19,8 +26,9 @@ class Nws_weather
         $settings = ['point' => implode(',', $coords)];
         foreach (['zone' => DateTimeZone::listIdentifiers(), 'temperature' => ['F','C'],
                   'speed' => ['mph','km/h','m/s','kt'], 'amount' => ['in','mm','cm']] as $name => $valid) {
-            $settings[$name] = get_option('nws_' . $name);
+            $settings[$name] = $read('nws_' . $name);
             if (!in_array($settings[$name], $valid, true)) {
+                $invalid = $name;
                 return null;
             }
         }

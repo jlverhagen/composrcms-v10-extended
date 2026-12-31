@@ -17,6 +17,10 @@ function require_lang($name) {}
 function do_template($name, $params) { return $params; }
 function get_option($name) { return $GLOBALS['opts'][$name]; }
 function do_lang($name) { return $name; }
+function post_param_integer($key, $default) { return (int)($GLOBALS['posted'][$key] ?? $default); }
+function post_param_string($key, $default) { return $GLOBALS['posted'][$key] ?? $default; }
+function do_lang_tempcode($key, $field) { return $field; }
+function warn_exit($field) { throw new UnexpectedValueException($field); }
 function ck($pass)
 {
     if (!$pass) {
@@ -84,6 +88,20 @@ $cron->run();
 ck(!$cron->calls && $block->run([]) instanceof Tempcode && $block->caching_environment() === null);
 $opts = ['nws_enabled'=>'1','nws_zone'=>'America/Chicago','nws_latitude'=>'44.1000','nws_longitude'=>'-88'] + $opts;
 $valid = $opts;
+$validator = new Hook_config_nws_enabled();
+$posted = $valid;
+$validator->validate_config_submission();
+foreach (['latitude' => '-91', 'longitude' => '0.00001', 'zone' => 'Invalid/Fixture239', 'speed' => 'bad'] as $key => $value) {
+    $posted = ['nws_' . $key => $value] + $valid;
+    rejects(fn() => $validator->validate_config_submission());
+}
+$posted['nws_enabled'] = '0';
+$validator->validate_config_submission();
+$opts = $posted = ['nws_zone' => 'Invalid/Fixture239'] + $valid;
+$validator->validate_config_submission();
+$posted['nws_label'] = 'changed';
+rejects(fn() => $validator->validate_config_submission());
+$opts = $valid;
 foreach (['latitude'=>'91','longitude'=>'-88.11111','zone'=>'CST','temperature'=>'K','speed'=>'ft','amount'=>'L'] as $key=>$bad) {
     $opts['nws_' . $key] = $bad;
     ck(Nws_weather::settings() === null);
