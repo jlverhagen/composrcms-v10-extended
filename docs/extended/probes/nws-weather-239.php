@@ -52,6 +52,12 @@ class SnapshotFixture
     }
     public function query_update($table, $changes, $where, $end = '', $max = null, $start = null, $touched = false)
     {
+        if ($where === null && $end === 'WHERE n_due<' . $changes['n_due']) {
+            foreach ($this->rows as $key => $row) {
+                $this->rows[$key]['n_due'] = max($row['n_due'], $changes['n_due']);
+            }
+            return;
+        }
         if (($touched && $this->busy) || !$this->query_select($table, [], $where)) {
             return 0;
         }
@@ -63,9 +69,17 @@ class SyntheticCron extends Hook_cron_nws_weather
 {
     public $calls = [];
     public $responses = [];
+    public $pause = [];
+    public function status($status, $retry, $now)
+    {
+        $this->check_status($status, $retry, $now);
+    }
     protected function request($path)
     {
         $this->calls[] = $path;
+        if (isset($this->pause[$path])) {
+            $this->check_status(429, $this->pause[$path], time());
+        }
         return $this->responses[$path];
     }
 }
@@ -174,6 +188,37 @@ foreach ([['status'=>null],['expires'=>null],['event'=>[]],['messageType'=>'Canc
 foreach (['06:00:00Z'=>'-05:00','07:00:00Z'=>'-06:00'] as $utc=>$offset) {
     ck(str_contains(Nws_weather::local(Nws_weather::stamp('2026-11-01T' . $utc), Nws_weather::settings()), $offset));
 }
+foreach ([[429, '720', 720], [503, gmdate('D, d M Y H:i:s \G\M\T', $now + 900), 900],
+          [429, '', 300], [429, '-50', 300], [429, 'next week', 300], [429, '99999999999', 604800],
+          [503, gmdate('D, d M Y H:i:s \G\M\T', $now - 90), 300]] as [$code, $header, $delay]) {
+    try {
+        $cron->status($code, $header, $now);
+        ck(false);
+    } catch (Nws_weather_throttled $e) {
+        ck($e->getCode() === $delay);
+    }
+}
+rejects(fn() => $cron->status(500, '900', $now));
+$SITE_DB->rows = $before;
+$SITE_DB->rows['alerts']['n_due'] = $SITE_DB->rows['forecast']['n_due'] = 0;
+$cron->calls = [];
+$cron->pause = [$a => '1200'];
+$cron->run();
+$cron->run();
+ck($cron->calls === [$a]);
+foreach (['alerts','forecast'] as $kind) {
+    ck($SITE_DB->rows[$kind]['n_due'] >= $now + 1200);
+    ck($SITE_DB->rows[$kind]['n_json'] === $before[$kind]['n_json']);
+}
+$SITE_DB->rows['forecast']['n_due'] = 0;
+$cron->pause = [$g => '600'];
+$cron->run();
+ck($SITE_DB->rows['alerts']['n_due'] >= $now + 1200);
+ck($SITE_DB->rows['forecast']['n_due'] >= $now + 600);
+$SITE_DB->rows['alerts']['n_due'] = $SITE_DB->rows['forecast']['n_due'] = 0;
+$cron->pause = [];
+$cron->run();
+ck($SITE_DB->rows['alerts']['n_fail'] === 0 && $SITE_DB->rows['forecast']['n_fail'] === 0);
 $block->uninstall();
 $cron->run();
 ck($SITE_DB->rows === null);

@@ -1,5 +1,9 @@
 <?php
 // @package nws_weather
+class Nws_weather_throttled extends RuntimeException
+{
+}
+
 class Hook_cron_nws_weather
 {
     public function run()
@@ -43,6 +47,17 @@ class Hook_cron_nws_weather
             } catch (Throwable $e) {
                 $fail = min(6, $row['n_fail'] + 1);
                 $changes = ['n_due' => $now + min(3600, 60 * (2 ** $fail)), 'n_fail' => $fail];
+                if ($e instanceof Nws_weather_throttled) {
+                    // Both endpoints share api.weather.gov. Never shorten a later deadline.
+                    $until = time() + max(300, $e->getCode(), $changes['n_due'] - $now);
+                    $changes['n_due'] = $until;
+                    $db->query_update('nws_snapshots', $changes, $claim);
+                    $db->query_update('nws_snapshots', ['n_due' => $until], null, 'WHERE n_due<' . strval($until));
+                    if ($fail === 1) {
+                        error_log('NWS weather requests paused after HTTP throttling.');
+                    }
+                    return;
+                }
                 if ($fail === 1) {
                     error_log('NWS weather refresh failed (' . $kind . '), retry scheduled.');
                 }
@@ -51,15 +66,44 @@ class Hook_cron_nws_weather
         }
     }
 
+    // Use the HTTP response time, not the start of a potentially slow refresh.
+    protected function check_status($status, $retry, $now)
+    {
+        if ($status === 429 || $status === 503) {
+            $delay = 0;
+            if (preg_match('/^[0-9]+$/D', $retry)) {
+                $delay = (int)$retry;
+            } elseif (strlen($retry) <= 64 && !str_contains($retry, "\0")) {
+                $format = 'D, d M Y H:i:s \G\M\T';
+                $date = DateTimeImmutable::createFromFormat('!' . $format, $retry, new DateTimeZone('UTC'));
+                if ($date && $date->format($format) === $retry) {
+                    $delay = $date->getTimestamp() - $now;
+                }
+            }
+            // Bound untrusted values so a malformed response cannot disable refresh indefinitely.
+            throw new Nws_weather_throttled('NWS temporarily unavailable', max(300, min(604800, $delay)));
+        }
+        Nws_weather::expect($status === 200);
+    }
+
     protected function request($path)
     {
         $ch = curl_init('https://api.weather.gov' . $path);
         $body = '';
+        $retry = '';
         curl_setopt_array($ch, [
             CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => 7, CURLOPT_FOLLOWLOCATION => false,
             CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2,
             CURLOPT_USERAGENT => 'ComposrCMS-Extended-NWS/1.0 (https://github.com/jlverhagen/composrcms-v10-extended)',
             CURLOPT_HTTPHEADER => ['Accept: application/geo+json'],
+            CURLOPT_HEADERFUNCTION => static function ($ch, $line) use (&$retry) {
+                if (stripos($line, 'HTTP/') === 0) {
+                    $retry = '';
+                } elseif (stripos($line, 'Retry-After:') === 0) {
+                    $retry = trim(substr($line, 12));
+                }
+                return strlen($line);
+            },
             CURLOPT_WRITEFUNCTION => static function ($ch, $chunk) use (&$body) {
                 if (strlen($body) + strlen($chunk) > 4194304) {
                     return 0;
@@ -68,7 +112,9 @@ class Hook_cron_nws_weather
                 return strlen($chunk);
             },
         ]);
-        Nws_weather::expect(curl_exec($ch) && curl_getinfo($ch, CURLINFO_RESPONSE_CODE) === 200);
+        $ok = curl_exec($ch);
+        $this->check_status(curl_getinfo($ch, CURLINFO_RESPONSE_CODE), $retry, time());
+        Nws_weather::expect($ok);
         return json_decode($body, false, 48, JSON_THROW_ON_ERROR);
     }
 }

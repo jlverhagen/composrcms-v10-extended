@@ -402,8 +402,9 @@ function cron_claim_hook($name, $override)
     } else {
         $row = $rows[0];
         $failed = (strpos($row['the_value'], 'failed:') === 0);
-        // Legacy "1" and abrupt termination both retain the five-hour lease.
-        $ttl = $failed ? 300 : 18000;
+        // NWS has its own 90-second row claims and bounded requests. Recover
+        // before its ten-minute alert cutoff without changing other hooks.
+        $ttl = $failed ? 300 : ($name === 'cron_currently_running__nws_weather' ? 180 : 18000);
         if ($row['date_and_time'] > $now - $ttl) {
             if (!$override) {
                 return null;
