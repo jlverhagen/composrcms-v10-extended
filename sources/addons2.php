@@ -1186,6 +1186,9 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     erase_comcode_page_cache();
     erase_block_cache(true);
     erase_persistent_cache();
+    // Rebuild the request's hook inventory before any later lookup can write
+    // the pre-install list back into the persistent cache.
+    $GLOBALS['HOOKS_CACHE'] = array();
     // The pre-install lookup cached absence. Later lookups can republish this
     // request's map even after the persistent cache has been emptied.
     unset($GLOBALS['ADDON_INSTALLED_CACHE'][$addon]);
