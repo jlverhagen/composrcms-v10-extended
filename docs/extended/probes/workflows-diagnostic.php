@@ -271,6 +271,26 @@ foreach (['image','video'] as $kind) {
         }
     });
 }
+function has_zone_access($id,$zone){return $id!==7;}
+function _get_notification_ob_for_code($code){
+    return new class {
+        function list_members_who_have_enabled($code,$category,$ids,$start,$max){
+            return $start===0 ? [[1=>2,2=>2,3=>0,4=>2,5=>2,7=>2],true] : [[5=>2,8=>2],false];
+        }
+    };
+}
+foreach (['image','video'] as $kind) {
+    tc('bound staff notification '.$kind,function()use($kind){
+        media_fixture($kind);
+        ck(!workflow_send_validation_request($kind.'s','99',2) && !$GLOBALS['effects'],'unbound uses Core');
+        ck(workflow_send_validation_request($kind.'s','7',2),'bound request handled');
+        $args=$GLOBALS['effects'][0][1];
+        ck(count($GLOBALS['effects'])===1 && $args[4]===[5,8] && $args[8]===true,'staff preference and access intersection');
+        ck($args[0]==='needs_validation' && $args[2]==='APPROVAL_EMAIL_SUBJECT' && $args[3]==='WORKFLOW_PRIVATE_NOTICE','no private fields');
+        $GLOBALS['SITE_DB']->tables[$kind.'s'][0]['validated']=1;
+        ck(workflow_send_validation_request($kind.'s','7',2) && count($GLOBALS['effects'])===1,'no stale notice');
+    });
+}
 tc('private notices',function(){
     media_fixture('image');
     $GLOBALS['members']=[['id'=>1],['id'=>2],['id'=>3],['id'=>4],['id'=>5],['id'=>5],['id'=>17]];

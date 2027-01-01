@@ -1236,3 +1236,40 @@ function workflow_archive_deleted($row)
     $db->query_delete('workflow_content', array('id' => $id));
     $db->query_delete('workflow_pending', array('wp_content' => $id));
 }
+
+/** Keep the staff subscription, but never put private media details into validation mail.
+ * Return false only for media outside a workflow, to retain normal Core notifications.
+ */
+function workflow_send_validation_request($table, $id, $sender)
+{
+    $type = ($table === 'images') ? 'image' : 'video';
+    if (get_workflow_content_id($type, $id) === null) {
+        return false;
+    }
+    require_code('notifications');
+    require_lang('workflows');
+    $target = workflow_gallery_target($type, $id);
+    $hook = _get_notification_ob_for_code('needs_validation');
+    if ($target === null || $target['validated'] != 0 || $hook === null) {
+        return true;
+    }
+    $recipients = array();
+    $start = 0;
+    do {
+        list($members, $more) = $hook->list_members_who_have_enabled('needs_validation', null, null, $start, 300);
+        foreach ($members as $member => $setting) {
+            if ($member > 0 && $member != $sender && !is_guest($member) && $setting != 0 &&
+                has_zone_access($member, 'cms') &&
+                has_actual_page_access($member, 'galleries', null, array('galleries', $target['category']))) {
+                $recipients[$member] = intval($member);
+            }
+        }
+        $start += 300;
+    } while ($more);
+    if ($recipients) {
+        $subject = do_lang('APPROVAL_EMAIL_SUBJECT', null, null, null, get_site_default_lang());
+        $body = do_notification_lang('WORKFLOW_PRIVATE_NOTICE', null, null, null, get_site_default_lang());
+        dispatch_notification('needs_validation', null, $subject, $body, array_values($recipients), $sender, 3, false, true);
+    }
+    return true;
+}
