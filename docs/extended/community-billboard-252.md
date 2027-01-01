@@ -53,6 +53,21 @@ The [December baseline](php-w15-billboard-composer-2026-12-14.md) cleared the ca
 - Before upgrading populated module 4 fixtures to module 5, snapshot the full site and database together with writes stopped. The rehearsal used idle CLI-only fixtures on each engine. Both upgrades retained the active and waiting records with empty legacy order references. Separate restores verified the archive hashes, all 20 original payload files and checksums covering messages, charge history, member custom fields, module and addon records. Both restored copies ran module 4 without the new ledger. All four copies rendered the original message and preserved notes and queue state. The subsequent CC change affected dispatch only.
 - For a real rollback, keep writes stopped until the restored code and database have been verified together. If activity resumed after the snapshot, preserve the newer state and reconcile purchases, points and notices before switching back. This rehearsal did not reconcile post-snapshot transactions.
 
+## Closure review for the proposed 10.01 scope
+
+Two PHP 8.4 processes used distinct synthetic super-administrators and the installed Admin Zone edit form on the same paid message. Both verified the same hidden revision before a shared start signal. Each submitted different text, with three days requested by one administrator and seven by the other. A fresh process checked the final database state after both workers finished.
+
+| Engine | Paired submissions | Complete edits | Stale edits rejected | Invariant checks passed |
+| --- | ---: | ---: | ---: | ---: |
+| MyISAM | 5 | 5 | 5 | 5 |
+| InnoDB (experimental) | 5 | 5 | 5 | 5 |
+
+Every final text and duration pair matched the same winning submission. The original owner, order time, activation time, order reference, ledger row, member points used and charge log count were unchanged. Exactly one message remained selected. This exercises simultaneous saves through the installed handler. The earlier browser test exercised a stale form in a second tab.
+
+The authenticated moderation list displayed the pending browser order in the desktop and mobile themes. At a 390 CSS pixel viewport the desktop theme retained its 1000 pixel minimum width. In the mobile version the 404 pixel table scrolled inside its 371 pixel container without page-wide overflow. Use the mobile version on narrow screens.
+
+The proposed scope covers manual moderation, duration changes without settlement, expiry, pricing, recoverable orders and notice eligibility. Retain the existing MyISAM default and opt-in InnoDB policy. Integrate Core before the corresponding Hub version mapping. Publication and installation are separate decisions.
+
 ## Remaining limits
 
-Installed checks used PHP 8.4. The four-version probe is isolated. Paid ordinary-member submission used the installed module through CLI. A paid ordinary-member browser session, external delivery, simultaneous administrator writes and other persistent cache drivers remain unverified. Billboard serialization does not cover unrelated points writers. Multi-host behavior and other database drivers remain unverified.
+Installed checks used PHP 8.4. The four-version probe is isolated. Paid ordinary-member submission used the installed module through CLI. A paid ordinary-member browser session, external delivery and other persistent cache drivers remain unverified. Authenticated browser submissions used normal CMS forms. No independent CSRF assessment or physical-device test was performed. Billboard serialization does not cover unrelated points writers. Multi-host behavior and other database drivers remain unverified.
