@@ -890,6 +890,40 @@ function simplified_emails_file_conflict()
     return null;
 }
 
+// World Regions overrides Core location and address helpers. Only replace or
+// remove stock files owned solely by this addon. Review new payload hashes
+// alongside future changes to the addon, including the two state symbols.
+function world_regions_file_conflict()
+{
+    $known = array(
+        'sources_custom/hooks/systems/addon_registry/world_regions.php' => array('2a68fdb881063f4f231b9ca5cbb8e8b0729072bab9c977c3b4e00869a87035b7'),
+        'sources_custom/locations.php' => array('49ff3bb34bc9be46496f8902ab51d97b99f6c0bde372974787e8374b9f221147', 'd12f40f35088c737c1c7a9760f2ca43bfba3d06bc2d5db18712c996e7bc3b67b'),
+        'sources_custom/locations/.htaccess' => array('993fbb6e808109dcd1ed503fe4aa7787c702170bbf64f19d40d950adf71eac83'),
+        'sources_custom/locations/index.html' => array('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'),
+        'sources_custom/locations/uk.php' => array('f88ab93c22b16f23aa87e3c9f7d75c6016602a6a09e82b3dc00b93810d1f886c'),
+        'sources_custom/locations/us.php' => array('c62925508802c48bdc42855c528c76066fcb489ca94b11abf580ed5eb3bcd980'),
+        'sources_custom/cpf_install.php' => array('3246d7517b73be62f9916d8dda1b0c6e6bbf166cf7bdc6733f1bf55f1d45357d'),
+        'sources_custom/hooks/systems/symbols/STATE_CODE_TO_NAME.php' => array('3ae37a18ff57926292a7c255d2c758b63944ff1d6daf029ad36d423a6fcdbc08'),
+        'sources_custom/hooks/systems/symbols/STATE_NAME_TO_CODE.php' => array('9a5ebeaca66f2e6fe9eb5ca511aadbd3281d97656ef1906e7f167d8b44324b0b'),
+    );
+    foreach ($known as $path => $hashes) {
+        $local = get_custom_file_base() . '/' . $path;
+        clearstatcache(true, $local);
+        if (is_link($local)) {
+            return $path;
+        }
+        $owners = $GLOBALS['SITE_DB']->query_select('addons_files', array('addon_name'), array('filename' => $path), '', 2);
+        if ((count($owners) > 1) || (isset($owners[0]) && ($owners[0]['addon_name'] !== 'world_regions'))) {
+            return $path;
+        }
+        if (file_exists($local) && (empty($owners) || !is_file($local) || !is_readable($local)
+            || !in_array(@hash_file('sha256', $local), $hashes, true))) {
+            return $path;
+        }
+    }
+    return null;
+}
+
 // Check both install and removal. Never replace an unrelated or locally edited override.
 function wordpress_style_page_children_template_conflict()
 {
@@ -1027,6 +1061,14 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
             warn_exit(do_lang_tempcode('SIMPLIFIED_EMAILS_FILE_CONFLICT', escape_html($conflict)));
         }
     }
+    if (($addon === 'world_regions') && $do_files) {
+        $conflict = world_regions_file_conflict();
+        if ($conflict !== null) {
+            tar_close($tar);
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('WORLD_REGIONS_FILE_CONFLICT', escape_html($conflict)));
+        }
+    }
     if (($addon === 'wordpress_style_page_children') && $do_files) {
         $conflict = wordpress_style_page_children_template_conflict();
         if ($conflict !== null) {
@@ -1051,7 +1093,7 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     $paired = false;
     // A cached registry hit can outlive removal of the child preview files.
     // Use actual registration so a fresh install records template ownership.
-    $was_already_installed = ($addon === 'wordpress_style_page_children')
+    $was_already_installed = in_array($addon, array('wordpress_style_page_children', 'world_regions'), true)
         ? ($GLOBALS['SITE_DB']->query_select_value_if_there('addons', 'addon_name', array('addon_name' => $addon)) !== null)
         : addon_installed($addon, true);
     if (!$managed) {
@@ -1333,6 +1375,13 @@ function _uninstall_addon_implementation($addon, $clear_caches = true)
         if ($conflict !== null) {
             require_lang('addons');
             warn_exit(do_lang_tempcode('SIMPLIFIED_EMAILS_FILE_CONFLICT', escape_html($conflict)));
+        }
+    }
+    if ($addon === 'world_regions') {
+        $conflict = world_regions_file_conflict();
+        if ($conflict !== null) {
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('WORLD_REGIONS_FILE_CONFLICT', escape_html($conflict)));
         }
     }
     if ($addon === 'wordpress_style_page_children') {
