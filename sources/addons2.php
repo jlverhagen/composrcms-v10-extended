@@ -925,8 +925,8 @@ function youtube_channel_file_conflict()
         'themes/default/images_custom/youtube_channel_integration/star_full.gif' => array('00072cebda208920fb446b39ec653b5ec49faf7d366c3b36c982777b0cb1c336'),
         'themes/default/images_custom/youtube_channel_integration/star_half.gif' => array('c3061cde7cd1783243bad3b267e9633fae413d8c16366d7795b633dd14821941'),
         'themes/default/images_custom/youtube_channel_integration/youtube_channel_integration_icon.png' => array('cdbd7c8f2c805e2af50cce7b10ddf21a2787807359e74ef293b10201101e1e62'),
-        'themes/default/javascript_custom/youtube_channel.js' => array('dde5890d95b352ee41769478e694d500c4c5d48832a20d3a22d249ee5489b591'),
-        'themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL.tpl' => array('0a3384c144d910fef2eb9d020231d090df1b2639063314641e3d5f42b2259d68', '36e5313c30c86322244f8a6afc7c45922a64ae966858f20ec4a0c8b3a022d2cb'),
+        'themes/default/javascript_custom/youtube_channel.js' => array('c5572950d066a0e0fa18ab87a03fd24306f9bd2483b2d217e657355988a3e5ff', 'dde5890d95b352ee41769478e694d500c4c5d48832a20d3a22d249ee5489b591'),
+        'themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL.tpl' => array('c11934de7027d6cf8c01f9363a2bc87edb7aa624e86c61ccf45352168fa186aa', '0a3384c144d910fef2eb9d020231d090df1b2639063314641e3d5f42b2259d68', '36e5313c30c86322244f8a6afc7c45922a64ae966858f20ec4a0c8b3a022d2cb'),
         'themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL_STYLE.tpl' => array('5f43991453fe0e760bb19667f356e225a545d54a2605996b62959ba86988eecd', '4877ba6c96948e2231768dd2efdf0b8ca8fc33f2816398da07f8bd6df3183e4f'),
     ));
 }

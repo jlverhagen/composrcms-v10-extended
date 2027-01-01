@@ -5,7 +5,7 @@
         var button = event.target.closest && event.target.closest('.youtube_channel_video button[data-youtube-load]');
         if (!button || !event.isTrusted) return;
         var id = button.getAttribute('data-video');
-        if (!id || !/^[a-zA-Z0-9_-]{11}$/.test(id)) return;
+        if (!id || id.length !== 11 || !/^[a-zA-Z0-9_-]+$/.test(id)) return;
         var title = button.getAttribute('data-title');
         var media;
         if (button.getAttribute('data-youtube-load') === 'player') {
