@@ -67,6 +67,29 @@ tc('repeated run is idempotent',function () {
     ck($GLOBALS['included']===1,'loader included once');
     ck(count(spl_autoload_functions())===$start+1,'one SPL registration');unchanged($root,$before);
 });
+class FixturePrior254 {}
+tc('preloaded site loader and an existing class', function () {
+    list($root, $before) = setup_fixture('good');
+    $prior = static function ($name) {
+        if ($name === $GLOBALS['fixture_class']) {
+            class_alias(FixturePrior254::class, $name);
+        }
+    };
+    spl_autoload_register($prior, true, true);
+    try {
+        $name = $GLOBALS['fixture_class'];
+        ck(new $name() instanceof FixturePrior254, 'prior class resolves');
+        require $root.'/vendor/autoload.php';
+        $chain = spl_autoload_functions();
+        (new Hook_startup_composer())->run();
+        ck($GLOBALS['included'] === 1, 'preloaded file is not executed twice');
+        ck(spl_autoload_functions() === $chain, 'bridge does not reorder existing loaders');
+        ck(new $name() instanceof FixturePrior254, 'already resolved class stays in use');
+        unchanged($root, $before);
+    } finally {
+        spl_autoload_unregister($prior);
+    }
+});
 chdir($core);
 echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Synthetic bridge only. No dependency installation or real package acceptance.'),JSON_PRETTY_PRINT)."\n";
 exit(count($failures)?1:0);

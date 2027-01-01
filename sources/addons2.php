@@ -919,7 +919,6 @@ function world_regions_file_conflict()
     return addon_stock_file_conflict('world_regions', $known);
 }
 
-// Keep locally modified blocks, templates, assets and credential hooks intact.
 // Both historic and current bridge hooks. A legacy manifest is never ours,
 // even when the old registry and the ownership table both say otherwise.
 function composer_bridge_hooks()
@@ -939,6 +938,7 @@ function composer_bridge_conflict()
     return addon_stock_file_conflict('composer', composer_bridge_hooks());
 }
 
+// Keep locally modified blocks, templates, assets and credential hooks intact.
 function youtube_channel_file_conflict()
 {
     return addon_stock_file_conflict('youtube_channel_integration_block', array(

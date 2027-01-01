@@ -53,7 +53,10 @@ def fixture(path,data):
 fixture(d/'composer.tar',src.read_bytes())
 with tarfile.open(src) as t:
     files={m.name:t.extractfile(m).read() for m in t if m.name!='addon.inf'}
-assert len(files)==3 and all(not os.path.lexists(root/p) for p in files)
+assert len(files)==3 and json.loads(files['composer.json']) == {}
+del files['composer.json']
+assert set(files)=={'sources_custom/hooks/systems/'+h+'/composer.php' for h in ('startup','addon_registry')}
+assert all(not os.path.lexists(root/p) for p in files)
 marker=b'{"name":"w15/private-fixture"}'
 fixture(d/'synthetic.json',marker)
 manifest=root/'composer.json'
@@ -67,11 +70,13 @@ loader=b"<?php $GLOBALS['w15_owned']=1;"
 fixture(vendor/'autoload.php',loader)
 request('install',phase='install')
 assert all((root/p).read_bytes()==b for p,b in files.items())
-print('manifest replaced',flush=True)
+assert manifest.read_bytes()==marker
 assert (root/'composer.lock').read_bytes()==b'{}' and (vendor/'autoload.php').read_bytes()==loader
-manifest.write_bytes(marker)
+edited=b'{"name":"w15/private-edited"}'
+manifest.write_bytes(edited)
 request('remove',phase='remove')
 request('after',phase='after')
 assert all(not (root/p).exists() for p in files)
 assert (root/'composer.lock').read_bytes()==b'{}' and (vendor/'autoload.php').read_bytes()==loader
-print('edited manifest removed, lock and loader preserved')
+assert manifest.read_bytes()==edited
+print('edited manifest, lock and loader preserved')

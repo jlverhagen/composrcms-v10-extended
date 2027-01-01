@@ -49,7 +49,8 @@ try {
         early($registered('composer')==='composer','registration');
     } elseif ($phase==='remove') {
         early(addon_installed('composer') && $registered('composer')==='composer','present');
-        early(file_get_contents($manifest)===file_get_contents($owned),'edited');
+        early(file_get_contents($manifest)==='{"name":"w15/private-edited"}','edited');
+        early(!in_array('composer.json',addon_info_for_removal('composer')['files'],true),'preview');
         early(($GLOBALS['w15_owned']??0)===1,'startup');
         uninstall_addon('composer');
     } else {

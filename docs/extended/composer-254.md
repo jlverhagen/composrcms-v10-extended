@@ -1,0 +1,31 @@
+# Composer bridge 10.01 (Core #254)
+
+## Upgrade Core first
+
+The [December reproduction](php-w15-billboard-composer-2026-12-14.md) used the full installer API. The 10.00 archive extracted an empty object over an existing manifest. Removal trusted the legacy registry and deleted a later edit. The lockfile and loader survived. On an older Core, avoid installing, upgrading or removing the old bridge on a Composer-managed site.
+
+1. Back up the database, both bridge hooks, root composer.json, composer.lock and the complete matching vendor directory outside the web root. Record absent paths as well. Check local hook edits and maintain independent filesystem access.
+2. Apply the Core installer fix first. Verify the candidate privately before changing a working site. Use the reviewed 10.01 bridge package and select both hooks. The archive filename stays composer-10.x.tar. Verify its version in addon.inf and its origin against the trusted catalogue. A signature on the bridge says nothing about local dependencies.
+3. Check that only the registry and startup PHP hooks are registered. Compare site files with the backup, clear CMS caches and test public pages, Admin Zone access and any dependent feature in fresh requests. Keep a clean rollback copy. A legacy package still contains the old startup logic even when the patched installer protects the manifest.
+4. If a previous version already lost requirements, restore the matched set from a trusted backup or version control. A lockfile alone cannot recover all root settings, scripts or custom mappings. Roll back files and database together if needed. Never run legacy uninstall as a rollback.
+
+## Ownership
+
+The administrator owns the manifest, lock and vendor tree even when empty. Fresh installs create none of them. The standalone empty source-checkout example is outside the addon payload. Never overlay an entire source checkout onto a working site. The packaging API, installation preview, extraction, soft registration and removal use only the two bridge hooks. Both phases of a bulk installation filter the selection. A manifest-only choice is refused. Upgrades release the old manifest database claim without touching its contents. Removal also filters legacy records before deleting files. Reinstallation does not regenerate dependencies. Check modified hooks, symlinks, unknown stock hashes or conflicting ownership manually before retrying. Keep the stock hashes in composer_bridge_hooks current when revising these hooks.
+
+Startup uses get_file_base() even if the working directory or custom base differs. There is no fallback search. Core extracts to the custom base and removes from the core base, so bridge file installation and removal refuse unequal bases. Existing split installations should keep their current layout and review both paths offline before migration.
+
+## Startup and recovery
+
+In sources/global2.php normal startup dispatches system startup hooks after the CSRF check where applicable and before automatic upgrades. The upgrader skips this dispatch. The bridge does not promise availability to earlier code or ordering relative to sibling hooks. It ignores the return value. A missing file or directory in place of the loader is a no-op. An unreadable file logs a diagnostic. A readable loader is attempted once per root per request, using require_once to respect prior inclusion. A caught Throwable, including ParseError, logs the type without the exception message and allows bootstrap to continue. Do not assume dependencies are available after failure.
+
+A PHP loader is trusted executable code. Partial registrations and other side effects cannot be undone by catching an exception. A generated platform check, exit, duplicate declaration or resource exhaustion can still terminate a request. If access fails, take the site offline using independent hosting controls, restore the known-good deployment or temporarily move the bridge startup hook outside the served tree, refresh hook and PHP caches, and verify administrator access before reopening. Preserve the original files for diagnosis.
+
+The supported scope is the bridge to a locally maintained root loader. No dependency set is certified. Review package provenance, licences, platform constraints, scripts and plugins separately. Keep generated files together with their matching lockfile. Check namespace overlaps with bundled libraries, other vendor trees and custom loaders. Already defined classes remain loaded. For unresolved names the SPL chain and any prepending by generated code affect which implementation wins. Eager files can conflict independently. The bridge cannot isolate class maps or reconcile incompatible versions.
+
+## Private evidence
+
+- Run the [isolated probe](probes/composer-isolated.php) with a Core checkout and a new private scratch directory as arguments. The matching Hub test is hub/tests/run_composer_audit.py. It checks diagnostics, exact hook bytes, archive metadata and catalogue identity.
+- On PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14, a closed disposable CMS with filesystem cache used separate MyISAM and InnoDB databases. Each combination passed 13 CLI bootstrap phases. Install the synthetic legacy archive, seed obsolete ownership, remove and verify inactivity. Repeat installation and seeding, upgrade, reinstall, remove and verify inactivity. Then run the paired files/database install, remove and verify inactivity. Compare the synthetic manifest, lock and loader after each request. All 104 phases passed again with the Hub-built 10.01 archive replacing the synthetic new archive.
+- Twelve additional bootstraps survived unreadable, syntactically invalid and throwing loaders. A local hook edit blocked removal on PHP 8.3. After restoring the stock hook, removal kept an edited manifest. A PHP 8.4 clean cycle left all three site paths absent.
+- [Historical FastCGI ownership driver](probes/composer-ownership-run.py) now expects preservation on patched Core. Its old package pin is deliberate. The new installed runs used CLI, without a fresh FPM or interactive browser run. No Composer executable, real generated loader, third-party dependencies, signed publication or shared-site operation was tested.
