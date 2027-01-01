@@ -938,7 +938,6 @@ function composer_bridge_conflict()
     return addon_stock_file_conflict('composer', composer_bridge_hooks());
 }
 
-// Keep locally modified blocks, templates, assets and credential hooks intact.
 // Protect the registry-only release and the optional PeerTube payload on upgrade and removal.
 function extended_media_file_conflict()
 {
@@ -953,6 +952,7 @@ function extended_media_file_conflict()
     ));
 }
 
+// Keep locally modified blocks, templates, assets and credential hooks intact.
 function youtube_channel_file_conflict()
 {
     return addon_stock_file_conflict('youtube_channel_integration_block', array(
