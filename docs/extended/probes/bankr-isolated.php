@@ -36,17 +36,29 @@ function integer_format($number) { return strval($number); }
 function get_table_prefix() { return 'fixture_'; }
 function charge_member($member, $amount, $reason) { $GLOBALS['fixture']['charges'][] = array($member, $amount); }
 function system_gift_transfer($reason, $amount, $member) { $GLOBALS['fixture']['gifts'][] = array($member, $amount); }
+function points_award_locked($member, $operation) { return $operation(); }
+function points_award_once($table, $member, $source, $amount, $reason) {
+    if ($amount > 2147483647) return false;
+    system_gift_transfer($reason, $amount, $member);
+    return true;
+}
 class BankFixtureDatabase {
     public $exists = false;
     public $schema = array();
     public $deposits = array();
     public $due = array();
     public $deleted = array();
-    public function table_exists($name) { return $this->exists; }
-    public function create_table($name, $schema) { $this->schema = $schema; $this->exists = true; }
+    public function table_exists($name) { return $name === "bank" ? $this->exists : isset($this->receipts); }
+    public $receipts;
+    public function create_table($name, $schema) { if ($name === 'bank_payouts') { $this->receipts = $schema; return; }
+        $this->schema = $schema; $this->exists = true; }
     public function drop_table_if_exists($name) { $this->exists = false; }
     public function query_insert($name, $row) { $this->deposits[] = $row; }
-    public function query($sql, $max, $start, $fail) { return $this->due; }
+    public function query($sql) { return $this->due; }
+    public function query_select($table, $fields, $key, $end, $max) {
+        foreach ($this->due as $row) if ($row['id'] === $key['id']) return [$row];
+        return [];
+    }
     public function query_delete($name, $where, $extra, $limit) { $this->deleted[] = $where['id']; }
 }
 $GLOBALS['fixture'] = array('balance' => 100, 'privileged' => false, 'rate' => 4, 'amount' => 10, 'charges' => array(), 'gifts' => array(), 'result' => null);
@@ -89,9 +101,22 @@ $GLOBALS['fixture']['privileged'] = true; $GLOBALS['fixture']['amount'] = 150;
 $shop->action_done(); check(end($GLOBALS['fixture']['charges']) === array(42, 150), 'positive administrator allowance retained');
 $db->due = null; $cron->run(); check($GLOBALS['fixture']['gifts'] === array(), 'null query handled');
 $db->due = array(); $cron->run(); check($GLOBALS['fixture']['gifts'] === array(), 'empty query handled');
-$db->due = array(array('id' => 1, 'amount' => 101, 'member_id' => 42, 'dividend' => 99), array('id' => 2, 'amount' => 0, 'member_id' => 42), array('id' => 3, 'amount' => -1, 'member_id' => 42));
-$cron->run();
-check($GLOBALS['fixture']['gifts'] === array(array(42, 105)), 'existing current-rate payout calculation retained');
-check($db->deleted === array(1), 'only paid fixture removed');
-$registry->uninstall(); check(!$db->exists, 'removal adapter');
-echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'status' => 'pass', 'scope' => 'isolated in-memory adapters only')), PHP_EOL;
+foreach ([[4, 10, 100, 104], [10, 4, 100, 110], [0, 8, 100, 100], [5, 0, 10, 11], [99, 4, 101, 201]] as [$stored, $now, $amount, $total]) {
+    $GLOBALS['fixture']['rate'] = $now;
+    $GLOBALS['fixture']['gifts'] = [];
+    $db->deleted = [];
+    $db->due = [['id'=>1, 'amount'=>$amount, 'member_id'=>42, 'dividend'=>$stored, 'add_time'=>1]];
+    $cron->run();
+    check($GLOBALS['fixture']['gifts'] === [[42, $total]], 'stored rate and rounding');
+    check($db->deleted === [1], 'paid row retired');
+}
+foreach ([['amount'=>0], ['amount'=>-1], ['add_time'=>null], ['add_time'=>time()], ['dividend'=>-1], ['amount'=>2147483647]] as $change) {
+    $db->due = [$change + ['id'=>2, 'amount'=>10, 'member_id'=>42, 'dividend'=>4, 'add_time'=>1]];
+    $GLOBALS['fixture']['gifts'] = [];
+    $db->deleted = [];
+    $cron->run();
+    check(!$GLOBALS['fixture']['gifts'] && !$db->deleted, 'invalid or immature row retained');
+}
+$registry->uninstall();
+check($db->exists && isset($db->receipts), 'retain obligations and receipts');
+echo json_encode(['php'=>PHP_VERSION, 'checks'=>$checks, 'status'=>'pass', 'scope'=>'Bankr hooks with in-memory award adapter']), PHP_EOL;

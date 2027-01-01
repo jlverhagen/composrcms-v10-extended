@@ -233,3 +233,84 @@ function reverse_point_gift_transaction($id)
     $POINT_INFO_CACHE[$recipient_id]['points_gained_given'] = $new;
     unset($TOTAL_POINTS_CACHE[$recipient_id]);
 }
+
+/**
+ * Serialise Bankr and banner awards for one recipient. Always read the writer
+ * after acquiring the lock, including the forum driver's backing CPF values.
+ */
+function points_award_locked($member, $operation)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $forum = $GLOBALS['FORUM_DB'];
+    $name = 'award_' . substr(hash('sha256', get_table_prefix() . ':' . $member), 0, 40);
+    $handle = null;
+    if (strpos(get_db_type(), 'mysql') !== false) {
+        $row = $db->_query("SELECT GET_LOCK('" . $name . "', 5) AS acquired", null, null, false, false, [], '', false, true);
+        if (intval($row[0]['acquired'] ?? 0) !== 1) {
+            return false;
+        }
+    } else {
+        $handle = fopen(__FILE__, 'rb');
+        if (!$handle || !flock($handle, LOCK_EX | LOCK_NB)) {
+            return false;
+        }
+    }
+
+    $site_read = $db->connection_read;
+    $forum_read = $forum->connection_read;
+    try {
+        $db->connection_read = $db->connection_write;
+        $forum->connection_read = $forum->connection_write;
+        return $operation();
+    } finally {
+        $db->connection_read = $site_read;
+        $forum->connection_read = $forum_read;
+        if ($handle !== null) {
+            fclose($handle);
+        } else {
+            $db->_query("SELECT RELEASE_LOCK('" . $name . "')", null, null, true, false, [], '', false, true);
+        }
+    }
+}
+
+function points_award_balance($member)
+{
+    unset($GLOBALS['MEMBER_CACHE_FIELD_MAPPINGS'][$member], $GLOBALS['POINT_INFO_CACHE'][$member],
+        $GLOBALS['POINTS_USED_CACHE'][$member], $GLOBALS['TOTAL_POINTS_CACHE'][$member]);
+    return intval(point_info($member)['points_gained_given'] ?? 0);
+}
+
+/**
+ * Must run under points_award_locked. A failed process cannot tell whether
+ * system_gift_transfer stopped before or after either of its two writes.
+ * Leave such claims pending until the operator reconciles the account.
+ */
+function points_award_once($table, $member, $source, $amount, $reason)
+{
+    $db = $GLOBALS['SITE_DB'];
+    if ($member <= 0 || is_guest($member) || $amount <= 0 || $amount > 2147483647 || !$db->table_exists($table)) {
+        return false;
+    }
+    $key = ['a_member' => $member, 'a_source' => $source];
+    $prior = $db->query_select($table, ['*'], $key, '', 1)[0] ?? null;
+    if ($prior !== null) {
+        return $prior['a_state'] === 'paid' && intval($prior['a_amount']) === $amount;
+    }
+    if ($GLOBALS['FORUM_DRIVER']->get_username($member) === null) {
+        return false;
+    }
+    $before = points_award_balance($member);
+    if ($before > 2147483647 - $amount) {
+        return false;
+    }
+
+    // The composite primary key also protects against a lost connection lock.
+    $claim = $key + ['a_state' => 'pending', 'a_amount' => $amount, 'a_before' => $before, 'a_time' => time()];
+    $db->query_insert($table, $claim);
+    system_gift_transfer($reason, $amount, $member);
+    if (points_award_balance($member) !== $before + $amount) {
+        error_log('Points award needs review in ' . $table . ' for member ' . $member);
+        return false;
+    }
+    return intval($db->query_update($table, ['a_state' => 'paid'], $claim, '', 1, null, true)) === 1;
+}
