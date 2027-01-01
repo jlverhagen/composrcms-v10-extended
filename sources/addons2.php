@@ -945,7 +945,7 @@ function extended_media_file_conflict()
         'sources_custom/extended_peertube.php' => array('b4f5cc026bef8428420c32658598b10f38f5895a6cb53866544ed4b516bcaac6'),
         'sources_custom/hooks/systems/config/peertube_origins.php' => array('5cb06165208623c0f6543c3ceeb05ecb4110962f22a946071793e5066cb9256b'),
         'lang_custom/EN/extended_peertube.ini' => array('825c009fff526310d985471a33512fe138ab1c59a31ab68c79cd8b05134a34f1'),
-        'sources_custom/hooks/systems/media_rendering/peertube.php' => array('3e3d0a6382ed4d34281d6a8c3698b49556020520ff82ee81a4f73d25273006c6'),
+        'sources_custom/hooks/systems/media_rendering/peertube.php' => array('c38a19fafdc2a9c2968bc357812d33e3d0ba1cd78e477b767cd81629c1f3a262'),
         'data_custom/extended_peertube.php' => array('51326682741712100a67c524d2af7e32a4554aba0897f7710a121954fb2fc197'),
         'data_custom/extended_peertube.js' => array('ce5e88e071b3891e4dbc1a34a3b6b8367bc81c768911e7ccacc91d504d891be0'),
         'sources_custom/hooks/systems/addon_registry/extended_media_rendering.php' => array('b28a4f12837b9c870356efb290e664d57efa3b6973d041eba8d506ecd589a86a', '60cc25a8366280dc575ff1e92b4fea584b21108779f7173c670c2aa1045ad433'),

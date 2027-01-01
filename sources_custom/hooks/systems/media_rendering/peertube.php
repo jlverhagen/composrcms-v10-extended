@@ -25,10 +25,23 @@ class Hook_media_rendering_peertube
     public function recognises_url($url)
     {
         require_code('extended_peertube');
-        // Claim video-shaped links even when disabled so discovery cannot probe oEmbed.
-        if (extended_peertube_parse($url) !== null ||
-            preg_match('~^(?:https?:)?//[^/?#]+/(?:videos/(?:watch|embed)/|w/[a-z0-9-]{22,}(?:[/?#%]|$))~i', $url)) {
+        // Reserve canonical video shapes even after an instance is removed. Do not
+        // take over arbitrary files or articles that happen to share a path prefix.
+        if (!preg_match('~^(?:https?:)?//([^/?#]+)/(?:videos/(?:watch|embed)|w)/([^?#]*)~i', $url, $parts)) {
+            return MEDIA_RECOG_PRECEDENCE_NONE;
+        }
+        if (preg_match('~^(?:[a-z0-9]{22}|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})(?:[/%]|$)~i', $parts[2])) {
             return MEDIA_RECOG_PRECEDENCE_HIGH;
+        }
+
+        // On a configured instance, malformed video paths must not trigger metadata discovery.
+        $origin = extended_peertube_origin('https://' . $parts[1]);
+        if ($origin !== null) {
+            foreach (preg_split('/[\r\n]+/', (string)get_option('peertube_origins', true)) as $entry) {
+                if (extended_peertube_origin(trim($entry, " \t")) === $origin) {
+                    return MEDIA_RECOG_PRECEDENCE_HIGH;
+                }
+            }
         }
         return MEDIA_RECOG_PRECEDENCE_NONE;
     }

@@ -10,6 +10,7 @@ require $root . '/sources/media_renderer.php';
 require $root . '/sources_custom/extended_peertube.php';
 require $root . '/sources_custom/hooks/systems/media_rendering/peertube.php';
 init__media_renderer();
+function get_option($name, $missing_ok = false) { return $GLOBALS['origins']; }
 function get_file_base() { return $GLOBALS['root']; }
 function has_privilege(...$args) { return false; }
 function find_all_hooks(...$args) { return ['peertube' => true]; }
@@ -32,6 +33,7 @@ function verify284($ok, $label) {
     ++$GLOBALS['checks'];
 }
 $checks = $calls = 0;
+$origins = '';
 $url = 'https://video.example.test/w/abcdefghijkmnpqrstuvwx?p2p=1&autoplay=1';
 foreach ([null, 'peertube'] as $type) {
     foreach ([true, false] as $admin) {
@@ -42,7 +44,8 @@ foreach ([null, 'peertube'] as $type) {
         verify284($calls === 0, 'no provider discovery');
     }
 }
-foreach (['http://video.example.test/videos/watch/bad', 'https://user@video.example.test/w/abcdefghijkmnpqrstuvwx',
+$origins = 'https://video.example.test';
+foreach (['https://video.example.test/w/short', 'http://video.example.test/videos/watch/bad', 'https://user@video.example.test/w/abcdefghijkmnpqrstuvwx',
     'https://video.example.test/videos/embed/123'] as $invalid) {
     $html = render_media_url($invalid, $invalid, [], false, 2);
     verify284(!str_contains($html, '<') && $calls === 0, 'invalid player');
@@ -54,4 +57,8 @@ $low = render_media_url($url, $url, [], false, 2);
 pop_media_mode();
 verify284(str_contains($low, '<a ') && !str_contains($low, '<script') && $calls === 0, 'link only');
 verify284(find_media_renderers($other, [], false, 2) === null && $calls === 1, 'unrelated URL still reaches normal discovery');
+foreach (['/videos/watch/film.mp4', '/videos/embed/article', '/w/ordinary-page'] as $path) {
+    $before = $calls;
+    verify284(find_media_renderers('https://other.example.test' . $path, [], false, 2) === null && $calls === $before + 1, 'preserve unrelated ' . $path);
+}
 echo 'PASS ', PHP_VERSION, ' ', $checks, " checks\n";
