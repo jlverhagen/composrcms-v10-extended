@@ -344,7 +344,7 @@ class Module_admin_workflow extends Standard_crud_module
 
         // See if we need to define any
         foreach ($point_names as $p) {
-            if (!in_array($p, $all_points)) {// This point has not been defined previously...
+            if (!in_array($p, $all_points, true)) {// This point has not been defined previously...
                 return true;
             }
         }
@@ -376,7 +376,7 @@ class Module_admin_workflow extends Standard_crud_module
 
         // See if we need to define any
         foreach ($point_names as $seq_id => $p) {
-            if (!in_array($p, $all_points)) {
+            if (!in_array($p, $all_points, true)) {
                 // Found an undefined point. We need more information.
                 $clarify_points[$seq_id] = $p;
             } else {
@@ -435,7 +435,7 @@ class Module_admin_workflow extends Standard_crud_module
 
             foreach ($redefine_points as $seq_id => $p) {
                 // Now add a list of the groups to allow, defaulting to those which already have permission
-                $groups = get_usergroups_for_approval_point($all_points[$p], false);
+                $groups = get_usergroups_for_approval_point($all_points[$p]);
 
                 $content = array();
                 foreach ($usergroups as $group_id => $group_name) {
@@ -499,14 +499,46 @@ class Module_admin_workflow extends Standard_crud_module
      * Read in data posted by an add/edit form
      *
      * @param  boolean $insert_if_needed Whether to insert unknown workflows into the database. For adding this should be true, otherwise false (the default)
+     * @param  ?integer $expected_id Confirmed edit target (null for add)
      * @return array (workflow_id, workflow_name, array(approval point IDs=>names), default)
      */
-    public function read_in_data($insert_if_needed = false)
+    public function read_in_data($insert_if_needed = false, $expected_id = null)
     {
         $name = post_param_string('name');
         $is_default = (post_param_integer('is_default', 0) == 1);
 
         $workflow_id = either_param_integer('id', null);
+        $db = $GLOBALS['SITE_DB'];
+        if (($expected_id !== null && $workflow_id !== $expected_id) || $insert_if_needed !== ($workflow_id === null) || ($workflow_id !== null &&
+            $db->query_select_value_if_there('workflows', 'id', array('id' => $workflow_id)) === null)) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
+        $point_names = $this->get_points_in_edited_workflow();
+        $all_points = ($workflow_id === null) ? array() : get_all_approval_points($workflow_id);
+        if (empty($point_names) || count(array_unique($point_names)) !== count($point_names) ||
+            count(array_unique($all_points)) !== count($all_points)) {
+            warn_exit(do_lang_tempcode('WORKFLOW_DISTINCT_POINTS'));
+        }
+        if ($workflow_id !== null && $point_names !== array_values($all_points) && workflow_definition_in_use($workflow_id)) {
+            warn_exit(do_lang_tempcode('WORKFLOW_DEFINITION_IN_USE'));
+        }
+
+        // A first-screen metadata edit contains no group fields. Preserve all
+        // grants unless the administrator completed the permission screen.
+        $redefine = post_param_integer('redefined', 0) === 1;
+        $valid_groups = $redefine ? $GLOBALS['FORUM_DRIVER']->get_usergroup_list(true, true, false, null, null) : array();
+        $grants = array();
+        foreach ($point_names as $seq => $label) {
+            if (!$redefine && in_array($label, $all_points, true)) {
+                continue;
+            }
+            $selected = $_POST['groups_' . strval($seq)] ?? null;
+            if (!$redefine || !is_array($selected) || empty($selected) || array_diff_key($selected, $valid_groups)) {
+                warn_exit(do_lang_tempcode('WORKFLOW_POINT_MUST_HAVE_GROUP', escape_html($label)));
+            }
+            $grants[$seq] = array_map('intval', array_keys($selected));
+        }
+
         $map = array('is_default' => $is_default ? 1 : 0);
         if ($workflow_id === null) {
             if ($insert_if_needed) { // Adding
@@ -521,40 +553,29 @@ class Module_admin_workflow extends Standard_crud_module
             $GLOBALS['SITE_DB']->query_update('workflows', $map, array('id' => $workflow_id));
         }
 
-        $point_names = $this->get_points_in_edited_workflow();
-
-        // Find any points and new settings for them
-        $all_points = get_all_approval_points($workflow_id);
         $point_ids = array();
-        foreach ($point_names as $seq_id => $point_name) {
-            $point_id = array_search($point_name, $all_points);
-            if ($point_id !== false) {
-                // This already exists. Use the existing version.
-                $point_ids[$point_id] = $point_name;
-
-                // Clear previous permissions for this approval point
-                $GLOBALS['SITE_DB']->query_delete('workflow_permissions', array('workflow_approval_point_id' => $point_id));
-            } else {
-                // This doesn't exist yet. Create it.
-
-                $point_id = add_approval_point_to_workflow(insert_lang('workflow_approval_name', $point_name, 3), $workflow_id);
-                $point_ids[$point_id] = $point_name;
+        foreach ($point_names as $seq => $label) {
+            $point_id = array_search($label, $all_points, true);
+            if ($point_id === false) {
+                $point_id = add_approval_point_to_workflow(insert_lang('workflow_approval_name', $label, 3), $workflow_id, $seq + 1);
+            } elseif (array_values($all_points) !== $point_names) {
+                $db->query_update('workflow_approval_points', array('the_position' => $seq + 1), array('id' => $point_id, 'workflow_id' => $workflow_id));
             }
-
-            // Insert the new permissions for this approval point
-            if (array_key_exists('groups_' . strval($seq_id), $_POST)) {
-                foreach (array_keys($_POST['groups_' . strval($seq_id)]) as $group_id) {
-                    $GLOBALS['SITE_DB']->query_insert('workflow_permissions', array(
-                        'usergroup' => intval($group_id),
-                        'workflow_approval_point_id' => $point_id,
-                    ));
-                }
+            $point_ids[$point_id] = $label;
+            if (!isset($grants[$seq])) {
+                continue;
+            }
+            $old = get_usergroups_for_approval_point($point_id);
+            foreach (array_diff($grants[$seq], $old) as $group_id) {
+                $db->query_insert('workflow_permissions', array('workflow_approval_point_id' => $point_id, 'usergroup' => $group_id));
+            }
+            foreach (array_diff($old, $grants[$seq]) as $group_id) {
+                $db->query_delete('workflow_permissions', array('workflow_approval_point_id' => $point_id, 'usergroup' => $group_id));
             }
         }
-
-        // Now we remove those points which are not wanted. We have to do this after the insertions, since we need to keep at least one approval point for the workflow in order for it to exist.
-        $sql = 'DELETE FROM ' . get_table_prefix() . 'workflow_approval_points WHERE workflow_id=' . strval($workflow_id) . ' AND id NOT IN (' . implode(',', array_map('strval', array_keys($point_ids))) . ')';
-        $GLOBALS['SITE_DB']->query($sql);
+        foreach (array_keys(array_diff_key($all_points, $point_ids)) as $removed_id) {
+            delete_approval_point($removed_id);
+        }
 
         return array($workflow_id, $name, $point_ids, $is_default);
     }
@@ -661,7 +682,7 @@ class Module_admin_workflow extends Standard_crud_module
      */
     public function edit_actualisation($id)
     {
-        list($workflow_id, $workflow_name, $approval_points, $is_default) = $this->read_in_data(false);
+        list($workflow_id, $workflow_name, $approval_points, $is_default) = $this->read_in_data(false, intval($id));
         return null;
     }
 

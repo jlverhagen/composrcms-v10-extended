@@ -873,7 +873,23 @@ function get_workflow_of_content($type, $id)
  */
 function approve_content_for_point($workflow_content_id, $approval_point_id)
 {
-    $GLOBALS['SITE_DB']->query_update('workflow_content_status', array('status_code' => 1), array('workflow_content_id' => $workflow_content_id, 'workflow_approval_point_id' => $approval_point_id), '', 1);
+    // Compatibility entry point for existing callers. Never synthesize an
+    // approval while removing a point or act on a different workflow.
+    $db = $GLOBALS['SITE_DB'];
+    $rows = $db->query_select('workflow_content', array('id', 'workflow_id', 'content_type', 'content_id'), array('id' => $workflow_content_id), '', 1);
+    if (empty($rows) || workflow_review_target($rows[0], $rows[0]['workflow_id']) === null ||
+        !isset(get_all_approval_points($rows[0]['workflow_id'])[$approval_point_id]) ||
+        !array_intersect($GLOBALS['FORUM_DRIVER']->get_members_groups(get_member()), get_usergroups_for_approval_point($approval_point_id))) {
+        warn_exit(do_lang_tempcode('ACCESS_DENIED'));
+    }
+    $key = array('workflow_content_id' => $workflow_content_id, 'workflow_approval_point_id' => $approval_point_id);
+    $status = $db->query_select('workflow_content_status', array('status_code'), $key, '', 2);
+    if (count($status) !== 1 || !in_array($status[0]['status_code'], array(0, 1, '0', '1'), true)) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+    if (!$status[0]['status_code']) {
+        $db->query_update('workflow_content_status', array('status_code' => 1, 'approved_by' => get_member()), $key + array('status_code' => 0), '', 1);
+    }
 }
 
 /**

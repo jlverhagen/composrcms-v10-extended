@@ -26,7 +26,7 @@ function delete_lang($id){$GLOBALS['effects'][]=array('delete_lang',$id);}functi
 function dispatch_notification(...$a){$GLOBALS['effects'][]=array('notification',$a);}function redirect_screen($title,$url,$message){return new Tempcode('redirect',array('url'=>$url,'message'=>$message));}
 function form_input_hidden($n,$v){return new Tempcode('hidden',array('name'=>$n,'value'=>$v));}function form_input_list_entry(...$a){return new Tempcode('entry',$a);}function form_input_list(...$a){return new Tempcode('list',$a);}
 function do_template($name,$params){return new Tempcode($name,$params);}function _form_input(...$a){return new Tempcode('field',$a);}function get_form_field_tabindex($v){return $v??1;}function filter_form_field_default($n,$v){return $v;}
-class ForumFixture{function get_members_groups($member){return $GLOBALS['permitted']?array(5):array(8);}function member_group_query($g){$GLOBALS['effects'][]=array('group_query',$g);return $GLOBALS['permitted']?array(array('id'=>2)):array();}function get_username($m){return 'Fixture member';}}
+class ForumFixture{function get_usergroup_list(...$args){return array(5=>'Editorial',6=>'Art');}function get_members_groups($member){return $GLOBALS['permitted']?array(5):array(8);}function member_group_query($g){$GLOBALS['effects'][]=array('group_query',$g);return $GLOBALS['permitted']?array(array('id'=>2)):array();}function get_username($m){return 'Fixture member';}}
 class ContentFixture{function info(){return $GLOBALS['content_info'];}}function get_content_object($type){return new ContentFixture();}
 class DatabaseFixture{
  public $tables=array();public $installed=true;public $effects=array();
@@ -196,6 +196,37 @@ tc('preserve assignments',function(){
     try { add_content_to_workflow('gallery','gallery-A',2,true); ck(false,'reassignment must preserve history'); }
     catch (FixtureStop $e) { ck($e->getMessage()==='WARN WORKFLOW_BINDING_CONFLICT','reassignment held'); }
     ck(!$GLOBALS['SITE_DB']->effects,'original assignment retained');
+});
+foreach (array('metadata','change','missing','unknown','duplicate','structure','different id') as $case) {
+    tc('admin edit '.$case,function()use($case){
+        reset_fixture();
+        $GLOBALS['post']=['id'=>1,'name'=>'Review','points'=>'Translated 201','is_default'=>1];
+        if (in_array($case,['change','missing','unknown'],true)) $GLOBALS['post']['redefined']=1;
+        if ($case==='change') $_POST['groups_0']=[6=>'1'];
+        if ($case==='unknown') $_POST['groups_0']=[99=>'1'];
+        if ($case==='duplicate') $GLOBALS['post']['points'].="\nTranslated 201";
+        if ($case==='structure') $GLOBALS['post']['points']='Replacement';
+        $module=new Module_admin_workflow();
+        try {
+            $module->edit_actualisation($case==='different id'?'2':'1');
+            ck(in_array($case,['metadata','change'],true),'only supported edits');
+            $groups=writes_to('workflow_permissions');
+            if ($case==='metadata') ck(!$groups,'existing grants preserved');
+            else ck(count($groups)===2 && $groups[0][1][1]['usergroup']===6 && $groups[1][1][1]['usergroup']===5,'exact grant changes');
+            ck(!writes_to('workflow_approval_points') && !writes_to('workflow_content_status'),'same point identity');
+        } catch (FixtureStop $e) {
+            ck(!in_array($case,['metadata','change'],true) && !$GLOBALS['SITE_DB']->effects,'invalid edit stopped before any write');
+        }
+    });
+}
+tc('direct helper',function(){
+    media_fixture('video');
+    $GLOBALS['SITE_DB']->tables['workflow_content_status'][]=['workflow_content_id'=>20,'workflow_approval_point_id'=>10,'status_code'=>0];
+    $GLOBALS['permitted']=false;
+    try {approve_content_for_point(20,10);ck(false,'denied');} catch(FixtureStop $e){ck(!$GLOBALS['SITE_DB']->effects,'unchanged');}
+    $GLOBALS['permitted']=true;
+    approve_content_for_point(20,10);
+    ck(writes_to('workflow_content_status')[0][1][1]['approved_by']===2,'recorded actor');
 });
 tc('noncanonical media keys',function(){
     media_fixture('video');
