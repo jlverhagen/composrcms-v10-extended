@@ -224,7 +224,7 @@ class Module_admin_workflow extends Standard_crud_module
             return do_template('FORM_SCREEN', array(
                 'TITLE' => $title, 'FIELDS' => new Tempcode(), 'HIDDEN' => $hidden,
                 'URL' => build_url(array('page' => '_SELF', 'type' => 'recover', 'id' => $id), '_SELF'),
-                'TEXT' => do_lang_tempcode('WORKFLOW_ABANDON_HELP', escape_html($row['content_type'] . ' ' . $row['content_id']), strval(intval($plan['actor'])), strval($id)),
+                'TEXT' => ($target === null) ? do_lang_tempcode('WORKFLOW_DELETED_HELP', strval($id)) : do_lang_tempcode('WORKFLOW_ABANDON_HELP', escape_html($row['content_type'] . ' ' . $row['content_id']), strval(intval($plan['actor'])), strval($id)),
                 'SUBMIT_ICON' => 'buttons__proceed', 'SUBMIT_NAME' => do_lang_tempcode('WORKFLOW_ABANDON'),
             ));
         }

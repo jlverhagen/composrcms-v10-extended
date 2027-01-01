@@ -237,6 +237,12 @@ function workflow_locked($operation)
         warn_exit(do_lang_tempcode('WORKFLOW_BUSY'));
     }
     try {
+        // A concurrent uninstall can finish while a request waits for this lock.
+        // Do not trust request-cached module or table presence.
+        $version = $db->query_select_value_if_there('modules', 'module_version', array('module_the_name' => 'admin_workflow'));
+        if (intval($version) < 3) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
         return $operation();
     } finally {
         $db->query("SELECT RELEASE_LOCK(" . $key . ") AS released", null, null, false, false, array(), '', false, true);
@@ -328,10 +334,14 @@ function workflow_recovery_preview($id)
     $raw = workflow_pending($id);
     $plan = json_decode($raw ?? '', true);
     $rows = $GLOBALS['SITE_DB']->query_select('workflow_content', array('*'), array('id' => $id));
-    if (!$rows || !isset($plan['actor']) || !is_array($plan['changes'] ?? null)) {
+    if (!isset($plan['actor']) || !is_array($plan['changes'] ?? null)) {
         warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
     }
-    $row = $rows[0];
+    $row = $rows[0] ?? array('id' => $id, 'content_type' => '', 'content_id' => '');
+    if (!$rows || workflow_target_deleted($row)) {
+        $revision = hash('sha256', serialize(array('deleted', get_member(), $raw, $row, workflow_status_snapshot($id))));
+        return array($revision, $row, null, $plan, $raw);
+    }
     $target = workflow_review_target($row, $row['workflow_id']);
     if ($target === null) {
         warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
@@ -349,6 +359,10 @@ function workflow_abandon($id, $revision)
             warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
         }
         $db = $GLOBALS['SITE_DB'];
+        if ($target === null) {
+            workflow_archive_deleted($row);
+            return;
+        }
         if (!workflow_archived($id)) {
             $db->query_insert('workflow_recovery', array(
                 'wr_key' => hash('sha256', $raw), 'wr_content' => $id, 'wr_admin' => get_member(),
@@ -1103,6 +1117,16 @@ function get_workflow_of_content($type, $id)
  */
 function approve_content_for_point($workflow_content_id, $approval_point_id)
 {
+    return workflow_locked(function () use ($workflow_content_id, $approval_point_id) {
+        if (workflow_pending($workflow_content_id) !== null) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        workflow_approve_point_locked($workflow_content_id, $approval_point_id);
+    });
+}
+
+function workflow_approve_point_locked($workflow_content_id, $approval_point_id)
+{
     // Compatibility entry point for existing callers. Never synthesize an
     // approval while removing a point or act on a different workflow.
     $db = $GLOBALS['SITE_DB'];
@@ -1132,7 +1156,66 @@ function approve_content_for_point($workflow_content_id, $approval_point_id)
  */
 function remove_content_from_workflows($type, $id)
 {
-    $content_id = get_workflow_content_id($type, $id);
-    $GLOBALS['SITE_DB']->query_delete('workflow_content', array('id' => $content_id));
-    $GLOBALS['SITE_DB']->query_delete('workflow_content_status', array('workflow_content_id' => $content_id));
+    workflow_locked(function () use ($type, $id) {
+        $rows = $GLOBALS['SITE_DB']->query_select('workflow_content', array('*'), array('content_type' => $type, 'content_id' => strval($id)), '', 2);
+        if (!$rows) {
+            return;
+        }
+        if (count($rows) !== 1 || $rows[0]['content_id'] !== strval($id) || $rows[0]['content_type'] !== $type || !workflow_target_deleted($rows[0])) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        workflow_archive_deleted($rows[0]);
+    });
+}
+
+/** A visibility or permission failure is never evidence of deletion. */
+function workflow_target_deleted($row)
+{
+    $id = $row['content_id'];
+    switch ($row['content_type']) {
+        case 'gallery':
+            $table = 'galleries';
+            $key = array('name' => $id);
+            break;
+        case 'image':
+        case 'video':
+            if (intval($id) < 1 || strval(intval($id)) !== strval($id)) {
+                return false;
+            }
+            $table = $row['content_type'] . 's';
+            $key = array('id' => intval($id));
+            break;
+        default:
+            return false;
+    }
+    $db = $GLOBALS['SITE_DB'];
+    return $id !== '' && $db->table_exists($table) && !$db->query_select($table, array_keys($key), $key, '', 1);
+}
+
+/** Preserve private audit data before detaching a deleted target. Pending is removed last
+ * so an interrupted cleanup remains accessible from the administrator recovery screen.
+ */
+function workflow_archive_deleted($row)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $id = $row['id'];
+    $raw = workflow_pending($id);
+    $key = hash('sha256', 'deleted:' . strval($id) . ':' . $raw);
+    $where = array('wr_key' => $key, 'wr_content' => $id);
+    if (!$db->query_select('workflow_recovery', array('wr_key'), $where)) {
+        $payload = json_encode(array('deleted' => true, 'binding' => $row, 'status' => workflow_status_snapshot($id), 'pending' => $raw));
+        if ($payload === false) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        $db->query_insert('workflow_recovery', $where + array('wr_admin' => get_member(), 'wr_time' => time(), 'wr_plan' => $payload));
+        if ($db->query_select_value('workflow_recovery', 'wr_plan', $where) !== $payload) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+    }
+    if (isset($row['workflow_id']) && !workflow_target_deleted($row)) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+    $db->query_delete('workflow_content_status', array('workflow_content_id' => $id));
+    $db->query_delete('workflow_content', array('id' => $id));
+    $db->query_delete('workflow_pending', array('wp_content' => $id));
 }

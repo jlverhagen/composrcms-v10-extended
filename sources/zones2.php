@@ -466,8 +466,16 @@ function reinstall_module($zone, $module)
 {
     if ($module === 'admin_workflow') {
         require_code('addons2');
-        check_workflows_removal();
+        return with_workflows_removal_lock(function () use ($zone, $module) {
+            return _reinstall_module_implementation($zone, $module);
+        });
     }
+    return _reinstall_module_implementation($zone, $module);
+}
+
+/** @internal Called after any required removal lock has been acquired. */
+function _reinstall_module_implementation($zone, $module)
+{
 
     $GLOBALS['NO_QUERY_LIMIT'] = true;
 
@@ -549,8 +557,16 @@ function uninstall_module($zone, $module)
 {
     if ($module === 'admin_workflow') {
         require_code('addons2');
-        check_workflows_removal();
+        return with_workflows_removal_lock(function () use ($zone, $module) {
+            return _uninstall_module_implementation($zone, $module);
+        });
     }
+    return _uninstall_module_implementation($zone, $module);
+}
+
+/** @internal Called after any required removal lock has been acquired. */
+function _uninstall_module_implementation($zone, $module)
+{
 
     $module_path = get_file_base() . '/' . _get_module_path($zone, $module);
 

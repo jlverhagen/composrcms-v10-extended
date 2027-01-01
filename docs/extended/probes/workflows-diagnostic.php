@@ -51,7 +51,7 @@ source($root.'/sources_custom/workflows.php');source($root.'/sources_custom/work
 core_class($root.'/sources/notifications.php','Hook_Notification');source($root.'/sources_custom/hooks/systems/notifications/workflow_step.php');
 source($root.'/sources/crud_module.php');source($root.'/adminzone/pages/modules_custom/admin_workflow.php');source($root.'/adminzone/pages/modules_custom/admin_unvalidated.php');
 source($root.'/sources_custom/hooks/modules/admin_unvalidated/images.php');source($root.'/sources_custom/hooks/modules/admin_unvalidated/videos.php');
-function reset_fixture(){$GLOBALS['guest']=false;$GLOBALS['SITE_DB']=new DatabaseFixture();$GLOBALS['SITE_DB']->tables=array('workflows'=>array(array('id'=>1,'workflow_name'=>101,'is_default'=>1)),'workflow_approval_points'=>array(array('id'=>10,'workflow_id'=>1,'workflow_approval_name'=>201,'the_position'=>1)),'workflow_permissions'=>array(array('workflow_approval_point_id'=>10,'usergroup'=>5)),'workflow_content'=>array(array('id'=>20,'workflow_id'=>1,'content_type'=>'gallery','content_id'=>'gallery-A','notes'=>'','original_submitter'=>3)),'workflow_content_status'=>array(),'galleries'=>array(array('name'=>'gallery-A','validated'=>0)));$GLOBALS['FORUM_DRIVER']=new ForumFixture();$GLOBALS['post']=array('workflow_id'=>1,'content_id'=>'20','workflow_notes'=>'Fixture notes','approval_10'=>1,'send_author'=>0,'return_url'=>'/fixture');$GLOBALS['content_info']=array('table'=>'galleries','id_field'=>'name','id_field_numeric'=>false);$GLOBALS['effects']=array();$GLOBALS['access']=true;$GLOBALS['installed']=true;$GLOBALS['permitted']=false;$_POST=array();}
+function reset_fixture(){$GLOBALS['guest']=false;$GLOBALS['SITE_DB']=new DatabaseFixture();$GLOBALS['SITE_DB']->tables=array('modules'=>[['module_the_name'=>'admin_workflow','module_version'=>3]],'workflows'=>array(array('id'=>1,'workflow_name'=>101,'is_default'=>1)),'workflow_approval_points'=>array(array('id'=>10,'workflow_id'=>1,'workflow_approval_name'=>201,'the_position'=>1)),'workflow_permissions'=>array(array('workflow_approval_point_id'=>10,'usergroup'=>5)),'workflow_content'=>array(array('id'=>20,'workflow_id'=>1,'content_type'=>'gallery','content_id'=>'gallery-A','notes'=>'','original_submitter'=>3)),'workflow_content_status'=>array(),'galleries'=>array(array('name'=>'gallery-A','validated'=>0)));$GLOBALS['FORUM_DRIVER']=new ForumFixture();$GLOBALS['post']=array('workflow_id'=>1,'content_id'=>'20','workflow_notes'=>'Fixture notes','approval_10'=>1,'send_author'=>0,'return_url'=>'/fixture');$GLOBALS['content_info']=array('table'=>'galleries','id_field'=>'name','id_field_numeric'=>false);$GLOBALS['effects']=array();$GLOBALS['access']=true;$GLOBALS['installed']=true;$GLOBALS['permitted']=false;$_POST=array();}
 reset_fixture();
 tc('actual class declarations and metadata',function()use($root){$r=new Hook_addon_registry_workflows();ck(count($r->get_file_list())===18,'18 payloads');foreach($r->get_file_list()as$p){ck(is_file($root.'/'.$p),'payload exists');}ck($r->get_dependencies()['requires']===array('unvalidated','galleries'),'dependencies');ck((new Module_admin_workflow()) instanceof Standard_crud_module,'real CRUD parent');ck((new Hook_notification_workflow_step()) instanceof Hook_Notification,'real notification parent');ck(isset((new Hook_notification_workflow_step())->list_handled_codes()['workflow_step']),'notification code');});
 tc('schema effects captured',function(){reset_fixture();$GLOBALS['SITE_DB']->tables=[];$m=new Module_admin_workflow();$m->install();$m->uninstall();ck(count($GLOBALS['SITE_DB']->effects)===14,'seven creates/seven drops captured, no DB execution');});
@@ -329,6 +329,42 @@ foreach (['images','videos'] as $table) {
         ck($module->run_start('recover')->name==='redirect','admin route');
         ck(workflow_pending(20)===null && count($db->tables['workflow_recovery'])===1,'archive once');
         ck(workflow_status_snapshot(20)[10]===[0,2] && !$GLOBALS['effects'] && !writes_to($table),'fresh review needed without publication');
+        $GLOBALS['actor']=2;
+    });
+}
+tc('stale writer after uninstall',function(){
+    reset_fixture();
+    unset($GLOBALS['SITE_DB']->tables['modules']);
+    try {workflow_locked(function(){ck(false,'writer after uninstall');});ck(false,'no refusal');}
+    catch(FixtureStop $e){ck($e->getMessage()==='WARN MISSING_RESOURCE','registration checked');}
+});
+foreach(['gallery','image','video'] as $type){
+    tc('delete and restore '.$type,function()use($type){
+        if ($type==='gallery') {reset_fixture();$GLOBALS['permitted']=true;} else {media_fixture($type);}
+        $db=$GLOBALS['SITE_DB'];
+        $table=$type==='gallery'?'galleries':$type.'s';
+        $id=$db->tables['workflow_content'][0]['content_id'];
+        revision_fixture();
+        $db->interrupt='workflow_content_status';
+        try {workflow_update_handler();ck(false,'missing interruption');}
+        catch(FixtureStop $e){ck($e->getMessage()==='interrupted','interrupted');}
+        $db->interrupt=null;
+        $raw=workflow_pending(20);
+        $GLOBALS['actor']=9;
+        $saved=$db->tables[$table];
+        $db->tables[$table]=[];
+        $revision=workflow_recovery_preview(20)[0];
+        $db->tables[$table]=$saved;
+        try {workflow_abandon(20,$revision);ck(false,'restored item');}
+        catch(FixtureStop $e){ck(workflow_pending(20)===$raw && $e->getMessage()==='WARN WORKFLOW_CONFLICT','restore invalidates confirmation');}
+        $db->tables[$table]=[];
+        $db->interrupt='workflow_recovery';
+        try {remove_content_from_workflows($type,$id);ck(false,'archive write missing');}
+        catch(FixtureStop $e){ck($e->getMessage()==='interrupted','archive interrupted');}
+        $db->interrupt=null;
+        workflow_abandon(20,workflow_recovery_preview(20)[0]);
+        ck(count($db->tables['workflow_recovery'])===1 && json_decode($db->tables['workflow_recovery'][0]['wr_plan'],true)['pending']===$raw,'original decision preserved once');
+        ck(!workflow_pending(20) && !$db->tables['workflow_content'] && !$db->tables['workflow_content_status'] && !$GLOBALS['effects'],'detached without notification');
         $GLOBALS['actor']=2;
     });
 }
