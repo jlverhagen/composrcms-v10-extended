@@ -2,6 +2,11 @@
 namespace W15YouTube;
 use DateTime;use DateInterval;use Exception;
 if(PHP_SAPI!=='cli'){exit(2);}
+// Keep the captured stream harness for the historical source supplied by Hub.
+if (!isset($argv[3])) {
+    require __DIR__ . '/youtube-channel-cron.php';
+    exit;
+}
 $root=$argv[1];$source_root=$argv[3]??$root;$vectors_path=$argv[2];$checks=0;$cases=0;$failures=array();$vectors=array();
 error_reporting(E_ALL);date_default_timezone_set('UTC');set_error_handler(function($n,$s,$f,$l){if(error_reporting()&$n){throw new \ErrorException($s,0,$n,$f,$l);}return false;});
 function ck($v,$s){++$GLOBALS['checks'];if(!$v){throw new \RuntimeException($s);}}
