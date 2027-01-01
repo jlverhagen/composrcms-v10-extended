@@ -9,6 +9,7 @@ require $root . '/sources_custom/locations/us.php';
 require $root . '/sources_custom/cpf_install.php';
 require $root . '/sources/cns_forum_driver_helper_install.php';
 
+function get_charset() { return 'UTF-8'; }
 function require_lang($name) {}
 function require_code($name) {}
 function cns_require_all_forum_stuff() {}
