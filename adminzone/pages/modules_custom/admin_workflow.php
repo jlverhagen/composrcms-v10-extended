@@ -38,7 +38,8 @@ class Module_admin_workflow extends Standard_crud_module
         $info['organisation'] = 'ocProducts';
         $info['hacked_by'] = 'Patrick Schmalstig';
         $info['hack_version'] = 1;
-        $info['version'] = 1;
+        $info['version'] = 2;
+        $info['update_require_upgrade'] = true;
         $info['locked'] = false;
         return $info;
     }
@@ -48,7 +49,14 @@ class Module_admin_workflow extends Standard_crud_module
      */
     public function uninstall()
     {
-        // Remove database tables
+        // Reinstallation must not discard approvals or an interrupted operation.
+        foreach (array('workflows', 'workflow_approval_points', 'workflow_permissions', 'workflow_content', 'workflow_content_status', 'workflow_pending') as $table) {
+            if ($GLOBALS['SITE_DB']->table_exists($table) && $GLOBALS['SITE_DB']->query_select($table, array('*'), null, '', 1)) {
+                require_lang('workflows');
+                warn_exit(do_lang_tempcode('WORKFLOW_DEFINITION_IN_USE'));
+            }
+        }
+        $GLOBALS['SITE_DB']->drop_table_if_exists('workflow_pending');
         $GLOBALS['SITE_DB']->drop_table_if_exists('workflows');
         $GLOBALS['SITE_DB']->drop_table_if_exists('workflow_permissions');
         $GLOBALS['SITE_DB']->drop_table_if_exists('workflow_approval_points');
@@ -64,7 +72,15 @@ class Module_admin_workflow extends Standard_crud_module
      */
     public function install($upgrade_from = null, $upgrade_from_hack = null)
     {
-        // Create required database structures
+        if (!$GLOBALS['SITE_DB']->table_exists('workflow_pending')) {
+            $GLOBALS['SITE_DB']->create_table('workflow_pending', array(
+                'wp_content' => '*AUTO_LINK',
+                'wp_plan' => 'LONG_TEXT',
+            ));
+        }
+        if ($upgrade_from !== null) {
+            return;
+        }
 
         require_lang('workflows');
 
@@ -249,6 +265,9 @@ class Module_admin_workflow extends Standard_crud_module
         // These will hold our form elements, visible & hidden
         $fields = new Tempcode();
         $hidden = new Tempcode();
+        if ($id !== null) {
+            $hidden->attach(form_input_hidden('workflow_revision', workflow_definition_revision(intval($id))));
+        }
 
         // Grab all of the data we can about this workflow
         // Make some assumptions first
@@ -395,6 +414,7 @@ class Module_admin_workflow extends Standard_crud_module
         $hidden->attach(form_input_hidden('redefined', '1'));
         if (!is_null($workflow_id)) {
             $hidden->attach(form_input_hidden('id', strval($workflow_id)));
+            $hidden->attach(form_input_hidden('workflow_revision', post_param_string('workflow_revision', '')));
         }
 
         // We need a list of groups so that the user can choose those to give permission to
@@ -504,6 +524,14 @@ class Module_admin_workflow extends Standard_crud_module
      */
     public function read_in_data($insert_if_needed = false, $expected_id = null)
     {
+        require_code('workflows');
+        return workflow_locked(function () use ($insert_if_needed, $expected_id) {
+            return $this->save_locked($insert_if_needed, $expected_id);
+        });
+    }
+
+    private function save_locked($insert_if_needed, $expected_id)
+    {
         $name = post_param_string('name');
         $is_default = (post_param_integer('is_default', 0) == 1);
 
@@ -512,6 +540,9 @@ class Module_admin_workflow extends Standard_crud_module
         if (($expected_id !== null && $workflow_id !== $expected_id) || $insert_if_needed !== ($workflow_id === null) || ($workflow_id !== null &&
             $db->query_select_value_if_there('workflows', 'id', array('id' => $workflow_id)) === null)) {
             warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
+        if ($workflow_id !== null) {
+            $this->check_revision($workflow_id);
         }
         $point_names = $this->get_points_in_edited_workflow();
         $all_points = ($workflow_id === null) ? array() : get_all_approval_points($workflow_id);
@@ -693,6 +724,20 @@ class Module_admin_workflow extends Standard_crud_module
      */
     public function delete_actualisation($id)
     {
-        delete_workflow(intval($id));
+        require_code('workflows');
+        workflow_locked(function () use ($id) {
+            $this->check_revision(intval($id));
+            delete_workflow(intval($id));
+        });
+    }
+
+    private function check_revision($id)
+    {
+        if (post_param_string('workflow_revision', '') !== workflow_definition_revision($id)) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        if ($GLOBALS['SITE_DB']->query_select('workflow_pending', array('wp_content'), null, '', 1)) {
+            warn_exit(do_lang_tempcode('WORKFLOW_RESUME_HELP'));
+        }
     }
 }

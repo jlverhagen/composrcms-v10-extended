@@ -30,15 +30,15 @@ class ForumFixture{function get_usergroup_list(...$args){return array(5=>'Editor
 class ContentFixture{function info(){return $GLOBALS['content_info'];}}function get_content_object($type){return new ContentFixture();}
 class DatabaseFixture{
  public $tables=array();public $installed=true;public $effects=array();
- function table_exists($t){return $this->installed;}
+ function table_exists($t){return $this->installed && isset($this->tables[$t]);}
  function get_table_prefix(){return 'fixture_';}
  function query_select($t,$cols,$where=null,$extra='',$max=null,$start=0){$rows=$this->tables[$t]??array();$rows=array_values(array_filter($rows,function($row)use($where){foreach($where??array()as$k=>$v){if(($row[$k]??null)!=$v){return false;}}return true;}));if(strpos($extra,'ORDER BY the_position')!==false){usort($rows,function($a,$b){return $a['the_position']<=>$b['the_position'];});}return array_slice($rows,$start,$max);}
  function query_select_value($t,$col,$where=null,...$rest){$rows=$this->query_select($t,array($col),$where);if($col==='COUNT(*)'){return count($rows);}if($col==='MAX(the_position)'){return $rows?max(array_column($rows,'the_position')):null;}return $rows?($rows[0][$col]??null):null;}
  function query_select_value_if_there(...$a){return $this->query_select_value(...$a);}
- function query_insert(...$a){$this->effects[]=array('insert',$a);return 42;}
- function query_update(...$a){$this->effects[]=array('update',$a);}
- function query_delete(...$a){$this->effects[]=array('delete',$a);}
- function query(...$a){$this->effects[]=array('query',$a);return array();}
+ function query_insert(...$a){$this->tables[$a[0]][]=$a[1]+['id'=>42];$this->effects[]=array('insert',$a);return 42;}
+ function query_update(...$a){foreach($this->tables[$a[0]] as $n=>$r)if(!array_diff_assoc($a[2],$r))$this->tables[$a[0]][$n]=$a[1]+$r;$this->effects[]=array('update',$a);}
+ function query_delete(...$a){if(isset($this->tables[$a[0]]))$this->tables[$a[0]]=array_filter($this->tables[$a[0]],fn($r)=>array_diff_assoc($a[1],$r));$this->effects[]=array('delete',$a);}
+ function query(...$a){if(str_contains($a[0],'GET_LOCK'))return [['acquired'=>1]];if(str_contains($a[0],'RELEASE_LOCK'))return [];throw new \RuntimeException('unexpected query');}
  function create_table(...$a){$this->effects[]=array('create',$a);}function drop_table_if_exists(...$a){$this->effects[]=array('drop',$a);}
 }
 foreach(array('I_UNDERSTAND_SQL_INJECTION'=>1,'I_UNDERSTAND_XSS'=>2,'I_UNDERSTAND_PATH_INJECTION'=>4)as$k=>$v){define(__NAMESPACE__.'\\'.$k,$v);}
@@ -46,10 +46,10 @@ source($root.'/sources_custom/workflows.php');source($root.'/sources_custom/work
 core_class($root.'/sources/notifications.php','Hook_Notification');source($root.'/sources_custom/hooks/systems/notifications/workflow_step.php');
 source($root.'/sources/crud_module.php');source($root.'/adminzone/pages/modules_custom/admin_workflow.php');source($root.'/adminzone/pages/modules_custom/admin_unvalidated.php');
 source($root.'/sources_custom/hooks/modules/admin_unvalidated/images.php');source($root.'/sources_custom/hooks/modules/admin_unvalidated/videos.php');
-function reset_fixture(){$GLOBALS['guest']=false;$GLOBALS['SITE_DB']=new DatabaseFixture();$GLOBALS['SITE_DB']->tables=array('workflows'=>array(array('id'=>1,'workflow_name'=>101,'is_default'=>1)),'workflow_approval_points'=>array(array('id'=>10,'workflow_id'=>1,'workflow_approval_name'=>201,'the_position'=>1)),'workflow_permissions'=>array(array('workflow_approval_point_id'=>10,'usergroup'=>5)),'workflow_content'=>array(array('id'=>20,'workflow_id'=>1,'content_type'=>'gallery','content_id'=>'gallery-A','original_submitter'=>3)),'workflow_content_status'=>array(),'galleries'=>array(array('name'=>'gallery-A','validated'=>0)));$GLOBALS['FORUM_DRIVER']=new ForumFixture();$GLOBALS['post']=array('workflow_id'=>1,'content_id'=>'20','workflow_notes'=>'Fixture notes','approval_10'=>1,'send_author'=>0,'return_url'=>'/fixture');$GLOBALS['content_info']=array('table'=>'galleries','id_field'=>'name','id_field_numeric'=>false);$GLOBALS['effects']=array();$GLOBALS['access']=true;$GLOBALS['installed']=true;$GLOBALS['permitted']=false;$_POST=array();}
+function reset_fixture(){$GLOBALS['guest']=false;$GLOBALS['SITE_DB']=new DatabaseFixture();$GLOBALS['SITE_DB']->tables=array('workflows'=>array(array('id'=>1,'workflow_name'=>101,'is_default'=>1)),'workflow_approval_points'=>array(array('id'=>10,'workflow_id'=>1,'workflow_approval_name'=>201,'the_position'=>1)),'workflow_permissions'=>array(array('workflow_approval_point_id'=>10,'usergroup'=>5)),'workflow_content'=>array(array('id'=>20,'workflow_id'=>1,'content_type'=>'gallery','content_id'=>'gallery-A','notes'=>'','original_submitter'=>3)),'workflow_content_status'=>array(),'galleries'=>array(array('name'=>'gallery-A','validated'=>0)));$GLOBALS['FORUM_DRIVER']=new ForumFixture();$GLOBALS['post']=array('workflow_id'=>1,'content_id'=>'20','workflow_notes'=>'Fixture notes','approval_10'=>1,'send_author'=>0,'return_url'=>'/fixture');$GLOBALS['content_info']=array('table'=>'galleries','id_field'=>'name','id_field_numeric'=>false);$GLOBALS['effects']=array();$GLOBALS['access']=true;$GLOBALS['installed']=true;$GLOBALS['permitted']=false;$_POST=array();}
 reset_fixture();
 tc('actual class declarations and metadata',function()use($root){$r=new Hook_addon_registry_workflows();ck(count($r->get_file_list())===18,'18 payloads');foreach($r->get_file_list()as$p){ck(is_file($root.'/'.$p),'payload exists');}ck($r->get_dependencies()['requires']===array('unvalidated','galleries'),'dependencies');ck((new Module_admin_workflow()) instanceof Standard_crud_module,'real CRUD parent');ck((new Hook_notification_workflow_step()) instanceof Hook_Notification,'real notification parent');ck(isset((new Hook_notification_workflow_step())->list_handled_codes()['workflow_step']),'notification code');});
-tc('schema effects captured',function(){reset_fixture();$m=new Module_admin_workflow();$m->install();$m->uninstall();ck(count($GLOBALS['SITE_DB']->effects)===10,'five creates/five drops captured, no DB execution');});
+tc('schema effects captured',function(){reset_fixture();$GLOBALS['SITE_DB']->tables=[];$m=new Module_admin_workflow();$m->install();$m->uninstall();ck(count($GLOBALS['SITE_DB']->effects)===12,'six creates/six drops captured, no DB execution');});
 foreach(array(false,true)as$allowed){tc('choose permission '.json_encode($allowed),function()use($allowed){reset_fixture();$GLOBALS['access']=$allowed;ck(can_choose_workflow()===$allowed,'page-access service');});}
 foreach(array(0,1,2)as$count){tc('default workflow '.$count,function()use($count){reset_fixture();$GLOBALS['SITE_DB']->tables['workflows']=array();for($i=1;$i<=$count;$i++){$GLOBALS['SITE_DB']->tables['workflows'][]=array('id'=>$i,'workflow_name'=>100+$i,'is_default'=>$i===1?1:0);}ck(count(get_all_workflows())===$count,'native mapping');ck(get_default_workflow()===($count===0?null:1),'default result');});}
 tc('ambiguous defaults',function(){reset_fixture();$GLOBALS['SITE_DB']->tables['workflows'][]=array('id'=>2,'workflow_name'=>102,'is_default'=>1);ck(get_default_workflow()===null,'multiple defaults');});
@@ -69,6 +69,11 @@ function media_fixture($type) {
 }
 function writes_to($table) {
     return array_values(array_filter($GLOBALS['SITE_DB']->effects, function($e)use($table){return $e[1][0]===$table;}));
+}
+function revision_fixture(){
+    $row=$GLOBALS['SITE_DB']->tables['workflow_content'][0];
+    $target=workflow_gallery_target($row['content_type'],$row['content_id']);
+    $GLOBALS['post']['review_revision']=workflow_review_revision($row,$target);
 }
 function expect_refusal() {
     try {
@@ -128,7 +133,7 @@ foreach (array('image','video') as $type) {
                     $GLOBALS['post']['approval_11']=1;
                 }
             }
-            workflow_update_handler();
+            revision_fixture();workflow_update_handler();
             $status=writes_to('workflow_content_status');
             $media=writes_to($type.'s');
             ck(count($status)===($case==='notes'?0:1),'only a permitted change');
@@ -150,7 +155,7 @@ foreach (array('gallery-A','007','0') as $key) {
         $t=&$GLOBALS['SITE_DB']->tables;
         $t['galleries']=array(array('name'=>$key));
         $t['workflow_content'][0]['content_id']=$key;
-        workflow_update_handler();
+        revision_fixture();workflow_update_handler();
         ck(!writes_to('galleries') && count(writes_to('workflow_content_status'))===1,'container decision only');
         $t['workflow_content']=array();
         $GLOBALS['SITE_DB']->effects=array();
@@ -206,6 +211,7 @@ foreach (array('metadata','change','missing','unknown','duplicate','structure','
         if ($case==='unknown') $_POST['groups_0']=[99=>'1'];
         if ($case==='duplicate') $GLOBALS['post']['points'].="\nTranslated 201";
         if ($case==='structure') $GLOBALS['post']['points']='Replacement';
+        $GLOBALS['post']['workflow_revision']=workflow_definition_revision(1);
         $module=new Module_admin_workflow();
         try {
             $module->edit_actualisation($case==='different id'?'2':'1');
