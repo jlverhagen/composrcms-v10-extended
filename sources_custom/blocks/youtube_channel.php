@@ -322,102 +322,26 @@ class Block_youtube_channel
                     $minutes = 0;
                     $seconds = 0;
 
-                    //initialise duration_text (blanks the variable each run through the loop)
-                    $duration_text = '';
-
-                    //get video duration from YouTube API
+                    // Parse elapsed time by unit. Date/time formatting wraps after 24 hours.
                     $video_duration = $video_metadata->items[0]->contentDetails->duration;
-                    try {
-                        $duration_interval = new DateInterval($video_duration);
-                    } catch (Exception $e) {
+                    if (preg_match('/^P(?=\d|T\d)(?:(\d{1,6})D)?(?:T(?=\d)(?:(\d{1,6})H)?(?:(\d{1,6})M)?(?:(\d{1,6})S)?)?$/D', $video_duration, $parts) !== 1) {
                         $channel_error .= 'Error: Invalid duration for video #' . strval($i) . '<br />';
                         $i++;
                         continue;
                     }
-                    $parts = array();
-                    preg_match_all('/(\d+)/', $video_duration, $parts);
-                    if (count($parts[0]) === 0) {
-                        $i++;
-                        continue;
+                    $seconds = intval($parts[4] ?? 0);
+                    $minutes = intval($parts[3] ?? 0) + intdiv($seconds, 60);
+                    $hours = 24 * intval($parts[1] ?? 0) + intval($parts[2] ?? 0) + intdiv($minutes, 60);
+                    $minutes %= 60;
+                    $seconds %= 60;
+                    $duration_numeric = sprintf('%02d:%02d:%02d', $hours, $minutes, $seconds);
+                    $labels = array();
+                    foreach (array('hour' => $hours, 'minute' => $minutes, 'second' => $seconds) as $unit => $amount) {
+                        if (($amount > 0) || (($unit === 'second') && empty($labels))) {
+                            $labels[] = strval($amount) . ' ' . $unit . (($amount === 1) ? '' : 's');
+                        }
                     }
-
-                    // YouTube duration may not include all parts, i.e. may send hours, minutes, and seconds, may send minutes and seconds, or possibly only send seconds.
-                    // We will 0 out the duration parts that aren't sent
-                    if (count($parts[0]) == 1) {
-                        array_unshift($parts[0], '0', '0');
-                    } elseif (count($parts[0]) == 2) {
-                        array_unshift($parts[0], '0');
-                    }
-
-                    // Get seconds
-                    $sec_init = $parts[0][2];
-                    $seconds = ($sec_init) % 60;
-                    $seconds_overflow = floor($sec_init / 60);
-
-                    // Get minutes
-                    $min_init = $parts[0][1] + $seconds_overflow;
-                    $minutes = ($min_init) % 60;
-                    $minutes_overflow = floor(($min_init) / 60);
-
-                    // Get hours
-                    $hours = $parts[0][0] + $minutes_overflow;
-
-                    if ($seconds == 0 || $seconds > 1) {
-                        //if more than one second or 0, use plural - seconds
-                        $seconds_text = strval($seconds) . ' seconds';
-                    } else {
-                        //if only one second, use singular - second
-                        $seconds_text = strval($seconds) . ' second';
-                    }
-
-                    if ($minutes > 1) {
-                        //if more than one minute, use plural - minutes
-                        $minutes_text = strval($minutes) . ' minutes';
-                    } elseif ($minutes == 1) {
-                        //if only one minute, use singular - minute
-                        $minutes_text = strval($minutes) . ' minute';
-                    } else {
-                        //if 0 minutes, we will omit text
-                        $minutes_text = null;
-                    }
-
-                    if ($hours > 1) {
-                        //if more than one hour, use plural - hours
-                        $hours_text = strval($hours) . ' hours';
-                    } elseif ($hours == 1) {
-                        //if only one hour, use singular - hour
-                        $hours_text = strval($hours) . ' hour';
-                    } else {
-                        //if 0 hours, we will omit text
-                        $hours_text = null;
-                    }
-
-                    if (!empty($hours_text)) {
-                        $duration_text = $hours_text;
-                    }
-                    if (!empty($duration_text) && !empty($minutes_text)) {
-                        $duration_text = $duration_text . ', ' . $minutes_text;
-                    } else {
-                        $duration_text = $minutes_text;
-                    }
-                    if (!empty($duration_text) && !empty($seconds_text)) {
-                        $duration_text = $duration_text . ', ' . $seconds_text;
-                    } else {
-                        $duration_text = $seconds_text;
-                    }
-
-                    // Generate hh:mm:ss as-is if hours are less than 24, else add hours manually if greater than 23
-                    if ($hours < 24) {
-                        $numeric = new DateTime('@0');
-                        $numeric->add($duration_interval);
-                        //generate numeric time format hh:mm:ss
-                        $duration_numeric = $numeric->format('H:i:s');
-                    } else {
-                        $numeric = new DateTime('@0');
-                        $numeric->add(new DateInterval('PT' . strval($minutes) . 'M' . strval($seconds) . 'S'));
-                        //generate numeric time format mm:ss
-                        $duration_numeric = sprintf('%02d', $hours) . ':' . $numeric->format('i:s:');
-                    }
+                    $duration_text = implode(', ', $labels);
 
                     //generate embedded video player url
                     $embedvideo = 'https://www.youtube.com/embed/' . $video_id;
@@ -566,24 +490,9 @@ class Block_youtube_channel
  */
 function block_youtube_channel__cache_on($map)
 {
-    return array(array_key_exists('max_videos', $map) ? intval($map['max_videos']) : 25,
-                 array_key_exists('start_video', $map) ? intval($map['start_video']) : 1,
-                 array_key_exists('embed_player', $map) ? intval($map['embed_player']) : 1,
-                 array_key_exists('show_player', $map) ? intval($map['show_player']) : 1,
-                 array_key_exists('style', $map) ? intval($map['style']) : 1,
-                 array_key_exists('nothumbplayer', $map) ? intval($map['nothumbplayer']) : 0,
-                 array_key_exists('thumbnail', $map) ? intval($map['thumbnail']) : 0,
-                 array_key_exists('player_width', $map) ? intval($map['player_width']) : 480,
-                 array_key_exists('player_height', $map) ? intval($map['player_height']) : 270,
-                 array_key_exists('title', $map) ? $map['title'] : '',
-                 array_key_exists('player_align', $map) ? $map['player_align'] : 'center',
-                 array_key_exists('formorelead', $map) ? $map['formorelead'] : '',
-                 array_key_exists('formoretext', $map) ? $map['formoretext'] : '',
-                 array_key_exists('formoreurl', $map) ? $map['formoreurl'] : '',
-                 array_key_exists('name', $map) ? $map['name'] : '',
-                 array_key_exists('template_main', $map) ? $map['template_main'] : '',
-                 array_key_exists('api_key', $map) ? $map['api_key'] : '',
-                 array_key_exists('description_type', $map) ? $map['description_type'] : 'long',
-                 array_key_exists('playlist_id', $map) ? $map['playlist_id'] : ''
-    );
+    // Include every supplied display parameter and the effective credential.
+    // Never return a block or site API key to the cache layer.
+    $map['api_key'] = array_key_exists('api_key', $map) ? $map['api_key'] : get_option('youtube_channel_block_api_key');
+    ksort($map);
+    return array('youtube_channel_v2', hash('sha256', serialize($map)));
 }
