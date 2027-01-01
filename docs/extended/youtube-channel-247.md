@@ -7,7 +7,7 @@ The existing youtube_channel block keeps its name and parameters. Composr cron i
 - Install the corresponding Core installer checks before upgrading the addon. Reconcile any reported local file conflicts manually, retaining backups. A customized template suffix continues to resolve. Review custom templates for external requests and update them to use the stock click controls. The legacy player and thumbnail URL slots are intentionally empty. Custom HTML is not rewritten.
 - Enable the YouTube Data API v3 for a restricted server key and provide cURL in cron. Inline keys also need Sodium. Existing names, username=, id= and playlist_id remain supported. @handle and handle= select a handle. A name takes precedence over playlist_id.
 - The existing interval is in minutes, bounded to 5 through 1440. Each scheduled invocation considers up to three due feeds with a two-minute lease. Refreshes use up to two playlist pages and two batched video requests, plus channel resolution when applicable. Only public videos are shown. Positions count usable videos within these pages. Stale results stop displaying after 24 hours. HTTP 403 and 429 delay that feed for an hour. Cron retires sources unseen for seven days. Registration stops at 100 feeds per site.
-- Stock layouts require a deliberate click for each player and thumbnail by default. The external watch link remains available without JavaScript. Player permission is always respected, including when a legacy embed_allowed setting requested otherwise. Provider descriptions are literal text. No star rating or private dislike count is inferred.
+- Stock layouts require a deliberate click for each player and thumbnail by default. The external watch link remains available without JavaScript. Player permission is always respected, including when a legacy embed_allowed setting requested otherwise. Provider descriptions are escaped text with web addresses linked in the stock layout. No star rating or private dislike count is inferred.
 - The youtube_feeds table is derived data. Removing the block drops it. The addon registry no longer deletes the legacy channel_update_time option.
 
 ## Private checks
@@ -36,16 +36,33 @@ On the closed disposable installation, the signed-in review page registered user
 
 Cron checks public videos by ID, preserving playlist order. A live broadcast without an end time displays as “Live now” even without a duration. Upcoming broadcasts and zero-duration offline entries are skipped. A processed recording with a positive duration can share a title with a former broadcast. Filtering happens before start_video and max_videos, including for older snapshots. Status reflects the last successful refresh. Failed or overdue snapshots hide live entries while ordinary recordings follow the existing stale-data policy.
 
-Example for the stock template with five thumbnails and two optional players
+Example with 15 videos, five per page and click-to-load players
 
 ```text
-[block name="username=holleywoodstudio" max_videos="5" show_player="2" thumbnail_layout="left" thumbnail_load="auto" player_load="click"]youtube_channel[/block]
+[block name="username=holleywoodstudio" max_videos="15" max_videos_per_page="5" thumbnail_size="medium" thumbnail_layout="left" thumbnail_load="auto" player_load="click"]youtube_channel[/block]
 ```
 
-- `player_load` accepts `click` (default) or `auto`. Auto embeds without autoplay. Use `show_player="0"` to omit players.
+- Explicit `player_load="click"` or `player_load="auto"` applies to every embeddable video on the current page. Auto embeds without autoplay. An explicit `show_player="0"` still disables players. Omitting player_load preserves the original show_player count (default 1) across the whole range and uses click controls.
+- `start_video` (default 1) and `max_videos` (default 25) each accept 1 to 50. Positions count eligible entries in cached playlist order. `max_videos_per_page` defaults to the full range. The page links use the existing snapshot and preserve other blocks' positions. Use distinct `pagination_id` values if two blocks share the same source, range and page size.
+- `thumbnail_size` overrides the older numeric thumbnail option. Use small (120x90), medium (320x180), large (480x360), standard (640x480) or max (1280x720). Availability depends on the video. Display width is limited by the layout.
+- Stock descriptions turn HTTP and HTTPS addresses and bare domains into links. Bare domains use HTTPS. Custom templates can use {DESCRIPTION_HTML} for the selected formatted description or keep the raw DESCRIPTION and DESCRIPTION_SHORT fields with their existing escaping.
 - `thumbnail_load` independently accepts `click` (default) or `auto`. Either auto option contacts YouTube before user interaction. Use click for both when consent is required.
 - `thumbnail_layout` accepts `default` (player area), `above` (before the description) or `left` (two columns with a 1px divider). Explicit placement enables thumbnails on player rows unless `nothumbplayer="0"` is supplied. Style 3 still omits the description. The existing thumbnail number selects image size or frame.
 
 ### Private acceptance of 0621b4d7
 
 PHP 8.2 through 8.5 passed the Hub package checks. The closed MyISAM fixture retained the configured credential and previous 22-entry snapshot after installation. The old cache immediately skipped the offline entry and filled the five requested slots. A fresh request returned 22 records and retained 21, excluding yorPO1GesyU while keeping cOI6iFBxi2g (02:34:43). Signed-in Chrome rendered the left divider with an automatically loaded player and the above layout with a working player button. The final five-item preview showed five images and no initial iframe. Active broadcasts and failed refreshes were tested with synthetic responses.
+
+### Separate ranges on one page
+
+```text
+[block name="username=holleywoodstudio" start_video="1" max_videos="10" max_videos_per_page="10" player_load="click"]youtube_channel[/block]
+
+[block name="username=holleywoodstudio" start_video="11" max_videos="10" max_videos_per_page="10" player_load="click"]youtube_channel[/block]
+```
+
+The signed-in private preview showed 20 distinct IDs for these ranges. With five per page on each block, advancing one preserved the other block's position. A separate 15-item test showed five buttons on each of three pages and working previous and next links. Three eligible videos loaded three privacy-enhanced iframes in auto mode without autoplay. Medium and large images were 320 and 480 pixels wide at source. Provider embedding restrictions still take priority.
+
+The description formatter recognizes common web addresses without contacting destinations. Bare domain recognition is heuristic. Common filename extensions in credits (including Water.wav) remain literal. The synthetic cases cover escaped markup, email addresses, parentheses, query strings, filenames and shortened links.
+
+The PHP 8.2–8.5 package runs passed for b2a83116. The installed payload matched this revision. In Chrome, HolleywoodStudio.com and incompetech.com linked to HTTPS destinations, the Creative Commons license path kept its original HTTP scheme and Water.wav remained visible without a link.
