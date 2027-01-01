@@ -20,41 +20,40 @@ class Hook_upon_query_banner_click_points
 {
     public function run_post($ob, $query, $max, $start, $fail_ok, $get_insert_id, $ret)
     {
-        if ($query[0] == 'S') {
-            return;
-        }
+        // Legacy hook path retained for upgrades. SQL text cannot identify a qualifying click.
+    }
 
-        if (get_mass_import_mode()) {
-            return;
-        }
-
-        if (strpos($query, 'INTO ' . get_table_prefix() . 'banner_clicks') !== false) {
+    public function click_member()
+    {
+        if (!empty($GLOBALS['FORCE_INVISIBLE_GUEST'])) {
             load_user_stuff();
             if (method_exists($GLOBALS['FORUM_DRIVER'], 'forum_layer_initialise')) {
                 $GLOBALS['FORUM_DRIVER']->forum_layer_initialise();
             }
-            global $FORCE_INVISIBLE_GUEST, $MEMBER_CACHED;
-            $FORCE_INVISIBLE_GUEST = false;
-            $MEMBER_CACHED = null;
+            $GLOBALS['FORCE_INVISIBLE_GUEST'] = false;
+            $GLOBALS['MEMBER_CACHED'] = null;
+        }
+        return get_member();
+    }
 
-            if (!is_guest()) {
-                require_code('comcode');
-                require_code('permissions');
+    public function reward($banner, $member)
+    {
+        if (is_guest($member) || get_mass_import_mode() || !addon_installed('points')
+            || $banner['name'] === '' || empty($banner['img_url']) || empty($banner['site_url'])
+            || !empty($banner['b_direct_code']) || preg_match('/\.swf(?:[?#]|$)/i', $banner['img_url'])
+            || (addon_installed('unvalidated') && empty($banner['validated']))
+            || ($banner['the_type'] == BANNER_CAMPAIGN && ($banner['campaign_remaining'] <= 0
+                || ($banner['expiry_date'] !== null && $banner['expiry_date'] <= time())))) {
+            return;
+        }
 
-                $member_id = get_member();
-
-                $dest = get_param_string('dest', '');
-
-                $cnt = $GLOBALS['SITE_DB']->query_select_value('banner_clicks', 'COUNT(*)', array(
-                    'c_member_id' => $member_id,
-                    'c_banner_id' => $dest,
-                ));
-                if ($cnt == 0) {
-                    require_code('points');
-                    require_code('points2');
-                    system_gift_transfer('Clicking a banner', 1, $member_id);
-                }
-            }
+        require_code('comcode');
+        require_code('permissions');
+        require_code('points2');
+        if (function_exists('points_award_once')) {
+            points_award_locked($member, static function () use ($banner, $member) {
+                return points_award_once('banner_rewards', $member, $banner['name'], 1, 'Clicking a banner');
+            });
         }
     }
 }
