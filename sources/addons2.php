@@ -914,7 +914,7 @@ function youtube_channel_file_conflict()
 {
     return addon_stock_file_conflict('youtube_channel_integration_block', array(
         'lang_custom/EN/youtube_channel.ini' => array('14334bbbe43f80bdf96ea2646199848daf3bd02668b138136f4eccd8018008d5', '1e26ce0e23ec42db77621c36ab4753e835870ab99374ee7ac82910f8f4218ac4'),
-        'sources_custom/blocks/youtube_channel.php' => array('92d472eb620afc6a3e872b141002a745869b2ba72e3d8bae387fed64b102850c', 'aba06e00dac03b8e7e032e2b567afffcc1226e62bc788c5fa9f685ccc4a03734'),
+        'sources_custom/blocks/youtube_channel.php' => array('9f9e833f1be472bc9c1e180072881905b41429913a106c935713000e76ba1084', '92d472eb620afc6a3e872b141002a745869b2ba72e3d8bae387fed64b102850c', 'aba06e00dac03b8e7e032e2b567afffcc1226e62bc788c5fa9f685ccc4a03734'),
         'sources_custom/hooks/systems/addon_registry/youtube_channel_integration_block.php' => array('d4963ab1e339eadf839eb1287ea0b352e0b47e58a09fef30c68c60bdf3bf51dd', '6b1ddeeb211bb8279785839bd09f655621947428514454cde5d6215dec6e793e'),
         'sources_custom/hooks/systems/config/youtube_channel_block_api_key.php' => array('0b34a91424455a66302b832a238f753a5141600038046460cfa90fcd86cf5efc'),
         'sources_custom/hooks/systems/config/youtube_channel_block_update_time.php' => array('b5f0dfa697bd9dcc1c96948c3085202fc39595a46df16a4f99aa501fdd799c1c'),

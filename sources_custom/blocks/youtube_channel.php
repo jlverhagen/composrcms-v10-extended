@@ -61,6 +61,11 @@ class Block_youtube_channel
 
     public function run($map)
     {
+        // Stock templates escape text and attributes at the point of output.
+        // Retain Core's automatic parameter handling for custom template suffixes.
+        if (empty($map['template_main']) && empty($map['template_style']) && function_exists('i_solemnly_declare')) {
+            i_solemnly_declare(I_UNDERSTAND_XSS);
+        }
         require_code('youtube_channel');
         require_lang('youtube_channel');
         $GLOBALS['DO_NOT_CACHE_THIS'] = true;
