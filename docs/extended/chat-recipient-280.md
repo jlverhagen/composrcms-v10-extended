@@ -53,6 +53,14 @@ Tested [9ab6966](https://github.com/jlverhagen/composrcms-v10-extended/commit/9a
 - All 16 races had exactly one successful writer. Six deletes left the row absent and six edits of those deleted rows returned missing resource. Ten edit wins retained the original binding, rejected stale deletes without changes and accepted a fresh same-target edit. Both engines also rejected a changed target with a valid revision, a missing revision and another row's revision. The initial text and binding survived these controls.
 - Repeated the 64 isolated recipient checks and existing Shoutr isolated probe on each PHP version without failures. Reviewed the SMF driver's memberName and ID_MEMBER mapping and the existing room cleanup paths. No Hub changes needed.
 
+## Closure review
+
+Final runtime [626d6c1](https://github.com/jlverhagen/composrcms-v10-extended/commit/626d6c1c4ef11272468cb5b4b0a1f031112a118d) changes SMF recipient resolution only. The SMF driver displays realName and looks up memberName. Enter the exact account name. Display-only matches and account names that also match another member's display name are rejected. A later display-name change does not move an existing binding. SMF guest ID 0 and member ID 1 are distinct.
+
+- The expanded CLI probe passed 71 checks per PHP version, 284 total. This supersedes the earlier isolated count. The CNS reader, storage, moderation and browser paths are unchanged from the preceding acceptance runs.
+- The first standalone fixture lacked a driver connection and the temporary-table setup failed. Retried using two separately prefixed six-row synthetic tables on the socket-only disposable database. Verified MyISAM and InnoDB engine selection. Used the Core SMF driver's guest, login and display-name methods and the Core database adapter against these rows. All eight engine/runtime combinations passed, including case mismatch, display-only, shared display/login, duplicate login and valid member 1 controls. No SMF installation or external directory was used.
+- Recommend closure after integration verification for the recipient identity and historical-message policy in #280. Review downstream custom readers and forms before rollout. Keep the existing history pagination. The Shoutr block delegates storage and rendering to Core.
+
 ## Remaining limits
 
 No installed SMF directory, multilingual restore, non-MySQL lock test, browser moderation POST, FPM or JavaScript polling cycle, process interruption, or end-to-end bot and IM delivery was exercised in this follow-up. SMF coverage uses synthetic directory rows. Treat a directory swap, provider migration or member ID reassignment as a separate history review before reopening chat.
