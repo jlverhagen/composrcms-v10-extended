@@ -79,6 +79,9 @@ function upgrade_addon_soft($addon)
 
     $disk_version = float_to_raw_string($ob->get_version(), 2, true);
 
+    if ($addon === 'composer') {
+        $GLOBALS['SITE_DB']->query_delete('addons_files', array('addon_name' => $addon, 'filename' => 'composer.json'));
+    }
     $ret = 0;
     if (floatval($upgrade_from) < floatval($disk_version)) {
         if (method_exists($ob, 'install')) {
@@ -112,6 +115,10 @@ function reinstall_addon_soft($addon, $ini_info = null)
     // may have left unchecked. Only claim the selected archive payload.
     if (isset($ini_info['files']) && is_array($ini_info['files'])) {
         $addon_info['files'] = array_values(array_unique($ini_info['files']));
+    }
+
+    if ($addon === 'composer') {
+        $addon_info['files'] = array_values(array_intersect($addon_info['files'], array_keys(composer_bridge_hooks())));
     }
 
     // Apply the archive compatibility rules.
@@ -573,6 +580,9 @@ function create_addon($file, $files, $addon, $incompatibilities, $dependencies, 
         $file_base = get_file_base();
     }
 
+    if ($addon === 'composer') {
+        $files = array_intersect($files, array_keys(composer_bridge_hooks()));
+    }
     $max_mtime = 0;
 
     foreach ($files as $val) {
@@ -910,6 +920,25 @@ function world_regions_file_conflict()
 }
 
 // Keep locally modified blocks, templates, assets and credential hooks intact.
+// Both historic and current bridge hooks. A legacy manifest is never ours,
+// even when the old registry and the ownership table both say otherwise.
+function composer_bridge_hooks()
+{
+    return array(
+        'sources_custom/hooks/systems/addon_registry/composer.php' => array('7c6cd35601b370b36728f2a372e84673af12dda2c4e72146445fc86378a2f06b', '6b199224a4549f33b9046a27435a0731c11af012706f00990a6fb070894d391d'),
+        'sources_custom/hooks/systems/startup/composer.php' => array('778231ce10900b354f2a9ea3b905c2f5ef66f5d04f26c57270a484cb81fb2ab9', 'b06cb737064594964b30425c2a818accfd0b0984174f2abab90dfa0db4a2911d'),
+    );
+}
+
+function composer_bridge_conflict()
+{
+    // Removal uses the core base but extraction uses the custom base.
+    if (get_file_base() !== get_custom_file_base()) {
+        return 'sources_custom';
+    }
+    return addon_stock_file_conflict('composer', composer_bridge_hooks());
+}
+
 function youtube_channel_file_conflict()
 {
     return addon_stock_file_conflict('youtube_channel_integration_block', array(
@@ -1039,6 +1068,17 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
 
     $managed = addon_reserved_name($addon);
     $directory = tar_get_directory($tar);
+    if ($addon === 'composer') {
+        // Limit both extraction and registration, including the paired Admin Zone passes.
+        $hooks = array_keys(composer_bridge_hooks());
+        $files = array_values(array_intersect($hooks, $files ?? $hooks, array_column($directory, 'path')));
+        $conflict = $do_files ? composer_bridge_conflict() : null;
+        if (empty($files) || ($conflict !== null)) {
+            tar_close($tar);
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('COMPOSER_FILE_CONFLICT', escape_html($conflict ?? 'composer.json')));
+        }
+    }
     if (!$managed) {
         foreach ($directory as $entry) {
             $path = strtolower(str_replace('\\', '/', $entry['path']));
@@ -1128,7 +1168,7 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     $paired = false;
     // A cached registry hit can outlive removal of the child preview files.
     // Use actual registration so a fresh install records template ownership.
-    $was_already_installed = in_array($addon, array('wordpress_style_page_children', 'world_regions', 'youtube_channel_integration_block'), true)
+    $was_already_installed = in_array($addon, array('wordpress_style_page_children', 'world_regions', 'youtube_channel_integration_block', 'composer'), true)
         ? ($GLOBALS['SITE_DB']->query_select_value_if_there('addons', 'addon_name', array('addon_name' => $addon)) !== null)
         : addon_installed($addon, true);
     if (!$managed) {
@@ -1377,6 +1417,9 @@ function addon_info_for_removal($addon, $dependencies = false)
         }
     }
 
+    if ($addon === 'composer') {
+        $info['files'] = array_values(array_intersect($info['files'], array_keys(composer_bridge_hooks())));
+    }
     return $info;
 }
 
@@ -1410,6 +1453,13 @@ function _uninstall_addon_implementation($addon, $clear_caches = true)
         if ($conflict !== null) {
             require_lang('addons');
             warn_exit(do_lang_tempcode('SIMPLIFIED_EMAILS_FILE_CONFLICT', escape_html($conflict)));
+        }
+    }
+    if ($addon === 'composer') {
+        $conflict = composer_bridge_conflict();
+        if ($conflict !== null) {
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('COMPOSER_FILE_CONFLICT', escape_html($conflict)));
         }
     }
     if ($addon === 'youtube_channel_integration_block') {
@@ -1614,6 +1664,11 @@ function inform_about_addon_install($file, $also_uninstalling = null, $also_inst
     $files = new Tempcode();
     $files_warnings = new Tempcode();
 
+    if ($addon === 'composer') {
+        $directory = array_values(array_filter($directory, static function ($entry) {
+            return isset(composer_bridge_hooks()[$entry['path']]);
+        }));
+    }
     sort_maps_by($directory, 'path');
 
     foreach ($directory as $i => $entry) {
