@@ -84,7 +84,11 @@ class Hook_rss_chat
                 $just_message_row = db_map_restrict($row, array('id', 'the_message'));
 
                 $_title = get_translated_tempcode('chat_messages', $just_message_row, 'the_message');
-                $news_title = xmlentities($_title->evaluate());
+                $title_text = $_title->evaluate();
+                if (isset($row['c_recipients']) || chat_has_private_code($title_text)) {
+                    continue; // Feed entries may be shared between readers.
+                }
+                $news_title = xmlentities($title_text);
                 $summary = '';
 
                 $news = '';

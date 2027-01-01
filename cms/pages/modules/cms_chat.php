@@ -548,7 +548,17 @@ class Module_cms_chat
             }
 
             $map = array('text_colour' => post_param_string('text_colour'), 'font_name' => post_param_string('fontname'));
-            $map += insert_lang_comcode('the_message', wordfilter_text(post_param_string('message')), 4);
+            // Never turn a legacy name into a recipient or retarget a private segment on edit.
+            $old = $GLOBALS['SITE_DB']->query_select('chat_messages', ['*'], ['id' => $message_id, 'room_id' => $room_id], '', 1);
+            if (empty($old)) {
+                warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+            }
+            $edited = wordfilter_text(post_param_string('message'));
+            $targets = chat_private_targets(get_translated_text($old[0]['the_message']));
+            if ($targets === null || $targets !== chat_private_targets($edited)) {
+                warn_exit(do_lang_tempcode('CHAT_PRIVATE_EDIT_TARGETS'));
+            }
+            $map += insert_lang_comcode('the_message', $edited, 4);
             $GLOBALS['SITE_DB']->query_update('chat_messages', $map, array('id' => $message_id), '', 1);
 
             log_it('EDIT_MESSAGE', strval($message_id), post_param_string('message'));

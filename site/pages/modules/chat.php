@@ -35,7 +35,7 @@ class Module_chat
         $info['organisation'] = 'ocProducts';
         $info['hacked_by'] = null;
         $info['hack_version'] = null;
-        $info['version'] = 12;
+        $info['version'] = 13;
         $info['update_require_upgrade'] = true;
         $info['locked'] = false;
         return $info;
@@ -125,6 +125,7 @@ class Module_chat
                 'member_id' => 'MEMBER',
                 'date_and_time' => 'TIME',
                 'the_message' => 'LONG_TRANS__COMCODE',
+                'c_recipients' => '?LONG_TEXT',
                 'text_colour' => 'SHORT_TEXT',
                 'font_name' => 'SHORT_TEXT'
             ));
@@ -190,6 +191,10 @@ class Module_chat
             add_privilege('SECTION_CHAT', 'moderate_my_private_rooms', true);
             add_privilege('SECTION_CHAT', 'ban_chatters_from_rooms', false);
             // NB: edit_lowrange_content may be overridden for the chat module also, allowing editing messages in rooms
+        }
+
+        if ($upgrade_from !== null && $upgrade_from < 13 && $GLOBALS['SITE_DB']->query_select_value_if_there('db_meta', 'm_name', ['m_table' => 'chat_messages', 'm_name' => 'c_recipients']) === null) {
+            $GLOBALS['SITE_DB']->add_table_field('chat_messages', 'c_recipients', '?LONG_TEXT');
         }
 
         if ((!is_null($upgrade_from)) && ($upgrade_from < 12)) {
