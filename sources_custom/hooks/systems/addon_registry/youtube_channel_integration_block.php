@@ -36,7 +36,7 @@ class Hook_addon_registry_youtube_channel_integration_block
      */
     public function get_version()
     {
-        return cms_version_number();
+        return 10.01;
     }
 
     /**
@@ -136,6 +136,9 @@ class Hook_addon_registry_youtube_channel_integration_block
             'sources_custom/hooks/systems/addon_registry/youtube_channel_integration_block.php',
             'lang_custom/EN/youtube_channel.ini',
             'sources_custom/blocks/youtube_channel.php',
+            'sources_custom/youtube_channel.php',
+            'sources_custom/hooks/systems/cron/youtube_channel.php',
+            'themes/default/javascript_custom/youtube_channel.js',
             'themes/default/images_custom/youtube_channel_integration/star_empty.gif',
             'themes/default/images_custom/youtube_channel_integration/star_full.gif',
             'themes/default/images_custom/youtube_channel_integration/star_half.gif',
@@ -146,18 +149,5 @@ class Hook_addon_registry_youtube_channel_integration_block
             'sources_custom/hooks/systems/config/youtube_channel_block_api_key.php',
             'sources_custom/hooks/systems/config/youtube_channel_block_update_time.php',
         );
-    }
-
-    /**
-     * Install the addon.
-     *
-     * @param  ?integer $upgrade_from What version we're upgrading from (null: new install)
-     */
-    public function install($upgrade_from = null)
-    {
-        //if old config option exists from older version of addon, remove it
-        if (get_option('channel_update_time', true) !== null) {
-            delete_config_option('channel_update_time');
-        }
     }
 }
