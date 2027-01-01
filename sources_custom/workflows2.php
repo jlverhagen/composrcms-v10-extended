@@ -46,74 +46,60 @@ function add_approval_point_to_workflow($bits, $workflow_id, $position = null)
     return $GLOBALS['SITE_DB']->query_insert('workflow_approval_points', $map, true);
 }
 
-/**
- * Deleting a workflow will remove the workflow, leaving the validated/unvalidated system to handle content, ie. content which has passed
- * completely through the workflow will have its validated bit set and will thus remain live. Those not completely through will not have
- * theirs set yet and will thus remain unvalidated and not live.
- * NOTE: Approval points can be reused, so they will stay behind.
- *
- * @param  AUTO_LINK $id The ID of the workflow to delete
- */
-function delete_workflow($id)
+/** Refuse destructive changes while any binding or decision needs preservation. */
+function workflow_definition_in_use($id)
 {
-    // Grab all of the content in this workflow
-    $content = $GLOBALS['SITE_DB']->query_select('workflow_content', array('id', 'content_type', 'content_id'), array('workflow_id' => $id));
-
-    // Now remove those references
-    $GLOBALS['SITE_DB']->query_delete('workflow_content', array('workflow_id' => $id));
-
-    // Then remove their workflow status
-    foreach ($content as $content_item) {
-        $GLOBALS['SITE_DB']->query_delete('workflow_content_status', array('workflow_content_id' => $content_item['id']));
+    $db = $GLOBALS['SITE_DB'];
+    if ($db->query_select('workflow_content', array('id'), array('workflow_id' => $id), '', 1)) {
+        return true;
     }
-
-    // Grab the approval points in this workflow and remove those which aren't used by any other workflows
-    $points = $GLOBALS['SITE_DB']->query_select('workflow_approval_points', array('id', 'workflow_approval_name'), array('workflow_id' => $id));
-    foreach ($points as $p) {
-        delete_lang($p['workflow_approval_name']);
-        $GLOBALS['SITE_DB']->query_delete('workflow_permissions', array('workflow_approval_point_id' => $p['id']));
+    foreach ($db->query_select('workflow_approval_points', array('id'), array('workflow_id' => $id)) as $point) {
+        if ($db->query_select('workflow_content_status', array('workflow_approval_point_id'), array('workflow_approval_point_id' => $point['id']), '', 1)) {
+            return true;
+        }
     }
-
-    // Now remove the workflow from the database and remove its association with approval points
-    delete_lang($GLOBALS['SITE_DB']->query_select_value('workflows', 'workflow_name', array('id' => $id)));
-    $GLOBALS['SITE_DB']->query_delete('workflows', array('id' => $id), '', 1);
-    $GLOBALS['SITE_DB']->query_delete('workflow_approval_points', array('workflow_id' => $id));
+    return false;
 }
 
-/**
- * Deleting an approval point will remove it from any workflow it is a part of. Any content which has been approved for this approval point will be unaffected, while those
- * not-yet-approved will first be approved, then have the approval point removed. This is to prevent any content asking to be approved on a point which doesn't exist.
- *
- * @param  AUTO_LINK $name The workflow approval point ID
- */
+/** Remove only an unused definition. No approval or validation is implied. */
+function delete_workflow($id)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $rows = $db->query_select('workflows', array('workflow_name'), array('id' => $id), '', 1);
+    if (empty($rows)) {
+        return;
+    }
+    if (workflow_definition_in_use($id)) {
+        require_lang('workflows');
+        warn_exit(do_lang_tempcode('WORKFLOW_DEFINITION_IN_USE'));
+    }
+    $points = $db->query_select('workflow_approval_points', array('id', 'workflow_approval_name'), array('workflow_id' => $id));
+    foreach ($points as $point) {
+        $db->query_delete('workflow_permissions', array('workflow_approval_point_id' => $point['id']));
+    }
+    $db->query_delete('workflow_approval_points', array('workflow_id' => $id));
+    $db->query_delete('workflows', array('id' => $id), '', 1);
+    foreach ($points as $point) {
+        delete_lang($point['workflow_approval_name']);
+    }
+    delete_lang($rows[0]['workflow_name']);
+}
+
+/** Point identity is its row ID, never the translated label or content ID. */
 function delete_approval_point($name)
 {
-    // Grab all content awaiting this approval
-    $content = $GLOBALS['SITE_DB']->query_select('workflow_content_status', array('status_code', 'workflow_content_id'), array('workflow_approval_point_id' => $name));
-
-    // Now go through each, approving them if needed
-    foreach ($content as $content_item) {
-        // 0 means unapproved
-        if ($content['status_code'] == 0) {
-            // Set the approval
-            approve_content_for_point($content['workflow_content_id'], $name);
-        }
+    $db = $GLOBALS['SITE_DB'];
+    $rows = $db->query_select('workflow_approval_points', array('workflow_id', 'workflow_approval_name'), array('id' => $name), '', 1);
+    if (empty($rows)) {
+        return;
     }
-    // Now remove these approval points en-mass from the content
-    $GLOBALS['SITE_DB']->query_delete('workflow_content_status', array('workflow_content_id' => $name));
-
-    // We have to be careful about removing approval points from workflows, since a workflow is defined by the approval points it requires.
-    // We must check to see if we're about to throw out any workflows as  result of removing this point. If so then we'd like to remove the workflow sanely and completely.
-    $affected_workflows = $GLOBALS['SITE_DB']->query_select('workflow_approval_points', array('workflow_id'), array('workflow_approval_name' => $name));
-    foreach ($affected_workflows as $workflow) {
-        // If there is only one approval point then it's the one we've been asked to remove. Let's just remove the whole workflow.
-        if (count(get_approval_points_for_workflow($workflow['workflow_id'])) == 1) {
-            delete_workflow($workflow['workflow_id']); // Otherwise we can just remove this one point
-        } else {
-            $GLOBALS['SITE_DB']->query_delete('workflow_approval_points', array('workflow_approval_name' => $name, 'workflow_id' => $workflow['workflow_id']), '', 1);
-        }
+    $workflow = $rows[0]['workflow_id'];
+    if (workflow_definition_in_use($workflow) ||
+        count($db->query_select('workflow_approval_points', array('id'), array('workflow_id' => $workflow), '', 2)) < 2) {
+        require_lang('workflows');
+        warn_exit(do_lang_tempcode('WORKFLOW_POINT_IN_USE'));
     }
-
-    // Now we remove the permissions associated with this approval point
-    $GLOBALS['SITE_DB']->query_delete('workflow_permissions', array('workflow_approval_point_id' => $name));
+    $db->query_delete('workflow_permissions', array('workflow_approval_point_id' => $name));
+    $db->query_delete('workflow_approval_points', array('id' => $name, 'workflow_id' => $workflow), '', 1);
+    delete_lang($rows[0]['workflow_approval_name']);
 }

@@ -491,8 +491,8 @@ class Module_admin_workflow extends Standard_crud_module
      */
     public function may_delete_this($id)
     {
-        // Workflows are optional, so we can always delete them
-        return true;
+        require_code('workflows2');
+        return !workflow_definition_in_use(intval($id));
     }
 
     /**

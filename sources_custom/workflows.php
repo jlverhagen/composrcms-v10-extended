@@ -730,7 +730,7 @@ function workflow_update_handler()
  * @param  ID_TEXT $content_type The content-meta-aware name that applies to this content.
  * @param  ID_TEXT $content_id The ID of this content. Must be a string. Integers will be extracted from the string if needed.
  * @param  ?AUTO_LINK $workflow_id The ID of the desired workflow. (null: system default)
- * @param  boolean $remove_existing Whether to remove any existing workflows from this content beforehand (current permissions must allow this)
+ * @param  boolean $remove_existing Retained for legacy callers. Never discard an existing binding or its history.
  * @return ?AUTO_LINK The content's ID in the workflow_content table. (null: if not added (eg. told to use default when there isn't one))
  */
 function add_content_to_workflow($content_type = '', $content_id = '', $workflow_id = null, $remove_existing = false)
@@ -756,16 +756,15 @@ function add_content_to_workflow($content_type = '', $content_id = '', $workflow
 
     // If we've made it this far then we have been asked to apply a valid workflow to a valid piece of content, so let's go ahead
 
-    // Remove existing associations if we've been asked to
-    if ($remove_existing) {
-        $wf = get_workflow_of_content($content_type, $content_id);
-        if (!is_null($wf)) {
-            $workflow_content_ids = $GLOBALS['SITE_DB']->query_select('workflow_content', array('id'), array('content_type' => $content_type, 'content_id' => $content_id));
-            foreach ($workflow_content_ids as $workflow_content_id) {
-                $GLOBALS['SITE_DB']->query_delete('workflow_content', array('id' => $workflow_content_id['id']));
-                $GLOBALS['SITE_DB']->query_delete('workflow_content_status', array('workflow_content_id' => $workflow_content_id['id']));
-            }
+    // A repeated attachment must never erase decisions, submitter or notes.
+    $existing = $GLOBALS['SITE_DB']->query_select('workflow_content', array('id', 'workflow_id', 'content_id'),
+        array('content_type' => $content_type, 'content_id' => $content_id), '', 2);
+    if (!empty($existing)) {
+        if (count($existing) === 1 && $existing[0]['workflow_id'] == $workflow_id && strval($existing[0]['content_id']) === $content_id) {
+            return $existing[0]['id'];
         }
+        require_lang('workflows');
+        warn_exit(do_lang_tempcode('WORKFLOW_BINDING_CONFLICT'));
     }
 
     // Add to workflow

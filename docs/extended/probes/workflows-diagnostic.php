@@ -5,7 +5,6 @@ $root=$argv[1];$scratch=$argv[2];$mode=$argv[3]??'helpers';$checks=0;$cases=0;$f
 error_reporting(E_ALL);date_default_timezone_set('UTC');set_error_handler(function($n,$s,$f,$l){if(error_reporting()&$n){$GLOBALS['native_errors'][]=array('severity'=>$n,'message'=>$s);return true;}return false;});
 function ck($v,$s){++$GLOBALS['checks'];if(!$v){throw new \RuntimeException($s);}}
 function tc($s,$f){++$GLOBALS['cases'];$GLOBALS['native_errors']=array();try{$f();ck($GLOBALS['native_errors']===array(),'no unexpected native diagnostics');}catch(\Throwable$e){$GLOBALS['failures'][]=array('case'=>$s,'error'=>get_class($e).': '.$e->getMessage());}}
-function defect($s,$f){tc($s,function()use($s,$f){try{$v=$f();}catch(\Throwable$e){$GLOBALS['observed'][]=array('case'=>$s,'diagnostic'=>get_class($e).': '.$e->getMessage(),'native_warnings'=>$GLOBALS['native_errors']);$GLOBALS['native_errors']=array();return;}if($GLOBALS['native_errors']!==array()){$GLOBALS['observed'][]=array('case'=>$s,'diagnostic'=>'native PHP warning/deprecation','native_warnings'=>$GLOBALS['native_errors']);$GLOBALS['native_errors']=array();return;}ck($v===true,'expected legacy behavior reproduced');$GLOBALS['observed'][]=array('case'=>$s,'diagnostic'=>'semantic defect reproduced');});}
 function source($p){$s=file_get_contents($p);eval('namespace '.__NAMESPACE__.';use Exception;'.substr($s,strpos($s,'<?php')+5));}
 
 function core_class($path,$name){$ts=token_get_all(file_get_contents($path));for($i=0;$i<count($ts);$i++){if(!is_array($ts[$i])||$ts[$i][0]!==T_CLASS){continue;}$j=$i+1;while(is_array($ts[$j])&&$ts[$j][0]===T_WHITESPACE){$j++;}if(!is_array($ts[$j])||$ts[$j][1]!==$name){continue;}$c='';$depth=0;$opened=false;for($j=$i;$j<count($ts);$j++){$t=$ts[$j];$c.=is_array($t)?$t[1]:$t;if($t==='{'){$depth++;$opened=true;}if($t==='}'){$depth--;if($opened&&$depth===0){eval('namespace '.__NAMESPACE__.';'.$c);return;}}}}throw new \RuntimeException('missing Core class');}
@@ -159,16 +158,52 @@ foreach (array('gallery-A','007','0') as $key) {
         ck(writes_to('workflow_content')[0][1][1]['content_id']===$key,'exact name');
     });
 }
+foreach (array('attached','orphan status','last point','unused point','unused workflow','absent') as $case) {
+    tc('definition '.$case,function()use($case){
+        reset_fixture();
+        $t=&$GLOBALS['SITE_DB']->tables;
+        if ($case!=='attached') $t['workflow_content']=array();
+        if ($case!=='last point') $t['workflow_approval_points'][]=array('id'=>11,'workflow_id'=>1,'workflow_approval_name'=>202,'the_position'=>2);
+        if ($case==='orphan status') $t['workflow_content_status'][]=array('workflow_content_id'=>90,'workflow_approval_point_id'=>10,'status_code'=>0);
+        if ($case==='attached'||$case==='orphan status') {
+            try { delete_workflow(1); ck(false,'in-use workflow'); }
+            catch (FixtureStop $e) { ck($e->getMessage()==='WARN WORKFLOW_DEFINITION_IN_USE','in-use workflow retained'); }
+        }
+        if ($case==='unused workflow') {
+            delete_workflow(1);
+            ck(count(writes_to('workflows'))===1 && count(writes_to('workflow_permissions'))===2,'unused only');
+        } elseif ($case==='unused point') {
+            delete_approval_point(10);
+            ck(writes_to('workflow_approval_points')[0][1][1]===array('id'=>10,'workflow_id'=>1),'exact point');
+            ck(writes_to('workflow_permissions')[0][1][1]===array('workflow_approval_point_id'=>10),'exact groups');
+            ck(!writes_to('workflows'),'parent retained');
+        } elseif ($case==='absent') {
+            delete_approval_point(404);
+            delete_workflow(404);
+            ck(!$GLOBALS['SITE_DB']->effects && !$GLOBALS['effects'],'absent is a no-op');
+        } else {
+            try { delete_approval_point(10); ck(false,'protected point'); }
+            catch (FixtureStop $e) { ck($e->getMessage()==='WARN WORKFLOW_POINT_IN_USE','point retained'); }
+            ck(!$GLOBALS['SITE_DB']->effects && !$GLOBALS['effects'],'no deletion');
+        }
+        ck(!writes_to('workflow_content_status') && !writes_to('workflow_content'),'no implicit decision');
+    });
+}
+tc('preserve assignments',function(){
+    reset_fixture();
+    ck(add_content_to_workflow('gallery','gallery-A',1,true)===20,'repeat');
+    $GLOBALS['SITE_DB']->tables['workflows'][]=array('id'=>2,'workflow_name'=>102,'is_default'=>0);
+    try { add_content_to_workflow('gallery','gallery-A',2,true); ck(false,'reassignment must preserve history'); }
+    catch (FixtureStop $e) { ck($e->getMessage()==='WARN WORKFLOW_BINDING_CONFLICT','reassignment held'); }
+    ck(!$GLOBALS['SITE_DB']->effects,'original assignment retained');
+});
 tc('noncanonical media keys',function(){
     media_fixture('video');
     foreach (array('07','7x','+7','7.0','0','-7','',str_repeat('9',30)) as $key) {
         ck(workflow_gallery_target('video',$key)===null,'not a media key');
     }
 });
-defect('approval deletion uses collection instead of row',function(){reset_fixture();$GLOBALS['SITE_DB']->tables['workflow_content_status']=array(array('workflow_approval_point_id'=>10,'workflow_content_id'=>20,'status_code'=>0));delete_approval_point(10);return false;});
-defect('approval deletion filters wrong status column',function(){reset_fixture();delete_approval_point(10);return in_array(array('delete',array('workflow_content_status',array('workflow_content_id'=>10))),$GLOBALS['SITE_DB']->effects,true);});
-defect('approval deletion calls undefined helper',function(){reset_fixture();$GLOBALS['SITE_DB']->tables['workflow_approval_points'][0]['workflow_approval_name']=10;delete_approval_point(10);return false;});
 // Transform exact current Core source with real Core override machinery, never execute gallery operations.
 core_function($root.'/sources/global.php','override_str_replace_exactly');source($root.'/sources/override_api.php');
-foreach(array(array('sources_custom/galleries2.php','sources/galleries2.php','init__galleries2'),array('cms/pages/modules_custom/cms_galleries.php','cms/pages/modules/cms_galleries.php','init__cms__pages__modules_custom__cms_galleries'),array('site/pages/modules_custom/galleries.php','site/pages/modules/galleries.php','init__site__pages__modules_custom__galleries'))as$tr){source($root.'/'.$tr[0]);reset_fixture();$original=file_get_contents($root.'/'.$tr[1]);$fn=__NAMESPACE__.'\\'.$tr[2];foreach(array(false,true)as$installed){tc('override '.$tr[2].' '.json_encode($installed),function()use($tr,$original,$fn,$installed,$scratch){reset_fixture();$GLOBALS['SITE_DB']->installed=$installed;try{$out=$fn($original);if(!$installed){ck($out===$original,'uninstalled source unchanged');}else{ck($out!==$original,'installed source transformed');file_put_contents($scratch.'/'.str_replace('/','_',$tr[1]),$out);}$GLOBALS['override_results'][]=array('override'=>$tr[0],'installed'=>$installed,'result'=>'transformed','changed'=>$out!==$original);}catch(FixtureStop$e){ck($installed&&strpos($e->getMessage(),'CORRUPT_OVERRIDE')===0,'native override failure only');$GLOBALS['override_results'][]=array('override'=>$tr[0],'installed'=>$installed,'result'=>'native_override_failure','error'=>$e->getMessage());}});}}
+foreach(array(array('sources_custom/galleries2.php','sources/galleries2.php','init__galleries2'),array('cms/pages/modules_custom/cms_galleries.php','cms/pages/modules/cms_galleries.php','init__cms__pages__modules_custom__cms_galleries'),array('site/pages/modules_custom/galleries.php','site/pages/modules/galleries.php','init__site__pages__modules_custom__galleries'))as$tr){source($root.'/'.$tr[0]);reset_fixture();$original=file_get_contents($root.'/'.$tr[1]);$fn=__NAMESPACE__.'\\'.$tr[2];foreach(array(false,true)as$installed){tc('override '.$tr[2].' '.json_encode($installed),function()use($tr,$original,$fn,$installed,$scratch){reset_fixture();$GLOBALS['SITE_DB']->installed=$installed;try{$out=$fn($original);if(!$installed){ck($out===$original,'uninstalled source unchanged');}else{ck($out!==$original,'installed source transformed');if($tr[2]==='init__galleries2'){ck(substr_count($out,"get_workflow_of_content('gallery', \$cat)")===4,'media inherit category on add and edit');}file_put_contents($scratch.'/'.str_replace('/','_',$tr[1]),$out);}$GLOBALS['override_results'][]=array('override'=>$tr[0],'installed'=>$installed,'result'=>'transformed','changed'=>$out!==$original);}catch(FixtureStop$e){ck($installed&&strpos($e->getMessage(),'CORRUPT_OVERRIDE')===0,'native override failure only');$GLOBALS['override_results'][]=array('override'=>$tr[0],'installed'=>$installed,'result'=>'native_override_failure','error'=>$e->getMessage());}});}}
 echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'harness_failures'=>$failures,'observed_unsupported_behaviors'=>$observed,'override_results'=>$override_results,'captured_missing_status_effects'=>$GLOBALS['observed_effects']??array(),'compatibility_accepted'=>false,'limits'=>'Actual candidate addon helpers/forms/registry/admin and unvalidated declarations, real Core CRUD/notification parents and override API/exact replacement helper against actual Core gallery sources. Native PHP strings/arrays only. All DB/schema/approval/validation/deletion/language/notification/member/form/redirect services captured; no SQL or real users/content/approvals/definition changes. Successful transformed source syntax checked separately, never gallery-executed. No real CMS/bootstrap/override-loader/Tempcode/install/FPM/browser/authorization/security/exploitability/visual/lifecycle acceptance. Diagnostic defects require #243 review; owner excluded pending repair/replacement; no selection addition.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
