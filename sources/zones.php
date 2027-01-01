@@ -1165,6 +1165,12 @@ function do_block($codename, $map = null, $ttl = null)
 
     $map['block'] = $codename;
 
+    // Ignore pre-upgrade block cache entries and explicit quick-cache requests
+    // for child lists. Access and effective page resolution are per destination.
+    if ($codename === 'main_comcode_page_children') {
+        $map['cache'] = '0';
+    }
+
     if (!isset($map['cache'])) {
         $map['cache'] = block_cache_default($codename);
     }

@@ -879,6 +879,30 @@ function simplified_emails_file_conflict()
 }
 
 // Check both install and removal. Never replace an unrelated or locally edited override.
+function wordpress_style_page_children_template_conflict()
+{
+    $path = 'themes/default/templates_custom/BLOCK_MAIN_COMCODE_PAGE_CHILDREN.tpl';
+    $local = get_custom_file_base() . '/' . $path;
+    clearstatcache(true, $local);
+    if (is_link($local)) {
+        return $path;
+    }
+    if (!file_exists($local)) {
+        return null;
+    }
+    $owners = $GLOBALS['SITE_DB']->query_select('addons_files', array('addon_name'), array('filename' => $path), '', 2);
+    $known = array(
+        '5c4dc2dbae864569c79ddf66cc35d268d9fa087924790909c004ba65e658349b',
+        '6833313516899454d801a8e6ee0bd4bb909c317cf1d9a4e6674ab484db63d1e7',
+    );
+    if (count($owners) !== 1 || $owners[0]['addon_name'] !== 'wordpress_style_page_children' ||
+        !is_file($local) || !is_readable($local) || !in_array(@hash_file('sha256', $local), $known, true)) {
+        return $path;
+    }
+    return null;
+}
+
+// Check both install and removal. Never replace an unrelated or locally edited override.
 function thumbnail_editor_template_conflict()
 {
     $path = 'themes/default/templates_custom/MEDIA_IMAGE_WEBSAFE.tpl';
@@ -991,6 +1015,14 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
             warn_exit(do_lang_tempcode('SIMPLIFIED_EMAILS_FILE_CONFLICT', escape_html($conflict)));
         }
     }
+    if (($addon === 'wordpress_style_page_children') && $do_files) {
+        $conflict = wordpress_style_page_children_template_conflict();
+        if ($conflict !== null) {
+            tar_close($tar);
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('CHILD_PREVIEW_FILE_CONFLICT', escape_html($conflict)));
+        }
+    }
     if (($addon === 'thumbnail_editor') && $do_files) {
         $conflict = thumbnail_editor_template_conflict();
         if ($conflict !== null) {
@@ -1005,7 +1037,11 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     // A hook written by the files pass is not evidence of a prior installation.
     static $pending_extractions = array();
     $paired = false;
-    $was_already_installed = addon_installed($addon, true);
+    // A cached registry hit can outlive removal of the child preview files.
+    // Use actual registration so a fresh install records template ownership.
+    $was_already_installed = ($addon === 'wordpress_style_page_children')
+        ? ($GLOBALS['SITE_DB']->query_select_value_if_there('addons', 'addon_name', array('addon_name' => $addon)) !== null)
+        : addon_installed($addon, true);
     if (!$managed) {
         $pending = $pending_extractions[$addon] ?? null;
         unset($pending_extractions[$addon]);
@@ -1273,6 +1309,13 @@ function uninstall_addon($addon, $clear_caches = true)
         if ($conflict !== null) {
             require_lang('addons');
             warn_exit(do_lang_tempcode('SIMPLIFIED_EMAILS_FILE_CONFLICT', escape_html($conflict)));
+        }
+    }
+    if ($addon === 'wordpress_style_page_children') {
+        $conflict = wordpress_style_page_children_template_conflict();
+        if ($conflict !== null) {
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('CHILD_PREVIEW_FILE_CONFLICT', escape_html($conflict)));
         }
     }
     if ($addon === 'thumbnail_editor') {

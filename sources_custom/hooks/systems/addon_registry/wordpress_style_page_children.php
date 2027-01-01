@@ -86,7 +86,7 @@ class Hook_addon_registry_wordpress_style_page_children
      */
     public function get_description()
     {
-        return 'Make links to child pages look more like Wordpress, including a thumbnail for each child page".';
+        return 'Show WordPress-style child page previews with thumbnails.';
     }
 
     /**
@@ -132,6 +132,7 @@ class Hook_addon_registry_wordpress_style_page_children
     {
         return array(
             'sources_custom/hooks/systems/addon_registry/wordpress_style_page_children.php',
+            'sources_custom/wordpress_style_page_children.php',
             'themes/default/templates_custom/BLOCK_MAIN_COMCODE_PAGE_CHILDREN.tpl',
         );
     }
