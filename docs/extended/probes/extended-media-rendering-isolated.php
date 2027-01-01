@@ -23,8 +23,12 @@ $checks = 0;
 $path = 'sources_custom/hooks/systems/addon_registry/extended_media_rendering.php';
 require $root . '/' . $path;
 $registry = new Hook_addon_registry_extended_media_rendering();
-em_check($registry->get_file_list() === array($path), 'registry-only package');
-em_check($registry->get_version() === 10.0, 'version');
+$expected = ['sources_custom/hooks/systems/addon_registry/extended_media_rendering.php', 'sources_custom/extended_peertube.php', 'sources_custom/hooks/systems/config/peertube_origins.php', 'lang_custom/EN/extended_peertube.ini', 'sources_custom/hooks/systems/media_rendering/peertube.php', 'data_custom/extended_peertube.php', 'data_custom/extended_peertube.js'];
+em_check($registry->get_file_list() === $expected, 'PeerTube payload');
+foreach ($expected as $file) {
+    em_check(is_file($root . '/' . $file), $file);
+}
+em_check($registry->get_version() === 10.01, 'version');
 em_check($registry->get_chmod_array() === array() && $registry->get_chmod_array(true) === array(), 'permissions');
 em_check($registry->get_dependencies() === array('requires' => array(), 'recommends' => array(), 'conflicts_with' => array()), 'dependencies');
 foreach (array('get_category', 'get_author', 'get_description', 'get_licence', 'get_default_icon') as $method) {
@@ -35,4 +39,4 @@ em_check(stripos($registry->get_description(), 'CNN') === false, 'description');
 foreach (array('sources_custom/hooks/systems/media_rendering/video_cnn.php', 'lang_custom/EN/video_cnn.ini', 'lang_custom/ES/video_cnn.ini', 'themes/default/templates_custom/MEDIA_VIDEO_CNN.tpl') as $old) {
     em_check(!is_file($root . '/' . $old), 'retired source present: ' . $old);
 }
-echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'payload_files' => 1, 'diagnostics' => array())) . "\n";
+echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'payload_files' => count($expected), 'diagnostics' => array())) . "\n";

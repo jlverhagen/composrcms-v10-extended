@@ -21,9 +21,9 @@ function extended_peertube_origin($value)
 }
 
 /** Return locally constructed URLs for one configured instance, or null. Never fetch metadata. */
-function extended_peertube_video($url, $allowed_origins)
+function extended_peertube_parse($url)
 {
-    if (!is_string($url) || !is_string($allowed_origins) || trim($allowed_origins) === '') {
+    if (!is_string($url)) {
         return null;
     }
     // Treat the path as case sensitive. Discard all player options, timestamps and fragments.
@@ -35,13 +35,22 @@ function extended_peertube_video($url, $allowed_origins)
     if ($origin === null || !preg_match('~\A(?:[1-9A-HJ-NP-Za-km-z]{22}|[a-fA-F0-9]{8}-(?:[a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12})\z~', $id)) {
         return null;
     }
-    foreach (preg_split('/[\r\n]+/', $allowed_origins) as $entry) {
-        if (extended_peertube_origin(trim($entry, " \t")) === $origin) {
-            return [
-                'origin' => $origin,
-                'watch' => $origin . '/videos/watch/' . $id,
-                'embed' => $origin . '/videos/embed/' . $id . '?p2p=0',
-            ];
+    return [
+        'origin' => $origin,
+        'watch' => $origin . '/videos/watch/' . $id,
+        'embed' => $origin . '/videos/embed/' . $id . '?p2p=0',
+    ];
+}
+
+/** Always re-evaluate policy, including on previously rendered pages. */
+function extended_peertube_video($url, $allowed_origins)
+{
+    $video = extended_peertube_parse($url);
+    if ($video !== null && is_string($allowed_origins)) {
+        foreach (preg_split('/[\r\n]+/', $allowed_origins) as $entry) {
+            if (extended_peertube_origin(trim($entry, " \t")) === $video['origin']) {
+                return $video;
+            }
         }
     }
     return null;
