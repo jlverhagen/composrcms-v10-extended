@@ -36,7 +36,7 @@ class Hook_addon_registry_community_billboard
      */
     public function get_version()
     {
-        return cms_version_number();
+        return 10.01;
     }
 
     /**
