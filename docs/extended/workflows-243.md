@@ -1,6 +1,6 @@
 # Workflows #243 modernization
 
-Reviewed against Core 41b76ce3. The exclusion in #244 remains in force. This review makes no changes to the 18 historical payloads, either distribution, existing data or installed behaviour.
+Reviewed against Core 41b76ce3. The exclusion in #244 remains in force. The initial read-only review made no changes to the 18 historical payloads, either distribution, existing data or installed behaviour.
 
 ## What needs preserving
 
@@ -65,6 +65,17 @@ Core a3debf77 and Hub 6c9341a7 remain development-only. Workflows is still exclu
 - Private MyISAM tests used the installed database adapter and actual handler code with synthetic identity, forum, language and notification services. Separate processes exited after a status write and after withdrawal notes. No partial approval made the image live. A different reviewer, lost grants, later notes and duplicate resume were refused. The matching reviewer completed each operation without replay or a remaining journal row. Each of four two-worker races had one successful administrator save and one stale rejection.
 - The matching Hub diagnostic passed 306 assertions in 69 cases on each runtime. These include captured notification arguments, a late interruption after validation and stale form checks. Three transformed gallery files passed syntax checks per runtime. Core export fixtures and Hub packaging rejection passed on all four runtimes. No archive or live message was sent.
 
-### Limits
+### Version 3 installed checks (supersedes the version 2 removal limitation)
 
-The installed recovery tests used MyISAM. Earlier InnoDB temporary-table checks did not exercise version 2 recovery. Full package removal, browser form and request handling, recovery access after content becomes visible, pending decisions whose original reviewers are no longer eligible, competing gallery writes, administrative interruption and private delivery integration still need review. No shared site or production records were used.
+Core 6541582d and Hub 71ec0143 remain development candidates. Workflows stays excluded. The module upgrade creates workflow_recovery alongside workflow_pending. Upgrade the module before trying the new controls. No storage engine is converted.
+
+- Core checks all seven tables before module removal, destructive reinstall, soft addon removal and full addon removal. The module also retains its own guard. This requires the matching Core changes in addons2.php and zones2.php. On a private populated MyISAM fixture with a pending review, all four paths refused. Snapshots of module registration, a synthetic page permission and addon row, workflow records, journals and the sampled helper file matched. The v2 to v3 upgrade kept the prior definition and review data. Empty removal and reinstall went from seven tables to zero and back to seven. A recovery record alone also blocked removal.
+- The second disposable schema created the workflow and gallery tables as InnoDB at creation time. Other CMS tables use the seed settings. On both engines, workers exited after withdrawal notes and after a positive status write. A different reviewer and duplicate completion were refused. Original reviewer recovery completed with no repeated notice. Final checks left no pending rows.
+- A second connection changed only the case of an image title between the final read and the visibility update. Both engines kept the edit and refused publication. A gallery display name edit during status writes also left the newer name intact and the interrupted plan pending. The visibility predicate compares the base row including binary string values and ignores view counters. It cannot detect edits stored solely in other tables or changes made after publication.
+- In Manage Workflows a super-administrator with management and target access can review an interrupted decision by binding ID and confirm its archival. The confirmation is tied to the current administrator, pending plan, definition, binding, target and statuses. It retains the private plan, original reviewer, recovery administrator and time. It leaves saved notes and visibility alone, retains prior decisions and withdrawals, and returns newly applied positive decisions on galleries or unpublished media to pending. It never approves on behalf of the reviewer. Keep the archive private like the original notes. There is no automatic purge.
+- Stale and non-admin requests were refused. An exit immediately after archive insertion blocked reviewer resume and allowed administrative retry without duplicate history. Both gallery confirmations used the module route with captured form and redirect services. A fresh image decision could subsequently complete. No live notifications were dispatched.
+- PHP 8.2 through 8.5 each passed 326 assertions across 71 cases, transformed source syntax and Hub exclusion checks. Changed PHP files also passed syntax checks.
+
+### Remaining limits
+
+Installed handler tests use the real database adapter with synthetic identities, forum, notification and rendering services. Authenticated browser forms, actual gallery editor requests, private delivery, deleted or missing targets and concurrent uninstall versus new data still need separate review. The preflight checks existing records and does not lock out concurrent writers. No release, shared installation or distribution change is implied.
