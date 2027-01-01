@@ -294,7 +294,12 @@ function points_award_once($table, $member, $source, $amount, $reason)
     $key = ['a_member' => $member, 'a_source' => $source];
     $prior = $db->query_select($table, ['*'], $key, '', 1)[0] ?? null;
     if ($prior !== null) {
-        return $prior['a_state'] === 'paid' && intval($prior['a_amount']) === $amount;
+        if (intval($prior['a_amount']) !== $amount) {
+            return false;
+        }
+        if ($prior['a_state'] !== 'retry') {
+            return $prior['a_state'] === 'paid';
+        }
     }
     if ($GLOBALS['FORUM_DRIVER']->get_username($member) === null) {
         return false;
@@ -306,7 +311,11 @@ function points_award_once($table, $member, $source, $amount, $reason)
 
     // The composite primary key also protects against a lost connection lock.
     $claim = $key + ['a_state' => 'pending', 'a_amount' => $amount, 'a_before' => $before, 'a_time' => time()];
-    $db->query_insert($table, $claim);
+    if ($prior === null) {
+        $db->query_insert($table, $claim);
+    } elseif (intval($db->query_update($table, $claim, $prior, '', 1, null, true)) !== 1) {
+        return false;
+    }
     system_gift_transfer($reason, $amount, $member);
     if (points_award_balance($member) !== $before + $amount) {
         error_log('Points award needs review in ' . $table . ' for member ' . $member);
