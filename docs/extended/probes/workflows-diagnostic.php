@@ -332,6 +332,18 @@ foreach (['images','videos'] as $table) {
         $GLOBALS['actor']=2;
     });
 }
+tc('legacy pending decision without a binding',function(){
+    media_fixture('image');
+    $db=$GLOBALS['SITE_DB'];
+    $db->tables['workflow_content']=[];
+    $db->tables['workflow_pending']=[['wp_content'=>20,'wp_plan'=>json_encode(['actor'=>2,'changes'=>[10=>1]])]];
+    $GLOBALS['actor']=9;
+    $preview=workflow_recovery_preview(20);
+    ck($preview[2]===null,'no replacement target inferred');
+    workflow_abandon(20,$preview[0]);
+    ck(!workflow_pending(20) && count($db->tables['workflow_recovery'])===1 && !writes_to('images'),'no media change');
+    $GLOBALS['actor']=2;
+});
 tc('stale writer after uninstall',function(){
     reset_fixture();
     unset($GLOBALS['SITE_DB']->tables['modules']);
@@ -362,6 +374,11 @@ foreach(['gallery','image','video'] as $type){
         try {remove_content_from_workflows($type,$id);ck(false,'archive write missing');}
         catch(FixtureStop $e){ck($e->getMessage()==='interrupted','archive interrupted');}
         $db->interrupt=null;
+        $prior=$db->tables['workflow_content'][0]['notes'];
+        $db->tables['workflow_content'][0]['notes']='Intervening edit';
+        try {workflow_abandon(20,workflow_recovery_preview(20)[0]);ck(false,'changed archive');}
+        catch(FixtureStop $e){ck($e->getMessage()==='WARN WORKFLOW_CONFLICT' && workflow_pending(20)===$raw,'archive mismatch retained');}
+        $db->tables['workflow_content'][0]['notes']=$prior;
         workflow_abandon(20,workflow_recovery_preview(20)[0]);
         ck(count($db->tables['workflow_recovery'])===1 && json_decode($db->tables['workflow_recovery'][0]['wr_plan'],true)['pending']===$raw,'original decision preserved once');
         ck(!workflow_pending(20) && !$db->tables['workflow_content'] && !$db->tables['workflow_content_status'] && !$GLOBALS['effects'],'detached without notification');

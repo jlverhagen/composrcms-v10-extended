@@ -1202,8 +1202,20 @@ function workflow_archive_deleted($row)
     $raw = workflow_pending($id);
     $key = hash('sha256', 'deleted:' . strval($id) . ':' . $raw);
     $where = array('wr_key' => $key, 'wr_content' => $id);
-    if (!$db->query_select('workflow_recovery', array('wr_key'), $where)) {
-        $payload = json_encode(array('deleted' => true, 'binding' => $row, 'status' => workflow_status_snapshot($id), 'pending' => $raw));
+    $status = workflow_status_snapshot($id);
+    $saved = $db->query_select_value_if_there('workflow_recovery', 'wr_plan', $where);
+    if ($saved !== null) {
+        // A retry can see the original records or an already completed cleanup step.
+        // Never detach a different binding or discard a newer decision on retry.
+        $history = json_decode($saved, true);
+        if (($history['deleted'] ?? false) !== true || !array_key_exists('pending', $history) ||
+            $history['pending'] !== $raw || ($history['binding']['id'] ?? null) !== $id ||
+            (isset($row['workflow_id']) && $history['binding'] !== $row) ||
+            ($status && ($history['status'] ?? null) !== $status)) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+    } else {
+        $payload = json_encode(array('deleted' => true, 'binding' => $row, 'status' => $status, 'pending' => $raw));
         if ($payload === false) {
             warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
         }
