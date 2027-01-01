@@ -205,7 +205,10 @@ class Hook_pointstore_community_billboard
             if ($issued > time() || $issued < time() - 1800) {
                 return do_lang_tempcode('BILLBOARD_REQUOTE');
             }
-            unset($GLOBALS['POINT_INFO_CACHE'][$member], $GLOBALS['POINTS_USED_CACHE'][$member], $GLOBALS['TOTAL_POINTS_CACHE'][$member]);
+            billboard_refresh_points($member);
+            if ($total && $db->query_select_value_if_there('billboard_orders', 'o_token', ['o_member' => $member, 'o_state' => 'charging']) !== null) {
+                return do_lang_tempcode('BILLBOARD_PENDING');
+            }
             $before = $total ? points_used($member) : 0;
             if ($total && $before > 2147483647 - $total) {
                 return do_lang_tempcode('BILLBOARD_PRICE');
@@ -227,7 +230,7 @@ class Hook_pointstore_community_billboard
             if ($total) {
                 require_code('points2');
                 charge_member($member, $total, do_lang('PURCHASED_COMMUNITY_BILLBOARD') . ' [' . $ticket . ']');
-                unset($GLOBALS['POINT_INFO_CACHE'][$member], $GLOBALS['POINTS_USED_CACHE'][$member]);
+                billboard_refresh_points($member);
                 if (points_used($member) !== $before + $total) {
                     return do_lang_tempcode('BILLBOARD_PENDING');
                 }

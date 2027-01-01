@@ -23,9 +23,17 @@ function billboard_locked($callback)
         if (intval($result[0]['acquired'] ?? 0) !== 1) {
             warn_exit(do_lang_tempcode('BILLBOARD_BUSY'));
         }
+        // A replica may still show the previous balance or a missing order after lock handoff.
+        $forum = $GLOBALS['FORUM_DB'];
+        $site_read = $db->connection_read;
+        $forum_read = $forum->connection_read;
         try {
+            $db->connection_read = $db->connection_write;
+            $forum->connection_read = $forum->connection_write;
             return $callback();
         } finally {
+            $db->connection_read = $site_read;
+            $forum->connection_read = $forum_read;
             $db->_query("SELECT RELEASE_LOCK('" . $key . "')", null, null, true, false, [], '', false, true);
         }
     }
@@ -182,6 +190,13 @@ function billboard_post_days()
 {
     $value = strval(post_param_string('days', ''));
     return preg_match('/^[0-9]+$/D', $value) && billboard_days_valid(intval($value)) ? intval($value) : 0;
+}
+
+function billboard_refresh_points($member)
+{
+    // The forum driver caches the backing custom fields separately from point_info.
+    unset($GLOBALS['MEMBER_CACHE_FIELD_MAPPINGS'][$member], $GLOBALS['POINT_INFO_CACHE'][$member],
+        $GLOBALS['POINTS_USED_CACHE'][$member], $GLOBALS['TOTAL_POINTS_CACHE'][$member]);
 }
 
 function billboard_price($days)

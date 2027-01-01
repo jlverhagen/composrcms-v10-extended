@@ -124,7 +124,7 @@ function available_points($member){ck($member===2,'named point balance');return 
 function has_privilege($member,$priv){ck($member===2&&$priv==='give_points_self','named privilege');return $GLOBALS['privileged'];}
 function get_db_type(){return 'sqlite';}
 function get_site_salt(){return 'fixture';}
-function points_used($member){return $GLOBALS['spent'];}
+function points_used($member){return $GLOBALS['MEMBER_CACHE_FIELD_MAPPINGS'][$member]['spent'] ??= $GLOBALS['spent'];}
 function charge_member(...$args){
     $GLOBALS['charges'][]=$args;
     $GLOBALS['spent']+=$args[1];
@@ -190,7 +190,7 @@ class ModuleFixture extends Module_admin_community_billboard {
 }
 function reset_fixture(){
     $GLOBALS['SITE_INFO']=['master_password'=>'fixture-only'];
-    $GLOBALS['stop']='';$GLOBALS['spent']=0;$GLOBALS['hidden']=[];
+    $GLOBALS['stop']='';$GLOBALS['spent']=0;$GLOBALS['MEMBER_CACHE_FIELD_MAPPINGS']=[2=>['spent'=>77]];$GLOBALS['hidden']=[];
     $GLOBALS['SITE_DB']=new DBFixture();$GLOBALS['FORUM_DRIVER']=new ForumFixture();
     $GLOBALS['cache']=null;$GLOBALS['cache_sets']=array();$GLOBALS['cache_deletes']=0;
     $GLOBALS['options']=array('system_community_billboard'=>'','community_billboard'=>'200','is_on_community_billboard_buy'=>'1','enable_staff_notes'=>'1');
@@ -275,6 +275,7 @@ foreach (['free','paid','reprice','charge','send','overspend'] as $scenario) {
             return;
         }
         $state=$db->query_select_value('billboard_orders','o_state');
+        ck($db->query_select_value('billboard_orders','o_before')===0,'discard pre-lock custom fields');
         ck(count($GLOBALS['charges'])===($scenario==='free'?0:1),'no duplicate debit');
         ck(count($GLOBALS['notifications'])===($scenario==='charge'?0:1),'no premature or duplicate notice');
         ck($state===(['charge'=>'charging','send'=>'sending'][$scenario]??'done'),'stage');
