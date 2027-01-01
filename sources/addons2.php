@@ -939,6 +939,20 @@ function composer_bridge_conflict()
 }
 
 // Keep locally modified blocks, templates, assets and credential hooks intact.
+// Protect the registry-only release and the optional PeerTube payload on upgrade and removal.
+function extended_media_file_conflict()
+{
+    return addon_stock_file_conflict('extended_media_rendering', array(
+        'sources_custom/extended_peertube.php' => array('b4f5cc026bef8428420c32658598b10f38f5895a6cb53866544ed4b516bcaac6'),
+        'sources_custom/hooks/systems/config/peertube_origins.php' => array('5cb06165208623c0f6543c3ceeb05ecb4110962f22a946071793e5066cb9256b'),
+        'lang_custom/EN/extended_peertube.ini' => array('825c009fff526310d985471a33512fe138ab1c59a31ab68c79cd8b05134a34f1'),
+        'sources_custom/hooks/systems/media_rendering/peertube.php' => array('3e3d0a6382ed4d34281d6a8c3698b49556020520ff82ee81a4f73d25273006c6'),
+        'data_custom/extended_peertube.php' => array('51326682741712100a67c524d2af7e32a4554aba0897f7710a121954fb2fc197'),
+        'data_custom/extended_peertube.js' => array('ce5e88e071b3891e4dbc1a34a3b6b8367bc81c768911e7ccacc91d504d891be0'),
+        'sources_custom/hooks/systems/addon_registry/extended_media_rendering.php' => array('b28a4f12837b9c870356efb290e664d57efa3b6973d041eba8d506ecd589a86a', '60cc25a8366280dc575ff1e92b4fea584b21108779f7173c670c2aa1045ad433'),
+    ));
+}
+
 function youtube_channel_file_conflict()
 {
     return addon_stock_file_conflict('youtube_channel_integration_block', array(
@@ -1128,6 +1142,14 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
             warn_exit(do_lang_tempcode('SIMPLIFIED_EMAILS_FILE_CONFLICT', escape_html($conflict)));
         }
     }
+    if (($addon === 'extended_media_rendering') && $do_files) {
+        $conflict = extended_media_file_conflict();
+        if ($conflict !== null) {
+            tar_close($tar);
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('EXTENDED_MEDIA_FILE_CONFLICT', escape_html($conflict)));
+        }
+    }
     if (($addon === 'youtube_channel_integration_block') && $do_files) {
         $conflict = youtube_channel_file_conflict();
         if ($conflict !== null) {
@@ -1168,7 +1190,7 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     $paired = false;
     // A cached registry hit can outlive removal of the child preview files.
     // Use actual registration so a fresh install records template ownership.
-    $was_already_installed = in_array($addon, array('wordpress_style_page_children', 'world_regions', 'youtube_channel_integration_block', 'composer', 'bankr', 'banner_click_points'), true)
+    $was_already_installed = in_array($addon, array('wordpress_style_page_children', 'world_regions', 'extended_media_rendering', 'youtube_channel_integration_block', 'composer', 'bankr', 'banner_click_points'), true)
         ? ($GLOBALS['SITE_DB']->query_select_value_if_there('addons', 'addon_name', array('addon_name' => $addon)) !== null)
         : addon_installed($addon, true);
     if (!$managed) {
@@ -1460,6 +1482,13 @@ function _uninstall_addon_implementation($addon, $clear_caches = true)
         if ($conflict !== null) {
             require_lang('addons');
             warn_exit(do_lang_tempcode('COMPOSER_FILE_CONFLICT', escape_html($conflict)));
+        }
+    }
+    if ($addon === 'extended_media_rendering') {
+        $conflict = extended_media_file_conflict();
+        if ($conflict !== null) {
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('EXTENDED_MEDIA_FILE_CONFLICT', escape_html($conflict)));
         }
     }
     if ($addon === 'youtube_channel_integration_block') {

@@ -26,7 +26,8 @@ class Hook_media_rendering_peertube
     {
         require_code('extended_peertube');
         // Claim video-shaped links even when disabled so discovery cannot probe oEmbed.
-        if (extended_peertube_parse($url) !== null) {
+        if (extended_peertube_parse($url) !== null ||
+            preg_match('~^(?:https?:)?//[^/?#]+/(?:videos/(?:watch|embed)/|w/[a-z0-9-]{22,}(?:[/?#%]|$))~i', $url)) {
             return MEDIA_RECOG_PRECEDENCE_HIGH;
         }
         return MEDIA_RECOG_PRECEDENCE_NONE;
