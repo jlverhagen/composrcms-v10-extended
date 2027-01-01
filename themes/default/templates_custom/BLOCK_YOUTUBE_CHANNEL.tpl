@@ -1,22 +1,15 @@
-<section class="box box___block_main_quotes"><div class="box_inner">
-{+START,IF_NON_EMPTY,{CHANNEL_TITLE}}<h3>{CHANNEL_TITLE*}</h3>{+END}
-{+START,IF_EMPTY,{CHANNEL_ERROR}}
-    <div class="xhtml_validator_off">
-        {CONTENT`}
-    </div>
-{+END}
-{+START,IF_NON_EMPTY,{CHANNEL_ERROR}}
-    <div class="xhtml_validator_off">
-        {+START,IF,{$IS_ADMIN}}
-            <b>Channel Name:</b> <a href='{CHANNEL_URL}' target='_blank'>{CHANNEL_NAME}</a> <br />
-            {CHANNEL_ERROR} <br />
-            You are seeing the block error message(s) because you are an admin.<br />
-            Normal web site guests and members won't see this.<br />
-        {+END}
-        {+START,IF,{$NOT,{$IS_ADMIN}}}
-            Sorry, we are experiencing technical difficulties with YouTube.<br />
-            Please check back later.<br />
-        {+END}
-    </div>
-{+END}
+<section{+START,IF_NON_EMPTY,{PAGE_ANCHOR}} id="{PAGE_ANCHOR*}"{+END} class="box box___block_youtube_channel"><div class="box_inner">
+    {+START,IF_NON_EMPTY,{CHANNEL_TITLE}}<h3>{CHANNEL_TITLE*}</h3>{+END}
+    {+START,IF_EMPTY,{CHANNEL_ERROR}}{CONTENT}{+END}
+    {+START,IF_NON_EMPTY,{CHANNEL_ERROR}}
+        {+START,IF,{$IS_ADMIN}}<p>{CHANNEL_ERROR*}</p>{+END}
+        {+START,IF,{$NOT,{$IS_ADMIN}}}<p>YouTube videos are currently unavailable.</p>{+END}
+    {+END}
+    {+START,IF_NON_EMPTY,{PAGE_LABEL}}
+        <nav aria-label="{CHANNEL_TITLE*}" style="display:flex;gap:1em;flex-wrap:wrap;align-items:center;justify-content:center">
+            {+START,IF_NON_EMPTY,{PREVIOUS_URL}}<a href="{PREVIOUS_URL*}">&larr; {PREVIOUS_LABEL*}</a>{+END}
+            <span aria-current="page">{PAGE_LABEL*}</span>
+            {+START,IF_NON_EMPTY,{NEXT_URL}}<a href="{NEXT_URL*}">{NEXT_LABEL*} &rarr;</a>{+END}
+        </nav>
+    {+END}
 </div></section>

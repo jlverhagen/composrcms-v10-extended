@@ -64,8 +64,46 @@ function utctime_to_usertime($t){return $t;}function cms_strftime($f,$t){return 
 class ForumFixture{public $admin=false;function is_super_admin($m){return $this->admin;}}
 $GLOBALS['FORUM_DRIVER']=new ForumFixture();$GLOBALS['SUPPRESS_ERROR_DEATH']=false;
 $template_root=$argv[3]??$root;$rows=json_decode(file_get_contents($argv[2]),true);$style=file_get_contents($template_root.'/themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL_STYLE.tpl');$main=file_get_contents($template_root.'/themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL.tpl');
+if (!isset($argv[3])) {
+    tc('compiled click handler', function () use ($root) {
+        $script = file_get_contents($root . '/themes/default/javascript_custom/youtube_channel.js');
+        $compiled = template_to_tempcode($script, 0, false, 'YOUTUBE_CHANNEL_JS', 'default', 'EN');
+        $params = array();
+        $js = $compiled->bind($params, 'YOUTUBE_CHANNEL_JS')->evaluate('EN');
+        // A numeric regex quantifier can be interpreted as a Tempcode parameter.
+        ck(str_contains($js, 'id.length !== 11'), 'retain video ID length check');
+        ck(str_contains($js, '/^[a-zA-Z0-9_-]+$/'), 'retain allowed ID characters');
+        ck(str_contains($js, "addEventListener('click'"), 'click listener');
+    });
+}
 tc('embed condition contract',function()use($style){ck(strpos($style,'{+START,IF,($EQ')===false,'malformed embed condition corrected');});
 $seed=null;foreach($rows as$r){if(count($r['styles'])>0){$seed=$r['styles'][0];break;}}if($seed===null){throw new RuntimeException('no seed');}
-foreach(range(1,4)as$layout){foreach(array(false,true)as$honor){foreach(array(false,true)as$allowed){foreach(array(false,true)as$show){tc('style '.json_encode(array($layout,$honor,$allowed,$show)),function()use($seed,$layout,$honor,$allowed,$show,$style){$GLOBALS['TEMPCODE_SETGET']=array();$params=$seed;$params['STYLE']=strval($layout);$params['EMBED_ALLOWED']=$honor?'1':'0';$params['EMBEDPLAYER_ALLOWED']=$allowed;$params['SHOWPLAYER']=$show?'1':'0';$params['NOTHUMBPLAYER']='1';$c=template_to_tempcode($style,0,false,'W15_YOUTUBE_STYLE','default','EN');$out=$c->bind($params,'W15_YOUTUBE_STYLE')->evaluate('EN');ck((strpos($out,'<iframe')!==false)===($show&&(!$honor||$allowed)),'native embed policy condition');ck(strpos($out,'Fixture video')!==false,'video text rendered');ck(strpos($out,'Fixture formatted date')!==false,'native time symbol with named formatter');});}}}}
-foreach(array(false,true)as$admin){foreach(array(false,true)as$error){tc('main '.json_encode(array($admin,$error)),function()use($admin,$error,$main){$GLOBALS['FORUM_DRIVER']->admin=$admin;$params=array('CHANNEL_TITLE'=>'A & <B>','CHANNEL_ERROR'=>$error?'Fixture error':'','CHANNEL_NAME'=>'Fixture channel','CHANNEL_URL'=>'https://fixture.invalid/channel','CONTENT'=>make_string_tempcode('Fixture rendered content'));$c=template_to_tempcode($main,0,false,'W15_YOUTUBE_MAIN','default','EN');$out=$c->bind($params,'W15_YOUTUBE_MAIN')->evaluate('EN');ck(strpos($out,'A &amp; &lt;B&gt;')!==false,'main title escaped');ck((strpos($out,'Fixture rendered content')!==false)===!$error,'content/error split');if($error){ck((strpos($out,'Fixture error')!==false)===$admin,'admin-only detail');}});}}
-echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual Core Tempcode/compiler/symbols and addon main/style templates; named config/language/charset/loader/Comcode/date/admin services. IMG uses Core fallback paths, no actual theme-image resolution. No real Comcode/date locale/CMS/bootstrap/provider/player/iframe/browser/CSS/media/security/visual acceptance. Existing duplicate styles/star rounding/HTML/data output remain #247.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
+if (!isset($argv[3])) {
+    tc('independent loading and thumbnail placement', function () use ($style, $seed) {
+        $c = template_to_tempcode($style, 0, false, 'YOUTUBE_OPTIONS', 'default', 'EN');
+        foreach (['0','1'] as $left) {
+            foreach (['0','1'] as $auto) {
+                foreach ([false,true] as $allowed) {
+                    $params = ['THUMB_PLACED'=>'1','NOTHUMBPLAYER'=>'1','THUMB_LEFT'=>$left,'STYLE'=>'1',
+                        'PLAYER_AUTO'=>$auto,'THUMB_AUTO'=>'1','SHOWPLAYER'=>'1','EMBEDPLAYER_ALLOWED'=>$allowed] + $seed;
+                    $html = $c->bind($params, 'YOUTUBE_OPTIONS')->evaluate('EN');
+                    ck(substr_count($html, '<img') === 1 && strpos($html, '<img') < strpos($html, 'white-space:pre-wrap'), 'thumbnail first');
+                    ck(str_contains($html, 'border-left:1px') === ($left === '1'), 'divider');
+                    ck(str_contains($html, '<iframe') === ($allowed && $auto === '1'), 'auto player');
+                    ck(str_contains($html, 'data-youtube-load="player"') === ($allowed && $auto === '0'), 'click player');
+                    ck(!str_contains($html, 'autoplay') && !str_contains($html, '<script>'), 'no autoplay or raw markup');
+                }
+            }
+        }
+    });
+}
+foreach(range(1,4)as$layout){foreach(array(false,true)as$honor){foreach(array(false,true)as$allowed){foreach(array(false,true)as$show){tc('style '.json_encode(array($layout,$honor,$allowed,$show)),function()use($seed,$layout,$honor,$allowed,$show,$style){$GLOBALS['TEMPCODE_SETGET']=array();$params=$seed;$params['STYLE']=strval($layout);$params['EMBED_ALLOWED']=$honor?'1':'0';$params['EMBEDPLAYER_ALLOWED']=$allowed;$params['SHOWPLAYER']=$show?'1':'0';$params['NOTHUMBPLAYER']='1';$c=template_to_tempcode($style,0,false,'W15_YOUTUBE_STYLE','default','EN');$out=$c->bind($params,'W15_YOUTUBE_STYLE')->evaluate('EN');if (!isset($params['THUMB_INDEX'])) {
+    ck((strpos($out,'<iframe')!==false)===($show&&(!$honor||$allowed)),'historical embed condition');
+} else {
+    ck(strpos($out,'<iframe')===false && strpos($out,'<img')===false && strpos($out,'<script>')===false,'no eager media or raw provider markup');
+    ck(str_contains($out,'data-youtube-load="player"')===($show&&$allowed),'player permission');
+    ck(substr_count($out,'<article')===1 && str_contains($out,'data-youtube-load="preview"'),'single layout and preview');
+    ck(str_contains($out,'&lt;script&gt;'),'escaped title');
+}ck(strpos($out,'Fixture video')!==false,'video text rendered');ck(strpos($out,'Fixture formatted date')!==false,'native time symbol with named formatter');});}}}}
+foreach(array(false,true)as$admin){foreach(array(false,true)as$error){tc('main '.json_encode(array($admin,$error)),function()use($admin,$error,$main){$GLOBALS['FORUM_DRIVER']->admin=$admin;$params=array('PAGE_ANCHOR'=>'','PAGE_LABEL'=>'','PREVIOUS_URL'=>'','NEXT_URL'=>'','CHANNEL_TITLE'=>'A & <B>','CHANNEL_ERROR'=>$error?'Fixture error':'','CHANNEL_NAME'=>'Fixture channel','CHANNEL_URL'=>'https://fixture.invalid/channel','CONTENT'=>make_string_tempcode('Fixture rendered content &lt;Test&gt;'));$c=template_to_tempcode($main,0,false,'W15_YOUTUBE_MAIN','default','EN');$out=$c->bind($params,'W15_YOUTUBE_MAIN')->evaluate('EN');ck(strpos($out,'A &amp; &lt;B&gt;')!==false,'main title escaped');ck((strpos($out,'Fixture rendered content')!==false)===!$error,'content/error split');if (!$error && !isset($GLOBALS['argv'][3])) { ck(str_contains($out, 'Fixture rendered content &lt;Test&gt;'), 'preserve escaped title through outer template'); }if($error){ck((strpos($out,'Fixture error')!==false)===$admin,'admin-only detail');}});}}
+echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'limits'=>'Actual Core Tempcode/compiler/symbols and addon main/style templates; named config/language/charset/loader/Comcode/date/admin services. IMG uses Core fallback paths, no actual theme-image resolution. No real Comcode/date locale/CMS/bootstrap/provider/player/iframe/browser/CSS/media/security/visual acceptance. Current stock layouts check escaped provider text and click controls. Historical vectors use legacy conditions.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
