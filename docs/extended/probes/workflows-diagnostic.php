@@ -17,7 +17,7 @@ class FixtureStop extends \RuntimeException{}
 function require_code(...$a){}function require_lang(...$a){}function get_file_base(){return $GLOBALS['root'];}
 function i_solemnly_declare(...$a){}function cms_version_number(){return 10.0;}
 function critical_error($code,...$a){throw new FixtureStop($code.': '.implode(' ',$a));}function warn_exit($s){throw new FixtureStop('WARN '.$s);}function fatal_exit($s){throw new FixtureStop('FATAL '.$s);}
-function get_member(){return 2;}function is_guest(...$a){return false;}function get_module_zone($m){return 'adminzone';}function has_actual_page_access(...$a){return $GLOBALS['access'];}
+function get_member(){return 2;}function is_guest(...$a){return $GLOBALS['guest']??false;}function get_module_zone($m){return 'adminzone';}function has_actual_page_access(...$a){return $GLOBALS['access'];}
 function do_lang($s,...$a){return $s;}function do_lang_tempcode($s,...$a){return $s;}function do_notification_lang($s,...$a){return $s;}
 function get_site_default_lang(){return 'EN';}function get_translated_text($s,...$a){return 'Translated '.strval($s);}function escape_html($s){return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 function post_param_string($key,$default=null){return $GLOBALS['post'][$key]??$default;}function post_param_integer($key,$default=null){return isset($GLOBALS['post'][$key])?intval($GLOBALS['post'][$key]):$default;}
@@ -27,7 +27,7 @@ function delete_lang($id){$GLOBALS['effects'][]=array('delete_lang',$id);}functi
 function dispatch_notification(...$a){$GLOBALS['effects'][]=array('notification',$a);}function redirect_screen($title,$url,$message){return new Tempcode('redirect',array('url'=>$url,'message'=>$message));}
 function form_input_hidden($n,$v){return new Tempcode('hidden',array('name'=>$n,'value'=>$v));}function form_input_list_entry(...$a){return new Tempcode('entry',$a);}function form_input_list(...$a){return new Tempcode('list',$a);}
 function do_template($name,$params){return new Tempcode($name,$params);}function _form_input(...$a){return new Tempcode('field',$a);}function get_form_field_tabindex($v){return $v??1;}function filter_form_field_default($n,$v){return $v;}
-class ForumFixture{function member_group_query($g){$GLOBALS['effects'][]=array('group_query',$g);return $GLOBALS['permitted']?array(array('id'=>2)):array();}function get_username($m){return 'Fixture member';}}
+class ForumFixture{function get_members_groups($member){return $GLOBALS['permitted']?array(5):array(8);}function member_group_query($g){$GLOBALS['effects'][]=array('group_query',$g);return $GLOBALS['permitted']?array(array('id'=>2)):array();}function get_username($m){return 'Fixture member';}}
 class ContentFixture{function info(){return $GLOBALS['content_info'];}}function get_content_object($type){return new ContentFixture();}
 class DatabaseFixture{
  public $tables=array();public $installed=true;public $effects=array();
@@ -47,7 +47,7 @@ source($root.'/sources_custom/workflows.php');source($root.'/sources_custom/work
 core_class($root.'/sources/notifications.php','Hook_Notification');source($root.'/sources_custom/hooks/systems/notifications/workflow_step.php');
 source($root.'/sources/crud_module.php');source($root.'/adminzone/pages/modules_custom/admin_workflow.php');source($root.'/adminzone/pages/modules_custom/admin_unvalidated.php');
 source($root.'/sources_custom/hooks/modules/admin_unvalidated/images.php');source($root.'/sources_custom/hooks/modules/admin_unvalidated/videos.php');
-function reset_fixture(){$GLOBALS['SITE_DB']=new DatabaseFixture();$GLOBALS['SITE_DB']->tables=array('workflows'=>array(array('id'=>1,'workflow_name'=>101,'is_default'=>1)),'workflow_approval_points'=>array(array('id'=>10,'workflow_id'=>1,'workflow_approval_name'=>201,'the_position'=>1)),'workflow_permissions'=>array(array('workflow_approval_point_id'=>10,'usergroup'=>5)),'workflow_content'=>array(array('id'=>20,'workflow_id'=>1,'content_type'=>'gallery','content_id'=>'gallery-A','original_submitter'=>3)),'workflow_content_status'=>array(),'galleries'=>array(array('name'=>'gallery-A','validated'=>0)));$GLOBALS['FORUM_DRIVER']=new ForumFixture();$GLOBALS['post']=array('workflow_id'=>1,'content_id'=>'20','workflow_notes'=>'Fixture notes','approval_10'=>1,'send_author'=>0,'return_url'=>'/fixture');$GLOBALS['content_info']=array('table'=>'galleries','id_field'=>'name','id_field_numeric'=>false);$GLOBALS['effects']=array();$GLOBALS['access']=true;$GLOBALS['installed']=true;$GLOBALS['permitted']=false;$_POST=array();}
+function reset_fixture(){$GLOBALS['guest']=false;$GLOBALS['SITE_DB']=new DatabaseFixture();$GLOBALS['SITE_DB']->tables=array('workflows'=>array(array('id'=>1,'workflow_name'=>101,'is_default'=>1)),'workflow_approval_points'=>array(array('id'=>10,'workflow_id'=>1,'workflow_approval_name'=>201,'the_position'=>1)),'workflow_permissions'=>array(array('workflow_approval_point_id'=>10,'usergroup'=>5)),'workflow_content'=>array(array('id'=>20,'workflow_id'=>1,'content_type'=>'gallery','content_id'=>'gallery-A','original_submitter'=>3)),'workflow_content_status'=>array(),'galleries'=>array(array('name'=>'gallery-A','validated'=>0)));$GLOBALS['FORUM_DRIVER']=new ForumFixture();$GLOBALS['post']=array('workflow_id'=>1,'content_id'=>'20','workflow_notes'=>'Fixture notes','approval_10'=>1,'send_author'=>0,'return_url'=>'/fixture');$GLOBALS['content_info']=array('table'=>'galleries','id_field'=>'name','id_field_numeric'=>false);$GLOBALS['effects']=array();$GLOBALS['access']=true;$GLOBALS['installed']=true;$GLOBALS['permitted']=false;$_POST=array();}
 reset_fixture();
 tc('actual class declarations and metadata',function()use($root){$r=new Hook_addon_registry_workflows();ck(count($r->get_file_list())===18,'18 payloads');foreach($r->get_file_list()as$p){ck(is_file($root.'/'.$p),'payload exists');}ck($r->get_dependencies()['requires']===array('unvalidated','galleries'),'dependencies');ck((new Module_admin_workflow()) instanceof Standard_crud_module,'real CRUD parent');ck((new Hook_notification_workflow_step()) instanceof Hook_Notification,'real notification parent');ck(isset((new Hook_notification_workflow_step())->list_handled_codes()['workflow_step']),'notification code');});
 tc('schema effects captured',function(){reset_fixture();$m=new Module_admin_workflow();$m->install();$m->uninstall();ck(count($GLOBALS['SITE_DB']->effects)===10,'five creates/five drops captured, no DB execution');});
@@ -59,14 +59,116 @@ tc('approval insert helper',function(){reset_fixture();ck(add_approval_point_to_
 tc('checkbox helper',function(){reset_fixture();$p=form_input_various_ticks(array(array('Label','approve',true,'Description',true)),'Description');ck($p->name==='field','captured form wrapper');$out=$p->params[3]->pieces[0]->params['OUT'];ck($out[0]['CHECKED']===true&&$out[0]['DISABLED']==='1','five-field disabled tick');});
 foreach(array(false,true)as$installed){tc('unvalidated hooks '.json_encode($installed),function()use($installed){reset_fixture();$GLOBALS['installed']=$installed;foreach(array(new Hook_unvalidated_images(),new Hook_unvalidated_videos())as$h){$i=$h->info();ck($installed?$i['uses_workflow']===true:$i===null,'galleries gate');}});}
 tc('single workflow hidden selection',function(){reset_fixture();$p=workflow_choose_ui();ck($p->name==='hidden'&&$p->params['value']==='wf_1','temporary array accepted by native current, no diagnostic assumed');});
-tc('existing status permission check',function(){reset_fixture();$GLOBALS['SITE_DB']->tables['workflow_content_status']=array(array('workflow_approval_point_id'=>10,'workflow_content_id'=>20,'status_code'=>1));$GLOBALS['post']['approval_10']=0;workflow_update_handler();$writes=array_filter($GLOBALS['SITE_DB']->effects,function($e){return in_array($e[0],array('insert','update'),true)&&$e[1][0]==='workflow_content_status';});ck(!$writes,'existing status cannot be changed by fixture member without approval group');ck(in_array(array('group_query',array(5)),$GLOBALS['effects'],true),'permission lookup occurs for existing status');});
-defect('string content id coerced to zero',function(){reset_fixture();add_content_to_workflow('gallery','gallery-A',1);return false;});
-defect('missing content validation property',function(){reset_fixture();$GLOBALS['SITE_DB']->tables['galleries']=array();workflow_update_handler();return false;});
+function media_fixture($type) {
+    reset_fixture();
+    $GLOBALS['permitted'] = true;
+    $GLOBALS['content_info'] = array('table'=>$type.'s','id_field'=>'id','id_field_numeric'=>true,'validated_field'=>'validated');
+    $tables = &$GLOBALS['SITE_DB']->tables;
+    $tables['workflow_content'][0]['content_type'] = $type;
+    $tables['workflow_content'][0]['content_id'] = '7';
+    $tables[$type.'s'] = array(array('id'=>7,'validated'=>0,'cat'=>'gallery-A'));
+}
+function writes_to($table) {
+    return array_values(array_filter($GLOBALS['SITE_DB']->effects, function($e)use($table){return $e[1][0]===$table;}));
+}
+function expect_refusal() {
+    try {
+        workflow_update_handler();
+        ck(false, 'expected refusal');
+    } catch (FixtureStop $e) {
+        ck(in_array($e->getMessage(),array('WARN MISSING_RESOURCE','WARN ACCESS_DENIED'),true),'expected refusal reason');
+    }
+    ck(!$GLOBALS['SITE_DB']->effects && !$GLOBALS['effects'],'no writes or notices');
+}
+foreach (array('missing','existing','foreign','duplicate','unknown','binding','ambiguous','orphan','removed','category','guest','empty','wrong code') as $case) {
+    tc('refuse '.$case,function()use($case){
+        media_fixture('image');
+        $t = &$GLOBALS['SITE_DB']->tables;
+        $row = array('workflow_content_id'=>20,'workflow_approval_point_id'=>10,'status_code'=>0);
+        switch ($case) {
+            case 'missing': $GLOBALS['permitted']=false; break;
+            case 'existing': $GLOBALS['permitted']=false; $t['workflow_content_status'][]=$row; break;
+            case 'foreign': $row['workflow_approval_point_id']=99; $t['workflow_content_status'][]=$row; break;
+            case 'duplicate': $t['workflow_content_status']=array($row,$row); break;
+            case 'unknown': $row['status_code']=9; $t['workflow_content_status'][]=$row; break;
+            case 'binding': $GLOBALS['post']['workflow_id']=2; break;
+            case 'ambiguous': $t['workflow_content'][]=array('id'=>21)+$t['workflow_content'][0]; break;
+            case 'orphan': $t['workflows']=array(); break;
+            case 'removed': $t['images']=array(); break;
+            case 'category': $GLOBALS['access']=false; break;
+            case 'guest': $GLOBALS['guest']=true; break;
+            case 'empty': $t['workflow_approval_points']=array(); break;
+            case 'wrong code': $GLOBALS['post']['approval_10']=2; break;
+        }
+        expect_refusal();
+    });
+}
+foreach (array('image','video') as $type) {
+    foreach (array('new','pending','withdraw','unassigned','preserve','notes') as $case) {
+        tc($type.' '.$case,function()use($case,$type){
+            media_fixture($type);
+            $t = &$GLOBALS['SITE_DB']->tables;
+            $row = array('workflow_content_id'=>20,'workflow_approval_point_id'=>10,'status_code'=>0);
+            if ($case==='pending') $t['workflow_content_status'][]=$row;
+            if ($case==='withdraw' || $case==='notes') {
+                $row['status_code']=1;
+                $t['workflow_content_status'][]=$row;
+                if ($case==='withdraw') {
+                    $t[$type.'s'][0]['validated']=1;
+                    unset($GLOBALS['post']['approval_10']);
+                }
+            }
+            if ($case==='unassigned' || $case==='preserve') {
+                $t['workflow_approval_points'][]=array('id'=>11,'workflow_id'=>1,'workflow_approval_name'=>202,'the_position'=>2);
+                $t['workflow_permissions'][]=array('workflow_approval_point_id'=>11,'usergroup'=>6);
+                if ($case==='preserve') {
+                    $row['workflow_approval_point_id']=11;
+                    $row['status_code']=1;
+                    $t['workflow_content_status'][]=$row;
+                } else {
+                    $GLOBALS['post']['approval_11']=1;
+                }
+            }
+            workflow_update_handler();
+            $status=writes_to('workflow_content_status');
+            $media=writes_to($type.'s');
+            ck(count($status)===($case==='notes'?0:1),'only a permitted change');
+            if ($status) {
+                ck($status[0][0]===(in_array($case,array('pending','withdraw'))?'update':'insert'),'correct operation');
+                ck($status[0][1][1]['approved_by']===2,'reviewer');
+                ck(($status[0][1][2]['workflow_approval_point_id']??$status[0][1][1]['workflow_approval_point_id'])===10,'own point');
+            }
+            ck(count($media)===(in_array($case,array('unassigned','notes'))?0:1),'validation count');
+            if ($media) ck($media[0][1][2]===array('id'=>7) && $media[0][1][1]['validated']===($case==='withdraw'?0:1),'typed validation');
+            ck(!$GLOBALS['effects'],'no unsolicited notification');
+        });
+    }
+}
+foreach (array('gallery-A','007','0') as $key) {
+    tc('gallery '.$key,function()use($key){
+        reset_fixture();
+        $GLOBALS['permitted']=true;
+        $t=&$GLOBALS['SITE_DB']->tables;
+        $t['galleries']=array(array('name'=>$key));
+        $t['workflow_content'][0]['content_id']=$key;
+        workflow_update_handler();
+        ck(!writes_to('galleries') && count(writes_to('workflow_content_status'))===1,'container decision only');
+        $t['workflow_content']=array();
+        $GLOBALS['SITE_DB']->effects=array();
+        ck(add_content_to_workflow('gallery',$key,1)===42,'attach');
+        ck(writes_to('workflow_content')[0][1][1]['content_id']===$key,'exact name');
+    });
+}
+tc('noncanonical media keys',function(){
+    media_fixture('video');
+    foreach (array('07','7x','+7','7.0','0','-7','',str_repeat('9',30)) as $key) {
+        ck(workflow_gallery_target('video',$key)===null,'not a media key');
+    }
+});
 defect('approval deletion uses collection instead of row',function(){reset_fixture();$GLOBALS['SITE_DB']->tables['workflow_content_status']=array(array('workflow_approval_point_id'=>10,'workflow_content_id'=>20,'status_code'=>0));delete_approval_point(10);return false;});
 defect('approval deletion filters wrong status column',function(){reset_fixture();delete_approval_point(10);return in_array(array('delete',array('workflow_content_status',array('workflow_content_id'=>10))),$GLOBALS['SITE_DB']->effects,true);});
 defect('approval deletion calls undefined helper',function(){reset_fixture();$GLOBALS['SITE_DB']->tables['workflow_approval_points'][0]['workflow_approval_name']=10;delete_approval_point(10);return false;});
-defect('missing status approval bypasses permission lookup',function(){reset_fixture();$p=workflow_update_handler();$found=false;foreach($GLOBALS['SITE_DB']->effects as$e){if($e[0]==='insert'&&$e[1][0]==='workflow_content_status'&&$e[1][1]['status_code']===1){$found=true;}}$GLOBALS['observed_effects']=array('database'=>$GLOBALS['SITE_DB']->effects,'other'=>$GLOBALS['effects']);return $p->name==='redirect'&&$found&&$GLOBALS['permitted']===false;});
 // Transform exact current Core source with real Core override machinery, never execute gallery operations.
 core_function($root.'/sources/global.php','override_str_replace_exactly');source($root.'/sources/override_api.php');
 foreach(array(array('sources_custom/galleries2.php','sources/galleries2.php','init__galleries2'),array('cms/pages/modules_custom/cms_galleries.php','cms/pages/modules/cms_galleries.php','init__cms__pages__modules_custom__cms_galleries'),array('site/pages/modules_custom/galleries.php','site/pages/modules/galleries.php','init__site__pages__modules_custom__galleries'))as$tr){source($root.'/'.$tr[0]);reset_fixture();$original=file_get_contents($root.'/'.$tr[1]);$fn=__NAMESPACE__.'\\'.$tr[2];foreach(array(false,true)as$installed){tc('override '.$tr[2].' '.json_encode($installed),function()use($tr,$original,$fn,$installed,$scratch){reset_fixture();$GLOBALS['SITE_DB']->installed=$installed;try{$out=$fn($original);if(!$installed){ck($out===$original,'uninstalled source unchanged');}else{ck($out!==$original,'installed source transformed');file_put_contents($scratch.'/'.str_replace('/','_',$tr[1]),$out);}$GLOBALS['override_results'][]=array('override'=>$tr[0],'installed'=>$installed,'result'=>'transformed','changed'=>$out!==$original);}catch(FixtureStop$e){ck($installed&&strpos($e->getMessage(),'CORRUPT_OVERRIDE')===0,'native override failure only');$GLOBALS['override_results'][]=array('override'=>$tr[0],'installed'=>$installed,'result'=>'native_override_failure','error'=>$e->getMessage());}});}}
-echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'harness_failures'=>$failures,'observed_unsupported_behaviors'=>$observed,'override_results'=>$override_results,'captured_missing_status_effects'=>$GLOBALS['observed_effects']??array(),'compatibility_accepted'=>false,'limits'=>'Actual unmodified addon helpers/forms/registry/admin and unvalidated declarations, real Core CRUD/notification parents and override API/exact replacement helper against actual Core gallery sources. Native PHP strings/arrays only. All DB/schema/approval/validation/deletion/language/notification/member/form/redirect services captured; no SQL or real users/content/approvals/definition changes. Successful transformed source syntax checked separately, never gallery-executed. No real CMS/bootstrap/override-loader/Tempcode/install/FPM/browser/authorization/security/exploitability/visual/lifecycle acceptance. Diagnostic defects require #243 review; owner excluded pending repair/replacement; no production fixes or selection addition.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
+echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'harness_failures'=>$failures,'observed_unsupported_behaviors'=>$observed,'override_results'=>$override_results,'captured_missing_status_effects'=>$GLOBALS['observed_effects']??array(),'compatibility_accepted'=>false,'limits'=>'Actual candidate addon helpers/forms/registry/admin and unvalidated declarations, real Core CRUD/notification parents and override API/exact replacement helper against actual Core gallery sources. Native PHP strings/arrays only. All DB/schema/approval/validation/deletion/language/notification/member/form/redirect services captured; no SQL or real users/content/approvals/definition changes. Successful transformed source syntax checked separately, never gallery-executed. No real CMS/bootstrap/override-loader/Tempcode/install/FPM/browser/authorization/security/exploitability/visual/lifecycle acceptance. Diagnostic defects require #243 review; owner excluded pending repair/replacement; no selection addition.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
