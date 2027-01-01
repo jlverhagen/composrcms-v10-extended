@@ -46,3 +46,25 @@ Core fdc13394 and Hub e632554e. The Hub diagnostic accepts the historical baseli
 ### Remaining work
 
 Keep #243 open. Test complete installed workflows, activation and upgrade preservation, stale forms, request checks, notification privacy and delivery, current visibility and permission changes, authenticated browser behaviour and concurrent edits. Multi-step changes are not yet atomic or recoverable after interruption. Validate the actual gallery, moderation and form integrations together. Preserve the prior order-as-guidance behaviour pending a separate policy decision.
+
+## Installed lifecycle and recovery checkpoint, 2026-12-31
+
+Core a3debf77 and Hub 6c9341a7 remain development-only. Workflows is still excluded. The native module version is now 2. Upgrading adds workflow_pending with a unique workflow-content key and a temporary plan containing the original reviewer, expected state, requested decisions and private notes. The original five tables remain intact. Treat pending plans as private data, including in backups. Successful completion removes the plan.
+
+### Saving and recovering a review
+
+- The form carries a revision of its definition, grants, binding, notes, target and status rows. A database advisory lock serializes participating approval submissions and administrator saves. Reload after a conflict. This is not a general lock on other gallery editors.
+- The handler records intent before writing a status. It withdraws visibility before revocation and publishes only after checking status and notes. An interrupted decision requires the original reviewer to choose resume. Resume checks current access, grants and expected state, accepts steps already completed and ignores new form changes. Conflicts remain pending for investigation. Recovery never replays notification dispatch.
+- Review notices use a generic message without submitted URLs, status lists or notes. Explicit author and selected approval-group recipients are deduplicated and filtered for category and page access. The sender and guests are excluded. Delivery remains subject to the normal notification hook. No reliable delivery guarantee is made for an interruption after completion.
+- A stale definition or an edit to a definition with a pending decision is refused. The lock does not make multi-step administrator edits crash-atomic.
+
+### Private evidence
+
+- The Core module installer created a legacy version 1 installation. Its populated version 2 upgrade preserved all five original tables' rows and the repeat upgrade returned no changes. A separate empty clone passed clean version 2 installation, repeat upgrade, uninstall (zero workflow tables) and reinstall (six tables).
+- On PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14 the native loader read the revision and rejected the populated module uninstall callback. The callback was invoked directly. Core's full uninstall dispatcher removes registration and access metadata before calling it. Do not invoke full removal on populated sites. A preflight before unregistering is still needed.
+- Private MyISAM tests used the installed database adapter and actual handler code with synthetic identity, forum, language and notification services. Separate processes exited after a status write and after withdrawal notes. No partial approval made the image live. A different reviewer, lost grants, later notes and duplicate resume were refused. The matching reviewer completed each operation without replay or a remaining journal row. Each of four two-worker races had one successful administrator save and one stale rejection.
+- The matching Hub diagnostic passed 306 assertions in 69 cases on each runtime. These include captured notification arguments, a late interruption after validation and stale form checks. Three transformed gallery files passed syntax checks per runtime. Core export fixtures and Hub packaging rejection passed on all four runtimes. No archive or live message was sent.
+
+### Limits
+
+The installed recovery tests used MyISAM. Earlier InnoDB temporary-table checks did not exercise version 2 recovery. Full package removal, browser form and request handling, recovery access after content becomes visible, pending decisions whose original reviewers are no longer eligible, competing gallery writes, administrative interruption and private delivery integration still need review. No shared site or production records were used.
