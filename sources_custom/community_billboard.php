@@ -88,7 +88,7 @@ function add_community_billboard_message($message, $days, $notes, $validated)
     }
     require_code('global4');
     prevent_double_submit('ADD_COMMUNITY_BILLBOARD', null, $message);
-    $map = ['notes' => $notes, 'activation_time' => null, 'active_now' => 0, 'days' => $days,
+    $map = ['bb_token' => '', 'notes' => $notes, 'activation_time' => null, 'active_now' => 0, 'days' => $days,
         'order_time' => time(), 'member_id' => get_member()];
     $map += insert_lang_comcode('the_message', $message, 2);
     $id = $GLOBALS['SITE_DB']->query_insert('community_billboard', $map, true);

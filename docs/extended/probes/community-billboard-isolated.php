@@ -166,7 +166,7 @@ function community_fixture_template($name,$params=array()) {
 class ForumFixture { function is_super_admin($id){return true;} function member_profile_hyperlink($id){return make_string_tempcode('Fixture member '.strval($id));} }
 class DBFixture {
     public $pdo;public $failQuery=false;public $queries=0;public $schema=array();public $writes=array();public $queueOverride=false;public $failChecklist=false;
-    function __construct(){$this->pdo=new PDO('sqlite::memory:');$this->pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);$this->pdo->exec('CREATE TABLE community_billboard(id INTEGER PRIMARY KEY AUTOINCREMENT,member_id INTEGER,the_message TEXT,days INTEGER,order_time INTEGER,activation_time INTEGER NULL,active_now INTEGER,notes TEXT,bb_token TEXT)');
+    function __construct(){$this->pdo=new PDO('sqlite::memory:');$this->pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);$this->pdo->exec('CREATE TABLE community_billboard(id INTEGER PRIMARY KEY AUTOINCREMENT,member_id INTEGER,the_message TEXT,days INTEGER,order_time INTEGER,activation_time INTEGER NULL,active_now INTEGER,notes TEXT,bb_token TEXT NOT NULL DEFAULT "")');
         $this->pdo->exec('CREATE TABLE billboard_orders(o_token TEXT PRIMARY KEY,o_member INTEGER,o_state TEXT,o_before INTEGER,o_time INTEGER,o_total INTEGER,o_payload TEXT,o_message TEXT,o_row INTEGER,o_days INTEGER,o_reviewer INTEGER)');
     }
     function table_exists($table){$q=$this->pdo->prepare("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name=?");$q->execute(array($table));return $q->fetchColumn()>0;}
@@ -212,6 +212,7 @@ foreach ([null,1,3,4,5] as $version) {
         $m->install($version);
         $ops=array_column($db->schema,0);
         $expected=$version===null?['create','index','create','index']:($version<4?['rename','alter','field','create','index']:($version===4?['field','create','index']:[]));
+        if ($version===null) ck($db->schema[0][1][1]['bb_token']==='ID_TEXT','non-null reference');
         ck($ops===$expected,'upgrade steps '.json_encode($ops));
         $m->uninstall();
         ck(!$db->table_exists('community_billboard'),'empty table removed');

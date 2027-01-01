@@ -76,7 +76,7 @@ class Module_admin_community_billboard extends Standard_crud_module
                 'order_time' => 'TIME',
                 'activation_time' => '?TIME',
                 'active_now' => 'BINARY',
-                'bb_token' => '?ID_TEXT',
+                'bb_token' => 'ID_TEXT',
                 'notes' => 'LONG_TEXT'
             ));
 
@@ -91,7 +91,7 @@ class Module_admin_community_billboard extends Standard_crud_module
             $GLOBALS['SITE_DB']->alter_table_field('community_billboard', 'user_id', 'MEMBER', 'member_id');
         }
         if ($upgrade_from !== null && $upgrade_from < 5 && !$GLOBALS['SITE_DB']->query_select_value_if_there('db_meta', 'm_name', ['m_table' => 'community_billboard', 'm_name' => 'bb_token'])) {
-            $GLOBALS['SITE_DB']->add_table_field('community_billboard', 'bb_token', '?ID_TEXT');
+            $GLOBALS['SITE_DB']->add_table_field('community_billboard', 'bb_token', 'ID_TEXT', '');
         }
         if (($upgrade_from === null || $upgrade_from < 5) && !$GLOBALS['SITE_DB']->table_exists('billboard_orders')) {
             $GLOBALS['SITE_DB']->create_table('billboard_orders', [
