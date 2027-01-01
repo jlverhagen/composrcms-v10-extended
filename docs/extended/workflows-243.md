@@ -76,6 +76,16 @@ Core 6541582d and Hub 71ec0143 remain development candidates. Workflows stays ex
 - Stale and non-admin requests were refused. An exit immediately after archive insertion blocked reviewer resume and allowed administrative retry without duplicate history. Both gallery confirmations used the module route with captured form and redirect services. A fresh image decision could subsequently complete. No live notifications were dispatched.
 - PHP 8.2 through 8.5 each passed 326 assertions across 71 cases, transformed source syntax and Hub exclusion checks. Changed PHP files also passed syntax checks.
 
-### Remaining limits
+### Limits at the version 3 checkpoint
 
 Installed handler tests use the real database adapter with synthetic identities, forum, notification and rendering services. Authenticated browser forms, actual gallery editor requests, private delivery, deleted or missing targets and concurrent uninstall versus new data still need separate review. The preflight checks existing records and does not lock out concurrent writers. No release, shared installation or distribution change is implied.
+
+### Deleted targets and concurrent removal
+
+Core fe894a98 and Hub 19480773 remain excluded development candidates. The following checks supersede the previous deletion and concurrent removal limits.
+
+- The four Core lifecycle entry points hold the same database advisory lock as workflow saves, attachments, decisions and deletion cleanup. Nested module and soft removal share the outer lock. After waiting, writers read the current module version before touching optional tables. Legacy installations must upgrade the module before using these writes. This coordinates participating Core and addon code only. Direct SQL, old code and third-party writers outside the lock are not covered.
+- Two independent PHP processes raced on an empty disposable schema. When removal held the lock first, the waiting writer refused after unregistering and zero workflow tables remained. With the writer first, removal waited and refused after the definition was saved. All seven tables and the v3 registration remained. All four populated removal paths were also refused.
+- Native gallery add, edit and delete ran twice on both MyISAM and the isolated InnoDB workload tables. Each deletion archived the exact synthetic gallery binding, both status records and a pending plan before clearing live workflow rows. No content was recreated. Deletion archives contain private notes and decisions and must be treated as private data. The archive actor for native deletion is the deleting member.
+- For pending reviews with a missing binding or confirmed missing target, an administrator can explicitly archive remaining records. A permission failure alone does not establish deletion. Restoration after preview invalidates confirmation. Changed notes after interrupted archival block cleanup. Reconciliation occurs by binding ID and does not search for substitute content.
+- The diagnostic ran 352 assertions in 76 cases per runtime on PHP 8.2 to 8.5, with transformed source checks and Hub packaging refusal. The synthetic cases cover gallery, image and video deletion, missing bindings, changed history and restored targets. Actual browser submissions and authenticated recovery confirmation remain pending. The installed gallery API checks were CLI calls.
