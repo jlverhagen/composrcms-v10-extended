@@ -1,0 +1,145 @@
+<?php
+/** CLI-only synthetic scheduler and block. No network, database or site configuration. */
+if (PHP_SAPI !== 'cli') {
+    exit(2);
+}
+error_reporting(E_ALL);
+set_error_handler(function ($n, $s, $f, $l) { throw new ErrorException($s, 0, $n, $f, $l); });
+$root = $argv[1];
+require $root . '/sources_custom/youtube_channel.php';
+require $root . '/sources_custom/hooks/systems/cron/youtube_channel.php';
+require $root . '/sources_custom/blocks/youtube_channel.php';
+
+$checks = $cases = 0;
+$failures = $vectors = [];
+$SITE_INFO = ['master_password' => 'synthetic-only'];
+$options = ['youtube_channel_block_api_key' => 'site-fixture', 'youtube_channel_block_update_time' => '60'];
+function require_code($name) {}
+function require_lang($name) {}
+function require_javascript($name) { check247($name === 'youtube_channel'); }
+function get_site_salt() { return 'fixture'; }
+function get_option($name) { return $GLOBALS['options'][$name]; }
+function do_lang($key) { return $key; }
+function check247($ok) {
+    $GLOBALS['checks']++;
+    if (!$ok) { throw new RuntimeException('check at line ' . debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0]['line']); }
+}
+function test247($name, $fn) {
+    $GLOBALS['cases']++;
+    try { $fn(); } catch (Throwable $e) { $GLOBALS['failures'][] = ['case' => $name, 'error' => $e->getMessage()]; }
+}
+class Tempcode {
+    public $pieces = [];
+    public function attach($item) { $this->pieces[] = $item; }
+}
+function do_template($name, $params) { return $params; }
+
+class FeedFixture {
+    public $rows = [];
+    public $busy = false;
+    public function table_exists($table) { return $table === 'youtube_feeds'; }
+    public function query_select_value(...$args) { return count($this->rows); }
+    public function query_insert($table, $row, ...$args) { $this->rows[$row['y_id']] = $row; }
+    public function query_select($table, $fields, $where, $end, $limit) {
+        if ($where) { return isset($this->rows[$where['y_id']]) ? [$this->rows[$where['y_id']]] : []; }
+        return array_slice(array_values(array_filter($this->rows, fn($r) => $r['y_due'] <= time())), 0, $limit);
+    }
+    public function query_delete($table, $where, $end = '') {
+        if ($where) { unset($this->rows[$where['y_id']]); }
+    }
+    public function query_update($table, $changes, $where, ...$args) {
+        $id = $where['y_id'];
+        if ($this->busy || array_diff_assoc($where, $this->rows[$id])) { return 0; }
+        $this->rows[$id] = $changes + $this->rows[$id];
+        return 1;
+    }
+}
+
+class CronFixture extends Hook_cron_youtube_channel {
+    public $calls = [];
+    public $fail = false;
+    protected function request($method, $params, $key) {
+        $this->calls[] = [$method, $params];
+        if ($this->fail) { throw new RuntimeException('rate limited', 429); }
+        check247(in_array($key, ['site-fixture','inline-fixture'], true));
+        if ($method === 'channels') {
+            return ['items' => [['id' => 'UCfixture', 'snippet' => ['title' => 'Channel <test>'],
+                'contentDetails' => ['relatedPlaylists' => ['uploads' => 'PLfixture']]]]];
+        }
+        if ($method === 'playlistItems') {
+            $ids = isset($params['pageToken']) ? ['fixture247D'] : ['fixture247A','fixture247B','fixture247C'];
+            return ['items' => array_map(fn($id) => ['contentDetails' => ['videoId' => $id]], $ids), 'nextPageToken' => 'page2'];
+        }
+        check247($method === 'videos');
+        $rows = [];
+        foreach (array_reverse(explode(',', $params['id'])) as $id) {
+            if ($id === 'fixture247B') { continue; }
+            $rows[] = ['id' => $id, 'snippet' => ['title' => 'Fixture video <script>', 'description' => '[b]Literal & <script>',
+                'publishedAt' => '2026-01-01T00:00:00Z'], 'contentDetails' => ['duration' => 'P1DT2H3S'],
+                'status' => ['privacyStatus' => 'public', 'embeddable' => $id !== 'fixture247C']];
+        }
+        return ['items' => $rows];
+    }
+}
+$SITE_DB = new FeedFixture();
+$block = new Block_youtube_channel();
+$cron = new CronFixture();
+$map = ['name' => '@sample', 'show_player' => '3'];
+test247('cold render and duplicate views', function () use ($block, $map, $cron, $SITE_DB) {
+    check247($block->caching_environment() === null);
+    check247($block->run($map)['CHANNEL_ERROR'] === 'YOUTUBE_PENDING');
+    $block->run($map + ['style' => '3']);
+    check247(count($SITE_DB->rows) === 1 && !$cron->calls);
+    check247(!str_contains(serialize($SITE_DB->rows), 'site-fixture'));
+    $SITE_DB->busy = true;
+    $cron->run();
+    $SITE_DB->busy = false;
+    check247(!$cron->calls);
+});
+test247('batched pagination, ordered public results and unavailable statistics', function () use ($block, $map, $cron, &$vectors) {
+    $cron->run();
+    check247(count($cron->calls) === 5 && $cron->calls[0][1]['forHandle'] === 'sample');
+    check247($cron->calls[2][1]['id'] === 'fixture247A,fixture247B,fixture247C');
+    $main = $block->run($map);
+    $styles = $main['CONTENT']->pieces;
+    unset($main['CONTENT']);
+    $vectors[] = ['main' => $main, 'styles' => $styles];
+    check247($main['CHANNEL_NAME'] === 'Channel <test>');
+    check247(array_column($styles, 'VIDEO_ID') === ['fixture247A','fixture247C','fixture247D']);
+    check247(array_column($styles, 'COUNT') === ['1','2','3']);
+    check247(array_column($styles, 'SHOWPLAYER') === ['1','0','1']);
+    check247($styles[0]['RATING_LIKES'] === '' && $styles[0]['RATING_DISLIKES'] === '');
+    check247($styles[0]['DURATION_NUMERIC'] === '26:00:03');
+    $slice = $block->run($map + ['start_video' => '2', 'max_videos' => '1'])['CONTENT']->pieces;
+    check247(count($slice) === 1 && $slice[0]['VIDEO_ID'] === 'fixture247C');
+    $cron->run();
+    check247(count($cron->calls) === 5);
+});
+test247('throttling and stale expiry', function () use ($SITE_DB, $cron, $block, $map) {
+    $id = array_key_first($SITE_DB->rows);
+    $SITE_DB->rows[$id]['y_due'] = time() - 1;
+    $cron->fail = true;
+    $cron->run();
+    $cron->fail = false;
+    check247($SITE_DB->rows[$id]['y_due'] >= time() + 3598);
+    check247(count($block->run($map)['CONTENT']->pieces) === 3);
+    $SITE_DB->rows[$id]['y_saved'] = time() - Youtube_channel_feed::MAX_AGE - 1;
+    check247($block->run($map)['CHANNEL_ERROR'] === 'YOUTUBE_UNAVAILABLE');
+});
+test247('credential separation', function () use ($SITE_DB, $block, $map, $cron) {
+    $block->run($map + ['api_key' => 'inline-fixture']);
+    check247(count($SITE_DB->rows) === 2 && !str_contains(serialize($SITE_DB->rows), 'inline-fixture'));
+    $cron->run();
+    check247(count($cron->calls) === 11);
+    $GLOBALS['options']['youtube_channel_block_api_key'] = 'rotated';
+    check247($block->run($map)['CHANNEL_ERROR'] === 'YOUTUBE_PENDING');
+});
+foreach (['id=UCsample' => 'id','username=user' => 'forUsername','user' => 'forUsername','@abc' => 'forHandle','' => 'playlistId'] as $name => $type) {
+    test247($type, function () use ($name, $type) { check247(Youtube_channel_feed::source(['name' => $name, 'playlist_id' => 'PL123'])[0] === $type); });
+}
+foreach (['PT0S'=>'00:00:00','PT1M'=>'00:01:00','PT25H1M2S'=>'25:01:02','P1D'=>'24:00:00','P2DT3H4S'=>'51:00:04','PT1H5S'=>'01:00:05','PT65M'=>'01:05:00','PT'=>null,'P1DT'=>null,'P1M'=>null] as $in => $out) {
+    test247($in, function () use ($in, $out) { check247((Youtube_channel_feed::duration($in)[0] ?? null) === $out); });
+}
+file_put_contents($argv[2], json_encode($vectors, JSON_THROW_ON_ERROR));
+echo json_encode(['php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'render_vectors'=>count($vectors)], JSON_PRETTY_PRINT) . "\n";
+exit($failures ? 1 : 0);
