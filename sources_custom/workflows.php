@@ -435,8 +435,10 @@ function workflow_finish_approval($row, $target, $plan)
         }
         workflow_set_visibility($row, $target, 1);
     }
-    $check = workflow_gallery_target($row['content_type'], $row['content_id']);
-    if ($check === null || $check['revision'] !== $target['revision'] || $check['validated'] !== $plan['visibility']) {
+    $binding = $db->query_select('workflow_content', array('*'), array('id' => $id));
+    $check = empty($binding) ? null : workflow_review_target($binding[0], $row['workflow_id']);
+    if ($check === null || $check['validated'] !== $plan['visibility'] ||
+        $binding[0]['notes'] !== $plan['notes'] || workflow_operation_scope($binding[0], $check) !== $plan['scope']) {
         warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
     }
     $db->query_delete('workflow_pending', array('wp_content' => $id));
@@ -955,6 +957,13 @@ function workflow_update_locked()
  * @return ?AUTO_LINK The content's ID in the workflow_content table. (null: if not added (eg. told to use default when there isn't one))
  */
 function add_content_to_workflow($content_type = '', $content_id = '', $workflow_id = null, $remove_existing = false)
+{
+    return workflow_locked(function () use ($content_type, $content_id, $workflow_id) {
+        return workflow_attach_locked($content_type, $content_id, $workflow_id);
+    });
+}
+
+function workflow_attach_locked($content_type, $content_id, $workflow_id)
 {
     require_code('content');
 

@@ -16,6 +16,9 @@ class FixtureStop extends \RuntimeException{}
 function require_code(...$a){}function require_lang(...$a){}function get_file_base(){return $GLOBALS['root'];}
 function i_solemnly_declare(...$a){}function cms_version_number(){return 10.0;}
 function critical_error($code,...$a){throw new FixtureStop($code.': '.implode(' ',$a));}function warn_exit($s){throw new FixtureStop('WARN '.$s);}function fatal_exit($s){throw new FixtureStop('FATAL '.$s);}
+function get_param_integer($name){return 20;}
+function build_url($params,$zone){return '/fixture';}
+function get_screen_title($name){return new Tempcode('title');}
 function get_member(){return $GLOBALS['actor']??2;}function is_guest(...$a){return ($a[0]??null)===1 || ($GLOBALS['guest']??false);}function get_module_zone($m){return 'adminzone';}function has_actual_page_access(...$a){return ($a[0]??null)!==4 && $GLOBALS['access'];}
 function do_lang($s,...$a){return $s;}function do_lang_tempcode($s,...$a){return $s;}function do_notification_lang($s,...$a){$GLOBALS['body_args']=$a;return $s;}
 function get_site_default_lang(){return 'EN';}function get_translated_text($s,...$a){return 'Translated '.strval($s);}function escape_html($s){return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
@@ -305,7 +308,10 @@ foreach (['images','videos'] as $table) {
         try {workflow_recovery_preview(20);ck(false,'reviewer archive');}
         catch(FixtureStop $e){ck($e->getMessage()==='WARN ACCESS_DENIED','administrator only');}
         $GLOBALS['actor']=9;
-        $revision=workflow_recovery_preview(20)[0];
+        $module=new Module_admin_workflow();
+        $preview=$module->run_start('recover');
+        ck($preview->name==='FORM_SCREEN' && workflow_pending(20)!==null,'read-only confirmation');
+        $revision=$preview->params['HIDDEN']->params['value'];
         $db->tables[$table][0]['title']='Changed';
         try {workflow_abandon(20,$revision);ck(false,'stale archive');}
         catch(FixtureStop $e){ck($e->getMessage()==='WARN WORKFLOW_CONFLICT','preview expired');}
@@ -318,7 +324,9 @@ foreach (['images','videos'] as $table) {
         try {workflow_update_handler();ck(false,'archived decision resumed');}
         catch(FixtureStop $e){ck($e->getMessage()==='WARN WORKFLOW_CONFLICT','archive blocks resume');}
         $GLOBALS['actor']=9;
-        workflow_abandon(20,workflow_recovery_preview(20)[0]);
+        $preview=$module->run_start('recover');
+        $GLOBALS['post']=['abandon'=>1,'recovery_revision'=>$preview->params['HIDDEN']->params['value']];
+        ck($module->run_start('recover')->name==='redirect','admin route');
         ck(workflow_pending(20)===null && count($db->tables['workflow_recovery'])===1,'archive once');
         ck(workflow_status_snapshot(20)[10]===[0,2] && !$GLOBALS['effects'] && !writes_to($table),'fresh review needed without publication');
         $GLOBALS['actor']=2;
