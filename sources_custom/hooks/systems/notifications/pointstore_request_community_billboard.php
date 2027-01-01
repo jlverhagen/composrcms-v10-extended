@@ -18,6 +18,36 @@
  */
 class Hook_notification_pointstore_request_community_billboard extends Hook_notification__Staff
 {
+    // Notices contain unmoderated text. A staff subscription alone is insufficient.
+    private function can_review($member_id)
+    {
+        require_code('permissions');
+        return !is_guest($member_id) && has_actual_page_access($member_id, 'admin_community_billboard', 'adminzone');
+    }
+
+    public function member_could_potentially_enable($notification_code, $member_id, $category = null)
+    {
+        return $this->can_review($member_id) && parent::member_could_potentially_enable($notification_code, $member_id, $category);
+    }
+
+    public function member_has_enabled($notification_code, $member_id, $category = null)
+    {
+        return $this->can_review($member_id) && parent::member_has_enabled($notification_code, $member_id, $category);
+    }
+
+    public function list_members_who_have_enabled($notification_code, $category = null, $to_member_ids = null, $start = 0, $max = 300)
+    {
+        list($members, $more) = parent::list_members_who_have_enabled($notification_code, $category, $to_member_ids, $start, $max);
+        foreach ($members as $member_id => $setting) {
+            if (!$this->member_could_potentially_enable($notification_code, $member_id, $category)) {
+                unset($members[$member_id]);
+            }
+        }
+
+        // Preserve the parent's cursor even if this entire page was filtered out.
+        return array($members, $more);
+    }
+
     /**
      * Find the initial setting that members have for a notification code (only applies to the member_could_potentially_enable members).
      *

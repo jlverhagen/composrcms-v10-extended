@@ -11,7 +11,7 @@ function get_option($s) { return $s === 'output_streaming' ? '0' : ($GLOBALS['op
 function get_param_integer($s, $default = 0) { return $default; }
 function get_param_string($s, $default = '') { return $GLOBALS['get'][$s] ?? $default; }
 function get_value($s) { return null; }
-function require_code($s) { ck(in_array($s, array('symbols','symbols2','lang','urls','crypt','crud_module','community_billboard','global4','form_templates','notifications','points2','templates_donext','templates_results_table'), true), 'named loader '.$s); }
+function require_code($s) { ck(in_array($s, array('symbols','symbols2','lang','urls','crypt','crud_module','community_billboard','global4','form_templates','notifications','permissions','points2','templates_donext','templates_results_table'), true), 'named loader '.$s); }
 function addon_installed($s) { return $s==='community_billboard' ? $GLOBALS['installed'] : true; }
 function user_lang() { return $GLOBALS['fixture_lang']; }
 function fallback_lang() { return 'EN'; }
@@ -121,6 +121,8 @@ function prevent_double_submit(...$args){$GLOBALS['double_submit'][]=$args;}
 function post_param_integer($k,$default=null){return $GLOBALS['post'][$k]??$default;}
 function post_param_string($k,$default=''){return $GLOBALS['post'][$k]??$default;}
 function available_points($member){ck($member===2,'named point balance');return $GLOBALS['points'];}
+function is_guest($member){return $member===1;}
+function has_actual_page_access($member,$page,$zone){ck($member===5&&$page==='admin_community_billboard'&&$zone==='adminzone','Billboard management access');return false;}
 function has_privilege($member,$priv){ck($member===2&&$priv==='give_points_self','named privilege');return $GLOBALS['privileged'];}
 function get_db_type(){return 'sqlite';}
 function get_site_salt(){return 'fixture';}
@@ -202,7 +204,7 @@ function seed_rng($wanted){for($seed=0;$seed<100;$seed++){mt_srand($seed);if(mt_
 reset_fixture();
 tc('registry and public metadata',function()use($root){$r=new Hook_addon_registry_community_billboard();ck(count($r->get_file_list())===20,'20 registered payloads');foreach($r->get_file_list()as$p)ck(is_file($root.'/'.$p),'payload '.$p);ck($r->get_dependencies()['requires']===array('pointstore'),'pointstore dependency');ck($r->get_version()===10.01,'CMS version');ck($r->get_chmod_array()===array()&&$r->get_chmod_array(true)===array(),'no chmod declarations');foreach(array('get_author','get_description','get_category','get_licence','get_default_icon')as$m)ck(is_string($r->$m())&&$r->$m()!=='','metadata '.$m);ck(count($r->tpl_previews())===4,'four preview mappings');});
 foreach(array('system_community_billboard'=>'','community_billboard'=>'200','is_on_community_billboard_buy'=>'1')as$name=>$default){tc('config '.$name,function()use($name,$default){$class='Hook_config_'.$name;$h=new $class();ck($h->get_details()['addon']==='community_billboard','addon owner');ck($h->get_default()===$default,'unchanged default');});}
-tc('notification navigation import declarations',function(){$h=new Hook_notification_pointstore_request_community_billboard();ck($h instanceof Hook_notification__Staff,'actual notification parent');ck($h->get_initial_setting('pointstore_request_community_billboard')===A_NA,'unchanged default');ck(count($h->list_handled_codes())===1,'one code');ck((new Hook_admin_import_types_community_billboard())->run()===array('community_billboard'=>'COMMUNITY_BILLBOARD_ARCHIVE'),'import mapping');ck(count((new Hook_page_groupings_community_billboard())->run())===1,'one navigation entry');});
+tc('notification navigation import declarations',function(){$h=new Hook_notification_pointstore_request_community_billboard();ck($h instanceof Hook_notification__Staff,'actual notification parent');ck($h->get_initial_setting('pointstore_request_community_billboard')===A_NA,'unchanged default');ck(count($h->list_handled_codes())===1,'one code');if(method_exists($h,'can_review')){foreach([1,5] as $denied){ck(!$h->member_could_potentially_enable('pointstore_request_community_billboard',$denied),'management required for subscription');ck(!$h->member_has_enabled('pointstore_request_community_billboard',$denied),'management required for existing subscription');}}ck((new Hook_admin_import_types_community_billboard())->run()===array('community_billboard'=>'COMMUNITY_BILLBOARD_ARCHIVE'),'import mapping');ck(count((new Hook_page_groupings_community_billboard())->run())===1,'one navigation entry');});
 foreach ([null,1,3,4,5] as $version) {
     tc('schema '.json_encode($version),function()use($version){
         reset_fixture();
