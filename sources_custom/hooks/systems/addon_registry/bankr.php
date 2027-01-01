@@ -36,7 +36,7 @@ class Hook_addon_registry_bankr
      */
     public function get_version()
     {
-        return cms_version_number();
+        return 10.01;
     }
 
     /**
@@ -149,7 +149,7 @@ class Hook_addon_registry_bankr
      */
     public function uninstall()
     {
-        $GLOBALS['SITE_DB']->drop_table_if_exists('bank');
+        // Deposits and payment evidence survive removal and reinstallation.
     }
 
     /**
@@ -159,7 +159,17 @@ class Hook_addon_registry_bankr
      */
     public function install($upgrade_from = null)
     {
-        if (is_null($upgrade_from)) {
+        if (!$GLOBALS['SITE_DB']->table_exists('bank_payouts')) {
+            $GLOBALS['SITE_DB']->create_table('bank_payouts', [
+                'a_member' => '*MEMBER',
+                'a_source' => '*ID_TEXT',
+                'a_state' => 'ID_TEXT',
+                'a_amount' => 'INTEGER',
+                'a_before' => 'INTEGER',
+                'a_time' => 'TIME',
+            ]);
+        }
+        if (!$GLOBALS['SITE_DB']->table_exists('bank')) {
             $GLOBALS['SITE_DB']->create_table('bank', array(
                 'id' => '*AUTO',
                 'member_id' => 'MEMBER',

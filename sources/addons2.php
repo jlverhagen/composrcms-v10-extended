@@ -1168,7 +1168,7 @@ function install_addon($file, $files = null, $do_files = true, $do_db = true, $v
     $paired = false;
     // A cached registry hit can outlive removal of the child preview files.
     // Use actual registration so a fresh install records template ownership.
-    $was_already_installed = in_array($addon, array('wordpress_style_page_children', 'world_regions', 'youtube_channel_integration_block', 'composer'), true)
+    $was_already_installed = in_array($addon, array('wordpress_style_page_children', 'world_regions', 'youtube_channel_integration_block', 'composer', 'bankr', 'banner_click_points'), true)
         ? ($GLOBALS['SITE_DB']->query_select_value_if_there('addons', 'addon_name', array('addon_name' => $addon)) !== null)
         : addon_installed($addon, true);
     if (!$managed) {

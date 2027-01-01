@@ -122,11 +122,14 @@ function banners_script($ret = false, $type = null, $dest = null, $b_type = null
         $unique = ($test === null) || ($test < time() - 60 * 60 * 24);
 
         // Find the information about the dest
-        $rows = $GLOBALS['SITE_DB']->query_select('banners', array('site_url', 'hits_to', 'campaign_remaining'), array('name' => $dest));
+        $with_rewards = addon_installed('banner_click_points') && !get_mass_import_mode();
+        $fields = $with_rewards ? array('*') : array('site_url', 'hits_to', 'campaign_remaining');
+        $rows = $GLOBALS['SITE_DB']->query_select('banners', $fields, array('name' => $dest));
         if (!array_key_exists(0, $rows)) {
             warn_exit(do_lang_tempcode('MISSING_RESOURCE', 'banner'));
         }
         $myrow = $rows[0];
+        $clicked_banner = $myrow; // Preserve eligibility before campaign accounting and source lookup.
         $url = $myrow['site_url'];
         $page_link = url_to_page_link($url);
         if ($page_link != '') {
@@ -170,10 +173,21 @@ function banners_script($ret = false, $type = null, $dest = null, $b_type = null
             }
         }
 
+        // Resolve a single identity before writing. No reward is triggered by generic SQL.
+        $reward_hook = null;
+        if ($with_rewards) {
+            require_code('hooks/systems/upon_query/banner_click_points');
+            $hook = new Hook_upon_query_banner_click_points();
+            if (method_exists($hook, 'click_member')) {
+                $reward_hook = $hook;
+            }
+        }
+        $click_member = ($reward_hook === null) ? get_member() : $reward_hook->click_member();
+
         // Log the click
         $GLOBALS['SITE_DB']->query_insert('banner_clicks', array(
             'c_date_and_time' => time(),
-            'c_member_id' => get_member(),
+            'c_member_id' => $click_member,
             'c_ip_address' => get_ip_address(),
             'c_source' => $source,
             'c_banner_id' => $dest
@@ -181,6 +195,9 @@ function banners_script($ret = false, $type = null, $dest = null, $b_type = null
 
         if ((strpos($url, "\n") !== false) || (strpos($url, "\r") !== false)) {
             log_hack_attack_and_exit('HEADER_SPLIT_HACK');
+        }
+        if ($reward_hook !== null) {
+            $reward_hook->reward($clicked_banner, $click_member);
         }
         header('Location: ' . escape_header($url));
     } // Being called to display a banner

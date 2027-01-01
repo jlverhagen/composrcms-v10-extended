@@ -107,8 +107,14 @@ class Hook_pointstore_bank
             }
         }
 
-        // Actuate
         require_code('points2');
+        if (!function_exists('points_award_once') || !$GLOBALS['SITE_DB']->table_exists('bank_payouts')
+            || $bank_dividend < 0 || $bank_dividend > 2147483647 || $amount > 2147483647
+            || ($amount > 0 && $amount > intdiv(2147483647 * 100 + 49, 100 + $bank_dividend))) {
+            return warn_screen($title, do_lang_tempcode('BANK_UNAVAILABLE'));
+        }
+
+        // Actuate
         charge_member(get_member(), $amount, do_lang('BANKING'));
         $GLOBALS['SITE_DB']->query_insert('bank', array('add_time' => time(), 'member_id' => get_member(), 'amount' => $amount, 'dividend' => $bank_dividend));
 

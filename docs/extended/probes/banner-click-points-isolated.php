@@ -37,7 +37,7 @@ require $root . '/sources_custom/hooks/systems/upon_query/banner_click_points.ph
 $r = new Hook_addon_registry_banner_click_points();
 check($r->get_file_list() === array('sources_custom/hooks/systems/addon_registry/banner_click_points.php', 'sources_custom/hooks/systems/upon_query/banner_click_points.php'), 'registry payloads');
 check($r->get_dependencies()['requires'] === array('banners', 'points'), 'dependencies');
-check($r->get_version() === 10.0, 'CMS version');
+check($r->get_version() === 10.01, 'CMS version');
 check($r->get_chmod_array() === array() && $r->get_chmod_array(true) === array(), 'permissions');
 check($r->get_applicable_tutorials() === array() && $r->get_copyright_attribution() === array(), 'metadata arrays');
 foreach (array('get_category', 'get_author', 'get_licence', 'get_description', 'get_default_icon') as $method) { check(is_string($r->$method()) && $r->$method() !== '', 'metadata string'); }
@@ -49,24 +49,36 @@ foreach (array('SELECT * FROM fixture_banner_clicks', 'SELECT 1', 'UPDATE fixtur
     check($GLOBALS['fixture']['loads'] === 0 && $GLOBALS['fixture']['queries'] === array() && $GLOBALS['fixture']['gifts'] === array(), 'ignored query has no fixture effects');
     check($GLOBALS['FORCE_INVISIBLE_GUEST'] === true && $GLOBALS['MEMBER_CACHED'] === 123, 'ignored query retains context');
 }
-reset_fixture(array('import' => true)); $h->run_post(null, $target, null, null, false, true, 1);
-check($GLOBALS['fixture']['loads'] === 0 && $GLOBALS['fixture']['gifts'] === array(), 'mass import skip');
-reset_fixture(array('guest' => true)); $h->run_post(null, $target, null, null, false, true, 1);
-check($GLOBALS['fixture']['loads'] === 1 && $GLOBALS['fixture']['forum_init'] === 1, 'guest context initialized');
-check($GLOBALS['fixture']['queries'] === array() && $GLOBALS['fixture']['gifts'] === array(), 'guest gets no fixture reward');
-check($GLOBALS['FORCE_INVISIBLE_GUEST'] === false && $GLOBALS['MEMBER_CACHED'] === null, 'existing context reset retained');
-foreach (array(0, '0', 1, '1', 2) as $count) {
-    reset_fixture(array('count' => $count)); $h->run_post(null, $target, 1, 0, false, true, 1);
-    check($GLOBALS['fixture']['queries'] === array(array('banner_clicks', 'COUNT(*)', array('c_member_id' => 42, 'c_banner_id' => 'example-banner'))), 'member query boundary');
-    $expected = ($count == 0) ? array(array('Clicking a banner', 1, 42)) : array();
-    check($GLOBALS['fixture']['gifts'] === $expected, 'existing count decision retained');
-    check($GLOBALS['fixture']['loads'] === 1 && $GLOBALS['fixture']['forum_init'] === 1, 'member context initialization');
+const BANNER_CAMPAIGN = 1;
+function addon_installed($name) { return true; }
+function points_award_locked($member, $operation) { return $operation(); }
+function points_award_once($table, $member, $source, $amount, $reason) {
+    if (!isset($GLOBALS['fixture']['claims'][$member][$source])) {
+        $GLOBALS['fixture']['claims'][$member][$source] = true;
+        system_gift_transfer($reason, $amount, $member);
+    }
 }
-reset_fixture(); $GLOBALS['FORUM_DRIVER'] = new BannerFixtureForumWithoutInitializer();
+$banner = ['name'=>'Fixture Éclair','img_url'=>'img.png','site_url'=>'/fixture','b_direct_code'=>'',
+    'validated'=>1,'the_type'=>BANNER_CAMPAIGN,'campaign_remaining'=>1,'expiry_date'=>null];
+reset_fixture();
 $h->run_post(null, $target, null, null, false, false, null);
-check($GLOBALS['fixture']['forum_init'] === 0 && count($GLOBALS['fixture']['gifts']) === 1, 'optional initializer absent');
-reset_fixture(); unset($GLOBALS['fixture']['dest']); $h->run_post(null, $target, null, null, false, false, null);
-check($GLOBALS['fixture']['queries'][0][2]['c_banner_id'] === '', 'destination default');
-reset_fixture(array('dest' => 'Fixture Éclair')); $h->run_post(null, $target, null, null, false, false, null);
-check($GLOBALS['fixture']['queries'][0][2]['c_banner_id'] === 'Fixture Éclair', 'Unicode destination forwarded');
-echo json_encode(array('php' => PHP_VERSION, 'checks' => $checks, 'status' => 'pass', 'scope' => 'direct source and in-memory adapters; no banner requests or real points')), PHP_EOL;
+check(!$GLOBALS['fixture']['gifts'] && !$GLOBALS['fixture']['loads'], 'generic INSERT is inert');
+check($h->click_member() === 42 && !$GLOBALS['FORCE_INVISIBLE_GUEST'], 'member resolved before click');
+check($h->click_member() === 42 && $GLOBALS['fixture']['loads'] === 1, 'existing context retained');
+$h->reward($banner,42);
+$h->reward($banner,42);
+check(count($GLOBALS['fixture']['gifts']) === 1, 'one grant after repeat');
+$h->reward(['name'=>'another']+$banner,42);
+$h->reward($banner,43);
+check(count($GLOBALS['fixture']['gifts']) === 3, 'different member and banner eligible');
+foreach ([['validated'=>0],['img_url'=>''],['site_url'=>''],['b_direct_code'=>'html'],['img_url'=>'x.SWF?v=1'],['campaign_remaining'=>0],['expiry_date'=>1]] as $change) {
+    reset_fixture();
+    $h->reward($change+$banner,42);
+    check(!$GLOBALS['fixture']['gifts'], 'ineligible banner');
+}
+foreach (['guest','import'] as $flag) {
+    reset_fixture([$flag=>true]);
+    $h->reward($banner,42);
+    check(!$GLOBALS['fixture']['gifts'], 'guest or import');
+}
+echo json_encode(['php'=>PHP_VERSION,'checks'=>$checks,'status'=>'pass','scope'=>'synthetic click hook and award adapter']), PHP_EOL;

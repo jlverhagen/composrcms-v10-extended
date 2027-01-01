@@ -36,7 +36,7 @@ class Hook_addon_registry_banner_click_points
      */
     public function get_version()
     {
-        return cms_version_number();
+        return 10.01;
     }
 
     /**
@@ -86,7 +86,7 @@ class Hook_addon_registry_banner_click_points
      */
     public function get_description()
     {
-        return 'Give each person who clicks a banner 1 site point (only works with regular image banners). Note that you should check the terms and conditions of any commercial banner relationships in case providing incentives for clicks is not allowed.';
+        return 'Award one site point per signed-in member per eligible image banner. Repeat clicks and guest clicks earn no points. Note that you should check the terms and conditions of any commercial banner relationships in case providing incentives for clicks is not allowed.';
     }
 
     /**
@@ -137,5 +137,20 @@ class Hook_addon_registry_banner_click_points
             'sources_custom/hooks/systems/addon_registry/banner_click_points.php',
             'sources_custom/hooks/systems/upon_query/banner_click_points.php',
         );
+    }
+
+    /** Retain receipts across uninstall and reinstall, independently of click-log pruning. */
+    public function install($upgrade_from = null)
+    {
+        if (!$GLOBALS['SITE_DB']->table_exists('banner_rewards')) {
+            $GLOBALS['SITE_DB']->create_table('banner_rewards', [
+                'a_member' => '*MEMBER',
+                'a_source' => '*ID_TEXT',
+                'a_state' => 'ID_TEXT',
+                'a_amount' => 'INTEGER',
+                'a_before' => 'INTEGER',
+                'a_time' => 'TIME',
+            ]);
+        }
     }
 }
