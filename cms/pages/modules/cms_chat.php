@@ -515,26 +515,46 @@ class Module_cms_chat
         $fields->attach(do_template('FORM_SCREEN_FIELD_SPACER', array('_GUID' => '43ca9d141f23445a018634bdc70f1c7c', 'TITLE' => do_lang_tempcode('ACTIONS'))));
         $fields->attach(form_input_tick(do_lang_tempcode('DELETE'), do_lang_tempcode('DESCRIPTION_DELETE_MESSAGE'), 'delete', false));
 
-        return do_template('FORM_SCREEN', array('_GUID' => 'bf92ecd4d5f923f78bbed4faca6c0cb6', 'HIDDEN' => '', 'TITLE' => $this->title, 'TEXT' => '', 'FIELDS' => $fields, 'URL' => $post_url, 'SUBMIT_ICON' => 'buttons__save', 'SUBMIT_NAME' => do_lang_tempcode('SAVE')));
+        return do_template('FORM_SCREEN', array('_GUID' => 'bf92ecd4d5f923f78bbed4faca6c0cb6', 'HIDDEN' => form_input_hidden('chat_revision', $this->chat_revision($myrow)), 'TITLE' => $this->title, 'TEXT' => '', 'FIELDS' => $fields, 'URL' => $post_url, 'SUBMIT_ICON' => 'buttons__save', 'SUBMIT_NAME' => do_lang_tempcode('SAVE')));
     }
 
-    /**
-     * The actualiser for editing a message.
-     *
-     * @return Tempcode The UI.
-     */
+    /** Compare the actual stored text/reference and its rendered-language source, not cached HTML. */
+    private function chat_revision($row)
+    {
+        return hash('sha256', serialize([
+            $row['id'], $row['room_id'], $row['member_id'], $row['date_and_time'],
+            $row['the_message'], get_translated_text($row['the_message']),
+            $row['font_name'], $row['text_colour'], $row['c_recipients'] ?? null,
+        ]));
+    }
+
+    /** Serialize competing single-message edits and form deletes before reading the current revision. */
     public function _chat_edit_message()
     {
-        $delete = post_param_integer('delete', 0);
-        if ($delete == 1) {
-            return $this->_chat_delete_message();
+        $db = $GLOBALS['SITE_DB'];
+        $message_id = get_param_integer('id');
+        $lock = 'chat_' . substr(hash('sha256', get_table_prefix() . ':' . $message_id), 0, 40);
+        $handle = null;
+        if (strpos(get_db_type(), 'mysql') !== false) {
+            $result = $db->_query("SELECT GET_LOCK('" . $lock . "', 5) AS acquired", null, null, false, false, [], '', false, true);
+            if (intval($result[0]['acquired'] ?? 0) !== 1) {
+                warn_exit(do_lang_tempcode('CHAT_MESSAGE_CHANGED'));
+            }
         } else {
-            $message_id = get_param_integer('id');
+            $handle = fopen(__FILE__, 'rb');
+            if (!$handle || !flock($handle, LOCK_EX | LOCK_NB)) {
+                warn_exit(do_lang_tempcode('CHAT_MESSAGE_CHANGED'));
+            }
+        }
 
-            $room_id = $GLOBALS['SITE_DB']->query_select_value_if_there('chat_messages', 'room_id', array('id' => $message_id));
-            if (is_null($room_id)) {
+        $reader = $db->connection_read;
+        try {
+            $db->connection_read = $db->connection_write;
+            $old = $db->query_select('chat_messages', ['*'], ['id' => $message_id], '', 1);
+            if (empty($old)) {
                 warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
             }
+            $room_id = $old[0]['room_id'];
             check_chatroom_access($room_id);
 
             $room_details = $GLOBALS['SITE_DB']->query_select('chat_rooms', array('*'), array('id' => $room_id), '', 1);
@@ -547,43 +567,63 @@ class Module_cms_chat
                 access_denied('PRIVILEGE', 'edit_lowrange_content');
             }
 
+            if (post_param_string('chat_revision', '') !== $this->chat_revision($old[0])) {
+                warn_exit(do_lang_tempcode('CHAT_MESSAGE_CHANGED'));
+            }
+            if (post_param_integer('delete', 0) == 1) {
+                return $this->_chat_delete_message($old[0]);
+            }
+
             $map = array('text_colour' => post_param_string('text_colour'), 'font_name' => post_param_string('fontname'));
-            $map += insert_lang_comcode('the_message', wordfilter_text(post_param_string('message')), 4);
-            $GLOBALS['SITE_DB']->query_update('chat_messages', $map, array('id' => $message_id), '', 1);
-
-            log_it('EDIT_MESSAGE', strval($message_id), post_param_string('message'));
-
-            decache('side_shoutbox');
-
-            require_code('templates_donext');
-            return do_next_manager($this->title, do_lang_tempcode('SUCCESS'),
-                null,
-                null,
-                /* TYPED-ORDERED LIST OF 'LINKS'    */
-                null, // Add one
-                array('_SELF', array('type' => 'edit', 'id' => $message_id, 'room_id' => $room_id), '_SELF'), // Edit this
-                array('_SELF', array('type' => 'room', 'id' => $room_id), '_SELF'), // Edit one
-                null, // View this
-                array('_SELF', array(), '_SELF'), // View archive
-                null, // Add to category
-                null, // Add one category
-                null, // Edit one category
-                null, // Edit this category
-                null, // View this category
-                /* SPECIALLY TYPED 'LINKS' */
-                array(),
-                array(),
-                array(
-                    has_actual_page_access(get_member(), 'admin_chat') ? array('menu/social/chat/chat', array('admin_chat', array('type' => 'browse'), get_module_zone('admin_chat')), do_lang('CHATROOMS')) : null,
-                ),
-                do_lang('SETUP'),
-                null,
-                null,
-                null,
-                null,
-                'chat'
-            );
+            // Never turn a legacy name into a recipient or retarget a private segment on edit.
+            $edited = wordfilter_text(post_param_string('message'));
+            $targets = chat_private_targets(get_translated_text($old[0]['the_message']));
+            if ($targets === null || $targets !== chat_private_targets($edited)) {
+                warn_exit(do_lang_tempcode('CHAT_PRIVATE_EDIT_TARGETS'));
+            }
+            $map += insert_lang_comcode('the_message', $edited, 4);
+            $GLOBALS['SITE_DB']->query_update('chat_messages', $map, array('id' => $message_id, 'room_id' => $room_id), '', 1);
+        } finally {
+            $db->connection_read = $reader;
+            if ($handle !== null) {
+                fclose($handle);
+            } else {
+                $db->_query("SELECT RELEASE_LOCK('" . $lock . "')", null, null, true, false, [], '', false, true);
+            }
         }
+
+        log_it('EDIT_MESSAGE', strval($message_id), post_param_string('message'));
+
+        decache('side_shoutbox');
+
+        require_code('templates_donext');
+        return do_next_manager($this->title, do_lang_tempcode('SUCCESS'),
+            null,
+            null,
+            /* TYPED-ORDERED LIST OF 'LINKS'    */
+            null, // Add one
+            array('_SELF', array('type' => 'edit', 'id' => $message_id, 'room_id' => $room_id), '_SELF'), // Edit this
+            array('_SELF', array('type' => 'room', 'id' => $room_id), '_SELF'), // Edit one
+            null, // View this
+            array('_SELF', array(), '_SELF'), // View archive
+            null, // Add to category
+            null, // Add one category
+            null, // Edit one category
+            null, // Edit this category
+            null, // View this category
+            /* SPECIALLY TYPED 'LINKS' */
+            array(),
+            array(),
+            array(
+                has_actual_page_access(get_member(), 'admin_chat') ? array('menu/social/chat/chat', array('admin_chat', array('type' => 'browse'), get_module_zone('admin_chat')), do_lang('CHATROOMS')) : null,
+            ),
+            do_lang('SETUP'),
+            null,
+            null,
+            null,
+            null,
+            'chat'
+        );
     }
 
     /**
@@ -591,23 +631,11 @@ class Module_cms_chat
      *
      * @return Tempcode The UI.
      */
-    public function _chat_delete_message()
+    private function _chat_delete_message($myrow)
     {
-        $myrow = $this->myrow;
-        $message_id = $this->message_id;
-
+        // The edit actualiser has rechecked permissions and revision under the message lock.
+        $message_id = $myrow['id'];
         $room_id = $myrow['room_id'];
-        check_chatroom_access($room_id);
-
-        $room_details = $GLOBALS['SITE_DB']->query_select('chat_rooms', array('*'), array('id' => $room_id), '', 1);
-        if (!array_key_exists(0, $room_details)) {
-            warn_exit(do_lang_tempcode('MISSING_RESOURCE', 'chat'));
-        }
-        $row = $room_details[0];
-        $has_mod_access = ((has_privilege(get_member(), 'edit_lowrange_content', 'cms_chat', array('chat', $room_id))) || ($row['room_owner'] == get_member()) && (has_privilege(get_member(), 'moderate_my_private_rooms')));
-        if (!$has_mod_access) {
-            access_denied('PRIVILEGE', 'edit_lowrange_content');
-        }
 
         $GLOBALS['SITE_DB']->query_delete('chat_messages', array('id' => $message_id), '', 1);
 

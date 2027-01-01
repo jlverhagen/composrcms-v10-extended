@@ -761,7 +761,7 @@ function _chat_post_message_ajax($room_id, $message, $font, $colour, $first_mess
         }
     }
 
-    if (($room_row['is_im'] == 1)/* && ($first_message == 1)*/) { // first_message doesn't add much efficiency and a pain to correlate on the client-side
+    if ($return === '1' && $room_row['is_im'] == 1 && !chat_has_private_code($message)) {
         $invited_already = null;
         $active_members = null;
         $allow_list = explode(',', $room_row['allow_list']);
@@ -899,14 +899,25 @@ function chat_post_message($room_id, $message, $font_name, $text_colour, $wrap_p
             'text_colour' => $text_colour,
             'font_name' => $font_name,
         );
-        $map += insert_lang_comcode('the_message', wordfilter_text($message), 4, null, false, null, $wrap_pos);
+        $filtered = wordfilter_text($message);
+        $private = chat_has_private_code($filtered) || chat_has_private_code($message);
+        if ($private) {
+            $binding = chat_private_bindings($filtered);
+            if ($binding === null || chat_private_targets($message) !== chat_private_targets($filtered)
+                || $GLOBALS['SITE_DB']->query_select_value_if_there('db_meta', 'm_name', ['m_table' => 'chat_messages', 'm_name' => 'c_recipients']) === null) {
+                require_lang('chat');
+                warn_exit(do_lang_tempcode('CHAT_PRIVATE_UNRESOLVED'));
+            }
+            $map['c_recipients'] = $binding;
+        }
+        $map += insert_lang_comcode('the_message', $filtered, 4, null, false, null, $wrap_pos);
         $message_id = $GLOBALS['SITE_DB']->query_insert('chat_messages', $map, true);
 
         require_code('files');
         cms_file_put_contents_safe(get_custom_file_base() . '/data_custom/modules/chat/chat_last_msg.bin', strval($message_id), FILE_WRITE_FIX_PERMISSIONS | FILE_WRITE_SYNC_FILE);
 
-        // Bot support
-        $hooks = find_all_hooks('modules', 'chat_bots');
+        // Never forward private text to general chat listeners.
+        $hooks = $private ? [] : find_all_hooks('modules', 'chat_bots');
         foreach (array_keys($hooks) as $hook) {
             require_code('hooks/modules/chat_bots/' . filter_naughty_harsh($hook));
             $ob = object_factory('Hook_chat_bot_' . $hook, true);
@@ -933,7 +944,7 @@ function chat_post_message($room_id, $message, $font_name, $text_colour, $wrap_p
         }
 
         // Mirror to private topic, if an IM
-        if (($is_im == 1) && (get_forum_type() == 'cns') && (addon_installed('cns_forum'))) {
+        if (!$private && ($is_im == 1) && (get_forum_type() == 'cns') && (addon_installed('cns_forum'))) {
             $members = array_map('intval', explode(',', $GLOBALS['SITE_DB']->query_select_value('chat_rooms', 'allow_list', array('id' => $room_id))));
             if (count($members) >= 2) {
                 require_lang('chat');
@@ -1263,8 +1274,12 @@ function chat_get_room_content($room_id, $_rooms, $max_messages = null, $derefer
         }
 
         // Right... let's scan for chat tags in our Tempcode, such as [private="Philip"]text[/private]
-        $chatcode_tags = array('private', 'invite', 'newroom');
-        $text = $message->evaluate();
+        $chatcode_tags = array('invite', 'newroom');
+        $text = $pm_message_deleted ? '' : chat_filter_private($message->evaluate(), $rows[$i]);
+        unset($rows[$i]['c_recipients']);
+        if ($text === '') {
+            $pm_message_deleted = true;
+        }
         if (!$pm_message_deleted) {
             foreach ($chatcode_tags as $tag) {
                 $pm_matches = array();
@@ -1349,71 +1364,143 @@ function _deal_with_chatcode_tags($text, $tag, $pm_user, $pm_message, $username,
             return _deal_with_chatcode_newroom($pm_user, $pm_message, $username, $text, $max_messages);
         case 'invite':
             return _deal_with_chatcode_invite($pm_user, $pm_message, $username, $text, $zone);
-        case 'private':
-            return _deal_with_chatcode_private($pm_user, $pm_message, $username, $text, $room_id, $system_message);
     }
     return array(null, null);
 }
 
-/**
- * Parse private message chat code tag.
- *
- * @param  string $pm_user The member a private message should be sent to
- * @param  string $pm_message The private message
- * @param  SHORT_TEXT $username The username of who made this chatcode
- * @param  string $text The text we are using
- * @param  AUTO_LINK $room_id The room ID the message is in
- * @param  BINARY $system_message Whether this is within a system message
- * @return array A pair: whether the message was deleted, and the new text of the message
- *
- * @ignore
- */
-function _deal_with_chatcode_private($pm_user, $pm_message, $username, $text, $room_id, $system_message)
+/** Detect private markers even when a tag is incomplete. */
+function chat_has_private_code($text)
 {
-    $pm_message_deleted = false;
+    return preg_match('#\[/?private\b#i', $text) !== 0;
+}
 
-    $response_text = '';
+/** Return ordered targets, or null for broken or nested private markup. */
+function chat_private_targets($text)
+{
+    if (!chat_has_private_code($text)) {
+        return [];
+    }
+    $remaining = preg_replace('#\[private="([^"\[\]<>]+)"\]((?:(?!\[/?private\b).)*)\[/private\]#s', '', $text);
+    if ($remaining === null || chat_has_private_code($remaining)) {
+        return null;
+    }
+    preg_match_all('#\[private="([^"\[\]<>]+)"\]#', $text, $matches);
+    return $matches[1];
+}
 
-    // This deals with the [private="user"]message[/private] tag.
-
-    // Are we the sender, or the receiver?
-    $from = $GLOBALS['FORUM_DRIVER']->get_member_from_username($pm_user);
-    if (((!is_guest()) && ($from == get_member())) || (($username != 'bot') && ($username == $GLOBALS['FORUM_DRIVER']->get_username(get_member())))) {
-        // Handle bot messages
-        if ($pm_user == 'bot') {
-            $hooks = find_all_hooks('modules', 'chat_bots');
-            foreach (array_keys($hooks) as $hook) {
-                require_code('hooks/modules/chat_bots/' . filter_naughty_harsh($hook));
-                $ob = object_factory('Hook_chat_bot_' . $hook, true);
-                if (is_null($ob)) {
-                    continue;
-                }
-                if (method_exists($ob, 'handle_commands')) {
-                    $response = $ob->handle_commands($room_id, $pm_message);
-                    if (!is_null($response)) {
-                        if ($response_text != '') {
-                            $response_text .= "\n\n";
-                        }
-                        $_response = comcode_to_tempcode($response, $from);
-                        $response_text .= $_response->evaluate();
-                    }
+/** Resolve exact account names only. In particular, CNS numeric fallback is not a name match. */
+function chat_private_bindings($text)
+{
+    $targets = chat_private_targets($text);
+    if ($targets === [] || $targets === null || is_guest()) {
+        return null;
+    }
+    $provider = get_forum_type();
+    $bindings = [];
+    foreach ($targets as $name) {
+        if ($name === 'bot') {
+            $bindings[] = [$name, 0];
+            continue;
+        }
+        if ($provider === 'cns') {
+            $rows = $GLOBALS['FORUM_DB']->query_select('f_members', ['id', 'm_username'], ['m_username' => $name], '', 2);
+            $id = intval($rows[0]['id'] ?? 0);
+            $canonical = $rows[0]['m_username'] ?? null;
+        } elseif ($provider === 'smf') {
+            $rows = $GLOBALS['FORUM_DB']->query_select('members', ['ID_MEMBER', 'memberName'], ['memberName' => $name], '', 2);
+            $id = intval($rows[0]['ID_MEMBER'] ?? 0);
+            $canonical = $rows[0]['memberName'] ?? null;
+            // SMF shows realName in chat. Never treat another account's display name as an unambiguous login.
+            $display_matches = $GLOBALS['FORUM_DB']->query_select('members', ['ID_MEMBER'], ['realName' => $name], '', 2);
+            foreach ($display_matches as $display_match) {
+                if (intval($display_match['ID_MEMBER']) !== $id) {
+                    return null;
                 }
             }
-            $text = preg_replace('#\[private=&quot;([^&]*)&quot;\]([^\[]*)\[/private\]#', $response_text, $text, 1);
         } else {
-            // Display the message
-            $private_code = do_template('CHAT_PRIVATE', array('_GUID' => '96ef50f1442b319b034fe6f68ca50c12', 'SYSTEM_MESSAGE' => strval($system_message), 'MESSAGE' => $pm_message, 'USER' => do_lang_tempcode('CHAT_PRIVATE_TITLE', ($username == $pm_user) ? do_lang_tempcode('USER_SYSTEM') : make_string_tempcode(escape_html($username)))));
-            $text = preg_replace('#\[private=&quot;([^&]*)&quot;\]([^\[]*)\[/private\]#', $private_code->evaluate(), $text, 1);
+            return null;
         }
-    } else { // No we are not...
-        // Replace the message with nothingness, as we're not the sender or receiver
-        $text = preg_replace('#\[private=&quot;([^&]*)&quot;\]([^\[]*)\[/private\]#', '', $text, 1);
-        if ((is_null($text)) || ($text == '')) {
-            $pm_message_deleted = true;
+        if (count($rows) !== 1 || $id <= 0 || is_guest($id) || $canonical !== $name) {
+            return null;
+        }
+        $bindings[] = [$name, $id];
+    }
+    $encoded = json_encode([$provider, $bindings]);
+    return ($encoded === false) ? null : $encoded;
+}
+
+/** Filter in one pass. Never reparse template output or resolve a historical username. */
+function chat_filter_private($text, $row)
+{
+    $stored = $row['c_recipients'] ?? null;
+    if (!chat_has_private_code($text)) {
+        return ($stored === null) ? $text : '';
+    }
+    $pattern = '#\[private=&quot;((?:(?!&quot;)[^\[\]<>])+)&quot;\]((?:(?!\[/?private\b).)*)\[/private\]#s';
+    $remaining = preg_replace($pattern, '', $text);
+    if ($remaining === null || chat_has_private_code($remaining)) {
+        return '';
+    }
+    $viewer = get_member();
+    if (is_guest($viewer)) {
+        return $remaining;
+    }
+    $data = ($stored === null) ? null : json_decode($stored, true);
+    $same_provider = ($stored === null) || (is_array($data) && ($data[0] ?? null) === get_forum_type());
+    $sender = $same_provider && !$row['missing_author'] && $viewer === intval($row['member_id']);
+    $bindings = is_array($data) ? ($data[1] ?? null) : null;
+    $valid = $same_provider && is_array($bindings) && array_is_list($bindings);
+    preg_match_all($pattern, $text, $matches);
+    if (!$valid || count($bindings) !== count($matches[1])) {
+        $valid = false;
+    } else {
+        foreach ($matches[1] as $i => $label) {
+            $pair = $bindings[$i];
+            if (!is_array($pair) || !is_string($pair[0] ?? null) || escape_html($pair[0]) !== $label || !is_int($pair[1] ?? null)) {
+                $valid = false;
+                break;
+            }
         }
     }
+    $index = 0;
+    return preg_replace_callback($pattern, static function ($match) use (&$index, $valid, $bindings, $viewer, $row, $sender) {
+        $i = $index++;
+        $recipient = $valid && $bindings[$i][1] === $viewer && $GLOBALS['FORUM_DRIVER']->get_username($viewer) !== null;
+        if (!$sender && !$recipient) {
+            return '';
+        }
+        if ($match[1] === 'bot') {
+            return $sender ? chat_private_bot_response($row['room_id'], $match[2]) : '';
+        }
+        $author = $row['username'];
+        $label = ($sender && $recipient) ? do_lang_tempcode('USER_SYSTEM') : make_string_tempcode(escape_html($author));
+        return do_template('CHAT_PRIVATE', ['_GUID' => '96ef50f1442b319b034fe6f68ca50c12', 'SYSTEM_MESSAGE' => strval($row['system_message']), 'MESSAGE' => $match[2], 'USER' => $label])->evaluate();
+    }, $text) ?? '';
+}
 
-    return array('pm_message_deleted' => $pm_message_deleted, 'text' => $text);
+/** Reserved bot commands are visible only to their author. */
+function chat_private_bot_response($room_id, $pm_message)
+{
+    $response_text = '';
+    $hooks = find_all_hooks('modules', 'chat_bots');
+    foreach (array_keys($hooks) as $hook) {
+        require_code('hooks/modules/chat_bots/' . filter_naughty_harsh($hook));
+        $ob = object_factory('Hook_chat_bot_' . $hook, true);
+        if (is_null($ob)) {
+            continue;
+        }
+        if (method_exists($ob, 'handle_commands')) {
+            $response = $ob->handle_commands($room_id, $pm_message);
+            if (!is_null($response)) {
+                if ($response_text != '') {
+                    $response_text .= "\n\n";
+                }
+                $_response = comcode_to_tempcode($response, $GLOBALS['FORUM_DRIVER']->get_guest_id());
+                $response_text .= $_response->evaluate();
+            }
+        }
+    }
+    return $response_text;
 }
 
 /**
