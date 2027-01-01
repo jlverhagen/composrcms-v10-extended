@@ -2,6 +2,8 @@
 
 Use the `youtube_channel` Comcode block to list public uploads from one channel or videos from one playlist. These settings describe the stock 10.01 templates. See the [installation and cron notes](youtube-channel-247.md#operation) for server setup.
 
+[Upgrading from the original block](#upgrading-from-the-original-block) covers compatibility, migration examples and template changes.
+
 ## Quick start
 
 Configure the YouTube Data API v3 key in the Admin Zone and run Composr cron. This example shows up to 15 eligible videos, five per page, with a medium thumbnail to the left of each description and a player button for every embeddable video.
@@ -32,6 +34,54 @@ Copy the identifier from the channel or playlist address. Replace the placeholde
 [block name="id=UC_CHANNEL_ID"]youtube_channel[/block]
 [block playlist_id="PLAYLIST_ID"]youtube_channel[/block]
 ```
+
+## Upgrading from the original block
+
+**All 20 original parameter names still work. Output and refresh behavior have changed.** This comparison covers the [original Extended block, version 12](https://github.com/jlverhagen/composrcms-v10-extended/blob/eab005dc50f8610079712d8241b6a161e387c6d7/sources_custom/blocks/youtube_channel.php) as shipped before #247 and the 10.01 addon (block version 13). Start with a copy of your existing Comcode. The six additions are `max_videos_per_page`, `pagination_id`, `player_load`, `thumbnail_load`, `thumbnail_layout` and `thumbnail_size`.
+
+### Before upgrading
+
+1. Back up the site files, database, original Comcode and theme overrides. Install the matching Core installer changes before upgrading the addon. Use the addon upgrade path. If the installer reports a customized file, preserve and compare it with the new stock file before proceeding.
+2. Confirm Composr cron runs with PHP cURL and access to YouTube Data API v3. The old block fetched metadata while serving a page. The new block registers a source when viewed, then cron fills its cache. Open a test page, allow a scheduled refresh and reload. A pending message on the first visit is expected. Clearing the page cache alone will not fetch videos.
+3. Keep the existing site key and update interval. The interval now controls background refreshes in minutes (5–1440). Inline overrides require Sodium in the rendering and cron environments. To use the site key, omit the entire `api_key` attribute. Avoid copying keys into examples, screenshots or support requests.
+
+### What changes for existing Comcode
+
+| Original settings | Behavior in 10.01 and migration advice |
+| --- | --- |
+| `name`, `playlist_id`, `title` | Keep legacy usernames, `username=`, `id=`, playlist IDs and titles. A nonempty name still wins. The new `@` and `handle=` forms select a handle. Use the identifier alone, without a full URL. |
+| `api_key` | Explicit overrides still win, including an empty override. Check the cron and Sodium requirements above if an old feed stays unavailable. |
+| `show_player` | The old stock player loaded immediately. Omit `player_load` to retain the first N positions with click controls. Explicit `click` or `auto` applies to **all** eligible positions when N is positive. Zero still disables players. Use a nonnegative count instead of relying on legacy overflow or negative-value behavior. |
+| `embed_allowed` | The old `0` setting could request an embed despite provider restrictions. That override no longer works. The stock layout supplies a watch link for videos that cannot be embedded. |
+| `start_video`, `max_videos` | Previously, unavailable entries could use up positions within the first API page. The new block counts eligible videos after filtering, then selects the requested range. Check manually split lists for shifted entries. Both settings clamp independently to 1–50. Replace a zero maximum with an explicit positive limit. Pagination remains off unless requested. |
+| `thumbnail`, `nothumbplayer` | Keep valid numeric choices. Thumbnails now require a click unless `thumbnail_load="auto"` is set. An image no longer doubles as a watch link. Use the title or watch link. An index above 7 now clamps to 7 instead of resetting to 0. Set `nothumbplayer` explicitly when changing placement. |
+| `style`, `description_type` | Styles 1–4 keep their broad placement but use new responsive markup. Style 3 omits descriptions. Provider text no longer runs through Comcode. Plain web addresses can become links. Short descriptions use up to 250 characters and can end within a word. Recheck theme CSS and line wrapping. |
+| `player_width`, `player_height`, `player_align` | Use integer pixels in the documented ranges and left, center or right. Replace percentage or CSS dimensions with numeric values. The layout limits width to available space. |
+| `formoreurl`, `formorelead`, `formoretext` | Replace relative links with absolute HTTP(S) URLs. Invalid links hide the footer. Lead and link text are escaped. To display the URL itself as before, set the same URL as `formoretext`. Otherwise empty text displays “More videos”. |
+| `template_main`, `template_style` | Keep valid suffixes. Rename suffixes containing characters other than ASCII letters, digits, underscores or hyphens and update the corresponding filenames. Review the template changes below before enabling a customized layout. |
+
+### Common migration choices
+
+Keep the first two player positions in a five-video block. Both players now wait for a click. No new settings are required.
+
+```text
+[block name="username=holleywoodstudio" max_videos="5" show_player="2"]youtube_channel[/block]
+```
+
+To approximate the original immediate loading for the first two players, split the range. The second block shows only thumbnails and watch links. This creates two containers and contacts YouTube on page load. Use it only where immediate third-party requests are appropriate.
+
+```text
+[block name="username=holleywoodstudio" max_videos="2" player_load="auto"]youtube_channel[/block]
+
+[block name="username=holleywoodstudio" start_video="3" max_videos="3" show_player="0" thumbnail_load="auto" title=""]youtube_channel[/block]
+```
+
+### Custom templates and final checks
+
+- Compare your overrides with the [outer template](../../themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL.tpl) and [video template](../../themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL_STYLE.tpl). The wrapper CSS class changed from `box___block_main_quotes` to `box___block_youtube_channel`. Use the current outer template's navigation fields if you enable pagination.
+- `VIDEO_PLAYER`, `EMBEDVIDEO`, `THUMBNAIL` and `THUMBNAIL_0` through `THUMBNAIL_7` are empty by design. Copy the current media controls, including their article class, permission conditions and data attributes. Keep the watch link for users without JavaScript. Existing custom HTML can still load external media immediately.
+- Remove assumptions about stars, dislike counts, favorite counts and rating percentages. These fields are empty. Render views and likes only when present. Dates now describe the video rather than playlist insertion. Durations can display “Live now”. Counts refer to the rendered page.
+- Use the stock description rendering or escape raw description fields as text. Test with a non-embeddable entry, a long description, a narrow window and keyboard navigation. Verify the first and last videos of each range after cron completes. If you need to roll back, restore matching backed-up files and database together.
 
 ## Parameter reference
 
