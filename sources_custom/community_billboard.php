@@ -255,7 +255,8 @@ function billboard_complete_order($order)
         $body = do_notification_lang('MAIL_COMMUNITY_BILLBOARD_TEXT', comcode_escape($order['o_message']), comcode_escape($url->evaluate()), null, $lang);
         // An interrupted send must be reviewed, never dispatched twice by a browser retry.
         billboard_order_update($order, 'sending');
-        dispatch_notification('pointstore_request_community_billboard', null, $subject, $body);
+        // The site-wide CC address may be outside the moderation team.
+        dispatch_notification('pointstore_request_community_billboard', null, $subject, $body, null, null, 3, false, true);
         billboard_order_update($order, 'done', ['o_message' => '']);
     }
     return $order['o_state'] === 'done';

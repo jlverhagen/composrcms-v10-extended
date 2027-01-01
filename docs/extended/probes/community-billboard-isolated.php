@@ -132,7 +132,7 @@ function charge_member(...$args){
     $GLOBALS['spent']+=$args[1];
     if ($GLOBALS['stop']==='charge') throw new RuntimeException('interrupted');
 }
-function dispatch_notification(...$args){$GLOBALS['notifications'][]=$args;if ($GLOBALS['stop']==='send') throw new RuntimeException('interrupted');}
+function dispatch_notification(...$args){ck($args[0]==='pointstore_request_community_billboard' && ($args[8]??false)===true,'no site-wide copy of unapproved text');$GLOBALS['notifications'][]=$args;if ($GLOBALS['stop']==='send') throw new RuntimeException('interrupted');}
 function do_notification_lang(...$args){return do_lang(...$args);}
 function comcode_escape($s){return $s;}
 function get_screen_title($s){return make_string_tempcode($s);}
