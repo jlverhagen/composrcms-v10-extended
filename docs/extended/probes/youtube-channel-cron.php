@@ -151,6 +151,45 @@ test247('stream status, old cache, pagination and media options', function () us
         $SITE_DB->rows[$id] = $saved;
     }
 });
+function get_param_integer($key, $default) { return $GLOBALS['pages247'][$key] ?? $default; }
+function get_self_url($evaluate, $post, $params) { return '/?page=test&' . http_build_query($params); }
+test247('independent pages, sizes and explicit player modes', function () use ($SITE_DB, $block, $map) {
+    $id = array_key_first($SITE_DB->rows);
+    $saved = $SITE_DB->rows[$id];
+    try {
+        $feed = json_decode($saved['y_data'], true);
+        $video = $feed['videos'][0];
+        $feed['videos'] = [];
+        foreach (range(1, 20) as $i) {
+            $feed['videos'][] = ['id' => sprintf('fixture%04d', $i)] + $video;
+        }
+        $SITE_DB->rows[$id]['y_data'] = json_encode($feed);
+        $params = ['max_videos' => '15', 'max_videos_per_page' => '5', 'player_load' => 'click', 'thumbnail_size' => 'medium'] + $map;
+        $first = $block->run($params);
+        $key = $first['PAGE_ANCHOR'];
+        check247($key !== '' && $first['PREVIOUS_URL'] === '' && str_contains($first['NEXT_URL'], $key . '=2'));
+        $GLOBALS['pages247'][$key] = 2;
+        $middle = $block->run($params);
+        $rows = $middle['CONTENT']->pieces;
+        check247(count($rows) === 5 && $rows[0]['VIDEO_ID'] === 'fixture0006' && $rows[4]['VIDEO_ID'] === 'fixture0010');
+        check247(array_sum(array_column($rows, 'SHOWPLAYER')) === 5 && $rows[4]['THUMB_NAME'] === 'mqdefault');
+        check247($middle['PREVIOUS_URL'] !== '' && $middle['NEXT_URL'] !== '');
+        $GLOBALS['pages247'][$key] = 999;
+        $last = $block->run(['player_load' => 'auto'] + $params);
+        check247($last['NEXT_URL'] === '' && $last['CONTENT']->pieces[4]['VIDEO_ID'] === 'fixture0015');
+        check247(array_sum(array_column($last['CONTENT']->pieces, 'PLAYER_AUTO')) === 5);
+        check247($block->run($params + ['pagination_id' => 'other'])['PREVIOUS_URL'] === '');
+        foreach ([1, 11] as $start) {
+            $part = $block->run(['start_video' => $start, 'max_videos' => 10, 'max_videos_per_page' => 10, 'show_player' => '0'] + $params);
+            check247($part['PAGE_ANCHOR'] === '' && count($part['CONTENT']->pieces) === 10);
+            check247($part['CONTENT']->pieces[0]['VIDEO_ID'] === sprintf('fixture%04d', $start));
+            check247(array_sum(array_column($part['CONTENT']->pieces, 'SHOWPLAYER')) === 0);
+        }
+    } finally {
+        $SITE_DB->rows[$id] = $saved;
+        $GLOBALS['pages247'] = [];
+    }
+});
 test247('throttling and stale expiry', function () use ($SITE_DB, $cron, $block, $map) {
     $id = array_key_first($SITE_DB->rows);
     $SITE_DB->rows[$id]['y_due'] = time() - 1;

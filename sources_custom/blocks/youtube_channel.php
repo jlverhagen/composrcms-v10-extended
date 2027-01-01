@@ -26,7 +26,7 @@ class Block_youtube_channel
         $info['version'] = 13;
         $info['update_require_upgrade'] = true;
         $info['locked'] = false;
-        $info['parameters'] = array('name', 'api_key', 'playlist_id', 'title', 'template_main', 'template_style', 'start_video', 'max_videos', 'description_type', 'embed_allowed', 'show_player', 'player_load', 'thumbnail_load', 'thumbnail_layout', 'player_align', 'player_width', 'player_height', 'style', 'nothumbplayer', 'thumbnail', 'formorelead', 'formoretext', 'formoreurl');
+        $info['parameters'] = array('name', 'api_key', 'playlist_id', 'title', 'template_main', 'template_style', 'start_video', 'max_videos', 'max_videos_per_page', 'pagination_id', 'description_type', 'embed_allowed', 'show_player', 'player_load', 'thumbnail_load', 'thumbnail_layout', 'player_align', 'player_width', 'player_height', 'style', 'nothumbplayer', 'thumbnail', 'thumbnail_size', 'formorelead', 'formoretext', 'formoreurl');
         return $info;
     }
 
@@ -80,6 +80,25 @@ class Block_youtube_channel
         $start = max(1, min(50, intval($map['start_video'] ?? 1)));
         $limit = max(1, min(50, intval($map['max_videos'] ?? 25)));
         $videos = array_slice($feed['videos'] ?? [], $start - 1, $limit);
+        // Page only the selected range. Keep unrelated blocks and page parameters intact.
+        $per_page = intval($map['max_videos_per_page'] ?? 0);
+        $per_page = $per_page > 0 ? min($limit, $per_page) : $limit;
+        $pages = max(1, (int)ceil(count($videos) / $per_page));
+        $page = 1;
+        $previous = $next = $anchor = '';
+        if ($pages > 1) {
+            $identity = [$map['name'] ?? '', $map['playlist_id'] ?? '', $start, $limit, $per_page, $map['pagination_id'] ?? ''];
+            $anchor = 'yt_' . substr(hash('sha256', serialize($identity)), 0, 12);
+            $page = max(1, min($pages, get_param_integer($anchor, 1)));
+            if ($page > 1) {
+                $previous = get_self_url(true, false, [$anchor => strval($page - 1)]) . '#' . $anchor;
+            }
+            if ($page < $pages) {
+                $next = get_self_url(true, false, [$anchor => strval($page + 1)]) . '#' . $anchor;
+            }
+        }
+        $offset = ($page - 1) * $per_page;
+        $videos = array_slice($videos, $offset, $per_page);
         if (!$videos) {
             $message = do_lang($feed === null ? 'YOUTUBE_PENDING' : ($feed === false ? 'YOUTUBE_UNAVAILABLE' : 'YOUTUBE_EMPTY'));
         } else {
@@ -94,13 +113,19 @@ class Block_youtube_channel
         $width = max(200, min(3840, intval($map['player_width'] ?? 480)));
         $height = max(200, min(2160, intval($map['player_height'] ?? 270)));
         $thumb = max(0, min(7, intval($map['thumbnail'] ?? 0)));
+        $sizes = ['small' => 0, 'medium' => 1, 'large' => 2, 'standard' => 6, 'max' => 7];
+        $thumb = $sizes[$map['thumbnail_size'] ?? ''] ?? $thumb;
+        $players = intval($map['show_player'] ?? 1);
+        if ($players > 0 && in_array($map['player_load'] ?? '', ['click', 'auto'], true)) {
+            $players = $limit;
+        }
         $placement = $map['thumbnail_layout'] ?? 'default';
         $placed = in_array($placement, ['above', 'left'], true);
         $thumb_names = ['default', 'mqdefault', 'hqdefault', '1', '2', '3', 'sddefault', 'maxresdefault'];
         foreach ($videos as $i => $video) {
             $id = $video['id'];
             $watch = 'https://www.youtube.com/watch?v=' . $id;
-            $show = $i < intval($map['show_player'] ?? 1) && $video['embed'];
+            $show = ($offset + $i) < $players && $video['embed'];
             preg_match('/^.{0,250}/us', $video['description'], $excerpt);
             $short = $excerpt[0] ?? '';
             [$numeric, $duration] = Youtube_channel_feed::duration($video['duration']);
@@ -145,6 +170,9 @@ class Block_youtube_channel
         return do_template('BLOCK_YOUTUBE_CHANNEL' . $this->suffix($map['template_main'] ?? ''), [
             'CHANNEL_ERROR' => $message, 'CHANNEL_TITLE' => $title, 'CHANNEL_NAME' => $feed['name'] ?? '',
             'CHANNEL_URL' => $feed['url'] ?? '', 'CONTENT' => $content,
+            'PAGE_ANCHOR' => $anchor, 'PREVIOUS_URL' => $previous, 'NEXT_URL' => $next,
+            'PAGE_LABEL' => $pages > 1 ? do_lang('YOUTUBE_PAGE', strval($page), strval($pages)) : '',
+            'PREVIOUS_LABEL' => do_lang('YOUTUBE_PREVIOUS'), 'NEXT_LABEL' => do_lang('YOUTUBE_NEXT'),
         ]);
     }
 }
