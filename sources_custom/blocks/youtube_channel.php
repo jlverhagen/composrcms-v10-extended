@@ -82,7 +82,12 @@ REGEX;
             while ($excess-- > 0 && str_ends_with($label, ')')) {
                 $label = substr($label, 0, -1);
             }
-            $url = preg_match('#^https?://#i', $label) ? $label : 'https://' . $label;
+            $explicit = preg_match('#^https?://#i', $label);
+            // Media credits often include a bare filename alongside the attribution URL.
+            if (!$explicit && preg_match('~^[^/?#]+\.(?:wav|flac|ogg|aac|aiff?|wma|mpg|mpeg|mov|avi|mkv|wmv|webm|jpg|jpeg|png|gif|webp|svg|pdf|txt|srt|vtt)$~iD', $label)) {
+                continue;
+            }
+            $url = $explicit ? $label : 'https://' . $label;
             if (!filter_var($url, FILTER_VALIDATE_URL)) {
                 continue;
             }

@@ -195,7 +195,7 @@ test247('description web links and shortened URLs', function () use ($SITE_DB, $
     $saved = $SITE_DB->rows[$id];
     try {
         $feed = json_decode($saved['y_data'], true);
-        $feed['videos'][0]['description'] = '<script> HolleywoodStudio.com (www.example.org) http://example.net/a_(b)?a=1&b=2. contact@example.com ftp://example.net';
+        $feed['videos'][0]['description'] = '<script> HolleywoodStudio.com (www.example.org) http://example.net/a_(b)?a=1&b=2. contact@example.com ftp://example.net Water.wav photo.JPG';
         $feed['videos'][1]['description'] = str_repeat('a', 224) . ' https://example.org/long-address-to-truncate';
         $SITE_DB->rows[$id]['y_data'] = json_encode($feed);
         $rows = $block->run($map + ['description_type' => 'short'])['CONTENT']->pieces;
