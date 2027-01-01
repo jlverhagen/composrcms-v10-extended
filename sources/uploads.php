@@ -308,8 +308,9 @@ function get_url($specify_name, $attach_name, $upload_folder, $obfuscate = 0, $e
 
     $filearrays = array();
     get_upload_filearray($attach_name, $filearrays);
-    if ($thumb_specify_name != '') {
-        get_upload_filearray($thumb_specify_name, $filearrays);
+    // The URL field and the multipart thumbnail input have different names.
+    if ($thumb_attach_name != '') {
+        get_upload_filearray($thumb_attach_name, $filearrays);
     }
 
     $plupload_uploaded = false;

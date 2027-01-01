@@ -71,6 +71,15 @@ function send_content_validated_notification($content_type, $content_id)
  */
 function send_validation_request($type, $table, $non_integer_id, $id, $url, $member_id = null)
 {
+    // Only the upgraded Workflows module owns the private validation path.
+    if (($table === 'images' || $table === 'videos') &&
+        intval($GLOBALS['SITE_DB']->query_select_value_if_there('modules', 'module_version', array('module_the_name' => 'admin_workflow'))) >= 3) {
+        require_code('workflows');
+        if (workflow_send_validation_request($table, strval($id), $member_id === null ? get_member() : $member_id)) {
+            return;
+        }
+    }
+
     $good = null;
     if (!is_null($table)) {
         $_hooks = find_all_hooks('modules', 'admin_unvalidated');

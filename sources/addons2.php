@@ -181,6 +181,18 @@ function reinstall_addon_soft($addon, $ini_info = null)
  */
 function uninstall_addon_soft($addon)
 {
+    if ($addon === 'workflows') {
+        return with_workflows_removal_lock(function () use ($addon) {
+            return _uninstall_addon_soft_implementation($addon);
+        });
+    }
+    return _uninstall_addon_soft_implementation($addon);
+}
+
+/** @internal Called after any required removal lock has been acquired. */
+function _uninstall_addon_soft_implementation($addon)
+{
+
     $GLOBALS['SITE_DB']->query_delete('addons', array('addon_name' => $addon), '', 1);
 
     $GLOBALS['SITE_DB']->query_delete('addons_files', array('addon_name' => $addon));
@@ -1299,6 +1311,18 @@ function addon_info_for_removal($addon, $dependencies = false)
  */
 function uninstall_addon($addon, $clear_caches = true)
 {
+    if ($addon === 'workflows') {
+        return with_workflows_removal_lock(function () use ($addon, $clear_caches) {
+            return _uninstall_addon_implementation($addon, $clear_caches);
+        });
+    }
+    return _uninstall_addon_implementation($addon, $clear_caches);
+}
+
+/** @internal Called after any required removal lock has been acquired. */
+function _uninstall_addon_implementation($addon, $clear_caches = true)
+{
+
     list($addon_change_lock, $refusal) = managed_addon_change_begin($addon);
     if ($refusal !== null) {
         require_lang('addons');
@@ -1853,5 +1877,44 @@ function site_maintenance_lock_disengage()
         $SITE_MAINTENANCE_LOCK = false;
 
         set_value('site_maintenance_lock', '');
+    }
+}
+
+
+/** Protect legacy installations even if the optional addon code is missing. */
+function check_workflows_removal()
+{
+    $db = $GLOBALS['SITE_DB'];
+    foreach (array('workflows', 'workflow_approval_points', 'workflow_permissions', 'workflow_content', 'workflow_content_status', 'workflow_pending', 'workflow_recovery') as $table) {
+        if ($db->table_exists($table) && $db->query_select($table, array('*'), null, '', 1)) {
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('WORKFLOWS_DATA_PRESENT'));
+        }
+    }
+}
+
+/** Hold the writers' site lock across preflight, metadata changes and callbacks.
+ * Full uninstall calls soft uninstall and module removal on this same connection.
+ */
+function with_workflows_removal_lock($operation)
+{
+    static $inside = false;
+    if ($inside) {
+        return $operation();
+    }
+    $db = $GLOBALS['SITE_DB'];
+    $key = "CONCAT('wf_', MD5(CONCAT(DATABASE(), ':', '" . db_escape_string(get_table_prefix()) . "')))";
+    $lock = $db->query("SELECT GET_LOCK(" . $key . ", 5) AS acquired", null, null, false, false, array(), '', false, true);
+    if (intval($lock[0]['acquired'] ?? 0) !== 1) {
+        require_lang('addons');
+        warn_exit(do_lang_tempcode('WORKFLOWS_REMOVAL_BUSY'));
+    }
+    try {
+        check_workflows_removal();
+        $inside = true;
+        return $operation();
+    } finally {
+        $inside = false;
+        $db->query("SELECT RELEASE_LOCK(" . $key . ") AS released", null, null, false, false, array(), '', false, true);
     }
 }

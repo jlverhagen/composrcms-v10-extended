@@ -33,12 +33,12 @@ function init__galleries2($code)
             \$workflow_id = intval(str_replace('wf_', '', either_param_string('workflow', 'wf_-1')));
             // If we have been given a specific workflow, but we do not have access to choose workflows, fall back to the default
             if ((\$workflow_id != -1) && (!can_choose_workflow())) {
-                \$workflow_id =- 1;
+                \$workflow_id = -1;
             }
 
             if (\$workflow_id == -1) {
                 // Look for the workflow of the containing gallery
-                \$workflow_id = get_workflow_of_content('gallery', \$title);
+                \$workflow_id = get_workflow_of_content('gallery', \$cat);
                 if (\$workflow_id === null) {
                     // Use the default if it has none
                     \$workflow_id = get_default_workflow();
@@ -72,12 +72,12 @@ function init__galleries2($code)
             \$workflow_id = intval(str_replace('wf_', '', either_param_string('workflow', 'wf_-1')));
             // If we have been given a specific workflow, but we do not have access to choose workflows, fall back to the default
             if ((\$workflow_id != -1) && (!can_choose_workflow())) {
-                \$workflow_id =- 1;
+                \$workflow_id = -1;
             }
 
             if (\$workflow_id == -1) {
                 // Look for the workflow of the containing gallery
-                \$workflow_id = get_workflow_of_content('gallery', \$title);
+                \$workflow_id = get_workflow_of_content('gallery', \$cat);
                 if (\$workflow_id === null) {
                     // Use the default if it has none
                     \$workflow_id = get_default_workflow();
@@ -154,7 +154,7 @@ function init__galleries2($code)
             }
             if (\$edit_workflow && (\$workflow_id == -1)) {
                 // Look for the workflow of the containing gallery
-                \$workflow_id = get_workflow_of_content('gallery', \$title);
+                \$workflow_id = get_workflow_of_content('gallery', \$cat);
                 if (\$workflow_id === null)
                 {
                     // Use the default if it has none
@@ -206,7 +206,7 @@ function init__galleries2($code)
             }
             if ((\$edit_workflow) && (\$workflow_id == -1)) {
                 // Look for the workflow of the containing gallery
-                \$workflow_id = get_workflow_of_content('gallery', \$title);
+                \$workflow_id = get_workflow_of_content('gallery', \$cat);
                 if (\$workflow_id === null) {
                     // Use the default if it has none
                     \$default_workflow_id = get_default_workflow();

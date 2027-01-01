@@ -166,6 +166,335 @@ function get_submitter_of_workflow_content($content_id)
 }
 
 /**
+ * Resolve the exact stored key without converting gallery names to numbers.
+ * Null means that this integration cannot act on the target.
+ */
+function workflow_gallery_target($type, $id, &$snapshot = null)
+{
+    if (!in_array($type, array('gallery', 'image', 'video'), true) || (!is_int($id) && !is_string($id)) || (strval($id) === '')) {
+        return null;
+    }
+    $gallery = ($type === 'gallery');
+    if (!$gallery && ((strval(intval($id)) !== strval($id)) || (intval($id) < 1))) {
+        return null;
+    }
+    require_code('content');
+    $info = get_content_object($type)->info();
+    if ($info === null || $info['id_field_numeric'] !== !$gallery) {
+        return null;
+    }
+    $field = $info['id_field'];
+    $key = array($field => $gallery ? strval($id) : intval($id));
+    $columns = array('*');
+    if (!$gallery) {
+        if (($info['validated_field'] ?? null) !== 'validated') {
+            return null;
+        }
+    }
+    $rows = $GLOBALS['SITE_DB']->query_select($info['table'], $columns, $key, '', 2);
+    if (count($rows) !== 1 || strval($rows[0][$field]) !== strval($id)) {
+        return null;
+    }
+    $revision = $rows[0];
+    unset($revision['validated'], $revision['views'], $revision['gallery_views'], $revision['image_views'], $revision['video_views']);
+    $snapshot = $revision;
+    return array(
+        'revision' => hash('sha256', serialize($revision)),
+        'table' => $info['table'],
+        'key' => $key,
+        'category' => $gallery ? strval($id) : $rows[0]['cat'],
+        'validated' => $gallery ? null : $rows[0]['validated'],
+    );
+}
+
+/** Check both sides of the binding before displaying private notes or accepting changes. */
+function workflow_review_target($binding, $workflow_id)
+{
+    if (is_guest() || $binding['workflow_id'] != $workflow_id) {
+        return null;
+    }
+    $db = $GLOBALS['SITE_DB'];
+    $where = array('content_type' => $binding['content_type'], 'content_id' => $binding['content_id']);
+    $matches = $db->query_select('workflow_content', array('id'), $where, '', 2);
+    if (count($matches) !== 1 || $matches[0]['id'] != $binding['id'] ||
+        $db->query_select_value_if_there('workflows', 'id', array('id' => $workflow_id)) === null) {
+        return null;
+    }
+    $target = workflow_gallery_target($binding['content_type'], $binding['content_id']);
+    if ($target === null || !has_actual_page_access(get_member(), 'galleries', null, array('galleries', $target['category']))) {
+        return null;
+    }
+    return $target;
+}
+
+/** Serialize approval and Admin Zone mutations across workers on the site database. */
+function workflow_locked($operation)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $key = "CONCAT('wf_', MD5(CONCAT(DATABASE(), ':', '" . db_escape_string(get_table_prefix()) . "')))";
+    $lock = $db->query("SELECT GET_LOCK(" . $key . ", 5) AS acquired", null, null, false, false, array(), '', false, true);
+    if (intval($lock[0]['acquired'] ?? 0) !== 1) {
+        warn_exit(do_lang_tempcode('WORKFLOW_BUSY'));
+    }
+    try {
+        // A concurrent uninstall can finish while a request waits for this lock.
+        // Do not trust request-cached module or table presence.
+        $version = $db->query_select_value_if_there('modules', 'module_version', array('module_the_name' => 'admin_workflow'));
+        if (intval($version) < 3) {
+            warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+        }
+        return $operation();
+    } finally {
+        $db->query("SELECT RELEASE_LOCK(" . $key . ") AS released", null, null, false, false, array(), '', false, true);
+    }
+}
+
+/** Fingerprint the rendered definition, including its translated labels and grants. */
+function workflow_definition_revision($id)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $state = $db->query_select('workflows', array('*'), array('id' => $id));
+    if (empty($state)) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+    $state[] = get_translated_text($state[0]['workflow_name']);
+    foreach ($db->query_select('workflow_approval_points', array('*'), array('workflow_id' => $id), 'ORDER BY id') as $point) {
+        $groups = get_usergroups_for_approval_point($point['id']);
+        sort($groups, SORT_NUMERIC);
+        $state[] = array($point, get_translated_text($point['workflow_approval_name']), $groups);
+    }
+    return hash('sha256', serialize($state));
+}
+
+function workflow_status_snapshot($id)
+{
+    $map = array();
+    foreach ($GLOBALS['SITE_DB']->query_select('workflow_content_status', array('workflow_approval_point_id', 'status_code', 'approved_by'), array('workflow_content_id' => $id)) as $row) {
+        $point = $row['workflow_approval_point_id'];
+        if (isset($map[$point])) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        $map[$point] = array(intval($row['status_code']), intval($row['approved_by'] ?? 0));
+    }
+    ksort($map);
+    return $map;
+}
+
+function workflow_review_revision($row, $target)
+{
+    return hash('sha256', serialize(array(workflow_definition_revision($row['workflow_id']), $row, $target, workflow_status_snapshot($row['id']))));
+}
+
+/** Never resume across a reassignment, changed media, changed definition or lost permission. */
+function workflow_operation_scope($row, $target)
+{
+    unset($target['validated'], $row['notes']);
+    return hash('sha256', serialize(array($row, $target, workflow_definition_revision($row['workflow_id']))));
+}
+
+function workflow_pending($id)
+{
+    return $GLOBALS['SITE_DB']->query_select_value_if_there('workflow_pending', 'wp_plan', array('wp_content' => $id));
+}
+
+/** Match the reviewed columns in the UPDATE itself, including case-only edits. */
+function workflow_set_visibility($row, $target, $value)
+{
+    $live = workflow_gallery_target($row['content_type'], $row['content_id'], $snapshot);
+    if ($live !== $target) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+    $where = $target['key'] + array('validated' => $target['validated']);
+    foreach ($snapshot as $column => $old) {
+        if (!preg_match('/^[a-zA-Z0-9_]+$/D', $column)) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        $where[(is_string($old) ? 'BINARY ' : '') . '`' . $column . '`'] = $old;
+    }
+    $GLOBALS['SITE_DB']->query_update($target['table'], array('validated' => $value), $where, '', 1);
+    $after = workflow_gallery_target($row['content_type'], $row['content_id']);
+    $target['validated'] = $value;
+    if ($after !== $target) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+}
+
+function workflow_archived($id)
+{
+    $raw = workflow_pending($id);
+    return $raw !== null && $GLOBALS['SITE_DB']->query_select_value_if_there('workflow_recovery', 'wr_content', array('wr_key' => hash('sha256', $raw))) !== null;
+}
+
+/** Only a super-administrator with management and content access may abandon a plan. */
+function workflow_recovery_preview($id)
+{
+    if (is_guest() || !can_choose_workflow() || !$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+        warn_exit(do_lang_tempcode('ACCESS_DENIED'));
+    }
+    $raw = workflow_pending($id);
+    $plan = json_decode($raw ?? '', true);
+    $rows = $GLOBALS['SITE_DB']->query_select('workflow_content', array('*'), array('id' => $id));
+    if (!isset($plan['actor']) || !is_array($plan['changes'] ?? null)) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+    $row = $rows[0] ?? array('id' => $id, 'content_type' => '', 'content_id' => '');
+    if (!$rows || workflow_target_deleted($row)) {
+        $revision = hash('sha256', serialize(array('deleted', get_member(), $raw, $row, workflow_status_snapshot($id))));
+        return array($revision, $row, null, $plan, $raw);
+    }
+    $target = workflow_review_target($row, $row['workflow_id']);
+    if ($target === null) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+    $revision = hash('sha256', serialize(array(get_member(), $raw, workflow_review_revision($row, $target))));
+    return array($revision, $row, $target, $plan, $raw);
+}
+
+/** Archive before releasing an interrupted plan. Never finish another member's review. */
+function workflow_abandon($id, $revision)
+{
+    return workflow_locked(function () use ($id, $revision) {
+        list($expected, $row, $target, $plan, $raw) = workflow_recovery_preview($id);
+        if ($revision !== $expected) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        $db = $GLOBALS['SITE_DB'];
+        if ($target === null) {
+            workflow_archive_deleted($row);
+            return;
+        }
+        if (!workflow_archived($id)) {
+            $db->query_insert('workflow_recovery', array(
+                'wr_key' => hash('sha256', $raw), 'wr_content' => $id, 'wr_admin' => get_member(),
+                'wr_time' => time(), 'wr_plan' => $raw,
+            ));
+        }
+        if (!workflow_archived($id)) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        // Incomplete positive decisions must not count towards later publication.
+        if ($target['validated'] !== 1) {
+            foreach ($plan['changes'] as $point => $approved) {
+                if ($approved && empty($plan['before'][$point][0])) {
+                    $where = array('workflow_content_id' => $id, 'workflow_approval_point_id' => $point, 'approved_by' => $plan['actor'], 'status_code' => 1);
+                    $db->query_update('workflow_content_status', array('status_code' => 0), $where, '', 1);
+                }
+            }
+        }
+        $db->query_delete('workflow_pending', array('wp_content' => $id));
+    });
+}
+
+/** Apply only pre-recorded transitions. Each step accepts its old or final value. */
+function workflow_finish_approval($row, $target, $plan)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $id = $row['id'];
+    if (workflow_archived($id) || !is_array($plan) || ($plan['actor'] ?? null) !== get_member() ||
+        ($plan['scope'] ?? null) !== workflow_operation_scope($row, $target) ||
+        !in_array(hash('sha256', $row['notes']), array($plan['old_notes'], hash('sha256', $plan['notes'])), true) ||
+        !in_array($target['validated'], array($plan['old_visibility'], $plan['visibility']), true)) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+    $current = workflow_status_snapshot($id);
+    $groups = $GLOBALS['FORUM_DRIVER']->get_members_groups(get_member());
+    $eligible = false;
+    foreach (get_all_approval_points($row['workflow_id']) as $point => $label) {
+        if (array_intersect($groups, get_usergroups_for_approval_point($point))) {
+            $eligible = true;
+        } elseif (isset($plan['changes'][$point])) {
+            warn_exit(do_lang_tempcode('ACCESS_DENIED'));
+        }
+    }
+    if (!$eligible) {
+        warn_exit(do_lang_tempcode('ACCESS_DENIED'));
+    }
+    $final = $plan['before'];
+    foreach ($plan['changes'] as $point => $value) {
+        $final[$point] = array(intval($value), $plan['actor']);
+    }
+    ksort($final);
+    foreach (array_unique(array_merge(array_keys($current), array_keys($final))) as $point) {
+        if (!in_array($current[$point] ?? null, array($plan['before'][$point] ?? null, $final[$point] ?? null), true)) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+    }
+    // Withdraw first. Publication is the last visible step.
+    if ($target['validated'] === 1 && $plan['visibility'] === 0) {
+        workflow_set_visibility($row, $target, 0);
+    }
+    foreach ($plan['changes'] as $point => $value) {
+        if (($current[$point] ?? null) === $final[$point]) {
+            continue;
+        }
+        $key = array('workflow_content_id' => $id, 'workflow_approval_point_id' => $point);
+        $data = array('status_code' => intval($value), 'approved_by' => get_member());
+        if (isset($current[$point])) {
+            $db->query_update('workflow_content_status', $data, $key, '', 1);
+        } else {
+            $db->query_insert('workflow_content_status', $data + $key);
+        }
+    }
+    if ($row['notes'] !== $plan['notes']) {
+        $db->query_update('workflow_content', array('notes' => $plan['notes']), array('id' => $id), '', 1);
+    }
+    if (workflow_status_snapshot($id) !== $final ||
+        $db->query_select_value('workflow_content', 'notes', array('id' => $id)) !== $plan['notes']) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+    if ($target['validated'] === 0 && $plan['visibility'] === 1) {
+        $live = workflow_review_target($row, $row['workflow_id']);
+        if ($live === null || $live !== $target || workflow_operation_scope($row, $live) !== $plan['scope']) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        workflow_set_visibility($row, $target, 1);
+    }
+    $binding = $db->query_select('workflow_content', array('*'), array('id' => $id));
+    $check = empty($binding) ? null : workflow_review_target($binding[0], $row['workflow_id']);
+    if ($check === null || $check['validated'] !== $plan['visibility'] ||
+        $binding[0]['notes'] !== $plan['notes'] || workflow_operation_scope($binding[0], $check) !== $plan['scope']) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+    $db->query_delete('workflow_pending', array('wp_content' => $id));
+}
+
+/** Build a complete decision before writing anything. Missing rows are pending. */
+function workflow_review_plan($content_id, $points)
+{
+    $existing = array();
+    $rows = $GLOBALS['SITE_DB']->query_select('workflow_content_status', array('workflow_approval_point_id', 'status_code'), array('workflow_content_id' => $content_id));
+    foreach ($rows as $row) {
+        $point = $row['workflow_approval_point_id'];
+        if (!isset($points[$point]) || isset($existing[$point]) || !in_array($row['status_code'], array(0, 1, '0', '1'), true)) {
+            return null;
+        }
+        $existing[$point] = (bool)$row['status_code'];
+    }
+
+    $memberships = $GLOBALS['FORUM_DRIVER']->get_members_groups(get_member());
+    $allowed = false;
+    $statuses = $changes = $inserts = array();
+    foreach ($points as $point => $label) {
+        $statuses[$point] = $existing[$point] ?? false;
+        if (empty(array_intersect($memberships, get_usergroups_for_approval_point($point)))) {
+            continue; // A disabled checkbox must never revoke another group's decision.
+        }
+        $allowed = true;
+        $value = post_param_integer('approval_' . strval($point), 0);
+        if (!in_array($value, array(0, 1), true)) {
+            return null;
+        }
+        if ($statuses[$point] !== (bool)$value) {
+            $changes[$point] = $statuses[$point] = (bool)$value;
+            if (!isset($existing[$point])) {
+                $inserts[] = $point;
+            }
+        }
+    }
+    return $allowed ? array($statuses, $changes, $inserts) : null;
+}
+
+/**
  * Get the Tempcode for viewing/editing the workflow status of the given content
  *
  * @param  AUTO_LINK $workflow_content_id The ID of this content in the workflow_content table
@@ -204,7 +533,15 @@ function get_workflow_form($workflow_content_id)
 
     // If so then find the workflow for it
     $relevant_workflow = $row['workflow_id'];
+    $target = workflow_review_target($row, $relevant_workflow);
+    if ($target === null) {
+        return new Tempcode();
+    }
 
+    $workflow_hidden->attach(form_input_hidden('review_revision', workflow_review_revision($row, $target)));
+    if (workflow_pending($workflow_content_id) !== null) {
+        $workflow_fields->attach(form_input_tick(do_lang('WORKFLOW_RESUME'), do_lang('WORKFLOW_RESUME_HELP'), 'workflow_resume', false));
+    }
     $workflow_hidden->attach(form_input_hidden('workflow_id', strval($relevant_workflow)));
 
     // Make sure there are some points to approve
@@ -473,6 +810,12 @@ function get_workflow_form($workflow_content_id)
 function workflow_update_handler()
 {
     require_lang('workflows');
+    return workflow_locked(function () { return workflow_update_locked(); });
+}
+
+function workflow_update_locked()
+{
+    require_lang('workflows');
     require_code('database');
 
     $success_message = do_lang('APPROVAL_UNCHANGED');
@@ -482,114 +825,36 @@ function workflow_update_handler()
     /////////////////////////////////////////
 
     $workflow_id = post_param_integer('workflow_id');
-    $content_id = post_param_string('content_id');
+    $content_id = post_param_integer('content_id');
+    $rows = $GLOBALS['SITE_DB']->query_select('workflow_content', array('*'), array('id' => $content_id), '', 1);
+    $target = empty($rows) ? null : workflow_review_target($rows[0], $workflow_id);
+    if ($target === null) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+    $row = $rows[0];
+    $pending = workflow_pending($content_id);
+    if ($pending !== null) {
+        if (post_param_integer('workflow_resume', 0) !== 1) {
+            warn_exit(do_lang_tempcode('WORKFLOW_RESUME_HELP'));
+        }
+        workflow_finish_approval($row, $target, json_decode($pending, true));
+        return redirect_screen(new Tempcode(), post_param_string('return_url'), do_lang('WORKFLOW_RECOVERED'));
+    }
+    if (post_param_integer('workflow_resume', 0) === 1) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+    $approval_points = get_all_approval_points($workflow_id);
+    $plan = workflow_review_plan($content_id, $approval_points);
+    if ($plan === null) {
+        warn_exit(do_lang_tempcode('ACCESS_DENIED'));
+    }
+    list($all_approval_statuses, $updated_approvals, $new_approvals) = $plan;
     $workflow_notes = post_param_string('workflow_notes');
 
-    // Grab the names of our workflow approval points
-    $approval_points = get_all_approval_points($workflow_id);
-    if ($approval_points == array()) {
-        warn_exit(do_lang_tempcode('_MISSING_RESOURCE', escape_html(strval($content_id)), do_lang_tempcode('WORKFLOW')));
+    if (post_param_string('review_revision', '') !== workflow_review_revision($row, $target)) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
     }
 
-    // Find out which approvals have been given
-    $approvals = array();
-    foreach (array_keys($approval_points) as $approval_id) {
-        $approvals[$approval_id] = (post_param_integer('approval_' . strval($approval_id), 0) == 1);
-    }
-
-    ////////////////////////
-    // Get member details //
-    ////////////////////////
-
-    // Find out which groups/members to inform, starting with the
-    // original submitter
-    $send_to_members = array();
-    if (post_param_integer('send_author', 0) == 1) {
-        $submitter = get_submitter_of_workflow_content($content_id);
-        if (!is_null($submitter)) {
-            $send_to_members[$submitter] = 1;
-        }
-    }
-
-    // Now get the groups
-    $group_ids = array(); // Only remember 1 copy of each group
-    foreach (array_keys($approval_points) as $point_id) {
-        foreach (get_usergroups_for_approval_point($point_id) as $group) {
-            if (!in_array($group, $group_ids)) {
-                if (post_param_integer('send_' . strval($group), 0) == 1) {
-                    $group_ids[] = $group;
-                }
-            }
-        }
-    }
-
-    // From the groups we can get the members, and from there the emails
-    foreach ($GLOBALS['FORUM_DRIVER']->member_group_query($group_ids) as $member) {
-        $send_to_members[$member['id']] = 1;
-    }
-
-    ////////////////////////////////////////////
-    // Now play with the database as required //
-    ////////////////////////////////////////////
-
-    // See which values need updating (ie. approvals have been given/withdrawn)
-    $updated_approvals = array();
-    $all_approval_statuses = array();
-
-    // Grab each point's status from the database
-    $old_values = $GLOBALS['SITE_DB']->query_select('workflow_content_status', array('workflow_approval_point_id', 'status_code'), array('workflow_content_id' => $content_id));
-
-    $accounted_for_statuses = array();
-
-    // Look for any differences we need to make
-    foreach ($old_values as $old_value) {
-        $noted = false;        // Keep a note of each value for including in emails
-
-        // Only compare against values which we've been given
-        if (array_key_exists($old_value['workflow_approval_point_id'], $approvals)) {
-            $accounted_for_statuses[] = $old_value['workflow_approval_point_id'];
-
-            // See if the database status is the same status as the given status
-            if (($old_value['status_code'] ? true : false) != $approvals[$old_value['workflow_approval_point_id']]) {
-                // If not then see if we have permission to change it
-                $members_with_permission = array();
-                foreach ($GLOBALS['FORUM_DRIVER']->member_group_query(get_usergroups_for_approval_point($old_value['workflow_approval_point_id'])) as $permitted) {
-                    $members_with_permission[] = $permitted['id'];
-                }
-                if (in_array(get_member(), $members_with_permission)) {
-                    // Remember that this needs to be changed
-                    $updated_approvals[$old_value['workflow_approval_point_id']] = $approvals[$old_value['workflow_approval_point_id']];
-                    // Make a note of this value in the array of all statuses
-                    $all_approval_statuses[$old_value['workflow_approval_point_id']] = $approvals[$old_value['workflow_approval_point_id']];
-                    $noted = true;
-                }
-            }
-        }
-        if (!$noted) {
-            // If we're here then this status has either not been passed or it does not need modifying. Either way we can grab a valid status from the database.
-            $all_approval_statuses[$old_value['workflow_approval_point_id']] = ($old_value['status_code'] ? true : false);
-        }
-    }
-    // Now add any unaccounted-for points to those which need updating
-    $new_approvals = array();
-    foreach (array_keys($approvals) as $a) {
-        if (!in_array($a, $accounted_for_statuses)) {
-            $updated_approvals[$a] = $approvals[$a];
-            $new_approvals[] = $a;
-        }
-    }
-
-    // Now we know which fields to update, let's do so
-    foreach ($updated_approvals as $approval_id => $status_code) {
-        $success_message = do_lang('APPROVAL_CHANGED_DESCRIPTION');
-        if (in_array($approval_id, $new_approvals)) {
-            $GLOBALS['SITE_DB']->query_insert('workflow_content_status', array('status_code' => ($status_code ? 1 : 0), 'approved_by' => get_member(), 'workflow_content_id' => $content_id, 'workflow_approval_point_id' => $approval_id));
-        } else {
-            $GLOBALS['SITE_DB']->query_update('workflow_content_status', array('status_code' => ($status_code ? 1 : 0), 'approved_by' => get_member()), array('workflow_content_id' => $content_id, 'workflow_approval_point_id' => $approval_id), '', 1);
-        }
-    }
-
-    // Update the notes (this is done destructively, but is simplest)
     // We append a timestamped log of the action taken
     $notes_approved = array();
     $notes_disapproved = array();
@@ -615,92 +880,85 @@ function workflow_update_handler()
             $workflow_notes .= "\n" . do_lang('WORKFLOW_DISAPPROVED') . ': ' . implode(', ', $notes_disapproved);
         }
     }
-    $GLOBALS['SITE_DB']->query_update('workflow_content', array('notes' => $workflow_notes), array('id' => $content_id), '', 1);
-
-    /////////////////////////////
-    // See if we're going live //
-    /////////////////////////////
-
-    // Validation is stored, for the most part, in a 'validated' field of the content's table. Those which store it elsewhere must specify this via their content-meta-aware info.
-
-    // Grab lookup data from the workflows database
-    $content_details = $GLOBALS['SITE_DB']->query_select('workflow_content', array('content_type', 'content_id'), array('id' => $content_id), '', 1);
-    if ($content_details == array()) {
-        warn_exit(do_lang_tempcode('_MISSING_RESOURCE', escape_html('workflow_content->' . strval($content_id))));
+    $visibility = $target['validated'];
+    if (!empty($updated_approvals)) {
+        $success_message = do_lang('APPROVAL_CHANGED_DESCRIPTION');
+        if ($visibility !== null) {
+            $visibility = intval(!in_array(false, $all_approval_statuses, true));
+        }
     }
-
-    // Now use it to find this content's validation field...
-
-    require_code('content');
-    $ob = get_content_object($content_details[0]['content_type']);
-
-    // Grab information about the hook
-    $info = $ob->info();
-    if ($info === null) {
-        fatal_exit(do_lang_tempcode('INTERNAL_ERROR'));
-    }
-    $content_table = $info['table'];
-    $content_field = $info['id_field'];
-    if (array_key_exists('validated_field', $info)) {
-        $content_validated_field = $info['validated_field'];
+    if (!empty($updated_approvals) || $row['notes'] !== $workflow_notes) {
+        $operation = array(
+            'operation' => bin2hex(random_bytes(16)),
+            'actor' => get_member(),
+            'scope' => workflow_operation_scope($row, $target),
+            'before' => workflow_status_snapshot($content_id),
+            'changes' => $updated_approvals,
+            'old_notes' => hash('sha256', $row['notes']),
+            'notes' => $workflow_notes,
+            'old_visibility' => $target['validated'],
+            'visibility' => $visibility,
+        );
+        $encoded = json_encode($operation, JSON_THROW_ON_ERROR);
+        $GLOBALS['SITE_DB']->query_insert('workflow_pending', array('wp_content' => $content_id, 'wp_plan' => $encoded));
+        if (workflow_pending($content_id) !== $encoded) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        workflow_finish_approval($row, $target, $operation);
+        if ($visibility !== $target['validated']) {
+            $success_message = do_lang($visibility ? 'APPROVAL_COMPLETE' : 'APPROVAL_REVOKED');
+        }
     } else {
-        // Fall back to 'validated' if nothing is specified
-        $content_validated_field = 'validated';
+        return redirect_screen(new Tempcode(), post_param_string('return_url'), $success_message);
     }
 
-    // Now we have the details required to lookup this entry, wherever it is. Let's get its current validation status and compare to what the workflow would have it be
-    $content_is_validated = $GLOBALS['SITE_DB']->query_select($content_table, array($content_validated_field), array($content_field => $info['id_field_numeric'] ? intval($content_details[0]['content_id']) : $content_details[0]['content_id']), '', 1);
-
-    // Make sure we've actually found something
-    if ($content_is_validated == array()) {
-        $content_id = $content_details[0]['content_id'];
-        $validated_field = $content_id->content_validated_field;
-        warn_exit(do_lang_tempcode('_MISSING_RESOURCE', escape_html($content_table . '->' . $content_field . '->' . $validated_field)));
-    }
-
-    // In order for content to go live all points must be approved. See if all points have been approved. If so, none will have status 0
-    $all_points_approved = false;
-    if ($GLOBALS['SITE_DB']->query_select('workflow_content_status', array('workflow_approval_point_id'), array('workflow_content_id' => $content_id, 'status_code' => 0)) == array()) {
-        $all_points_approved = true;
-    }
-
-    // We need to act if the validation status is different to the total completion of the workflow
-    if (($content_is_validated[0][$content_validated_field] == 1) != $all_points_approved) {
-        $success_message = $all_points_approved ? do_lang('APPROVAL_COMPLETE') : do_lang('APPROVAL_REVOKED');
-        $GLOBALS['SITE_DB']->query_update($content_table, array($content_validated_field => $all_points_approved ? 1 : 0), array($content_field => $info['id_field_numeric'] ? intval($content_details[0]['content_id']) : $content_details[0]['content_id']), '', 1);
-    }
-
-    ///////////////////////////////////////////
-    // Now inform members about this content //
-    ///////////////////////////////////////////
-
-    // Make a nicely formatted list of the statuses
-    $status_list = '';
-    foreach ($all_approval_statuses as $point => $status) {
-        if ($status_list != '') {
-            $status_list .= ', ';
+    // Find out which groups/members to inform, starting with the
+    // original submitter
+    $send_to_members = array();
+    if (post_param_integer('send_author', 0) == 1) {
+        $submitter = get_submitter_of_workflow_content($content_id);
+        if (!is_null($submitter)) {
+            $send_to_members[$submitter] = 1;
         }
-        $status_list .= $approval_points[$point] . ': ';
-        $status_list .= ($status == 1) ? 'approved' : 'not approved';
     }
 
-    // We cannot pass send_to_members to the notification dispatcher as it's in the incorrect format; fix this.
-    $actual_send_to_members = array();
-    foreach ($send_to_members as $member_id => $status) {
-        if ($status != 1) {
-            continue;
+    // Now get the groups
+    $group_ids = array(); // Only remember 1 copy of each group
+    foreach (array_keys($approval_points) as $point_id) {
+        foreach (get_usergroups_for_approval_point($point_id) as $group) {
+            if (!in_array($group, $group_ids)) {
+                if (post_param_integer('send_' . strval($group), 0) == 1) {
+                    $group_ids[] = $group;
+                }
+            }
         }
-        $actual_send_to_members[] = intval($member_id);
     }
 
-    // Send notifications
-    require_code('notifications');
-    if (count($send_to_members) > 0) {
+    // From the groups we can get the members, and from there the emails
+    foreach (empty($group_ids) ? array() : $GLOBALS['FORUM_DRIVER']->member_group_query($group_ids) as $member) {
+        // Directory queries may include members whose group grants are suspended.
+        $recipient = intval($member['id']);
+        if ($recipient > 0 && !is_guest($recipient) && $recipient !== get_member() &&
+            array_intersect($group_ids, $GLOBALS['FORUM_DRIVER']->get_members_groups($recipient))) {
+            $send_to_members[$recipient] = 1;
+        }
+    }
+
+    // Do not put review notes, decisions, URLs or user input in email.
+    $recipients = array();
+    foreach (array_keys($send_to_members) as $member_id) {
+        if ($member_id > 0 && !is_guest($member_id) && $member_id != get_member() &&
+            has_actual_page_access($member_id, 'galleries', null, array('galleries', $target['category']))) {
+            $recipients[] = intval($member_id);
+        }
+    }
+    if (!empty($recipients)) {
+        require_code('notifications');
+        $subject = do_lang('APPROVAL_EMAIL_SUBJECT', null, null, null, get_site_default_lang());
+        $body = do_notification_lang('WORKFLOW_PRIVATE_NOTICE', null, null, null, get_site_default_lang());
+        dispatch_notification('workflow_step', strval($workflow_id), $subject, $body, $recipients);
         $success_message .= do_lang('APPROVAL_CHANGED_NOTIFICATIONS');
     }
-    $subject = do_lang('APPROVAL_EMAIL_SUBJECT',/*TODO: Should pass title in, for unique email subject line*/null, null, null, get_site_default_lang());
-    $body = do_notification_lang('APPROVAL_EMAIL_BODY', str_replace('&keep_devtest=1', '', post_param_string('http_referer', cms_srv('HTTP_REFERER'))), $status_list, $workflow_notes, get_site_default_lang());
-    dispatch_notification('workflow_step', strval($workflow_id), $subject, $body, $actual_send_to_members);
 
     // Finally return a success message
     $return_url = post_param_string('return_url');
@@ -714,10 +972,17 @@ function workflow_update_handler()
  * @param  ID_TEXT $content_type The content-meta-aware name that applies to this content.
  * @param  ID_TEXT $content_id The ID of this content. Must be a string. Integers will be extracted from the string if needed.
  * @param  ?AUTO_LINK $workflow_id The ID of the desired workflow. (null: system default)
- * @param  boolean $remove_existing Whether to remove any existing workflows from this content beforehand (current permissions must allow this)
+ * @param  boolean $remove_existing Retained for legacy callers. Never discard an existing binding or its history.
  * @return ?AUTO_LINK The content's ID in the workflow_content table. (null: if not added (eg. told to use default when there isn't one))
  */
 function add_content_to_workflow($content_type = '', $content_id = '', $workflow_id = null, $remove_existing = false)
+{
+    return workflow_locked(function () use ($content_type, $content_id, $workflow_id) {
+        return workflow_attach_locked($content_type, $content_id, $workflow_id);
+    });
+}
+
+function workflow_attach_locked($content_type, $content_id, $workflow_id)
 {
     require_code('content');
 
@@ -732,38 +997,23 @@ function add_content_to_workflow($content_type = '', $content_id = '', $workflow
         }
     }
 
-    $ob = get_content_object($content_type);
-
-    // Grab information about the hook
-    $info = $ob->info();
-    if ($info === null) {
-        return null;
-    }
-    $content_table = $info['table'];
-    $content_field = $info['id_field'];
-
-    // Now we have the information required to access the content.
-    // However, we still don't know if the provided ID is valid, so we have to check that too!
-    // Need different paths based on ID type, to prevent breaking strict databases
-
-    // Query the database for content matching the found parameters
-    if ($GLOBALS['SITE_DB']->query_select($content_table, array($content_field), array($content_field => $info['id_field_numeric'] ? $content_id : intval($content_id)), '', 1) == array()) {
-        // This content doesn't exist, bail out
-        warn_exit(do_lang_tempcode('_MISSING_RESOURCE', escape_html($content_table . '/' . $content_field . '/' . $content_id)));
+    $content_id = strval($content_id);
+    if (workflow_gallery_target($content_type, $content_id) === null ||
+        $GLOBALS['SITE_DB']->query_select_value_if_there('workflows', 'id', array('id' => $workflow_id)) === null) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
     }
 
     // If we've made it this far then we have been asked to apply a valid workflow to a valid piece of content, so let's go ahead
 
-    // Remove existing associations if we've been asked to
-    if ($remove_existing) {
-        $wf = get_workflow_of_content($content_type, $content_id);
-        if (!is_null($wf)) {
-            $workflow_content_ids = $GLOBALS['SITE_DB']->query_select('workflow_content', array('id'), array('content_type' => $content_type, 'content_id' => $content_id));
-            foreach ($workflow_content_ids as $workflow_content_id) {
-                $GLOBALS['SITE_DB']->query_delete('workflow_content', array('id' => $workflow_content_id['id']));
-                $GLOBALS['SITE_DB']->query_delete('workflow_content_status', array('workflow_content_id' => $workflow_content_id['id']));
-            }
+    // A repeated attachment must never erase decisions, submitter or notes.
+    $existing = $GLOBALS['SITE_DB']->query_select('workflow_content', array('id', 'workflow_id', 'content_id'),
+        array('content_type' => $content_type, 'content_id' => $content_id), '', 2);
+    if (!empty($existing)) {
+        if (count($existing) === 1 && $existing[0]['workflow_id'] == $workflow_id && strval($existing[0]['content_id']) === $content_id) {
+            return $existing[0]['id'];
         }
+        require_lang('workflows');
+        warn_exit(do_lang_tempcode('WORKFLOW_BINDING_CONFLICT'));
     }
 
     // Add to workflow
@@ -872,7 +1122,33 @@ function get_workflow_of_content($type, $id)
  */
 function approve_content_for_point($workflow_content_id, $approval_point_id)
 {
-    $GLOBALS['SITE_DB']->query_update('workflow_content_status', array('status_code' => 1), array('workflow_content_id' => $workflow_content_id, 'workflow_approval_point_id' => $approval_point_id), '', 1);
+    return workflow_locked(function () use ($workflow_content_id, $approval_point_id) {
+        if (workflow_pending($workflow_content_id) !== null) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        workflow_approve_point_locked($workflow_content_id, $approval_point_id);
+    });
+}
+
+function workflow_approve_point_locked($workflow_content_id, $approval_point_id)
+{
+    // Compatibility entry point for existing callers. Never synthesize an
+    // approval while removing a point or act on a different workflow.
+    $db = $GLOBALS['SITE_DB'];
+    $rows = $db->query_select('workflow_content', array('id', 'workflow_id', 'content_type', 'content_id'), array('id' => $workflow_content_id), '', 1);
+    if (empty($rows) || workflow_review_target($rows[0], $rows[0]['workflow_id']) === null ||
+        !isset(get_all_approval_points($rows[0]['workflow_id'])[$approval_point_id]) ||
+        !array_intersect($GLOBALS['FORUM_DRIVER']->get_members_groups(get_member()), get_usergroups_for_approval_point($approval_point_id))) {
+        warn_exit(do_lang_tempcode('ACCESS_DENIED'));
+    }
+    $key = array('workflow_content_id' => $workflow_content_id, 'workflow_approval_point_id' => $approval_point_id);
+    $status = $db->query_select('workflow_content_status', array('status_code'), $key, '', 2);
+    if (count($status) !== 1 || !in_array($status[0]['status_code'], array(0, 1, '0', '1'), true)) {
+        warn_exit(do_lang_tempcode('MISSING_RESOURCE'));
+    }
+    if (!$status[0]['status_code']) {
+        $db->query_update('workflow_content_status', array('status_code' => 1, 'approved_by' => get_member()), $key + array('status_code' => 0), '', 1);
+    }
 }
 
 /**
@@ -885,7 +1161,115 @@ function approve_content_for_point($workflow_content_id, $approval_point_id)
  */
 function remove_content_from_workflows($type, $id)
 {
-    $content_id = get_workflow_content_id($type, $id);
-    $GLOBALS['SITE_DB']->query_delete('workflow_content', array('id' => $content_id));
-    $GLOBALS['SITE_DB']->query_delete('workflow_content_status', array('workflow_content_id' => $content_id));
+    workflow_locked(function () use ($type, $id) {
+        $rows = $GLOBALS['SITE_DB']->query_select('workflow_content', array('*'), array('content_type' => $type, 'content_id' => strval($id)), '', 2);
+        if (!$rows) {
+            return;
+        }
+        if (count($rows) !== 1 || $rows[0]['content_id'] !== strval($id) || $rows[0]['content_type'] !== $type || !workflow_target_deleted($rows[0])) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        workflow_archive_deleted($rows[0]);
+    });
+}
+
+/** A visibility or permission failure is never evidence of deletion. */
+function workflow_target_deleted($row)
+{
+    $id = $row['content_id'];
+    switch ($row['content_type']) {
+        case 'gallery':
+            $table = 'galleries';
+            $key = array('name' => $id);
+            break;
+        case 'image':
+        case 'video':
+            if (intval($id) < 1 || strval(intval($id)) !== strval($id)) {
+                return false;
+            }
+            $table = $row['content_type'] . 's';
+            $key = array('id' => intval($id));
+            break;
+        default:
+            return false;
+    }
+    $db = $GLOBALS['SITE_DB'];
+    return $id !== '' && $db->table_exists($table) && !$db->query_select($table, array_keys($key), $key, '', 1);
+}
+
+/** Preserve private audit data before detaching a deleted target. Pending is removed last
+ * so an interrupted cleanup remains accessible from the administrator recovery screen.
+ */
+function workflow_archive_deleted($row)
+{
+    $db = $GLOBALS['SITE_DB'];
+    $id = $row['id'];
+    $raw = workflow_pending($id);
+    $key = hash('sha256', 'deleted:' . strval($id) . ':' . $raw);
+    $where = array('wr_key' => $key, 'wr_content' => $id);
+    $status = workflow_status_snapshot($id);
+    $saved = $db->query_select_value_if_there('workflow_recovery', 'wr_plan', $where);
+    if ($saved !== null) {
+        // A retry can see the original records or an already completed cleanup step.
+        // Never detach a different binding or discard a newer decision on retry.
+        $history = json_decode($saved, true);
+        if (($history['deleted'] ?? false) !== true || !array_key_exists('pending', $history) ||
+            $history['pending'] !== $raw || ($history['binding']['id'] ?? null) !== $id ||
+            (isset($row['workflow_id']) && $history['binding'] !== $row) ||
+            ($status && ($history['status'] ?? null) !== $status)) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+    } else {
+        $payload = json_encode(array('deleted' => true, 'binding' => $row, 'status' => $status, 'pending' => $raw));
+        if ($payload === false) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        $db->query_insert('workflow_recovery', $where + array('wr_admin' => get_member(), 'wr_time' => time(), 'wr_plan' => $payload));
+        if ($db->query_select_value('workflow_recovery', 'wr_plan', $where) !== $payload) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+    }
+    if (isset($row['workflow_id']) && !workflow_target_deleted($row)) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+    $db->query_delete('workflow_content_status', array('workflow_content_id' => $id));
+    $db->query_delete('workflow_content', array('id' => $id));
+    $db->query_delete('workflow_pending', array('wp_content' => $id));
+}
+
+/** Keep the staff subscription, but never put private media details into validation mail.
+ * Return false only for media outside a workflow, to retain normal Core notifications.
+ */
+function workflow_send_validation_request($table, $id, $sender)
+{
+    $type = ($table === 'images') ? 'image' : 'video';
+    if (get_workflow_content_id($type, $id) === null) {
+        return false;
+    }
+    require_code('notifications');
+    require_lang('workflows');
+    $target = workflow_gallery_target($type, $id);
+    $hook = _get_notification_ob_for_code('needs_validation');
+    if ($target === null || $target['validated'] != 0 || $hook === null) {
+        return true;
+    }
+    $recipients = array();
+    $start = 0;
+    do {
+        list($members, $more) = $hook->list_members_who_have_enabled('needs_validation', null, null, $start, 300);
+        foreach ($members as $member => $setting) {
+            if ($member > 0 && $member != $sender && !is_guest($member) && $setting != 0 &&
+                has_zone_access($member, 'cms') &&
+                has_actual_page_access($member, 'galleries', null, array('galleries', $target['category']))) {
+                $recipients[$member] = intval($member);
+            }
+        }
+        $start += 300;
+    } while ($more);
+    if ($recipients) {
+        $subject = do_lang('APPROVAL_EMAIL_SUBJECT', null, null, null, get_site_default_lang());
+        $body = do_notification_lang('WORKFLOW_PRIVATE_NOTICE', null, null, null, get_site_default_lang());
+        dispatch_notification('needs_validation', null, $subject, $body, array_values($recipients), $sender, 3, false, true);
+    }
+    return true;
 }
