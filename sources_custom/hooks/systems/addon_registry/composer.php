@@ -36,7 +36,7 @@ class Hook_addon_registry_composer
      */
     public function get_version()
     {
-        return cms_version_number();
+        return 10.01;
     }
 
     /**
@@ -86,7 +86,7 @@ class Hook_addon_registry_composer
      */
     public function get_description()
     {
-        return 'Simple addon to include Composer (the standardised PHP package manager) autoload support, and an empty composer.json file.';
+        return 'Load the site-managed vendor/autoload.php once at startup. The site owns composer.json, composer.lock and vendor/.';
     }
 
     /**
@@ -132,7 +132,6 @@ class Hook_addon_registry_composer
     {
         return array(
             'sources_custom/hooks/systems/addon_registry/composer.php',
-            'composer.json',
             'sources_custom/hooks/systems/startup/composer.php',
         );
     }
