@@ -18,7 +18,7 @@
             </div>
         {+END}
         {+START,IF,{$NEQ,{STYLE},3}}
-            <p style="white-space:pre-wrap;{+START,IF,{$AND,{THUMB_LEFT},{NOTHUMBPLAYER}}}border-left:1px solid currentColor;padding-left:0.75em;margin:0;{+END}">{+START,IF,{$EQ,{DESCRIPTION_TYPE},short}}{DESCRIPTION_SHORT*}{+START,IF,{DESCRIPTION_SHORTENED}}&hellip;{+END}{+END}{+START,IF,{$NEQ,{DESCRIPTION_TYPE},short}}{DESCRIPTION*}{+END}</p>
+            <p style="white-space:pre-wrap;{+START,IF,{$AND,{THUMB_LEFT},{NOTHUMBPLAYER}}}border-left:1px solid currentColor;padding-left:0.75em;margin:0;{+END}">{DESCRIPTION_HTML}{+START,IF,{$AND,{$EQ,{DESCRIPTION_TYPE},short},{DESCRIPTION_SHORTENED}}}&hellip;{+END}</p>
         {+END}
         {+START,IF,{$AND,{THUMB_PLACED},{NOTHUMBPLAYER}}}</div>{+END}
     </div>

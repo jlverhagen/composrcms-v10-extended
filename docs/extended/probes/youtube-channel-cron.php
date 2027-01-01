@@ -190,6 +190,24 @@ test247('independent pages, sizes and explicit player modes', function () use ($
         $GLOBALS['pages247'] = [];
     }
 });
+test247('description web links and shortened URLs', function () use ($SITE_DB, $block, $map) {
+    $id = array_key_first($SITE_DB->rows);
+    $saved = $SITE_DB->rows[$id];
+    try {
+        $feed = json_decode($saved['y_data'], true);
+        $feed['videos'][0]['description'] = '<script> HolleywoodStudio.com (www.example.org) http://example.net/a_(b)?a=1&b=2. contact@example.com ftp://example.net';
+        $feed['videos'][1]['description'] = str_repeat('a', 224) . ' https://example.org/long-address-to-truncate';
+        $SITE_DB->rows[$id]['y_data'] = json_encode($feed);
+        $rows = $block->run($map + ['description_type' => 'short'])['CONTENT']->pieces;
+        $html = $rows[0]['DESCRIPTION_HTML'];
+        check247(substr_count($html, '<a href=') === 3 && str_starts_with($html, '&lt;script&gt;'));
+        check247(str_contains($html, 'href="https://HolleywoodStudio.com"') && str_contains($html, 'www.example.org</a>)'));
+        check247(str_contains($html, 'href="http://example.net/a_(b)?a=1&amp;b=2"') && str_contains($html, '</a>. contact@example.com'));
+        check247(!str_contains($rows[1]['DESCRIPTION_HTML'], '<a ') && $rows[1]['DESCRIPTION_SHORTENED'] === '1');
+    } finally {
+        $SITE_DB->rows[$id] = $saved;
+    }
+});
 test247('throttling and stale expiry', function () use ($SITE_DB, $cron, $block, $map) {
     $id = array_key_first($SITE_DB->rows);
     $SITE_DB->rows[$id]['y_due'] = time() - 1;

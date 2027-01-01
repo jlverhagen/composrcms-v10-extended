@@ -59,6 +59,40 @@ class Block_youtube_channel
         return preg_match('/^[a-zA-Z0-9_-]+$/D', $suffix) ? '_' . $suffix : '';
     }
 
+    // Only generate anchors for whole web addresses. All provider text stays escaped.
+    private function description_html($text, $truncated)
+    {
+        $escape = static function ($value) {
+            return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        };
+        $pattern = <<<'REGEX'
+~(?<![\pL\pN_.@/:-])(?:https?://)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}(?![\pL\pN_@-])(?::[0-9]{1,5})?(?:[/?#][^\s<>"'“”‘’]*)?~iu
+REGEX;
+        if (!preg_match_all($pattern, $text, $matches, PREG_OFFSET_CAPTURE)) {
+            return $escape($text);
+        }
+        $html = '';
+        $cursor = 0;
+        foreach ($matches[0] as [$match, $position]) {
+            if ($truncated && $position + strlen($match) === strlen($text)) {
+                break;
+            }
+            $label = rtrim($match, '.,!?:;]}');
+            $excess = substr_count($label, ')') - substr_count($label, '(');
+            while ($excess-- > 0 && str_ends_with($label, ')')) {
+                $label = substr($label, 0, -1);
+            }
+            $url = preg_match('#^https?://#i', $label) ? $label : 'https://' . $label;
+            if (!filter_var($url, FILTER_VALIDATE_URL)) {
+                continue;
+            }
+            $html .= $escape(substr($text, $cursor, $position - $cursor));
+            $html .= '<a href="' . $escape($url) . '" rel="nofollow ugc noreferrer">' . $escape($label) . '</a>';
+            $cursor = $position + strlen($label);
+        }
+        return $html . $escape(substr($text, $cursor));
+    }
+
     public function run($map)
     {
         // Stock templates escape text and attributes at the point of output.
@@ -132,7 +166,9 @@ class Block_youtube_channel
             if (!empty($video['live'])) {
                 $numeric = $duration = do_lang('YOUTUBE_LIVE');
             }
+            $brief = strtolower($map['description_type'] ?? '') === 'short';
             $params = [
+                'DESCRIPTION_HTML' => $this->description_html($brief ? $short : $video['description'], $brief && $short !== $video['description']),
                 'PLAYER_AUTO' => ($map['player_load'] ?? '') === 'auto' ? '1' : '0',
                 'THUMB_AUTO' => ($map['thumbnail_load'] ?? '') === 'auto' ? '1' : '0',
                 'THUMB_NAME' => $thumb_names[$thumb],
@@ -143,7 +179,7 @@ class Block_youtube_channel
                 'MAX_VIDEOS' => strval(count($videos)), 'COUNT' => strval($i + 1),
                 'DESCRIPTION' => $video['description'], 'DESCRIPTION_SHORT' => $short,
                 'DESCRIPTION_SHORTENED' => ($short === $video['description']) ? '0' : '1',
-                'DESCRIPTION_TYPE' => strtolower($map['description_type'] ?? '') === 'short' ? 'short' : 'long',
+                'DESCRIPTION_TYPE' => $brief ? 'short' : 'long',
                 'DURATION_TEXT' => $duration, 'DURATION_NUMERIC' => $numeric, 'UPLOAD_DATE' => $video['date'],
                 'VIEWS' => $video['views'], 'RATING_LIKES' => $video['likes'],
                 'RATING_STARS' => '', 'RATING_LIKE_PERCENT' => '', 'RATING_NUM_RATES' => '',
