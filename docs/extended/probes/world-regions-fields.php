@@ -50,11 +50,11 @@ class RegionFieldFixture
     }
 }
 
-function cns_make_custom_field($name, ...$args)
+function cns_make_custom_field($name, $locked, $description, $default, $viewable, $show, $settable, $encrypted, $type, ...$rest)
 {
     $driver = $GLOBALS['FORUM_DRIVER'];
     check_field(!isset($driver->fields[$name]));
-    $driver->fields[$name] = $args;
+    $driver->fields[$name] = func_get_args();
     return count($driver->fields);
 }
 
@@ -72,8 +72,8 @@ foreach (array(false, true) as $existing) {
     if ($existing) {
         check_field($state === $custom);
     } else {
-        check_field(($state[6] === 'list') && (count(explode('|', $state[2])) === 52));
-        check_field(str_starts_with($state[2], '=(Outside USA)|') && str_contains($state[2], '|WI=Wisconsin'));
+        check_field(($state[8] === 'list') && (count(explode('|', $state[3])) === 52));
+        check_field(str_starts_with($state[3], '=(Outside USA)|') && str_contains($state[3], '|WI=Wisconsin'));
     }
     install_address_fields();
     check_field($FORUM_DRIVER->fields === $fields);
