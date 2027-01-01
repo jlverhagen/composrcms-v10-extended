@@ -736,8 +736,12 @@ class Module_admin_workflow extends Standard_crud_module
         if (post_param_string('workflow_revision', '') !== workflow_definition_revision($id)) {
             warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
         }
-        if ($GLOBALS['SITE_DB']->query_select('workflow_pending', array('wp_content'), null, '', 1)) {
-            warn_exit(do_lang_tempcode('WORKFLOW_RESUME_HELP'));
+        $db = $GLOBALS['SITE_DB'];
+        foreach ($db->query_select('workflow_pending', array('wp_content')) as $pending) {
+            $where = array('id' => $pending['wp_content'], 'workflow_id' => $id);
+            if ($db->query_select('workflow_content', array('id'), $where, '', 1)) {
+                warn_exit(do_lang_tempcode('WORKFLOW_RESUME_HELP'));
+            }
         }
     }
 }

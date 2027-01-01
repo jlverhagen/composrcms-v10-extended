@@ -190,7 +190,6 @@ function workflow_gallery_target($type, $id)
         if (($info['validated_field'] ?? null) !== 'validated') {
             return null;
         }
-
     }
     $rows = $GLOBALS['SITE_DB']->query_select($info['table'], $columns, $key, '', 2);
     if (count($rows) !== 1 || strval($rows[0][$field]) !== strval($id)) {
@@ -231,7 +230,7 @@ function workflow_review_target($binding, $workflow_id)
 function workflow_locked($operation)
 {
     $db = $GLOBALS['SITE_DB'];
-    $key = "CONCAT('wf_', MD5(CONCAT(DATABASE(), ':', '" . get_table_prefix() . "')))";
+    $key = "CONCAT('wf_', MD5(CONCAT(DATABASE(), ':', '" . db_escape_string(get_table_prefix()) . "')))";
     $lock = $db->query("SELECT GET_LOCK(" . $key . ", 5) AS acquired", null, null, false, false, array(), '', false, true);
     if (intval($lock[0]['acquired'] ?? 0) !== 1) {
         warn_exit(do_lang_tempcode('WORKFLOW_BUSY'));
@@ -349,6 +348,10 @@ function workflow_finish_approval($row, $target, $plan)
         warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
     }
     if ($target['validated'] === 0 && $plan['visibility'] === 1) {
+        $live = workflow_review_target($row, $row['workflow_id']);
+        if ($live === null || $live !== $target || workflow_operation_scope($row, $live) !== $plan['scope']) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
         $db->query_update($target['table'], array('validated' => 1), $target['key'], '', 1);
     }
     $check = workflow_gallery_target($row['content_type'], $row['content_id']);
