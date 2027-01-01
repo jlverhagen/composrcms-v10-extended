@@ -38,7 +38,7 @@ class Module_admin_workflow extends Standard_crud_module
         $info['organisation'] = 'ocProducts';
         $info['hacked_by'] = 'Patrick Schmalstig';
         $info['hack_version'] = 1;
-        $info['version'] = 2;
+        $info['version'] = 3;
         $info['update_require_upgrade'] = true;
         $info['locked'] = false;
         return $info;
@@ -50,12 +50,13 @@ class Module_admin_workflow extends Standard_crud_module
     public function uninstall()
     {
         // Reinstallation must not discard approvals or an interrupted operation.
-        foreach (array('workflows', 'workflow_approval_points', 'workflow_permissions', 'workflow_content', 'workflow_content_status', 'workflow_pending') as $table) {
+        foreach (array('workflows', 'workflow_approval_points', 'workflow_permissions', 'workflow_content', 'workflow_content_status', 'workflow_pending', 'workflow_recovery') as $table) {
             if ($GLOBALS['SITE_DB']->table_exists($table) && $GLOBALS['SITE_DB']->query_select($table, array('*'), null, '', 1)) {
                 require_lang('workflows');
                 warn_exit(do_lang_tempcode('WORKFLOW_DEFINITION_IN_USE'));
             }
         }
+        $GLOBALS['SITE_DB']->drop_table_if_exists('workflow_recovery');
         $GLOBALS['SITE_DB']->drop_table_if_exists('workflow_pending');
         $GLOBALS['SITE_DB']->drop_table_if_exists('workflows');
         $GLOBALS['SITE_DB']->drop_table_if_exists('workflow_permissions');
@@ -72,6 +73,15 @@ class Module_admin_workflow extends Standard_crud_module
      */
     public function install($upgrade_from = null, $upgrade_from_hack = null)
     {
+        if (!$GLOBALS['SITE_DB']->table_exists('workflow_recovery')) {
+            $GLOBALS['SITE_DB']->create_table('workflow_recovery', array(
+                'wr_key' => '*ID_TEXT',
+                'wr_content' => 'AUTO_LINK',
+                'wr_admin' => 'MEMBER',
+                'wr_time' => 'TIME',
+                'wr_plan' => 'LONG_TEXT',
+            ));
+        }
         if (!$GLOBALS['SITE_DB']->table_exists('workflow_pending')) {
             $GLOBALS['SITE_DB']->create_table('workflow_pending', array(
                 'wp_content' => '*AUTO_LINK',
@@ -199,6 +209,26 @@ class Module_admin_workflow extends Standard_crud_module
         require_code('workflows');
         require_code('workflows2');
 
+        if ($type === 'recover') {
+            require_code('form_templates');
+            $id = get_param_integer('id');
+            $url = build_url(array('page' => '_SELF', 'type' => 'browse'), '_SELF');
+            $title = get_screen_title('WORKFLOW_ABANDON');
+            if (post_param_integer('abandon', 0) === 1) {
+                workflow_abandon($id, post_param_string('recovery_revision'));
+                return redirect_screen($title, $url, do_lang_tempcode('WORKFLOW_ARCHIVED'));
+            }
+            list($revision, $row, $target, $plan) = workflow_recovery_preview($id);
+            $hidden = form_input_hidden('recovery_revision', $revision);
+            $hidden->attach(form_input_hidden('abandon', '1'));
+            return do_template('FORM_SCREEN', array(
+                'TITLE' => $title, 'FIELDS' => new Tempcode(), 'HIDDEN' => $hidden,
+                'URL' => build_url(array('page' => '_SELF', 'type' => 'recover', 'id' => $id), '_SELF'),
+                'TEXT' => do_lang_tempcode('WORKFLOW_ABANDON_HELP', escape_html($row['content_type'] . ' ' . $row['content_id']), strval(intval($plan['actor'])), strval($id)),
+                'SUBMIT_ICON' => 'buttons__proceed', 'SUBMIT_NAME' => do_lang_tempcode('WORKFLOW_ABANDON'),
+            ));
+        }
+
         if ($type == 'browse') {
             return $this->browse();
         }
@@ -213,11 +243,19 @@ class Module_admin_workflow extends Standard_crud_module
     public function browse()
     {
         require_code('templates_donext');
+        $recoveries = array();
+        if (can_choose_workflow() && $GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+            foreach ($GLOBALS['SITE_DB']->query_select('workflow_pending', array('wp_content'), null, 'ORDER BY wp_content') as $pending) {
+                $id = $pending['wp_content'];
+                $recoveries[] = array('menu/_generic_admin/edit_one', array('_SELF', array('type' => 'recover', 'id' => $id), '_SELF'), do_lang('WORKFLOW_REVIEW_PENDING', strval($id)));
+            }
+        }
         return do_next_manager(get_screen_title('MANAGE_WORKFLOWS'), comcode_to_tempcode(do_lang('DOC_WORKFLOWS'), null, true),
             array(
                 /*  type                     page    params                                       zone   */
                 array('menu/_generic_admin/add_one', array('_SELF', array('type' => 'add'), '_SELF'), do_lang('ADD_WORKFLOW')),
                 array('menu/_generic_admin/edit_one', array('_SELF', array('type' => 'edit'), '_SELF'), do_lang('EDIT_WORKFLOW')),
+                ...$recoveries,
             ),
             do_lang('MANAGE_WORKFLOWS')
         );

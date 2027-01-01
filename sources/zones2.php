@@ -464,6 +464,11 @@ function upgrade_module($zone, $module)
  */
 function reinstall_module($zone, $module)
 {
+    if ($module === 'admin_workflow') {
+        require_code('addons2');
+        check_workflows_removal();
+    }
+
     $GLOBALS['NO_QUERY_LIMIT'] = true;
 
     $module_path = get_file_base() . '/' . _get_module_path($zone, $module);
@@ -542,6 +547,11 @@ function reinstall_module($zone, $module)
  */
 function uninstall_module($zone, $module)
 {
+    if ($module === 'admin_workflow') {
+        require_code('addons2');
+        check_workflows_removal();
+    }
+
     $module_path = get_file_base() . '/' . _get_module_path($zone, $module);
 
     require_code('database_action');

@@ -181,6 +181,10 @@ function reinstall_addon_soft($addon, $ini_info = null)
  */
 function uninstall_addon_soft($addon)
 {
+    if ($addon === 'workflows') {
+        check_workflows_removal();
+    }
+
     $GLOBALS['SITE_DB']->query_delete('addons', array('addon_name' => $addon), '', 1);
 
     $GLOBALS['SITE_DB']->query_delete('addons_files', array('addon_name' => $addon));
@@ -1299,6 +1303,10 @@ function addon_info_for_removal($addon, $dependencies = false)
  */
 function uninstall_addon($addon, $clear_caches = true)
 {
+    if ($addon === 'workflows') {
+        check_workflows_removal();
+    }
+
     list($addon_change_lock, $refusal) = managed_addon_change_begin($addon);
     if ($refusal !== null) {
         require_lang('addons');
@@ -1853,5 +1861,18 @@ function site_maintenance_lock_disengage()
         $SITE_MAINTENANCE_LOCK = false;
 
         set_value('site_maintenance_lock', '');
+    }
+}
+
+
+/** Protect legacy installations even if the optional addon code is missing. */
+function check_workflows_removal()
+{
+    $db = $GLOBALS['SITE_DB'];
+    foreach (array('workflows', 'workflow_approval_points', 'workflow_permissions', 'workflow_content', 'workflow_content_status', 'workflow_pending', 'workflow_recovery') as $table) {
+        if ($db->table_exists($table) && $db->query_select($table, array('*'), null, '', 1)) {
+            require_lang('addons');
+            warn_exit(do_lang_tempcode('WORKFLOWS_DATA_PRESENT'));
+        }
     }
 }

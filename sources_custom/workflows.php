@@ -169,7 +169,7 @@ function get_submitter_of_workflow_content($content_id)
  * Resolve the exact stored key without converting gallery names to numbers.
  * Null means that this integration cannot act on the target.
  */
-function workflow_gallery_target($type, $id)
+function workflow_gallery_target($type, $id, &$snapshot = null)
 {
     if (!in_array($type, array('gallery', 'image', 'video'), true) || (!is_int($id) && !is_string($id)) || (strval($id) === '')) {
         return null;
@@ -197,6 +197,7 @@ function workflow_gallery_target($type, $id)
     }
     $revision = $rows[0];
     unset($revision['validated'], $revision['views'], $revision['gallery_views'], $revision['image_views'], $revision['video_views']);
+    $snapshot = $revision;
     return array(
         'revision' => hash('sha256', serialize($revision)),
         'table' => $info['table'],
@@ -290,12 +291,92 @@ function workflow_pending($id)
     return $GLOBALS['SITE_DB']->query_select_value_if_there('workflow_pending', 'wp_plan', array('wp_content' => $id));
 }
 
+/** Match the reviewed columns in the UPDATE itself, including case-only edits. */
+function workflow_set_visibility($row, $target, $value)
+{
+    $live = workflow_gallery_target($row['content_type'], $row['content_id'], $snapshot);
+    if ($live !== $target) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+    $where = $target['key'] + array('validated' => $target['validated']);
+    foreach ($snapshot as $column => $old) {
+        if (!preg_match('/^[a-zA-Z0-9_]+$/D', $column)) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        $where[(is_string($old) ? 'BINARY ' : '') . '`' . $column . '`'] = $old;
+    }
+    $GLOBALS['SITE_DB']->query_update($target['table'], array('validated' => $value), $where, '', 1);
+    $after = workflow_gallery_target($row['content_type'], $row['content_id']);
+    $target['validated'] = $value;
+    if ($after !== $target) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+}
+
+function workflow_archived($id)
+{
+    $raw = workflow_pending($id);
+    return $raw !== null && $GLOBALS['SITE_DB']->query_select_value_if_there('workflow_recovery', 'wr_content', array('wr_key' => hash('sha256', $raw))) !== null;
+}
+
+/** Only a super-administrator with management and content access may abandon a plan. */
+function workflow_recovery_preview($id)
+{
+    if (is_guest() || !can_choose_workflow() || !$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+        warn_exit(do_lang_tempcode('ACCESS_DENIED'));
+    }
+    $raw = workflow_pending($id);
+    $plan = json_decode($raw ?? '', true);
+    $rows = $GLOBALS['SITE_DB']->query_select('workflow_content', array('*'), array('id' => $id));
+    if (!$rows || !isset($plan['actor']) || !is_array($plan['changes'] ?? null)) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+    $row = $rows[0];
+    $target = workflow_review_target($row, $row['workflow_id']);
+    if ($target === null) {
+        warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+    }
+    $revision = hash('sha256', serialize(array(get_member(), $raw, workflow_review_revision($row, $target))));
+    return array($revision, $row, $target, $plan, $raw);
+}
+
+/** Archive before releasing an interrupted plan. Never finish another member's review. */
+function workflow_abandon($id, $revision)
+{
+    return workflow_locked(function () use ($id, $revision) {
+        list($expected, $row, $target, $plan, $raw) = workflow_recovery_preview($id);
+        if ($revision !== $expected) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        $db = $GLOBALS['SITE_DB'];
+        if (!workflow_archived($id)) {
+            $db->query_insert('workflow_recovery', array(
+                'wr_key' => hash('sha256', $raw), 'wr_content' => $id, 'wr_admin' => get_member(),
+                'wr_time' => time(), 'wr_plan' => $raw,
+            ));
+        }
+        if (!workflow_archived($id)) {
+            warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
+        }
+        // Incomplete positive decisions must not count towards later publication.
+        if ($target['validated'] !== 1) {
+            foreach ($plan['changes'] as $point => $approved) {
+                if ($approved && empty($plan['before'][$point][0])) {
+                    $where = array('workflow_content_id' => $id, 'workflow_approval_point_id' => $point, 'approved_by' => $plan['actor'], 'status_code' => 1);
+                    $db->query_update('workflow_content_status', array('status_code' => 0), $where, '', 1);
+                }
+            }
+        }
+        $db->query_delete('workflow_pending', array('wp_content' => $id));
+    });
+}
+
 /** Apply only pre-recorded transitions. Each step accepts its old or final value. */
 function workflow_finish_approval($row, $target, $plan)
 {
     $db = $GLOBALS['SITE_DB'];
     $id = $row['id'];
-    if (!is_array($plan) || ($plan['actor'] ?? null) !== get_member() ||
+    if (workflow_archived($id) || !is_array($plan) || ($plan['actor'] ?? null) !== get_member() ||
         ($plan['scope'] ?? null) !== workflow_operation_scope($row, $target) ||
         !in_array(hash('sha256', $row['notes']), array($plan['old_notes'], hash('sha256', $plan['notes'])), true) ||
         !in_array($target['validated'], array($plan['old_visibility'], $plan['visibility']), true)) {
@@ -326,7 +407,7 @@ function workflow_finish_approval($row, $target, $plan)
     }
     // Withdraw first. Publication is the last visible step.
     if ($target['validated'] === 1 && $plan['visibility'] === 0) {
-        $db->query_update($target['table'], array('validated' => 0), $target['key'], '', 1);
+        workflow_set_visibility($row, $target, 0);
     }
     foreach ($plan['changes'] as $point => $value) {
         if (($current[$point] ?? null) === $final[$point]) {
@@ -352,10 +433,10 @@ function workflow_finish_approval($row, $target, $plan)
         if ($live === null || $live !== $target || workflow_operation_scope($row, $live) !== $plan['scope']) {
             warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
         }
-        $db->query_update($target['table'], array('validated' => 1), $target['key'], '', 1);
+        workflow_set_visibility($row, $target, 1);
     }
     $check = workflow_gallery_target($row['content_type'], $row['content_id']);
-    if ($check === null || $check['validated'] !== $plan['visibility']) {
+    if ($check === null || $check['revision'] !== $target['revision'] || $check['validated'] !== $plan['visibility']) {
         warn_exit(do_lang_tempcode('WORKFLOW_CONFLICT'));
     }
     $db->query_delete('workflow_pending', array('wp_content' => $id));
@@ -792,6 +873,7 @@ function workflow_update_locked()
     }
     if (!empty($updated_approvals) || $row['notes'] !== $workflow_notes) {
         $operation = array(
+            'operation' => bin2hex(random_bytes(16)),
             'actor' => get_member(),
             'scope' => workflow_operation_scope($row, $target),
             'before' => workflow_status_snapshot($content_id),
