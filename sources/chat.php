@@ -761,7 +761,7 @@ function _chat_post_message_ajax($room_id, $message, $font, $colour, $first_mess
         }
     }
 
-    if (($return === '1') && !chat_has_private_code($message) && ($room_row['is_im'] == 1)/* && ($first_message == 1)*/) { // first_message doesn't add much efficiency and a pain to correlate on the client-side
+    if ($return === '1' && $room_row['is_im'] == 1 && !chat_has_private_code($message)) {
         $invited_already = null;
         $active_members = null;
         $allow_list = explode(',', $room_row['allow_list']);
@@ -1377,6 +1377,9 @@ function chat_has_private_code($text)
 /** Return ordered targets, or null for broken or nested private markup. */
 function chat_private_targets($text)
 {
+    if (!chat_has_private_code($text)) {
+        return [];
+    }
     $remaining = preg_replace('#\[private="([^"\[\]<>]+)"\]((?:(?!\[/?private\b).)*)\[/private\]#s', '', $text);
     if ($remaining === null || chat_has_private_code($remaining)) {
         return null;
@@ -1436,9 +1439,9 @@ function chat_filter_private($text, $row)
         return $remaining;
     }
     $data = ($stored === null) ? null : json_decode($stored, true);
-    $same_provider = ($stored === null) || (($data[0] ?? null) === get_forum_type());
+    $same_provider = ($stored === null) || (is_array($data) && ($data[0] ?? null) === get_forum_type());
     $sender = $same_provider && !$row['missing_author'] && $viewer === intval($row['member_id']);
-    $bindings = $data[1] ?? null;
+    $bindings = is_array($data) ? ($data[1] ?? null) : null;
     $valid = $same_provider && is_array($bindings) && array_is_list($bindings);
     preg_match_all($pattern, $text, $matches);
     if (!$valid || count($bindings) !== count($matches[1])) {
