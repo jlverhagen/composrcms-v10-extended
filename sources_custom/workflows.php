@@ -936,7 +936,12 @@ function workflow_update_locked()
 
     // From the groups we can get the members, and from there the emails
     foreach (empty($group_ids) ? array() : $GLOBALS['FORUM_DRIVER']->member_group_query($group_ids) as $member) {
-        $send_to_members[$member['id']] = 1;
+        // Directory queries may include members whose group grants are suspended.
+        $recipient = intval($member['id']);
+        if ($recipient > 0 && !is_guest($recipient) && $recipient !== get_member() &&
+            array_intersect($group_ids, $GLOBALS['FORUM_DRIVER']->get_members_groups($recipient))) {
+            $send_to_members[$recipient] = 1;
+        }
     }
 
     // Do not put review notes, decisions, URLs or user input in email.

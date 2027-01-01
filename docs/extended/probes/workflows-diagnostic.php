@@ -29,7 +29,7 @@ function delete_lang($id){$GLOBALS['effects'][]=array('delete_lang',$id);}functi
 function dispatch_notification(...$a){$GLOBALS['effects'][]=array('notification',$a);}function redirect_screen($title,$url,$message){return new Tempcode('redirect',array('url'=>$url,'message'=>$message));}
 function form_input_hidden($n,$v){return new Tempcode('hidden',array('name'=>$n,'value'=>$v));}function form_input_list_entry(...$a){return new Tempcode('entry',$a);}function form_input_list(...$a){return new Tempcode('list',$a);}
 function do_template($name,$params){return new Tempcode($name,$params);}function _form_input(...$a){return new Tempcode('field',$a);}function get_form_field_tabindex($v){return $v??1;}function filter_form_field_default($n,$v){return $v;}
-class ForumFixture{function is_super_admin($m){return $m===9;}function get_usergroup_list(...$args){return array(5=>'Editorial',6=>'Art');}function get_members_groups($member){return $GLOBALS['permitted']?array(5):array(8);}function member_group_query($g){$GLOBALS['effects'][]=array('group_query',$g);return $GLOBALS['members']??($GLOBALS['permitted']?array(array('id'=>2)):array());}function get_username($m){return 'Fixture member';}}
+class ForumFixture{function is_super_admin($m){return $m===9;}function get_usergroup_list(...$args){return array(5=>'Editorial',6=>'Art');}function get_members_groups($member){return $GLOBALS['permitted'] && $member!==17?array(5):array(8);}function member_group_query($g){$GLOBALS['effects'][]=array('group_query',$g);return $GLOBALS['members']??($GLOBALS['permitted']?array(array('id'=>2)):array());}function get_username($m){return 'Fixture member';}}
 class ContentFixture{function info(){return $GLOBALS['content_info'];}}function get_content_object($type){return new ContentFixture();}
 class DatabaseFixture{
  public $interrupt=null;
@@ -241,7 +241,7 @@ tc('direct helper',function(){
 });
 tc('private notices',function(){
     media_fixture('image');
-    $GLOBALS['members']=[['id'=>1],['id'=>2],['id'=>3],['id'=>4],['id'=>5],['id'=>5]];
+    $GLOBALS['members']=[['id'=>1],['id'=>2],['id'=>3],['id'=>4],['id'=>5],['id'=>5],['id'=>17]];
     $GLOBALS['post']+=['send_5'=>1,'send_99'=>1,'http_referer'=>'https://fixture.invalid/private'];
     $GLOBALS['post']['send_author']=1;
     revision_fixture();
@@ -249,7 +249,7 @@ tc('private notices',function(){
     $notices=array_values(array_filter($GLOBALS['effects'],fn($e)=>$e[0]==='notification'));
     ck(count($notices)===1,'one notice');
     $args=$notices[0][1];
-    ck($args[4]===[3,5],'exclude guest, sender, denied category and duplicates');
+    ck($args[4]===[3,5],'exclude guest, sender, denied category, suspended group and duplicates');
     ck($args[3]==='WORKFLOW_PRIVATE_NOTICE' && $GLOBALS['body_args']===[null,null,null,'EN'],'no notes, decisions or URL');
     ck(!str_contains(json_encode($notices),'Fixture notes'),'private notes');
     ck(in_array(['group_query',[5]],$GLOBALS['effects'],true),'only actual workflow groups');
