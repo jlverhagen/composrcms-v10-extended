@@ -96,7 +96,7 @@
 
 	{+START,IF_NON_EMPTY,{$BLOCK,block=openid,failsafe=1}}
 		<div class="openid_wrap">
-			<h2>Log in using OpenID</h2>
+			<h2>Legacy OpenID</h2>
 
 			{$BLOCK,block=openid}
 		</div>
