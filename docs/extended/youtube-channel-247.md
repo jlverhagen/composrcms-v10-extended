@@ -1,5 +1,7 @@
 # YouTube Channel 10.01 development notes (#247)
 
+See the [YouTube Channel block reference](youtube-channel-block.md) for source formats, all 26 parameters, defaults and Comcode examples.
+
 The existing youtube_channel block keeps its name and parameters. Composr cron is required. Rendering the block only registers or reads the source. A new source can show a pending message until the next cron run. A site-wide API key remains in the existing option. Explicit api_key parameters retain precedence. Prefer the site setting because an inline key remains in the original page source. The worker's temporary copy of an inline key uses Sodium secretbox and a site-specific key. No visitor action supplies credentials to the player.
 
 ## Operation
