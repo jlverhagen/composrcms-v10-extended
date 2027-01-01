@@ -29,7 +29,7 @@ function delete_lang($id){$GLOBALS['effects'][]=array('delete_lang',$id);}functi
 function dispatch_notification(...$a){$GLOBALS['effects'][]=array('notification',$a);}function redirect_screen($title,$url,$message){return new Tempcode('redirect',array('url'=>$url,'message'=>$message));}
 function form_input_hidden($n,$v){return new Tempcode('hidden',array('name'=>$n,'value'=>$v));}function form_input_list_entry(...$a){return new Tempcode('entry',$a);}function form_input_list(...$a){return new Tempcode('list',$a);}
 function do_template($name,$params){return new Tempcode($name,$params);}function _form_input(...$a){return new Tempcode('field',$a);}function get_form_field_tabindex($v){return $v??1;}function filter_form_field_default($n,$v){return $v;}
-class ForumFixture{function is_super_admin($m){return $m===9;}function get_usergroup_list(...$args){return array(5=>'Editorial',6=>'Art');}function get_members_groups($member){return $GLOBALS['permitted'] && $member!==17?array(5):array(8);}function member_group_query($g){$GLOBALS['effects'][]=array('group_query',$g);return $GLOBALS['members']??($GLOBALS['permitted']?array(array('id'=>2)):array());}function get_username($m){return 'Fixture member';}}
+class ForumFixture{function is_super_admin($m){return $m===9;}function get_usergroup_list(...$args){return array(5=>'Editorial',6=>'Art');}function get_members_groups($member){return $GLOBALS['permitted'] && $member!==17?array($member===18?6:5):array(8);}function member_group_query($g){$GLOBALS['effects'][]=array('group_query',$g);return $GLOBALS['members']??($GLOBALS['permitted']?array(array('id'=>2)):array());}function get_username($m){return 'Fixture member';}}
 class ContentFixture{function info(){return $GLOBALS['content_info'];}}function get_content_object($type){return new ContentFixture();}
 class DatabaseFixture{
  public $interrupt=null;
@@ -239,6 +239,38 @@ tc('direct helper',function(){
     approve_content_for_point(20,10);
     ck(writes_to('workflow_content_status')[0][1][1]['approved_by']===2,'recorded actor');
 });
+foreach (['image','video'] as $kind) {
+    tc('ordinary reviewers '.$kind,function()use($kind){
+        media_fixture($kind);
+        $db=$GLOBALS['SITE_DB'];
+        $db->tables['workflow_approval_points'][]=['id'=>11,'workflow_id'=>1,'workflow_approval_name'=>202,'the_position'=>2];
+        $db->tables['workflow_permissions'][]=['workflow_approval_point_id'=>11,'usergroup'=>6];
+        $GLOBALS['post']['approval_11']=1;
+        try {
+            $GLOBALS['actor']=17;
+            revision_fixture();
+            expect_refusal();
+            $GLOBALS['actor']=5;
+            revision_fixture();
+            workflow_update_handler();
+            ck(workflow_status_snapshot(20)===[10=>[1,5]],'only first group applied');
+            ck($db->tables[$kind.'s'][0]['validated']===0,'waiting on next group');
+            $GLOBALS['actor']=18;
+            unset($GLOBALS['post']['approval_10']);
+            revision_fixture();
+            workflow_update_handler();
+            ck(workflow_status_snapshot(20)===[10=>[1,5],11=>[1,18]],'separate reviewers');
+            ck($db->tables[$kind.'s'][0]['validated']===1,'all points satisfied');
+            $GLOBALS['actor']=5;
+            revision_fixture();
+            workflow_update_handler();
+            ck(workflow_status_snapshot(20)===[10=>[0,5],11=>[1,18]],'withdrawal retains other decision');
+            ck($db->tables[$kind.'s'][0]['validated']===0 && !workflow_pending(20),'withdrawn and complete');
+        } finally {
+            $GLOBALS['actor']=2;
+        }
+    });
+}
 tc('private notices',function(){
     media_fixture('image');
     $GLOBALS['members']=[['id'=>1],['id'=>2],['id'=>3],['id'=>4],['id'=>5],['id'=>5],['id'=>17]];
