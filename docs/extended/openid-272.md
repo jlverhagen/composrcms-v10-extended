@@ -18,6 +18,19 @@ The stylesheet explicitly hides `#openid_inputarea`, positions it absolutely and
 
 The private router was restored byte for byte. No login, provider discovery, callback, account linking, account creation or logout was attempted.
 
-## Decision pending
+## Accepted maintenance policy and 10.01 implementation
 
-Prefer retaining the legacy adapter for existing installations with a clear Development warning. Keep modern OpenID Connect work separate. Before changing the selector, decide whether to retain named shortcuts or offer only an explicitly configured legacy provider or manual identifier. Do not infer provider support from icon rendering. Keep ordinary local administrator access available. Any provider acceptance needs an owned test environment and separate synthetic accounts.
+Retain legacy OpenID for existing installations as Development software. The stock miniblock now offers a single manual identifier form. It keeps the original same-site POST destination, field name, CMS request protection and spam trap. The stock login template still presents local login first. The miniblock no longer requests the selector script, jQuery or its stylesheet. All 12 package paths remain registered to preserve upgrade ownership. Historical selector assets are dormant. Custom templates or scripts that initialize the old selector independently need separate review.
+
+The login provider, shared user overrides, stored identities and account policy are unchanged. No account conversion is needed. Before upgrading, back up customizations and confirm that a local administrator can sign in. Review local overrides of the miniblock and login template, use the addon installer and clear rendered template and block caches. Keep the previous files and matching registration backup together for rollback.
+
+[Generic OpenID Connect](https://github.com/jlverhagen/composrcms-v10-extended/issues/309) remains deferred. [Optional Google registration and sign-in](https://github.com/jlverhagen/composrcms-v10-extended/issues/383) is a separate feature request.
+
+## Private 10.01 acceptance
+
+- PHP 8.2.37, 8.3.38, 8.4.29 and 8.5.14 built the same 12 source-matching payload paths with 10.01 metadata and the existing openid-10.x.tar filename.
+- In the isolated database, registered a stock version 10 file set and installed the new package through Core on PHP 8.3. Registration advanced to 10.01. All 12 files matched the candidate, ownership count stayed at 12 and member count stayed at seven.
+- Include [the manual form probe](probes/openid-manual-272.php) after bootstrapping a disposable CLI CMS with the addon installed. Each of the four runtimes passed nine checks. The older W15 probe and report describe the previous two-form release.
+- Chrome displayed the matching visible markup in a private preview with hidden fields omitted and form submission blocked. A synthetic identifier could be entered and Tab focused the submit button. No provider links appeared. The private router was restored byte for byte.
+
+This covers local rendering and a package upgrade. No provider was contacted and no identity was submitted. Discovery, callbacks, linking, account creation and logout remain unverified. The browser preview did not exercise the entire login page.
