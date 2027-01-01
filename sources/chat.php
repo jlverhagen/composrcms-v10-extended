@@ -1410,6 +1410,13 @@ function chat_private_bindings($text)
             $rows = $GLOBALS['FORUM_DB']->query_select('members', ['ID_MEMBER', 'memberName'], ['memberName' => $name], '', 2);
             $id = intval($rows[0]['ID_MEMBER'] ?? 0);
             $canonical = $rows[0]['memberName'] ?? null;
+            // SMF shows realName in chat. Never treat another account's display name as an unambiguous login.
+            $display_matches = $GLOBALS['FORUM_DB']->query_select('members', ['ID_MEMBER'], ['realName' => $name], '', 2);
+            foreach ($display_matches as $display_match) {
+                if (intval($display_match['ID_MEMBER']) !== $id) {
+                    return null;
+                }
+            }
         } else {
             return null;
         }
