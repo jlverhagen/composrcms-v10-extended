@@ -84,8 +84,40 @@ foreach(array(array('code','STATE_CODE_TO_NAME','ZZ'),array('name','STATE_NAME_T
 }
 foreach(array(array(),array(''),array(null),array('0'))as$i=>$param){tc('empty symbol parameter '.$i,function()use($param){ck((new Hook_symbol_STATE_CODE_TO_NAME())->run($param)==='','empty code');ck((new Hook_symbol_STATE_NAME_TO_CODE())->run($param)==='','empty name');});}
 tc('nullable low-level lookup retained',function(){ck(find_state_name_from_code_US('ZZ')===null&&find_state_code_from_name_US('not a state')===null,'native helper nullable API unchanged');ck(find_state_code_from_name_US('Alaska')===null&&find_state_name_from_code_US('AK')==='Alaska ','source whitespace preserved #245');});
-foreach(array(array('US',false,'WI','US_WI'),array('US',true,'WI',null),array('US',false,'',null),array('US',false,null,null),array('US',false,'0',null),array('US',false,'ZZ','US_ZZ'),array('US',false,'Wisconsin','US_Wisconsin'),array('CA',false,'WI','CA'),array('GB',false,'', 'GB'),array(null,false,'',null))as$i=>$v){tc('active region '.$i,function()use($v){reset_fixture();list($GLOBALS['country'],$GLOBALS['guest'],$GLOBALS['state'],$expected)=$v;ck(get_region()===$expected,'existing country/US CPF/guest semantics #245');});}
-foreach(array('','US_CA','GB','unrecognized')as$v){tc('keep_region '.json_encode($v),function()use($v){reset_fixture();$GLOBALS['request']['keep_region']=$v;ck(get_region()===($v===''?null:$v),'existing request override preserved');});}
+foreach ($states as $code => $name) {
+    tc('region mapping ' . $code, function () use ($code, $name) {
+        reset_fixture();
+        foreach (array($code, strtolower($code), $name, ' ' . strtolower(trim($name)) . ' ') as $state) {
+            $GLOBALS['state'] = $state;
+            ck(get_region() === 'US_' . $code, 'normalize on read');
+            ck($GLOBALS['state'] === $state, 'preserve profile');
+        }
+        $GLOBALS['country'] = 'GB';
+        $GLOBALS['request']['keep_region'] = 'us_' . strtolower($code);
+        ck(get_region() === 'US_' . $code, 'recognized state override');
+    });
+}
+tc('unknown states and country resolution', function () {
+    reset_fixture();
+    foreach (array(null, '', '0', 'ZZ', 'WI|CA', 'US_WI', '   ', array(), false) as $state) {
+        $GLOBALS['state'] = $state;
+        ck(get_region() === 'US', 'unknown state');
+    }
+    $GLOBALS['guest'] = true;
+    $GLOBALS['state'] = 'WI';
+    ck(get_region() === 'US', 'guest does not use profile');
+    foreach (array('CA', 'GB', ' us ', null, 'ZZ', 'US_CA') as $i => $country) {
+        $GLOBALS['country'] = $country;
+        ck(get_region() === array('CA', 'GB', 'US', null, null, null)[$i], 'country resolution');
+    }
+});
+tc('selector overrides', function () {
+    reset_fixture();
+    foreach (array('' => null, 'US' => 'US', 'US_CA' => 'US_CA', ' gb ' => 'GB', 'US_ZZ' => 'US_WI', 'GB_WI' => 'US_WI', 'unrecognized' => 'US_WI', ' ' => 'US_WI') as $input => $expected) {
+        $GLOBALS['request']['keep_region'] = $input;
+        ck(get_region() === $expected, 'override ' . $input);
+    }
+});
 foreach(array(null,array(),array('US_WI','CA'),array('US','GB'))as$i=>$selected){tc('selection builder '.$i,function()use($selected,$states){reset_fixture();$list=create_region_selection_list($selected);ck($list instanceof Tempcode,'native Tempcode container');$entries=$GLOBALS['form_entries'];ck(count($entries)===array_sum(array_map('count',find_continents_and_countries()))+count($states),'source continent-country rows plus US states');$values=array_column($entries,0);$expected_counts=array();foreach(find_continents_and_countries()as$countries){foreach($countries as$c=>$n){$expected_counts[$c]=($expected_counts[$c]??0)+1;}}foreach($states as$c=>$n){$expected_counts['US_'.$c]=1;}ck(array_count_values($values)==$expected_counts,'source duplicate country placements retained');foreach($entries as$e){ck($e[1]===in_array($e[0],$selected??array()),'selection membership');}foreach($states as$c=>$n){ck(in_array(array('US_'.$c,in_array('US_'.$c,$selected??array()),$n),$entries,true),'every stored US option emitted');}ck(!in_array('GB_London',$values,true),'existing UK data not wired into builder #245');});}
 tc('address CPF installation captured',function()use($states){reset_fixture();install_address_fields();$calls=$GLOBALS['FORUM_DRIVER']->created;ck(count($calls)===6,'six captured fields, no actual schema/profile writes');ck(array_column($calls,0)===array('street_address','city','county','state','post_code','country'),'existing fields');$st=$calls[3];ck($st[1]===2&&$st[7]==='list'&&$st[8]===0,'state field API arguments');$expected='=(Outside USA)';foreach($states as$c=>$n){$expected.='|'.$c.'='.$n;}ck($st[9]===$expected,'source state choices preserved');$expected_country='';foreach(find_countries()as$c=>$n){$expected_country.=($expected_country===''?'':'|').$c.'='.$n;}ck($calls[5][9]===$expected_country,'native Core country map encoded');foreach($calls as$c){ck($c[2]===0&&$c[3]===0&&$c[4]===1&&$c[5]===0,'existing field permissions metadata');}});
-echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'source_us_entries'=>count($states),'source_uk_regions'=>count(get_region_structure_GB()),'source_country_entries'=>count(find_countries()),'limits'=>'Actual registry/US/UK tables/lookup helpers/location override/address installer/state hooks and native Core Tempcode/compiler/symbol dispatcher/escaping/country-list initializer/helpers. Named request/country/member/state CPF/form grouping/field creation/config/language/loader/PCRE services. All field creation captured; no real profiles/schema/DB/GeoIP/region-targeting access/CMS/bootstrap/override-loader/install/FPM/browser/security/visual/geographic/ISO accuracy or migration acceptance. Existing US missing-state null behavior, UK integration gap, arbitrary state/request overrides, Alaska whitespace and field/data policies preserved #245.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);
+echo json_encode(array('php'=>PHP_VERSION,'assertions'=>$checks,'cases'=>$cases,'failures'=>$failures,'source_us_entries'=>count($states),'source_uk_regions'=>count(get_region_structure_GB()),'source_country_entries'=>count(find_countries()),'limits'=>'Actual registry/US/UK tables/lookup helpers/location override/address installer/state hooks and native Core Tempcode/compiler/symbol dispatcher/escaping/country-list initializer/helpers. Named request/country/member/state CPF/form grouping/field creation/config/language/loader/PCRE services. All field creation captured; no real profiles/schema/DB/GeoIP/region-targeting access/CMS/bootstrap/override-loader/install/FPM/browser/security/visual/geographic/ISO accuracy or migration acceptance. US unknown-state fallback and validated region overrides #245. Raw labels and UK tables unchanged.'),JSON_PRETTY_PRINT)."\n";exit(count($failures)?1:0);

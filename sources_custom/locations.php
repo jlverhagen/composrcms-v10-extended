@@ -65,26 +65,45 @@ function create_region_selection_list($regions = null)
 function get_region()
 {
     $region = get_param_string('keep_region', null);
-    if ($region !== null) {
-        if ($region == '') {
-            return null;
-        }
-        return $region;
+    if ($region === '') {
+        return null; // Explicitly disable targeting, as in Core.
     }
-
-    $ret = get_country();
-
-    if ($ret == 'US') {
-        require_code('locations/us');
-
-        if (!is_guest()) {
-            $state = get_cms_cpf('state');
-            if (!empty($state)) {
-                return 'US_' . $state;
+    if ($region !== null) {
+        $region = strtoupper(trim($region));
+        if (isset(find_countries()[$region])) {
+            return $region;
+        }
+        if (preg_match('/^US_([A-Z]{2})$/D', $region, $matches) === 1) {
+            require_code('locations/us');
+            if (find_state_name_from_code_US($matches[1]) !== null) {
+                return $region;
             }
         }
-        return $region;
+        // Ignore unknown overrides and resolve the visitor normally.
     }
 
-    return $ret;
+    $country = get_country();
+    if (!is_string($country)) {
+        return null;
+    }
+    $country = strtoupper(trim($country));
+    if ($country !== 'US') {
+        return isset(find_countries()[$country]) ? $country : null;
+    }
+
+    if (!is_guest()) {
+        $state = get_cms_cpf('state');
+        if (is_string($state)) {
+            // Existing installations may have a free-text field. Never rewrite it.
+            require_code('locations/us');
+            $state = strtoupper(trim($state));
+            foreach (get_states_US() as $code => $name) {
+                if (($state === $code) || ($state === strtoupper(trim($name)))) {
+                    return 'US_' . $code;
+                }
+            }
+        }
+    }
+
+    return 'US'; // The selector's explicit unknown-state entry.
 }
