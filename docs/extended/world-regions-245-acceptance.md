@@ -27,3 +27,13 @@ On the separate closed browser fixture, temporarily replace the verified stock l
 Restored the stock file byte for byte. Archived and reversed the five temporary image rows and four region links. Verified the original image and link counts and no synthetic labels on the authenticated gallery.
 
 Regional targeting is a display preference. The empty override can disable filtering. Content permissions must be enforced independently. These tests cover the gallery listing, not direct item authorization, live IP detection, geographic accuracy, custom override merging or other database engines. No profile migration, UK subdivision targeting or public distribution was performed.
+
+## Final installer review
+
+The original package upgrade replaced an edited locations override on an isolated copy. Core f1384b4d adds a preflight to install and uninstall. Deploy that Core change before relying on this protection. The addon archive alone cannot change older Core installers.
+
+For each registry file, back up the stock bytes, append a synthetic local change, attempt both package upgrade and complete removal, and compare all payload hashes, registration, ownership rows and the synthetic free-text field before and after each refusal. Restore that one test file between cases. Also test another addon owning the location override and a pre-existing unregistered copy on first installation. The expected outcome is a refusal naming the path before any replacement or removal. Review local edits manually and preserve a backup before reconciling ownership. Never silently merge customized PHP.
+
+All nine changed files were preserved in both directions on private MyISAM and InnoDB fixtures. Wrong ownership blocked upgrade and removal. An unregistered stock override blocked installation. After restoring stock ownership and bytes, the legacy upgrade, removal and reinstall passed with identical region results and unchanged field bytes on both engines. The all-InnoDB database was created empty using a disposable schema with 221 InnoDB tables before loading synthetic data. No existing installation was converted.
+
+The guard covers the Core addon installer and complete addon removal. It is a preflight, not a lock against external edits during extraction. Future stock payload changes require review of the accepted hashes. Geographic accuracy, new UK targeting, translation of static labels, profile migration and changes to general Core country detection remain outside this scope.
