@@ -64,6 +64,18 @@ function utctime_to_usertime($t){return $t;}function cms_strftime($f,$t){return 
 class ForumFixture{public $admin=false;function is_super_admin($m){return $this->admin;}}
 $GLOBALS['FORUM_DRIVER']=new ForumFixture();$GLOBALS['SUPPRESS_ERROR_DEATH']=false;
 $template_root=$argv[3]??$root;$rows=json_decode(file_get_contents($argv[2]),true);$style=file_get_contents($template_root.'/themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL_STYLE.tpl');$main=file_get_contents($template_root.'/themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL.tpl');
+if (!isset($argv[3])) {
+    tc('compiled click handler', function () use ($root) {
+        $script = file_get_contents($root . '/themes/default/javascript_custom/youtube_channel.js');
+        $compiled = template_to_tempcode($script, 0, false, 'YOUTUBE_CHANNEL_JS', 'default', 'EN');
+        $params = array();
+        $js = $compiled->bind($params, 'YOUTUBE_CHANNEL_JS')->evaluate('EN');
+        // A numeric regex quantifier can be interpreted as a Tempcode parameter.
+        ck(str_contains($js, 'id.length !== 11'), 'retain video ID length check');
+        ck(str_contains($js, '/^[a-zA-Z0-9_-]+$/'), 'retain allowed ID characters');
+        ck(str_contains($js, "addEventListener('click'"), 'click listener');
+    });
+}
 tc('embed condition contract',function()use($style){ck(strpos($style,'{+START,IF,($EQ')===false,'malformed embed condition corrected');});
 $seed=null;foreach($rows as$r){if(count($r['styles'])>0){$seed=$r['styles'][0];break;}}if($seed===null){throw new RuntimeException('no seed');}
 foreach(range(1,4)as$layout){foreach(array(false,true)as$honor){foreach(array(false,true)as$allowed){foreach(array(false,true)as$show){tc('style '.json_encode(array($layout,$honor,$allowed,$show)),function()use($seed,$layout,$honor,$allowed,$show,$style){$GLOBALS['TEMPCODE_SETGET']=array();$params=$seed;$params['STYLE']=strval($layout);$params['EMBED_ALLOWED']=$honor?'1':'0';$params['EMBEDPLAYER_ALLOWED']=$allowed;$params['SHOWPLAYER']=$show?'1':'0';$params['NOTHUMBPLAYER']='1';$c=template_to_tempcode($style,0,false,'W15_YOUTUBE_STYLE','default','EN');$out=$c->bind($params,'W15_YOUTUBE_STYLE')->evaluate('EN');if (!isset($params['THUMB_INDEX'])) {
