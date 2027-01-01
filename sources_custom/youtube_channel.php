@@ -97,7 +97,21 @@ final class Youtube_channel_feed
         if (!$row['y_saved'] || $row['y_saved'] > $now || $row['y_saved'] < $now - self::MAX_AGE) {
             return $row['y_fail'] ? false : null;
         }
-        return json_decode($row['y_data'], true) ?? false;
+        $feed = json_decode($row['y_data'], true);
+        if (!is_array($feed['videos'] ?? null)) {
+            return false;
+        }
+        // Filter old snapshots before pagination. Never advertise stale streams during outages.
+        $fresh = !$row['y_fail'] && $row['y_saved'] + self::interval() >= $now;
+        $feed['videos'] = array_values(array_filter($feed['videos'], static function ($video) use ($fresh) {
+            return ($video['live'] ?? false) === true ? $fresh : self::recording($video['duration'] ?? null);
+        }));
+        return $feed;
+    }
+
+    public static function recording($duration)
+    {
+        return is_string($duration) && (self::duration($duration)[0] ?? '00:00:00') !== '00:00:00';
     }
 
     public static function duration($video_duration)

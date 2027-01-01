@@ -26,7 +26,7 @@ class Block_youtube_channel
         $info['version'] = 13;
         $info['update_require_upgrade'] = true;
         $info['locked'] = false;
-        $info['parameters'] = array('name', 'api_key', 'playlist_id', 'title', 'template_main', 'template_style', 'start_video', 'max_videos', 'description_type', 'embed_allowed', 'show_player', 'player_align', 'player_width', 'player_height', 'style', 'nothumbplayer', 'thumbnail', 'formorelead', 'formoretext', 'formoreurl');
+        $info['parameters'] = array('name', 'api_key', 'playlist_id', 'title', 'template_main', 'template_style', 'start_video', 'max_videos', 'description_type', 'embed_allowed', 'show_player', 'player_load', 'thumbnail_load', 'thumbnail_layout', 'player_align', 'player_width', 'player_height', 'style', 'nothumbplayer', 'thumbnail', 'formorelead', 'formoretext', 'formoreurl');
         return $info;
     }
 
@@ -94,6 +94,9 @@ class Block_youtube_channel
         $width = max(200, min(3840, intval($map['player_width'] ?? 480)));
         $height = max(200, min(2160, intval($map['player_height'] ?? 270)));
         $thumb = max(0, min(7, intval($map['thumbnail'] ?? 0)));
+        $placement = $map['thumbnail_layout'] ?? 'default';
+        $placed = in_array($placement, ['above', 'left'], true);
+        $thumb_names = ['default', 'mqdefault', 'hqdefault', '1', '2', '3', 'sddefault', 'maxresdefault'];
         foreach ($videos as $i => $video) {
             $id = $video['id'];
             $watch = 'https://www.youtube.com/watch?v=' . $id;
@@ -101,7 +104,15 @@ class Block_youtube_channel
             preg_match('/^.{0,250}/us', $video['description'], $excerpt);
             $short = $excerpt[0] ?? '';
             [$numeric, $duration] = Youtube_channel_feed::duration($video['duration']);
+            if (!empty($video['live'])) {
+                $numeric = $duration = do_lang('YOUTUBE_LIVE');
+            }
             $params = [
+                'PLAYER_AUTO' => ($map['player_load'] ?? '') === 'auto' ? '1' : '0',
+                'THUMB_AUTO' => ($map['thumbnail_load'] ?? '') === 'auto' ? '1' : '0',
+                'THUMB_NAME' => $thumb_names[$thumb],
+                'THUMB_PLACED' => $placed ? '1' : '0',
+                'THUMB_LEFT' => $placement === 'left' ? '1' : '0',
                 'CHANNEL_NAME' => $feed['name'], 'CHANNEL_TITLE' => $title, 'CHANNEL_URL' => $feed['url'],
                 'VIDEO_ID' => $id, 'VIDEO_URL' => $watch, 'VIDEO_TITLE' => $video['title'],
                 'MAX_VIDEOS' => strval(count($videos)), 'COUNT' => strval($i + 1),
@@ -116,7 +127,7 @@ class Block_youtube_channel
                 'EMBEDPLAYER_ALLOWED' => $video['embed'], 'EMBED_ALLOWED' => strval($map['embed_allowed'] ?? '1'),
                 'PLAYERALIGN' => in_array($align, ['left', 'right', 'center'], true) ? $align : 'center',
                 'PLAYERWIDTH' => strval($width), 'PLAYERHEIGHT' => strval($height),
-                'NOTHUMBPLAYER' => (!$show || !empty($map['nothumbplayer'])) ? '1' : '0',
+                'NOTHUMBPLAYER' => (!$show || ($map['nothumbplayer'] ?? ($placed ? '1' : '0')) === '1') ? '1' : '0',
                 'THUMB_INDEX' => strval($thumb), 'VIDEO_PLAYER' => '', 'EMBEDVIDEO' => '',
                 'FOR_MORE_LEAD' => $map['formorelead'] ?? '', 'FOR_MORE_TEXT' => $map['formoretext'] ?? '', 'FOR_MORE_URL' => $more,
             ];

@@ -91,8 +91,8 @@ class Hook_cron_youtube_channel
             }
             $index = [];
             if ($ids) {
-                $batch = $this->request('videos', ['part' => 'snippet,contentDetails,status,statistics',
-                    'id' => implode(',', array_unique($ids)), 'fields' => 'items(id,snippet(title,description,channelId,channelTitle,publishedAt),contentDetails(duration),status(embeddable,privacyStatus),statistics(viewCount,likeCount))'], $key);
+                $batch = $this->request('videos', ['part' => 'snippet,contentDetails,status,statistics,liveStreamingDetails',
+                    'id' => implode(',', array_unique($ids)), 'fields' => 'items(id,snippet(liveBroadcastContent,title,description,channelId,channelTitle,publishedAt),contentDetails(duration),liveStreamingDetails(actualEndTime),status(uploadStatus,embeddable,privacyStatus),statistics(viewCount,likeCount))'], $key);
                 foreach ($this->items($batch) as $video) {
                     $id = $video['id'] ?? null;
                     if (!is_string($id) || !in_array($id, $ids, true) || ($video['status']['privacyStatus'] ?? '') !== 'public') {
@@ -100,7 +100,18 @@ class Hook_cron_youtube_channel
                     }
                     $snippet = $video['snippet'] ?? [];
                     $duration = $video['contentDetails']['duration'] ?? null;
-                    if (!is_string($snippet['title'] ?? null) || !is_string($duration) || !Youtube_channel_feed::duration($duration)) {
+                    $broadcast = $snippet['liveBroadcastContent'] ?? 'none';
+                    $live = $broadcast === 'live';
+                    $upload = $video['status']['uploadStatus'] ?? 'processed';
+                    if (!is_string($snippet['title'] ?? null) || !in_array($broadcast, ['none', 'live'], true)
+                        || ($live && isset($video['liveStreamingDetails']['actualEndTime']))
+                        || ($upload !== 'processed' && !($live && $upload === 'uploaded'))) {
+                        continue;
+                    }
+                    // A finished broadcast may have a separate recording with the same title.
+                    if ($live) {
+                        $duration = 'PT0S';
+                    } elseif (!Youtube_channel_feed::recording($duration)) {
                         continue;
                     }
                     $date = $snippet['publishedAt'] ?? '';
@@ -108,7 +119,7 @@ class Hook_cron_youtube_channel
                     $index[$id] = ['id' => $id, 'title' => $snippet['title'],
                         'description' => is_string($description) ? $description : '',
                         'date' => is_string($date) && preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/D', $date) ? $date : '',
-                        'duration' => $duration, 'embed' => ($video['status']['embeddable'] ?? false) === true,
+                        'duration' => $duration, 'live' => $live, 'embed' => ($video['status']['embeddable'] ?? false) === true,
                         'views' => self::count_text($video['statistics']['viewCount'] ?? null),
                         'likes' => self::count_text($video['statistics']['likeCount'] ?? null)];
                     if ($title === '') {

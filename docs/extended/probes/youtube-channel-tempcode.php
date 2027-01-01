@@ -78,6 +78,25 @@ if (!isset($argv[3])) {
 }
 tc('embed condition contract',function()use($style){ck(strpos($style,'{+START,IF,($EQ')===false,'malformed embed condition corrected');});
 $seed=null;foreach($rows as$r){if(count($r['styles'])>0){$seed=$r['styles'][0];break;}}if($seed===null){throw new RuntimeException('no seed');}
+if (!isset($argv[3])) {
+    tc('independent loading and thumbnail placement', function () use ($style, $seed) {
+        $c = template_to_tempcode($style, 0, false, 'YOUTUBE_OPTIONS', 'default', 'EN');
+        foreach (['0','1'] as $left) {
+            foreach (['0','1'] as $auto) {
+                foreach ([false,true] as $allowed) {
+                    $params = ['THUMB_PLACED'=>'1','NOTHUMBPLAYER'=>'1','THUMB_LEFT'=>$left,'STYLE'=>'1',
+                        'PLAYER_AUTO'=>$auto,'THUMB_AUTO'=>'1','SHOWPLAYER'=>'1','EMBEDPLAYER_ALLOWED'=>$allowed] + $seed;
+                    $html = $c->bind($params, 'YOUTUBE_OPTIONS')->evaluate('EN');
+                    ck(substr_count($html, '<img') === 1 && strpos($html, '<img') < strpos($html, 'white-space:pre-wrap'), 'thumbnail first');
+                    ck(str_contains($html, 'border-left:1px') === ($left === '1'), 'divider');
+                    ck(str_contains($html, '<iframe') === ($allowed && $auto === '1'), 'auto player');
+                    ck(str_contains($html, 'data-youtube-load="player"') === ($allowed && $auto === '0'), 'click player');
+                    ck(!str_contains($html, 'autoplay') && !str_contains($html, '<script>'), 'no autoplay or raw markup');
+                }
+            }
+        }
+    });
+}
 foreach(range(1,4)as$layout){foreach(array(false,true)as$honor){foreach(array(false,true)as$allowed){foreach(array(false,true)as$show){tc('style '.json_encode(array($layout,$honor,$allowed,$show)),function()use($seed,$layout,$honor,$allowed,$show,$style){$GLOBALS['TEMPCODE_SETGET']=array();$params=$seed;$params['STYLE']=strval($layout);$params['EMBED_ALLOWED']=$honor?'1':'0';$params['EMBEDPLAYER_ALLOWED']=$allowed;$params['SHOWPLAYER']=$show?'1':'0';$params['NOTHUMBPLAYER']='1';$c=template_to_tempcode($style,0,false,'W15_YOUTUBE_STYLE','default','EN');$out=$c->bind($params,'W15_YOUTUBE_STYLE')->evaluate('EN');if (!isset($params['THUMB_INDEX'])) {
     ck((strpos($out,'<iframe')!==false)===($show&&(!$honor||$allowed)),'historical embed condition');
 } else {

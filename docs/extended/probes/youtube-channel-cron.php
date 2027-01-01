@@ -115,6 +115,42 @@ test247('batched pagination, ordered public results and unavailable statistics',
     $cron->run();
     check247(count($cron->calls) === 5);
 });
+test247('stream status, old cache, pagination and media options', function () use ($block, $map, $SITE_DB) {
+    $hook = new class extends Hook_cron_youtube_channel {
+        protected function request($method, $params, $key) {
+            $rows = [];
+            foreach (['none','none','upcoming','live','live','none','none','live'] as $i => $state) {
+                $rows[] = ['id' => 'fixture247' . $i, 'snippet' => ['title' => 'Same title', 'liveBroadcastContent' => $state],
+                    'contentDetails' => ['duration' => ['P0D','PT1H','PT1S','PT0S','P0D','PT2M','PT1S',null][$i]],
+                    'liveStreamingDetails' => in_array($i, [1,4]) ? ['actualEndTime' => '2026-01-01T00:00:00Z'] : [],
+                    'status' => ['embeddable' => true, 'privacyStatus' => 'public', 'uploadStatus' => $i === 6 ? 'failed' : 'processed']];
+            }
+            if ($method === 'playlistItems') {
+                return ['items' => array_map(fn($r) => ['contentDetails' => ['videoId' => $r['id']]], $rows)];
+            }
+            check247(str_contains($params['fields'], 'liveBroadcastContent') && str_contains($params['part'], 'liveStreamingDetails'));
+            return ['items' => $rows];
+        }
+    };
+    $feed = $hook->refresh('playlistId', 'PLfixture', 'fixture');
+    check247(array_column($feed['videos'], 'id') === ['fixture2471','fixture2473','fixture2475','fixture2477']);
+    array_unshift($feed['videos'], ['duration' => 'P0D']);
+    $id = array_key_first($SITE_DB->rows);
+    $saved = $SITE_DB->rows[$id];
+    try {
+        $SITE_DB->rows[$id]['y_data'] = json_encode($feed);
+        $row = $block->run($map + ['start_video' => '2', 'max_videos' => '1', 'thumbnail_layout' => 'left',
+            'player_load' => 'auto', 'thumbnail_load' => 'auto'])['CONTENT']->pieces[0];
+        check247($row['VIDEO_ID'] === 'fixture2473' && $row['DURATION_NUMERIC'] === 'YOUTUBE_LIVE');
+        check247($row['PLAYER_AUTO'] === '1' && $row['THUMB_AUTO'] === '1' && $row['THUMB_LEFT'] === '1' && $row['NOTHUMBPLAYER'] === '1');
+        $SITE_DB->rows[$id]['y_fail'] = 1;
+        $rows = $block->run($map + ['player_load' => 'invalid', 'thumbnail_layout' => 'above', 'nothumbplayer' => '0'])['CONTENT']->pieces;
+        check247(array_column($rows, 'VIDEO_ID') === ['fixture2471','fixture2475']);
+        check247($rows[0]['PLAYER_AUTO'] === '0' && $rows[0]['NOTHUMBPLAYER'] === '0');
+    } finally {
+        $SITE_DB->rows[$id] = $saved;
+    }
+});
 test247('throttling and stale expiry', function () use ($SITE_DB, $cron, $block, $map) {
     $id = array_key_first($SITE_DB->rows);
     $SITE_DB->rows[$id]['y_due'] = time() - 1;
