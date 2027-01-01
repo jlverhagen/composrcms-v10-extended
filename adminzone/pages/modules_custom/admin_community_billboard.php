@@ -42,7 +42,7 @@ class Module_admin_community_billboard extends Standard_crud_module
         $info['hacked_by'] = null;
         $info['hack_version'] = null;
         $info['update_require_upgrade'] = true;
-        $info['version'] = 4;
+        $info['version'] = 5;
         $info['locked'] = false;
         return $info;
     }
@@ -52,6 +52,10 @@ class Module_admin_community_billboard extends Standard_crud_module
      */
     public function uninstall()
     {
+        if ($GLOBALS['SITE_DB']->table_exists('billboard_orders') && $GLOBALS['SITE_DB']->query_select_value('billboard_orders', 'COUNT(*)') > 0) {
+            warn_exit(do_lang_tempcode('community_billboard:BILLBOARD_RETAIN'));
+        }
+        $GLOBALS['SITE_DB']->drop_table_if_exists('billboard_orders');
         $GLOBALS['SITE_DB']->drop_table_if_exists('community_billboard');
     }
 
@@ -72,6 +76,7 @@ class Module_admin_community_billboard extends Standard_crud_module
                 'order_time' => 'TIME',
                 'activation_time' => '?TIME',
                 'active_now' => 'BINARY',
+                'bb_token' => '?ID_TEXT',
                 'notes' => 'LONG_TEXT'
             ));
 
@@ -84,6 +89,17 @@ class Module_admin_community_billboard extends Standard_crud_module
             $GLOBALS['SITE_DB']->rename_table('text', 'community_billboard');
 
             $GLOBALS['SITE_DB']->alter_table_field('community_billboard', 'user_id', 'MEMBER', 'member_id');
+        }
+        if ($upgrade_from !== null && $upgrade_from < 5 && !$GLOBALS['SITE_DB']->query_select_value_if_there('db_meta', 'm_name', ['m_table' => 'community_billboard', 'm_name' => 'bb_token'])) {
+            $GLOBALS['SITE_DB']->add_table_field('community_billboard', 'bb_token', '?ID_TEXT');
+        }
+        if (($upgrade_from === null || $upgrade_from < 5) && !$GLOBALS['SITE_DB']->table_exists('billboard_orders')) {
+            $GLOBALS['SITE_DB']->create_table('billboard_orders', [
+                'o_token' => '*ID_TEXT', 'o_member' => 'MEMBER', 'o_days' => 'INTEGER', 'o_total' => 'INTEGER',
+                'o_time' => 'TIME', 'o_state' => 'ID_TEXT', 'o_before' => 'INTEGER', 'o_payload' => 'LONG_TEXT',
+                'o_message' => 'LONG_TEXT', 'o_row' => '?AUTO_LINK', 'o_reviewer' => '?MEMBER',
+            ]);
+            $GLOBALS['SITE_DB']->create_index('billboard_orders', 'bb_state', ['o_state']);
         }
     }
 
@@ -123,6 +139,9 @@ class Module_admin_community_billboard extends Standard_crud_module
         $this->edit_this_label = do_lang_tempcode('EDIT_THIS_COMMUNITY_BILLBOARD');
         $this->edit_one_label = do_lang_tempcode('EDIT_COMMUNITY_BILLBOARD');
 
+        if ($type === 'billboard_recovery') {
+            return $this->billboard_recovery();
+        }
         if ($type == 'browse') {
             return $this->browse();
         }
@@ -138,6 +157,12 @@ class Module_admin_community_billboard extends Standard_crud_module
     public function browse()
     {
         require_code('templates_donext');
+        if ($GLOBALS['FORUM_DRIVER']->is_super_admin(get_member()) && $GLOBALS['SITE_DB']->table_exists('billboard_orders')) {
+            $pending = $GLOBALS['SITE_DB']->query_select_value('billboard_orders', 'COUNT(*)', null, "WHERE o_state NOT IN ('done','cancelled')");
+            if ($pending > 0) {
+                attach_message(hyperlink(build_url(['page' => '_SELF', 'type' => 'billboard_recovery'], '_SELF'), do_lang('BILLBOARD_REVIEW', strval($pending))), 'notice');
+            }
+        }
         return do_next_manager(get_screen_title('COMMUNITY_BILLBOARD'), comcode_lang_string('DOC_COMMUNITY_BILLBOARD'),
             array(
                 array('menu/_generic_admin/add_one', array('_SELF', array('type' => 'add'), '_SELF'), do_lang('ADD_COMMUNITY_BILLBOARD')),
@@ -201,6 +226,11 @@ class Module_admin_community_billboard extends Standard_crud_module
 
         require_code('form_templates');
         list($rows, $max_rows) = $this->get_entry_rows(false, $current_ordering);
+        $active = billboard_active_rows() ?? [];
+        $current = billboard_current($active, time());
+        if (count($active) > 1) {
+            attach_message(do_lang_tempcode('BILLBOARD_CONFLICT'), 'warn');
+        }
         foreach ($rows as $row) {
             $edit_link = build_url($url_map + array('id' => $row['id']), '_SELF');
 
@@ -209,7 +239,7 @@ class Module_admin_community_billboard extends Standard_crud_module
             $activation_time = $row['activation_time'];
             $days = is_null($activation_time) ? '' : float_format(floatval(time() - $activation_time) / 60.0 / 60.0 / 24.0, 3);
 
-            $fields->attach(results_entry(array(protect_from_escaping(get_translated_tempcode('community_billboard', $row, 'the_message')), integer_format($row['days']), get_timezoned_date($row['order_time']), ($row['active_now'] == 1) ? $days : do_lang_tempcode('NA_EM'), $username, protect_from_escaping(hyperlink($edit_link, do_lang_tempcode('EDIT'), false, true, do_lang('EDIT') . ' #' . strval($row['id'])))), true));
+            $fields->attach(results_entry(array(protect_from_escaping(get_translated_tempcode('community_billboard', $row, 'the_message')), integer_format($row['days']), get_timezoned_date($row['order_time']), billboard_status($row, $current) === 'CURRENT' ? $days : do_lang_tempcode(billboard_status($row, $current)), $username, protect_from_escaping(hyperlink($edit_link, do_lang_tempcode('EDIT'), false, true, do_lang('EDIT') . ' #' . strval($row['id'])))), true));
         }
 
         return array(results_table(do_lang($this->menu_label), either_param_integer('start', 0), 'start', either_param_integer('max', 20), 'max', $max_rows, $header_row, $fields, $sortables, $sortable, $sort_order), false);
@@ -259,6 +289,8 @@ class Module_admin_community_billboard extends Standard_crud_module
 
         $text = do_template('COMMUNITY_BILLBOARD_DETAILS', array('_GUID' => 'dcc7a8b027d450a3c17c79b23b39cd87', 'USERNAME' => $username, 'DAYS_ORDERED' => integer_format($myrow['days']), 'DATE_RAW' => strval($date_raw), 'DATE' => $date));
 
+        $hidden->attach(form_input_hidden('bb_revision', billboard_revision($myrow)));
+        $text->attach(paragraph(do_lang_tempcode('BILLBOARD_EDIT_DAYS')));
         return array($fields, $hidden, new Tempcode(), $text);
     }
 
@@ -273,7 +305,7 @@ class Module_admin_community_billboard extends Standard_crud_module
         $notes = post_param_string('notes', '');
         $validated = post_param_integer('validated', 0);
 
-        return strval(add_community_billboard_message($message, post_param_integer('days'), $notes, $validated));
+        return strval(add_community_billboard_message($message, billboard_post_days(), $notes, $validated));
     }
 
     /**
@@ -286,7 +318,8 @@ class Module_admin_community_billboard extends Standard_crud_module
         $message = post_param_string('message');
         $notes = post_param_string('notes', '');
         $validated = post_param_integer('validated', 0);
-        edit_community_billboard_message(intval($id), $message, $notes, $validated);
+        edit_community_billboard_message(intval($id), $message, get_option('enable_staff_notes') === '1' ? $notes : null,
+            $validated, billboard_post_days(), post_param_string('bb_revision', ''));
     }
 
     /**
@@ -297,5 +330,62 @@ class Module_admin_community_billboard extends Standard_crud_module
     public function delete_actualisation($id)
     {
         delete_community_billboard_message(intval($id));
+    }
+
+    // Only a super-administrator can acknowledge an uncertain external side effect.
+    private function billboard_recovery()
+    {
+        if (!$GLOBALS['FORUM_DRIVER']->is_super_admin(get_member())) {
+            access_denied('I_ERROR');
+        }
+        $db = $GLOBALS['SITE_DB'];
+        $title = get_screen_title('BILLBOARD_RECOVERY');
+        $url = build_url(['page' => '_SELF', 'type' => 'billboard_recovery'], '_SELF');
+        $ticket = post_param_string('bb_ticket', '');
+        if ($ticket !== '') {
+            $decision = post_param_string('bb_decision');
+            $expected = post_param_string('bb_expected');
+            billboard_locked(function () use ($ticket, $decision, $expected, $db) {
+                $order = $db->query_select('billboard_orders', ['*'], ['o_token' => $ticket])[0] ?? null;
+                if (!$order || $order['o_state'] !== $expected || !post_param_integer('bb_checked', 0)) {
+                    warn_exit(do_lang_tempcode('BILLBOARD_CHANGED'));
+                }
+                $review = ['o_reviewer' => get_member()];
+                if ($expected === 'charging' && $decision === 'cancel') {
+                    billboard_order_update($order, 'cancelled', $review + ['o_message' => '', 'o_payload' => '']);
+                } elseif ($expected === 'charging' && $decision === 'paid') {
+                    billboard_order_update($order, 'paid', $review);
+                } elseif ($expected === 'sending' && $decision === 'sent') {
+                    billboard_order_update($order, 'done', $review + ['o_message' => '']);
+                } elseif ($expected === 'sending' && $decision === 'resend') {
+                    billboard_order_update($order, 'queued', $review);
+                } elseif (!in_array($expected, ['paid', 'queued'], true) || $decision !== 'resume') {
+                    warn_exit(do_lang_tempcode('BILLBOARD_CHANGED'));
+                }
+                if ($order['o_state'] !== 'cancelled' && !billboard_complete_order($order)) {
+                    warn_exit(do_lang_tempcode('BILLBOARD_PENDING'));
+                }
+            });
+            return redirect_screen($title, $url, do_lang_tempcode('SUCCESS'));
+        }
+        $out = new Tempcode();
+        $orders = $db->query_select('billboard_orders', ['*'], null, "WHERE o_state NOT IN ('done','cancelled') ORDER BY o_time,o_token", 25);
+        foreach ($orders as $order) {
+            $state = $order['o_state'];
+            $options = $state === 'charging' ? ['paid', 'cancel'] : ($state === 'sending' ? ['sent', 'resend'] : ['resume']);
+            $choices = new Tempcode();
+            foreach ($options as $opt) {
+                $choices->attach(form_input_list_entry($opt, false, do_lang_tempcode('BILLBOARD_' . strtoupper($opt))));
+            }
+            $fields = form_input_list(do_lang_tempcode('ACTION'), do_lang_tempcode('BILLBOARD_CHECK'), 'bb_decision', $choices);
+            $fields->attach(form_input_tick(do_lang_tempcode('CONFIRM'), do_lang_tempcode('BILLBOARD_CHECK'), 'bb_checked', false));
+            $hidden = form_input_hidden('bb_ticket', $order['o_token']);
+            $hidden->attach(form_input_hidden('bb_expected', $state));
+            $details = do_lang_tempcode('BILLBOARD_ORDER', escape_html($order['o_token']), strval($order['o_member']),
+                [strval($order['o_days']), strval($order['o_total']), strval($order['o_before']), escape_html($state)]);
+            $out->attach(do_template('FORM_SCREEN', ['TITLE' => $title, 'TEXT' => paragraph($details), 'URL' => $url,
+                'FIELDS' => $fields, 'HIDDEN' => $hidden, 'SUBMIT_ICON' => 'buttons__proceed', 'SUBMIT_NAME' => do_lang_tempcode('PROCEED')]));
+        }
+        return $orders ? $out : redirect_screen($title, build_url(['page' => '_SELF'], '_SELF'), do_lang_tempcode('SUCCESS'));
     }
 }
