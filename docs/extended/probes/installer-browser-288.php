@@ -9,6 +9,7 @@ $tar = '';
 foreach (['addon.inf'=>"name=\"fixture288\"\nversion=\"10.01\"\nauthor=\"Synthetic\"\norganisation=\"Test\"\ncategory=\"Development\"\nlicence=\"Test\"\ndescription=\"Private text only\"\nmin_cms_version=\"10.0.52\"\nfiles[]=\"data_custom/fixture288.txt\"\n",
     'data_custom/fixture288.txt'=>"Private fixture 288\n"] as $name=>$body) {
     $header = str_pad($name, 512, "\0");
+    $header = substr_replace($header, "0000644\0", 100, 8);
     $header = substr_replace($header, sprintf("%011o\0", strlen($body)), 124, 12);
     $header = substr_replace($header, '        0', 148, 9);
     $sum = array_sum(unpack('C*', $header));
