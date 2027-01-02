@@ -119,6 +119,12 @@ function find_media_renderers($url, $attributes, $as_admin, $source_member, $acc
         $obs[$hook] = object_factory('Hook_media_rendering_' . $hook);
     }
 
+    // An explicitly selected offline renderer may validate its own input without URL discovery.
+    if (($limit_to !== null) && method_exists($obs[$limit_to], 'handles_explicit_url') &&
+        (($acceptable_media & $obs[$limit_to]->get_media_type()) != 0) && $obs[$limit_to]->handles_explicit_url()) {
+        return array($limit_to);
+    }
+
     if (($as_admin) && ($limit_to !== null)) {// Don't check mime-types etc if admin and forced type
         return array($limit_to);
     }

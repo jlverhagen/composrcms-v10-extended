@@ -7,7 +7,7 @@ return (function () {
     }
     require_code('media_renderer');
     $hooks = find_all_hooks('systems', 'media_rendering');
-    if (isset($hooks['video_cnn']) || !isset($hooks['video_websafe'])) {
+    if (!isset($hooks['peertube']) || isset($hooks['video_cnn']) || !isset($hooks['video_websafe'])) {
         throw new RuntimeException('Unexpected media hook inventory');
     }
     // A retired explicit type should fall back to normal detection for a local MP4.

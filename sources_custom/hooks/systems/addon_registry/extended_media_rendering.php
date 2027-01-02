@@ -36,7 +36,7 @@ class Hook_addon_registry_extended_media_rendering
      */
     public function get_version()
     {
-        return cms_version_number();
+        return 10.01;
     }
 
     /**
@@ -86,7 +86,7 @@ class Hook_addon_registry_extended_media_rendering
      */
     public function get_description()
     {
-        return 'Reserved for optional media renderers. This version contains no additional players. Existing media tags use the standard Composr renderer selection.';
+        return 'Adds click-to-load PeerTube playback for administrator-approved HTTPS instances. Playback is disabled by default.';
     }
 
     /**
@@ -132,6 +132,12 @@ class Hook_addon_registry_extended_media_rendering
     {
         return array(
             'sources_custom/hooks/systems/addon_registry/extended_media_rendering.php',
+            'sources_custom/extended_peertube.php',
+            'sources_custom/hooks/systems/config/peertube_origins.php',
+            'lang_custom/EN/extended_peertube.ini',
+            'sources_custom/hooks/systems/media_rendering/peertube.php',
+            'data_custom/extended_peertube.php',
+            'data_custom/extended_peertube.js',
         );
     }
 }
