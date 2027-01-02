@@ -766,7 +766,10 @@ function addon_package_version_supported($info)
             return false;
         }
         try {
-            require_once $version;
+            // The upgrader may already have evaluated this file via require_code.
+            if (!function_exists('extended_distribution_id') && !function_exists('extended_distribution_version')) {
+                require_once $version;
+            }
             $installed = extended_distribution_version();
             return extended_distribution_id() === $info['extended_distribution']
                 && is_string($installed) && preg_match('#^[0-9]{4}\.(0[1-9]|1[0-2])\.[1-9][0-9]*(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?$#D', $installed)
@@ -799,7 +802,10 @@ function addon_package_version_supported($info)
     }
     try {
         require_code('zones');
-        require_once $version;
+        // The upgrader may already have evaluated this file via require_code.
+        if (!function_exists('extended_distribution_id') && !function_exists('extended_distribution_version')) {
+            require_once $version;
+        }
         require_once $helper;
         $installed = extended_distribution_version();
         return extended_distribution_id() === 'composrcms-v10-extended'

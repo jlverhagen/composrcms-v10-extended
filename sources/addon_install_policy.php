@@ -1,6 +1,6 @@
 <?php
 // Core owns this contract. Never load it from an incoming addon.
-// Only the matching alpha.45 test package can use this contract.
+// Only the matching alpha.46 test package can use this contract.
 final class ExtendedAddonPolicy
 {
     public const PACKAGE = 'member_xlsx_export';
@@ -9,8 +9,8 @@ final class ExtendedAddonPolicy
     public const API = 1;
     public const CORE_FILES = ['sources/hooks/systems/tasks/download_member_csv.php'];
     // SHA-256 and version of the reviewed Hub TAR. Rebuild for every Core target.
-    public const ARCHIVES = ['8b7b87e2fd7c830f955b891dbd2e6639f7d4becf2d9bf84df7ad23bb5208efac' => '10.03'];
-    public const CORE_VERSIONS = ['2026.12.1-alpha.45'];
+    public const ARCHIVES = ['c0bb9f4f45cbb9c5c5619040505483c88d9b525ad66dc4624096987fc678a4b8' => '10.04'];
+    public const CORE_VERSIONS = ['2027.01.1-alpha.46'];
     public const RETIRED = ['sources_custom/sheet72_pack_csv.php'];
 
     // One reviewed Core target per artifact until a range is rehearsed.
