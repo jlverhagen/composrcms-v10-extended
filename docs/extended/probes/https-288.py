@@ -33,6 +33,9 @@ def serve(work, hub, runtimes):
     from github_authority import sync
     case = Replica('test_atomic')
     case.setUp()
+    # Keep the rate-limit and failover checks inside the signed lifetime.
+    case.cat['expires_at'] = case.now + 3600
+    case.sign()
     case.checkout()
     inventory = case.stage()
     if inventory.read_bytes() != case.files[case.sums]:
