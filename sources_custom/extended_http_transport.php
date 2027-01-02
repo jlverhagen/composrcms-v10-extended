@@ -85,8 +85,15 @@ function extended_transport_resolve_public($host)
     return array_keys($addresses);
 }
 
+class ExtendedTransportUnavailable extends RuntimeException {}
+
+function extended_transport_etag($value)
+{
+    return is_string($value) && preg_match('~^(?:W/)?"[!#-\x7e]{1,200}"$~D', $value);
+}
+
 /** Download to a new temporary file in $directory. Caller owns cleanup. */
-function extended_transport_fetch($url, $directory, $max_bytes = 2097152, $allow_github_release_redirect = false)
+function extended_transport_fetch($url, $directory, $max_bytes = 2097152, $allow_github_release_redirect = false, $validator = null, &$metadata = null)
 {
     if (!extension_loaded('curl')) throw new RuntimeException('PHP cURL is required');
     if (!is_int($max_bytes) || $max_bytes < 1 || $max_bytes > 209715200) throw new RuntimeException('Invalid byte limit');
@@ -127,6 +134,22 @@ function extended_transport_fetch($url, $directory, $max_bytes = 2097152, $allow
                 return $written;
             },
         );
+        $conditional = is_array($metadata);
+        if ($conditional) {
+            $metadata = ['etag' => null];
+            if ($validator !== null) {
+                if (!extended_transport_etag($validator)) throw new RuntimeException('Invalid ETag');
+                $options[CURLOPT_HTTPHEADER][] = 'If-None-Match: ' . $validator;
+            }
+            $options[CURLOPT_HEADERFUNCTION] = static function ($ch, $line) use (&$metadata) {
+                if (stripos($line, 'HTTP/') === 0) $metadata['etag'] = null;
+                if (stripos($line, 'ETag:') === 0) {
+                    $tag = trim(substr($line, 5));
+                    $metadata['etag'] = extended_transport_etag($tag) ? $tag : null;
+                }
+                return strlen($line);
+            };
+        }
         if (defined('CURLOPT_PROTOCOLS_STR')) $options[CURLOPT_PROTOCOLS_STR] = 'https';
         else $options[CURLOPT_PROTOCOLS] = CURLPROTO_HTTPS;
         if (defined('CURLOPT_REDIR_PROTOCOLS_STR')) $options[CURLOPT_REDIR_PROTOCOLS_STR] = 'https';
@@ -139,8 +162,18 @@ function extended_transport_fetch($url, $directory, $max_bytes = 2097152, $allow
         $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
         $remote_ip = curl_getinfo($curl, CURLINFO_PRIMARY_IP);
         if ($limit_exceeded) throw new RuntimeException('Download exceeds byte limit');
+        if ($conditional && $ok !== true && in_array(curl_errno($curl), [CURLE_OPERATION_TIMEDOUT, CURLE_COULDNT_CONNECT], true)) {
+            throw new ExtendedTransportUnavailable('GitHub connection unavailable');
+        }
         if ($ok !== true) throw new RuntimeException('HTTPS retrieval failed');
         if ($remote_ip !== $pinned) throw new RuntimeException('Remote IP did not match DNS pin');
+        if ($conditional) {
+            $metadata['status'] = $status;
+            if ($status === 429 || ($status >= 500 && $status < 600)) {
+                throw new ExtendedTransportUnavailable('GitHub temporarily unavailable');
+            }
+            if ($status === 304 && $validator !== null && !$bytes) return $path;
+        }
         if ($status === 302 && $allow_github_release_redirect && $host === 'github.com'
             && preg_match('#^/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/download/[^/]+/[^/]+$#D', parse_url($url, PHP_URL_PATH))) {
             $redirect = curl_getinfo($curl, CURLINFO_REDIRECT_URL);

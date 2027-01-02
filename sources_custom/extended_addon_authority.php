@@ -35,6 +35,11 @@ function extended_authority_snapshot(string $source, string $record, array $keys
 function extended_authority_match(array $selection, string $record, array $keys, array $allowed, ?string $mirror_base = null, ?int $now = null): array
 {
     $canonical = extended_authority_snapshot('extended-hub', $record, $keys, $allowed, $now ?? time());
+    return extended_authority_bind($canonical, $selection, $mirror_base);
+}
+
+function extended_authority_bind(array $canonical, array $selection, ?string $mirror_base): array
+{
     $base = 'https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download';
     $release = null;
     $match = null;
@@ -77,6 +82,11 @@ function extended_authority_match(array $selection, string $record, array $keys,
 function extended_authority_preflight(string $path, array $selection, string $record, array $keys, array $allowed, ?string $mirror_base = null, ?int $now = null): array
 {
     $binding = extended_authority_match($selection, $record, $keys, $allowed, $mirror_base, $now);
+    return extended_authority_check_archive($path, $binding);
+}
+
+function extended_authority_check_archive(string $path, array $binding): array
+{
     $entry = $binding['entry'];
     $package = extended_verify_local_addon_package($path, $entry['sha256'], $entry['id'], 209715200, true);
     foreach ($package['inventory'] as $offset => $file) {
