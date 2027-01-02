@@ -222,6 +222,7 @@ function extended_install_binding(?array $authority, array $addon, string $archi
         try {
             $info = tar_get_file($handle, 'addon.inf');
             $parsed = better_parse_ini_file(null, $info['data']);
+            extended_check_registration_fields($parsed);
             if (($parsed['name'] ?? null) !== $addon['id'] || ($parsed['version'] ?? null) !== $addon['version']) {
                 throw new RuntimeException('Stock installer metadata differs from GitHub');
             }
@@ -234,4 +235,14 @@ function extended_install_binding(?array $authority, array $addon, string $archi
     // An identical release may receive a new signed lifetime while under review.
     return hash('sha256', json_encode([$binding['release'], $binding['entry'],
         $authority['mirror'], $authority['policy']], JSON_THROW_ON_ERROR));
+}
+
+/** The stock INI registration fallback reads these fields after copying files. */
+function extended_check_registration_fields(array $info): void
+{
+    foreach (['author', 'organisation', 'category', 'copyright_attribution', 'licence', 'description'] as $field) {
+        if (!is_string($info[$field] ?? null)) {
+            throw new RuntimeException('Incomplete addon registration metadata: ' . $field);
+        }
+    }
 }

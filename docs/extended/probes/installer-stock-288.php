@@ -22,6 +22,18 @@ $tar = $dir.'/'.$row['sha256'].'.tar';
 extended_assert_private_addon_archive($tar);
 $authority = extended_install_authority($row);
 $binding = extended_install_binding($authority, $row, $tar);
+$metadata = array_fill_keys(['author','organisation','category','copyright_attribution','licence','description'], '');
+extended_check_registration_fields($metadata);
+foreach (array_keys($metadata) as $field) {
+    $incomplete = $metadata;
+    unset($incomplete[$field]);
+    try {
+        extended_check_registration_fields($incomplete);
+        throw new LogicException('Incomplete registration metadata accepted');
+    } catch (RuntimeException $error) {
+        check288(str_contains($error->getMessage(), $field));
+    }
+}
 $paths = ['data_custom/fixture288.txt'];
 foreach ([null, $paths] as $selection) {
     $preview = extended_create_addon_confirmation($dir, 288, $tar, $row['source_id'], $row['id'], $row['sha256'], $binding);
