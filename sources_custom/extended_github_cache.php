@@ -130,6 +130,14 @@ final class ExtendedGithubCache
             extended_approve_catalogue_high_water($this->record, 'extended-hub', $files['addons.json']['bytes'],
                 $files['addons.sig.json']['bytes'], $this->keys, $this->allowed, $checked);
             extended_registry_atomic_write($this->cache, $bytes);
+            // Optional read-only group access follows the operator's pre-provisioned record.
+            if ((fileperms($this->record) & 0040) !== 0) {
+                foreach ([$this->cache, $this->record . '.lock'] as $file) {
+                    if (!chgrp($file, filegroup($this->record)) || !chmod($file, 0640)) {
+                        throw new RuntimeException('Cannot grant configured read access');
+                    }
+                }
+            }
             return 'verified';
         } catch (ExtendedTransportUnavailable $e) {
             $this->read(); // Never renew the timestamp on failure.
@@ -139,8 +147,21 @@ final class ExtendedGithubCache
         }
     }
 
+    /** Existing high-water writer takes LOCK_EX on this same permanent lock. */
+    public function approvalGuard()
+    {
+        $path = $this->record . '.lock';
+        extended_registry_check_existing_file($path);
+        $guard = @fopen($path, 'rb');
+        if (!$guard || !flock($guard, LOCK_SH | LOCK_NB)) {
+            if ($guard) fclose($guard);
+            throw new RuntimeException('GitHub approval update in progress');
+        }
+        return $guard;
+    }
+
     /** Caller owns the successful temporary archive. Failover never changes the authority. */
-    public function download(array $selection, ?string $mirror = null, string $policy = 'github', ?Closure $fetch = null): array
+    public function download(array $selection, ?string $mirror = null, string $policy = 'github', ?Closure $fetch = null, ?string $directory = null): array
     {
         $binding = extended_authority_bind($this->catalogue(), $selection, $mirror);
         $url = $binding['entry']['download_url'];
@@ -154,7 +175,7 @@ final class ExtendedGithubCache
             $urls[] = $alternate;
             if ($policy === 'balanced' && random_int(0, 1)) $urls = array_reverse($urls);
         }
-        $fetch ??= fn($target) => extended_transport_fetch($target, dirname($this->record), 209715200, $target === $url);
+        $fetch ??= fn($target) => extended_transport_fetch($target, $directory ?? dirname($this->record), 209715200, $target === $url);
         foreach ($urls as $target) {
             try {
                 $file = $fetch($target);

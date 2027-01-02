@@ -34,11 +34,13 @@ function extended_run_local_addon_install($type, $admin_id)
     appengine_live_guard();
     if ($type === 'review_local_addon') {
         $addon = extended_find_local_install_entry(post_param_string('addon'));
+        $authority = extended_install_authority($addon);
         $archive = $directory . '/' . $addon['sha256'] . '.tar';
         if (!file_exists($archive) && !is_link($archive)
             && defined('EXTENDED_REMOTE_ADDON_DOWNLOADS') && EXTENDED_REMOTE_ADDON_DOWNLOADS === true) {
             require_once __DIR__ . '/extended_addon_download.php';
-            $download = extended_fetch_verified_addon($addon, $directory);
+            $download = $authority === null ? extended_fetch_verified_addon($addon, $directory)
+                : $authority['cache']->download($addon, $authority['mirror'], $authority['policy'], null, $directory);
             try {
                 if (!chmod($download['path'], 0400) || !rename($download['path'], $archive)) {
                     throw new RuntimeException('Cannot stage the verified addon archive');
@@ -51,8 +53,9 @@ function extended_run_local_addon_install($type, $admin_id)
         }
         extended_assert_private_addon_archive($archive);
         extended_check_signed_export($addon, $archive);
+        $binding = extended_install_binding($authority, $addon, $archive);
         $confirmation = extended_create_addon_confirmation(
-            $directory, $admin_id, $archive, $addon['source_id'], $addon['id'], $addon['sha256']
+            $directory, $admin_id, $archive, $addon['source_id'], $addon['id'], $addon['sha256'], $binding
         );
         list($warnings, $files, $info) = inform_about_addon_install($addon['id'] . '.tar', null, null, true, $archive);
         $screen = do_template('ADDON_INSTALL_CONFIRM_SCREEN', array(
@@ -99,13 +102,20 @@ function extended_run_local_addon_install($type, $admin_id)
         extended_check_local_addon_destination($web_root, $path);
     }
 
+    $authority = extended_install_authority($addon);
+    // Hold a shared approval lock through stock extraction. Never wait on network refresh.
+    $guard = $authority === null ? null : $authority['cache']->approvalGuard();
     // AFM reads these POST fields internally. Force local mode for this request.
     $post = $_POST;
     $_POST = array('uses_ftp' => '0');
     try {
+        if (extended_install_binding($authority, $addon, $confirmed['archive_path']) !== ($confirmed['github_binding'] ?? null)) {
+            throw new RuntimeException('GitHub release or policy changed since review');
+        }
         install_addon($confirmed['addon_id'] . '.tar', $confirmed['selected_paths'], true, true, $confirmed['archive_path']);
     } finally {
         $_POST = $post;
+        if ($guard !== null) fclose($guard);
     }
     return redirect_screen(get_screen_title('ADDONS'), $browse, do_lang_tempcode('SUCCESS'));
 }
@@ -169,4 +179,44 @@ function extended_check_signed_export($addon, $archive)
     if (!is_string($target) || $package['metadata'] !== ExtendedAddonPolicy::metadata($target, $addon['version'])) {
         throw new RuntimeException('Signed export requirements differ from addon.inf');
     }
+}
+
+/** Explicit site opt-in. Never obtain pins or routing policy from a repository row. */
+function extended_install_authority(array $addon): ?array
+{
+    if (!defined('EXTENDED_GITHUB_AUTHORITY')) return null;
+    $config = EXTENDED_GITHUB_AUTHORITY;
+    if (!is_array($config) || !defined('EXTENDED_CATALOGUE_HIGH_WATER_PATH')
+        || !is_string(EXTENDED_CATALOGUE_HIGH_WATER_PATH) || !is_string($config['record'] ?? null)
+        || realpath($config['record']) === realpath(EXTENDED_CATALOGUE_HIGH_WATER_PATH)
+        || !is_array($config['trusted_keys'] ?? null) || !is_array($config['allowed_key_ids'] ?? null)) {
+        throw new RuntimeException('Independent GitHub approval required');
+    }
+    require_once __DIR__ . '/extended_github_cache.php';
+    $cache = new ExtendedGithubCache($config['record'], $config['trusted_keys'], $config['allowed_key_ids']);
+    $mirror = $config['mirror'] ?? null;
+    $policy = $config['policy'] ?? 'github';
+    if (!in_array($policy, ['github', 'failover', 'balanced'], true) || ($policy !== 'github' && !$mirror)) {
+        throw new RuntimeException('Invalid archive routing');
+    }
+    $binding = extended_authority_bind($cache->catalogue(), $addon, $mirror);
+    $entry = $binding['entry'];
+    if ($entry['cms_compatibility']['minimum'] !== $addon['cms_minimum']
+        || $entry['php_compatibility']['minimum'] !== $addon['php_minimum']
+        || ($entry['extended_compatibility'] ?? null) !== ($addon['extended_compatibility'] ?? null)
+        || extended_browser_compatibility_issue('extended-hub', $entry) !== null) {
+        throw new RuntimeException('GitHub compatibility requirements differ');
+    }
+    return compact('cache', 'mirror', 'policy', 'binding');
+}
+
+function extended_install_binding(?array $authority, array $addon, string $archive): ?string
+{
+    if ($authority === null) return null;
+    extended_authority_check_archive($archive, $authority['binding']);
+    $binding = extended_authority_bind($authority['cache']->catalogue(), $addon, $authority['mirror']);
+    if ($binding !== $authority['binding']) throw new RuntimeException('GitHub approval changed');
+    // An identical release may receive a new signed lifetime while under review.
+    return hash('sha256', json_encode([$binding['release'], $binding['entry'],
+        $authority['mirror'], $authority['policy']], JSON_THROW_ON_ERROR));
 }

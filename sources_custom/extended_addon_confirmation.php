@@ -4,7 +4,7 @@
  * The caller supplies an authenticated administrator ID and a dedicated private
  * directory outside the web root. The caller owns CSRF checks and authorization.
  */
-function extended_create_addon_confirmation($directory, $admin_id, $archive_path, $source_id, $addon_id, $sha256)
+function extended_create_addon_confirmation($directory, $admin_id, $archive_path, $source_id, $addon_id, $sha256, $github_binding = null)
 {
     require_once __DIR__ . '/extended_local_addon_handoff.php';
     $directory = extended_addon_confirmation_directory($directory);
@@ -15,6 +15,7 @@ function extended_create_addon_confirmation($directory, $admin_id, $archive_path
     }
     $token = bin2hex(random_bytes(32));
     $record = array(
+        'github_binding' => $github_binding,
         'admin_id' => $admin_id,
         'expires_at' => time() + 600,
         'archive_path' => $absolute_archive,
@@ -83,6 +84,7 @@ function extended_finish_addon_confirmation($directory, $admin_id, $token, $sele
         $result = null;
         if ($selected_paths !== null) {
             $result = array(
+                'github_binding' => $record['github_binding'] ?? null,
                 'archive_path' => $record['archive_path'],
                 'source_id' => $record['preview']['source_id'],
                 'addon_id' => $record['preview']['addon_id'],
