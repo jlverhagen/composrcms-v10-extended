@@ -51,4 +51,27 @@ Review verifies the signed source selection, GitHub metadata and stock package i
 - Run `php docs/extended/probes/installer-race-288.php /private/fixture-parent` with pcntl. On each PHP 8.2-8.5 runtime, 26 offline, 30 cache and 17 installer assertions passed (292 total). Each runtime ran three races with eight worker processes. All 12 races produced one verified publisher, seven cache hits and exactly three metadata requests. Tests recreated the durable state after approval but before cache replacement, verified rejection during the gap and recovery without lowering approval. This was a simulated interruption, not a power-loss test.
 - Generate a disposable fixture with `php docs/extended/probes/installer-browser-288.php /private/empty-dir`. Use an empty operator-owned directory. The generator creates two separate ephemeral signers, a two-hour synthetic catalogue, local settings and a text-only TAR. For a separate test-site account give it read/traverse access to the settings and public verification files and ownership only of the private archives directory. Never include these settings on a shared site.
 - Run `php docs/extended/probes/installer-stock-288.php /private/fixture-dir` as the disposable site user. The stock TAR reader initially rejected a missing mode field in the synthetic header. The corrected 0644 header passed review, cancellation and confirmation with the stock reader and INI parser on PHP 8.2-8.5. The standalone probe supplies minimal loader helpers and stops before extraction. PHP lint passed across all four runtimes.
-- Browser confirmation, actual extraction and unrelated administrator navigation remain separate acceptance steps. No live catalogue synchronization, default change or publication was performed.
+- Browser confirmation, actual extraction and unrelated administrator navigation were subsequently exercised below. No live catalogue synchronization, default change or publication was performed.
+
+## Private browser acceptance and closure review
+
+Core 37ef299a, Hub 8340b481. Chrome used the retained loopback site with PHP 8.4.29's built-in server, its isolated database and a freshly confirmed synthetic super-administrator. Browser downloads were disabled. Separate synthetic signers supplied the selected catalogue and independent GitHub approval. This tests the real Admin Zone and stock installation path with local TARs, not external HTTPS delivery or FPM.
+
+| Case | Observed result |
+| --- | --- |
+| Cancel mirror review | No extracted file or outstanding confirmation |
+| Withhold GitHub cache after review | Proceed refused despite valid mirror approval. No file extracted |
+| Start another review during outage | Refused. Configuration categories still accessible |
+| Restore the original cache | Fresh review available |
+| Incomplete synthetic addon.inf | Initial file copy preceded a stock registration warning about missing copyright_attribution. No registration or ownership rows. Preserved partial file and failure materials |
+| Repeat incomplete review with guard | Refused before extraction. Stock preflight now checks all six descriptive fields used by fallback registration. Empty strings remain valid |
+| Corrected extended-mirror-pilot | fixture288 10.01 installed. Only data_custom/fixture288.txt registered |
+| Independent extended-github-pilot | direct288 10.01 installed. Only data_custom/direct288.txt registered |
+
+Both 20-byte text files matched their expected contents. The direct case used a separate fixture directory, distinct ID, GitHub release URL and github policy. Each successful handoff left only the TAR in its private staging directory. No package PHP was included. The two inert synthetic installations remain on the disposable site. The temporary route and changed installer files were compared against the originals after restoration. New test helpers were moved out of the site and retained. Configuration remained accessible.
+
+After the registration fix the PHP 8.2-8.5 lint, 292 assertions including 12 refresh races, and stock review, cancellation and confirmation probes passed again. The stock probe additionally checks each missing registration field. These counts exclude the earlier Hub tests and cross-repository route probes. The metadata guard prevents the observed failure in this opt-in handoff. It does not make arbitrary addon execution transactional.
+
+### Decision
+
+Keep #288 open. The private installer and synthetic replication scope passed. The branch does not activate GitHub publication or change any existing source defaults. Before closure, integrate the approved inventory into the canonical publication workflow, verify a real release-specific GitHub pair and inventory, and verify the pull-only mirror and client against actual HTTPS endpoints including redirects and conditional requests. Confirm GitHub-first routing under the approved migration plan and keep the current pilots available until cutover is separately approved. No additional archive storage is justified by these private tests.
