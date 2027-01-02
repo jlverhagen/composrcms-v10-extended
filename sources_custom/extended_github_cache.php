@@ -99,6 +99,20 @@ final class ExtendedGithubCache
         return ['bytes'=>$bytes, 'etag'=>extended_transport_etag($reply['etag'] ?? null) ? $reply['etag'] : null];
     }
 
+    private function readerAccess(): void
+    {
+        clearstatcache(true, $this->record);
+        if ((fileperms($this->record) & 0040) === 0) return;
+        foreach ([$this->cache, $this->record . '.lock'] as $file) {
+            extended_registry_check_existing_file($file);
+            if (!is_file($file)) throw new RuntimeException('Missing approval state');
+            if (filegroup($file) === filegroup($this->record) && (fileperms($file) & 0777) === 0640) continue;
+            if (!chgrp($file, filegroup($this->record)) || !chmod($file, 0640)) {
+                throw new RuntimeException('Cannot grant configured read access');
+            }
+        }
+    }
+
     /** Refresh only in a privileged CLI worker. The optional transport is for private tests. */
     public function refresh(?Closure $get = null): string
     {
@@ -112,9 +126,14 @@ final class ExtendedGithubCache
         try {
             try {
                 [, $old, $age] = $this->read();
-                if ($age < self::TTL) return 'fresh';
             } catch (RuntimeException | JsonException $invalid) {
+                $age = self::TTL;
                 $old = []; // No validators or offline use without prior verification.
+            }
+            if ($age < self::TTL) {
+                // Recover if a publisher stopped between cache rename and group setup.
+                $this->readerAccess();
+                return 'fresh';
             }
             $files = [];
             $files['addons.json'] = $this->retrieve('addons.json', $old, $get);
@@ -130,14 +149,7 @@ final class ExtendedGithubCache
             extended_approve_catalogue_high_water($this->record, 'extended-hub', $files['addons.json']['bytes'],
                 $files['addons.sig.json']['bytes'], $this->keys, $this->allowed, $checked);
             extended_registry_atomic_write($this->cache, $bytes);
-            // Optional read-only group access follows the operator's pre-provisioned record.
-            if ((fileperms($this->record) & 0040) !== 0) {
-                foreach ([$this->cache, $this->record . '.lock'] as $file) {
-                    if (!chgrp($file, filegroup($this->record)) || !chmod($file, 0640)) {
-                        throw new RuntimeException('Cannot grant configured read access');
-                    }
-                }
-            }
+            $this->readerAccess();
             return 'verified';
         } catch (ExtendedTransportUnavailable $e) {
             $this->read(); // Never renew the timestamp on failure.

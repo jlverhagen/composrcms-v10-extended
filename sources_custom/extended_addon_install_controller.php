@@ -214,6 +214,21 @@ function extended_install_binding(?array $authority, array $addon, string $archi
 {
     if ($authority === null) return null;
     extended_authority_check_archive($archive, $authority['binding']);
+    // The stock installer uses its own INI grammar. Require the same identity
+    // under that grammar as under the standalone package verifier.
+    if (function_exists('better_parse_ini_file')) {
+        require_code('tar');
+        $handle = tar_open($archive, 'rb');
+        try {
+            $info = tar_get_file($handle, 'addon.inf');
+            $parsed = better_parse_ini_file(null, $info['data']);
+            if (($parsed['name'] ?? null) !== $addon['id'] || ($parsed['version'] ?? null) !== $addon['version']) {
+                throw new RuntimeException('Stock installer metadata differs from GitHub');
+            }
+        } finally {
+            tar_close($handle);
+        }
+    }
     $binding = extended_authority_bind($authority['cache']->catalogue(), $addon, $authority['mirror']);
     if ($binding !== $authority['binding']) throw new RuntimeException('GitHub approval changed');
     // An identical release may receive a new signed lifetime while under review.
