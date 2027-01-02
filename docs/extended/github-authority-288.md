@@ -74,4 +74,16 @@ After the registration fix the PHP 8.2-8.5 lint, 292 assertions including 12 ref
 
 ### Decision
 
-Keep #288 open. The private installer and synthetic replication scope passed. The branch does not activate GitHub publication or change any existing source defaults. Before closure, integrate the approved inventory into the canonical publication workflow, verify a real release-specific GitHub pair and inventory, and verify the pull-only mirror and client against actual HTTPS endpoints including redirects and conditional requests. Confirm GitHub-first routing under the approved migration plan and keep the current pilots available until cutover is separately approved. No additional archive storage is justified by these private tests.
+Keep #288 open. The private installer and synthetic replication scope passed. The branch does not activate GitHub publication or change any existing source defaults. Before closure, verify a real release-specific GitHub pair and inventory, and verify the pull-only mirror and client against actual HTTPS endpoints including redirects and conditional requests. Confirm GitHub-first routing under the approved migration plan and keep the current pilots available until cutover is separately approved. No additional archive storage is justified by these private tests.
+
+## Private HTTPS and publication review
+
+Core 53b34b71 and Hub 7f478d71 passed the cross-repository probe. From a private checkout with the Hub publisher dependencies and OpenSSL, run the following with absolute paths to the Hub checkout and PHP CLI binaries with cURL and sodium.
+
+```sh
+python3 docs/extended/probes/https-288.py /private/hub /path/php82 /path/php83 /path/php84 /path/php85
+```
+
+Only disposable source copies substitute .test hostnames and loopback connections. The process uses an ephemeral certificate, a private random port and process-local trust. No system resolver, CA store, shared installation or scheduler changes are needed. The Python mirror pulled and verified a synthetic signed release over TLS. All four PHP runtimes fetched and revalidated three exact paths with ETags and 304s, followed an approved asset redirect, handled 429/503 responses, verified failover bytes and refused corruption, an unexpected redirect and a mismatched certificate name. The initial 600-second fixture expired at the outage boundary and correctly failed closed. The positive outage run used a one-hour synthetic lifetime. Production deadlines are unchanged.
+
+Hub passed 26 tests (7 canonical, 10 pilot sync and 9 release/replica), plus workflow YAML and shell syntax checks and a local Git staging dry run. Approval to merge is separate from activating the inventory. This evidence covers real loopback TLS and synthetic content. It does not certify public DNS, GitHub CDN behavior, production signing, live replica operation or actual publication. Keep #288 open for controlled rollout and end-to-end verification.
