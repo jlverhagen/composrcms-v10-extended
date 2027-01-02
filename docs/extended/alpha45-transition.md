@@ -1,0 +1,13 @@
+# Alpha.45 to alpha.46 private transition
+
+Applies only to stock 2026.12.1-alpha.45 moving to 2027.01.1-alpha.46. Keep the site closed and workers paused. Never deploy without separate authorization. This is a one-time source-side prerequisite, not part of the incoming CMS archive.
+
+The running upgrader checks the incoming release before it can install a newer policy. On a managed XLSX installation its existing target list stops at alpha.45. The transition adds one exact source and destination pair to the Core archive check. The installed XLSX policy, TAR digest, contract and extraction controls stay unchanged. The second change avoids reloading Extended functions already defined by the upgrader's PHP loader.
+
+1. Check administrator and independent restore access. Back up the closed site, private addon state, configuration and consistent database together. Verify recovery and keep XLSX 10.03 and Referrals 10.05. Stop on any unfinished maintenance, extraction or job state.
+2. Verify the approved CMS archive checksum and source independently. Run `python3 docs/extended/probes/stage-alpha45.py /path/to/site /private/new-directory` from the reviewed checkout. Use an administrator-only parent outside all web roots. This reads four stock files and writes only two staged files. A mismatch or symlink requires manual review. Never force a patch over customizations.
+3. Diff both staged files against the originals and lint with the deployed PHP. Under exclusive maintenance, recheck original hashes and install both into `sources/` preserving ownership, permissions and security labels. Refresh the relevant PHP opcode cache. Do not replace the addon policy or manually edit version metadata.
+4. Use the stock authenticated dry run, then file extraction including all continuation pages. Verify the deployed files against the archive, especially both transition paths. Run the database upgrade and cache clear. Do not reapply the bridge after extraction. If either stage fails, preserve the failure and restore the matched snapshot before retrying. Never remove maintenance markers to force progress.
+5. Verify closed status, fresh administrator sign-in, addon inventory, Referrals review-only and disabled automatic adjustments. Only on alpha.46 use verified XLSX 10.04. Check existing grants, workbook output and administrator access again. Keep indexing paused. Live signed catalogue acceptance is separate.
+
+Rollback restores the original files, private state and database as a unit, including XLSX 10.03. Verify hashes before login and repeat the closed-site checks. Do not downgrade an individual addon against the newer database.
