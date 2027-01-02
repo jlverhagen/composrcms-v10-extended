@@ -52,10 +52,14 @@ final class ExtendedGithubCache
         extended_registry_check_existing_file($this->cache);
         $raw = @file_get_contents($this->cache, false, null, 0, 8388609);
         if (!$raw || strlen($raw) > 8388608) throw new RuntimeException('Missing or oversized GitHub cache');
-        $state = json_decode($raw, true, 16, JSON_THROW_ON_ERROR);
-        $age = $this->now() - (is_int($state['checked'] ?? null) ? $state['checked'] : 0);
+        $state = json_decode($raw, true, 16);
+        if (!is_int($state['checked'] ?? null)) throw new RuntimeException('Invalid cache time');
+        $age = $this->now() - $state['checked'];
         if ($age < 0 || $age >= self::MAX_AGE) throw new RuntimeException('Offline GitHub approval expired');
-        $files = $state['files'];
+        $files = $state['files'] ?? null;
+        if (!is_array($files) || count($files) !== 3 || $state['checked'] < 1) {
+            throw new RuntimeException('Invalid GitHub cache structure');
+        }
         [$cat, $path, $expected] = $this->verify($files);
         if (($files[$path]['bytes'] ?? null) !== $expected) throw new RuntimeException('Invalid cached checksums');
         extended_assert_approved_catalogue($this->record, 'extended-hub', $cat['issued_at'], $files['addons.json']['bytes']);
